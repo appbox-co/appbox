@@ -42,6 +42,7 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { usePathname } from "@/i18n/routing"
+import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
 import {
   QuickSearchProvider,
@@ -332,6 +333,7 @@ export function AppShell({
 }: AppShellProps) {
   const t = useTranslations("dashboard.sidebar")
   const pathname = usePathname()
+  const dedicatedIpv4 = useDedicatedIpv4Enabled()
 
   const groups: NavGroup[] = [
     {
@@ -353,7 +355,10 @@ export function AppShell({
           children: [
             { label: t("appboxes"), href: kumoRoutes.appboxes },
             { label: t("installed_apps"), href: kumoRoutes.installedApps },
-            { label: t("domains"), href: kumoRoutes.domains }
+            { label: t("domains"), href: kumoRoutes.domains },
+            ...(dedicatedIpv4
+              ? [{ label: t("dedicated_ipv4"), href: kumoRoutes.dedicatedIpv4 }]
+              : [])
           ]
         },
         {
