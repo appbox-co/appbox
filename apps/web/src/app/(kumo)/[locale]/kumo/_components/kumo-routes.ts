@@ -10,6 +10,7 @@ export const kumoRoutes = {
   appboxes: "/kumo/appboxes",
   appbox: (id: number | string) => `/kumo/appboxes/${id}`,
   domains: "/kumo/domains",
+  dedicatedIpv4: "/kumo/dedicated-ipv4",
   profile: "/kumo/account/profile",
   twoFactor: "/kumo/account/2fa-setup",
   apiKeys: "/kumo/account/api-keys",

@@ -38,8 +38,19 @@ function useInvalidateDedicatedIpv4() {
 export function useAssignDedicatedIpv4() {
   const invalidate = useInvalidateDedicatedIpv4()
   return useMutation({
-    mutationFn: (vars: { id: number; cyloId: number; primary?: boolean }) =>
-      assignDedicatedIpv4(vars.id, vars.cyloId, vars.primary ?? false),
+    mutationFn: (vars: {
+      id: number
+      cyloId: number
+      primary?: boolean
+      /** One app on the Appbox; leave out for all its apps. */
+      instanceId?: number
+    }) =>
+      assignDedicatedIpv4(
+        vars.id,
+        vars.cyloId,
+        vars.primary ?? false,
+        vars.instanceId
+      ),
     onSettled: invalidate
   })
 }
