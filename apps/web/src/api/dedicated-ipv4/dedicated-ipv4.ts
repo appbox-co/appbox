@@ -10,7 +10,15 @@ export interface DedicatedIpv4Address {
   address: string
   /** The Appbox it is assigned to, or null when unassigned. */
   cylo_id: number | null
-  /** Outbound connections from the Appbox leave from its primary address. */
+  /**
+   * The one app it belongs to (manual mode), or null when it serves all the
+   * Appbox's apps (managed mode) or is unassigned.
+   */
+  instance_id: number | null
+  /**
+   * New outbound connections leave from the primary address: the Appbox's
+   * for its apps, or the app's own for an app with addresses of its own.
+   */
   is_primary: boolean
   whmcs_addon_id: number | null
   /**
@@ -41,13 +49,19 @@ export async function getMyDedicatedIpv4(): Promise<DedicatedIpv4Address[]> {
   return res?.addresses ?? []
 }
 
+/**
+ * Assigns an address to an Appbox for all its apps, or, with `instanceId`, to
+ * that one app on it.
+ */
 export async function assignDedicatedIpv4(
   id: number,
   cyloId: number,
-  primary = false
+  primary = false,
+  instanceId?: number
 ): Promise<DedicatedIpv4Change> {
   return apiPost<DedicatedIpv4Change>(`dedicated-ipv4/mine/${id}/assign`, {
     cylo_id: cyloId,
+    ...(instanceId !== undefined && { instance_id: instanceId }),
     primary
   })
 }

@@ -13,6 +13,9 @@ import { ArrowClockwiseIcon, HardDrivesIcon } from "@phosphor-icons/react"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { RAIL_FALLBACK, ShellBar, ShellRail } from "../app-shell"
+import { COPY as IPV4_COPY } from "../dedicated-ipv4/copy"
+import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
+import { useDedicatedIpv4Enabled } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { InstalledAppsList } from "../installed/installed-apps-list"
 import {
   InstanceStatusBadge,
@@ -67,6 +70,7 @@ export function AppboxView({
   const t = useTranslations("appboxmanager")
   const [activeTab, setActiveTab] = useState("summary")
   const [restartOpen, setRestartOpen] = useState(false)
+  const dedicatedIpv4 = useDedicatedIpv4Enabled()
 
   if (cyloState.status === "loading") return <ViewSkeleton />
 
@@ -113,7 +117,10 @@ export function AppboxView({
           variant="segmented"
           tabs={[
             { value: "summary", label: t("cyloDetail.summary") },
-            { value: "file-explorer", label: t("cyloDetail.fileExplorer") }
+            { value: "file-explorer", label: t("cyloDetail.fileExplorer") },
+            ...(dedicatedIpv4
+              ? [{ value: "dedicated-ipv4", label: IPV4_COPY.title }]
+              : [])
           ]}
           value={activeTab}
           onValueChange={setActiveTab}
@@ -219,6 +226,10 @@ export function AppboxView({
 
       {activeTab === "file-explorer" && (
         <FileExplorer cyloId={cylo.id} serverName={cylo.server_name} />
+      )}
+
+      {activeTab === "dedicated-ipv4" && dedicatedIpv4 && (
+        <DedicatedIpv4Section scope={{ kind: "appbox", cyloId: cylo.id }} />
       )}
     </div>
   )
