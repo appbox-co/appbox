@@ -37,6 +37,29 @@ export interface AlternativeLink {
   name: string
 }
 
+/**
+ * At most this many API requests at once. On a cold cache the catalogue
+ * reads every app's details and the alternatives pages, and all at once is
+ * more than staging's API answers without errors.
+ */
+const CONCURRENT_REQUESTS = 6
+
+/** `Promise.all` over `items`, with at most CONCURRENT_REQUESTS running. */
+async function mapLimited<T, R>(items: T[], read: (item: T) => Promise<R>) {
+  const results = new Array<R>(items.length)
+  let next = 0
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++
+      results[index] = await read(items[index])
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENT_REQUESTS, items.length) }, worker)
+  )
+  return results
+}
+
 function toListedApp(
   app: App,
   details: AppDetails | null,
@@ -110,8 +133,8 @@ async function listedDetails(name: string) {
  */
 export const getCatalogue = cache(async (): Promise<ListedApp[]> => {
   const apps = await getApps(true)
-  const details = await Promise.all(
-    apps.map((app) => listedDetails(app.display_name))
+  const details = await mapLimited(apps, (app) =>
+    listedDetails(app.display_name)
   )
   return apps.map((app, index) => toListedApp(app, details[index], index))
 })
@@ -139,20 +162,20 @@ export async function getRelatedApps(
 /**
  * App name → the alternatives pages that list it. The pages name their apps
  * only in their details, so each page is read; the index is built once per
- * request. Empty when they can't be read: the links are extra.
+ * request. A page that can't be read is left out: the links are extra.
  */
 const getAlternativesIndex = cache(async () => {
   const index = new Map<string, AlternativeLink[]>()
-  let pages: Awaited<ReturnType<typeof getAlternativePage>>[]
-  try {
-    const summaries = await getAlternativePages()
-    pages = await Promise.all(
-      summaries.map((summary) => getAlternativePage(summary.slug))
-    )
-  } catch (error) {
+  const summaries = await getAlternativePages().catch((error) => {
     console.error("Could not read the alternatives pages", error)
-    return index
-  }
+    return []
+  })
+  const pages = await mapLimited(summaries, (summary) =>
+    getAlternativePage(summary.slug).catch((error) => {
+      console.error(`Could not read alternatives page ${summary.slug}`, error)
+      return null
+    })
+  )
   for (const page of pages) {
     if (!page) continue
     for (const entry of page.alternatives) {
