@@ -1,4 +1,8 @@
-import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
+import type {
+  DedicatedIpv4Address,
+  DedicatedIpv4Forward,
+  DedicatedIpv4ForwardRequest
+} from "@/api/dedicated-ipv4/dedicated-ipv4"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 
 /** How an app picks up an address of its own, which decides when it works. */
@@ -84,4 +88,57 @@ export function sortAddresses(addresses: readonly DedicatedIpv4Address[]) {
       Number(b.is_primary) - Number(a.is_primary) ||
       a.id - b.id
   )
+}
+
+/** The most custom ports one address can have, as the API allows. */
+export const MAX_FORWARDS = 50
+
+/** Custom ports work on an address shared by an Appbox, not on an app's own. */
+export function canForward(address: DedicatedIpv4Address) {
+  return address.cylo_id !== null && address.instance_id === null
+}
+
+/** The add-a-port form as typed: number fields are strings, empty if blank. */
+export interface ForwardForm {
+  protocol: "tcp" | "udp"
+  portFrom: string
+  portTo: string
+  appId: number | null
+  targetPort: string
+}
+
+/**
+ * The request the form makes, or null until it has a port and an app. A
+ * range keeps its port numbers, so it sends no app port. The API checks the
+ * numbers and says what is wrong with them.
+ */
+export function forwardRequest(
+  form: ForwardForm
+): DedicatedIpv4ForwardRequest | null {
+  if (form.portFrom === "" || form.appId === null) return null
+  const from = Number(form.portFrom)
+  const range = form.portTo !== "" && Number(form.portTo) !== from
+  const target =
+    range || form.targetPort === "" ? from : Number(form.targetPort)
+  return {
+    protocol: form.protocol,
+    port_from: from,
+    ...(range && { port_to: Number(form.portTo) }),
+    instance_id: form.appId,
+    ...(target !== from && { target_port: target })
+  }
+}
+
+/** A forward's ports on the address: "TCP 8080" or "UDP 27015-27030". */
+export function forwardPorts(
+  forward: Pick<DedicatedIpv4Forward, "protocol" | "port_from"> & {
+    port_to?: number
+  }
+) {
+  const to = forward.port_to ?? forward.port_from
+  const ports =
+    to === forward.port_from
+      ? `${forward.port_from}`
+      : `${forward.port_from}-${to}`
+  return `${forward.protocol.toUpperCase()} ${ports}`
 }

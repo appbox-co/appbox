@@ -114,6 +114,32 @@ export const COPY = {
   appliedLater: "The server will apply the change within five minutes.",
   actionFailed: "That didn't work. Try again in a moment.",
 
+  customPorts: (count: number) =>
+    count > 0 ? `Custom ports (${count})` : "Custom ports",
+  portsTitle: (address: string) => `Custom ports on ${address}`,
+  portsDescription: (appbox: string) =>
+    `Send a port or a range of ports on this address to one app on ${appbox}. Ports your apps already use on the address can't be forwarded.`,
+  portsNone: "No custom ports yet.",
+  portsUsed: (count: number, max: number) => `${count} of ${max} used`,
+  portsFull: (max: number) =>
+    `This address has ${max} custom ports, the most it can have. Remove one to add another.`,
+  portColumn: "Port",
+  appColumn: "App",
+  appPortColumn: "App port",
+  samePorts: "Same ports",
+  removePort: (ports: string) => `Remove ${ports}`,
+  addPortTitle: "Add a port",
+  protocolLabel: "Protocol",
+  portLabel: "Port",
+  lastPortLabel: "Last port",
+  lastPortHint: "For a range only. A range keeps its port numbers on the app.",
+  appPortLabel: "App port",
+  appPortHint: "Leave it empty to use the same port.",
+  addPort: "Add port",
+  close: "Close",
+  portAdded: (ports: string, app: string) => `${ports} now goes to ${app}.`,
+  portRemoved: (ports: string) => `${ports} is no longer forwarded.`,
+
   howTitle: "How it works",
   readGuide: "Read the guide",
   howAllTitle: "All apps on an Appbox",
