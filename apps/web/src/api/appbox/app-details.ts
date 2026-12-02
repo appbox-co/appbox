@@ -1,7 +1,10 @@
 // This is a server-side API function
 import type { AppDetails } from "./hooks/use-app-details"
 
-const PUBLIC_APP_ENDPOINT = "https://api.appbox.co/v1/apps/public/app"
+// The API the rest of the app uses, so staging reads its own catalogue.
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://api.appbox.co/v1"
+const PUBLIC_APP_ENDPOINT = `${API_BASE_URL}/apps/public/app`
 
 function getLookupCandidates(appName: string): string[] {
   let decodedName = appName
