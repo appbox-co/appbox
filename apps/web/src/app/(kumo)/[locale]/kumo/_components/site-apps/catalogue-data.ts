@@ -1,0 +1,117 @@
+/*
+ * Data for the public catalogue and app pages, read on the server from the
+ * public API (no sign-in). Every request is cached by fetch, as on the current
+ * marketing pages, so these calls cost little after the first.
+ */
+import { cache } from "react"
+import {
+  getAlternativePage,
+  getAlternativePages
+} from "@/api/appbox/alternative-pages"
+import { getAppDetails } from "@/api/appbox/app-details"
+import { getApps } from "@/api/appbox/apps"
+import type { AppDetails } from "@/api/appbox/hooks/use-app-details"
+import type { App } from "@/api/appbox/hooks/use-apps"
+import type { ScreenshotImage } from "@/types/marketing-blocks"
+import type { CardApp } from "../appstore/app-store-cards"
+import { extractScreenshots } from "../appstore/screenshot-data"
+import { newestFirst, versionsOf } from "./app-page"
+
+/** An app as the catalogue shows it: the card's fields and what it sorts by. */
+export interface CatalogueApp extends CardApp {
+  rating: number
+  created_at: string
+  /** When its newest version was added; when it was added, if it has none. */
+  updated_at: string
+  /** Its first screenshot, for the featured cards. */
+  cover: ScreenshotImage | null
+}
+
+/** An alternatives page that lists an app. */
+export interface AlternativeLink {
+  slug: string
+  name: string
+}
+
+function toCatalogueApp(
+  app: App,
+  details: AppDetails | null,
+  index: number
+): CatalogueApp {
+  const names = details?.categories ?? app.categories ?? []
+  const newest = newestFirst(details?.versions ?? [])[0]
+  return {
+    // The public list carries ids; the fallback only keeps keys unique.
+    id: details?.id ?? app.id ?? -(index + 1),
+    display_name: app.display_name,
+    icon_image: app.icon_image,
+    featured: Number(app.featured),
+    publisher: app.publisher,
+    // The public feed names categories without ids; these keys are only for lists.
+    categories: names.map((label, position) => ({
+      key: -(position + 1),
+      label
+    })),
+    short_description: details?.short_description ?? "",
+    // Cards fall back to the description; it's long, so only sent when needed.
+    description: details?.short_description ? "" : app.description,
+    app_slots: Number(details?.app_slots ?? app.app_slots),
+    default_version: undefined,
+    version: details
+      ? (versionsOf(details).current?.version ?? details.version)
+      : app.version,
+    // The public feed gives a net rating, not upvotes.
+    score: Number(app.rating),
+    rating: Number(app.rating),
+    created_at: app.created_at,
+    updated_at: newest?.created_at ?? app.created_at,
+    cover: extractScreenshots(details?.marketing_content)[0] ?? null
+  }
+}
+
+/**
+ * Every public app. The public list leaves out the short description, the
+ * versions and the screenshots, so each app's details are read as well.
+ */
+export const getCatalogue = cache(async (): Promise<CatalogueApp[]> => {
+  const apps = await getApps(true)
+  const details = await Promise.all(
+    apps.map((app) => getAppDetails(app.display_name).catch(() => null))
+  )
+  return apps.map((app, index) => toCatalogueApp(app, details[index], index))
+})
+
+/** One app's public details, or null when the API doesn't know it. */
+export const getPublicApp = cache(
+  async (name: string): Promise<AppDetails | null> =>
+    getAppDetails(name).catch(() => null)
+)
+
+/**
+ * App name → the alternatives pages that list it. The pages name their apps
+ * only in their details, so each page is read; the index is built once per
+ * request.
+ */
+const getAlternativesIndex = cache(async () => {
+  const index = new Map<string, AlternativeLink[]>()
+  const summaries = await getAlternativePages().catch(() => [])
+  const pages = await Promise.all(
+    summaries.map((summary) =>
+      getAlternativePage(summary.slug).catch(() => null)
+    )
+  )
+  for (const page of pages) {
+    if (!page) continue
+    for (const entry of page.alternatives) {
+      if (entry.type !== "appbox_app") continue
+      const links = index.get(entry.app.display_name) ?? []
+      links.push({ slug: page.slug, name: page.competitor_name })
+      index.set(entry.app.display_name, links)
+    }
+  }
+  return index
+})
+
+export async function alternativesFor(name: string) {
+  return (await getAlternativesIndex()).get(name) ?? []
+}

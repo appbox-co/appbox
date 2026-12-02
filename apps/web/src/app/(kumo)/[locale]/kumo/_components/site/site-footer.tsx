@@ -1,6 +1,7 @@
 import { Icons } from "@/components/shared/icons"
 import { siteConfig } from "@/config/site"
 import { Link } from "@/i18n/routing"
+import { kumoRoutes } from "../kumo-routes"
 
 interface FooterColumn {
   title: string
@@ -12,10 +13,10 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Product",
     links: [
-      { title: "Apps", href: "/apps" },
+      { title: "Apps", href: kumoRoutes.apps },
       { title: "Plans", href: "/kumo#plans" },
-      { title: "VPS", href: "/apps?category=VPS" },
-      { title: "OpenClaw", href: `/apps/${encodeURIComponent("OpenClaw")}` }
+      { title: "VPS", href: `${kumoRoutes.apps}?category=VPS` },
+      { title: "OpenClaw", href: kumoRoutes.app("OpenClaw") }
     ]
   },
   {

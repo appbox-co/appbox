@@ -14,7 +14,8 @@ import {
 } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
 import { Link } from "@/i18n/routing"
-import { AppIcon } from "../ui/app-icon"
+import { kumoRoutes } from "../kumo-routes"
+import { ClosingBand } from "../site/closing-band"
 import { BoostScene } from "./boost-scene"
 import type {
   AppIcons,
@@ -150,15 +151,6 @@ function Tile({
   )
 }
 
-const FLOATERS = [
-  { name: "Plex", x: 4, y: 50, r: -12, d: 0 },
-  { name: "Nextcloud", x: 12, y: 200, r: 9, d: 1.2 },
-  { name: "Jellyfin", x: 5, y: 330, r: -6, d: 2.1 },
-  { name: "n8n", x: 86, y: 60, r: 8, d: 0.6 },
-  { name: "Immich", x: 92, y: 210, r: -10, d: 1.7 },
-  { name: "OpenClaw", x: 84, y: 320, r: 12, d: 2.6 }
-]
-
 export function SiteHomeView({
   icons,
   appCount,
@@ -207,7 +199,11 @@ export function SiteHomeView({
             storage.
           </p>
           <div className="flex flex-wrap gap-2">
-            <LinkButton href="/apps" variant="primary" icon={AppWindowIcon}>
+            <LinkButton
+              href={kumoRoutes.apps}
+              variant="primary"
+              icon={AppWindowIcon}
+            >
               Browse apps
             </LinkButton>
             <LinkButton href="#plans" variant="secondary">
@@ -249,7 +245,7 @@ export function SiteHomeView({
         first="Simple as a click."
         second="Zero configuration."
         text="Open-source apps are often complex to install. On Appbox you choose where the app runs, its address and a password, then click install. Appbox sets up the rest."
-        more={{ label: "Browse the App Store", href: "/apps" }}
+        more={{ label: "Browse the App Store", href: kumoRoutes.apps }}
         scene={<InstallScene icons={icons} />}
       />
       <FeatureRow
@@ -317,7 +313,7 @@ export function SiteHomeView({
             {categories.map((category) => (
               <Link
                 key={category.name}
-                href={`/apps?category=${encodeURIComponent(category.name)}`}
+                href={`${kumoRoutes.apps}?category=${encodeURIComponent(category.name)}`}
               >
                 <Badge variant="secondary">
                   {category.name}{" "}
@@ -354,58 +350,26 @@ export function SiteHomeView({
         />
       </section>
 
-      <section className="ks-cell ks-closing">
-        <div className="ks-band">
-          <div className="ks-floaters" aria-hidden="true">
-            {FLOATERS.map((floater) => (
-              <span
-                key={floater.name}
-                className="ks-float"
-                style={
-                  {
-                    "--x": `${floater.x}%`,
-                    "--y": `${floater.y}px`,
-                    "--r": `${floater.r}deg`,
-                    "--d": `${floater.d}s`
-                  } as React.CSSProperties
-                }
-              >
-                <AppIcon
-                  icon={icons[floater.name] ?? ""}
-                  name={floater.name}
-                  className="size-8 rounded-[7px] ring-0"
-                />
-              </span>
-            ))}
-          </div>
-          <h2 className="ks-band-h">Get your Appbox.</h2>
-          <p className="ks-band-p">
-            Pick a plan and install your first app.
-            {unmetered && " Traffic is unmetered,"}
-            {unmetered
-              ? " and the servers are ours."
-              : " The servers are ours."}
-          </p>
-          <div className="ks-band-ctas">
+      <ClosingBand
+        icons={icons}
+        heading="Get your Appbox."
+        text={`Pick a plan and install your first app.${
+          unmetered
+            ? " Traffic is unmetered, and the servers are ours."
+            : " The servers are ours."
+        }`}
+        actions={
+          <>
             <a className="ks-btn-white" href="#plans">
               See plans
             </a>
-            <Link className="ks-btn-clear" href="/apps">
+            <Link className="ks-btn-clear" href={kumoRoutes.apps}>
               Browse apps
             </Link>
-          </div>
-          <div className="ks-ticker" aria-hidden="true">
-            <div className="ks-ticker-in">
-              {[...ticker, ...ticker].map((item, index) => (
-                <span key={index}>
-                  <item.icon size={16} />
-                  {item.text}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        ticker={ticker}
+      />
     </>
   )
 }
