@@ -128,16 +128,15 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         : all.filter((a) => a.instance_id === scope.app.id)
   )
 
+  const appName = (id: number) =>
+    apps.get(id)?.display_name || COPY.unknownApp(id)
+
   /** What an assigned address serves, by name: its app, or its Appbox. */
   const targetName = (address: {
     cylo_id: number | null
     instance_id: number | null
   }) => {
-    if (address.instance_id !== null)
-      return (
-        apps.get(address.instance_id)?.display_name ||
-        COPY.unknownApp(address.instance_id)
-      )
+    if (address.instance_id !== null) return appName(address.instance_id)
     return address.cylo_id !== null
       ? (appboxNames.get(address.cylo_id) ?? `#${address.cylo_id}`)
       : ""
@@ -225,10 +224,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       { id: portsAddress.id, forward: request },
       {
         onSuccess: done(
-          COPY.portAdded(
-            ports,
-            targetName({ cylo_id: null, instance_id: request.instance_id })
-          ),
+          COPY.portAdded(ports, appName(request.instance_id)),
           () => {
             setDialogError(undefined)
             reset()

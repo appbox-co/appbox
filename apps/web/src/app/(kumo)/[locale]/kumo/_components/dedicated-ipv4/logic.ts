@@ -107,6 +107,11 @@ export interface ForwardForm {
   targetPort: string
 }
 
+/** Whether the form asks for a range: a last port other than the first. */
+export function isRange(form: Pick<ForwardForm, "portFrom" | "portTo">) {
+  return form.portTo !== "" && Number(form.portTo) !== Number(form.portFrom)
+}
+
 /**
  * The request the form makes, or null until it has a port and an app. A
  * range keeps its port numbers, so it sends no app port. The API checks the
@@ -117,7 +122,7 @@ export function forwardRequest(
 ): DedicatedIpv4ForwardRequest | null {
   if (form.portFrom === "" || form.appId === null) return null
   const from = Number(form.portFrom)
-  const range = form.portTo !== "" && Number(form.portTo) !== from
+  const range = isRange(form)
   const target =
     range || form.targetPort === "" ? from : Number(form.targetPort)
   return {

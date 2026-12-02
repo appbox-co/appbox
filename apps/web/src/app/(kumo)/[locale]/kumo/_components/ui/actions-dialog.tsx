@@ -74,14 +74,11 @@ export function ActionDialog({
     // Let native keyboard activation keep ownership for focused interactive controls.
     if (targetTag === "button" || targetTag === "a") return
 
-    const footer = footerRef.current
-    if (!footer) return
-    // Cancel is rendered first and the action last.
-    const footerButtons = Array.from(
-      footer.querySelectorAll<HTMLButtonElement>("button:not([disabled])")
-    )
-    const submitButton = footerButtons[footerButtons.length - 1]
-    if (!submitButton) return
+    // Cancel is rendered first and the action last. While the action is
+    // disabled, Enter does nothing rather than reach Cancel.
+    const submitButton = footerRef.current?.lastElementChild
+    if (!(submitButton instanceof HTMLButtonElement) || submitButton.disabled)
+      return
 
     event.preventDefault()
     submitButton.click()
