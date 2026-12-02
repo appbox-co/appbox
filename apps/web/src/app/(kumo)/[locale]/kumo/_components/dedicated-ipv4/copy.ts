@@ -121,7 +121,8 @@ export const COPY = {
     `Send a port or a range of ports on this address to one app on ${appbox}. Ports your apps already use on the address can't be forwarded.`,
   portsNone: "No custom ports yet.",
   portsNoApps: "This Appbox has no apps to send a port to.",
-  portsUsed: (count: number, max: number) => `${count} of ${max} used`,
+  portsUsed: (count: number, max: number) =>
+    `${count} of ${max} custom ports used`,
   portsFull: (max: number) =>
     `This address has ${max} custom ports, the most it can have. Remove one to add another.`,
   portColumn: "Port",
