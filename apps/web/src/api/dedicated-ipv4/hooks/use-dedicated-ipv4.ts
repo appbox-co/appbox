@@ -4,12 +4,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ApiError } from "@/api/client"
 import { queryKeys } from "@/constants/query-keys"
 import {
+  addDedicatedIpv4Forward,
   assignDedicatedIpv4,
   getMyDedicatedIpv4,
   makeDedicatedIpv4Primary,
+  removeDedicatedIpv4Forward,
   unassignDedicatedIpv4,
   type DedicatedIpv4Address,
-  type DedicatedIpv4Change
+  type DedicatedIpv4Change,
+  type DedicatedIpv4Forward,
+  type DedicatedIpv4ForwardRequest
 } from "../dedicated-ipv4"
 
 /** Every dedicated IPv4 address the signed-in customer owns. */
@@ -71,4 +75,27 @@ export function useUnassignDedicatedIpv4() {
   })
 }
 
-export type { DedicatedIpv4Address, DedicatedIpv4Change }
+export function useAddDedicatedIpv4Forward() {
+  const invalidate = useInvalidateDedicatedIpv4()
+  return useMutation({
+    mutationFn: (vars: { id: number; forward: DedicatedIpv4ForwardRequest }) =>
+      addDedicatedIpv4Forward(vars.id, vars.forward),
+    onSettled: invalidate
+  })
+}
+
+export function useRemoveDedicatedIpv4Forward() {
+  const invalidate = useInvalidateDedicatedIpv4()
+  return useMutation({
+    mutationFn: (vars: { id: number; forwardId: number }) =>
+      removeDedicatedIpv4Forward(vars.id, vars.forwardId),
+    onSettled: invalidate
+  })
+}
+
+export type {
+  DedicatedIpv4Address,
+  DedicatedIpv4Change,
+  DedicatedIpv4Forward,
+  DedicatedIpv4ForwardRequest
+}

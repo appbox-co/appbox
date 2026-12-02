@@ -10,9 +10,9 @@ import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
 import { AppIcon } from "../ui/app-icon"
 import { COPY } from "./copy"
-import { appKind, isPrimaryLocked } from "./logic"
+import { appKind, canForward, isPrimaryLocked } from "./logic"
 
-export type AddressAction = "assign" | "primary" | "unassign"
+export type AddressAction = "assign" | "ports" | "primary" | "unassign"
 
 /**
  * Where the table is shown, which decides its columns: every address the
@@ -173,6 +173,15 @@ export function AddressTable({
     )
     return (
       <>
+        {canForward(address) && (
+          <Button
+            size="sm"
+            disabled={busy}
+            onClick={() => onAction("ports", address)}
+          >
+            {COPY.customPorts(address.forwards?.length ?? 0)}
+          </Button>
+        )}
         {!address.is_primary && (
           <Button
             size="sm"
