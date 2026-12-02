@@ -87,6 +87,8 @@ export function CustomPortsDialog({
       error={error}
       cancelLabel={COPY.close}
       cancelDisabled={busy}
+      // Without the form, the first control is a port's Remove button.
+      cancelAutoFocus={full || appsHere.length === 0}
       onCancel={() => onOpenChange(false)}
       confirmLabel={COPY.addPort}
       confirmLoading={adding}
@@ -187,7 +189,9 @@ export function CustomPortsDialog({
                 <Table.Row>
                   <Table.Head>{COPY.portColumn}</Table.Head>
                   <Table.Head className="w-full">{COPY.appColumn}</Table.Head>
-                  <Table.Head>{COPY.appPortColumn}</Table.Head>
+                  <Table.Head className="whitespace-nowrap">
+                    {COPY.appPortColumn}
+                  </Table.Head>
                   <Table.Head>
                     <span className="sr-only">{COPY.actions}</span>
                   </Table.Head>

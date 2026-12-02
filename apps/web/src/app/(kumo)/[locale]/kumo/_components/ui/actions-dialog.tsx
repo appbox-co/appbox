@@ -19,6 +19,7 @@ export function ActionDialog({
   alert = false,
   cancelLabel,
   cancelDisabled,
+  cancelAutoFocus = false,
   onCancel,
   confirmLabel,
   confirmDisabled,
@@ -41,6 +42,11 @@ export function ActionDialog({
   alert?: boolean
   cancelLabel: string
   cancelDisabled?: boolean
+  /**
+   * Open with focus on Cancel. The dialog otherwise starts on its first
+   * control, which may be one that Enter or Space would act on.
+   */
+  cancelAutoFocus?: boolean
   onCancel: () => void
   confirmLabel: string
   confirmDisabled?: boolean
@@ -125,7 +131,11 @@ export function ActionDialog({
           )}
 
           <div ref={footerRef} className="flex justify-end gap-2">
-            <Button disabled={cancelDisabled} onClick={onCancel}>
+            <Button
+              autoFocus={cancelAutoFocus}
+              disabled={cancelDisabled}
+              onClick={onCancel}
+            >
               {cancelLabel}
             </Button>
             <Button
