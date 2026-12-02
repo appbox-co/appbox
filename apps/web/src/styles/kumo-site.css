@@ -1279,3 +1279,135 @@
     transition: none !important;
   }
 }
+
+/*
+ * Apps: the public catalogue and app pages, built from the App Store's own
+ * parts (search bar, shelves, charts, cards, panels) laid into the frame.
+ */
+.ks-apps-hero {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding: 64px 48px 24px;
+}
+.ks-apps-hero .ks-lead {
+  max-width: 56ch;
+}
+.ks-apps-search {
+  padding: 8px 48px 48px;
+}
+.ks-apps-sec {
+  padding: 40px 48px 48px;
+}
+.ks-app-top {
+  padding: 40px 48px 36px;
+}
+.ks-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-crumbs a:hover {
+  color: var(--text-color-kumo-default);
+}
+/* Name and trust row on the left, Install and what the app needs on the right */
+.ks-app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+.ks-app-get {
+  display: grid;
+  gap: 6px;
+  width: 340px;
+}
+.ks-tagline {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--color-kumo-line);
+}
+/* The screenshots get a cell of their own, on the dotted surface of the home page's scenes */
+.ks-app-gallery {
+  padding: 36px 0 28px;
+  background-color: var(--color-kumo-elevated);
+  background-image: radial-gradient(var(--ks-dot) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+.ks-feats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 24px;
+}
+@media (min-width: 640px) {
+  .ks-feats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ks-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+.ks-faq summary {
+  list-style: none;
+}
+.ks-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ks-faq[open] .ks-faq-caret {
+  rotate: 180deg;
+}
+/* The closing band's white button can also be a button, which opens the install dialog */
+button.ks-btn-white {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 960px) {
+  .ks-apps-hero {
+    padding: 48px 24px 16px;
+  }
+  .ks-apps-search {
+    padding: 8px 24px 40px;
+  }
+  .ks-apps-sec,
+  .ks-app-top {
+    padding: 32px 24px 40px;
+  }
+}
+@media (max-width: 640px) {
+  .ks-app-get {
+    width: 100%;
+  }
+  /* The trust row wraps on a phone, where separators would end lines */
+  .ks-sep {
+    display: none;
+  }
+  .ks-app-gallery {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .ks-apps-hero,
+  .ks-apps-search,
+  .ks-apps-sec,
+  .ks-app-top {
+    padding-inline: 16px;
+  }
+}

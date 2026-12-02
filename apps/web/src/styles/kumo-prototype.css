@@ -340,3 +340,84 @@
     animation: none;
   }
 }
+
+/*
+ * Screenshot gallery on the public app page: one large screenshot at a time,
+ * its neighbours peeking in at the sides and fading out at the edges. Sizes
+ * come from the gallery's own width (a container), so it fits any column.
+ */
+.kumo-gallery {
+  --gallery-side: 56px;
+  --gallery-w: min(900px, 100cqi - 2 * var(--gallery-side));
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  /* One column as wide as the gallery, not as wide as every slide together */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.kumo-gallery-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 4px calc((100cqi - var(--gallery-w)) / 2) 28px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--gallery-side),
+    #000 calc(100% - var(--gallery-side)),
+    transparent
+  );
+}
+.kumo-gallery-slide {
+  position: relative;
+  flex: 0 0 var(--gallery-w);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  scroll-snap-align: center;
+  cursor: pointer;
+  background: var(--color-kumo-tint);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    0 32px 64px -32px oklch(0% 0 0 / 0.35);
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.kumo-gallery-slide.kumo-gallery-current {
+  opacity: 1;
+  cursor: zoom-in;
+}
+/* The arrows sit on the current screenshot's edges, the expand button in its corner. */
+.kumo-gallery-prev,
+.kumo-gallery-next {
+  position: absolute;
+  top: calc(4px + var(--gallery-w) * 9 / 32);
+  translate: 0 -50%;
+}
+.kumo-gallery-prev {
+  inset-inline-start: calc((100cqi - var(--gallery-w)) / 2 - 18px);
+}
+.kumo-gallery-next {
+  inset-inline-end: calc((100cqi - var(--gallery-w)) / 2 - 18px);
+}
+.kumo-gallery-expand {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: calc((100cqi - var(--gallery-w)) / 2 + 12px);
+}
+@media (max-width: 640px) {
+  .kumo-gallery {
+    --gallery-side: 20px;
+  }
+  .kumo-gallery-track {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kumo-gallery-slide {
+    transition: none;
+  }
+}
