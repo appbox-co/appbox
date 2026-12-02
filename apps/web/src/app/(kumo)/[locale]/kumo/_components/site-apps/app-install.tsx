@@ -17,8 +17,6 @@ const COPY = {
   signIn: "Sign in to install"
 } as const
 
-/** Where the home page lists the plans. */
-
 /**
  * Install on the public app page. Signed in, it opens the App Store's app
  * page with the install form open. Signed out, a dialog offers sign-in, which

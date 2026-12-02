@@ -3,16 +3,15 @@
 import { useState } from "react"
 import { cn, Link as KumoLink, Slider } from "@cloudflare/kumo"
 import { SparkleIcon } from "@phosphor-icons/react"
-import { calcMultiplier, formatFixed } from "../install/logic"
-import { Panel } from "../ui/panel"
 import {
   BOOST_CAP,
   BOOST_MAX_SLOTS,
   BOOST_STEP,
-  gigabytes,
-  slotCount,
-  type BaseResources
-} from "./app-page"
+  calcMultiplier,
+  formatFixed
+} from "../install/logic"
+import { Panel } from "../ui/panel"
+import { gigabytes, slotCount, type BaseResources } from "./app-page"
 
 const COPY = {
   title: "Resources",

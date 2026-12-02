@@ -13,15 +13,7 @@ import type {
   MarketingBlock,
   MetaBlock
 } from "@/types/marketing-blocks"
-
-/**
- * Every plan boosts the same way today (the packages table): each boost slot
- * adds a tenth of the app's base memory and CPU, up to 8x. The public API
- * doesn't publish these, so they live here until it does.
- */
-export const BOOST_STEP = 0.1
-export const BOOST_CAP = 8
-export const BOOST_MAX_SLOTS = Math.ceil((BOOST_CAP - 1) / BOOST_STEP)
+import { apiDate } from "../ui/api-date"
 
 /** The resources a version starts with, before any boost. 0 means no limit. */
 export interface BaseResources {
@@ -32,9 +24,8 @@ export interface BaseResources {
 
 /** Newest first, so the first version is what's new. */
 export function newestFirst<T extends { created_at: string }>(versions: T[]) {
-  return [...versions].sort(
-    (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)
-  )
+  const time = (version: T) => apiDate(version.created_at).getTime() || 0
+  return [...versions].sort((a, b) => time(b) - time(a))
 }
 
 export function blocksOf(app: AppDetails): MarketingBlock[] {
