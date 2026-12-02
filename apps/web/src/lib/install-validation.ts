@@ -1,10 +1,28 @@
 import type { CustomField } from "@/api/apps/app-store"
+import type { ConditionalFieldMetadata } from "@/lib/dynamic-form"
 
-export interface InstallFieldIssue {
-  code: string
-  message: string
-  count?: number
-}
+type InstallFieldCode =
+  | "required"
+  | "minLength"
+  | "maxLength"
+  | "alphanumeric"
+  | "notOnlyAlpha"
+  | "lowercase"
+  | "uppercase"
+  | "number"
+  | "specialChar"
+  | "email"
+  | "date"
+
+/**
+ * What is wrong with a value, as a code the form turns into its own
+ * translated message (with `count`, the length limit, for minLength and
+ * maxLength). A field definition that cannot be read has no translation, so
+ * it comes with its text.
+ */
+export type InstallFieldIssue =
+  | { code: "configuration"; message: string }
+  | { code: InstallFieldCode; count?: number }
 
 export function validateInstallField(
   value: string,
@@ -17,54 +35,46 @@ export function validateInstallField(
       message: "Invalid installation field configuration."
     }
   const required = rules.includes("required")
-  if (value.trim() === "")
-    return required
-      ? { code: "required", message: "This field is required." }
-      : null
+  if (value.trim() === "") return required ? { code: "required" } : null
   const issue = (
-    code: string,
-    message: string,
+    code: InstallFieldCode,
     count?: number
-  ): InstallFieldIssue => ({ code, message, count })
+  ): InstallFieldIssue => ({
+    code,
+    count
+  })
   // Keep ordering aligned with API validation: length, type, then server regex.
   for (const rule of rules) {
     if (typeof rule !== "object") continue
     if (rule.minLength != null && value.length < rule.minLength)
-      return issue("minLength", "This value is too short.", rule.minLength)
+      return issue("minLength", rule.minLength)
     if (
       rule.maxLength != null &&
       rule.maxLength > 0 &&
       value.length > rule.maxLength
     )
-      return issue("maxLength", "This value is too long.", rule.maxLength)
+      return issue("maxLength", rule.maxLength)
   }
   for (const rule of rules) {
     switch (rule) {
       case "alphanumeric":
-        if (!/^[a-zA-Z0-9]+$/.test(value))
-          return issue("alphanumeric", "Only letters and numbers are allowed.")
+        if (!/^[a-zA-Z0-9]+$/.test(value)) return issue("alphanumeric")
         break
       case "notOnlyAlpha":
-        if (/^[a-zA-Z]+$/.test(value))
-          return issue("notOnlyAlpha", "Include a number or special character.")
+        if (/^[a-zA-Z]+$/.test(value)) return issue("notOnlyAlpha")
         break
       case "complexPassword":
-        if (!/[a-z]/.test(value))
-          return issue("lowercase", "Include a lowercase letter.")
-        if (!/[A-Z]/.test(value))
-          return issue("uppercase", "Include an uppercase letter.")
-        if (!/[0-9]/.test(value)) return issue("number", "Include a number.")
-        if (!/[^a-zA-Z0-9]/.test(value))
-          return issue("specialChar", "Include a special character.")
+        if (!/[a-z]/.test(value)) return issue("lowercase")
+        if (!/[A-Z]/.test(value)) return issue("uppercase")
+        if (!/[0-9]/.test(value)) return issue("number")
+        if (!/[^a-zA-Z0-9]/.test(value)) return issue("specialChar")
         break
       case "email":
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
-          return issue("email", "Enter a valid email address.")
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return issue("email")
         break
       case "date": {
         const parts = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(value)
-        if (!parts)
-          return issue("date", "Enter a valid date in YYYY-MM-DD format.")
+        if (!parts) return issue("date")
         const year = Number(parts[1]),
           month = Number(parts[2]),
           day = Number(parts[3])
@@ -90,7 +100,7 @@ export function validateInstallField(
           day < 1 ||
           day > days[month - 1]
         )
-          return issue("date", "Enter a valid date in YYYY-MM-DD format.")
+          return issue("date")
         break
       }
     }
@@ -105,6 +115,8 @@ type Condition = {
   value?: unknown
   values?: unknown[]
 }
+/** What the conditions read from a field: its own conditions and its default value. */
+type ConditionalField = ConditionalFieldMetadata & { defaultValue?: unknown }
 const configError = () =>
   new Error(
     "This app has an invalid installation field configuration. Please contact support."
@@ -120,7 +132,7 @@ const normalize = (value: unknown): string =>
 const scalar = (value: unknown) =>
   value == null || ["string", "number", "boolean"].includes(typeof value)
 
-function conditions(field: CustomField): Condition[] {
+function conditions(field: ConditionalFieldMetadata): Condition[] {
   const metadata = field as unknown as Record<string, unknown>
   const legacy = metadata.condition
   const raw =
@@ -171,18 +183,20 @@ function conditions(field: CustomField): Condition[] {
   return list
 }
 
-export function getInstallFieldActivity(
-  fields: Record<string, CustomField>,
+/**
+ * Evaluates each field once, when it is first read. A field whose conditions
+ * are malformed, read a field that is not there or read themselves throws the
+ * configuration error, and so does every field that reads it.
+ */
+function createFieldActivity(
+  fields: Record<string, ConditionalField>,
   values: Record<string, unknown>
-): Record<string, boolean> {
+) {
   const active: Record<string, boolean> = {}
   const visiting = new Set<string>()
-  const visit = (name: string): boolean => {
-    if (Object.hasOwn(active, name)) return active[name]
-    if (!Object.hasOwn(fields, name) || visiting.has(name)) throw configError()
-    visiting.add(name)
+  const conditionsMet = (metadata: ConditionalFieldMetadata): boolean => {
     let visible = true
-    for (const condition of conditions(fields[name])) {
+    for (const condition of conditions(metadata)) {
       const sourceActive = visit(condition.field)
       const raw =
         values[condition.field] ?? fields[condition.field].defaultValue ?? ""
@@ -220,23 +234,95 @@ export function getInstallFieldActivity(
       }
       visible = visible && sourceActive && matches
     }
-    visiting.delete(name)
-    return (active[name] = visible)
+    return visible
   }
-  for (const name of Object.keys(fields)) visit(name)
-  return active
+  const visit = (name: string): boolean => {
+    if (Object.hasOwn(active, name)) return active[name]
+    if (!Object.hasOwn(fields, name) || visiting.has(name)) throw configError()
+    visiting.add(name)
+    try {
+      return (active[name] = conditionsMet(fields[name]))
+    } finally {
+      visiting.delete(name)
+    }
+  }
+  return { visit, conditionsMet }
 }
 
-export function clearInactiveInstallValues(
-  fields: Record<string, CustomField>,
-  values: Record<string, string>
+/** Which install fields are active. Throws if any field's conditions are invalid. */
+export function getInstallFieldActivity(
+  fields: Record<string, ConditionalField>,
+  values: Record<string, unknown>
+): Record<string, boolean> {
+  const { visit } = createFieldActivity(fields, values)
+  return Object.fromEntries(
+    Object.keys(fields).map((name) => [name, visit(name)])
+  )
+}
+
+function holds(evaluate: () => boolean) {
+  try {
+    return evaluate()
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The same rules for an installed app's own screens (its values, buttons and
+ * tables), where one invalid condition should not hide everything: a field
+ * the install check would refuse is inactive, with every field that reads it.
+ */
+export function getFieldActivity(
+  fields: Record<string, ConditionalField>,
+  values: Record<string, unknown>
+): Record<string, boolean> {
+  const { visit } = createFieldActivity(fields, values)
+  return Object.fromEntries(
+    Object.keys(fields).map((name) => [name, holds(() => visit(name))])
+  )
+}
+
+/** Whether something other than a field, such as an app's button, shows by its conditions on the fields. */
+export function fieldConditionsMet(
+  metadata: ConditionalFieldMetadata,
+  fields: Record<string, ConditionalField>,
+  values: Record<string, unknown>
+): boolean {
+  return holds(() =>
+    createFieldActivity(fields, values).conditionsMet(metadata)
+  )
+}
+
+function clearInactiveValues(
+  fields: Record<string, ConditionalField>,
+  values: Record<string, string>,
+  active: Record<string, boolean>
 ) {
-  const active = getInstallFieldActivity(fields, values)
   const next = { ...values }
   for (const [name, field] of Object.entries(fields)) {
     if (field.clearWhenHidden && !active[name]) next[name] = ""
   }
   return next
+}
+
+export function clearInactiveInstallValues(
+  fields: Record<string, ConditionalField>,
+  values: Record<string, string>
+) {
+  return clearInactiveValues(
+    fields,
+    values,
+    getInstallFieldActivity(fields, values)
+  )
+}
+
+/** Empties fields marked clearWhenHidden that are inactive, by the rules of `getFieldActivity`. */
+export function clearInactiveFieldValues(
+  fields: Record<string, ConditionalField>,
+  values: Record<string, string>
+) {
+  return clearInactiveValues(fields, values, getFieldActivity(fields, values))
 }
 
 export function validInstallSubdomain(value: string): boolean {

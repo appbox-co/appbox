@@ -102,9 +102,16 @@ export function useSceneScript(
 }
 
 /**
+ * The largest a scene is drawn, as a share of the dashboard's real size: just
+ * under it, so the scenes read as pictures of the product beside the page copy
+ * (chosen on 24 Nov 2026, between 0.75 and full size).
+ */
+const SCENE_SCALE = 0.975
+
+/**
  * A fixed-size illustration, drawn at `width` × `height` and scaled to the
- * width of its cell (up to 1.3×). It is a picture of the dashboard, so it is
- * hidden from assistive technology and can't be focused or clicked.
+ * width of its cell, at most `SCENE_SCALE`. It is a picture of the dashboard,
+ * so it is hidden from assistive technology and can't be focused or clicked.
  */
 export function Stage({
   width,
@@ -125,7 +132,7 @@ export function Stage({
     const fit = () =>
       stage.style.setProperty(
         "--s",
-        Math.min(1.3, stage.clientWidth / width).toFixed(4)
+        Math.min(SCENE_SCALE, stage.clientWidth / width).toFixed(4)
       )
     fit()
     const observer = new ResizeObserver(fit)
@@ -137,7 +144,12 @@ export function Stage({
     <div
       ref={stageRef}
       className="ks-stage"
-      style={{ "--w": width, "--ar": `${width} / ${height}` } as CSSProperties}
+      style={
+        {
+          "--ar": `${width} / ${height}`,
+          maxWidth: width * SCENE_SCALE
+        } as CSSProperties
+      }
     >
       <div
         ref={sceneRef}

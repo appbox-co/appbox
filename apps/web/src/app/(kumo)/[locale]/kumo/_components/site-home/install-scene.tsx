@@ -10,10 +10,10 @@ import {
   XIcon
 } from "@phosphor-icons/react"
 import type { CustomField } from "@/api/apps/app-store"
-import { AppIcon } from "../app-icon"
-import { withRequiredMark } from "../install/field-parts"
 import { CustomFields } from "../installed/custom-fields"
-import { InstanceStatusBadge } from "../instance-controls"
+import { AppIcon } from "../ui/app-icon"
+import { withRequiredMark } from "../ui/field-parts"
+import { AppPageHeader } from "./app-page-header"
 import { sampleDomain, type AppIcons } from "./catalogue"
 import { Stage, useSceneScript } from "./scene"
 
@@ -121,7 +121,7 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
     <Stage width={580} height={520} sceneRef={sceneRef}>
       <div
         className="ks-abs ks-pagecard"
-        style={{ left: 100, top: 96, width: 560 }}
+        style={{ left: 10, top: 96, width: 560 }}
       >
         {view === "store" ? (
           <div className="grid gap-4">
@@ -129,7 +129,6 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
               <AppIcon
                 icon={icons[APP] ?? ""}
                 name={APP}
-                size={52}
                 className="ks-appicon"
               />
               <div className="grid gap-1">
@@ -159,30 +158,11 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
           </div>
         ) : (
           <div className="ks-in grid gap-4">
-            <div className="flex items-center gap-4">
-              <AppIcon
-                icon={icons[APP] ?? ""}
-                name={APP}
-                size={52}
-                className="ks-appicon"
-              />
-              <div className="grid min-w-0 gap-1.5">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <h1 className="min-w-0 text-2xl font-semibold">{APP}</h1>
-                  <InstanceStatusBadge
-                    status={online ? "online" : "installing"}
-                  />
-                </div>
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-kumo-subtle">
-                  <span className="font-mono text-[0.9em]">{DOMAIN}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    on{" "}
-                    <span className="font-medium text-kumo-default">ada</span>
-                  </span>
-                </p>
-              </div>
-            </div>
+            <AppPageHeader
+              name={APP}
+              icon={icons[APP] ?? ""}
+              status={online ? "online" : "installing"}
+            />
             {online ? (
               <div className="ks-in">
                 <CustomFields
@@ -204,7 +184,7 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
 
       <div
         className={cn("ks-abs ks-dialog-pos", !dialog && "ks-closed")}
-        style={{ left: 24, top: 24, width: 420 }}
+        style={{ left: 34, top: 24, width: 512 }}
       >
         <div className="ks-lift overflow-hidden rounded-xl bg-kumo-base text-kumo-default">
           <header className="relative grid gap-1.5 border-b border-kumo-line py-5 ps-6 pe-16">
@@ -220,24 +200,25 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
             />
           </header>
           <div className="grid gap-5 px-6 py-5">
-            <div className={cn(focus === "appbox" && "ks-focus")}>
-              <Select
-                label={t("app.selectCylo")}
-                className="w-full"
-                placeholder={t("app.selectCylo")}
-                value={appbox ? "ada" : null}
-                renderValue={() => (
-                  <span className="flex items-baseline gap-1.5">
-                    <span>ada</span>
-                    <span className="text-kumo-subtle tabular-nums">
-                      ({t("install.cyloSelector.slotsFree", { count: 5 })})
-                    </span>
+            <Select
+              label={t("app.selectCylo")}
+              className={cn(
+                "w-full",
+                focus === "appbox" && "ring-kumo-focus/50"
+              )}
+              placeholder={t("app.selectCylo")}
+              value={appbox ? "ada" : null}
+              renderValue={() => (
+                <span className="flex items-baseline gap-1.5">
+                  <span>ada</span>
+                  <span className="text-kumo-subtle tabular-nums">
+                    ({t("install.cyloSelector.slotsFree", { count: 5 })})
                   </span>
-                )}
-              >
-                <Select.Option value="ada">ada</Select.Option>
-              </Select>
-            </div>
+                </span>
+              )}
+            >
+              <Select.Option value="ada">ada</Select.Option>
+            </Select>
             <InputGroup
               label={withRequiredMark(t("install.domain.subdomain"), true)}
             >
@@ -249,23 +230,26 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
               />
               <InputGroup.Suffix>.ada.appboxes.co</InputGroup.Suffix>
             </InputGroup>
-            <div className={cn(focus === "password" && "ks-focus")}>
-              <InputGroup label={withRequiredMark(PASSWORD_LABEL, true)}>
-                <InputGroup.Input
-                  aria-label={PASSWORD_LABEL}
-                  value={"•".repeat(password)}
-                  readOnly
-                  autoComplete="off"
+            <InputGroup
+              label={withRequiredMark(PASSWORD_LABEL, true)}
+              className={cn(
+                focus === "password" && "ring-[1.5px] ring-kumo-focus/50"
+              )}
+            >
+              <InputGroup.Input
+                aria-label={PASSWORD_LABEL}
+                value={"•".repeat(password)}
+                readOnly
+                autoComplete="off"
+              />
+              <InputGroup.Addon align="end" className="pr-1">
+                <InputGroup.Button
+                  shape="square"
+                  icon={EyeIcon}
+                  aria-label="Show password"
                 />
-                <InputGroup.Addon align="end" className="pr-1">
-                  <InputGroup.Button
-                    shape="square"
-                    icon={EyeIcon}
-                    aria-label="Show password"
-                  />
-                </InputGroup.Addon>
-              </InputGroup>
-            </div>
+              </InputGroup.Addon>
+            </InputGroup>
           </div>
           <footer className="flex justify-end gap-2 border-t border-kumo-line px-6 py-4">
             <Button variant="secondary">{t("install.dialog.cancel")}</Button>
