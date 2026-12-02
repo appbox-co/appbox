@@ -19,6 +19,7 @@ export function ActionDialog({
   alert = false,
   cancelLabel,
   cancelDisabled,
+  cancelAutoFocus = false,
   onCancel,
   confirmLabel,
   confirmDisabled,
@@ -41,6 +42,11 @@ export function ActionDialog({
   alert?: boolean
   cancelLabel: string
   cancelDisabled?: boolean
+  /**
+   * Open with focus on Cancel. The dialog otherwise starts on its first
+   * control, which may be one that Enter or Space would act on.
+   */
+  cancelAutoFocus?: boolean
   onCancel: () => void
   confirmLabel: string
   confirmDisabled?: boolean
@@ -74,14 +80,11 @@ export function ActionDialog({
     // Let native keyboard activation keep ownership for focused interactive controls.
     if (targetTag === "button" || targetTag === "a") return
 
-    const footer = footerRef.current
-    if (!footer) return
-    // Cancel is rendered first and the action last.
-    const footerButtons = Array.from(
-      footer.querySelectorAll<HTMLButtonElement>("button:not([disabled])")
-    )
-    const submitButton = footerButtons[footerButtons.length - 1]
-    if (!submitButton) return
+    // Cancel is rendered first and the action last. While the action is
+    // disabled, Enter does nothing rather than reach Cancel.
+    const submitButton = footerRef.current?.lastElementChild
+    if (!(submitButton instanceof HTMLButtonElement) || submitButton.disabled)
+      return
 
     event.preventDefault()
     submitButton.click()
@@ -128,7 +131,11 @@ export function ActionDialog({
           )}
 
           <div ref={footerRef} className="flex justify-end gap-2">
-            <Button disabled={cancelDisabled} onClick={onCancel}>
+            <Button
+              autoFocus={cancelAutoFocus}
+              disabled={cancelDisabled}
+              onClick={onCancel}
+            >
               {cancelLabel}
             </Button>
             <Button

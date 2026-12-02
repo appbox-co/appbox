@@ -12,12 +12,15 @@ import { toast } from "sonner"
 import { ApiError } from "@/api/client"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import {
+  useAddDedicatedIpv4Forward,
   useAssignDedicatedIpv4,
   useMakeDedicatedIpv4Primary,
   useMyDedicatedIpv4,
+  useRemoveDedicatedIpv4Forward,
   useUnassignDedicatedIpv4,
   type DedicatedIpv4Address,
-  type DedicatedIpv4Change
+  type DedicatedIpv4Forward,
+  type DedicatedIpv4ForwardRequest
 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
@@ -28,7 +31,8 @@ import { LinesSkeleton } from "../ui/skeletons"
 import { AddressTable, type AddressAction } from "./address-table"
 import { AssignDialog, type AssignRequest } from "./assign-dialog"
 import { COPY } from "./copy"
-import { appKind, primaryOf, sortAddresses } from "./logic"
+import { CustomPortsDialog } from "./custom-ports-dialog"
+import { appKind, forwardPorts, primaryOf, sortAddresses } from "./logic"
 
 /** Billing lists the addons a customer can order, per service, here. */
 const ORDER_URL = `${BILLING_BASE_URL}/cart.php?gid=addons`
@@ -81,10 +85,14 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const assignMutation = useAssignDedicatedIpv4()
   const primaryMutation = useMakeDedicatedIpv4Primary()
   const unassignMutation = useUnassignDedicatedIpv4()
+  const addPortMutation = useAddDedicatedIpv4Forward()
+  const removePortMutation = useRemoveDedicatedIpv4Forward()
   const busy =
     assignMutation.isPending ||
     primaryMutation.isPending ||
-    unassignMutation.isPending
+    unassignMutation.isPending ||
+    addPortMutation.isPending ||
+    removePortMutation.isPending
 
   // A dialog's subject outlives `open`, so its text holds while it closes.
   const [action, setAction] = useState<{
@@ -96,6 +104,10 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const [assignOpen, setAssignOpen] = useState(false)
   // A new key mounts the assign dialog afresh, so each opening starts empty.
   const [assignKey, setAssignKey] = useState(0)
+  // The custom ports dialog follows the address by id, so its list updates.
+  const [portsId, setPortsId] = useState<number>()
+  const [portsOpen, setPortsOpen] = useState(false)
+  const [portsKey, setPortsKey] = useState(0)
   const [dialogError, setDialogError] = useState<string>()
 
   const all = useMemo(() => addresses ?? [], [addresses])
@@ -116,16 +128,15 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         : all.filter((a) => a.instance_id === scope.app.id)
   )
 
+  const appName = (id: number) =>
+    apps.get(id)?.display_name || COPY.unknownApp(id)
+
   /** What an assigned address serves, by name: its app, or its Appbox. */
   const targetName = (address: {
     cylo_id: number | null
     instance_id: number | null
   }) => {
-    if (address.instance_id !== null)
-      return (
-        apps.get(address.instance_id)?.display_name ||
-        COPY.unknownApp(address.instance_id)
-      )
+    if (address.instance_id !== null) return appName(address.instance_id)
     return address.cylo_id !== null
       ? (appboxNames.get(address.cylo_id) ?? `#${address.cylo_id}`)
       : ""
@@ -143,6 +154,13 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       openAssign(address)
       return
     }
+    if (kind === "ports") {
+      setPortsId(address.id)
+      setPortsKey((key) => key + 1)
+      setDialogError(undefined)
+      setPortsOpen(true)
+      return
+    }
     setAction({ kind, address })
     setDialogError(undefined)
     setActionOpen(true)
@@ -150,7 +168,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
 
   const done =
     (message: string, close: () => void, description?: string) =>
-    (result: DedicatedIpv4Change) => {
+    (result: { applied?: boolean }) => {
       const later = result?.applied === false ? COPY.appliedLater : undefined
       const detail = description ?? later
       toast.success(message, detail ? { description: detail } : {})
@@ -195,6 +213,39 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         onError: failed
       })
     }
+  }
+
+  const portsAddress = all.find((a) => a.id === portsId)
+
+  const addPort = (request: DedicatedIpv4ForwardRequest, reset: () => void) => {
+    if (!portsAddress) return
+    const ports = forwardPorts(request)
+    addPortMutation.mutate(
+      { id: portsAddress.id, forward: request },
+      {
+        onSuccess: done(
+          COPY.portAdded(ports, appName(request.instance_id)),
+          () => {
+            setDialogError(undefined)
+            reset()
+          }
+        ),
+        onError: failed
+      }
+    )
+  }
+
+  const removePort = (forward: DedicatedIpv4Forward) => {
+    if (!portsAddress) return
+    removePortMutation.mutate(
+      { id: portsAddress.id, forwardId: forward.id },
+      {
+        onSuccess: done(COPY.portRemoved(forwardPorts(forward)), () =>
+          setDialogError(undefined)
+        ),
+        onError: failed
+      }
+    )
   }
 
   /* ---- Closed for this account ---- */
@@ -345,6 +396,20 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         pending={assignMutation.isPending}
         error={assignOpen ? dialogError : undefined}
         onAssign={assign}
+      />
+
+      <CustomPortsDialog
+        key={portsKey}
+        open={portsOpen}
+        onOpenChange={setPortsOpen}
+        address={portsAddress}
+        appboxName={portsAddress ? targetName(portsAddress) : ""}
+        apps={installed ?? []}
+        adding={addPortMutation.isPending}
+        removing={removePortMutation.isPending}
+        error={portsOpen ? dialogError : undefined}
+        onAdd={addPort}
+        onRemove={removePort}
       />
 
       <ActionDialog

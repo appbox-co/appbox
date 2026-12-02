@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "@/api/client"
+import { apiDelete, apiGet, apiPost } from "@/api/client"
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                      */
@@ -27,6 +27,32 @@ export interface DedicatedIpv4Address {
    */
   removal_pending: boolean
   assigned_at: string | null
+  /**
+   * Custom ports on an address shared by an Appbox. Left out by an API from
+   * before custom ports.
+   */
+  forwards?: DedicatedIpv4Forward[]
+}
+
+/** A port or range of a managed address, forwarded to one app on its Appbox. */
+export interface DedicatedIpv4Forward {
+  id: number
+  protocol: "tcp" | "udp"
+  port_from: number
+  /** The same as `port_from` for a single port. */
+  port_to: number
+  instance_id: number
+  /** The app's port for a single port. A range keeps its port numbers. */
+  target_port: number
+}
+
+/** A new forward. Leave `port_to` out for one port, `target_port` for the same port. */
+export interface DedicatedIpv4ForwardRequest {
+  protocol: "tcp" | "udp"
+  port_from: number
+  port_to?: number
+  instance_id: number
+  target_port?: number
 }
 
 /**
@@ -76,4 +102,19 @@ export async function unassignDedicatedIpv4(
   id: number
 ): Promise<DedicatedIpv4Change> {
   return apiPost<DedicatedIpv4Change>(`dedicated-ipv4/mine/${id}/unassign`)
+}
+
+/** Forwards a port or range of a managed address to one app on its Appbox. */
+export async function addDedicatedIpv4Forward(
+  id: number,
+  forward: DedicatedIpv4ForwardRequest
+): Promise<DedicatedIpv4Forward & { applied?: boolean }> {
+  return apiPost(`dedicated-ipv4/mine/${id}/forwards`, forward)
+}
+
+export async function removeDedicatedIpv4Forward(
+  id: number,
+  forwardId: number
+): Promise<DedicatedIpv4Forward & { applied?: boolean }> {
+  return apiDelete(`dedicated-ipv4/mine/${id}/forwards/${forwardId}`)
 }
