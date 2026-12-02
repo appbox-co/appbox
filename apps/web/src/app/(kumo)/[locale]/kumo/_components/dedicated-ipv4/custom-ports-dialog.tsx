@@ -93,73 +93,6 @@ export function CustomPortsDialog({
       confirmDisabled={busy || full || !request}
       onConfirm={() => request && onAdd(request, () => setForm(EMPTY_FORM))}
     >
-      {forwards.length === 0 ? (
-        <p className="text-kumo-subtle">{COPY.portsNone}</p>
-      ) : (
-        <div className="grid gap-1.5">
-          <span className="text-kumo-subtle">
-            {COPY.portsUsed(forwards.length, MAX_FORWARDS)}
-          </span>
-          <div className="max-h-64 overflow-auto rounded-lg ring ring-kumo-hairline">
-            <Table>
-              <Table.Header>
-                <Table.Row>
-                  <Table.Head>{COPY.portColumn}</Table.Head>
-                  <Table.Head className="w-full">{COPY.appColumn}</Table.Head>
-                  <Table.Head>{COPY.appPortColumn}</Table.Head>
-                  <Table.Head>
-                    <span className="sr-only">{COPY.actions}</span>
-                  </Table.Head>
-                </Table.Row>
-              </Table.Header>
-              <Table.Body>
-                {forwards.map((forward) => {
-                  const ports = forwardPorts(forward)
-                  const app = apps.find((a) => a.id === forward.instance_id)
-                  const name =
-                    app?.display_name || COPY.unknownApp(forward.instance_id)
-                  return (
-                    <Table.Row key={forward.id}>
-                      <Table.Cell className="font-mono text-[0.9em] whitespace-nowrap">
-                        {ports}
-                      </Table.Cell>
-                      <Table.Cell className="max-w-0 min-w-40">
-                        <span className="flex min-w-0 items-center gap-2">
-                          <AppIcon icon={app?.icon_image ?? ""} name={name} />
-                          <span className="truncate">{name}</span>
-                        </span>
-                      </Table.Cell>
-                      <Table.Cell className="whitespace-nowrap">
-                        {forward.port_to === forward.port_from ? (
-                          <span className="font-mono text-[0.9em]">
-                            {forward.target_port}
-                          </span>
-                        ) : (
-                          <span className="text-kumo-subtle">
-                            {COPY.samePorts}
-                          </span>
-                        )}
-                      </Table.Cell>
-                      <Table.Cell>
-                        <Button
-                          size="sm"
-                          shape="square"
-                          variant="ghost"
-                          aria-label={COPY.removePort(ports)}
-                          icon={TrashIcon}
-                          disabled={busy}
-                          onClick={() => onRemove(forward)}
-                        />
-                      </Table.Cell>
-                    </Table.Row>
-                  )
-                })}
-              </Table.Body>
-            </Table>
-          </div>
-        </div>
-      )}
-
       {full ? (
         <Banner
           size="sm"
@@ -173,7 +106,7 @@ export function CustomPortsDialog({
           <legend className="mb-3 text-base font-medium">
             {COPY.addPortTitle}
           </legend>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid items-start gap-3 sm:grid-cols-3">
             <Select
               label={COPY.protocolLabel}
               className="w-full"
@@ -204,7 +137,7 @@ export function CustomPortsDialog({
               onChange={(event) => set({ portTo: event.target.value })}
             />
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid items-start gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
               <Select
                 label={COPY.appLabel}
@@ -239,6 +172,73 @@ export function CustomPortsDialog({
             />
           </div>
         </fieldset>
+      )}
+
+      {forwards.length === 0 ? (
+        <p className="text-kumo-subtle">{COPY.portsNone}</p>
+      ) : (
+        <div className="grid gap-1.5">
+          <span className="text-kumo-subtle">
+            {COPY.portsUsed(forwards.length, MAX_FORWARDS)}
+          </span>
+          <div className="max-h-64 overflow-auto rounded-lg ring ring-kumo-hairline">
+            <Table>
+              <Table.Header>
+                <Table.Row>
+                  <Table.Head>{COPY.portColumn}</Table.Head>
+                  <Table.Head className="w-full">{COPY.appColumn}</Table.Head>
+                  <Table.Head>{COPY.appPortColumn}</Table.Head>
+                  <Table.Head>
+                    <span className="sr-only">{COPY.actions}</span>
+                  </Table.Head>
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
+                {forwards.map((forward) => {
+                  const ports = forwardPorts(forward)
+                  const app = apps.find((a) => a.id === forward.instance_id)
+                  const name =
+                    app?.display_name || COPY.unknownApp(forward.instance_id)
+                  return (
+                    <Table.Row key={forward.id}>
+                      <Table.Cell className="font-mono text-[0.9em] whitespace-nowrap">
+                        {ports}
+                      </Table.Cell>
+                      <Table.Cell className="max-w-0 min-w-24">
+                        <span className="flex min-w-0 items-center gap-2">
+                          <AppIcon icon={app?.icon_image ?? ""} name={name} />
+                          <span className="truncate">{name}</span>
+                        </span>
+                      </Table.Cell>
+                      <Table.Cell className="whitespace-nowrap">
+                        {forward.port_to === forward.port_from ? (
+                          <span className="font-mono text-[0.9em]">
+                            {forward.target_port}
+                          </span>
+                        ) : (
+                          <span className="text-kumo-subtle">
+                            {COPY.samePorts}
+                          </span>
+                        )}
+                      </Table.Cell>
+                      <Table.Cell>
+                        <Button
+                          size="sm"
+                          shape="square"
+                          variant="ghost"
+                          aria-label={COPY.removePort(ports)}
+                          icon={TrashIcon}
+                          disabled={busy}
+                          onClick={() => onRemove(forward)}
+                        />
+                      </Table.Cell>
+                    </Table.Row>
+                  )
+                })}
+              </Table.Body>
+            </Table>
+          </div>
+        </div>
       )}
     </ActionDialog>
   )
