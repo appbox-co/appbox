@@ -24,6 +24,16 @@ function getLookupCandidates(appName: string): string[] {
   return [...new Set(candidates.filter(Boolean))]
 }
 
+/** A failed lookup, with the API's status, so a 404 can be told from an outage. */
+export class AppDetailsError extends Error {
+  status?: number
+
+  constructor(message: string, status?: number) {
+    super(message)
+    this.status = status
+  }
+}
+
 export async function getAppDetails(appName: string): Promise<AppDetails> {
   const candidates = getLookupCandidates(appName)
   let lastResponse: {
@@ -57,12 +67,13 @@ export async function getAppDetails(appName: string): Promise<AppDetails> {
   }
 
   if (lastResponse) {
-    throw new Error(
-      `Failed to fetch app details for ${appName}: ${lastResponse.status} ${lastResponse.statusText} - ${lastResponse.body} (${lastResponse.url})`
+    throw new AppDetailsError(
+      `Failed to fetch app details for ${appName}: ${lastResponse.status} ${lastResponse.statusText} - ${lastResponse.body} (${lastResponse.url})`,
+      lastResponse.status
     )
   }
 
-  throw new Error(
+  throw new AppDetailsError(
     `Failed to fetch app details for ${appName}: missing app name`
   )
 }

@@ -8,6 +8,7 @@ export const kumoRoutes = {
   /** The public catalogue, and one app's public page, named as on the current site. */
   apps: "/kumo/apps",
   app: (name: string) => `/kumo/apps/${encodeURIComponent(name)}`,
+  plans: "/kumo#plans",
   installedApps: "/kumo/installedapps",
   installedApp: (id: number | string) => `/kumo/installedapps/${id}`,
   appboxes: "/kumo/appboxes",

@@ -1,6 +1,5 @@
 "use client"
 
-import { createContext, useContext } from "react"
 import Image from "next/image"
 import {
   Badge,
@@ -16,7 +15,7 @@ import { kumoRoutes } from "../kumo-routes"
 import { APP_ICON_BASE_URL } from "../shared"
 import { AppIcon } from "../ui/app-icon"
 import { HIDDEN_CATEGORY_ID } from "./app-categories"
-import { screenshotUrl } from "./app-screenshots"
+import { screenshotUrl } from "./screenshot-data"
 
 const COPY = {
   slotCount: (count: number) => `${count} app slot${count === 1 ? "" : "s"}`,
@@ -59,13 +58,9 @@ export type CardApp = Pick<
   upvotes?: number
   /** Upvotes minus downvotes, where only that is known (the public feed). */
   score?: number
+  /** Where the card leads, when not the App Store's app page. */
+  href?: string
 }
-
-/** Where a card's link leads: the App Store's app page unless a page says otherwise. */
-const AppHrefContext = createContext<(app: CardApp) => string>((app) =>
-  kumoRoutes.appStoreApp(app.id)
-)
-export const AppHrefProvider = AppHrefContext.Provider
 
 export const appGridClass =
   "grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
@@ -78,10 +73,9 @@ export function visibleCategories(app: Pick<CardApp, "categories">) {
 
 /** Stretched over its positioned card, so the whole card opens the app. */
 export function AppLink({ app }: { app: CardApp }) {
-  const hrefFor = useContext(AppHrefContext)
   return (
     <Link
-      href={hrefFor(app)}
+      href={app.href ?? kumoRoutes.appStoreApp(app.id)}
       className="text-kumo-default no-underline outline-none after:absolute after:inset-0"
     >
       {app.display_name}

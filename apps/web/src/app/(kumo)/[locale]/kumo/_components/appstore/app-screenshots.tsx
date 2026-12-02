@@ -12,8 +12,6 @@ import {
 import type { ScreenshotImage } from "@/types/marketing-blocks"
 import { screenshotUrl } from "./screenshot-data"
 
-export { extractScreenshots, screenshotUrl } from "./screenshot-data"
-
 const COPY = {
   heading: "Screenshots",
   screenshot: "Screenshot",

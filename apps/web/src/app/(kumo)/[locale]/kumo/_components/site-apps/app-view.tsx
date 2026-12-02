@@ -1,14 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { useLocale } from "next-intl"
-import {
-  Badge,
-  Button,
-  Link as KumoLink,
-  Pagination,
-  Table
-} from "@cloudflare/kumo"
+import { Badge, Button, Link as KumoLink, Table } from "@cloudflare/kumo"
 import {
   BookOpenIcon,
   CaretDownIcon,
@@ -58,11 +51,13 @@ import { ShelfCard } from "../appstore/app-store-cards"
 import { Section } from "../appstore/app-store-discover"
 import { Markdown } from "../appstore/markdown"
 import { extractScreenshots } from "../appstore/screenshot-data"
+import { VersionsTable } from "../appstore/versions-table"
 import { kumoRoutes } from "../kumo-routes"
 import { ClosingBand } from "../site/closing-band"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
+import { useDayFormat } from "../ui/short-date"
 import { InstallButton } from "./app-install"
 import {
   aboutParagraphs,
@@ -80,8 +75,7 @@ import {
   type SettingRow
 } from "./app-page"
 import { ResourcesPanel } from "./app-resources"
-import type { AlternativeLink, CatalogueApp } from "./catalogue-data"
-import { SiteAppLinks } from "./site-app-links"
+import type { AlternativeLink, ListedApp } from "./catalogue-data"
 
 const COPY = {
   apps: "Apps",
@@ -99,11 +93,6 @@ const COPY = {
   version: "Version",
   appSlots: "App slots",
   memory: "Memory",
-  cpus: "CPUs",
-  released: "Released",
-  notes: "Notes",
-  unlimited: "Unlimited",
-  default: "Default",
   compareMore: "Compare more:",
   alternatives: (name: string) => `${name} alternatives`,
   faq: "Frequently asked questions",
@@ -131,9 +120,7 @@ const COPY = {
   seePlans: "See plans"
 } as const
 
-const VERSIONS_PER_PAGE = 5
 const FEATURES_SHOWN = 6
-const PLANS = "/kumo#plans"
 
 /** The feature icons the marketing data names, in Phosphor. */
 const FEATURE_ICONS: Record<string, Icon> = {
@@ -169,20 +156,6 @@ const FEATURE_ICONS: Record<string, Icon> = {
   zap: LightningIcon
 }
 
-function useDate() {
-  const locale = useLocale()
-  return (value: string) => {
-    const date = new Date(value)
-    if (Number.isNaN(date.getTime())) return "—"
-    return date.toLocaleDateString(locale, {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      timeZone: "UTC"
-    })
-  }
-}
-
 function host(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, "")
@@ -191,7 +164,10 @@ function host(url: string) {
   }
 }
 
-/** Shows more of a list or text when asked. */
+/**
+ * Shows more of a list or text when asked. The rest is in the page from the
+ * start, only hidden, so search engines read it too.
+ */
 function Fold({
   label,
   more,
@@ -205,9 +181,8 @@ function Fold({
   return (
     <>
       {children}
-      {open ? (
-        more
-      ) : (
+      <div className={open ? "contents" : "hidden"}>{more}</div>
+      {!open && (
         <div>
           <Button
             variant="ghost"
@@ -262,7 +237,7 @@ function FeatureList({ items }: { items: FeatureItem[] }) {
 }
 
 function ReleaseNotes({ version }: { version: AppVersion }) {
-  const formatDate = useDate()
+  const formatDate = useDayFormat()
   return (
     <div className="grid gap-1.5">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -290,8 +265,6 @@ function VersionsPanel({
   current: AppVersion | undefined
   fallbackSlots: number
 }) {
-  const formatDate = useDate()
-  const [page, setPage] = useState(1)
   const [latest] = versions
   if (!latest) return null
 
@@ -303,12 +276,6 @@ function VersionsPanel({
     )
   }
 
-  const limit = (value: number) => (value ? String(value) : COPY.unlimited)
-  const rows = versions.slice(
-    (page - 1) * VERSIONS_PER_PAGE,
-    page * VERSIONS_PER_PAGE
-  )
-
   return (
     <Panel title={COPY.versions} count={versions.length} flush>
       <div className="grid grid-cols-1">
@@ -316,75 +283,12 @@ function VersionsPanel({
           <span className="font-medium">{COPY.whatsNew}</span>
           <ReleaseNotes version={latest} />
         </div>
-        <div className="overflow-x-auto">
-          <Table>
-            <Table.Header>
-              <Table.Row>
-                <Table.Head>{COPY.version}</Table.Head>
-                <Table.Head>{COPY.appSlots}</Table.Head>
-                <Table.Head className="hidden sm:table-cell">
-                  {COPY.memory}
-                </Table.Head>
-                <Table.Head className="hidden sm:table-cell">
-                  {COPY.cpus}
-                </Table.Head>
-                <Table.Head className="hidden md:table-cell">
-                  {COPY.released}
-                </Table.Head>
-                <Table.Head className="hidden lg:table-cell">
-                  {COPY.notes}
-                </Table.Head>
-              </Table.Row>
-            </Table.Header>
-            <Table.Body>
-              {rows.map((version) => (
-                <Table.Row key={version.id}>
-                  <Table.Cell className="whitespace-nowrap">
-                    <span className="flex items-center gap-2">
-                      <span className="font-mono text-[0.9em] font-medium">
-                        {version.version}
-                      </span>
-                      {version === current && (
-                        <Badge variant="secondary">{COPY.default}</Badge>
-                      )}
-                    </span>
-                  </Table.Cell>
-                  <Table.Cell className="tabular-nums">
-                    {Number(version.app_slots) || fallbackSlots}
-                  </Table.Cell>
-                  <Table.Cell className="hidden tabular-nums sm:table-cell">
-                    {version.memory
-                      ? gigabytes(Number(version.memory))
-                      : COPY.unlimited}
-                  </Table.Cell>
-                  <Table.Cell className="hidden tabular-nums sm:table-cell">
-                    {limit(Number(version.cpus))}
-                  </Table.Cell>
-                  <Table.Cell className="hidden whitespace-nowrap text-kumo-subtle md:table-cell">
-                    {formatDate(version.created_at)}
-                  </Table.Cell>
-                  <Table.Cell className="hidden text-kumo-subtle lg:table-cell">
-                    {/* The latest notes are shown in full above. */}
-                    <span className="line-clamp-2">
-                      {version === latest ? "" : version.changes}
-                    </span>
-                  </Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table>
-        </div>
-        {versions.length > VERSIONS_PER_PAGE && (
-          <div className="border-t border-kumo-hairline p-3">
-            <Pagination
-              page={page}
-              setPage={setPage}
-              perPage={VERSIONS_PER_PAGE}
-              totalCount={versions.length}
-              controls="simple"
-            />
-          </div>
-        )}
+        <VersionsTable
+          versions={versions}
+          current={current}
+          notesShownAbove={latest}
+          fallbackSlots={fallbackSlots}
+        />
       </div>
     </Panel>
   )
@@ -528,7 +432,7 @@ export interface SiteAppViewProps {
   app: AppDetails
   alternatives: AlternativeLink[]
   /** Apps in the same first category, best rated first. */
-  related: CatalogueApp[]
+  related: ListedApp[]
   /** App name → icon file, for the closing band. */
   icons: Record<string, string>
   signedIn: boolean
@@ -547,7 +451,7 @@ export function SiteAppView({
   signedIn
 }: SiteAppViewProps) {
   const router = useRouter()
-  const formatDate = useDate()
+  const formatDate = useDayFormat()
   const name = app.display_name
   const blocks = blocksOf(app)
   const hero = heroOf(blocks)
@@ -572,7 +476,7 @@ export function SiteAppView({
     ) ?? alternatives[0]
 
   return (
-    <SiteAppLinks>
+    <>
       <section className="ks-cell ks-app-top">
         <div className="grid grid-cols-1 gap-8">
           <nav aria-label={COPY.breadcrumb} className="ks-crumbs">
@@ -818,12 +722,12 @@ export function SiteAppView({
               signedIn={signedIn}
               inBand
             />
-            <Link className="ks-btn-clear" href={PLANS}>
+            <Link className="ks-btn-clear" href={kumoRoutes.plans}>
               {COPY.seePlans}
             </Link>
           </>
         }
       />
-    </SiteAppLinks>
+    </>
   )
 }
