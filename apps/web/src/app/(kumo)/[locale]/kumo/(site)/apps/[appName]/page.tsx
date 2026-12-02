@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { getApps } from "@/api/appbox/apps"
 import { getServerSession } from "@/lib/auth/session"
 import { markdownToPlainText } from "@/lib/marketing/marketing-content"
 import { absoluteUrl } from "@/lib/utils"
@@ -13,9 +14,10 @@ import {
 import { SiteAppView } from "../../../_components/site-apps/app-view"
 import {
   alternativesFor,
-  getCatalogue,
-  getPublicApp
+  getPublicApp,
+  getRelatedApps
 } from "../../../_components/site-apps/catalogue-data"
+import { appIcons } from "../../../_components/site-home/catalogue"
 
 const RELATED_LIMIT = 4
 
@@ -52,24 +54,13 @@ export default async function KumoAppPage({ params }: KumoAppPageProps) {
   const app = await getPublicApp((await params).appName)
   if (!app) notFound()
 
-  const [catalogue, alternatives, session] = await Promise.all([
-    getCatalogue(),
+  const [apps, related, alternatives, session] = await Promise.all([
+    getApps(true),
+    getRelatedApps(app, RELATED_LIMIT),
     alternativesFor(app.display_name),
     getServerSession()
   ])
-
   const [category] = app.categories
-  const related = catalogue
-    .filter(
-      (other) =>
-        other.display_name !== app.display_name &&
-        other.categories.some((entry) => entry.label === category)
-    )
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, RELATED_LIMIT)
-  const icons = Object.fromEntries(
-    catalogue.map((entry) => [entry.display_name, entry.icon_image])
-  )
 
   // What search engines read: the app, where it sits, and its questions.
   const pageUrl = absoluteUrl(kumoRoutes.app(app.display_name))
@@ -137,7 +128,7 @@ export default async function KumoAppPage({ params }: KumoAppPageProps) {
         app={app}
         alternatives={alternatives}
         related={related}
-        icons={icons}
+        icons={appIcons(apps)}
         signedIn={Boolean(session)}
       />
     </>

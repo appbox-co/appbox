@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Button, Link as KumoLink } from "@cloudflare/kumo"
 import { BoostSlider } from "../install/boost-slider"
+import { BOOST_CAP, BOOST_STEP } from "../site-apps/app-page"
 import { Panel } from "../ui/panel"
 import { Stage, useSceneScript } from "./scene"
 
@@ -44,8 +45,8 @@ export function BoostScene() {
             <BoostSlider
               value={slots}
               max={5}
-              boostIncrement={0.1}
-              maxBoostMultiplier={8}
+              boostIncrement={BOOST_STEP}
+              maxBoostMultiplier={BOOST_CAP}
               baseMemory={2}
               baseCpus={1}
               appSlotsCost={1}

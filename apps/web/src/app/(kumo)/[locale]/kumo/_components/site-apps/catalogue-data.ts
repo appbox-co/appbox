@@ -8,21 +8,24 @@ import {
   getAlternativePage,
   getAlternativePages
 } from "@/api/appbox/alternative-pages"
-import { getAppDetails } from "@/api/appbox/app-details"
+import { AppDetailsError, getAppDetails } from "@/api/appbox/app-details"
 import { getApps } from "@/api/appbox/apps"
 import type { AppDetails } from "@/api/appbox/hooks/use-app-details"
 import type { App } from "@/api/appbox/hooks/use-apps"
 import type { ScreenshotImage } from "@/types/marketing-blocks"
 import type { CardApp } from "../appstore/app-store-cards"
 import { extractScreenshots } from "../appstore/screenshot-data"
+import { kumoRoutes } from "../kumo-routes"
 import { newestFirst, versionsOf } from "./app-page"
 
-/** An app as the catalogue shows it: the card's fields and what it sorts by. */
-export interface CatalogueApp extends CardApp {
+/** An app as the catalogue lists it: the card's fields and what it sorts by. */
+export interface ListedApp extends CardApp {
   rating: number
   created_at: string
   /** When its newest version was added; when it was added, if it has none. */
   updated_at: string
+  /** The newest version, the one `updated_at` dates. */
+  updated_version: string
   /** Its first screenshot, for the featured cards. */
   cover: ScreenshotImage | null
 }
@@ -33,16 +36,17 @@ export interface AlternativeLink {
   name: string
 }
 
-function toCatalogueApp(
+function toListedApp(
   app: App,
   details: AppDetails | null,
   index: number
-): CatalogueApp {
+): ListedApp {
   const names = details?.categories ?? app.categories ?? []
   const newest = newestFirst(details?.versions ?? [])[0]
   return {
     // The public list carries ids; the fallback only keeps keys unique.
     id: details?.id ?? app.id ?? -(index + 1),
+    href: kumoRoutes.app(app.display_name),
     display_name: app.display_name,
     icon_image: app.icon_image,
     featured: Number(app.featured),
@@ -65,27 +69,57 @@ function toCatalogueApp(
     rating: Number(app.rating),
     created_at: app.created_at,
     updated_at: newest?.created_at ?? app.created_at,
+    updated_version: newest?.version ?? app.version,
     cover: extractScreenshots(details?.marketing_content)[0] ?? null
   }
 }
 
 /**
+ * One app's public details, or null when the API doesn't know it. Any other
+ * failure throws, so a page isn't cached as a 404 because of an API blip.
+ */
+export const getPublicApp = cache(
+  async (name: string): Promise<AppDetails | null> => {
+    try {
+      return await getAppDetails(name)
+    } catch (error) {
+      if (error instanceof AppDetailsError && error.status === 404) return null
+      throw error
+    }
+  }
+)
+
+/**
  * Every public app. The public list leaves out the short description, the
  * versions and the screenshots, so each app's details are read as well.
  */
-export const getCatalogue = cache(async (): Promise<CatalogueApp[]> => {
+export const getCatalogue = cache(async (): Promise<ListedApp[]> => {
   const apps = await getApps(true)
   const details = await Promise.all(
-    apps.map((app) => getAppDetails(app.display_name).catch(() => null))
+    apps.map((app) => getPublicApp(app.display_name))
   )
-  return apps.map((app, index) => toCatalogueApp(app, details[index], index))
+  return apps.map((app, index) => toListedApp(app, details[index], index))
 })
 
-/** One app's public details, or null when the API doesn't know it. */
-export const getPublicApp = cache(
-  async (name: string): Promise<AppDetails | null> =>
-    getAppDetails(name).catch(() => null)
-)
+/** The best-rated other apps in an app's first category. */
+export async function getRelatedApps(
+  app: AppDetails,
+  limit: number
+): Promise<ListedApp[]> {
+  const [category] = app.categories
+  const apps = (await getApps(true))
+    .filter(
+      (other) =>
+        other.display_name !== app.display_name &&
+        other.categories.includes(category)
+    )
+    .sort((a, b) => Number(b.rating) - Number(a.rating))
+    .slice(0, limit)
+  const details = await Promise.all(
+    apps.map((other) => getPublicApp(other.display_name))
+  )
+  return apps.map((other, index) => toListedApp(other, details[index], index))
+}
 
 /**
  * App name → the alternatives pages that list it. The pages name their apps
@@ -94,11 +128,9 @@ export const getPublicApp = cache(
  */
 const getAlternativesIndex = cache(async () => {
   const index = new Map<string, AlternativeLink[]>()
-  const summaries = await getAlternativePages().catch(() => [])
+  const summaries = await getAlternativePages()
   const pages = await Promise.all(
-    summaries.map((summary) =>
-      getAlternativePage(summary.slug).catch(() => null)
-    )
+    summaries.map((summary) => getAlternativePage(summary.slug))
   )
   for (const page of pages) {
     if (!page) continue

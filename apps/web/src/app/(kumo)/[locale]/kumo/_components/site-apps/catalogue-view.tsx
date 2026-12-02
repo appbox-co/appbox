@@ -16,8 +16,9 @@ import {
 } from "../appstore/app-store-discover"
 import { useAppStoreFilters } from "../appstore/use-app-store-filters"
 import { EMPTY_IN_CARD } from "../shared"
-import type { CatalogueApp } from "./catalogue-data"
-import { SiteAppLinks } from "./site-app-links"
+import { useDayFormat } from "../ui/short-date"
+import { timeOf } from "../ui/sort-head"
+import type { ListedApp } from "./catalogue-data"
 
 const COPY = {
   title: "Apps for your Appbox",
@@ -56,29 +57,26 @@ const CHART_LIMIT = 5
 /** Nobody is signed in to the public catalogue, so nothing shows as installed. */
 const NOT_INSTALLED = new Map<number, number>()
 
-const time = (iso: string) => Date.parse(iso) || 0
-
 function sorter(sort: string, locale: string) {
-  const byName = (a: CatalogueApp, b: CatalogueApp) =>
+  const byName = (a: ListedApp, b: ListedApp) =>
     a.display_name.localeCompare(b.display_name, locale, {
       sensitivity: "base"
     })
   switch (sort) {
     case "rating":
-      return (a: CatalogueApp, b: CatalogueApp) =>
-        b.rating - a.rating || byName(a, b)
+      return (a: ListedApp, b: ListedApp) => b.rating - a.rating || byName(a, b)
     case "newest":
-      return (a: CatalogueApp, b: CatalogueApp) =>
-        time(b.created_at) - time(a.created_at)
+      return (a: ListedApp, b: ListedApp) =>
+        timeOf(b.created_at) - timeOf(a.created_at)
     case "updated":
-      return (a: CatalogueApp, b: CatalogueApp) =>
-        time(b.updated_at) - time(a.updated_at) || byName(a, b)
+      return (a: ListedApp, b: ListedApp) =>
+        timeOf(b.updated_at) - timeOf(a.updated_at) || byName(a, b)
     default:
       return byName
   }
 }
 
-function AppGrid({ apps }: { apps: CatalogueApp[] }) {
+function AppGrid({ apps }: { apps: ListedApp[] }) {
   return (
     <ul className={appGridClass}>
       {apps.map((app) => (
@@ -94,8 +92,9 @@ function AppGrid({ apps }: { apps: CatalogueApp[] }) {
  * The public catalogue: the App Store's store front and search, over the
  * public feed. Filters live in the URL, with the App Store's parameter names.
  */
-export function SiteCatalogueView({ apps }: { apps: CatalogueApp[] }) {
+export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
   const locale = useLocale()
+  const formatDay = useDayFormat()
   const { filters, setFilters, resetFilters } = useAppStoreFilters()
   const { query, changeQuery, clearQuery } = useFilterQuery(filters, setFilters)
 
@@ -147,16 +146,9 @@ export function SiteCatalogueView({ apps }: { apps: CatalogueApp[] }) {
 
   const top = (sort: string) =>
     [...apps].sort(sorter(sort, locale)).slice(0, CHART_LIMIT)
-  const date = (iso: string) =>
-    new Date(iso).toLocaleDateString(locale, {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC"
-    })
 
   return (
-    <SiteAppLinks>
+    <>
       <section className="ks-cell">
         <div className="ks-apps-hero">
           <h1 className="ks-h1">
@@ -252,9 +244,10 @@ export function SiteCatalogueView({ apps }: { apps: CatalogueApp[] }) {
                   title={COPY.updated}
                   apps={top("updated")}
                   installed={NOT_INSTALLED}
-                  detail={(app) =>
-                    `${app.version} · ${date((app as CatalogueApp).updated_at)}`
-                  }
+                  detail={(app) => {
+                    const listed = app as ListedApp
+                    return `${listed.updated_version} · ${formatDay(listed.updated_at)}`
+                  }}
                   onSeeAll={() => setFilters({ sort: "updated" })}
                 />
               </div>
@@ -289,6 +282,6 @@ export function SiteCatalogueView({ apps }: { apps: CatalogueApp[] }) {
           </section>
         </>
       )}
-    </SiteAppLinks>
+    </>
   )
 }

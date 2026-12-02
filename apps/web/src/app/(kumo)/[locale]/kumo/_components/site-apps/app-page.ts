@@ -74,22 +74,16 @@ export function featuresOf(blocks: MarketingBlock[]): FeatureItem[] {
   return blocksOfType(blocks, "features").flatMap((block) => block.items)
 }
 
-/** The FAQ, with any question about signing in or first steps first. */
+/** Every question from every FAQ block, in the order they were written. */
 export function faqOf(blocks: MarketingBlock[]): FaqItem[] {
-  const firstSteps = /sign in|log in|first|after install|get started/i
-  return blocksOfType(blocks, "faq")
-    .flatMap((block) => block.items)
-    .sort(
-      (a, b) =>
-        Number(firstSteps.test(b.question)) -
-        Number(firstSteps.test(a.question))
-    )
+  return blocksOfType(blocks, "faq").flatMap((block) => block.items)
 }
 
 /** Versions newest first, and the one installs use unless you pick another. */
 export function versionsOf(app: AppDetails) {
   const versions = newestFirst(app.versions ?? [])
-  // The feed's `version` is the newest; the default is flagged on its version.
+  // The default is flagged on its version. The feed's `version` is a fallback
+  // for data without the flag; it isn't always the newest.
   const current =
     versions.find((version) => version.is_default === 1) ??
     versions.find((version) => version.version === app.version) ??

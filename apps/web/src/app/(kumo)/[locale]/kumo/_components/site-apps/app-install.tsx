@@ -18,7 +18,6 @@ const COPY = {
 } as const
 
 /** Where the home page lists the plans. */
-const PLANS = "/kumo#plans"
 
 /**
  * Install on the public app page. Signed in, it opens the App Store's app
@@ -96,7 +95,7 @@ export function InstallButton({
             </div>
             <p>{COPY.body(appName)}</p>
             <div className="flex flex-wrap justify-end gap-2">
-              <LinkButton href={PLANS} variant="secondary">
+              <LinkButton href={kumoRoutes.plans} variant="secondary">
                 {COPY.plans}
               </LinkButton>
               <LinkButton

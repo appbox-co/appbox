@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import {
   Badge,
@@ -8,9 +8,7 @@ import {
   Empty,
   Link as KumoLink,
   LinkButton,
-  Pagination,
-  SkeletonLine,
-  Table
+  SkeletonLine
 } from "@cloudflare/kumo"
 import {
   DownloadSimpleIcon,
@@ -33,9 +31,11 @@ import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
 import { HIDDEN_CATEGORY_ID } from "./app-categories"
 import { AppInstances, type InstanceAction } from "./app-instances"
-import { AppScreenshots, extractScreenshots } from "./app-screenshots"
+import { AppScreenshots } from "./app-screenshots"
 import { InstalledBadge } from "./app-store-cards"
 import { Markdown } from "./markdown"
+import { extractScreenshots } from "./screenshot-data"
+import { VersionsTable } from "./versions-table"
 
 /**
  * Prototype-only copy, in English and sentence case (a Kumo rule the existing
@@ -68,11 +68,8 @@ const COPY = {
   resources: "Resources",
   developer: "Developer site",
   documentation: "Documentation",
-  support: "Help and support",
-  unlimited: "Unlimited"
+  support: "Help and support"
 } as const
-
-const VERSIONS_PER_PAGE = 5
 
 export interface AppDetailViewProps {
   app: Loadable<AppStoreItem>
@@ -106,25 +103,13 @@ function useDate() {
   }
 }
 
-/** 0 means "no limit" for a version's base memory and CPUs. */
-function limit(value: number | undefined, unit = "") {
-  const amount = Number(value ?? 0)
-  if (!Number.isFinite(amount)) return "—"
-  if (amount === 0) return COPY.unlimited
-  return unit ? `${amount} ${unit}` : String(amount)
-}
-
-function VersionsTable({
+function Versions({
   versions,
   fallbackSlots
 }: {
   versions: Loadable<AppVersion[]>
   fallbackSlots: number
 }) {
-  const t = useTranslations("appstore")
-  const formatDate = useDate()
-  const [page, setPage] = useState(1)
-
   if (versions.status === "loading") {
     return (
       <div className="grid gap-3 p-4">
@@ -136,77 +121,8 @@ function VersionsTable({
   if (versions.status === "error" || versions.data.length === 0) {
     return <p className="px-5 py-4 text-kumo-subtle">{COPY.noVersions}</p>
   }
-
-  const rows = versions.data.slice(
-    (page - 1) * VERSIONS_PER_PAGE,
-    page * VERSIONS_PER_PAGE
-  )
-
   return (
-    <div className="grid grid-cols-1">
-      <div className="overflow-x-auto">
-        <Table>
-          <Table.Header>
-            <Table.Row>
-              <Table.Head>{t("app.version")}</Table.Head>
-              <Table.Head>{COPY.appSlots}</Table.Head>
-              <Table.Head className="hidden sm:table-cell">
-                {t("app.baseMemory")}
-              </Table.Head>
-              <Table.Head className="hidden sm:table-cell">
-                {t("app.baseCpus")}
-              </Table.Head>
-              <Table.Head className="hidden md:table-cell">
-                {t("app.added")}
-              </Table.Head>
-              <Table.Head className="hidden lg:table-cell">
-                {t("app.changes")}
-              </Table.Head>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
-            {rows.map((version) => {
-              const slots = Number(version.app_slots ?? 0)
-              return (
-                <Table.Row key={version.id}>
-                  <Table.Cell className="font-mono text-[0.9em] font-medium whitespace-nowrap">
-                    {version.version}
-                  </Table.Cell>
-                  <Table.Cell className="tabular-nums">
-                    {slots > 0 ? slots : fallbackSlots}
-                  </Table.Cell>
-                  <Table.Cell className="hidden tabular-nums sm:table-cell">
-                    {limit(version.memory)}
-                  </Table.Cell>
-                  <Table.Cell className="hidden tabular-nums sm:table-cell">
-                    {limit(version.cpus)}
-                  </Table.Cell>
-                  <Table.Cell className="hidden whitespace-nowrap text-kumo-subtle md:table-cell">
-                    {formatDate(version.created_at)}
-                  </Table.Cell>
-                  <Table.Cell className="hidden text-kumo-subtle lg:table-cell">
-                    <span className="line-clamp-2">
-                      {version.changes || "—"}
-                    </span>
-                  </Table.Cell>
-                </Table.Row>
-              )
-            })}
-          </Table.Body>
-        </Table>
-      </div>
-      {versions.data.length > VERSIONS_PER_PAGE && (
-        <div className="border-t border-kumo-hairline p-3">
-          <Pagination
-            page={page}
-            setPage={setPage}
-            perPage={VERSIONS_PER_PAGE}
-            totalCount={versions.data.length}
-            controls="simple"
-          />
-        </div>
-      )}
-    </div>
+    <VersionsTable versions={versions.data} fallbackSlots={fallbackSlots} />
   )
 }
 
@@ -344,7 +260,7 @@ export function AppDetailView({
             }
             flush
           >
-            <VersionsTable versions={versions} fallbackSlots={slots} />
+            <Versions versions={versions} fallbackSlots={slots} />
           </Panel>
 
           <Panel
