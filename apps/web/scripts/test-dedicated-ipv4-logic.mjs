@@ -26,6 +26,7 @@ const {
   isPrimaryLocked,
   sortAddresses,
   canForward,
+  isRange,
   forwardRequest,
   forwardPorts
 } = sandbox.module.exports
@@ -164,6 +165,15 @@ assert.deepEqual(request({ portFrom: "25", portTo: "25" }), {
   port_from: 25,
   instance_id: 7
 })
+// A last port that is the first port written differently is one port, so
+// the dialog and the request agree on what a range is.
+assert.equal(isRange({ portFrom: "443", portTo: "0443" }), false)
+assert.equal(isRange({ portFrom: "443", portTo: "" }), false)
+assert.equal(isRange({ portFrom: "27015", portTo: "27030" }), true)
+assert.deepEqual(
+  request({ portFrom: "443", portTo: "0443", targetPort: "8443" }),
+  { protocol: "tcp", port_from: 443, instance_id: 7, target_port: 8443 }
+)
 // The API, not the form, says what is wrong with a number.
 assert.deepEqual(request({ portFrom: "70000", portTo: "1" }), {
   protocol: "tcp",

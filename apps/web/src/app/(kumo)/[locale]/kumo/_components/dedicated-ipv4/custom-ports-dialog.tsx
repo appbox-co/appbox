@@ -17,6 +17,7 @@ import {
   canHoldAddress,
   forwardPorts,
   forwardRequest,
+  isRange,
   MAX_FORWARDS,
   type ForwardForm
 } from "./logic"
@@ -72,7 +73,7 @@ export function CustomPortsDialog({
   const appsHere = apps.filter(
     (app) => app.cylo_id === address?.cylo_id && canHoldAddress(app)
   )
-  const range = form.portTo !== "" && form.portTo !== form.portFrom
+  const range = isRange(form)
   const request = forwardRequest({ protocol, ...form })
   const busy = adding || removing
 
@@ -166,7 +167,7 @@ export function CustomPortsDialog({
           text={COPY.portsFull(MAX_FORWARDS)}
         />
       ) : appsHere.length === 0 ? (
-        <p className="text-kumo-subtle">{COPY.noApps}</p>
+        <p className="text-kumo-subtle">{COPY.portsNoApps}</p>
       ) : (
         <fieldset className="grid gap-3">
           <legend className="mb-3 text-base font-medium">
