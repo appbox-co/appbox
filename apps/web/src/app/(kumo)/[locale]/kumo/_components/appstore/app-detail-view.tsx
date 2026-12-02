@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import {
   Badge,
   Button,
@@ -29,6 +29,7 @@ import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
+import { useDayFormat } from "../ui/short-date"
 import { HIDDEN_CATEGORY_ID } from "./app-categories"
 import { AppInstances, type InstanceAction } from "./app-instances"
 import { AppScreenshots } from "./app-screenshots"
@@ -89,19 +90,6 @@ export interface AppDetailViewProps {
 /* -------------------------------------------------------------------------- */
 /*  Pieces                                                                     */
 /* -------------------------------------------------------------------------- */
-
-function useDate() {
-  const locale = useLocale()
-  return (value: string | undefined) => {
-    const date = value ? new Date(value) : null
-    if (!date || Number.isNaN(date.getTime())) return "—"
-    return date.toLocaleDateString(locale, {
-      month: "short",
-      day: "numeric",
-      year: "numeric"
-    })
-  }
-}
 
 function Versions({
   versions,
@@ -167,7 +155,7 @@ export function AppDetailView({
   comments
 }: AppDetailViewProps) {
   const t = useTranslations("appstore")
-  const formatDate = useDate()
+  const formatDate = useDayFormat()
 
   if (appState.status === "loading") return <DetailSkeleton />
 

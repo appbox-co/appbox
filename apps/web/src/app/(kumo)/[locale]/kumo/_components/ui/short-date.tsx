@@ -2,6 +2,7 @@
 
 import { useFormatter, useLocale } from "next-intl"
 import { Tooltip } from "@cloudflare/kumo"
+import { apiDate } from "./api-date"
 
 /**
  * How long ago, or how far ahead, a time is, in the page's language: "5
@@ -16,20 +17,6 @@ export function useRelativeTime() {
       ? ""
       : format.relativeTime(date, Date.now())
   }
-}
-
-/**
- * A date from the API. Version dates come without a zone
- * ("2026-11-20 21:35:20.427703"), which browsers read as local time; the
- * API's clock is UTC, so those are read as UTC.
- */
-export function apiDate(value: string) {
-  const zoneless = value.match(
-    /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})(\.\d{1,3})?\d*$/
-  )
-  return new Date(
-    zoneless ? `${zoneless[1]}T${zoneless[2]}${zoneless[3] ?? ""}Z` : value
-  )
 }
 
 /**

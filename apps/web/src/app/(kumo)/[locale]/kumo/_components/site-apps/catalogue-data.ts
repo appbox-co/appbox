@@ -16,6 +16,7 @@ import type { ScreenshotImage } from "@/types/marketing-blocks"
 import type { CardApp } from "../appstore/app-store-cards"
 import { extractScreenshots } from "../appstore/screenshot-data"
 import { kumoRoutes } from "../kumo-routes"
+import { isoDate } from "../ui/api-date"
 import { newestFirst, versionsOf } from "./app-page"
 
 /** An app as the catalogue lists it: the card's fields and what it sorts by. */
@@ -67,8 +68,9 @@ function toListedApp(
     // The public feed gives a net rating, not upvotes.
     score: Number(app.rating),
     rating: Number(app.rating),
-    created_at: app.created_at,
-    updated_at: newest?.created_at ?? app.created_at,
+    // ISO, so the browser sorts these as the server did.
+    created_at: isoDate(app.created_at),
+    updated_at: isoDate(newest?.created_at ?? app.created_at),
     updated_version: newest?.version ?? app.version,
     cover: extractScreenshots(details?.marketing_content)[0] ?? null
   }
@@ -90,13 +92,26 @@ export const getPublicApp = cache(
 )
 
 /**
+ * Details for an app a page only lists. If they can't be read, its card makes
+ * do with the list's data rather than taking the page down.
+ */
+async function listedDetails(name: string) {
+  try {
+    return await getPublicApp(name)
+  } catch (error) {
+    console.error(`Could not read the public details of ${name}`, error)
+    return null
+  }
+}
+
+/**
  * Every public app. The public list leaves out the short description, the
  * versions and the screenshots, so each app's details are read as well.
  */
 export const getCatalogue = cache(async (): Promise<ListedApp[]> => {
   const apps = await getApps(true)
   const details = await Promise.all(
-    apps.map((app) => getPublicApp(app.display_name))
+    apps.map((app) => listedDetails(app.display_name))
   )
   return apps.map((app, index) => toListedApp(app, details[index], index))
 })
@@ -116,7 +131,7 @@ export async function getRelatedApps(
     .sort((a, b) => Number(b.rating) - Number(a.rating))
     .slice(0, limit)
   const details = await Promise.all(
-    apps.map((other) => getPublicApp(other.display_name))
+    apps.map((other) => listedDetails(other.display_name))
   )
   return apps.map((other, index) => toListedApp(other, details[index], index))
 }
@@ -124,14 +139,20 @@ export async function getRelatedApps(
 /**
  * App name → the alternatives pages that list it. The pages name their apps
  * only in their details, so each page is read; the index is built once per
- * request.
+ * request. Empty when they can't be read: the links are extra.
  */
 const getAlternativesIndex = cache(async () => {
   const index = new Map<string, AlternativeLink[]>()
-  const summaries = await getAlternativePages()
-  const pages = await Promise.all(
-    summaries.map((summary) => getAlternativePage(summary.slug))
-  )
+  let pages: Awaited<ReturnType<typeof getAlternativePage>>[]
+  try {
+    const summaries = await getAlternativePages()
+    pages = await Promise.all(
+      summaries.map((summary) => getAlternativePage(summary.slug))
+    )
+  } catch (error) {
+    console.error("Could not read the alternatives pages", error)
+    return index
+  }
   for (const page of pages) {
     if (!page) continue
     for (const entry of page.alternatives) {
