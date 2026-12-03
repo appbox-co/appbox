@@ -53,7 +53,11 @@
   border-top: 1px solid var(--color-kumo-hairline);
 }
 .ks-cell::before,
-.ks-cell::after {
+.ks-cell::after,
+.ks-app-row + .ks-app-row::before,
+.ks-app-row + .ks-app-row::after,
+.ks-app-aside::before,
+.ks-app-aside::after {
   content: "";
   position: absolute;
   top: -4px;
@@ -1362,6 +1366,7 @@
 .ks-app-row {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 16px;
   padding: 40px 48px;
@@ -1370,19 +1375,7 @@
 .ks-app-row + .ks-app-row {
   border-top: 1px solid var(--color-kumo-hairline);
 }
-.ks-app-row + .ks-app-row::before,
-.ks-app-row + .ks-app-row::after,
-.ks-app-aside::before,
-.ks-app-aside::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  z-index: 2;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--color-kumo-line);
-  background: var(--color-kumo-canvas);
-}
+/* Their corner marks share the frame's rule (.ks-cell::before); these place them */
 .ks-app-row + .ks-app-row::before,
 .ks-app-aside::before {
   inset-inline-start: -4px;
@@ -1409,6 +1402,7 @@
 }
 .ks-prose {
   max-width: 80ch;
+  overflow-wrap: anywhere;
 }
 .ks-app-aside {
   position: relative;
@@ -1479,6 +1473,10 @@
   .ks-feat:nth-child(-n + 2) {
     padding-top: 4px;
     border-top: 0;
+  }
+  .ks-feat:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+    padding-inline-end: 0;
   }
 }
 /* What the app needs: large figures divided by hairlines */
@@ -1584,6 +1582,20 @@ button.ks-btn-white {
   }
 }
 @media (max-width: 640px) {
+  .ks-stats {
+    grid-auto-flow: row;
+  }
+  .ks-stat,
+  .ks-stat:first-child {
+    padding: 10px 0;
+  }
+  .ks-stat + .ks-stat {
+    border-inline-start: 0;
+    border-top: 1px solid var(--color-kumo-hairline);
+  }
+  .ks-stat-value {
+    font-size: 24px;
+  }
   .ks-app-get {
     width: 100%;
   }
@@ -1614,19 +1626,5 @@ button.ks-btn-white {
   .ks-q summary {
     padding: 18px 0;
     font-size: 15px;
-  }
-  .ks-stats {
-    grid-auto-flow: row;
-  }
-  .ks-stat,
-  .ks-stat:first-child {
-    padding: 10px 0;
-  }
-  .ks-stat + .ks-stat {
-    border-inline-start: 0;
-    border-top: 1px solid var(--color-kumo-hairline);
-  }
-  .ks-stat-value {
-    font-size: 24px;
   }
 }

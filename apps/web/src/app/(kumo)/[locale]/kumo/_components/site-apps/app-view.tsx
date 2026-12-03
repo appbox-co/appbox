@@ -164,9 +164,20 @@ function host(url: string) {
   }
 }
 
+/** The button under a section that shows the rest of it. */
+function ShowMore({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <div>
+      <Button variant="ghost" size="sm" className="-ms-2" onClick={onClick}>
+        {label}
+      </Button>
+    </div>
+  )
+}
+
 /**
- * Shows more of a list or text when asked. The rest is in the page from the
- * start, only hidden, so search engines read it too.
+ * Shows more text when asked. The rest is in the page from the start, only
+ * hidden, so search engines read it too.
  */
 function Fold({
   label,
@@ -182,18 +193,7 @@ function Fold({
     <>
       {children}
       <div className={open ? "contents" : "hidden"}>{more}</div>
-      {!open && (
-        <div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="-ms-2"
-            onClick={() => setOpen(true)}
-          >
-            {label}
-          </Button>
-        </div>
-      )}
+      {!open && <ShowMore label={label} onClick={() => setOpen(true)} />}
     </>
   )
 }
@@ -235,16 +235,10 @@ function FeatureList({ items }: { items: FeatureItem[] }) {
         })}
       </ul>
       {folds && !all && (
-        <div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="-ms-2"
-            onClick={() => setAll(true)}
-          >
-            {COPY.showFeatures(items.length)}
-          </Button>
-        </div>
+        <ShowMore
+          label={COPY.showFeatures(items.length)}
+          onClick={() => setAll(true)}
+        />
       )}
     </>
   )
@@ -260,7 +254,7 @@ function ReleaseNotes({ version }: { version: AppVersion }) {
           {formatDate(version.created_at)}
         </span>
       </div>
-      <p>
+      <p className="[overflow-wrap:anywhere]">
         {version.changes || (
           <span className="text-kumo-subtle">{COPY.noNotes}</span>
         )}
