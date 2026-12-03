@@ -53,6 +53,7 @@ export function getNotificationSubtext(
     if (action === "adminnormalquota") return t("subtext.cylo_adminnormalquota")
     if (action === "restarting") return t("subtext.cylo_restarting")
     if (action === "restarted") return t("subtext.cylo_restarted")
+    if (action === "heavydiskio") return t("subtext.cylo_heavydiskio")
   }
   if (type === "blog") return t("subtext.blog")
   if (type === "hwfailure" && action === "newfailure")
