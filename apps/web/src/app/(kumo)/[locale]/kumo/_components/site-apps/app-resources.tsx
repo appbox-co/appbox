@@ -10,8 +10,8 @@ import {
   calcMultiplier,
   formatFixed
 } from "../install/logic"
-import { Panel } from "../ui/panel"
 import { gigabytes, slotCount, type BaseResources } from "./app-page"
+import { AppRow } from "./app-row"
 
 const COPY = {
   title: "Resources",
@@ -51,7 +51,8 @@ function needsOf({ memory, cpus }: BaseResources) {
   return `needs at least ${cpus} CPUs, has no memory limit`
 }
 
-function Tile({
+/** One figure in a strip of figures divided by hairlines. */
+function Stat({
   label,
   value,
   note
@@ -61,19 +62,19 @@ function Tile({
   note: string
 }) {
   return (
-    <div className="grid content-start gap-1 rounded-lg bg-kumo-elevated px-4 py-3 ring ring-kumo-hairline">
+    <div className="ks-stat">
       <span className="text-sm text-kumo-subtle">{label}</span>
-      <span className="text-2xl font-semibold tabular-nums">{value}</span>
+      <span className="ks-stat-value">{value}</span>
       <span className="text-sm text-kumo-subtle">{note}</span>
     </div>
   )
 }
 
 /**
- * What the app needs, and what boost slots add: tiles that follow a boost
+ * What the app needs, and what boost slots add: figures that follow a boost
  * slider, worked out the way the install dialog's Resource Preview is.
  */
-export function ResourcesPanel({
+export function ResourcesRow({
   appName,
   base
 }: {
@@ -86,9 +87,9 @@ export function ResourcesPanel({
 
   if (!base.memory && !base.cpus) {
     return (
-      <Panel title={COPY.title}>
+      <AppRow title={COPY.title}>
         <p>{COPY.unboostable(appName, base.slots)}</p>
-      </Panel>
+      </AppRow>
     )
   }
 
@@ -98,13 +99,13 @@ export function ResourcesPanel({
     .join(" and ")
 
   return (
-    <Panel title={COPY.title}>
+    <AppRow title={COPY.title}>
       <div className="grid gap-5">
         <p>{COPY.intro(appName, needsOf(base), base.slots)}</p>
 
-        <div className="ks-tiles">
+        <div className="ks-stats">
           {base.memory > 0 && (
-            <Tile
+            <Stat
               label={COPY.memory}
               value={gigabytes(base.memory * multiplier)}
               note={
@@ -115,7 +116,7 @@ export function ResourcesPanel({
             />
           )}
           {base.cpus > 0 && (
-            <Tile
+            <Stat
               label={COPY.cpus}
               value={formatFixed(base.cpus * multiplier)}
               note={
@@ -125,7 +126,7 @@ export function ResourcesPanel({
               }
             />
           )}
-          <Tile
+          <Stat
             label={COPY.slotsUsed}
             value={String(base.slots + boost)}
             note={
@@ -182,6 +183,6 @@ export function ResourcesPanel({
           <KumoLink href={BOOST_DOCS}>{COPY.howBoostWorks}</KumoLink>
         </p>
       </div>
-    </Panel>
+    </AppRow>
   )
 }
