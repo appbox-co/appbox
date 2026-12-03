@@ -1474,9 +1474,11 @@
     padding-top: 4px;
     border-top: 0;
   }
+  /* A lone last feature spans both columns so the hairline above it does,
+     while its text keeps the width of the other left-hand features */
   .ks-feat:nth-child(odd):last-child {
     grid-column: 1 / -1;
-    padding-inline-end: 0;
+    padding-inline-end: calc(50% + 28px);
   }
 }
 /* What the app needs: large figures divided by hairlines */
