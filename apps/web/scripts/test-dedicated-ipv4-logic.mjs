@@ -4,7 +4,8 @@ import vm from "node:vm"
 import ts from "typescript"
 
 // Runs the Kumo dedicated IPv4 rules (which app gets which timing, which
-// primary can't be unassigned, the order of the list) on plain data.
+// primary can't be unassigned, the order of the list, what a custom port
+// sends) on plain data.
 const file = new URL(
   "../src/app/(kumo)/[locale]/kumo/_components/dedicated-ipv4/logic.ts",
   import.meta.url
@@ -18,8 +19,17 @@ const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
 const sandbox = { module: { exports: {} } }
 sandbox.exports = sandbox.module.exports
 vm.runInNewContext(outputText, sandbox)
-const { appKind, canHoldAddress, primaryOf, isPrimaryLocked, sortAddresses } =
-  sandbox.module.exports
+const {
+  appKind,
+  canHoldAddress,
+  primaryOf,
+  isPrimaryLocked,
+  sortAddresses,
+  canForward,
+  isRange,
+  forwardRequest,
+  forwardPorts
+} = sandbox.module.exports
 
 /* App kinds */
 assert.equal(appKind({ app_type: "docker", display_name: "Plex" }), "docker")
@@ -98,6 +108,88 @@ assert.deepEqual(
 assert.deepEqual(
   all.map((a) => a.id),
   [10, 11, 12, 13, 14, 16, 17]
+)
+
+/* Custom ports */
+assert.equal(canForward(byId(10)), true)
+assert.equal(canForward(byId(12)), false) // an app's own address
+assert.equal(canForward(byId(14)), false) // on no Appbox
+
+// The module's objects belong to its own context, so compare them as JSON.
+const request = (form) =>
+  JSON.parse(
+    JSON.stringify(
+      forwardRequest({
+        protocol: "tcp",
+        portFrom: "",
+        portTo: "",
+        appId: 7,
+        targetPort: "",
+        ...form
+      })
+    )
+  )
+// Not ready without a port or an app.
+assert.equal(request({}), null)
+assert.equal(request({ portFrom: "8080", appId: null }), null)
+// One port, to the same port or another one on the app.
+assert.deepEqual(request({ portFrom: "8080" }), {
+  protocol: "tcp",
+  port_from: 8080,
+  instance_id: 7
+})
+assert.deepEqual(request({ portFrom: "443", targetPort: "8443" }), {
+  protocol: "tcp",
+  port_from: 443,
+  instance_id: 7,
+  target_port: 8443
+})
+assert.deepEqual(request({ portFrom: "443", targetPort: "443" }), {
+  protocol: "tcp",
+  port_from: 443,
+  instance_id: 7
+})
+// A range keeps its numbers, so an app port typed before it is dropped.
+assert.deepEqual(
+  request({
+    protocol: "udp",
+    portFrom: "27015",
+    portTo: "27030",
+    targetPort: "9000"
+  }),
+  { protocol: "udp", port_from: 27015, port_to: 27030, instance_id: 7 }
+)
+// A "range" of one port is one port.
+assert.deepEqual(request({ portFrom: "25", portTo: "25" }), {
+  protocol: "tcp",
+  port_from: 25,
+  instance_id: 7
+})
+// A last port that is the first port written differently is one port, so
+// the dialog and the request agree on what a range is.
+assert.equal(isRange({ portFrom: "443", portTo: "0443" }), false)
+assert.equal(isRange({ portFrom: "443", portTo: "" }), false)
+assert.equal(isRange({ portFrom: "27015", portTo: "27030" }), true)
+assert.deepEqual(
+  request({ portFrom: "443", portTo: "0443", targetPort: "8443" }),
+  { protocol: "tcp", port_from: 443, instance_id: 7, target_port: 8443 }
+)
+// The API, not the form, says what is wrong with a number.
+assert.deepEqual(request({ portFrom: "70000", portTo: "1" }), {
+  protocol: "tcp",
+  port_from: 70000,
+  port_to: 1,
+  instance_id: 7
+})
+
+assert.equal(
+  forwardPorts({ protocol: "tcp", port_from: 8080, port_to: 8080 }),
+  "TCP 8080"
+)
+assert.equal(forwardPorts({ protocol: "tcp", port_from: 443 }), "TCP 443")
+assert.equal(
+  forwardPorts({ protocol: "udp", port_from: 27015, port_to: 27030 }),
+  "UDP 27015-27030"
 )
 
 console.log("dedicated IPv4 logic: all checks passed")

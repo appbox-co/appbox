@@ -314,7 +314,8 @@ export function AssignDialog({
   )
 }
 
-function AppOption({ app }: { app: InstalledApp }) {
+/** An app as the app pickers show it: icon, name and kind. */
+export function AppOption({ app }: { app: InstalledApp }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <AppIcon icon={app.icon_image} name={app.display_name} />
