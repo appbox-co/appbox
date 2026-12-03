@@ -4,7 +4,6 @@ import { useState, type ReactNode } from "react"
 import { Badge, Button, Link as KumoLink, Table } from "@cloudflare/kumo"
 import {
   BookOpenIcon,
-  CaretDownIcon,
   CaretRightIcon,
   CloudIcon,
   CodeIcon,
@@ -27,6 +26,7 @@ import {
   NetworkIcon,
   PaletteIcon,
   PlugIcon,
+  PlusIcon,
   RocketIcon,
   ShieldCheckIcon,
   SquaresFourIcon,
@@ -56,7 +56,6 @@ import { kumoRoutes } from "../kumo-routes"
 import { ClosingBand } from "../site/closing-band"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
-import { Panel } from "../ui/panel"
 import { useDayFormat } from "../ui/short-date"
 import { InstallButton } from "./app-install"
 import {
@@ -74,7 +73,8 @@ import {
   versionsOf,
   type SettingRow
 } from "./app-page"
-import { ResourcesPanel } from "./app-resources"
+import { ResourcesRow } from "./app-resources"
+import { AppRow, TABLE_FRAME } from "./app-row"
 import type { AlternativeLink, ListedApp } from "./catalogue-data"
 
 const COPY = {
@@ -202,37 +202,51 @@ function Separator() {
   return <span className="ks-sep" aria-hidden="true" />
 }
 
+/**
+ * The features in a grid ruled by hairlines. Past the first six they are in
+ * the page but hidden, so search engines read them too; one list keeps the
+ * rules between rows right when they show.
+ */
 function FeatureList({ items }: { items: FeatureItem[] }) {
-  const list = (features: FeatureItem[]) => (
-    <ul className="ks-feats">
-      {features.map((item) => {
-        const FeatureIcon = FEATURE_ICONS[item.icon] ?? SquaresFourIcon
-        return (
-          <li key={item.title} className="flex items-start gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-kumo-fill text-kumo-default">
-              <FeatureIcon size={18} />
-            </span>
-            <div className="grid gap-0.5">
+  const [all, setAll] = useState(false)
+  const folds = items.length > FEATURES_SHOWN
+  return (
+    <>
+      <ul className="ks-feats">
+        {items.map((item, index) => {
+          const FeatureIcon = FEATURE_ICONS[item.icon] ?? SquaresFourIcon
+          return (
+            <li
+              key={item.title}
+              className="ks-feat"
+              hidden={folds && !all && index >= FEATURES_SHOWN}
+            >
+              <FeatureIcon
+                aria-hidden="true"
+                size={20}
+                className="ks-feat-icon"
+              />
               <h3 className="font-medium">{item.title}</h3>
               <p className="line-clamp-2 text-kumo-subtle">
                 {item.description}
               </p>
-            </div>
-          </li>
-        )
-      })}
-    </ul>
-  )
-  if (items.length <= FEATURES_SHOWN) return list(items)
-  return (
-    <div className="grid gap-5">
-      <Fold
-        label={COPY.showFeatures(items.length)}
-        more={list(items.slice(FEATURES_SHOWN))}
-      >
-        {list(items.slice(0, FEATURES_SHOWN))}
-      </Fold>
-    </div>
+            </li>
+          )
+        })}
+      </ul>
+      {folds && !all && (
+        <div>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="-ms-2"
+            onClick={() => setAll(true)}
+          >
+            {COPY.showFeatures(items.length)}
+          </Button>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -256,7 +270,7 @@ function ReleaseNotes({ version }: { version: AppVersion }) {
 }
 
 /** The latest notes, then every version you can install, newest first. */
-function VersionsPanel({
+function VersionsRow({
   versions,
   current,
   fallbackSlots
@@ -270,19 +284,19 @@ function VersionsPanel({
 
   if (versions.length === 1) {
     return (
-      <Panel title={COPY.whatsNew}>
+      <AppRow id="versions" title={COPY.whatsNew}>
         <ReleaseNotes version={latest} />
-      </Panel>
+      </AppRow>
     )
   }
 
   return (
-    <Panel title={COPY.versions} count={versions.length} flush>
-      <div className="grid grid-cols-1">
-        <div className="grid gap-1.5 border-b border-kumo-hairline px-5 py-4">
-          <span className="font-medium">{COPY.whatsNew}</span>
-          <ReleaseNotes version={latest} />
-        </div>
+    <AppRow id="versions" title={COPY.versions} count={versions.length}>
+      <div className="grid gap-1.5">
+        <span className="font-medium">{COPY.whatsNew}</span>
+        <ReleaseNotes version={latest} />
+      </div>
+      <div className={TABLE_FRAME}>
         <VersionsTable
           versions={versions}
           current={current}
@@ -290,11 +304,11 @@ function VersionsPanel({
           fallbackSlots={fallbackSlots}
         />
       </div>
-    </Panel>
+    </AppRow>
   )
 }
 
-function ComparisonPanel({
+function ComparisonRow({
   comparison,
   alternatives
 }: {
@@ -302,60 +316,53 @@ function ComparisonPanel({
   alternatives: AlternativeLink[]
 }) {
   return (
-    <Panel title={comparison.title ?? ""} flush>
-      <div className="grid grid-cols-1">
-        <div className="overflow-x-auto">
-          <Table>
-            <Table.Header>
-              <Table.Row>
-                <Table.Head>
-                  <span className="sr-only">Feature</span>
-                </Table.Head>
-                <Table.Head>{comparison.our_name}</Table.Head>
-                <Table.Head>{comparison.other_name}</Table.Head>
+    <AppRow title={comparison.title ?? ""}>
+      <div className={TABLE_FRAME}>
+        <Table>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>
+                <span className="sr-only">Feature</span>
+              </Table.Head>
+              <Table.Head>{comparison.our_name}</Table.Head>
+              <Table.Head>{comparison.other_name}</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {comparison.rows.map((row) => (
+              <Table.Row key={row.feature}>
+                <Table.Cell className="font-medium">{row.feature}</Table.Cell>
+                <Table.Cell>{row.us}</Table.Cell>
+                <Table.Cell className="text-kumo-subtle">{row.them}</Table.Cell>
               </Table.Row>
-            </Table.Header>
-            <Table.Body>
-              {comparison.rows.map((row) => (
-                <Table.Row key={row.feature}>
-                  <Table.Cell className="font-medium">{row.feature}</Table.Cell>
-                  <Table.Cell>{row.us}</Table.Cell>
-                  <Table.Cell className="text-kumo-subtle">
-                    {row.them}
-                  </Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table>
-        </div>
-        {alternatives.length > 0 && (
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-kumo-hairline px-5 py-3">
-            <span className="text-kumo-subtle">{COPY.compareMore}</span>
-            {alternatives.map((alternative, index) => (
-              <span
-                key={alternative.slug}
-                className="flex items-baseline gap-2"
-              >
-                {index > 0 && (
-                  <span className="text-kumo-subtle" aria-hidden="true">
-                    ·
-                  </span>
-                )}
-                <KumoLink href={`/alternativesto/${alternative.slug}`}>
-                  {COPY.alternatives(alternative.name)}
-                </KumoLink>
-              </span>
             ))}
-          </div>
-        )}
+          </Table.Body>
+        </Table>
       </div>
-    </Panel>
+      {alternatives.length > 0 && (
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="text-kumo-subtle">{COPY.compareMore}</span>
+          {alternatives.map((alternative, index) => (
+            <span key={alternative.slug} className="flex items-baseline gap-2">
+              {index > 0 && (
+                <span className="text-kumo-subtle" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              <KumoLink href={`/alternativesto/${alternative.slug}`}>
+                {COPY.alternatives(alternative.name)}
+              </KumoLink>
+            </span>
+          ))}
+        </div>
+      )}
+    </AppRow>
   )
 }
 
 function SettingsTable({ rows }: { rows: SettingRow[] }) {
   return (
-    <div className="overflow-hidden rounded-lg ring ring-kumo-hairline">
+    <div className={TABLE_FRAME}>
       <Table>
         <Table.Header>
           <Table.Row>
@@ -386,8 +393,12 @@ function SettingsTable({ rows }: { rows: SettingRow[] }) {
   )
 }
 
-/** Questions open in place. The first says what the install form asks for. */
-function FaqPanel({
+/**
+ * The questions in a band of their own, as on cloudflare.com/community: a
+ * centred heading, one column of questions that open in place, and a plus
+ * that turns to a cross. The first says what the install form asks for.
+ */
+function FaqBand({
   settings,
   items
 }: {
@@ -395,36 +406,28 @@ function FaqPanel({
   items: FaqItem[]
 }) {
   const question = (title: string, answer: ReactNode) => (
-    <details key={title} className="ks-faq py-3">
-      <summary className="flex cursor-pointer items-center justify-between gap-3 font-medium">
+    <details key={title} className="ks-q">
+      <summary>
         {title}
-        <CaretDownIcon
-          aria-hidden="true"
-          size={14}
-          className="ks-faq-caret shrink-0 text-kumo-subtle"
-        />
+        <PlusIcon aria-hidden="true" size={20} className="ks-q-icon" />
       </summary>
-      <div className="mt-2">{answer}</div>
+      <div className="ks-q-answer">{answer}</div>
     </details>
   )
   return (
-    <Panel title={COPY.faq}>
-      <div className="-my-2 divide-y divide-kumo-hairline">
+    <section className="ks-cell ks-faq-band">
+      <h2 className="ks-h2">{COPY.faq}</h2>
+      <div className="ks-qs">
         {question(
           COPY.settingsQuestion,
           <div className="grid gap-3">
-            <p className="text-kumo-subtle">{COPY.settingsIntro}</p>
+            <p>{COPY.settingsIntro}</p>
             <SettingsTable rows={settings} />
           </div>
         )}
-        {items.map((item) =>
-          question(
-            item.question,
-            <p className="text-kumo-subtle">{item.answer}</p>
-          )
-        )}
+        {items.map((item) => question(item.question, <p>{item.answer}</p>))}
       </div>
-    </Panel>
+    </section>
   )
 }
 
@@ -439,9 +442,10 @@ export interface SiteAppViewProps {
 }
 
 /**
- * The public app page: the name and Install, the screenshots, then six
- * sections (about, features, resources, versions, comparison, questions)
- * beside the details, as the app stores lay theirs out.
+ * The public app page: the name and Install, the screenshots, then five
+ * sections (about, features, resources, versions, comparison) beside the
+ * details, and the questions in a band of their own. The sections sit on the
+ * page divided by hairlines, as on cloudflare.com's product pages.
  */
 export function SiteAppView({
   app,
@@ -576,117 +580,112 @@ export function SiteAppView({
         </section>
       )}
 
-      <section className="ks-cell ks-apps-sec">
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="grid min-w-0 grid-cols-1 gap-6">
-            {about.length > 0 && (
-              <Panel title={COPY.about(name)}>
-                <div className="grid grid-cols-1 gap-3">
-                  {about.length > 1 ? (
-                    <Fold
-                      label={COPY.readMore}
-                      more={<Markdown content={about.slice(1).join("\n\n")} />}
-                    >
-                      <Markdown content={about[0]} />
-                    </Fold>
-                  ) : (
-                    <Markdown content={about[0]} />
-                  )}
-                </div>
-              </Panel>
-            )}
-
-            {features.length > 0 && (
-              <Panel title={COPY.features}>
-                <FeatureList items={features} />
-              </Panel>
-            )}
-
-            <ResourcesPanel appName={name} base={base} />
-
-            <div id="versions" className="scroll-mt-4">
-              <VersionsPanel
-                versions={versions}
-                current={current}
-                fallbackSlots={app.app_slots}
-              />
-            </div>
-
-            {comparison && (
-              <ComparisonPanel
-                comparison={comparison}
-                alternatives={alternatives}
-              />
-            )}
-
-            <FaqPanel
-              settings={settingRows(app, versions.length, current)}
-              items={faqOf(blocks)}
-            />
-          </div>
-
-          <aside className="lg:sticky lg:top-4">
-            <Panel title={COPY.details}>
-              <dl className="-my-2 divide-y divide-kumo-hairline">
-                <DetailRow label={COPY.version} fit>
-                  <span className="truncate">
-                    <span className="font-mono text-[0.9em]">
-                      {current?.version ?? app.version}
-                    </span>
-                    {versions.length > 1 && (
-                      <>
-                        <span className="text-kumo-subtle"> · </span>
-                        <a href="#versions" className="font-normal">
-                          {COPY.available(versions.length)}
-                        </a>
-                      </>
-                    )}
-                  </span>
-                </DetailRow>
-                <DetailRow label={COPY.appSlots}>{base.slots}</DetailRow>
-                <DetailRow
-                  label={base.memory ? COPY.minimumMemory : COPY.memory}
-                >
-                  {base.memory ? gigabytes(base.memory) : COPY.noLimit}
-                </DetailRow>
-                <DetailRow label={base.cpus ? COPY.minimumCpus : COPY.cpu}>
-                  {base.cpus || COPY.noLimit}
-                </DetailRow>
-                <DetailRow label={COPY.publisher}>{app.publisher}</DetailRow>
-                <DetailRow label={COPY.ratingLabel} fit>
-                  <span
-                    className="inline-flex items-center gap-1.5 tabular-nums"
-                    title={COPY.rating(score)}
+      <section className="ks-cell ks-app-body">
+        <div className="ks-app-main">
+          {about.length > 0 && (
+            <AppRow title={COPY.about(name)}>
+              <div className="ks-prose grid grid-cols-1 gap-3">
+                {about.length > 1 ? (
+                  <Fold
+                    label={COPY.readMore}
+                    more={<Markdown content={about.slice(1).join("\n\n")} />}
                   >
-                    <ThumbsUpIcon aria-hidden="true" size={14} />
-                    {score}
-                  </span>
-                </DetailRow>
-                <DetailRow label={COPY.added}>
-                  {formatDate(app.created_at)}
-                </DetailRow>
-                {versions[0] && (
-                  <DetailRow label={COPY.updated}>
-                    {formatDate(versions[0].created_at)}
-                  </DetailRow>
+                    <Markdown content={about[0]} />
+                  </Fold>
+                ) : (
+                  <Markdown content={about[0]} />
                 )}
-                {website && (
-                  <DetailRow label={COPY.website} fit>
-                    <KumoLink
-                      href={website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {host(website)}
-                      <KumoLink.ExternalIcon />
-                    </KumoLink>
-                  </DetailRow>
-                )}
-              </dl>
-            </Panel>
-          </aside>
+              </div>
+            </AppRow>
+          )}
+
+          {features.length > 0 && (
+            <AppRow title={COPY.features}>
+              <FeatureList items={features} />
+            </AppRow>
+          )}
+
+          <ResourcesRow appName={name} base={base} />
+
+          <VersionsRow
+            versions={versions}
+            current={current}
+            fallbackSlots={app.app_slots}
+          />
+
+          {comparison && (
+            <ComparisonRow
+              comparison={comparison}
+              alternatives={alternatives}
+            />
+          )}
         </div>
+
+        <aside className="ks-app-aside">
+          <div className="ks-app-stick">
+            <h2 className="ks-app-row-title">{COPY.details}</h2>
+            <dl className="divide-y divide-kumo-hairline border-y border-kumo-hairline">
+              <DetailRow label={COPY.version} fit>
+                <span className="truncate">
+                  <span className="font-mono text-[0.9em]">
+                    {current?.version ?? app.version}
+                  </span>
+                  {versions.length > 1 && (
+                    <>
+                      <span className="text-kumo-subtle"> · </span>
+                      <a href="#versions" className="font-normal">
+                        {COPY.available(versions.length)}
+                      </a>
+                    </>
+                  )}
+                </span>
+              </DetailRow>
+              <DetailRow label={COPY.appSlots}>{base.slots}</DetailRow>
+              <DetailRow label={base.memory ? COPY.minimumMemory : COPY.memory}>
+                {base.memory ? gigabytes(base.memory) : COPY.noLimit}
+              </DetailRow>
+              <DetailRow label={base.cpus ? COPY.minimumCpus : COPY.cpu}>
+                {base.cpus || COPY.noLimit}
+              </DetailRow>
+              <DetailRow label={COPY.publisher}>{app.publisher}</DetailRow>
+              <DetailRow label={COPY.ratingLabel} fit>
+                <span
+                  className="inline-flex items-center gap-1.5 tabular-nums"
+                  title={COPY.rating(score)}
+                >
+                  <ThumbsUpIcon aria-hidden="true" size={14} />
+                  {score}
+                </span>
+              </DetailRow>
+              <DetailRow label={COPY.added}>
+                {formatDate(app.created_at)}
+              </DetailRow>
+              {versions[0] && (
+                <DetailRow label={COPY.updated}>
+                  {formatDate(versions[0].created_at)}
+                </DetailRow>
+              )}
+              {website && (
+                <DetailRow label={COPY.website} fit>
+                  <KumoLink
+                    href={website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {host(website)}
+                    <KumoLink.ExternalIcon />
+                  </KumoLink>
+                </DetailRow>
+              )}
+            </dl>
+          </div>
+        </aside>
       </section>
+
+      <FaqBand
+        settings={settingRows(app, versions.length, current)}
+        items={faqOf(blocks)}
+      />
 
       {related.length > 0 && firstCategory && (
         <section className="ks-cell ks-apps-sec">
