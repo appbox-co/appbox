@@ -100,11 +100,7 @@ export function AssignDialog({
 
   const chosenAddress =
     address ?? free.find((candidate) => String(candidate.id) === addressId)
-  const ready =
-    !!chosenAddress &&
-    !!target &&
-    !appboxUnavailable &&
-    !!appbox?.dedicated_ipv4_available
+  const ready = !!chosenAddress && !!target && !appboxUnavailable
 
   const title = address
     ? COPY.assignTitle(address.address)

@@ -129,17 +129,19 @@ export function BuyAddressLink({
         }
       />
       <DropdownMenu.Content>
-        <DropdownMenu.Label>{COPY.buyFor}</DropdownMenu.Label>
-        {appboxes.map((appbox) => (
-          <DropdownMenu.LinkItem
-            key={appbox.id}
-            href={addonUrl(appbox)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {appbox.name}
-          </DropdownMenu.LinkItem>
-        ))}
+        <DropdownMenu.Group>
+          <DropdownMenu.Label>{COPY.buyFor}</DropdownMenu.Label>
+          {appboxes.map((appbox) => (
+            <DropdownMenu.LinkItem
+              key={appbox.id}
+              href={addonUrl(appbox)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {appbox.name}
+            </DropdownMenu.LinkItem>
+          ))}
+        </DropdownMenu.Group>
       </DropdownMenu.Content>
     </DropdownMenu>
   )
