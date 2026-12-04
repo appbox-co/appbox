@@ -147,8 +147,6 @@ export const COPY = {
     "What each address sends and receives over the server's internet connection. Traffic between apps on the same server isn't counted.",
   trafficTotals: (up: string, down: string) =>
     `Last 30 days: ${up} up, ${down} down`,
-  upload: "Upload",
-  download: "Download",
 
   howTitle: "How it works",
   readGuide: "Read the guide",

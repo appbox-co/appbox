@@ -23,25 +23,31 @@ export default function KumoDedicatedIpv4Page() {
 
   // The traffic charts come with each Appbox's stats, so connect to the
   // servers of the Appboxes that have an address and subscribe to them.
-  const appboxes = useMemo(() => {
+  // Keyed on a string ("2:srv05 7:srv01") so that editing an address doesn't
+  // subscribe again, which would drop the range the charts asked for.
+  const watched = useMemo(() => {
     const ids = new Set(addresses?.map((address) => address.cylo_id))
-    return (cylos ?? []).filter((cylo) => ids.has(cylo.id))
+    return (cylos ?? [])
+      .filter((cylo) => ids.has(cylo.id))
+      .map((cylo) => `${cylo.id}:${cylo.server_name}`)
+      .join(" ")
   }, [addresses, cylos])
 
   useEffect(() => {
-    if (!enabled || appboxes.length === 0) return
+    if (!enabled || !watched) return
+    const appboxes = watched.split(" ").map((pair) => pair.split(":"))
     const servers = [
-      ...new Set(appboxes.map((cylo) => cylo.server_name).filter(Boolean))
+      ...new Set(appboxes.map(([, server]) => server).filter(Boolean))
     ]
     connectToServers(servers)
-    appboxes.forEach((cylo) => subscribe(`cylo:${cylo.id}`))
+    appboxes.forEach(([id]) => subscribe(`cylo:${id}`))
     return () => {
-      appboxes.forEach((cylo) => unsubscribe(`cylo:${cylo.id}`))
+      appboxes.forEach(([id]) => unsubscribe(`cylo:${id}`))
       servers.forEach((name) => disconnectFromServer(name))
     }
   }, [
     enabled,
-    appboxes,
+    watched,
     connectToServers,
     disconnectFromServer,
     subscribe,

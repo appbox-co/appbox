@@ -2,82 +2,14 @@
 
 import { useEffect, useState } from "react"
 import { Tabs } from "@cloudflare/kumo"
-import type { DedicatedIpv4Traffic } from "@/api/cylos/cylos"
 import { useCyloStats } from "@/api/cylos/hooks/use-cylos"
 import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
 import { formatBytes } from "@/lib/utils"
 import { useWebSocket } from "@/providers/websocket-provider"
-import {
-  computeStats,
-  formatMbps,
-  formatMbpsTooltip,
-  formatTooltipLabel,
-  makeXAxisFormatter,
-  TIME_RANGES
-} from "../appbox/cylo-charts"
+import { NetworkMetric, TIME_RANGES } from "../appbox/cylo-charts"
 import { Panel } from "../ui/panel"
-import { STATS_COLORS } from "../ui/stats-chart"
-import { Metric, MetricGroup } from "../ui/stats-metric"
+import { MetricGroup } from "../ui/stats-metric"
 import { COPY } from "./copy"
-
-/** One address's chart, and its 30-day totals once they have arrived. */
-function AddressMetric({
-  address,
-  traffic,
-  loading,
-  range
-}: {
-  address: string
-  /** Missing when the Appbox's stats have no entry for the address. */
-  traffic?: DedicatedIpv4Traffic
-  loading: boolean
-  range: string
-}) {
-  const data = traffic?.network_history ?? []
-  const up = computeStats(data, "upload")
-  const down = computeStats(data, "download")
-
-  return (
-    <Metric
-      layout="row"
-      title={address}
-      detail={
-        traffic &&
-        COPY.trafficTotals(
-          formatBytes(traffic.upload_total_bytes),
-          formatBytes(traffic.download_total_bytes)
-        )
-      }
-      series={[
-        {
-          key: "download",
-          label: COPY.download,
-          color: STATS_COLORS.secondary,
-          current: down.current,
-          peak: down.peak,
-          average: down.avg
-        },
-        {
-          key: "upload",
-          label: COPY.upload,
-          color: STATS_COLORS.primary,
-          current: up.current,
-          peak: up.peak,
-          average: up.avg
-        }
-      ]}
-      reverseFigures
-      data={data}
-      state={loading ? "loading" : data.length === 0 ? "empty" : "ready"}
-      format={formatMbpsTooltip}
-      xAxisFormatter={makeXAxisFormatter(range)}
-      yAxisFormatter={formatMbps}
-      tooltipFormatter={formatMbpsTooltip}
-      tooltipLabelFormatter={formatTooltipLabel}
-      yAxisWidth={88}
-    />
-  )
-}
 
 /**
  * The addresses on one Appbox. Their numbers come with the Appbox's stats,
@@ -106,17 +38,28 @@ function AppboxTraffic({
     }
   }, [cyloId, serverName, range, sendToServer])
 
-  return addresses.map((address) => (
-    <AddressMetric
-      key={address.id}
-      address={address.address}
-      traffic={stats?.dedicated_ipv4?.find(
-        (t) => t.address === address.address
-      )}
-      loading={!stats}
-      range={range}
-    />
-  ))
+  return addresses.map((address) => {
+    const traffic = stats?.dedicated_ipv4?.find(
+      (t) => t.address === address.address
+    )
+    const data = traffic?.network_history ?? []
+    return (
+      <NetworkMetric
+        key={address.id}
+        title={address.address}
+        detail={
+          traffic &&
+          COPY.trafficTotals(
+            formatBytes(traffic.upload_total_bytes),
+            formatBytes(traffic.download_total_bytes)
+          )
+        }
+        data={data}
+        state={!stats ? "loading" : data.length === 0 ? "empty" : "ready"}
+        range={range}
+      />
+    )
+  })
 }
 
 /**
