@@ -59,7 +59,9 @@ export function AssignDialog({
   error,
   onAssign
 }: AssignDialogProps) {
-  const free = all.filter((a) => a.cylo_id === null && !a.removal_pending)
+  const free = all.filter(
+    (a) => a.cylo_id === null && !a.removal_pending && !a.suspended
+  )
   const [addressId, setAddressId] = useState<string | null>(
     address ? String(address.id) : free.length === 1 ? String(free[0].id) : null
   )
@@ -182,21 +184,21 @@ export function AssignDialog({
             }
           >
             {appboxes.map((candidate) => {
-              const unavailable = UNAVAILABLE_APPBOX_STATUSES.has(
-                candidate.status
-              )
+              const reason = !candidate.dedicated_ipv4_available
+                ? COPY.appboxOutsideAmsterdam
+                : UNAVAILABLE_APPBOX_STATUSES.has(candidate.status)
+                  ? COPY.appboxUnavailable
+                  : null
               return (
                 <Select.Option
                   key={candidate.id}
                   value={String(candidate.id)}
-                  disabled={unavailable}
+                  disabled={!!reason}
                 >
                   <span className="flex items-baseline gap-1.5">
                     <span>{candidate.name}</span>
-                    {unavailable && (
-                      <span className="text-kumo-subtle">
-                        {COPY.appboxUnavailable}
-                      </span>
+                    {reason && (
+                      <span className="text-kumo-subtle">{reason}</span>
                     )}
                   </span>
                 </Select.Option>

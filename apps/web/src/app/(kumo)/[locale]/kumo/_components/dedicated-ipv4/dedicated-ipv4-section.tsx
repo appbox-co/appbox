@@ -1,15 +1,23 @@
 "use client"
 
 import { useMemo, useState, type ReactNode } from "react"
-import { Banner, Button, Empty, LinkButton } from "@cloudflare/kumo"
+import {
+  Banner,
+  Button,
+  DropdownMenu,
+  Empty,
+  LinkButton
+} from "@cloudflare/kumo"
 import {
   ArrowSquareOutIcon,
+  CaretDownIcon,
   NetworkIcon,
   ShoppingCartIcon,
   WarningCircleIcon
 } from "@phosphor-icons/react"
 import { toast } from "sonner"
 import { ApiError } from "@/api/client"
+import type { CyloSummary } from "@/api/cylos/cylos"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import {
   useAddDedicatedIpv4Forward,
@@ -24,6 +32,7 @@ import {
 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { BILLING_BASE_URL, EMPTY_IN_CARD } from "../shared"
 import { ActionDialog } from "../ui/actions-dialog"
 import { Panel } from "../ui/panel"
@@ -36,7 +45,18 @@ import { CustomPortsDialog } from "./custom-ports-dialog"
 import { appKind, forwardPorts, primaryOf, sortAddresses } from "./logic"
 
 /** Billing lists the addons a customer can order, per service, here. */
-const ORDER_URL = `${BILLING_BASE_URL}/cart.php?gid=addons`
+const ADDONS_URL = `${BILLING_BASE_URL}/cart.php?gid=addons`
+
+/** Billing's dedicated IPv4 addon. */
+const ADDON_ID = 2
+
+/**
+ * Puts the dedicated IPv4 addon for one Appbox's service in billing's cart.
+ * Billing refuses it while the addon is hidden, which it is until day 4.
+ */
+function addonUrl(appbox: CyloSummary) {
+  return `${BILLING_BASE_URL}/cart.php?a=add&aid=${ADDON_ID}&productid=${appbox.whmcs_serviceid}`
+}
 
 /** Which addresses a section shows: every one, one Appbox's, or one app's. */
 export type DedicatedIpv4Scope =
@@ -56,21 +76,74 @@ function failureMessage(error: unknown) {
   return COPY.actionFailed
 }
 
-/** Billing's addon order page, hidden while billing would refuse the order. */
-export function BuyAddressLink({ size = "base" }: { size?: "sm" | "base" }) {
+/**
+ * Buys an address in billing, for one Appbox or, without `cyloId`, for one
+ * the customer picks. From day 4 it goes straight to the addon for an
+ * Appbox that can take an address, and hides when none can. Before then,
+ * billing's addon page. Hidden while billing would refuse the order.
+ */
+export function BuyAddressLink({
+  size = "base",
+  cyloId
+}: {
+  size?: "sm" | "base"
+  cyloId?: number
+}) {
   const { error } = useMyDedicatedIpv4()
+  const { data: cylos } = useCylosSummary()
   if (isClosed(error)) return null
-  return (
+
+  const variant = size === "sm" ? "secondary" : "primary"
+  const link = (href: string) => (
     <LinkButton
-      href={ORDER_URL}
+      href={href}
       external
       size={size}
-      variant={size === "sm" ? "secondary" : "primary"}
+      variant={variant}
       icon={ShoppingCartIcon}
     >
       {COPY.buy}
       <ArrowSquareOutIcon aria-hidden="true" size={12} />
     </LinkButton>
+  )
+
+  if (!isNextLaunchWeekEnabled("day_4")) return link(ADDONS_URL)
+
+  const appboxes = (cylos ?? []).filter(
+    (cylo) =>
+      cylo.dedicated_ipv4_available &&
+      Number(cylo.whmcs_serviceid) > 0 &&
+      (cyloId === undefined || cylo.id === cyloId)
+  )
+  if (appboxes.length === 0) return null
+  if (appboxes.length === 1) return link(addonUrl(appboxes[0]))
+
+  return (
+    <DropdownMenu>
+      <DropdownMenu.Trigger
+        render={
+          <Button size={size} variant={variant} icon={ShoppingCartIcon}>
+            {COPY.buy}
+            <CaretDownIcon aria-hidden="true" size={12} />
+          </Button>
+        }
+      />
+      <DropdownMenu.Content>
+        <DropdownMenu.Group>
+          <DropdownMenu.Label>{COPY.buyFor}</DropdownMenu.Label>
+          {appboxes.map((appbox) => (
+            <DropdownMenu.LinkItem
+              key={appbox.id}
+              href={addonUrl(appbox)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {appbox.name}
+            </DropdownMenu.LinkItem>
+          ))}
+        </DropdownMenu.Group>
+      </DropdownMenu.Content>
+    </DropdownMenu>
   )
 }
 
@@ -314,7 +387,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const title = scope.kind === "account" ? COPY.yourAddresses : COPY.title
   const panelAction =
     scope.kind === "appbox" ? (
-      <BuyAddressLink size="sm" />
+      <BuyAddressLink size="sm" cyloId={scope.cyloId} />
     ) : scope.kind === "app" ? (
       <Button
         size="sm"

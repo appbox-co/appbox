@@ -12,6 +12,7 @@ export const COPY = {
   appboxDescription:
     "Addresses on this Appbox, and the ones you own that aren't on an Appbox yet.",
   buy: "Buy an address",
+  buyFor: "For which Appbox?",
   notAvailable: "Dedicated IPv4 isn't available for your account yet.",
   loadFailed: "Your addresses couldn't be loaded. Try again in a moment.",
   yourAddresses: "Your addresses",
@@ -40,6 +41,9 @@ export const COPY = {
   inOnly: "Inbound only",
   active: "Active",
   removing: "Being removed",
+  suspended: "Suspended",
+  suspendedHint:
+    "Pay any overdue invoice, or contact support, to use it again.",
   unassigned: "Not assigned",
   primary: "Primary",
   copy: (address: string) => `Copy ${address}`,
@@ -69,6 +73,7 @@ export const COPY = {
   appboxLabel: "Appbox",
   chooseAppbox: "Choose an Appbox",
   appboxUnavailable: "Suspended or moving",
+  appboxOutsideAmsterdam: "Not in Amsterdam",
   appboxUnavailableHere:
     "This Appbox is suspended or moving, so it can't take an address right now.",
   amsterdamOnly: "Only Appboxes in Amsterdam can use dedicated IPv4.",
