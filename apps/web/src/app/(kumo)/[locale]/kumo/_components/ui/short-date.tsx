@@ -2,6 +2,7 @@
 
 import { useFormatter, useLocale } from "next-intl"
 import { Tooltip } from "@cloudflare/kumo"
+import { apiDate } from "./api-date"
 
 /**
  * How long ago, or how far ahead, a time is, in the page's language: "5
@@ -15,6 +16,24 @@ export function useRelativeTime() {
     return Number.isNaN(date.getTime())
       ? ""
       : format.relativeTime(date, Date.now())
+  }
+}
+
+/**
+ * A day such as "Nov 20, 2026", in UTC so the server and the browser print
+ * the same one; "—" when there is no date.
+ */
+export function useDayFormat() {
+  const locale = useLocale()
+  return (value: string | null | undefined) => {
+    const date = value ? apiDate(value) : null
+    if (!date || Number.isNaN(date.getTime())) return "—"
+    return date.toLocaleDateString(locale, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC"
+    })
   }
 }
 

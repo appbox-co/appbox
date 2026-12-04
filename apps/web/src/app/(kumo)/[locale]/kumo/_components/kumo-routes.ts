@@ -5,6 +5,10 @@ export const kumoRoutes = {
   home: "/kumo/dashboard",
   appStore: "/kumo/appstore",
   appStoreApp: (id: number | string) => `/kumo/appstore/app/${id}`,
+  /** The public catalogue, and one app's public page, named as on the current site. */
+  apps: "/kumo/apps",
+  app: (name: string) => `/kumo/apps/${encodeURIComponent(name)}`,
+  plans: "/kumo#plans",
   installedApps: "/kumo/installedapps",
   installedApp: (id: number | string) => `/kumo/installedapps/${id}`,
   appboxes: "/kumo/appboxes",

@@ -14,6 +14,7 @@ import {
   ShelfCard,
   visibleCategories,
   type AppCovers,
+  type CardApp,
   type InstalledCounts
 } from "./app-store-cards"
 import type { AppStoreFilters } from "./use-app-store-filters"
@@ -59,7 +60,7 @@ export function featuredApps(apps: AppStoreItem[]) {
 /*  Section scaffolding                                                        */
 /* -------------------------------------------------------------------------- */
 
-function Section({
+export function Section({
   title,
   description,
   onSeeAll,
@@ -114,15 +115,18 @@ function Shelf({
 /* -------------------------------------------------------------------------- */
 
 /** A numbered chart, as in the App Store's top lists. */
-function RankedList({
+export function RankedList({
   title,
   apps,
   installed,
+  detail,
   onSeeAll
 }: {
   title: string
-  apps: AppStoreItem[]
+  apps: CardApp[]
   installed: InstalledCounts
+  /** The line under each name; the publisher and first category unless set. */
+  detail?: (app: CardApp) => string
   onSeeAll: () => void
 }) {
   return (
@@ -156,8 +160,9 @@ function RankedList({
                     <AppLink app={app} />
                   </span>
                   <span className="truncate text-sm text-kumo-subtle">
-                    {app.publisher}
-                    {category && ` · ${category.label}`}
+                    {detail
+                      ? detail(app)
+                      : `${app.publisher}${category ? ` · ${category.label}` : ""}`}
                   </span>
                 </div>
                 {count > 0 ? (
@@ -175,6 +180,52 @@ function RankedList({
         </ol>
       </LayerCard.Primary>
     </LayerCard>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Category tiles                                                             */
+/* -------------------------------------------------------------------------- */
+
+export interface CategoryTile {
+  /** What selecting the tile filters by. */
+  key: string
+  name: string
+  count: number
+}
+
+export function CategoryTiles({
+  tiles,
+  onSelect
+}: {
+  tiles: CategoryTile[]
+  onSelect: (key: string) => void
+}) {
+  return (
+    <ul className="grid list-none grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {tiles.map((tile) => {
+        const CategoryIcon = categoryIcon(tile.name)
+        return (
+          <li key={tile.key} className="min-w-0">
+            <button
+              type="button"
+              onClick={() => onSelect(tile.key)}
+              className="flex w-full cursor-pointer items-center gap-3 rounded-lg bg-kumo-base px-4 py-3 text-left ring ring-kumo-hairline outline-none hover:bg-kumo-tint focus-visible:ring-2 focus-visible:ring-kumo-brand"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-kumo-fill text-kumo-default">
+                <CategoryIcon size={18} />
+              </span>
+              <span className="grid min-w-0 gap-0.5">
+                <span className="truncate font-medium">{tile.name}</span>
+                <span className="text-sm text-kumo-subtle">
+                  {COPY.appCount(tile.count)}
+                </span>
+              </span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -260,34 +311,14 @@ export function AppStoreDiscover({
 
       {browsable.length > 0 && (
         <Section title={COPY.categories}>
-          <ul className="grid list-none grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {browsable.map(({ category, apps: inCategory }) => {
-              const CategoryIcon = categoryIcon(category.display_name)
-              return (
-                <li key={category.id} className="min-w-0">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onFiltersChange({ category: String(category.id) })
-                    }
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg bg-kumo-base px-4 py-3 text-left ring ring-kumo-hairline outline-none hover:bg-kumo-tint focus-visible:ring-2 focus-visible:ring-kumo-brand"
-                  >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-kumo-fill text-kumo-default">
-                      <CategoryIcon size={18} />
-                    </span>
-                    <span className="grid min-w-0 gap-0.5">
-                      <span className="truncate font-medium">
-                        {category.display_name}
-                      </span>
-                      <span className="text-sm text-kumo-subtle">
-                        {COPY.appCount(inCategory.length)}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+          <CategoryTiles
+            tiles={browsable.map(({ category, apps: inCategory }) => ({
+              key: String(category.id),
+              name: category.display_name,
+              count: inCategory.length
+            }))}
+            onSelect={(key) => onFiltersChange({ category: key })}
+          />
         </Section>
       )}
 

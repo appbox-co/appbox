@@ -367,6 +367,15 @@ export function toFieldValue(
 /*  Boost                                                                      */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Every plan boosts the same way today (the packages table): each boost slot
+ * adds a tenth of the app's base memory and CPU, up to 8x. The public API
+ * doesn't publish these, so the public pages use these until it does.
+ */
+export const BOOST_STEP = 0.1
+export const BOOST_CAP = 8
+export const BOOST_MAX_SLOTS = Math.ceil((BOOST_CAP - 1) / BOOST_STEP)
+
 export function clampBoost(value: number, max: number) {
   return Math.max(0, Math.min(value, Math.max(0, max)))
 }
