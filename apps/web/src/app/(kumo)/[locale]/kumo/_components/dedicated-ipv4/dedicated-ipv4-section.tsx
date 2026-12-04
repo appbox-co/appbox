@@ -29,6 +29,7 @@ import { ActionDialog } from "../ui/actions-dialog"
 import { Panel } from "../ui/panel"
 import { LinesSkeleton } from "../ui/skeletons"
 import { AddressTable, type AddressAction } from "./address-table"
+import { AddressTraffic } from "./address-traffic"
 import { AssignDialog, type AssignRequest } from "./assign-dialog"
 import { COPY } from "./copy"
 import { CustomPortsDialog } from "./custom-ports-dialog"
@@ -117,6 +118,10 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   )
   const appboxNames = useMemo(
     () => new Map((cylos ?? []).map((cylo) => [cylo.id, cylo.name])),
+    [cylos]
+  )
+  const servers = useMemo(
+    () => new Map((cylos ?? []).map((cylo) => [cylo.id, cylo.server_name])),
     [cylos]
   )
 
@@ -382,6 +387,8 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
           />
         )}
       </Panel>
+
+      {addresses && <AddressTraffic addresses={shown} servers={servers} />}
 
       <AssignDialog
         key={assignKey}
