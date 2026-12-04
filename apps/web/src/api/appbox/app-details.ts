@@ -1,7 +1,10 @@
 // This is a server-side API function
 import type { AppDetails } from "./hooks/use-app-details"
 
-const PUBLIC_APP_ENDPOINT = "https://api.appbox.co/v1/apps/public/app"
+// The API the rest of the app uses, so staging reads its own catalogue.
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://api.appbox.co/v1"
+const PUBLIC_APP_ENDPOINT = `${API_BASE_URL}/apps/public/app`
 
 function getLookupCandidates(appName: string): string[] {
   let decodedName = appName
@@ -19,6 +22,16 @@ function getLookupCandidates(appName: string): string[] {
   }
 
   return [...new Set(candidates.filter(Boolean))]
+}
+
+/** A failed lookup, with the API's status, so a 404 can be told from an outage. */
+export class AppDetailsError extends Error {
+  status?: number
+
+  constructor(message: string, status?: number) {
+    super(message)
+    this.status = status
+  }
 }
 
 export async function getAppDetails(appName: string): Promise<AppDetails> {
@@ -54,12 +67,13 @@ export async function getAppDetails(appName: string): Promise<AppDetails> {
   }
 
   if (lastResponse) {
-    throw new Error(
-      `Failed to fetch app details for ${appName}: ${lastResponse.status} ${lastResponse.statusText} - ${lastResponse.body} (${lastResponse.url})`
+    throw new AppDetailsError(
+      `Failed to fetch app details for ${appName}: ${lastResponse.status} ${lastResponse.statusText} - ${lastResponse.body} (${lastResponse.url})`,
+      lastResponse.status
     )
   }
 
-  throw new Error(
+  throw new AppDetailsError(
     `Failed to fetch app details for ${appName}: missing app name`
   )
 }

@@ -11,8 +11,8 @@ import {
   EyeSlashIcon
 } from "@phosphor-icons/react"
 import type { CustomField } from "@/api/apps/app-store"
-import { isFieldVisible } from "@/lib/dynamic-form"
-import { Panel } from "../panel"
+import { getFieldActivity } from "@/lib/install-validation"
+import { Panel } from "../ui/panel"
 
 /* -------------------------------------------------------------------------- */
 /*  Field rules, unchanged from the current design                             */
@@ -216,12 +216,13 @@ export function CustomFields({ fields, onReveal }: CustomFieldsProps) {
       field.defaultValue == null ? "" : String(field.defaultValue)
     ])
   )
-  const entries = Object.entries(fields).filter(([, field]) => {
+  const active = getFieldActivity(fields, fieldValues)
+  const entries = Object.entries(fields).filter(([key, field]) => {
     const fieldType = field.type ?? "text"
     const displayValue = String(field.defaultValue ?? "").trim()
     return (
       field.params?.showOnInstalled !== false &&
-      isFieldVisible(field, fieldValues) &&
+      active[key] &&
       !HIDDEN_TYPES.has(fieldType) &&
       displayValue.length > 0
     )

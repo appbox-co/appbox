@@ -591,13 +591,6 @@
     "external_links": {
       "billing": "Billing",
       "control_panel": "Control Panel"
-    },
-    "google_ads_landing": {
-      "apps_section": {
-        "headline_1": "More than 70 one-click apps.",
-        "headline_2": "Setup included.",
-        "description": "Install file sync, database, automation, and communication apps. Appbox configures each service."
-      }
     }
   },
   "docs": {
@@ -779,7 +772,9 @@
       "2fa_code_error": "Code must be 6 digits",
       "2fa_submit": "Verify",
       "2fa_back": "Back to login",
-      "error_2fa_invalid": "Invalid verification code"
+      "error_2fa_invalid": "Invalid verification code",
+      "app_wall_title": "{count, plural, one {# one-click app.} other {# one-click apps.}}",
+      "app_wall_title_no_count": "One-click apps."
     },
     "branding": {
       "tagline": "Your Cloud, Your Rules",
@@ -836,6 +831,7 @@
       "appboxes": "Appboxes",
       "installed_apps": "Installed Apps",
       "domains": "Custom Domains",
+      "dedicated_ipv4": "Dedicated IPv4",
       "account": "Account",
       "profile": "Profile",
       "abuse_reports": "Abuse Reports",
@@ -849,6 +845,7 @@
       "knowledgebase": "Knowledgebase"
     },
     "header": {
+      "admin": "Admin",
       "toggle_language": "Toggle Language",
       "theme_dark": "Dark",
       "theme_light": "Light",
@@ -915,6 +912,7 @@
         "cylo_adminnormalquota": "The Appbox is no longer low on space and can function normally.",
         "cylo_restarting": "Your Appbox is restarting now, your apps will be offline temporarily.",
         "cylo_restarted": "Your Appbox has finished restarting, your apps should be online shortly.",
+        "cylo_heavydiskio": "Nothing has been limited. Check your email for ways to reduce disk activity.",
         "blog": "We've just posted a new blog entry, click below to read it!",
         "hwfailure_newfailure": "A server has an issue, please look into this ASAP!",
         "criticalalert_newalert": "New critical alert, please look into this ASAP!",
@@ -1049,9 +1047,11 @@
         "maxLength": "Maximum {count} characters",
         "invalidSubdomain": "Only lowercase letters, numbers, and hyphens are allowed.",
         "subdomainInUse": "This subdomain is already in use, please try another.",
+        "rootDomainInUse": "{domain} is already used by another app.",
         "domainIpMismatch": "The IP of the domain does not match the server.",
         "selectDomain": "Please select a domain",
-        "validating": "Validating..."
+        "validating": "Validating...",
+        "fieldError": "{field}: {message}"
       },
       "searchField": {
         "selectAppboxFirst": "Select an Appbox first",
@@ -1064,6 +1064,9 @@
         "typeAppbox": "Appbox Domain",
         "typeCustom": "Custom Domain",
         "subdomain": "Subdomain",
+        "hostMode": "Address",
+        "hostModeSubdomain": "Subdomain",
+        "hostModeRoot": "{domain} itself",
         "domain": "Domain",
         "baseDomain": "Base Domain",
         "selectAppboxFirst": "Select an Appbox first",
@@ -1086,6 +1089,7 @@
         "domainAlreadyInUse": "This domain is already in use. Choose another domain or remove it from the existing app first.",
         "dnsSetupTitle": "DNS Setup",
         "dnsInstruction": "Create an A record pointing to your Appbox server:",
+        "dnsInstructionRoot": "Point {domain} at your Appbox with an A record for the host @. Delete any other A or AAAA records for {domain}, such as your registrar's parking page. A CNAME can't be used at the root of a domain.",
         "copyIp": "Copy IP address",
         "copied": "Copied!",
         "dnsNotPointing": "DNS is not pointing to the correct IP yet.",
@@ -1472,6 +1476,8 @@
       "appRemovingDescription": "{appName} is being removed from your appbox.",
       "installFailedTitle": "This app failed to install",
       "installFailedDescription": "Nothing was installed. Uninstall it, then install it again from the App Store.",
+      "installStalledTitle": "This install hasn't finished",
+      "installStalledDescription": "It started more than {minutes} minutes ago and hasn't completed. If it looks stuck, uninstall it, then install it again from the App Store.",
       "jobRunningDescription": "A job is currently running on {appName}.",
       "latestVersion": "latest",
       "customFieldEnabled": "Enabled",
@@ -1519,6 +1525,58 @@
       "expectedIp": "Expected: {ip}",
       "cancel": "Cancel",
       "searchPlaceholder": "Search domains..."
+    },
+    "dedicatedIpv4": {
+      "title": "Dedicated IPv4",
+      "pageDescription": "Give an Appbox its own public IPv4 address. Your apps answer on it, and the Appbox's outbound connections leave from it.",
+      "tabDescription": "Addresses assigned to this Appbox, and the ones you own that aren't assigned yet.",
+      "notAvailable": "Dedicated IPv4 isn't available for your account yet.",
+      "buy": "Buy an address",
+      "readGuide": "Read the guide",
+      "howTitle": "How it works",
+      "howInbound": "Your apps answer on the address on the same ports they already use. Web addresses on ports 80 and 443 stay on the shared proxy.",
+      "howOutbound": "New outbound connections from the Appbox leave from its primary address. Changing the primary changes that source.",
+      "howHost": "Only your apps' ports answer on the address. The server's own services don't.",
+      "howTiming": "Assigning brings the address up within seconds. Unassigning frees it once the old server confirms, usually within a few minutes.",
+      "howLimits": "€5 per address per month, added to your Appbox's service in billing. Only Appboxes in Amsterdam can use dedicated IPv4 for now.",
+      "loadFailed": "Your addresses couldn't be loaded. Try again in a moment.",
+      "empty": "You don't have any dedicated IPv4 addresses yet.",
+      "emptyHere": "No addresses are assigned to this Appbox, and you have none free.",
+      "emptyDescription": "Buy one in billing as an addon to your Appbox's service. It appears here within a minute of payment, ready to assign.",
+      "copy": "Copy {address}",
+      "statusActive": "Active",
+      "statusRemoving": "Being removed",
+      "statusUnassigned": "Not assigned",
+      "primary": "Primary",
+      "assignedTo": "On <appbox>{name}</appbox>",
+      "roleInOut": "Inbound and outbound",
+      "roleIn": "Inbound only",
+      "unassignedHint": "You own this address, but it isn't on an Appbox. Assign it to use it.",
+      "removingHint": "The old server is still removing it. You can assign it again once it has, usually within a few minutes.",
+      "primaryLastHint": "Make another address primary before unassigning this one.",
+      "makePrimary": "Make primary",
+      "unassign": "Unassign",
+      "assign": "Assign",
+      "cancel": "Cancel",
+      "appbox": "Appbox",
+      "chooseAppbox": "Choose an Appbox",
+      "appboxUnavailable": "unavailable",
+      "amsterdamOnly": "Only Appboxes in Amsterdam can use dedicated IPv4. Suspended or migrating Appboxes can't take an address.",
+      "assignTitle": "Assign {address}",
+      "assignDescription": "Your apps start answering on this address within seconds, on the ports they already use.",
+      "assignFirstIsPrimary": "This will be the Appbox's first address, so it becomes the primary: new outbound connections will leave from it.",
+      "assignMakePrimary": "Make it the primary address",
+      "assignMakePrimaryHint": "New outbound connections from the Appbox will leave from this address instead of the current primary.",
+      "primaryTitle": "Change the primary address",
+      "primaryDescription": "New outbound connections from {appbox} will leave from {address} instead of {current}. Connections that are already open keep their address.",
+      "unassignTitle": "Unassign {address}",
+      "unassignDescription": "Apps on {appbox} stop answering on {address}. The address stays yours, and you can assign it again once the server has removed it, usually within a few minutes.",
+      "unassignPrimaryNote": "This is the Appbox's last address, so its outbound connections will leave from the server's shared address again.",
+      "assigned": "{address} is now on {appbox}.",
+      "primaryChanged": "{address} is now the primary address.",
+      "unassigned": "{address} is unassigned.",
+      "appliedLater": "The server will apply the change within five minutes.",
+      "actionFailed": "That didn't work. Try again in a moment."
     }
   },
   "account": {

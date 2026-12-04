@@ -12,9 +12,9 @@ import { CommandPalette } from "@cloudflare/kumo"
 import { HardDrivesIcon } from "@phosphor-icons/react"
 import type { CyloSummary } from "@/api/cylos/cylos"
 import { useRouter } from "@/i18n/routing"
-import { AppIcon } from "./app-icon"
-import type { StripApp } from "./app-strip"
 import { kumoRoutes } from "./kumo-routes"
+import { AppIcon } from "./ui/app-icon"
+import type { StripApp } from "./ui/app-strip"
 
 export interface SearchItem {
   id: string
@@ -56,11 +56,8 @@ export function useQuickSearch() {
 /** Search entries for every installed app (pinned first) and every Appbox. */
 export function buildSearchGroups(
   cylos: CyloSummary[],
-  appsByCylo: ReadonlyMap<number, StripApp[]>,
-  /** Sample-data mode: link to the demo twins of the ported pages. */
-  demo = false
+  appsByCylo: ReadonlyMap<number, StripApp[]>
 ): SearchGroup[] {
-  const routes = kumoRoutes(demo)
   const apps = cylos.flatMap((cylo) =>
     (appsByCylo.get(cylo.id) ?? []).map((app) => ({ app, cylo }))
   )
@@ -75,7 +72,7 @@ export function buildSearchGroups(
         id: `app-${app.id}`,
         title: app.name,
         context: cylo.name,
-        href: routes.installedApp(app.id),
+        href: kumoRoutes.installedApp(app.id),
         icon: <AppIcon icon={app.icon} name={app.name} />
       }))
     },
@@ -86,7 +83,7 @@ export function buildSearchGroups(
         id: `cylo-${cylo.id}`,
         title: cylo.name,
         context: cylo.server_name,
-        href: routes.appbox(cylo.id),
+        href: kumoRoutes.appbox(cylo.id),
         icon: <HardDrivesIcon size={16} />
       }))
     }
@@ -122,6 +119,8 @@ function Key({ children }: { children: ReactNode }) {
 
 interface QuickSearchProviderProps {
   groups: SearchGroup[]
+  /** The search field's hint; the dashboard's names its Appboxes. */
+  placeholder?: string
   children: ReactNode
 }
 
@@ -131,6 +130,7 @@ interface QuickSearchProviderProps {
  */
 export function QuickSearchProvider({
   groups,
+  placeholder = COPY.placeholder,
   children
 }: QuickSearchProviderProps) {
   const router = useRouter()
@@ -177,7 +177,7 @@ export function QuickSearchProvider({
         onSelect={(item, { newTab }) => go(item, newTab)}
       >
         <CommandPalette.Input
-          placeholder={COPY.placeholder}
+          placeholder={placeholder}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="none"

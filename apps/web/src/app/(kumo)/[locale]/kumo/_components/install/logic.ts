@@ -1,15 +1,24 @@
 /**
- * Pure helpers for the install dialog, copied verbatim from the current
- * design so both dialogs behave the same:
+ * Pure helpers for the install dialog, taken from the current design so both
+ * dialogs decide the same things:
  *
  * - appstore/_components/install-dialog.tsx
  * - appstore/_components/domain-section.tsx
  * - components/dashboard/boost-slider.tsx
  * - components/dashboard/base-domain-selector.tsx
  * - components/dashboard/domain/dns-verification-panel.tsx
- * - components/ui/switch.tsx (isSwitchChecked only)
  *
- * Nothing in here renders. Change the originals and this file together.
+ * Most are copied unchanged. These differ:
+ *
+ * - `validateField` checks a value with the shared rules in
+ *   lib/install-validation.ts and turns what they find into the dialog's
+ *   translated messages.
+ * - `isFieldRequired` treats rules that are not a list as no rules.
+ * - `mapCustomFieldToFormConfig` gives a date field a YYYY-MM-DD placeholder.
+ * - `isSwitchChecked` came from components/ui/switch.tsx, which is gone.
+ *
+ * Nothing in here renders. Until the current design is removed, change the
+ * originals and this file together.
  */
 
 import type { CustomField } from "@/api/apps/app-store"
@@ -22,7 +31,6 @@ import type { FormFieldConfig } from "@/types/dashboard"
 /*  Constants                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export const BILLING_BASE_URL = "https://billing.appbox.co"
 export const MARKETING_URL = "/"
 
 export const SKIP_INPUT_TYPES = new Set([
@@ -358,6 +366,15 @@ export function toFieldValue(
 /* -------------------------------------------------------------------------- */
 /*  Boost                                                                      */
 /* -------------------------------------------------------------------------- */
+
+/**
+ * Every plan boosts the same way today (the packages table): each boost slot
+ * adds a tenth of the app's base memory and CPU, up to 8x. The public API
+ * doesn't publish these, so the public pages use these until it does.
+ */
+export const BOOST_STEP = 0.1
+export const BOOST_CAP = 8
+export const BOOST_MAX_SLOTS = Math.ceil((BOOST_CAP - 1) / BOOST_STEP)
 
 export function clampBoost(value: number, max: number) {
   return Math.max(0, Math.min(value, Math.max(0, max)))

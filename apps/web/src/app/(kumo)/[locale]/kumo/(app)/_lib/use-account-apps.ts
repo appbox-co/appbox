@@ -5,9 +5,9 @@ import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import { getPinnedApps } from "@/api/pinned-apps/pinned-apps"
 import { queryKeys } from "@/constants/query-keys"
-import { toStripApps, type StripApp } from "../../_components/app-strip"
 import { buildSearchGroups } from "../../_components/quick-search"
 import type { Loadable } from "../../_components/shared"
+import { toStripApps, type StripApp } from "../../_components/ui/app-strip"
 
 export function toLoadable<TData, TItem>(
   query: UseQueryResult<TData>,
@@ -21,11 +21,15 @@ export function toLoadable<TData, TItem>(
 /**
  * The signed-in user's Appboxes and installed apps (pinned first), plus the
  * matching quick search entries, so every prototype page offers the same ⌘K
- * results.
+ * results. Pages that show VM power controls pass `watchVmControl`.
  */
-export function useAccountApps() {
+export function useAccountApps({
+  watchVmControl = false
+}: { watchVmControl?: boolean } = {}) {
   const cylosSummary = useCylosSummary()
-  const installedApps = useInstalledApps()
+  const installedApps = useInstalledApps(undefined, undefined, {
+    watchVmControl
+  })
   const cylos = cylosSummary.data ?? []
 
   // Pins are stored per Appbox, so fetch them for each one (same cache keys

@@ -1153,7 +1153,8 @@ export function useWsQueryInvalidation(wsContext?: {
           const historyPayload = {
             disk_history: stats.disk_history,
             diskio_history: stats.diskio_history,
-            network_history: stats.network_history
+            network_history: stats.network_history,
+            dedicated_ipv4: stats.dedicated_ipv4
           }
 
           // Cache key includes the range: ["cylos", id, "stats", range]

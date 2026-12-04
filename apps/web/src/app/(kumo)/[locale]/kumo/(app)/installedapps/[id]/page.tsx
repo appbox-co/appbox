@@ -24,12 +24,11 @@ import type {
   JobProgressData,
   NotificationCreatedData
 } from "@/lib/websocket/types"
-import { useAuth } from "@/providers/auth-provider"
 import { useWebSocket } from "@/providers/websocket-provider"
 import { InstalledAppDevPanel } from "../../_dev/installed-app-dev-panel"
-import { useAccountApps } from "../../_lib/use-account-apps"
+import { useAccountShell } from "../../_lib/use-account-shell"
 import { AppShell } from "../../../_components/app-shell"
-import { InstalledAppView } from "../../../_components/installed-app-view"
+import { InstalledAppView } from "../../../_components/installed/installed-app-view"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
 const COPY = {
@@ -43,8 +42,8 @@ interface KumoInstalledAppPageProps {
 
 /**
  * Kumo prototype of one installed app's management page, on live account
- * data. The data and live-update wiring below is the current page's, unchanged
- * apart from where it sends you once the app has been removed.
+ * data. The data and live-update wiring below is the current page's, with
+ * links to Kumo's pages.
  */
 export default function KumoInstalledAppPage({
   params
@@ -53,13 +52,17 @@ export default function KumoInstalledAppPage({
   const appId = Number(id)
   const t = useTranslations("appboxmanager.appDetail")
   const router = useRouter()
-  const routes = kumoRoutes(false)
-  const { user, logout } = useAuth()
-  const { searchGroups } = useAccountApps()
+  const { shell } = useAccountShell()
 
   const queryClient = useQueryClient()
 
-  const { data: app, isLoading, error } = useInstalledApp(appId)
+  const {
+    data: app,
+    isLoading,
+    error
+  } = useInstalledApp(appId, {
+    watchVmControl: true
+  })
   const { data: cylo } = useCylo(app?.cylo_id ?? 0)
   const { data: appVersions } = useAppVersions(app?.app_id ?? 0)
   const revealCustomFieldMutation = useRevealInstalledAppCustomField(appId)
@@ -132,16 +135,7 @@ export default function KumoInstalledAppPage({
   ])
 
   /* Handle job events directly: no TanStack Query cache in the loop */
-  const handleJobStarted = useCallback(
-    (data: JobProgressData) => {
-      if (Number(data.instance_id) === appId) {
-        setJob(data)
-      }
-    },
-    [appId]
-  )
-
-  const handleJobProgress = useCallback(
+  const handleJob = useCallback(
     (data: JobProgressData) => {
       if (Number(data.instance_id) === appId) {
         setJob(data)
@@ -176,9 +170,7 @@ export default function KumoInstalledAppPage({
       if (notif.type !== "instance" || Number(notif.relid) !== appId) return
 
       if (notif.action === "removed") {
-        // The current design returns to the Appbox; that page is not ported
-        // yet, so the prototype returns to its installed apps list.
-        router.push(routes.installedApps)
+        router.push(app ? kumoRoutes.appbox(app.cylo_id) : kumoRoutes.appboxes)
         return
       }
 
@@ -195,7 +187,7 @@ export default function KumoInstalledAppPage({
         queryClient.invalidateQueries({ queryKey: queryKeys.installedApps.all })
       }
     },
-    [appId, router, routes.installedApps, queryClient]
+    [appId, app, router, queryClient]
   )
 
   const handleCustomTableChanged = useCallback(
@@ -203,13 +195,10 @@ export default function KumoInstalledAppPage({
       const payload = msg.data as { instance_id?: number | string }
       if (Number(payload?.instance_id) !== appId) return
 
-      // Refresh both table definitions and row datasets when another client
-      // mutates custom-table rows for this instance.
+      // Refresh the table definitions and, under the same key, their rows
+      // and changes, when another client changes this instance's tables.
       queryClient.invalidateQueries({
         queryKey: queryKeys.customTables.byInstance(appId)
-      })
-      queryClient.invalidateQueries({
-        queryKey: ["customTables", "instance", appId]
       })
     },
     [appId, queryClient]
@@ -230,10 +219,10 @@ export default function KumoInstalledAppPage({
   useEffect(() => {
     const unsubs = [
       on(WS_SERVER_EVENTS.JOB_STARTED, (msg) =>
-        handleJobStarted(msg.data as JobProgressData)
+        handleJob(msg.data as JobProgressData)
       ),
       on(WS_SERVER_EVENTS.JOB_PROGRESS, (msg) =>
-        handleJobProgress(msg.data as JobProgressData)
+        handleJob(msg.data as JobProgressData)
       ),
       on(WS_SERVER_EVENTS.JOB_COMPLETED, (msg) =>
         handleJobDone(msg.data as { instance_id: number | string })
@@ -249,8 +238,7 @@ export default function KumoInstalledAppPage({
     return () => unsubs.forEach((u) => u())
   }, [
     on,
-    handleJobStarted,
-    handleJobProgress,
+    handleJob,
     handleJobDone,
     handleNotification,
     handleCustomTableChanged,
@@ -266,17 +254,13 @@ export default function KumoInstalledAppPage({
     }
   }
 
-  const userName = user.alias || user.firstname || user.email
-
   return (
     <AppShell
       width="wide"
       title={app?.display_name ?? COPY.fallbackTitle}
-      parents={[{ label: COPY.installedApps, href: routes.installedApps }]}
+      parents={[{ label: COPY.installedApps, href: kumoRoutes.installedApps }]}
       currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
-      user={{ name: userName, email: user.email }}
-      search={searchGroups}
-      onSignOut={() => void logout()}
+      {...shell}
     >
       <InstalledAppView
         app={
