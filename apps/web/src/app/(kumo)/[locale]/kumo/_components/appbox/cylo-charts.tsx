@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { Tabs } from "@cloudflare/kumo"
 import type { CyloDetail } from "@/api/cylos/cylos"
@@ -29,7 +29,7 @@ const COPY = {
 /* -------------------------------------------------------------------------- */
 
 /** Compute peak / current / avg for a numeric key across a data array. */
-export function computeStats(
+function computeStats(
   data: Array<Record<string, number | string>>,
   key: string
 ): { peak: number | null; current: number | null; avg: number | null } {
@@ -52,7 +52,7 @@ export const TIME_RANGES = [
   { label: "30d", value: "30d" }
 ]
 
-export function makeXAxisFormatter(range: string) {
+function makeXAxisFormatter(range: string) {
   return (value: unknown): string => {
     const date = new Date(value as string)
     if (isNaN(date.getTime())) return ""
@@ -66,7 +66,7 @@ export function makeXAxisFormatter(range: string) {
   }
 }
 
-export function formatTooltipLabel(value: unknown): string {
+function formatTooltipLabel(value: unknown): string {
   const date = new Date(value as string)
   if (isNaN(date.getTime())) return String(value)
   return date.toLocaleString("en-US", {
@@ -84,7 +84,7 @@ function formatBytesTooltip(value: unknown): string {
   return formatBytes(value as number, 2)
 }
 
-export function formatMbps(value: unknown): string {
+function formatMbps(value: unknown): string {
   const v = Number(value ?? 0)
   if (v >= 1000) return `${(v / 1000).toFixed(1)} Gbps`
   if (v >= 1) return `${v.toFixed(1)} Mbps`
@@ -92,7 +92,7 @@ export function formatMbps(value: unknown): string {
   if (v > 0) return `${(v * 1000).toFixed(1)} Kbps`
   return "0"
 }
-export function formatMbpsTooltip(value: unknown): string {
+function formatMbpsTooltip(value: unknown): string {
   const v = Number(value ?? 0)
   if (v >= 1000) return `${(v / 1000).toFixed(2)} Gbps`
   if (v >= 1) return `${v.toFixed(2)} Mbps`
@@ -105,6 +105,66 @@ function formatPercent(value: unknown): string {
 }
 function formatPercentTooltip(value: unknown): string {
   return `${Number(value ?? 0).toFixed(2)}%`
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Network metric                                                             */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Upload and download over a range, in Mbps: the Appbox's network chart, and
+ * the chart of each of its dedicated addresses.
+ */
+export function NetworkMetric({
+  title,
+  detail,
+  data,
+  state,
+  range
+}: {
+  title: string
+  detail?: ReactNode
+  data: { timestamp: string; upload: number; download: number }[]
+  state: MetricState
+  range: string
+}) {
+  const up = useMemo(() => computeStats(data, "upload"), [data])
+  const down = useMemo(() => computeStats(data, "download"), [data])
+
+  return (
+    <Metric
+      layout="row"
+      title={title}
+      detail={detail}
+      series={[
+        {
+          key: "download",
+          label: COPY.download,
+          color: STATS_COLORS.secondary,
+          current: down.current,
+          peak: down.peak,
+          average: down.avg
+        },
+        {
+          key: "upload",
+          label: COPY.upload,
+          color: STATS_COLORS.primary,
+          current: up.current,
+          peak: up.peak,
+          average: up.avg
+        }
+      ]}
+      reverseFigures
+      data={data}
+      state={state}
+      format={formatMbpsTooltip}
+      xAxisFormatter={makeXAxisFormatter(range)}
+      yAxisFormatter={formatMbps}
+      tooltipFormatter={formatMbpsTooltip}
+      tooltipLabelFormatter={formatTooltipLabel}
+      yAxisWidth={88}
+    />
+  )
 }
 
 /* -------------------------------------------------------------------------- */
@@ -175,14 +235,6 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
   const ioUserStats = useMemo(
     () => computeStats(diskioData, "user_util"),
     [diskioData]
-  )
-  const netUpStats = useMemo(
-    () => computeStats(networkData, "upload"),
-    [networkData]
-  )
-  const netDownStats = useMemo(
-    () => computeStats(networkData, "download"),
-    [networkData]
   )
 
   /* ---- Reference lines ---- */
@@ -283,36 +335,11 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
         />
 
         {/* Network Traffic */}
-        <Metric
-          layout="row"
+        <NetworkMetric
           title={t("cyloDetail.networkTraffic")}
-          series={[
-            {
-              key: "download",
-              label: COPY.download,
-              color: STATS_COLORS.secondary,
-              current: netDownStats.current,
-              peak: netDownStats.peak,
-              average: netDownStats.avg
-            },
-            {
-              key: "upload",
-              label: COPY.upload,
-              color: STATS_COLORS.primary,
-              current: netUpStats.current,
-              peak: netUpStats.peak,
-              average: netUpStats.avg
-            }
-          ]}
-          reverseFigures
           data={networkData}
           state={stateOf(networkData)}
-          format={formatMbpsTooltip}
-          xAxisFormatter={xAxisFormatter}
-          yAxisFormatter={formatMbps}
-          tooltipFormatter={formatMbpsTooltip}
-          tooltipLabelFormatter={formatTooltipLabel}
-          yAxisWidth={88}
+          range={statsRange}
         />
       </MetricGroup>
     </Panel>

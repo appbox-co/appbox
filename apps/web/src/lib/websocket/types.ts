@@ -179,7 +179,12 @@ export interface InstanceStateData {
   cylo_id: number
   /** Mirrors InstalledApp.status — emitted by the queue worker after job.completed/job.failed */
   status:
-    "online" | "offline" | "inactive" | "installing" | "updating" | "deleting"
+    | "online"
+    | "offline"
+    | "inactive"
+    | "installing"
+    | "updating"
+    | "deleting"
 }
 
 /** Full stats payload pushed by the stats.update event from ws-gateway */
