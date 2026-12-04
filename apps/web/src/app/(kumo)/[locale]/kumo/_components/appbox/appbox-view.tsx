@@ -15,7 +15,7 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { RAIL_FALLBACK, ShellBar, ShellRail } from "../app-shell"
 import { COPY as IPV4_COPY } from "../dedicated-ipv4/copy"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
-import { useDedicatedIpv4Enabled } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
+import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { InstalledAppsList } from "../installed/installed-apps-list"
 import {
   InstanceStatusBadge,
@@ -70,7 +70,9 @@ export function AppboxView({
   const t = useTranslations("appboxmanager")
   const [activeTab, setActiveTab] = useState("summary")
   const [restartOpen, setRestartOpen] = useState(false)
-  const dedicatedIpv4 = useDedicatedIpv4Enabled()
+  const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
+    cyloState.status === "ready" ? cyloState.data.id : undefined
+  )
 
   if (cyloState.status === "loading") return <ViewSkeleton />
 

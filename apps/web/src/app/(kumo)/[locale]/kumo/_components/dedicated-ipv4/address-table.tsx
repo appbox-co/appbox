@@ -72,6 +72,10 @@ function Status({ address }: { address: DedicatedIpv4Address }) {
       <Badge variant="warning" appearance="dot">
         {COPY.removing}
       </Badge>
+    ) : address.suspended ? (
+      <Badge variant="error" appearance="dot">
+        {COPY.suspended}
+      </Badge>
     ) : (
       <Badge variant="neutral" appearance="dot">
         {COPY.unassigned}
@@ -105,7 +109,11 @@ export function AddressTable({
     if (address.cylo_id === null) {
       return (
         <span className="text-kumo-subtle">
-          {address.removal_pending ? COPY.removingHint : COPY.notOnAppbox}
+          {address.removal_pending
+            ? COPY.removingHint
+            : address.suspended
+              ? COPY.suspendedHint
+              : COPY.notOnAppbox}
         </span>
       )
     }
@@ -150,6 +158,7 @@ export function AddressTable({
 
   const actions = (address: DedicatedIpv4Address) => {
     if (address.cylo_id === null) {
+      if (address.suspended) return null
       return (
         <Button
           size="sm"

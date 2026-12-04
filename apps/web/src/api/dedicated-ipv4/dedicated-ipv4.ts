@@ -26,6 +26,12 @@ export interface DedicatedIpv4Address {
    * be assigned again once that happens, within minutes.
    */
   removal_pending: boolean
+  /**
+   * Billing has suspended its addon. It stays the customer's, unassigned,
+   * and can't be assigned until billing unsuspends it. Left out by an API
+   * from before suspension.
+   */
+  suspended?: boolean
   assigned_at: string | null
   /**
    * Custom ports on an address shared by an Appbox. Left out by an API from
