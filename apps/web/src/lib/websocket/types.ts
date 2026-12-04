@@ -7,6 +7,8 @@
  * 2. Per-server (cylo-serverapi): job progress, instance state, resource stats
  */
 
+import type { DedicatedIpv4Traffic } from "@/api/cylos/cylos"
+
 // ── Message Envelope ──
 
 export interface WsMessage<T = unknown> {
@@ -177,12 +179,7 @@ export interface InstanceStateData {
   cylo_id: number
   /** Mirrors InstalledApp.status — emitted by the queue worker after job.completed/job.failed */
   status:
-    | "online"
-    | "offline"
-    | "inactive"
-    | "installing"
-    | "updating"
-    | "deleting"
+    "online" | "offline" | "inactive" | "installing" | "updating" | "deleting"
 }
 
 /** Full stats payload pushed by the stats.update event from ws-gateway */
@@ -195,6 +192,7 @@ export interface StatsUpdateData {
   /** 30-day cumulative totals in bytes (always 30d regardless of chart range) */
   upload_total_bytes: number
   download_total_bytes: number
+  dedicated_ipv4?: DedicatedIpv4Traffic[]
 }
 
 export interface QuotaUpdateData {

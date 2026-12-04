@@ -142,6 +142,14 @@ export const COPY = {
   portAdded: (ports: string, app: string) => `${ports} now goes to ${app}.`,
   portRemoved: (ports: string) => `${ports} is no longer forwarded.`,
 
+  trafficTitle: "Traffic over time",
+  trafficDescription:
+    "What each address sends and receives over the server's internet connection. Traffic between apps on the same server isn't counted.",
+  trafficTotals: (up: string, down: string) =>
+    `Last 30 days: ${up} up, ${down} down`,
+  upload: "Upload",
+  download: "Download",
+
   howTitle: "How it works",
   readGuide: "Read the guide",
   howAllTitle: "All apps on an Appbox",

@@ -29,7 +29,7 @@ const COPY = {
 /* -------------------------------------------------------------------------- */
 
 /** Compute peak / current / avg for a numeric key across a data array. */
-function computeStats(
+export function computeStats(
   data: Array<Record<string, number | string>>,
   key: string
 ): { peak: number | null; current: number | null; avg: number | null } {
@@ -46,13 +46,13 @@ function computeStats(
 /*  Chart formatters                                                           */
 /* -------------------------------------------------------------------------- */
 
-const TIME_RANGES = [
+export const TIME_RANGES = [
   { label: "24h", value: "24h" },
   { label: "7d", value: "7d" },
   { label: "30d", value: "30d" }
 ]
 
-function makeXAxisFormatter(range: string) {
+export function makeXAxisFormatter(range: string) {
   return (value: unknown): string => {
     const date = new Date(value as string)
     if (isNaN(date.getTime())) return ""
@@ -66,7 +66,7 @@ function makeXAxisFormatter(range: string) {
   }
 }
 
-function formatTooltipLabel(value: unknown): string {
+export function formatTooltipLabel(value: unknown): string {
   const date = new Date(value as string)
   if (isNaN(date.getTime())) return String(value)
   return date.toLocaleString("en-US", {
@@ -84,7 +84,7 @@ function formatBytesTooltip(value: unknown): string {
   return formatBytes(value as number, 2)
 }
 
-function formatMbps(value: unknown): string {
+export function formatMbps(value: unknown): string {
   const v = Number(value ?? 0)
   if (v >= 1000) return `${(v / 1000).toFixed(1)} Gbps`
   if (v >= 1) return `${v.toFixed(1)} Mbps`
@@ -92,7 +92,7 @@ function formatMbps(value: unknown): string {
   if (v > 0) return `${(v * 1000).toFixed(1)} Kbps`
   return "0"
 }
-function formatMbpsTooltip(value: unknown): string {
+export function formatMbpsTooltip(value: unknown): string {
   const v = Number(value ?? 0)
   if (v >= 1000) return `${(v / 1000).toFixed(2)} Gbps`
   if (v >= 1) return `${v.toFixed(2)} Mbps`

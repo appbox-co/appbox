@@ -88,6 +88,18 @@ export interface CyloStats {
   disk_history: { timestamp: string; used: number; total: number }[]
   diskio_history: { timestamp: string; user_util: number; io_util: number }[]
   network_history: { timestamp: string; upload: number; download: number }[]
+  /** Each dedicated address the Appbox has now, sorted by address. */
+  dedicated_ipv4?: DedicatedIpv4Traffic[]
+}
+
+/** A dedicated IPv4 address's traffic over the server's uplink. */
+export interface DedicatedIpv4Traffic {
+  address: string
+  /** Mbps per interval. Upload is traffic leaving the address. */
+  network_history: { timestamp: string; upload: number; download: number }[]
+  /** The last 30 days, whatever the range. */
+  upload_total_bytes: number
+  download_total_bytes: number
 }
 
 export interface CyloDiskQuota {

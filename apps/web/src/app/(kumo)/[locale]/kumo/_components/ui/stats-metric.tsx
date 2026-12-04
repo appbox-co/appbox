@@ -133,6 +133,8 @@ interface MetricProps extends Pick<
 > {
   layout?: MetricLayout
   title: string
+  /** A line under the title. */
+  detail?: ReactNode
   /** In drawing order: a later line is drawn over an earlier one. */
   series: MetricSeries[]
   /** List the figures last series first, when that is the one that leads. */
@@ -150,6 +152,7 @@ interface MetricProps extends Pick<
 export function Metric({
   layout = "cell",
   title,
+  detail,
   series,
   reverseFigures = false,
   state,
@@ -171,6 +174,7 @@ export function Metric({
     >
       <div className="grid min-w-0 grid-cols-1 gap-1.5">
         <h3 className="text-sm text-kumo-subtle">{title}</h3>
+        {detail && <p className="text-xs text-kumo-subtle">{detail}</p>}
         <div
           className={cn(
             "grid gap-x-6 gap-y-3",
