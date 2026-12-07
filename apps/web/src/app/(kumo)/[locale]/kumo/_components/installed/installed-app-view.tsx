@@ -25,7 +25,7 @@ import { useAuth } from "@/providers/auth-provider"
 import { ShellBar } from "../app-shell"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { canHoldAddress } from "../dedicated-ipv4/logic"
-import { useDedicatedIpv4Enabled } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
+import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, upgradeUrl, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"
@@ -102,7 +102,9 @@ export function InstalledAppView({
   const t = useTranslations("appboxmanager.appDetail")
   const locale = useLocale()
   const { isAdmin } = useAuth()
-  const dedicatedIpv4 = useDedicatedIpv4Enabled()
+  const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
+    appState.status === "ready" ? appState.data.cylo_id : undefined
+  )
   const [activeTab, setActiveTab] = useState("overview")
 
   if (appState.status === "loading") return <ViewSkeleton icon aside />

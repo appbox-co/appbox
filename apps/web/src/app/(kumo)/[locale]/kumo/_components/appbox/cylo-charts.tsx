@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { Tabs } from "@cloudflare/kumo"
 import type { CyloDetail } from "@/api/cylos/cylos"
@@ -46,7 +46,7 @@ function computeStats(
 /*  Chart formatters                                                           */
 /* -------------------------------------------------------------------------- */
 
-const TIME_RANGES = [
+export const TIME_RANGES = [
   { label: "24h", value: "24h" },
   { label: "7d", value: "7d" },
   { label: "30d", value: "30d" }
@@ -105,6 +105,66 @@ function formatPercent(value: unknown): string {
 }
 function formatPercentTooltip(value: unknown): string {
   return `${Number(value ?? 0).toFixed(2)}%`
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Network metric                                                             */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Upload and download over a range, in Mbps: the Appbox's network chart, and
+ * the chart of each of its dedicated addresses.
+ */
+export function NetworkMetric({
+  title,
+  detail,
+  data,
+  state,
+  range
+}: {
+  title: string
+  detail?: ReactNode
+  data: { timestamp: string; upload: number; download: number }[]
+  state: MetricState
+  range: string
+}) {
+  const up = useMemo(() => computeStats(data, "upload"), [data])
+  const down = useMemo(() => computeStats(data, "download"), [data])
+
+  return (
+    <Metric
+      layout="row"
+      title={title}
+      detail={detail}
+      series={[
+        {
+          key: "download",
+          label: COPY.download,
+          color: STATS_COLORS.secondary,
+          current: down.current,
+          peak: down.peak,
+          average: down.avg
+        },
+        {
+          key: "upload",
+          label: COPY.upload,
+          color: STATS_COLORS.primary,
+          current: up.current,
+          peak: up.peak,
+          average: up.avg
+        }
+      ]}
+      reverseFigures
+      data={data}
+      state={state}
+      format={formatMbpsTooltip}
+      xAxisFormatter={makeXAxisFormatter(range)}
+      yAxisFormatter={formatMbps}
+      tooltipFormatter={formatMbpsTooltip}
+      tooltipLabelFormatter={formatTooltipLabel}
+      yAxisWidth={88}
+    />
+  )
 }
 
 /* -------------------------------------------------------------------------- */
@@ -175,14 +235,6 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
   const ioUserStats = useMemo(
     () => computeStats(diskioData, "user_util"),
     [diskioData]
-  )
-  const netUpStats = useMemo(
-    () => computeStats(networkData, "upload"),
-    [networkData]
-  )
-  const netDownStats = useMemo(
-    () => computeStats(networkData, "download"),
-    [networkData]
   )
 
   /* ---- Reference lines ---- */
@@ -283,36 +335,11 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
         />
 
         {/* Network Traffic */}
-        <Metric
-          layout="row"
+        <NetworkMetric
           title={t("cyloDetail.networkTraffic")}
-          series={[
-            {
-              key: "download",
-              label: COPY.download,
-              color: STATS_COLORS.secondary,
-              current: netDownStats.current,
-              peak: netDownStats.peak,
-              average: netDownStats.avg
-            },
-            {
-              key: "upload",
-              label: COPY.upload,
-              color: STATS_COLORS.primary,
-              current: netUpStats.current,
-              peak: netUpStats.peak,
-              average: netUpStats.avg
-            }
-          ]}
-          reverseFigures
           data={networkData}
           state={stateOf(networkData)}
-          format={formatMbpsTooltip}
-          xAxisFormatter={xAxisFormatter}
-          yAxisFormatter={formatMbps}
-          tooltipFormatter={formatMbpsTooltip}
-          tooltipLabelFormatter={formatTooltipLabel}
-          yAxisWidth={88}
+          range={statsRange}
         />
       </MetricGroup>
     </Panel>

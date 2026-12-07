@@ -7,6 +7,8 @@
  * 2. Per-server (cylo-serverapi): job progress, instance state, resource stats
  */
 
+import type { DedicatedIpv4Traffic } from "@/api/cylos/cylos"
+
 // ── Message Envelope ──
 
 export interface WsMessage<T = unknown> {
@@ -195,6 +197,7 @@ export interface StatsUpdateData {
   /** 30-day cumulative totals in bytes (always 30d regardless of chart range) */
   upload_total_bytes: number
   download_total_bytes: number
+  dedicated_ipv4?: DedicatedIpv4Traffic[]
 }
 
 export interface QuotaUpdateData {

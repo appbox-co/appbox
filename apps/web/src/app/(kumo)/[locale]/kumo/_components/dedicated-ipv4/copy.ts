@@ -12,6 +12,7 @@ export const COPY = {
   appboxDescription:
     "Addresses on this Appbox, and the ones you own that aren't on an Appbox yet.",
   buy: "Buy an address",
+  buyFor: "For which Appbox?",
   notAvailable: "Dedicated IPv4 isn't available for your account yet.",
   loadFailed: "Your addresses couldn't be loaded. Try again in a moment.",
   yourAddresses: "Your addresses",
@@ -40,6 +41,9 @@ export const COPY = {
   inOnly: "Inbound only",
   active: "Active",
   removing: "Being removed",
+  suspended: "Suspended",
+  suspendedHint:
+    "Pay any overdue invoice, or contact support, to use it again.",
   unassigned: "Not assigned",
   primary: "Primary",
   copy: (address: string) => `Copy ${address}`,
@@ -69,6 +73,7 @@ export const COPY = {
   appboxLabel: "Appbox",
   chooseAppbox: "Choose an Appbox",
   appboxUnavailable: "Suspended or moving",
+  appboxOutsideAmsterdam: "Not in Amsterdam",
   appboxUnavailableHere:
     "This Appbox is suspended or moving, so it can't take an address right now.",
   amsterdamOnly: "Only Appboxes in Amsterdam can use dedicated IPv4.",
@@ -141,6 +146,12 @@ export const COPY = {
   close: "Close",
   portAdded: (ports: string, app: string) => `${ports} now goes to ${app}.`,
   portRemoved: (ports: string) => `${ports} is no longer forwarded.`,
+
+  trafficTitle: "Traffic over time",
+  trafficDescription:
+    "What each address sends and receives over the server's internet connection. Traffic between apps on the same server isn't counted.",
+  trafficTotals: (up: string, down: string) =>
+    `Last 30 days: ${up} up, ${down} down`,
 
   howTitle: "How it works",
   readGuide: "Read the guide",
