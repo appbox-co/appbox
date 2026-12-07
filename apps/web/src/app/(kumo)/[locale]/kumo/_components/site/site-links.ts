@@ -142,7 +142,7 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: ArrowsLeftRightIcon,
               title: "Alternatives",
               text: "Apps and what they replace",
-              href: "/alternativesto"
+              href: kumoRoutes.alternatives
             }
           ]
         },
