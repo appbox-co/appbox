@@ -77,6 +77,7 @@ import { ResourcesRow } from "./app-resources"
 import { AppRow, TABLE_FRAME } from "./app-row"
 import type { ListedApp } from "./catalogue-data"
 import { QuestionBand } from "./question-band"
+import { host, Separator } from "./trust-row"
 
 const COPY = {
   apps: "Apps",
@@ -157,14 +158,6 @@ const FEATURE_ICONS: Record<string, Icon> = {
   zap: LightningIcon
 }
 
-function host(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "")
-  } catch {
-    return url
-  }
-}
-
 /** The button under a section that shows the rest of it. */
 function ShowMore({ label, onClick }: { label: string; onClick: () => void }) {
   return (
@@ -197,10 +190,6 @@ function Fold({
       {!open && <ShowMore label={label} onClick={() => setOpen(true)} />}
     </>
   )
-}
-
-function Separator() {
-  return <span className="ks-sep" aria-hidden="true" />
 }
 
 /**

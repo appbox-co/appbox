@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Button, cn, Dialog } from "@cloudflare/kumo"
+import { Button, cn } from "@cloudflare/kumo"
 import {
   ArrowsOutSimpleIcon,
   CaretLeftIcon,
-  CaretRightIcon,
-  XIcon
+  CaretRightIcon
 } from "@phosphor-icons/react"
 import type { ScreenshotImage } from "@/types/marketing-blocks"
 import { screenshotUrl } from "./screenshot-data"
+import { ScreenshotDialog } from "./screenshot-dialog"
 
 const COPY = {
   heading: "Screenshots",
@@ -23,8 +23,7 @@ const COPY = {
   counter: (index: number, total: number) => `${index} of ${total}`,
   expand: "View full size",
   previous: "Previous screenshot",
-  next: "Next screenshot",
-  close: "Close"
+  next: "Next screenshot"
 } as const
 
 interface AppScreenshotsProps {
@@ -253,86 +252,57 @@ export function AppScreenshots({
         </ul>
       )}
 
-      <Dialog.Root open={open} onOpenChange={setOpen}>
-        {/* As wide as the screen allows while the whole screenshot still fits its height. */}
-        <Dialog
-          size="xl"
-          className="p-4 sm:top-8 sm:w-[min(96rem,calc(100vw_-_2rem),calc((100dvh_-_15rem)_*_16_/_9_+_2rem))]"
-        >
-          {/* Arrow keys page through the screenshots while the viewer has focus. */}
-          <div
-            className="grid grid-cols-1 gap-3"
-            onKeyDown={(event) => {
-              if (count < 2) return
-              const forward =
-                getComputedStyle(event.currentTarget).direction === "rtl"
-                  ? "ArrowLeft"
-                  : "ArrowRight"
-              if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                go(active + (event.key === forward ? 1 : -1), true)
-              }
-            }}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <Dialog.Title className="min-w-0 truncate text-base font-semibold">
-                {appName}
-                {count > 1 && (
-                  <span className="font-normal text-kumo-subtle">
-                    {" · "}
-                    {COPY.counter(active + 1, count)}
-                  </span>
-                )}
-              </Dialog.Title>
-              <Dialog.Close
-                render={
-                  <Button
-                    variant="ghost"
-                    shape="square"
-                    icon={XIcon}
-                    aria-label={COPY.close}
-                  />
-                }
+      <ScreenshotDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={
+          <>
+            {appName}
+            {count > 1 && (
+              <span className="font-normal text-kumo-subtle">
+                {" · "}
+                {COPY.counter(active + 1, count)}
+              </span>
+            )}
+          </>
+        }
+        src={current && screenshotUrl(current.src)}
+        alt={current ? altFor(current) : ""}
+        caption={
+          current?.caption || count > 1
+            ? current?.caption || current?.alt || ""
+            : undefined
+        }
+        controls={
+          count > 1 && (
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Button
+                shape="square"
+                icon={<CaretLeftIcon className="rtl:rotate-180" />}
+                aria-label={COPY.previous}
+                onClick={() => go(active - 1, true)}
+              />
+              <Button
+                shape="square"
+                icon={<CaretRightIcon className="rtl:rotate-180" />}
+                aria-label={COPY.next}
+                onClick={() => go(active + 1, true)}
               />
             </div>
-
-            <div className="relative aspect-video overflow-hidden rounded-lg bg-kumo-tint">
-              {current && (
-                <Image
-                  src={screenshotUrl(current.src)}
-                  alt={altFor(current)}
-                  fill
-                  sizes="100vw"
-                  className="object-contain"
-                />
-              )}
-            </div>
-
-            {(current?.caption || count > 1) && (
-              <div className="flex min-h-9 items-center justify-between gap-3">
-                <Dialog.Description className="min-w-0 text-kumo-subtle">
-                  {current?.caption || current?.alt || ""}
-                </Dialog.Description>
-                {count > 1 && (
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <Button
-                      shape="square"
-                      icon={<CaretLeftIcon className="rtl:rotate-180" />}
-                      aria-label={COPY.previous}
-                      onClick={() => go(active - 1, true)}
-                    />
-                    <Button
-                      shape="square"
-                      icon={<CaretRightIcon className="rtl:rotate-180" />}
-                      aria-label={COPY.next}
-                      onClick={() => go(active + 1, true)}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </Dialog>
-      </Dialog.Root>
+          )
+        }
+        // Arrow keys page through the screenshots while the viewer has focus.
+        onKeyDown={(event) => {
+          if (count < 2) return
+          const forward =
+            getComputedStyle(event.currentTarget).direction === "rtl"
+              ? "ArrowLeft"
+              : "ArrowRight"
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            go(active + (event.key === forward ? 1 : -1), true)
+          }
+        }}
+      />
     </section>
   )
 }

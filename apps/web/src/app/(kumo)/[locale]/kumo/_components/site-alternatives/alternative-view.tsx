@@ -1,12 +1,6 @@
 "use client"
 
-import {
-  Badge,
-  buttonVariants,
-  Link as KumoLink,
-  LinkButton,
-  Table
-} from "@cloudflare/kumo"
+import { Badge, Link as KumoLink, LinkButton, Table } from "@cloudflare/kumo"
 import { CaretRightIcon, CheckIcon, MinusIcon } from "@phosphor-icons/react"
 import { Link, useRouter } from "@/i18n/routing"
 import { appGridClass } from "../appstore/app-store-cards"
@@ -15,13 +9,15 @@ import { Markdown } from "../appstore/markdown"
 import { kumoRoutes } from "../kumo-routes"
 import { AppRow, TABLE_FRAME } from "../site-apps/app-row"
 import { QuestionBand } from "../site-apps/question-band"
+import { host, Separator } from "../site-apps/trust-row"
 import { ClosingBand } from "../site/closing-band"
 import { useDayFormat } from "../ui/short-date"
 import { AlternativeCard } from "./alternative-card"
 import type {
   AlternativeOption,
   AlternativeView,
-  ListedAlternative
+  ListedAlternative,
+  OptionLink
 } from "./alternatives-data"
 import { OptionIcon } from "./option-icon"
 import { OptionShot } from "./option-shot"
@@ -54,18 +50,6 @@ const RECOMMENDED = /recommend/i
 
 const optionId = (index: number) => `option-${index + 1}`
 
-function Separator() {
-  return <span className="ks-sep" aria-hidden="true" />
-}
-
-function host(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "")
-  } catch {
-    return url
-  }
-}
-
 function Points({ items, strengths }: { items: string[]; strengths: boolean }) {
   const Icon = strengths ? CheckIcon : MinusIcon
   return (
@@ -82,20 +66,15 @@ function Points({ items, strengths }: { items: string[]; strengths: boolean }) {
   )
 }
 
-function OptionLinkButton({ option }: { option: AlternativeOption }) {
-  const link = option.link
-  if (!link) return null
-  if (link.external) {
-    return (
-      <LinkButton href={link.href} external variant="secondary">
-        {link.label}
-      </LinkButton>
-    )
-  }
+function OptionLinkButton({ link }: { link: OptionLink }) {
   return (
-    <Link href={link.href} className={buttonVariants({ variant: "primary" })}>
+    <LinkButton
+      href={link.href}
+      external={link.external}
+      variant={link.external ? "secondary" : "primary"}
+    >
       {link.label}
-    </Link>
+    </LinkButton>
   )
 }
 
@@ -177,7 +156,7 @@ function OptionRow({
 
           {option.link && (
             <div className="flex flex-wrap gap-2">
-              <OptionLinkButton option={option} />
+              <OptionLinkButton link={option.link} />
             </div>
           )}
         </div>

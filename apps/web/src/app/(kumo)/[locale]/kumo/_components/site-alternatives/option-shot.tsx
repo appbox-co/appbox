@@ -2,13 +2,12 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Button, Dialog } from "@cloudflare/kumo"
-import { ArrowsOutSimpleIcon, XIcon } from "@phosphor-icons/react"
+import { ArrowsOutSimpleIcon } from "@phosphor-icons/react"
+import { ScreenshotDialog } from "../appstore/screenshot-dialog"
 import type { AlternativeOption } from "./alternatives-data"
 
 const COPY = {
-  expand: (name: string) => `View the ${name} screenshot full size`,
-  close: "Close"
+  expand: (name: string) => `View the ${name} screenshot full size`
 } as const
 
 /**
@@ -57,44 +56,14 @@ export function OptionShot({
         <figcaption className="text-kumo-subtle">{shot.caption}</figcaption>
       )}
 
-      <Dialog.Root open={open} onOpenChange={setOpen}>
-        <Dialog
-          size="xl"
-          className="p-4 sm:top-8 sm:w-[min(96rem,calc(100vw_-_2rem),calc((100dvh_-_15rem)_*_16_/_9_+_2rem))]"
-        >
-          <div className="grid grid-cols-1 gap-3">
-            <div className="flex items-center justify-between gap-3">
-              <Dialog.Title className="min-w-0 truncate text-base font-semibold">
-                {name}
-              </Dialog.Title>
-              <Dialog.Close
-                render={
-                  <Button
-                    variant="ghost"
-                    shape="square"
-                    icon={XIcon}
-                    aria-label={COPY.close}
-                  />
-                }
-              />
-            </div>
-            <div className="relative aspect-video overflow-hidden rounded-lg bg-kumo-tint">
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-            {(shot.caption || shot.alt) && (
-              <Dialog.Description className="text-kumo-subtle">
-                {shot.caption || shot.alt}
-              </Dialog.Description>
-            )}
-          </div>
-        </Dialog>
-      </Dialog.Root>
+      <ScreenshotDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={name}
+        src={shot.src}
+        alt={shot.alt}
+        caption={shot.caption || shot.alt}
+      />
     </figure>
   )
 }
