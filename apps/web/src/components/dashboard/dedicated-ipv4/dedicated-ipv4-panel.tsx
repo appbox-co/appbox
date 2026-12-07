@@ -348,7 +348,8 @@ export function DedicatedIpv4Panel({
 
   const all = useMemo(() => addresses ?? [], [addresses])
   // An Appbox's addresses for all its apps share one primary, and the
-  // addresses of one app on it (assigned in Kumo or the API) share another.
+  // addresses of one app on it (assigned in Kumo or the API) share another,
+  // as in Kumo's primaryOf and isPrimaryLocked.
   const groupOf = (address: DedicatedIpv4Address) =>
     all.filter(
       (a) =>
@@ -357,6 +358,8 @@ export function DedicatedIpv4Panel({
   // Assigning here always serves all of the Appbox's apps.
   const allAppsOn = (id: number) =>
     all.some((a) => a.cylo_id === id && a.instance_id === null)
+  const lastOnAppbox = (address: DedicatedIpv4Address) =>
+    all.filter((a) => a.cylo_id === address.cylo_id).length === 1
 
   // Assigned addresses first, grouped by Appbox, its all-apps addresses
   // before its apps' own, with each group's primary on top, then the free
@@ -601,7 +604,7 @@ export function DedicatedIpv4Panel({
               </>
             )}
 
-            {action.kind === "unassign" && action.address.is_primary && (
+            {action.kind === "unassign" && lastOnAppbox(action.address) && (
               <p className="text-sm text-muted-foreground">
                 {t("unassignPrimaryNote")}
               </p>
