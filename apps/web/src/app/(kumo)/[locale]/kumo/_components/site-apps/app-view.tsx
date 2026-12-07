@@ -26,7 +26,6 @@ import {
   NetworkIcon,
   PaletteIcon,
   PlugIcon,
-  PlusIcon,
   RocketIcon,
   ShieldCheckIcon,
   SquaresFourIcon,
@@ -53,6 +52,7 @@ import { Markdown } from "../appstore/markdown"
 import { extractScreenshots } from "../appstore/screenshot-data"
 import { VersionsTable } from "../appstore/versions-table"
 import { kumoRoutes } from "../kumo-routes"
+import type { AlternativeLink } from "../site-alternatives/alternatives-data"
 import { ClosingBand } from "../site/closing-band"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
@@ -75,7 +75,8 @@ import {
 } from "./app-page"
 import { ResourcesRow } from "./app-resources"
 import { AppRow, TABLE_FRAME } from "./app-row"
-import type { AlternativeLink, ListedApp } from "./catalogue-data"
+import type { ListedApp } from "./catalogue-data"
+import { QuestionBand } from "./question-band"
 
 const COPY = {
   apps: "Apps",
@@ -343,7 +344,7 @@ function ComparisonRow({
                   ·
                 </span>
               )}
-              <KumoLink href={`/alternativesto/${alternative.slug}`}>
+              <KumoLink href={kumoRoutes.alternative(alternative.slug)}>
                 {COPY.alternatives(alternative.name)}
               </KumoLink>
             </span>
@@ -387,11 +388,7 @@ function SettingsTable({ rows }: { rows: SettingRow[] }) {
   )
 }
 
-/**
- * The questions in a band of their own, as on cloudflare.com/community: a
- * centred heading, one column of questions that open in place, and a plus
- * that turns to a cross. The first says what the install form asks for.
- */
+/** The app's questions, led by what the install form asks for. */
 function FaqBand({
   settings,
   items
@@ -399,29 +396,25 @@ function FaqBand({
   settings: SettingRow[]
   items: FaqItem[]
 }) {
-  const question = (title: string, answer: ReactNode) => (
-    <details key={title} className="ks-q">
-      <summary>
-        {title}
-        <PlusIcon aria-hidden="true" size={20} className="ks-q-icon" />
-      </summary>
-      <div className="ks-q-answer">{answer}</div>
-    </details>
-  )
   return (
-    <section className="ks-cell ks-faq-band">
-      <h2 className="ks-h2">{COPY.faq}</h2>
-      <div className="ks-qs">
-        {question(
-          COPY.settingsQuestion,
-          <div className="grid gap-3">
-            <p>{COPY.settingsIntro}</p>
-            <SettingsTable rows={settings} />
-          </div>
-        )}
-        {items.map((item) => question(item.question, <p>{item.answer}</p>))}
-      </div>
-    </section>
+    <QuestionBand
+      title={COPY.faq}
+      items={[
+        {
+          question: COPY.settingsQuestion,
+          answer: (
+            <div className="grid gap-3">
+              <p>{COPY.settingsIntro}</p>
+              <SettingsTable rows={settings} />
+            </div>
+          )
+        },
+        ...items.map((item) => ({
+          question: item.question,
+          answer: <p>{item.answer}</p>
+        }))
+      ]}
+    />
   )
 }
 
@@ -524,7 +517,7 @@ export function SiteAppView({
                     <span>
                       {COPY.alternativeTo}{" "}
                       <KumoLink
-                        href={`/alternativesto/${leadAlternative.slug}`}
+                        href={kumoRoutes.alternative(leadAlternative.slug)}
                       >
                         {leadAlternative.name}
                       </KumoLink>

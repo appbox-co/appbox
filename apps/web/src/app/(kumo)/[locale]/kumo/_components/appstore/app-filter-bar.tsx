@@ -68,7 +68,8 @@ export function useFilterQuery(
 
 /**
  * The App Store's search bar: a search field joined to category, size and
- * sort selects. Shared by the dashboard's App Store and the public catalogue.
+ * sort selects. Shared by the dashboard's App Store, the public catalogue and
+ * the alternatives index, which has no size select.
  */
 export function AppFilterBar({
   query,
@@ -78,17 +79,20 @@ export function AppFilterBar({
   categories,
   slotOptions,
   sortOptions,
-  defaultSort
+  defaultSort,
+  searchLabel = COPY.searchPlaceholder
 }: {
   query: string
   onQueryChange: (value: string, immediately?: boolean) => void
   filters: AppStoreFilters
   onFiltersChange: FiltersChange
   categories: FilterOption[]
-  /** App slot counts to offer, as strings. */
+  /** App slot counts to offer, as strings. With none, there's no size select. */
   slotOptions: string[]
   sortOptions: readonly FilterOption[]
   defaultSort: string
+  /** The search field's placeholder and name. */
+  searchLabel?: string
 }) {
   return (
     <FilterBar>
@@ -98,8 +102,8 @@ export function AppFilterBar({
         </InputGroup.Addon>
         <InputGroup.Input
           value={query}
-          placeholder={COPY.searchPlaceholder}
-          aria-label={COPY.searchPlaceholder}
+          placeholder={searchLabel}
+          aria-label={searchLabel}
           autoComplete="off"
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={(event) => {
@@ -147,26 +151,28 @@ export function AppFilterBar({
         ))}
       </Select>
 
-      <Select
-        aria-label={COPY.slots}
-        className={cn(FILTER_BAR_SELECT, "@xl:w-32 @4xl:w-36")}
-        value={filters.slots ?? ALL}
-        onValueChange={(value) =>
-          onFiltersChange({
-            slots: !value || value === ALL ? undefined : String(value)
-          })
-        }
-        renderValue={(value) =>
-          value === ALL ? COPY.anySlots : COPY.slotCount(Number(value))
-        }
-      >
-        <Select.Option value={ALL}>{COPY.anySlots}</Select.Option>
-        {slotOptions.map((count) => (
-          <Select.Option key={count} value={count}>
-            {COPY.slotCount(Number(count))}
-          </Select.Option>
-        ))}
-      </Select>
+      {slotOptions.length > 0 && (
+        <Select
+          aria-label={COPY.slots}
+          className={cn(FILTER_BAR_SELECT, "@xl:w-32 @4xl:w-36")}
+          value={filters.slots ?? ALL}
+          onValueChange={(value) =>
+            onFiltersChange({
+              slots: !value || value === ALL ? undefined : String(value)
+            })
+          }
+          renderValue={(value) =>
+            value === ALL ? COPY.anySlots : COPY.slotCount(Number(value))
+          }
+        >
+          <Select.Option value={ALL}>{COPY.anySlots}</Select.Option>
+          {slotOptions.map((count) => (
+            <Select.Option key={count} value={count}>
+              {COPY.slotCount(Number(count))}
+            </Select.Option>
+          ))}
+        </Select>
+      )}
 
       <Select
         aria-label={COPY.sort}

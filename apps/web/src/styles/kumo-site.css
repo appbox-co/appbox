@@ -1553,6 +1553,191 @@
     transition: none;
   }
 }
+.ks-faq-intro {
+  max-width: 60ch;
+  margin: 16px auto 0;
+  text-align: center;
+  color: var(--text-color-kumo-subtle);
+}
+
+/*
+ * Alternatives: a comparison page laid out like the app page, in open rows
+ * divided by hairlines, with one row per option and its screenshot beside it.
+ */
+.ks-alt-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-kumo-brand);
+}
+.ks-alt-mark::after {
+  content: "";
+  width: 56%;
+  height: 56%;
+  background: #fff;
+  mask: url(/appbox-box-white.svg) no-repeat center / contain;
+}
+.ks-alt-h1 {
+  max-width: 900px;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--text-color-kumo-default);
+}
+.ks-alt-sub {
+  max-width: 68ch;
+}
+.ks-alt-lineup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ks-alt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  color: var(--text-color-kumo-default);
+}
+.ks-alt-chip:hover {
+  background: var(--color-kumo-tint);
+}
+.ks-alt-chip:focus-visible {
+  outline: 2px solid var(--color-kumo-brand);
+  outline-offset: 2px;
+}
+.ks-alt-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ks-alt-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.ks-alt-fig {
+  display: grid;
+  gap: 8px;
+}
+.ks-alt-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-kumo-tint);
+  box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+  cursor: zoom-in;
+}
+.ks-alt-shot:focus-visible {
+  outline: 2px solid var(--color-kumo-brand);
+  outline-offset: 2px;
+}
+.ks-alt-expand {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.ks-alt-shot:hover .ks-alt-expand,
+.ks-alt-shot:focus-visible .ks-alt-expand {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ks-alt-expand {
+    opacity: 1;
+  }
+}
+.ks-alt-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.ks-alt-points {
+  display: grid;
+  gap: 6px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-alt-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ks-alt-points li > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 1lh;
+}
+.ks-alt-fit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+.ks-alt-fit > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 14px 20px 0 0;
+}
+.ks-alt-fit > div + div {
+  padding-inline: 20px 0;
+  border-inline-start: 1px solid var(--color-kumo-hairline);
+}
+.ks-alt-fit dt {
+  font-weight: 500;
+  color: var(--text-color-kumo-default);
+}
+.ks-alt-fit dd {
+  color: var(--text-color-kumo-subtle);
+}
+/* Wordy cells keep a readable width; the frame scrolls sideways past that */
+.ks-alt-table th,
+.ks-alt-table td {
+  min-width: 11rem;
+  vertical-align: top;
+}
+.ks-alt-table th:first-child,
+.ks-alt-table td:first-child {
+  min-width: 9rem;
+}
+@media (min-width: 1024px) {
+  .ks-alt-option[data-shot] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .ks-alt-fig {
+    position: sticky;
+    top: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .ks-alt-two,
+  .ks-alt-fit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ks-alt-fit {
+    gap: 0;
+  }
+  .ks-alt-fit > div + div {
+    padding: 12px 0 0;
+    border-inline-start: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-alt-expand {
+    transition: none;
+  }
+}
 /* The closing band's white button can also be a button, which opens the install dialog */
 button.ks-btn-white {
   border: 0;
