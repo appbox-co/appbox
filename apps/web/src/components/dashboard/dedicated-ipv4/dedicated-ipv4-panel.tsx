@@ -172,7 +172,7 @@ function AddressRow({
 }: {
   address: DedicatedIpv4Address
   appboxName: string
-  /** Other addresses are assigned to the same Appbox. */
+  /** Other addresses share its primary: on the same Appbox, or the same app. */
   hasSiblings: boolean
   showAppbox: boolean
   busy: boolean
@@ -186,7 +186,7 @@ function AddressRow({
   const lockedId = useId()
   const assigned = address.cylo_id !== null
   const role = address.is_primary ? t("roleInOut") : t("roleIn")
-  // The API refuses to unassign a primary while others share its Appbox.
+  // The API refuses to unassign a primary while others share it.
   const primaryLocked = assigned && address.is_primary && hasSiblings
 
   const status = assigned
@@ -347,11 +347,20 @@ export function DedicatedIpv4Panel({
   const appboxName = (id: number) => cylosById.get(id)?.name ?? `#${id}`
 
   const all = useMemo(() => addresses ?? [], [addresses])
-  const countOn = (id: number | null) =>
-    id === null ? 0 : all.filter((a) => a.cylo_id === id).length
+  // An Appbox's addresses for all its apps share one primary, and the
+  // addresses of one app on it (assigned in Kumo or the API) share another.
+  const groupOf = (address: DedicatedIpv4Address) =>
+    all.filter(
+      (a) =>
+        a.cylo_id === address.cylo_id && a.instance_id === address.instance_id
+    )
+  // Assigning here always serves all of the Appbox's apps.
+  const allAppsOn = (id: number) =>
+    all.some((a) => a.cylo_id === id && a.instance_id === null)
 
-  // Assigned addresses first, grouped by Appbox with the primary on top,
-  // then the free ones. On an Appbox's page, only its own and the free ones.
+  // Assigned addresses first, grouped by Appbox, its all-apps addresses
+  // before its apps' own, with each group's primary on top, then the free
+  // ones. On an Appbox's page, only its own and the free ones.
   const shown = useMemo(() => {
     const list = cyloId
       ? all.filter((a) => a.cylo_id === cyloId || a.cylo_id === null)
@@ -361,6 +370,7 @@ export function DedicatedIpv4Panel({
     return [...list].sort(
       (a, b) =>
         group(a) - group(b) ||
+        (a.instance_id ?? 0) - (b.instance_id ?? 0) ||
         Number(b.is_primary) - Number(a.is_primary) ||
         a.id - b.id
     )
@@ -379,9 +389,7 @@ export function DedicatedIpv4Panel({
       kind,
       address,
       appbox: address.cylo_id !== null ? appboxName(address.cylo_id) : "",
-      currentPrimary: all.find(
-        (a) => a.cylo_id === address.cylo_id && a.is_primary
-      )?.address
+      currentPrimary: groupOf(address).find((a) => a.is_primary)?.address
     })
     setMakePrimary(false)
     setTargetCyloId(cyloId ? String(cyloId) : "")
@@ -514,7 +522,7 @@ export function DedicatedIpv4Panel({
               appboxName={
                 address.cylo_id !== null ? appboxName(address.cylo_id) : ""
               }
-              hasSiblings={countOn(address.cylo_id) > 1}
+              hasSiblings={groupOf(address).length > 1}
               showAppbox={!cyloId}
               busy={busy}
               onAction={openAction}
@@ -570,7 +578,7 @@ export function DedicatedIpv4Panel({
 
                 {target !== null &&
                   !targetUnavailable &&
-                  (countOn(target) > 0 ? (
+                  (allAppsOn(target) ? (
                     <label className="flex items-start gap-2 text-sm">
                       <input
                         type="checkbox"
