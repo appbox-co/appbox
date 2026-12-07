@@ -360,6 +360,11 @@
     auto,
     10px 10px;
 }
+/* The home page's ticker runs along the band's foot. Without it, the band
+   pads its foot as it pads its head, so the content sits in the middle. */
+.ks-band:not(:has(.ks-ticker)) {
+  padding-bottom: 96px;
+}
 .ks-band-h {
   position: relative;
   font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
