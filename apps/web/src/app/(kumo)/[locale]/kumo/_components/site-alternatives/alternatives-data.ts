@@ -18,10 +18,10 @@ import {
 import type {
   AlternativeSectionItem,
   ComparisonMatrixRow,
-  DecisionQuestionItem,
-  MarketingBlock
+  DecisionQuestionItem
 } from "@/types/marketing-blocks"
 import { kumoRoutes } from "../kumo-routes"
+import { blocksOfType, ctaOf, heroOf, metaOf } from "../site-apps/app-page"
 import { mapLimited } from "../site-apps/catalogue-data"
 import { isoDate } from "../ui/api-date"
 
@@ -114,16 +114,6 @@ export interface AlternativeView {
   cta: ({ headline: string; description?: string } & OptionLink) | null
 }
 
-function blockOf<T extends MarketingBlock["type"]>(
-  blocks: MarketingBlock[],
-  type: T
-) {
-  return blocks.find(
-    (block): block is Extract<MarketingBlock, { type: T }> =>
-      block.type === type
-  )
-}
-
 function appsOf(page: AlternativePageDetails): AppDetails[] {
   return page.alternatives.flatMap((entry) =>
     entry.type === "appbox_app" ? [entry.app] : []
@@ -147,7 +137,7 @@ const getAllPages = cache(async () => {
 
 function toListed(page: AlternativePageDetails): ListedAlternative {
   const blocks = parseMarketingBlocks(page.content) ?? []
-  const sections = blockOf(blocks, "alternative_sections")
+  const [sections] = blocksOfType(blocks, "alternative_sections")
   return {
     slug: page.slug,
     name: page.competitor_name,
@@ -220,17 +210,21 @@ const sameName = (a: string, b: string) =>
  * name the app by id, which the page's own app list resolves.
  */
 function kumoHref(url: string, apps: AppDetails[]): string | null {
-  const byName = url.match(/^\/apps\/([^/?#]+)\/?$/)
-  if (byName) return kumoRoutes.app(decodeURIComponent(byName[1]))
-  const byId = url.match(/^\/appstore\/app\/(\d+)\/?$/)
+  const path = url.replace(/^https:\/\/(www\.)?appbox\.co(?=\/)/, "")
+  const byName = path.match(/^\/apps\/([^/?#]+)\/?$/)
+  if (byName) {
+    try {
+      return kumoRoutes.app(decodeURIComponent(byName[1]))
+    } catch {
+      return kumoRoutes.apps
+    }
+  }
+  const byId = path.match(/^\/appstore\/app\/(\d+)\/?$/)
   if (byId) {
     const app = apps.find((item) => item.id === Number(byId[1]))
     return app ? kumoRoutes.app(app.display_name) : kumoRoutes.apps
   }
-  if (/^(https:\/\/(www\.)?appbox\.co)?\/apps\/?$/.test(url)) {
-    return kumoRoutes.apps
-  }
-  return null
+  return /^\/apps\/?$/.test(path) ? kumoRoutes.apps : null
 }
 
 function linkFor(url: string, label: string, apps: AppDetails[]) {
@@ -284,27 +278,26 @@ function toOption(
 }
 
 /**
- * A comparison table column: the option it names, if any. Columns that name
- * no option and no other service (the "What it means" column) are remarks.
+ * A comparison table column: the option it names, if any. The content keys
+ * its remarks column ("What it means") as "decision"; it is not an option.
  */
 function toColumn(
   column: { key: string; label: string },
-  options: AlternativeOption[],
-  page: AlternativePageDetails
+  options: AlternativeOption[]
 ): MatrixColumn {
   const option = options.find(
     (candidate) =>
       sameName(candidate.name, column.label) ||
       candidate.name.toLowerCase().startsWith(`${column.label.toLowerCase()} `)
   )
-  if (option) {
-    return { ...column, icon: option.icon, appbox: option.appbox, note: false }
+  return {
+    ...column,
+    icon: option?.icon ?? "",
+    appbox:
+      option?.appbox ??
+      (column.key === "appbox" || /^Appbox\b/.test(column.label)),
+    note: column.key === "decision"
   }
-  const appbox = column.key === "appbox" || /^Appbox\b/.test(column.label)
-  const named = page.alternatives.some(
-    (entry) => entry.type !== "appbox_app" && sameName(entry.name, column.label)
-  )
-  return { ...column, icon: "", appbox, note: !appbox && !named }
 }
 
 /** A Markdown verdict, split from the heading it starts with. */
@@ -322,13 +315,13 @@ export const getAlternative = cache(
     const page = await getAlternativePage(slug)
     if (!page) return null
     const blocks = parseMarketingBlocks(page.content) ?? []
-    const meta = blockOf(blocks, "meta")
-    const hero = blockOf(blocks, "hero")
-    const matrix = blockOf(blocks, "comparison_matrix")
-    const sections = blockOf(blocks, "alternative_sections")
-    const questions = blockOf(blocks, "decision_questions")
-    const verdict = blockOf(blocks, "markdown")
-    const cta = blockOf(blocks, "cta")
+    const meta = metaOf(blocks)
+    const hero = heroOf(blocks)
+    const [matrix] = blocksOfType(blocks, "comparison_matrix")
+    const [sections] = blocksOfType(blocks, "alternative_sections")
+    const [questions] = blocksOfType(blocks, "decision_questions")
+    const [verdict] = blocksOfType(blocks, "markdown")
+    const cta = ctaOf(blocks)
     const options = (sections?.items ?? []).map((item) => toOption(item, page))
     const ctaLink =
       cta && linkFor(cta.button_url, cta.button_text, appsOf(page))
@@ -353,9 +346,7 @@ export const getAlternative = cache(
         ? {
             title: matrix.title,
             intro: matrix.intro,
-            columns: matrix.columns.map((column) =>
-              toColumn(column, options, page)
-            ),
+            columns: matrix.columns.map((column) => toColumn(column, options)),
             rows: matrix.rows
           }
         : null,

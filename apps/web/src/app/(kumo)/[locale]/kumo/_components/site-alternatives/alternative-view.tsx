@@ -9,6 +9,7 @@ import { Markdown } from "../appstore/markdown"
 import { kumoRoutes } from "../kumo-routes"
 import { AppRow, TABLE_FRAME } from "../site-apps/app-row"
 import { QuestionBand } from "../site-apps/question-band"
+import { host, Separator } from "../site-apps/trust-row"
 import { ClosingBand } from "../site/closing-band"
 import { useDayFormat } from "../ui/short-date"
 import { AlternativeCard } from "./alternative-card"
@@ -48,18 +49,6 @@ const COPY = {
 const RECOMMENDED = /recommend/i
 
 const optionId = (index: number) => `option-${index + 1}`
-
-function Separator() {
-  return <span className="ks-sep" aria-hidden="true" />
-}
-
-function host(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "")
-  } catch {
-    return url
-  }
-}
 
 function Points({ items, strengths }: { items: string[]; strengths: boolean }) {
   const Icon = strengths ? CheckIcon : MinusIcon
