@@ -1,32 +1,17 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
+import { Banner, Button, cn, Empty, LinkButton } from "@cloudflare/kumo"
 import {
-  Banner,
-  Button,
-  cn,
-  Empty,
-  InputGroup,
-  LinkButton,
-  Select
-} from "@cloudflare/kumo"
-import {
-  MagnifyingGlassIcon,
   PackageIcon,
   StorefrontIcon,
-  WarningCircleIcon,
-  XIcon
+  WarningCircleIcon
 } from "@phosphor-icons/react"
 import type { AppCategory, AppStoreItem } from "@/api/apps/app-store"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
-import {
-  FILTER_BAR_INPUT,
-  FILTER_BAR_SELECT,
-  FilterBar
-} from "../ui/filter-bar"
 import { HIDDEN_CATEGORY_ID } from "./app-categories"
+import { AppFilterBar, useFilterQuery } from "./app-filter-bar"
 import {
   AppCard,
   AppCardSkeleton,
@@ -44,14 +29,6 @@ import { DEFAULT_SORT, type AppStoreFilters } from "./use-app-store-filters"
 const COPY = {
   title: "App Store",
   installedApps: "Installed apps",
-  searchPlaceholder: "Search apps",
-  clearSearch: "Clear search",
-  category: "Category",
-  allCategories: "All categories",
-  slots: "App slots",
-  anySlots: "Any size",
-  slotCount: (count: number) => `${count} app slot${count === 1 ? "" : "s"}`,
-  sort: "Sort by",
   found: (count: number) => `We found ${count} app${count === 1 ? "" : "s"}`,
   allApps: "All apps",
   allAppsHint: (count: number) =>
@@ -72,11 +49,6 @@ const SORT_OPTIONS = [
 
 /** Slot sizes the catalogue uses, matching the current App Store filter. */
 const SLOT_OPTIONS = ["1", "2", "3", "5", "10", "12"]
-
-/** Sentinel for "no filter": Kumo's Select needs a value for every option. */
-const ALL = "all"
-
-const SEARCH_DEBOUNCE_MS = 300
 
 const NOT_INSTALLED: InstalledCounts = new Map()
 
@@ -185,27 +157,13 @@ export function AppStoreView({
   const t = useTranslations("appstore")
   const locale = useLocale()
 
-  // The field updates as you type; the filter (and the URL) follow after a pause.
-  const [query, setQuery] = useState(filters.q)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  useEffect(() => () => clearTimer(timer), [])
-
-  const changeQuery = (value: string, immediately = false) => {
-    setQuery(value)
-    clearTimer(timer)
-    if (immediately) {
-      onFiltersChange({ q: value.trim() })
-    } else {
-      timer.current = setTimeout(
-        () => onFiltersChange({ q: value.trim() }),
-        SEARCH_DEBOUNCE_MS
-      )
-    }
-  }
+  const { query, changeQuery, clearQuery } = useFilterQuery(
+    filters,
+    onFiltersChange
+  )
 
   const reset = () => {
-    clearTimer(timer)
-    setQuery("")
+    clearQuery()
     onReset()
   }
 
@@ -247,103 +205,20 @@ export function AppStoreView({
       </header>
 
       <div className="grid gap-3">
-        <FilterBar>
-          <InputGroup className={FILTER_BAR_INPUT}>
-            <InputGroup.Addon>
-              <MagnifyingGlassIcon />
-            </InputGroup.Addon>
-            <InputGroup.Input
-              value={query}
-              placeholder={COPY.searchPlaceholder}
-              aria-label={COPY.searchPlaceholder}
-              autoComplete="off"
-              onChange={(event) => changeQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") changeQuery(query, true)
-              }}
-            />
-            {query && (
-              <InputGroup.Addon align="end" className="pr-1">
-                <InputGroup.Button
-                  shape="square"
-                  icon={XIcon}
-                  aria-label={COPY.clearSearch}
-                  onClick={() => changeQuery("", true)}
-                />
-              </InputGroup.Addon>
-            )}
-          </InputGroup>
-
-          <Select
-            aria-label={COPY.category}
-            className={cn(FILTER_BAR_SELECT, "@xl:w-36 @4xl:w-44")}
-            value={filters.category ?? ALL}
-            onValueChange={(value) =>
-              onFiltersChange({
-                category: !value || value === ALL ? undefined : String(value)
-              })
-            }
-            renderValue={(value) =>
-              visibleCategories.find(
-                (category) => String(category.id) === value
-              )?.display_name ?? COPY.allCategories
-            }
-          >
-            <Select.Option value={ALL}>{COPY.allCategories}</Select.Option>
-            {visibleCategories.map((category) => (
-              <Select.Option key={category.id} value={String(category.id)}>
-                <span className="flex w-full items-center justify-between gap-4">
-                  {category.display_name}
-                  {category.app_count > 0 && (
-                    <span className="text-kumo-subtle tabular-nums">
-                      {category.app_count}
-                    </span>
-                  )}
-                </span>
-              </Select.Option>
-            ))}
-          </Select>
-
-          <Select
-            aria-label={COPY.slots}
-            className={cn(FILTER_BAR_SELECT, "@xl:w-32 @4xl:w-36")}
-            value={filters.slots ?? ALL}
-            onValueChange={(value) =>
-              onFiltersChange({
-                slots: !value || value === ALL ? undefined : String(value)
-              })
-            }
-            renderValue={(value) =>
-              value === ALL ? COPY.anySlots : COPY.slotCount(Number(value))
-            }
-          >
-            <Select.Option value={ALL}>{COPY.anySlots}</Select.Option>
-            {SLOT_OPTIONS.map((count) => (
-              <Select.Option key={count} value={count}>
-                {COPY.slotCount(Number(count))}
-              </Select.Option>
-            ))}
-          </Select>
-
-          <Select
-            aria-label={COPY.sort}
-            className={cn(FILTER_BAR_SELECT, "@xl:w-40 @4xl:w-52")}
-            value={filters.sort ?? DEFAULT_SORT}
-            onValueChange={(value) =>
-              onFiltersChange({ sort: value ? String(value) : undefined })
-            }
-            renderValue={(value) =>
-              SORT_OPTIONS.find((option) => option.value === value)?.label ??
-              SORT_OPTIONS[0].label
-            }
-          >
-            {SORT_OPTIONS.map((option) => (
-              <Select.Option key={option.value} value={option.value}>
-                {option.label}
-              </Select.Option>
-            ))}
-          </Select>
-        </FilterBar>
+        <AppFilterBar
+          query={query}
+          onQueryChange={changeQuery}
+          filters={filters}
+          onFiltersChange={onFiltersChange}
+          categories={visibleCategories.map((category) => ({
+            value: String(category.id),
+            label: category.display_name,
+            count: category.app_count
+          }))}
+          slotOptions={SLOT_OPTIONS}
+          sortOptions={SORT_OPTIONS}
+          defaultSort={DEFAULT_SORT}
+        />
 
         {filtered && (
           <div className="flex min-h-6.5 items-center justify-between gap-3">
@@ -397,9 +272,4 @@ export function AppStoreView({
       )}
     </div>
   )
-}
-
-function clearTimer(timer: { current: ReturnType<typeof setTimeout> | null }) {
-  if (timer.current) clearTimeout(timer.current)
-  timer.current = null
 }

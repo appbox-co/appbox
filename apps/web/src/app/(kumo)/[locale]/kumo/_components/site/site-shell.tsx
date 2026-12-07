@@ -2,6 +2,7 @@
 
 import { useMemo, type ReactNode } from "react"
 import { BookOpenIcon, NewspaperIcon } from "@phosphor-icons/react"
+import { kumoRoutes } from "../kumo-routes"
 import { QuickSearchProvider, type SearchGroup } from "../quick-search"
 import { AppIcon } from "../ui/app-icon"
 import { SiteHeader } from "./site-header"
@@ -37,7 +38,7 @@ export function SiteShell({
           id: `app-${app.name}`,
           title: app.name,
           context: app.category,
-          href: `/apps/${encodeURIComponent(app.name)}`,
+          href: kumoRoutes.app(app.name),
           icon: <AppIcon icon={app.icon} name={app.name} />
         }))
       },

@@ -15,7 +15,7 @@ import { kumoRoutes } from "../kumo-routes"
 import { APP_ICON_BASE_URL } from "../shared"
 import { AppIcon } from "../ui/app-icon"
 import { HIDDEN_CATEGORY_ID } from "./app-categories"
-import { screenshotUrl } from "./app-screenshots"
+import { screenshotUrl } from "./screenshot-data"
 
 const COPY = {
   slotCount: (count: number) => `${count} app slot${count === 1 ? "" : "s"}`,
@@ -23,6 +23,7 @@ const COPY = {
   installed: "Installed",
   installedCount: (count: number) => `Installed ×${count}`,
   votes: (count: number) => `${count} upvote${count === 1 ? "" : "s"}`,
+  score: (score: number) => `Rating ${score}: upvotes minus downvotes`,
   docs: "Docs"
 } as const
 
@@ -35,20 +36,46 @@ export type InstalledCounts = ReadonlyMap<number, number>
  */
 export type AppCovers = ReadonlyMap<number, ScreenshotImage | null>
 
+/**
+ * What the cards show of an app. The App Store passes its own items; the
+ * public catalogue builds these from the public feed.
+ */
+export type CardApp = Pick<
+  AppStoreItem,
+  | "id"
+  | "display_name"
+  | "icon_image"
+  | "featured"
+  | "publisher"
+  | "categories"
+  | "short_description"
+  | "description"
+  | "app_slots"
+  | "default_version"
+  | "version"
+  | "documentation_url"
+> & {
+  upvotes?: number
+  /** Upvotes minus downvotes, where only that is known (the public feed). */
+  score?: number
+  /** Where the card leads, when not the App Store's app page. */
+  href?: string
+}
+
 export const appGridClass =
   "grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
 
-export function visibleCategories(app: AppStoreItem) {
+export function visibleCategories(app: Pick<CardApp, "categories">) {
   return (app.categories ?? []).filter(
     (category) => category.key !== HIDDEN_CATEGORY_ID
   )
 }
 
 /** Stretched over its positioned card, so the whole card opens the app. */
-export function AppLink({ app }: { app: AppStoreItem }) {
+export function AppLink({ app }: { app: CardApp }) {
   return (
     <Link
-      href={kumoRoutes.appStoreApp(app.id)}
+      href={app.href ?? kumoRoutes.appStoreApp(app.id)}
       className="text-kumo-default no-underline outline-none after:absolute after:inset-0"
     >
       {app.display_name}
@@ -73,10 +100,13 @@ export function AppCard({
   app,
   installed = 0
 }: {
-  app: AppStoreItem
+  app: CardApp
   installed?: number
 }) {
   const slots = getEffectiveAppSlots(app)
+  const votes = app.upvotes ?? app.score ?? 0
+  const votesLabel =
+    app.upvotes === undefined ? COPY.score(votes) : COPY.votes(votes)
 
   return (
     <LayerCard className="h-full">
@@ -121,11 +151,11 @@ export function AppCard({
       <LayerCard.Secondary className="justify-between gap-3 text-sm *:min-h-6">
         <span
           className="flex items-center gap-1.5 tabular-nums"
-          title={COPY.votes(app.upvotes)}
+          title={votesLabel}
         >
           <ThumbsUpIcon aria-hidden="true" size={14} />
-          {app.upvotes}
-          <span className="sr-only">{COPY.votes(app.upvotes)}</span>
+          {votes}
+          <span className="sr-only">{votesLabel}</span>
         </span>
         <span className="flex items-center gap-3">
           <InstalledBadge count={installed} />
@@ -169,7 +199,7 @@ export function FeaturedCard({
   installed = 0,
   cover
 }: {
-  app: AppStoreItem
+  app: CardApp
   installed?: number
   /** `null` when the app has no screenshot, undefined while it is loading. */
   cover?: ScreenshotImage | null
@@ -242,7 +272,7 @@ export function ShelfCard({
   app,
   installed = 0
 }: {
-  app: AppStoreItem
+  app: CardApp
   installed?: number
 }) {
   return (

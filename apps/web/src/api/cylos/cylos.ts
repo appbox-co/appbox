@@ -27,6 +27,8 @@ export interface CyloSummary {
   server_ip?: string
   whmcs_serviceid?: string
   created_at?: string
+  /** The Appbox's server can give it dedicated IPv4: only in Amsterdam. */
+  dedicated_ipv4_available?: boolean
 }
 
 export interface MigrationProgress {
@@ -156,7 +158,9 @@ export async function getCylosSummary(userId?: number): Promise<CyloSummary[]> {
       server_id: Number(row.server_id ?? 0),
       server_ip: String(row.server_ip ?? ""),
       whmcs_serviceid: String(row.whmcs_serviceid ?? ""),
-      created_at: String(row.created_at ?? "")
+      created_at: String(row.created_at ?? ""),
+      // An API from before the field says nothing, which counts as no.
+      dedicated_ipv4_available: row.dedicated_ipv4_available === true
     }
   })
 }

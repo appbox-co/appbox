@@ -1,7 +1,6 @@
 /*
  * Where the public site's header and footer lead. Pages that have no Kumo
- * version yet (the apps catalogue, docs, blog, policies) open in the current
- * design.
+ * version yet (docs, blog, policies) open in the current design.
  */
 import {
   AppWindowIcon,
@@ -21,6 +20,7 @@ import {
   WindowsLogoIcon,
   type Icon
 } from "@phosphor-icons/react"
+import { kumoRoutes } from "../kumo-routes"
 import { BILLING_BASE_URL } from "../shared"
 
 export interface MenuLink {
@@ -61,7 +61,7 @@ export function siteMenus(appCount: number): SiteMenu[] {
               text: appCount
                 ? `Install any of ${appCount} apps`
                 : "Install apps in one click",
-              href: "/apps"
+              href: kumoRoutes.apps
             },
             {
               icon: LightningIcon,
@@ -84,13 +84,13 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: LinuxLogoIcon,
               title: "Linux VPS",
               text: "Six distributions, root access",
-              href: "/apps?category=VPS"
+              href: `${kumoRoutes.apps}?category=VPS`
             },
             {
               icon: WindowsLogoIcon,
               title: "Windows VPS",
               text: "Windows 11 Pro in your browser",
-              href: `/apps/${encodeURIComponent("Windows 11 Pro VPS")}`
+              href: kumoRoutes.app("Windows 11 Pro VPS")
             }
           ]
         },
@@ -170,7 +170,7 @@ export function siteMenus(appCount: number): SiteMenu[] {
 
 /** Plain links beside the two menus. */
 export const SITE_LINKS = [
-  { title: "Apps", href: "/apps" },
+  { title: "Apps", href: kumoRoutes.apps },
   { title: "Pricing", href: "/kumo#plans" }
 ]
 
@@ -180,7 +180,7 @@ export const MORE_LINKS: MenuLink[] = [
     icon: AppWindowIcon,
     title: "Apps",
     text: "Browse the full catalogue",
-    href: "/apps"
+    href: kumoRoutes.apps
   },
   {
     icon: HardDrivesIcon,

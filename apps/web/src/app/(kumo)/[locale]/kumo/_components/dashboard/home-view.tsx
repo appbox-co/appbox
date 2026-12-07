@@ -27,6 +27,7 @@ import type { BlogPost } from "@/api/blog/blog"
 import type { CyloSummary } from "@/api/cylos/cylos"
 import { useCyloBandwidth, useCyloDiskQuota } from "@/api/cylos/hooks/use-cylos"
 import type { Notification } from "@/api/notifications/notifications"
+import { getNotificationSubtext } from "@/components/dashboard/notification-helpers"
 import { Link } from "@/i18n/routing"
 import { formatStorageGB } from "@/lib/utils/format"
 import { AppboxCard } from "../appbox/appbox-card"
@@ -130,13 +131,14 @@ function CountChip({ count }: { count: number }) {
 const SKELETON_WIDTHS = ["w-3/4", "w-1/2", "w-2/3"]
 
 const rowClass =
-  "group flex w-full items-center gap-2 rounded-sm py-2.5 text-left text-kumo-default no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-brand"
+  "group flex w-full items-start gap-2 rounded-sm py-2.5 text-left text-kumo-default no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-brand"
 
 function LinkRow({
   href,
   onClick,
   icon,
   context,
+  detail,
   children
 }: {
   href?: string
@@ -144,22 +146,31 @@ function LinkRow({
   icon: ReactNode
   /** Quieter prefix, e.g. the Appbox an app lives on. */
   context?: string
+  /** Quieter second line, up to two lines long, e.g. what a notification means. */
+  detail?: string | null
   children: ReactNode
 }) {
   const content = (
     <>
-      <span className="flex size-5 shrink-0 items-center justify-center text-kumo-subtle">
+      <span className="flex h-lh w-5 shrink-0 items-center justify-center text-kumo-subtle">
         {icon}
       </span>
-      <span className="min-w-0 flex-1 truncate">
-        {context && <span className="text-kumo-subtle">{context} / </span>}
-        <span className="group-hover:underline">{children}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate">
+          {context && <span className="text-kumo-subtle">{context} / </span>}
+          <span className="group-hover:underline">{children}</span>
+        </span>
+        {detail && (
+          <span className="line-clamp-2 text-kumo-subtle">{detail}</span>
+        )}
       </span>
-      <CaretRightIcon
-        aria-hidden="true"
-        size={12}
-        className="shrink-0 text-kumo-subtle"
-      />
+      <span className="flex h-lh shrink-0 items-center">
+        <CaretRightIcon
+          aria-hidden="true"
+          size={12}
+          className="text-kumo-subtle"
+        />
+      </span>
     </>
   )
 
@@ -477,6 +488,7 @@ export function HomeView({
   blogPosts
 }: HomeViewProps) {
   const t = useTranslations("dashboard")
+  const tn = useTranslations("dashboard.notifications")
   const tc = useTranslations("common")
 
   const cylos = services.status === "ready" ? services.data : []
@@ -593,6 +605,11 @@ export function HomeView({
                     weight={notification.is_read ? "regular" : "fill"}
                   />
                 }
+                detail={getNotificationSubtext(
+                  tn,
+                  notification.type,
+                  notification.action
+                )}
               >
                 {notification.content}
               </LinkRow>

@@ -9,12 +9,8 @@ import {
   CaretRightIcon,
   XIcon
 } from "@phosphor-icons/react"
-import type {
-  ScreenshotImage,
-  ScreenshotsBlock
-} from "@/types/marketing-blocks"
-
-const SCREENSHOT_BASE_URL = "https://api.appbox.co/assets/images/apps/"
+import type { ScreenshotImage } from "@/types/marketing-blocks"
+import { screenshotUrl } from "./screenshot-data"
 
 const COPY = {
   heading: "Screenshots",
@@ -31,57 +27,15 @@ const COPY = {
   close: "Close"
 } as const
 
-export function screenshotUrl(src: string): string {
-  if (src.startsWith("http://") || src.startsWith("https://")) return src
-  return `${SCREENSHOT_BASE_URL}${src}`
-}
-
-/**
- * File names of screenshots that show Appbox itself (the store listing, the
- * installed app's overview, its ports) rather than the app. A guess from how
- * the catalogue names its files today; a flag on the image would be better.
- */
-const APPBOX_SHOT =
-  /(appbox-overview|appbox-store|appbox-ports|appstore|installed-overview|install-modal|overview-ssh|ports-tab)/i
-
-/** The app's own screens first, pictures of Appbox after; otherwise catalogue order. */
-function appShotsFirst(images: ScreenshotImage[]): ScreenshotImage[] {
-  const own = images.filter((image) => !APPBOX_SHOT.test(image.src))
-  const appbox = images.filter((image) => APPBOX_SHOT.test(image.src))
-  return [...own, ...appbox]
-}
-
-/**
- * Screenshots live in the app's marketing blocks, which may arrive as JSON
- * text. The first one returned is the app's cover image.
- */
-export function extractScreenshots(raw: unknown): ScreenshotImage[] {
-  let blocks = raw
-  if (typeof blocks === "string") {
-    try {
-      blocks = JSON.parse(blocks)
-    } catch {
-      return []
-    }
-  }
-  if (!Array.isArray(blocks)) return []
-
-  return appShotsFirst(
-    blocks
-      .filter(
-        (block): block is ScreenshotsBlock =>
-          typeof block === "object" &&
-          block !== null &&
-          block.type === "screenshots" &&
-          Array.isArray(block.images)
-      )
-      .flatMap((block) => block.images)
-  )
-}
-
 interface AppScreenshotsProps {
   images: ScreenshotImage[]
   appName: string
+  /**
+   * `stage` fills its column (the App Store's app page). `gallery` shows one
+   * large screenshot with its neighbours peeking in at the sides and its
+   * caption under it (the public app page, where screenshots lead).
+   */
+  layout?: "stage" | "gallery"
 }
 
 /**
@@ -90,7 +44,12 @@ interface AppScreenshotsProps {
  * product shots. The stage is a native scroll-snap row, so it swipes on touch
  * and trackpads; buttons, thumbnails and the full-size viewer all move it.
  */
-export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
+export function AppScreenshots({
+  images,
+  appName,
+  layout = "stage"
+}: AppScreenshotsProps) {
+  const gallery = layout === "gallery"
   const stageRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLUListElement>(null)
   // Follows the stage's scroll position, which is the single source of truth.
@@ -124,24 +83,36 @@ export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
       !instant &&
       Math.abs(next - active) === 1 &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // Centred, which for full-width slides is their own start.
     stage.scrollTo({
-      left: slide.offsetLeft,
+      left: slide.offsetLeft - (stage.clientWidth - slide.offsetWidth) / 2,
       behavior: smooth ? "smooth" : "instant"
     })
   }
 
+  /** The current screenshot is the slide nearest the middle of the stage. */
   const syncIndex = () => {
     const stage = stageRef.current
     if (!stage || stage.clientWidth === 0) return
-    // scrollLeft runs negative in right-to-left layouts.
-    const position = Math.round(Math.abs(stage.scrollLeft) / stage.clientWidth)
-    setIndex(Math.max(0, Math.min(count - 1, position)))
+    const box = stage.getBoundingClientRect()
+    const middle = box.left + box.width / 2
+    let nearest = 0
+    let distance = Infinity
+    Array.from(stage.children).forEach((slide, position) => {
+      const rect = slide.getBoundingClientRect()
+      const away = Math.abs(rect.left + rect.width / 2 - middle)
+      if (away < distance) {
+        distance = away
+        nearest = position
+      }
+    })
+    setIndex(nearest)
   }
 
   const current = images[active]
 
   return (
-    <section className="grid grid-cols-1 gap-3">
+    <section className={gallery ? "kumo-gallery" : "grid grid-cols-1 gap-3"}>
       <h2 className="sr-only">{COPY.heading}</h2>
       <p className="sr-only" aria-live="polite">
         {count > 1 ? COPY.position(active + 1, count) : ""}
@@ -151,7 +122,11 @@ export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
         <div
           ref={stageRef}
           onScroll={syncIndex}
-          className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg bg-kumo-tint ring ring-kumo-line"
+          className={
+            gallery
+              ? "no-scrollbar kumo-gallery-track"
+              : "no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg bg-kumo-tint ring ring-kumo-line"
+          }
         >
           {images.map((image, position) => (
             <button
@@ -161,8 +136,18 @@ export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
               // the keyboard route, so the stage adds no extra tab stops.
               tabIndex={-1}
               aria-label={COPY.open(position + 1, count)}
-              onClick={() => setOpen(true)}
-              className="relative aspect-video w-full shrink-0 cursor-zoom-in snap-center"
+              // In the gallery a neighbour comes to the middle first.
+              onClick={() =>
+                gallery && position !== active ? go(position) : setOpen(true)
+              }
+              className={
+                gallery
+                  ? cn(
+                      "kumo-gallery-slide",
+                      position === active && "kumo-gallery-current"
+                    )
+                  : "relative aspect-video w-full shrink-0 cursor-zoom-in snap-center"
+              }
             >
               <Image
                 src={screenshotUrl(image.src)}
@@ -173,7 +158,9 @@ export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
                 // neighbours load ahead so a swipe never lands on a blank slide.
                 loading={Math.abs(position - active) <= 1 ? "eager" : "lazy"}
                 fetchPriority={position === 0 ? "high" : "auto"}
-                className="object-contain"
+                className={
+                  gallery ? "object-cover object-top" : "object-contain"
+                }
               />
             </button>
           ))}
@@ -185,7 +172,11 @@ export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
           icon={ArrowsOutSimpleIcon}
           aria-label={COPY.expand}
           onClick={() => setOpen(true)}
-          className="absolute end-3 top-3 shadow-xs"
+          className={
+            gallery
+              ? "kumo-gallery-expand shadow-xs"
+              : "absolute end-3 top-3 shadow-xs"
+          }
         />
 
         {/* Small screens swipe instead. */}
@@ -196,24 +187,39 @@ export function AppScreenshots({ images, appName }: AppScreenshotsProps) {
               icon={<CaretLeftIcon className="rtl:rotate-180" />}
               aria-label={COPY.previous}
               onClick={() => go(active - 1)}
-              className="absolute start-3 top-1/2 hidden -translate-y-1/2 shadow-xs sm:inline-flex"
+              className={
+                gallery
+                  ? "kumo-gallery-prev hidden shadow-xs sm:inline-flex"
+                  : "absolute start-3 top-1/2 hidden -translate-y-1/2 shadow-xs sm:inline-flex"
+              }
             />
             <Button
               shape="square"
               icon={<CaretRightIcon className="rtl:rotate-180" />}
               aria-label={COPY.next}
               onClick={() => go(active + 1)}
-              className="absolute end-3 top-1/2 hidden -translate-y-1/2 shadow-xs sm:inline-flex"
+              className={
+                gallery
+                  ? "kumo-gallery-next hidden shadow-xs sm:inline-flex"
+                  : "absolute end-3 top-1/2 hidden -translate-y-1/2 shadow-xs sm:inline-flex"
+              }
             />
           </>
         )}
       </div>
 
+      {gallery && current?.caption && (
+        <p className="text-center text-kumo-subtle">{current.caption}</p>
+      )}
+
       {count > 1 && (
         // The padding leaves room for the selection ring and focus outline.
         <ul
           ref={thumbsRef}
-          className="no-scrollbar relative -m-1 flex list-none gap-2 overflow-x-auto p-1"
+          className={cn(
+            "no-scrollbar relative -m-1 flex list-none gap-2 overflow-x-auto p-1",
+            gallery && "mx-auto max-w-full"
+          )}
         >
           {images.map((image, position) => {
             const selected = position === active
