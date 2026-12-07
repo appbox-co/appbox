@@ -5,7 +5,7 @@ import ts from "typescript"
 
 // Runs the Kumo dedicated IPv4 rules (which app gets which timing, which
 // primary can't be unassigned, the order of the list, what a custom port
-// sends) on plain data.
+// sends, where a host port also answers) on plain data.
 const file = new URL(
   "../src/app/(kumo)/[locale]/kumo/_components/dedicated-ipv4/logic.ts",
   import.meta.url
@@ -28,7 +28,8 @@ const {
   canForward,
   isRange,
   forwardRequest,
-  forwardPorts
+  forwardPorts,
+  dedicatedEndpoints
 } = sandbox.module.exports
 
 /* App kinds */
@@ -191,5 +192,45 @@ assert.equal(
   forwardPorts({ protocol: "udp", port_from: 27015, port_to: 27030 }),
   "UDP 27015-27030"
 )
+
+/* Where a host port also answers */
+const endpoints = (port, addresses = all) =>
+  Array.from(dedicatedEndpoints(port, addresses, 1))
+const web = { host_port: 30123, protocol: "tcp" }
+// The Appbox's all-apps addresses (10, 11), not app 7's or app 8's own, nor
+// another Appbox's or a free one.
+assert.deepEqual(endpoints(web), ["198.51.100.10:30123", "198.51.100.11:30123"])
+assert.deepEqual(endpoints({ host_port: 30200, protocol: "udp" }), [
+  "198.51.100.10:30200",
+  "198.51.100.11:30200"
+])
+// No protocol the server forwards: nothing.
+assert.deepEqual(endpoints({ host_port: 30123, protocol: null }), [])
+// An address being let go of forwards nothing.
+assert.deepEqual(
+  endpoints(web, [{ ...byId(10), removal_pending: true }, byId(11)]),
+  ["198.51.100.11:30123"]
+)
+// A custom port on the address takes the port, for its protocol only.
+const taken = {
+  ...byId(10),
+  forwards: [
+    {
+      id: 1,
+      protocol: "tcp",
+      port_from: 30100,
+      port_to: 30150,
+      instance_id: 8,
+      target_port: 30100
+    }
+  ]
+}
+assert.deepEqual(endpoints(web, [taken, byId(11)]), ["198.51.100.11:30123"])
+assert.deepEqual(endpoints({ host_port: 30123, protocol: "udp" }, [taken]), [
+  "198.51.100.10:30123"
+])
+assert.deepEqual(endpoints({ host_port: 30151, protocol: "tcp" }, [taken]), [
+  "198.51.100.10:30151"
+])
 
 console.log("dedicated IPv4 logic: all checks passed")

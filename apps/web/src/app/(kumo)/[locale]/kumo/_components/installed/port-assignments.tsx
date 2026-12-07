@@ -15,6 +15,11 @@ import { SortHead, type Comparator } from "../ui/sort-head"
 interface PortAssignmentsProps {
   serverName: string
   instanceId: number
+  /**
+   * Other addresses each port answers on, such as dedicated IPv4, in a
+   * column of their own. The column shows once a port has one.
+   */
+  endpoints?: { label: string; of: (port: PortAssignment) => string[] }
 }
 
 type Column =
@@ -47,7 +52,8 @@ const SORTERS = Object.fromEntries(
 /** The ports this app has been given on its server: searchable, sortable, 25 to a page. */
 export function PortAssignments({
   serverName,
-  instanceId
+  instanceId,
+  endpoints
 }: PortAssignmentsProps) {
   const t = useTranslations("appboxmanager.appDetail")
   const { data: ports = [], isLoading } = usePortAssignments(
@@ -55,15 +61,18 @@ export function PortAssignments({
     instanceId
   )
   const [query, setQuery] = useState("")
+  const endpointsOf = (port: PortAssignment) => endpoints?.of(port) ?? []
+  const showEndpoints = ports.some((port) => endpointsOf(port).length > 0)
 
   const needle = query.trim().toLowerCase()
   const matches = needle
-    ? ports.filter((port) =>
-        COLUMNS.some(({ key }) =>
-          String(port[key] ?? "")
-            .toLowerCase()
-            .includes(needle)
-        )
+    ? ports.filter(
+        (port) =>
+          COLUMNS.some(({ key }) =>
+            String(port[key] ?? "")
+              .toLowerCase()
+              .includes(needle)
+          ) || endpointsOf(port).some((at) => at.includes(needle))
       )
     : ports
   const { rows, sort, sortBy, firstPage, pager } = usePagedRows(matches, {
@@ -118,6 +127,7 @@ export function PortAssignments({
                     onSort={sortBy}
                   />
                 ))}
+                {showEndpoints && <Table.Head>{endpoints?.label}</Table.Head>}
               </Table.Row>
             </Table.Header>
             <Table.Body>
@@ -135,6 +145,14 @@ export function PortAssignments({
                       {port[column.key] ?? "—"}
                     </Table.Cell>
                   ))}
+                  {showEndpoints && (
+                    <Table.Cell className="font-mono text-[0.9em] tabular-nums">
+                      {endpointsOf(port).map((at) => (
+                        <div key={at}>{at}</div>
+                      ))}
+                      {endpointsOf(port).length === 0 && "—"}
+                    </Table.Cell>
+                  )}
                 </Table.Row>
               ))}
             </Table.Body>

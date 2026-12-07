@@ -98,6 +98,37 @@ export function canForward(address: DedicatedIpv4Address) {
   return address.cylo_id !== null && address.instance_id === null
 }
 
+/**
+ * Where else one of an app's host ports answers: on each address its Appbox
+ * shares with all its apps, which forwards every app's host ports as the
+ * server's own address does. An app's own address is routed to it whole, so
+ * it has no host ports, and a custom port on an address takes that port.
+ */
+export function dedicatedEndpoints(
+  port: { host_port: number; protocol: string | null },
+  addresses: readonly DedicatedIpv4Address[],
+  cyloId: number
+) {
+  const { protocol, host_port: hostPort } = port
+  if (protocol !== "tcp" && protocol !== "udp") return []
+  const takenByCustomPort = (address: DedicatedIpv4Address) =>
+    (address.forwards ?? []).some(
+      (f) =>
+        f.protocol === protocol &&
+        f.port_from <= hostPort &&
+        hostPort <= f.port_to
+    )
+  return addresses
+    .filter(
+      (a) =>
+        a.cylo_id === cyloId &&
+        canForward(a) &&
+        !a.removal_pending &&
+        !takenByCustomPort(a)
+    )
+    .map((a) => `${a.address}:${hostPort}`)
+}
+
 /** The add-a-port form as typed: number fields are strings, empty if blank. */
 export interface ForwardForm {
   protocol: "tcp" | "udp"

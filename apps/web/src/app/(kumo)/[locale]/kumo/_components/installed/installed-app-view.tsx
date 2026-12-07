@@ -23,6 +23,7 @@ import { Link } from "@/i18n/routing"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useAuth } from "@/providers/auth-provider"
 import { ShellBar } from "../app-shell"
+import { AppPortsWithDedicatedIpv4 } from "../dedicated-ipv4/app-ports"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { canHoldAddress } from "../dedicated-ipv4/logic"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
@@ -413,9 +414,12 @@ export function InstalledAppView({
         </div>
       )}
 
-      {tab === "ports" && (
-        <PortAssignments serverName={app.server_name} instanceId={app.id} />
-      )}
+      {tab === "ports" &&
+        (dedicatedIpv4 ? (
+          <AppPortsWithDedicatedIpv4 app={app} />
+        ) : (
+          <PortAssignments serverName={app.server_name} instanceId={app.id} />
+        ))}
 
       {tab === "console" && showConsole && (
         <AppConsole
