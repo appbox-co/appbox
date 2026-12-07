@@ -103,14 +103,19 @@ export function canForward(address: DedicatedIpv4Address) {
  * shares with all its apps, which forwards every app's host ports as the
  * server's own address does. An app's own address is routed to it whole, so
  * it has no host ports, and a custom port on an address takes that port.
+ * When the Appbox moves server, its addresses stay on it but forward nothing
+ * until the old server has let them go (`removal_pending`). `skip` names
+ * host ports the server doesn't forward on them: a VM's console ports.
  */
 export function dedicatedEndpoints(
   port: { host_port: number; protocol: string | null },
   addresses: readonly DedicatedIpv4Address[],
-  cyloId: number
+  cyloId: number,
+  skip: readonly number[] = []
 ) {
   const { protocol, host_port: hostPort } = port
-  if (protocol !== "tcp" && protocol !== "udp") return []
+  if ((protocol !== "tcp" && protocol !== "udp") || skip.includes(hostPort))
+    return []
   const takenByCustomPort = (address: DedicatedIpv4Address) =>
     (address.forwards ?? []).some(
       (f) =>

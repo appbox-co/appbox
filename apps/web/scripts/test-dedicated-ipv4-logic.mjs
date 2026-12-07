@@ -194,8 +194,8 @@ assert.equal(
 )
 
 /* Where a host port also answers */
-const endpoints = (port, addresses = all) =>
-  Array.from(dedicatedEndpoints(port, addresses, 1))
+const endpoints = (port, addresses = all, skip) =>
+  Array.from(dedicatedEndpoints(port, addresses, 1, skip))
 const web = { host_port: 30123, protocol: "tcp" }
 // The Appbox's all-apps addresses (10, 11), not app 7's or app 8's own, nor
 // another Appbox's or a free one.
@@ -206,7 +206,8 @@ assert.deepEqual(endpoints({ host_port: 30200, protocol: "udp" }), [
 ])
 // No protocol the server forwards: nothing.
 assert.deepEqual(endpoints({ host_port: 30123, protocol: null }), [])
-// An address being let go of forwards nothing.
+// After the Appbox moves server, an address still leaving the old one
+// forwards nothing.
 assert.deepEqual(
   endpoints(web, [{ ...byId(10), removal_pending: true }, byId(11)]),
   ["198.51.100.11:30123"]
@@ -231,6 +232,13 @@ assert.deepEqual(endpoints({ host_port: 30123, protocol: "udp" }, [taken]), [
 ])
 assert.deepEqual(endpoints({ host_port: 30151, protocol: "tcp" }, [taken]), [
   "198.51.100.10:30151"
+])
+
+// A VM's console port isn't forwarded; its other ports are.
+assert.deepEqual(endpoints(web, all, [30123, 30124]), [])
+assert.deepEqual(endpoints(web, all, [30124]), [
+  "198.51.100.10:30123",
+  "198.51.100.11:30123"
 ])
 
 console.log("dedicated IPv4 logic: all checks passed")

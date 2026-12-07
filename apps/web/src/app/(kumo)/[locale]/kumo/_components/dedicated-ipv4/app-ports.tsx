@@ -6,7 +6,7 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import type { PortAssignment } from "@/api/installed-apps/port-assignments"
 import { PortAssignments } from "../installed/port-assignments"
 import { COPY } from "./copy"
-import { dedicatedEndpoints } from "./logic"
+import { canForward, dedicatedEndpoints } from "./logic"
 
 /**
  * An app's Ports tab with each port's address on the Appbox's dedicated
@@ -16,17 +16,22 @@ import { dedicatedEndpoints } from "./logic"
 export function AppPortsWithDedicatedIpv4({ app }: { app: InstalledApp }) {
   const { data: addresses = [] } = useMyDedicatedIpv4()
   const vm = app.app_type === "vm"
+  const shared = addresses.some(
+    (a) => a.cylo_id === app.cylo_id && canForward(a)
+  )
   const { data: vnc, isSuccess: consoleKnown } = useInstalledAppVncInfo(
     app.server_name,
     app.id,
-    vm
+    vm && shared
   )
-  const consolePorts = [vnc?.vnc_port, vnc?.websocket_port]
+  const consolePorts = [vnc?.vnc_port, vnc?.websocket_port].filter(
+    (p) => p != null
+  )
 
   const endpointsOf = (port: PortAssignment) =>
-    vm && (!consoleKnown || consolePorts.includes(port.host_port))
+    vm && !consoleKnown
       ? []
-      : dedicatedEndpoints(port, addresses, app.cylo_id)
+      : dedicatedEndpoints(port, addresses, app.cylo_id, consolePorts)
 
   return (
     <PortAssignments
