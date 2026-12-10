@@ -311,6 +311,11 @@ export function AssignDialog({
               {COPY.firstIsPrimary(targetName)}
             </p>
           ))}
+
+        {/* Its apps start connecting out from this address. */}
+        {target && (!currentPrimary || primary) && (
+          <p className="text-kumo-subtle">{COPY.disconnects(targetName)}</p>
+        )}
       </div>
     </ActionDialog>
   )
