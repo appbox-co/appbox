@@ -383,6 +383,15 @@ export function DedicatedIpv4Panel({
   const targetUnavailable =
     target !== null &&
     UNAVAILABLE_STATUSES.has(cylosById.get(target)?.status ?? "")
+  // The address the apps connect out from changes, and the server cuts the
+  // connections they have open: a new primary, or a primary leaving.
+  const disconnects = (pending: PendingAction) =>
+    pending.kind === "primary" ||
+    (pending.kind === "unassign" && pending.address.is_primary) ||
+    (pending.kind === "assign" &&
+      target !== null &&
+      !targetUnavailable &&
+      (!allAppsOn(target) || makePrimary))
 
   const openAction = (
     kind: PendingAction["kind"],
@@ -607,6 +616,12 @@ export function DedicatedIpv4Panel({
             {action.kind === "unassign" && lastOnAppbox(action.address) && (
               <p className="text-sm text-muted-foreground">
                 {t("unassignPrimaryNote")}
+              </p>
+            )}
+
+            {disconnects(action) && (
+              <p className="text-sm text-muted-foreground">
+                {t("disconnectWarning")}
               </p>
             )}
 
