@@ -289,32 +289,34 @@ export function AssignDialog({
             />
           ))}
 
-        {target &&
-          (currentPrimary ? (
-            <label className="flex cursor-pointer items-start gap-2.5">
-              <span className="flex h-lh items-center">
-                <Checkbox
-                  checked={primary}
-                  onCheckedChange={(checked) => setPrimary(checked === true)}
-                  aria-labelledby={primaryId}
-                />
-              </span>
-              <span className="grid min-w-0 gap-0.5">
-                <span id={primaryId}>{COPY.makePrimaryLabel}</span>
-                <span className="text-sm text-kumo-subtle">
-                  {COPY.makePrimaryHint(targetName, currentPrimary.address)}
+        {target && (
+          <div className="grid gap-1.5">
+            {currentPrimary ? (
+              <label className="flex cursor-pointer items-start gap-2.5">
+                <span className="flex h-lh items-center">
+                  <Checkbox
+                    checked={primary}
+                    onCheckedChange={(checked) => setPrimary(checked === true)}
+                    aria-labelledby={primaryId}
+                  />
                 </span>
-              </span>
-            </label>
-          ) : (
-            <p className="text-kumo-subtle">
-              {COPY.firstIsPrimary(targetName)}
-            </p>
-          ))}
-
-        {/* Its apps start connecting out from this address. */}
-        {target && (!currentPrimary || primary) && (
-          <p className="text-kumo-subtle">{COPY.disconnects(targetName)}</p>
+                <span className="grid min-w-0 gap-0.5">
+                  <span id={primaryId}>{COPY.makePrimaryLabel}</span>
+                  <span className="text-sm text-kumo-subtle">
+                    {COPY.makePrimaryHint(targetName, currentPrimary.address)}
+                  </span>
+                </span>
+              </label>
+            ) : (
+              <p className="text-kumo-subtle">
+                {COPY.firstIsPrimary(targetName)}
+              </p>
+            )}
+            {/* Its apps start connecting out from this address. */}
+            {(!currentPrimary || primary) && (
+              <p className="text-kumo-subtle">{COPY.disconnects(targetName)}</p>
+            )}
+          </div>
         )}
       </div>
     </ActionDialog>
