@@ -354,10 +354,13 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
           : undefined
       actionText = {
         title: COPY.primaryTitle,
-        description: COPY.primaryDescription(
-          name,
-          subject.address,
-          current ?? ""
+        description: (
+          <>
+            <p>
+              {COPY.primaryDescription(name, subject.address, current ?? "")}
+            </p>
+            <p>{COPY.disconnects(name)}</p>
+          </>
         ),
         confirm: COPY.makePrimary
       }
@@ -374,7 +377,12 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         description: (
           <>
             <p>{COPY.unassignDescription(name, subject.address)}</p>
-            {last && <p>{last}</p>}
+            {last && (
+              <>
+                <p>{last}</p>
+                <p>{COPY.disconnects(name)}</p>
+              </>
+            )}
           </>
         ),
         confirm: COPY.unassign
