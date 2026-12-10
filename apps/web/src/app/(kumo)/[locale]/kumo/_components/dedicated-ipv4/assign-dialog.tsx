@@ -313,7 +313,7 @@ export function AssignDialog({
               </p>
             )}
             {/* Its apps start connecting out from this address. */}
-            {(!currentPrimary || primary) && (
+            {!appboxUnavailable && (!currentPrimary || primary) && (
               <p className="text-kumo-subtle">{COPY.disconnects(targetName)}</p>
             )}
           </div>
