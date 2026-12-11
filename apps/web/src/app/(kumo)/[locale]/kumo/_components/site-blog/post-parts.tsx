@@ -16,7 +16,7 @@ const COPY = {
 export function PostDate({ date }: { date: string }) {
   const format = useFormatter()
   return (
-    <time dateTime={date} className="ks-blog-date">
+    <time dateTime={date} className="ks-mono">
       {format.dateTime(new Date(date), {
         year: "numeric",
         month: "long",

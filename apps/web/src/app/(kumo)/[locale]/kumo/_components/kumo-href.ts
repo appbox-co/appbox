@@ -11,9 +11,9 @@ function decoded(part: string) {
 
 /**
  * The Kumo page a link in Appbox's content points to, if it has one: an app's
- * page, the catalogue, the blog or a post. Links into the current design's
+ * page, the catalogue, the blog, a post, the docs or a docs page. Links into the current design's
  * App Store name the app by id, which `apps` resolves; an id it doesn't know
- * opens the catalogue. Used by the alternatives pages and the blog.
+ * opens the catalogue. Used by the alternatives pages, the blog and the docs.
  */
 export function kumoHref(
   url: string,
@@ -38,5 +38,12 @@ export function kumoHref(
     return slug ? kumoRoutes.blogPost(slug) : kumoRoutes.blog
   }
   if (/^\/blog\/?$/.test(path)) return kumoRoutes.blog
+  // A docs page keeps its section link: /docs/developer-api/endpoints#scopes
+  const doc = path.match(/^\/docs(?:\/([^?#]+?))?\/?(#[^?]*)?$/)
+  if (doc) {
+    const page = doc[1] ? decoded(doc[1]) : ""
+    if (page === null) return kumoRoutes.docs
+    return (page ? kumoRoutes.doc(page) : kumoRoutes.docs) + (doc[2] ?? "")
+  }
   return /^\/apps\/?$/.test(path) ? kumoRoutes.apps : null
 }

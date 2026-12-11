@@ -1827,7 +1827,7 @@ button.ks-btn-white {
  * blog, with the newest one large; a post reads in one column beside
  * "On this page", and ends with the current blog's kudos.
  */
-.ks-blog-date {
+.ks-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 12px;
   line-height: 16px;
@@ -2033,16 +2033,16 @@ button.ks-btn-white {
     display: none;
   }
 }
-.ks-blog-sections {
+.ks-on-this-page {
   display: grid;
   gap: 14px;
 }
-.ks-blog-sections ol {
+.ks-on-this-page ol {
   display: grid;
   gap: 2px;
   border-inline-start: 1px solid var(--color-kumo-line);
 }
-.ks-blog-sections a {
+.ks-on-this-page a {
   display: block;
   margin-inline-start: -1px;
   padding: 5px 0 5px 14px;
@@ -2051,76 +2051,76 @@ button.ks-btn-white {
   line-height: 1.4;
   color: var(--text-color-kumo-subtle);
 }
-.ks-blog-sections a:hover {
+.ks-on-this-page a:hover {
   color: var(--text-color-kumo-default);
 }
-.ks-blog-sections a[aria-current] {
+.ks-on-this-page a[aria-current] {
   border-inline-start-color: var(--color-kumo-brand);
   color: var(--text-color-kumo-default);
 }
 
 /* The post's text */
-.ks-blog-prose {
+.ks-article {
   max-width: 46rem;
   font-size: 16px;
   line-height: 1.75;
   overflow-wrap: break-word;
   color: var(--text-color-kumo-default);
 }
-.ks-blog-prose .mdx > * + * {
+.ks-article .mdx > * + * {
   margin-top: 1.25em;
 }
-.ks-blog-prose h2,
-.ks-blog-prose h3 {
+.ks-article h2,
+.ks-article h3 {
   position: relative;
   font-weight: 600;
   text-wrap: balance;
   scroll-margin-top: 16px;
 }
-.ks-blog-prose h2 {
+.ks-article h2 {
   margin-top: 2.25em;
   font-size: 1.625rem;
   line-height: 1.25;
 }
-.ks-blog-prose h3 {
+.ks-article h3 {
   margin-top: 1.9em;
   font-size: 1.2rem;
   line-height: 1.35;
 }
-.ks-blog-prose .mdx > :first-child {
+.ks-article .mdx > :first-child {
   margin-top: 0;
 }
-.ks-blog-prose h2 + *,
-.ks-blog-prose h3 + * {
+.ks-article h2 + *,
+.ks-article h3 + * {
   margin-top: 0.7em;
 }
-.ks-blog-prose a:not(.ks-blog-anchor) {
+.ks-article a:not(.ks-article-anchor) {
   color: var(--text-color-kumo-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.ks-blog-prose strong {
+.ks-article strong {
   font-weight: 600;
 }
-.ks-blog-prose ul {
+.ks-article ul {
   padding-inline-start: 1.35em;
   list-style: disc;
 }
-.ks-blog-prose ol {
+.ks-article ol {
   padding-inline-start: 1.5em;
   list-style: decimal;
 }
-.ks-blog-prose li + li {
+.ks-article li + li {
   margin-top: 0.45em;
 }
-.ks-blog-prose li::marker {
+.ks-article li::marker {
   color: var(--text-color-kumo-subtle);
 }
-.ks-blog-prose p[align="center"] {
+.ks-article p[align="center"] {
   text-align: center;
 }
-.ks-blog-prose img {
+.ks-article img {
   display: block;
   width: auto;
   max-width: 100%;
@@ -2129,7 +2129,7 @@ button.ks-btn-white {
   border-radius: 10px;
   box-shadow: 0 0 0 1px var(--color-kumo-hairline);
 }
-.ks-blog-prose code {
+.ks-article code {
   padding: 0.15em 0.4em;
   border-radius: 6px;
   background: var(--color-kumo-tint);
@@ -2138,7 +2138,7 @@ button.ks-btn-white {
 }
 /* The shared MDX pipeline colours code with a dark theme (Aura), so code
    blocks keep its background whatever the page's mode. */
-.ks-blog-prose pre {
+.ks-article pre {
   overflow-x: auto;
   padding: 16px 18px;
   border-radius: 10px;
@@ -2148,48 +2148,48 @@ button.ks-btn-white {
   font-size: 13.5px;
   line-height: 1.6;
 }
-.ks-blog-prose pre code {
+.ks-article pre code {
   padding: 0;
   background: none;
   font-size: inherit;
 }
-.ks-blog-prose blockquote {
+.ks-article blockquote {
   padding-inline-start: 1em;
   border-inline-start: 2px solid var(--color-kumo-line);
   color: var(--text-color-kumo-subtle);
 }
-.ks-blog-prose hr {
+.ks-article hr {
   margin-block: 2.5em;
   border: 0;
   border-top: 1px solid var(--color-kumo-hairline);
 }
-.ks-blog-table {
+.ks-article-table {
   overflow-x: auto;
   border-radius: 10px;
   box-shadow: 0 0 0 1px var(--color-kumo-hairline);
 }
-.ks-blog-table table {
+.ks-article-table table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14.5px;
   line-height: 1.5;
 }
-.ks-blog-table th,
-.ks-blog-table td {
+.ks-article-table th,
+.ks-article-table td {
   padding: 10px 14px;
   border-bottom: 1px solid var(--color-kumo-hairline);
   text-align: start;
   vertical-align: top;
 }
-.ks-blog-table th {
+.ks-article-table th {
   background: var(--color-kumo-elevated);
   font-weight: 600;
 }
-.ks-blog-table tr:last-child td {
+.ks-article-table tr:last-child td {
   border-bottom: 0;
 }
 /* Each heading's link to itself, shown on hover beside it */
-.ks-blog-anchor {
+.ks-article-anchor {
   position: absolute;
   top: 0.2em;
   inset-inline-start: -30px;
@@ -2202,11 +2202,11 @@ button.ks-btn-white {
   opacity: 0;
   transition: opacity 0.15s;
 }
-.ks-blog-prose :is(h2, h3):hover .ks-blog-anchor,
-.ks-blog-anchor:focus-visible {
+.ks-article :is(h2, h3):hover .ks-article-anchor,
+.ks-article-anchor:focus-visible {
   opacity: 1;
 }
-.ks-blog-anchor:hover {
+.ks-article-anchor:hover {
   background: var(--color-kumo-tint);
   color: var(--text-color-kumo-default);
 }
@@ -2419,7 +2419,7 @@ button.ks-btn-white {
   }
 }
 @media (max-width: 640px) {
-  .ks-blog-anchor {
+  .ks-article-anchor {
     display: none;
   }
 }
@@ -2436,5 +2436,527 @@ button.ks-btn-white {
   .ks-blog-more,
   .ks-blog-related-head {
     padding-inline: 16px;
+  }
+}
+
+/* "On this page": a section's own headings sit under it */
+.ks-on-this-page li[data-depth="3"] a {
+  padding-inline-start: 26px;
+  font-size: 13px;
+}
+
+/* What an article's own components become: notes, steps, tabs, questions */
+.ks-article-note {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--color-kumo-info-tint);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--color-kumo-info) 30%, transparent);
+}
+.ks-article-note > svg {
+  flex: none;
+  margin-top: 0.3em;
+}
+.ks-article-note[data-tone="warning"] {
+  background: var(--color-kumo-warning-tint);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--color-kumo-warning) 35%, transparent);
+}
+.ks-article-note[data-tone="danger"] {
+  background: var(--color-kumo-danger-tint);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--color-kumo-danger) 30%, transparent);
+}
+.ks-article-steps {
+  counter-reset: ks-step;
+  margin-inline-start: 13px;
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid var(--color-kumo-line);
+}
+.ks-article-steps > * + * {
+  margin-top: 1em;
+}
+.ks-article-step {
+  position: relative;
+  counter-increment: ks-step;
+  font-weight: 600;
+}
+.ks-article-step::before {
+  content: counter(ks-step);
+  position: absolute;
+  top: -1px;
+  inset-inline-start: -42px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 999px;
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  font-size: 13px;
+}
+.ks-article-tabs {
+  display: grid;
+  gap: 12px;
+}
+.ks-article-tablist {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--color-kumo-tint);
+}
+.ks-article-tablist [role="tab"] {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-color-kumo-subtle);
+  cursor: pointer;
+}
+.ks-article-tablist [role="tab"][aria-selected="true"] {
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.ks-article-q {
+  border-bottom: 1px solid var(--color-kumo-hairline);
+}
+.ks-article-q summary {
+  padding: 12px 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ks-article-q > div {
+  padding-bottom: 12px;
+}
+
+/*
+ * Docs: every page in a column beside the overview and each page, as on
+ * Cloudflare's and Vercel's docs; a page has "On this page" on its right.
+ */
+.ks-docs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ks-docs-side {
+  display: none;
+  border-inline-end: 1px solid var(--color-kumo-hairline);
+}
+.ks-docs-menu {
+  margin: 24px 24px 0;
+}
+@media (min-width: 1024px) {
+  .ks-docs {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .ks-docs-side {
+    display: block;
+  }
+  .ks-docs-menu {
+    display: none;
+  }
+}
+.ks-docs-side-in {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+  max-height: 100vh;
+  overflow: auto;
+  padding: 24px 14px 32px;
+}
+.ks-docs-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  border-radius: 8px;
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  color: var(--text-color-kumo-subtle);
+}
+.ks-docs-filter:focus-within {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+.ks-docs-filter input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-filter kbd {
+  padding: 0 6px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--color-kumo-line);
+  font: 11px/18px var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+.ks-docs-nav {
+  display: grid;
+  gap: 18px;
+}
+.ks-docs-group {
+  display: grid;
+  gap: 6px;
+}
+.ks-docs-group > .ks-mono {
+  padding-inline: 10px;
+}
+.ks-docs-group ul {
+  display: grid;
+  gap: 1px;
+}
+.ks-docs-link {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-docs-link:hover {
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-link[aria-current="page"] {
+  background: color-mix(in oklab, var(--color-kumo-brand) 12%, transparent);
+  color: var(--text-color-kumo-brand);
+  font-weight: 500;
+}
+.ks-docs-overview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ks-docs-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.ks-docs-menu summary::-webkit-details-marker {
+  display: none;
+}
+.ks-docs-menu .ks-docs-nav {
+  margin-top: 16px;
+  padding: 16px 6px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+}
+.ks-docs-main {
+  min-width: 0;
+  padding: 32px 48px 56px;
+}
+
+/* The overview */
+.ks-docs-home {
+  padding-top: 48px;
+}
+.ks-docs-home-head {
+  display: grid;
+  gap: 28px;
+}
+.ks-docs-block {
+  display: grid;
+  gap: 16px;
+  margin-top: 52px;
+}
+.ks-docs-h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-h2-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ks-docs-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-docs-more:hover {
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--color-kumo-brand) 12%, transparent);
+  color: var(--text-color-kumo-brand);
+}
+.ks-docs-note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-docs-tasks,
+.ks-docs-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .ks-docs-tasks,
+  .ks-docs-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .ks-docs-tasks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ks-docs-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ks-docs-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    0 1px 2px rgb(0 0 0 / 0.04);
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-card:hover {
+  background: var(--color-kumo-tint);
+}
+.ks-docs-card:focus-visible,
+.ks-docs-rows a:focus-visible {
+  outline: 2px solid var(--color-kumo-brand);
+  outline-offset: 2px;
+}
+.ks-docs-topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+.ks-docs-topic {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+}
+@media (min-width: 760px) {
+  .ks-docs-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ks-docs-topic:nth-child(odd) {
+    padding-inline-end: 28px;
+  }
+  .ks-docs-topic:nth-child(even) {
+    padding-inline-start: 28px;
+    border-inline-start: 1px solid var(--color-kumo-hairline);
+  }
+}
+.ks-docs-topic-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+.ks-docs-topic-links a {
+  color: var(--text-color-kumo-link);
+}
+.ks-docs-topic-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ks-docs-rows {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+.ks-docs-rows a {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  color: var(--text-color-kumo-default);
+}
+.ks-docs-rows a:hover .font-medium {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ks-docs-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--color-kumo-elevated);
+  box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+}
+.ks-docs-help > .grid {
+  flex: 1 1 18rem;
+}
+
+/* A page */
+.ks-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ks-doc-aside {
+  display: none;
+  position: relative;
+  border-inline-start: 1px solid var(--color-kumo-hairline);
+}
+@media (min-width: 1180px) {
+  .ks-doc {
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+  }
+  .ks-doc-aside {
+    display: block;
+  }
+}
+.ks-doc-aside-in {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  max-height: 100vh;
+  overflow: auto;
+  padding: 32px 20px 32px 24px;
+}
+.ks-doc-links {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-kumo-hairline);
+  font-size: 14px;
+}
+.ks-doc-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-doc-links a:hover {
+  color: var(--text-color-kumo-default);
+}
+.ks-doc-head {
+  display: grid;
+  gap: 12px;
+  max-width: 46rem;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+}
+.ks-doc-title {
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--text-color-kumo-default);
+}
+.ks-doc-description {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 14px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-doc-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 46rem;
+  margin-top: 56px;
+}
+.ks-doc-pager a {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    0 1px 2px rgb(0 0 0 / 0.04);
+}
+.ks-doc-pager a:hover {
+  background: var(--color-kumo-tint);
+}
+.ks-doc-pager .ks-doc-next {
+  grid-column: 2;
+  text-align: end;
+}
+.ks-doc-pager span {
+  font-size: 13px;
+  color: var(--text-color-kumo-subtle);
+}
+.ks-doc-pager strong {
+  font-weight: 500;
+  color: var(--text-color-kumo-default);
+}
+@media (max-width: 960px) {
+  .ks-docs-main {
+    padding: 28px 24px 48px;
+  }
+}
+@media (max-width: 640px) {
+  .ks-docs-rows a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .ks-docs-main {
+    padding-inline: 16px;
+  }
+  .ks-docs-menu {
+    margin-inline: 16px;
+  }
+  .ks-doc-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ks-doc-pager .ks-doc-next {
+    grid-column: 1;
   }
 }

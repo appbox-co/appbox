@@ -66,6 +66,46 @@ export function useFilterQuery(
   return { query, changeQuery, clearQuery }
 }
 
+/** The search field that leads the bar; the docs overview uses it alone. */
+export function FilterSearchField({
+  query,
+  onQueryChange,
+  label
+}: {
+  query: string
+  onQueryChange: (value: string, immediately?: boolean) => void
+  /** The field's placeholder and name. */
+  label: string
+}) {
+  return (
+    <InputGroup className={FILTER_BAR_INPUT}>
+      <InputGroup.Addon>
+        <MagnifyingGlassIcon />
+      </InputGroup.Addon>
+      <InputGroup.Input
+        value={query}
+        placeholder={label}
+        aria-label={label}
+        autoComplete="off"
+        onChange={(event) => onQueryChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") onQueryChange(query, true)
+        }}
+      />
+      {query && (
+        <InputGroup.Addon align="end" className="pr-1">
+          <InputGroup.Button
+            shape="square"
+            icon={XIcon}
+            aria-label={COPY.clearSearch}
+            onClick={() => onQueryChange("", true)}
+          />
+        </InputGroup.Addon>
+      )}
+    </InputGroup>
+  )
+}
+
 /**
  * The App Store's search bar: a search field joined to category, size and
  * sort selects. Shared by the dashboard's App Store, the public catalogue,
@@ -101,31 +141,11 @@ export function AppFilterBar({
 }) {
   return (
     <FilterBar>
-      <InputGroup className={FILTER_BAR_INPUT}>
-        <InputGroup.Addon>
-          <MagnifyingGlassIcon />
-        </InputGroup.Addon>
-        <InputGroup.Input
-          value={query}
-          placeholder={searchLabel}
-          aria-label={searchLabel}
-          autoComplete="off"
-          onChange={(event) => onQueryChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") onQueryChange(query, true)
-          }}
-        />
-        {query && (
-          <InputGroup.Addon align="end" className="pr-1">
-            <InputGroup.Button
-              shape="square"
-              icon={XIcon}
-              aria-label={COPY.clearSearch}
-              onClick={() => onQueryChange("", true)}
-            />
-          </InputGroup.Addon>
-        )}
-      </InputGroup>
+      <FilterSearchField
+        query={query}
+        onQueryChange={onQueryChange}
+        label={searchLabel}
+      />
 
       <Select
         aria-label={categoryLabels.name}
