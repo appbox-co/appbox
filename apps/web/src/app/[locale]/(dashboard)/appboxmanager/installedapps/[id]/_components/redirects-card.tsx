@@ -44,6 +44,9 @@ import {
 } from "@/components/ui/select"
 import { useAuth } from "@/providers/auth-provider"
 
+// Kumo has a copy of these rules in
+// app/(kumo)/[locale]/kumo/_components/installed/redirects.tsx: change both.
+
 // cylo-api refuses an eleventh redirect on one app.
 const MAX_REDIRECTS = 10
 const DNS_LABEL_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/

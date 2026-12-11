@@ -36,6 +36,14 @@ import { FieldBlock, FieldError } from "../ui/field-parts"
 import { Panel } from "../ui/panel"
 import { LinesSkeleton } from "../ui/skeletons"
 
+/*
+ * The rules here (the limit, the source name, which targets are offered, the
+ * default target and the source check) are taken from the current design's
+ * app/[locale]/(dashboard)/appboxmanager/installedapps/[id]/_components/
+ * redirects-card.tsx. Until the current design is removed, change that file
+ * and this one together.
+ */
+
 // cylo-api refuses an eleventh redirect on one app.
 const MAX_REDIRECTS = 10
 const DNS_LABEL_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
@@ -48,10 +56,6 @@ function errorMessage(error: unknown, fallback: string): string {
 /*  Add a redirect                                                             */
 /* -------------------------------------------------------------------------- */
 
-/**
- * What is allowed is carried over from the current design's dialog
- * unchanged; only what it renders differs.
- */
 function AddRedirectDialog({
   appId,
   cyloId,
