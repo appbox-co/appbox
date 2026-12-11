@@ -36,10 +36,11 @@ type ContentProps = { children?: ReactNode; className?: string }
  * <Accordion>) get Kumo's look.
  */
 export const articleMdxComponents = (
-  apps: { id?: number; display_name: string }[]
+  apps: { id?: number; display_name: string }[],
+  /** Blog posts repeat their title as a heading, which the page already shows. */
+  { dropTitle = false } = {}
 ): MdxComponents => ({
-  // The page shows the title above the text, so its copy in the text goes.
-  h1: () => null,
+  ...(dropTitle && { h1: () => null }),
   a: ({ className, href = "", children, ...props }: ComponentProps<"a">) => {
     // The link each heading starts with, shown on hover.
     if (className?.includes("subheading-anchor")) {

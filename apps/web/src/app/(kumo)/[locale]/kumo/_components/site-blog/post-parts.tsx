@@ -1,31 +1,16 @@
 "use client"
 
-import { useFormatter } from "next-intl"
 import Image from "next/image"
 import { cn } from "@cloudflare/kumo"
 import { ClockIcon } from "@phosphor-icons/react"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
+import { LongDate } from "../ui/long-date"
 import type { ListedPost } from "./blog-data"
 
 const COPY = {
   readTime: (minutes: number) => `${minutes} min read`
 } as const
-
-/** "October 22, 2026", in the page's language, set small in capitals. */
-export function PostDate({ date }: { date: string }) {
-  const format = useFormatter()
-  return (
-    <time dateTime={date} className="ks-mono">
-      {format.dateTime(new Date(date), {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "UTC"
-      })}
-    </time>
-  )
-}
 
 /** Who wrote the post and how long it takes to read. */
 export function PostByline({
@@ -104,7 +89,7 @@ export function PostRows({
     <ul className={cn("ks-blog-rows", three && "ks-blog-rows-3")}>
       {posts.map((post) => (
         <li key={post.slug} className="ks-blog-row">
-          <PostDate date={post.date} />
+          <LongDate date={post.date} />
           <h3 className="ks-blog-row-title">
             <Link href={kumoRoutes.blogPost(post.slug)} className="ks-blog-link">
               {post.title}

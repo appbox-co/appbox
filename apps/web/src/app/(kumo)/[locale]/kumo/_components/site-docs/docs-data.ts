@@ -5,8 +5,7 @@
 import { docsSectionTitle } from "@/config/docs"
 import { routing } from "@/i18n/routing-config"
 import { getAllDocs, type Doc } from "@/lib/content"
-import { getTableOfContents } from "@/lib/opendocs/utils/toc"
-import type { PageSection } from "../ui/on-this-page"
+import { articleSections } from "../ui/article-sections"
 
 /** A page as the sidebar and the overview list it. */
 export interface DocLink {
@@ -34,9 +33,6 @@ const SECTION_ORDER = [
   "mdx"
 ]
 
-/** The page's title again, as the first line of its text. */
-const LEADING_TITLE = /^\s*#\s/
-
 /** "en/platform/app-boost" is in "en", at "platform/app-boost". */
 function split(doc: Doc) {
   const [locale, ...rest] = doc.slugAsParams.split("/")
@@ -51,9 +47,16 @@ function docsIn(locale: string) {
       .filter((doc) => split(doc).locale === locale)
       .map((doc) => [split(doc).path, doc])
   )
+  // A translation follows its English page, so it shows that page's date
+  // until it has one of its own.
   return all
     .filter((doc) => split(doc).locale === routing.defaultLocale)
-    .map((doc) => translated.get(split(doc).path) ?? doc)
+    .map((doc) => {
+      const translation = translated.get(split(doc).path)
+      return translation
+        ? { ...translation, updated: translation.updated ?? doc.updated }
+        : doc
+    })
 }
 
 /** Pages with a `sort` come first, lowest first; the rest follow by title. */
@@ -95,29 +98,19 @@ export async function getDoc(locale: string, path: string) {
   const at = order.findIndex((page) => page.path === path)
   const section = sections.find((item) => item.id === path.split("/")[0])!
 
-  // Most pages don't repeat their title as a heading; those that do put it
-  // first, and the sections are the headings under it.
-  const toc = await getTableOfContents(doc.body.raw)
-  const top = toc.items ?? []
-  const headings: PageSection[] = []
-  for (const item of LEADING_TITLE.test(doc.body.raw) ? (top[0]?.items ?? []) : top) {
-    headings.push({ title: item.title, url: item.url, depth: 2 })
-    for (const sub of item.items ?? []) {
-      headings.push({ title: sub.title, url: sub.url, depth: 3 })
-    }
-  }
+  const headings = doc.toc
+    ? await articleSections(doc.body.raw, { subsections: true })
+    : []
 
   return {
     page: linkTo(doc),
     section: { id: section.id, title: section.title },
-    headings: doc.toc ? headings.filter((item) => item.title && item.url) : [],
+    headings,
     previous: order[at - 1] ?? null,
     next: order[at + 1] ?? null,
     source: doc.body.raw,
     sourceFilePath: doc._raw.sourceFilePath,
-    // What "Copy as Markdown" copies: the page with its title
-    markdown: LEADING_TITLE.test(doc.body.raw)
-      ? doc.body.raw.trim()
-      : `# ${doc.title}\n\n${doc.body.raw.trim()}`
+    // What "Copy as Markdown" copies: the page's MDX, with its title
+    markdown: `# ${doc.title}\n\n${doc.body.raw.trim()}`
   }
 }

@@ -2070,12 +2070,19 @@ button.ks-btn-white {
 .ks-article .mdx > * + * {
   margin-top: 1.25em;
 }
+.ks-article h1,
 .ks-article h2,
 .ks-article h3 {
   position: relative;
   font-weight: 600;
   text-wrap: balance;
   scroll-margin-top: 16px;
+}
+/* A docs page's own top-level heading reads as a section, a size above h2 */
+.ks-article h1 {
+  margin-top: 2.25em;
+  font-size: 1.875rem;
+  line-height: 1.2;
 }
 .ks-article h2 {
   margin-top: 2.25em;
@@ -2090,6 +2097,7 @@ button.ks-btn-white {
 .ks-article .mdx > :first-child {
   margin-top: 0;
 }
+.ks-article h1 + *,
 .ks-article h2 + *,
 .ks-article h3 + * {
   margin-top: 0.7em;
@@ -2202,7 +2210,7 @@ button.ks-btn-white {
   opacity: 0;
   transition: opacity 0.15s;
 }
-.ks-article :is(h2, h3):hover .ks-article-anchor,
+.ks-article :is(h1, h2, h3):hover .ks-article-anchor,
 .ks-article-anchor:focus-visible {
   opacity: 1;
 }
