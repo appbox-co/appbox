@@ -68,8 +68,9 @@ export function useFilterQuery(
 
 /**
  * The App Store's search bar: a search field joined to category, size and
- * sort selects. Shared by the dashboard's App Store, the public catalogue and
- * the alternatives index, which has no size select.
+ * sort selects. Shared by the dashboard's App Store, the public catalogue,
+ * the alternatives index, which has no size select, and the blog, which has
+ * topics for categories and no size or sort select.
  */
 export function AppFilterBar({
   query,
@@ -80,7 +81,8 @@ export function AppFilterBar({
   slotOptions,
   sortOptions,
   defaultSort,
-  searchLabel = COPY.searchPlaceholder
+  searchLabel = COPY.searchPlaceholder,
+  categoryLabels = { name: COPY.category, all: COPY.allCategories }
 }: {
   query: string
   onQueryChange: (value: string, immediately?: boolean) => void
@@ -89,10 +91,13 @@ export function AppFilterBar({
   categories: FilterOption[]
   /** App slot counts to offer, as strings. With none, there's no size select. */
   slotOptions: string[]
+  /** Orders to offer. With none, there's no sort select. */
   sortOptions: readonly FilterOption[]
-  defaultSort: string
+  defaultSort?: string
   /** The search field's placeholder and name. */
   searchLabel?: string
+  /** The category select's name, and its option for every category. */
+  categoryLabels?: { name: string; all: string }
 }) {
   return (
     <FilterBar>
@@ -123,7 +128,7 @@ export function AppFilterBar({
       </InputGroup>
 
       <Select
-        aria-label={COPY.category}
+        aria-label={categoryLabels.name}
         className={cn(FILTER_BAR_SELECT, "@xl:w-36 @4xl:w-44")}
         value={filters.category ?? ALL}
         onValueChange={(value) =>
@@ -133,10 +138,10 @@ export function AppFilterBar({
         }
         renderValue={(value) =>
           categories.find((category) => category.value === value)?.label ??
-          COPY.allCategories
+          categoryLabels.all
         }
       >
-        <Select.Option value={ALL}>{COPY.allCategories}</Select.Option>
+        <Select.Option value={ALL}>{categoryLabels.all}</Select.Option>
         {categories.map((category) => (
           <Select.Option key={category.value} value={category.value}>
             <span className="flex w-full items-center justify-between gap-4">
@@ -174,24 +179,26 @@ export function AppFilterBar({
         </Select>
       )}
 
-      <Select
-        aria-label={COPY.sort}
-        className={cn(FILTER_BAR_SELECT, "@xl:w-40 @4xl:w-52")}
-        value={filters.sort ?? defaultSort}
-        onValueChange={(value) =>
-          onFiltersChange({ sort: value ? String(value) : undefined })
-        }
-        renderValue={(value) =>
-          sortOptions.find((option) => option.value === value)?.label ??
-          sortOptions[0].label
-        }
-      >
-        {sortOptions.map((option) => (
-          <Select.Option key={option.value} value={option.value}>
-            {option.label}
-          </Select.Option>
-        ))}
-      </Select>
+      {sortOptions.length > 0 && (
+        <Select
+          aria-label={COPY.sort}
+          className={cn(FILTER_BAR_SELECT, "@xl:w-40 @4xl:w-52")}
+          value={filters.sort ?? defaultSort}
+          onValueChange={(value) =>
+            onFiltersChange({ sort: value ? String(value) : undefined })
+          }
+          renderValue={(value) =>
+            sortOptions.find((option) => option.value === value)?.label ??
+            sortOptions[0].label
+          }
+        >
+          {sortOptions.map((option) => (
+            <Select.Option key={option.value} value={option.value}>
+              {option.label}
+            </Select.Option>
+          ))}
+        </Select>
+      )}
     </FilterBar>
   )
 }

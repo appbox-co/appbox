@@ -6,6 +6,7 @@
 import type { App } from "@/api/appbox/hooks/use-apps"
 import { docsSectionTitle } from "@/config/docs"
 import { getAllBlogs, getAllDocs } from "@/lib/content"
+import { kumoRoutes } from "../kumo-routes"
 import { catalogueApp, type CatalogueApp } from "../site-home/catalogue"
 
 export interface SiteSearchData {
@@ -39,7 +40,7 @@ export function siteSearchData(locale: string, apps: App[]): SiteSearchData {
       .map((post) => ({
         title: post.title,
         date: post.date,
-        href: `/blog/${withoutLocale(post.slugAsParams).join("/")}`
+        href: kumoRoutes.blogPost(withoutLocale(post.slugAsParams).join("/"))
       }))
   }
 }
