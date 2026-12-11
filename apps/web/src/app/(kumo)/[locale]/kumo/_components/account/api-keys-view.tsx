@@ -195,6 +195,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
 
 /** One key as a table row. Columns appear as the table gets room for them. */
 function KeyRow(props: RowActionsProps) {
+  const t = useTranslations("account.apiKeys")
   const { key, status } = props.row
 
   return (
@@ -226,13 +227,13 @@ function KeyRow(props: RowActionsProps) {
         />
       </Table.Cell>
       <Table.Cell className="hidden @min-[76rem]:table-cell">
-        <When value={key.created_at} />
+        <When value={key.created_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[50rem]:table-cell">
-        <When value={key.last_used_at} />
+        <When value={key.last_used_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[60rem]:table-cell">
-        <When value={key.expires_at} />
+        <When value={key.expires_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell>
         <RowActions {...props} />
@@ -258,9 +259,18 @@ function KeyCard(props: RowActionsProps) {
         />
       )
     },
-    { label: t("created"), value: <When value={key.created_at} /> },
-    { label: t("lastUsed"), value: <When value={key.last_used_at} /> },
-    { label: t("expiresAt"), value: <When value={key.expires_at} /> }
+    {
+      label: t("created"),
+      value: <When value={key.created_at} never={t("never")} />
+    },
+    {
+      label: t("lastUsed"),
+      value: <When value={key.last_used_at} never={t("never")} />
+    },
+    {
+      label: t("expiresAt"),
+      value: <When value={key.expires_at} never={t("never")} />
+    }
   ]
 
   return (
