@@ -42,6 +42,7 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { usePathname } from "@/i18n/routing"
+import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
 import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
 import {
@@ -338,6 +339,7 @@ export function AppShell({
   const t = useTranslations("dashboard.sidebar")
   const pathname = usePathname()
   const dedicatedIpv4 = useDedicatedIpv4Enabled()
+  const connectedApps = useConnectedAppsEnabled()
 
   const groups: NavGroup[] = [
     {
@@ -372,6 +374,9 @@ export function AppShell({
             { label: t("profile"), href: kumoRoutes.profile },
             { label: t("two_factor"), href: kumoRoutes.twoFactor },
             { label: t("api_keys"), href: kumoRoutes.apiKeys },
+            ...(connectedApps
+              ? [{ label: t("connected_apps"), href: kumoRoutes.connectedApps }]
+              : []),
             { label: t("abuse_reports"), href: kumoRoutes.abuseReports }
           ]
         },
