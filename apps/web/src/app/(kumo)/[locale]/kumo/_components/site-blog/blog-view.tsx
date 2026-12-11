@@ -7,9 +7,10 @@ import { Link } from "@/i18n/routing"
 import { AppFilterBar, useFilterQuery } from "../appstore/app-filter-bar"
 import { useAppStoreFilters } from "../appstore/use-app-store-filters"
 import { kumoRoutes } from "../kumo-routes"
+import { LongDate } from "../ui/long-date"
 import { EMPTY_IN_CARD } from "../shared"
 import type { ListedPost } from "./blog-data"
-import { PostByline, PostCover, PostDate, PostRows } from "./post-parts"
+import { PostByline, PostCover, PostRows } from "./post-parts"
 import { topicName } from "./topics"
 
 const COPY = {
@@ -35,7 +36,7 @@ function Newest({ post }: { post: ListedPost }) {
   return (
     <section className="ks-cell ks-blog-newest">
       <div className="ks-blog-newest-text">
-        <PostDate date={post.date} />
+        <LongDate date={post.date} />
         <h2 className="ks-blog-newest-title">
           <Link href={kumoRoutes.blogPost(post.slug)} className="ks-blog-link">
             {post.title}

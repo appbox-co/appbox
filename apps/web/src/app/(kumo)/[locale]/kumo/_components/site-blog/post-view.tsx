@@ -9,13 +9,14 @@ import { Mdx } from "@/components/docs/mdx"
 import { Link } from "@/i18n/routing"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { kumoRoutes } from "../kumo-routes"
+import { LongDate } from "../ui/long-date"
 import type { ListedPost, PostView } from "./blog-data"
-import { CopyLinkButton } from "./copy-link-button"
 import { KudosButton } from "./kudos-button"
 import { ClosingBand } from "../site/closing-band"
-import { blogMdxComponents } from "./mdx-components"
-import { PostByline, PostCover, PostDate, PostRows } from "./post-parts"
-import { PostSections } from "./post-sections"
+import { articleMdxComponents } from "../ui/article-mdx"
+import { CopyButton } from "../ui/copy-button"
+import { OnThisPage } from "../ui/on-this-page"
+import { PostByline, PostCover, PostRows } from "./post-parts"
 import { topicName } from "./topics"
 
 const COPY = {
@@ -68,12 +69,12 @@ export function SitePostView({
               </>
             )}
           </nav>
-          <PostDate date={post.date} />
+          <LongDate date={post.date} />
           <h1 className="ks-blog-title">{post.title}</h1>
           <p className="ks-blog-sub">{post.excerpt}</p>
           <PostByline post={post}>
             <span className="ks-sep" aria-hidden="true" />
-            <CopyLinkButton />
+            <CopyButton />
           </PostByline>
         </div>
         <PostCover src={post.cover} optional priority />
@@ -81,11 +82,11 @@ export function SitePostView({
 
       <section className="ks-cell ks-app-body">
         <article className="ks-app-main ks-blog-article">
-          <div className="ks-blog-prose">
+          <div className="ks-article">
             <Mdx
               source={source}
               sourceFilePath={sourceFilePath}
-              components={blogMdxComponents(apps)}
+              components={articleMdxComponents(apps, { dropTitle: true })}
             />
           </div>
           <TanstackQueryProvider>
@@ -95,7 +96,7 @@ export function SitePostView({
         {post.sections.length > 1 && (
           <aside className="ks-app-aside ks-blog-aside">
             <div className="ks-app-stick">
-              <PostSections sections={post.sections} />
+              <OnThisPage sections={post.sections} />
             </div>
           </aside>
         )}
@@ -104,7 +105,7 @@ export function SitePostView({
       <section className="ks-cell ks-blog-end">
         {topics.length > 0 && (
           <div className="grid gap-3">
-            <p className="ks-blog-date">{COPY.topics}</p>
+            <p className="ks-mono">{COPY.topics}</p>
             <ul className="ks-blog-chips">
               {topics.map((topic) => (
                 <li key={topic}>

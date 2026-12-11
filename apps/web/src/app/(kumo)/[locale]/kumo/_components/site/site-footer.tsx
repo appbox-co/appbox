@@ -22,7 +22,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Resources",
     links: [
-      { title: "Docs", href: "/docs" },
+      { title: "Docs", href: kumoRoutes.docs },
       { title: "Blog", href: kumoRoutes.blog },
       { title: "Alternatives", href: kumoRoutes.alternatives }
     ]
