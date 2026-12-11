@@ -80,6 +80,8 @@ const docSchema = z.object({
   sort: z.number().optional(),
   links,
   toc: z.boolean().default(true),
+  // When the page last changed in a way readers should know about.
+  updated: isoDate.optional(),
   // The next Launch Week day that publishes this page.
   launch: z.enum(launchDays).optional()
 })

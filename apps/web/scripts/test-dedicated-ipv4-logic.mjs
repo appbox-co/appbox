@@ -5,7 +5,8 @@ import ts from "typescript"
 
 // Runs the Kumo dedicated IPv4 rules (which app gets which timing, which
 // primary can't be unassigned, the order of the list, what a custom port
-// sends, where a host port also answers) on plain data.
+// sends, where a host port also answers, which custom ports point at an app)
+// on plain data.
 const file = new URL(
   "../src/app/(kumo)/[locale]/kumo/_components/dedicated-ipv4/logic.ts",
   import.meta.url
@@ -29,7 +30,8 @@ const {
   isRange,
   forwardRequest,
   forwardPorts,
-  dedicatedEndpoints
+  dedicatedEndpoints,
+  customPortsOf
 } = sandbox.module.exports
 
 /* App kinds */
@@ -240,5 +242,49 @@ assert.deepEqual(endpoints(web, all, [30124]), [
   "198.51.100.10:30123",
   "198.51.100.11:30123"
 ])
+
+/* Custom ports that point at an app */
+const forward = (
+  id,
+  instance_id,
+  protocol,
+  port_from,
+  port_to,
+  target_port
+) => ({ id, protocol, port_from, port_to, instance_id, target_port })
+const withPorts = (id, forwards, extra) => ({ ...byId(id), forwards, ...extra })
+const customPorts = (app, addresses) =>
+  Array.from(customPortsOf(app, addresses), (row) => ({ ...row }))
+const forwarded = [
+  withPorts(10, [
+    forward(1, 7, "tcp", 30120, 30120, 8080), // one port to app 7's 8080
+    forward(2, 7, "udp", 27015, 27030, 27015), // a range keeps its numbers
+    forward(3, 9, "tcp", 30121, 30121, 30121) // another app's
+  ]),
+  withPorts(11, [forward(4, 7, "tcp", 443, 443, 443)]),
+  // Another Appbox's address, with a forward to an app of the same id.
+  withPorts(13, [forward(5, 7, "tcp", 80, 80, 80)])
+]
+assert.deepEqual(customPorts({ id: 7, cylo_id: 1 }, forwarded), [
+  { id: 1, internal_port: "8080", protocol: "tcp", at: "198.51.100.10:30120" },
+  {
+    id: 2,
+    internal_port: "27015-27030",
+    protocol: "udp",
+    at: "198.51.100.10:27015-27030"
+  },
+  { id: 4, internal_port: "443", protocol: "tcp", at: "198.51.100.11:443" }
+])
+// None on an app with none, nor on an address the API left them out of.
+assert.deepEqual(customPorts({ id: 8, cylo_id: 1 }, forwarded), [])
+assert.deepEqual(customPorts({ id: 7, cylo_id: 1 }, all), [])
+// An address still leaving the old server forwards nothing.
+assert.deepEqual(
+  customPorts({ id: 7, cylo_id: 1 }, [
+    { ...forwarded[0], removal_pending: true },
+    forwarded[1]
+  ]),
+  [{ id: 4, internal_port: "443", protocol: "tcp", at: "198.51.100.11:443" }]
+)
 
 console.log("dedicated IPv4 logic: all checks passed")
