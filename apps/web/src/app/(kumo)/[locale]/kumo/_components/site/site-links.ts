@@ -1,6 +1,6 @@
 /*
  * Where the public site's header and footer lead. Pages that have no Kumo
- * version yet (docs, blog, policies) open in the current design.
+ * version yet (docs, policies) open in the current design.
  */
 import {
   AppWindowIcon,
@@ -130,7 +130,7 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: NewspaperIcon,
               title: "Blog",
               text: "Latest articles and news",
-              href: "/blog"
+              href: kumoRoutes.blog
             },
             {
               icon: StackIcon,

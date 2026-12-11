@@ -12,6 +12,9 @@ export const kumoRoutes = {
   alternatives: "/kumo/alternativesto",
   alternative: (slug: string) =>
     `/kumo/alternativesto/${encodeURIComponent(slug)}`,
+  /** The blog: every post, and one post by its slug without the language. */
+  blog: "/kumo/blog",
+  blogPost: (slug: string) => `/kumo/blog/${encodeURIComponent(slug)}`,
   plans: "/kumo#plans",
   installedApps: "/kumo/installedapps",
   installedApp: (id: number | string) => `/kumo/installedapps/${id}`,

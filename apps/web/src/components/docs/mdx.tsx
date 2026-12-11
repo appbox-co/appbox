@@ -151,11 +151,18 @@ const components = {
   )
 }
 
+/** What an MDX page renders each element and component with. */
+export type MdxComponents = NonNullable<
+  ComponentProps<Awaited<ReturnType<typeof evaluate>>["default"]>["components"]
+>
+
 interface MdxProps {
   /** MDX source, without frontmatter */
   source: string
   /** Path relative to apps/content, used to resolve code imports */
   sourceFilePath: string
+  /** Renders the page with these instead (the Kumo blog has its own). */
+  components?: MdxComponents
 }
 
 // One compiled module per file. An edited file replaces its old module, and a
@@ -187,12 +194,16 @@ function compile(source: string, sourceFilePath: string) {
   return mdxModule
 }
 
-export async function Mdx({ source, sourceFilePath }: MdxProps) {
+export async function Mdx({
+  source,
+  sourceFilePath,
+  components: own
+}: MdxProps) {
   const { default: Content } = await compile(source, sourceFilePath)
 
   return (
     <div className="mdx">
-      <Content components={components} />
+      <Content components={own ?? components} />
     </div>
   )
 }
