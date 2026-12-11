@@ -20,6 +20,7 @@ import type {
   ComparisonMatrixRow,
   DecisionQuestionItem
 } from "@/types/marketing-blocks"
+import { kumoHref } from "../kumo-href"
 import { kumoRoutes } from "../kumo-routes"
 import { blocksOfType, ctaOf, heroOf, metaOf } from "../site-apps/app-page"
 import { mapLimited } from "../site-apps/catalogue-data"
@@ -203,29 +204,6 @@ const ON_APPBOX = / on Appbox$/i
 
 const sameName = (a: string, b: string) =>
   a.localeCompare(b, "en", { sensitivity: "base" }) === 0
-
-/**
- * The Kumo page a link in the content points to, if it points inside Appbox:
- * an app's page, or the catalogue. Links into the current design's App Store
- * name the app by id, which the page's own app list resolves.
- */
-function kumoHref(url: string, apps: AppDetails[]): string | null {
-  const path = url.replace(/^https:\/\/(www\.)?appbox\.co(?=\/)/, "")
-  const byName = path.match(/^\/apps\/([^/?#]+)\/?$/)
-  if (byName) {
-    try {
-      return kumoRoutes.app(decodeURIComponent(byName[1]))
-    } catch {
-      return kumoRoutes.apps
-    }
-  }
-  const byId = path.match(/^\/appstore\/app\/(\d+)\/?$/)
-  if (byId) {
-    const app = apps.find((item) => item.id === Number(byId[1]))
-    return app ? kumoRoutes.app(app.display_name) : kumoRoutes.apps
-  }
-  return /^\/apps\/?$/.test(path) ? kumoRoutes.apps : null
-}
 
 function linkFor(url: string, label: string, apps: AppDetails[]) {
   const href = kumoHref(url, apps)
