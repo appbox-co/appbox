@@ -123,7 +123,7 @@ export default function KumoInstalledAppPage({
   const { data: appVersions } = useAppVersions(app?.app_id ?? 0)
   // Only for the breadcrumbs of an app opened from its App Store page
   const { data: catalogueApp } = useAppDetail(
-    from === "appstore-app" ? (app?.app_id ?? 0) : 0
+    from === ("appstore-app" satisfies CrumbSource) ? (app?.app_id ?? 0) : 0
   )
   const revealCustomFieldMutation = useRevealInstalledAppCustomField(appId)
   const [revealedCustomFieldValues, setRevealedCustomFieldValues] = useState<
