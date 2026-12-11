@@ -108,11 +108,13 @@ const DNS_PROVIDERS: DnsProvider[] = [
 function DnsProviderGuide({
   fullDomain,
   ip,
-  rootDomain = false
+  rootDomain = false,
+  host: explicitHost
 }: {
   fullDomain: string
   ip: string
   rootDomain?: boolean
+  host?: string
 }) {
   const [open, setOpen] = useState(false)
   const [selectedProvider, setSelectedProvider] = useState<DnsProvider | null>(
@@ -120,11 +122,13 @@ function DnsProviderGuide({
   )
   const [pickerOpen, setPickerOpen] = useState(false)
 
-  const host = rootDomain
-    ? "@"
-    : fullDomain.split(".").length > 2
-      ? fullDomain.split(".").slice(0, -2).join(".")
-      : "@"
+  const host =
+    explicitHost ??
+    (rootDomain
+      ? "@"
+      : fullDomain.split(".").length > 2
+        ? fullDomain.split(".").slice(0, -2).join(".")
+        : "@")
 
   const steps = selectedProvider ? selectedProvider.steps(host, ip) : []
 
@@ -230,23 +234,36 @@ interface DnsVerificationPanelProps {
   subdomain: string
   /** Check the base domain itself (fullDomain) rather than a subdomain. */
   rootDomain?: boolean
+  /**
+   * The record's host label, such as "www". Pass it for a hostname that must
+   * have one A record and no other records, like a redirect source: the
+   * instructions then say so, as they do for a root domain.
+   */
+  host?: string
   domainId: number
   cyloId: number
   fullDomain: string
   serverIp: string
   dnsVerified: boolean
   onVerified: (verified: boolean) => void
+  /**
+   * Replaces the default check (POST domains/checkdns/v2). Keep it stable
+   * with useCallback: a new function starts a new check.
+   */
+  check?: () => Promise<DnsCheckResult>
 }
 
 export function DnsVerificationPanel({
   subdomain,
   rootDomain = false,
+  host,
   domainId,
   cyloId,
   fullDomain,
   serverIp,
   dnsVerified,
-  onVerified
+  onVerified,
+  check
 }: DnsVerificationPanelProps) {
   const t = useTranslations("appstore")
   const [checking, setChecking] = useState(false)
@@ -262,9 +279,11 @@ export function DnsVerificationPanel({
       setChecking(true)
       if (resetResult) setResult(null)
       try {
-        const res = await checkSubdomainDns(subdomain, domainId, cyloId, {
-          rootDomain
-        })
+        const res = check
+          ? await check()
+          : await checkSubdomainDns(subdomain, domainId, cyloId, {
+              rootDomain
+            })
         setResult(res)
         onVerified(res.verified)
       } catch {
@@ -274,7 +293,7 @@ export function DnsVerificationPanel({
         setChecking(false)
       }
     },
-    [hostReady, subdomain, rootDomain, domainId, cyloId, onVerified]
+    [hostReady, subdomain, rootDomain, domainId, cyloId, onVerified, check]
   )
 
   useEffect(() => {
@@ -317,7 +336,12 @@ export function DnsVerificationPanel({
       <p className="text-xs text-muted-foreground">
         {rootDomain
           ? t("install.domain.dnsInstructionRoot", { domain: fullDomain })
-          : t("install.domain.dnsInstruction")}
+          : host
+            ? t("install.domain.dnsInstructionHost", {
+                domain: fullDomain,
+                host
+              })
+            : t("install.domain.dnsInstruction")}
       </p>
 
       <div className="space-y-1.5">
@@ -376,6 +400,7 @@ export function DnsVerificationPanel({
           fullDomain={fullDomain}
           ip={result.expected_ip}
           rootDomain={rootDomain}
+          host={host}
         />
       )}
 
