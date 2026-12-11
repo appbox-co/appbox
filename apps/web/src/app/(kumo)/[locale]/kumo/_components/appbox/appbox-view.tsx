@@ -53,6 +53,8 @@ export interface AppboxViewProps {
   onRestart: () => Promise<unknown>
 }
 
+const DEFAULT_TAB = "summary"
+
 /**
  * One Appbox: how much of it is used, how it has been behaving, the apps on
  * it and its files. Laid out like Cloudflare's zone overview: tabs and the
@@ -69,7 +71,7 @@ export function AppboxView({
   onRestart
 }: AppboxViewProps) {
   const t = useTranslations("appboxmanager")
-  const [activeTab, setActiveTab] = useTabParam("summary")
+  const [activeTab, setActiveTab] = useTabParam(DEFAULT_TAB)
   const [restartOpen, setRestartOpen] = useState(false)
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
     cyloState.status === "ready" ? cyloState.data.id : undefined
@@ -93,6 +95,12 @@ export function AppboxView({
         />
       </div>
     )
+  }
+
+  // A link to the Dedicated IPv4 tab waits for the Appbox list, which says
+  // whether the tab exists, rather than showing Summary first.
+  if (activeTab === "dedicated-ipv4" && dedicatedIpv4 === undefined) {
+    return <ViewSkeleton />
   }
 
   const cylo = cyloState.data
@@ -122,7 +130,7 @@ export function AppboxView({
   ]
   const tab = tabs.some((entry) => entry.value === activeTab)
     ? activeTab
-    : "summary"
+    : DEFAULT_TAB
 
   return (
     <div className="grid grid-cols-1 gap-6">
