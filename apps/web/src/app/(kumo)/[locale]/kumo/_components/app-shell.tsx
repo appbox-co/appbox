@@ -108,7 +108,11 @@ export function ShellBar({ children }: { children: ReactNode }) {
 
 interface AppShellProps {
   user: AppShellUser
-  /** Current page name, shown as the last breadcrumb. Omit on the home page. */
+  /**
+   * Current page name, shown as the last breadcrumb. Omit on the home page.
+   * Without it the shell shows no breadcrumbs, so a page can leave it out
+   * until the names in its trail have loaded.
+   */
   title?: string
   /** Pages between the home crumb and `title`, e.g. the App Store above an app. */
   parents?: { label: string; href: string }[]
