@@ -26,9 +26,9 @@ import { FilterSearchField, useFilterQuery } from "../appstore/app-filter-bar"
 import { useAppStoreFilters } from "../appstore/use-app-store-filters"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD } from "../shared"
-import { PostDate } from "../site-blog/post-parts"
 import { AppIcon } from "../ui/app-icon"
 import { FilterBar } from "../ui/filter-bar"
+import { LongDate } from "../ui/long-date"
 import type { DocLink, DocSection } from "./docs-data"
 
 const COPY = {
@@ -61,17 +61,17 @@ const TASKS: { path: string; icon: Icon; title: string }[] = [
 ]
 
 /** Guides to setting up an app, shown with the app's catalogue icon. */
-const GUIDES: { path: string; app: string }[] = [
+const GUIDES: { path: string; app: string; title?: string }[] = [
   { path: "apps/nextcloud", app: "Nextcloud" },
   { path: "apps/openclaw-model-provider-setup", app: "OpenClaw" },
   { path: "apps/coolify-deploying-web-apps", app: "Coolify" },
-  { path: "tutorials/mscp", app: "SFTPGo" }
+  { path: "tutorials/mscp", app: "SFTPGo", title: "SFTPGo and mscp" }
 ]
 
 const TOPICS: Record<string, { icon: Icon; text: string }> = {
   platform: {
     icon: SquaresFourIcon,
-    text: "What every Appbox can do: boost or freeze an app, use your own domain, add a dedicated IPv4 address."
+    text: "What every Appbox can do, and how to use it on your apps."
   },
   apps: {
     icon: StorefrontIcon,
@@ -83,7 +83,7 @@ const TOPICS: Record<string, { icon: Icon; text: string }> = {
   },
   "developer-api": {
     icon: CodeIcon,
-    text: "API keys and their scopes, every endpoint, and AI assistants over MCP."
+    text: "Automate your account with API keys: their scopes and every endpoint."
   },
   contributing: {
     icon: UsersThreeIcon,
@@ -144,6 +144,7 @@ export function SiteDocsHome({
   /** App name → icon file, for the app guides. */
   icons: Record<string, string>
 }) {
+  // The catalogue's URL filters; the docs use only the search, `q`.
   const { filters, setFilters } = useAppStoreFilters()
   const { query, changeQuery, clearQuery } = useFilterQuery(filters, setFilters)
 
@@ -254,7 +255,9 @@ export function SiteDocsHome({
                       className="size-9 rounded-lg"
                     />
                     <span className="grid min-w-0 gap-0.5">
-                      <span className="font-medium">{guide.app}</span>
+                      <span className="font-medium">
+                        {guide.title ?? guide.app}
+                      </span>
                       <span className="ks-docs-note line-clamp-2">
                         {byPath.get(guide.path)!.description}
                       </span>
@@ -292,7 +295,10 @@ export function SiteDocsHome({
           {recent.length > 0 && (
             <section className="ks-docs-block">
               <h2 className="ks-docs-h2">{COPY.recent}</h2>
-              <PageRows pages={recent} label={(page) => <PostDate date={page.updated!} />} />
+              <PageRows
+                pages={recent}
+                label={(page) => <LongDate date={page.updated!} />}
+              />
             </section>
           )}
 

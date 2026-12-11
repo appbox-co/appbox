@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { docSections } from "../../_components/site-docs/docs-data"
-import { DocsNav } from "../../_components/site-docs/docs-nav"
+import { DocsMenu, DocsSidebar } from "../../_components/site-docs/docs-nav"
 
 /**
  * The docs' frame: every page in a column beside the overview and each page
@@ -22,10 +22,10 @@ export default async function KumoDocsLayout({
   return (
     <section className="ks-cell ks-docs">
       <aside className="ks-docs-side">
-        <DocsNav sections={sections} />
+        <DocsSidebar sections={sections} />
       </aside>
       <div className="min-w-0">
-        <DocsNav sections={sections} mobile />
+        <DocsMenu sections={sections} />
         {children}
       </div>
     </section>

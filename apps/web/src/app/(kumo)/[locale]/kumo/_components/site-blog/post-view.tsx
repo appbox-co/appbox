@@ -9,13 +9,14 @@ import { Mdx } from "@/components/docs/mdx"
 import { Link } from "@/i18n/routing"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { kumoRoutes } from "../kumo-routes"
+import { LongDate } from "../ui/long-date"
 import type { ListedPost, PostView } from "./blog-data"
 import { KudosButton } from "./kudos-button"
 import { ClosingBand } from "../site/closing-band"
 import { articleMdxComponents } from "../ui/article-mdx"
 import { CopyButton } from "../ui/copy-button"
 import { OnThisPage } from "../ui/on-this-page"
-import { PostByline, PostCover, PostDate, PostRows } from "./post-parts"
+import { PostByline, PostCover, PostRows } from "./post-parts"
 import { topicName } from "./topics"
 
 const COPY = {
@@ -68,7 +69,7 @@ export function SitePostView({
               </>
             )}
           </nav>
-          <PostDate date={post.date} />
+          <LongDate date={post.date} />
           <h1 className="ks-blog-title">{post.title}</h1>
           <p className="ks-blog-sub">{post.excerpt}</p>
           <PostByline post={post}>
@@ -85,7 +86,7 @@ export function SitePostView({
             <Mdx
               source={source}
               sourceFilePath={sourceFilePath}
-              components={articleMdxComponents(apps)}
+              components={articleMdxComponents(apps, { dropTitle: true })}
             />
           </div>
           <TanstackQueryProvider>

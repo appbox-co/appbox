@@ -24,12 +24,13 @@ export interface NavSection {
   pages: { path: string; title: string }[]
 }
 
+/** Every page, by section, with the current one marked; `query` narrows it. */
 function Pages({
   sections,
-  query
+  query = ""
 }: {
   sections: NavSection[]
-  query: string
+  query?: string
 }) {
   const pathname = usePathname()
   const q = query.trim().toLowerCase()
@@ -71,23 +72,12 @@ function Pages({
   )
 }
 
-/**
- * Every docs page, by section, with the current one marked. Beside the page
- * on a wide screen, with a filter that "/" focuses; behind a "Docs pages"
- * button above it on a narrow one.
- */
-export function DocsNav({
-  sections,
-  mobile = false
-}: {
-  sections: NavSection[]
-  mobile?: boolean
-}) {
+/** The pages beside the docs on a wide screen, with a filter that "/" focuses. */
+export function DocsSidebar({ sections }: { sections: NavSection[] }) {
   const [query, setQuery] = useState("")
   const filter = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (mobile) return
     const onKey = (event: KeyboardEvent) => {
       const typing = (event.target as HTMLElement).closest(
         "input, textarea, select, [contenteditable]"
@@ -98,19 +88,8 @@ export function DocsNav({
     }
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
-  }, [mobile])
+  }, [])
 
-  if (mobile) {
-    return (
-      <details className="ks-docs-menu">
-        <summary>
-          <ListIcon size={16} aria-hidden="true" />
-          {COPY.menu}
-        </summary>
-        <Pages sections={sections} query="" />
-      </details>
-    )
-  }
   return (
     <div className="ks-docs-side-in">
       <label className="ks-docs-filter">
@@ -127,5 +106,20 @@ export function DocsNav({
       </label>
       <Pages sections={sections} query={query} />
     </div>
+  )
+}
+
+/** The pages behind a "Docs pages" button on a narrow screen. */
+export function DocsMenu({ sections }: { sections: NavSection[] }) {
+  // The layout stays mounted between pages; a new key closes the menu on each.
+  const pathname = usePathname()
+  return (
+    <details key={pathname} className="ks-docs-menu">
+      <summary>
+        <ListIcon size={16} aria-hidden="true" />
+        {COPY.menu}
+      </summary>
+      <Pages sections={sections} />
+    </details>
   )
 }

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { cn, Link as KumoLink, Slider } from "@cloudflare/kumo"
 import { SparkleIcon } from "@phosphor-icons/react"
+import { kumoRoutes } from "../kumo-routes"
 import {
   BOOST_CAP,
   BOOST_MAX_SLOTS,
@@ -35,7 +36,7 @@ const COPY = {
   howBoostWorks: "How App Boost works"
 } as const
 
-const BOOST_DOCS = "/docs/platform/app-boost"
+const BOOST_DOCS = kumoRoutes.doc("platform/app-boost")
 
 /** Labels under the slider at each whole multiple, as in the install dialog. */
 const MILESTONES = Array.from({ length: BOOST_CAP }, (_, index) =>

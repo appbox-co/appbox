@@ -10,7 +10,7 @@ import { appIcons } from "../../_components/site-home/catalogue"
 const COPY = {
   title: "Docs · Appbox",
   description:
-    "How to use Appbox, its apps and its API: guides to App Boost, App Freeze, custom domains and dedicated IPv4, app set-up guides, and the developer API."
+    "How to use Appbox, its apps and its API: what every Appbox can do, setting up apps, and the developer API."
 } as const
 
 export const metadata: Metadata = {

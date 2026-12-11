@@ -10,7 +10,7 @@ interface KumoDocPageProps {
   params: Promise<{ locale: string; slug: string[] }>
 }
 
-const pathOf = (slug: string[]) => slug.map(decodeURIComponent).join("/")
+const pathOf = (slug: string[]) => slug.join("/")
 
 export async function generateMetadata({
   params
