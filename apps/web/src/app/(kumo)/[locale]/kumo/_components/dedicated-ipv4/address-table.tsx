@@ -7,6 +7,7 @@ import { toast } from "sonner"
 import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { Link } from "@/i18n/routing"
+import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { AppIcon } from "../ui/app-icon"
 import { COPY } from "./copy"
@@ -103,6 +104,13 @@ export function AddressTable({
   onAction
 }: AddressTableProps) {
   const appboxName = (id: number) => appboxNames.get(id) ?? `#${id}`
+  // The app pages it links to show where they were opened from
+  const from =
+    context === "account"
+      ? "dedicated-ipv4"
+      : context === "appbox"
+        ? "appbox"
+        : undefined
 
   /** What an assigned address serves, as the Assigned to / Used by cell. */
   const target = (address: DedicatedIpv4Address) => {
@@ -141,7 +149,7 @@ export function AddressTable({
         <AppIcon icon={app?.icon_image ?? ""} name={name} className="size-7" />
         <span className="grid min-w-0 gap-0.5">
           <Link
-            href={kumoRoutes.installedApp(address.instance_id)}
+            href={crumbHref(kumoRoutes.installedApp(address.instance_id), from)}
             className={LINK}
           >
             {name}
