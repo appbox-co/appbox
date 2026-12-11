@@ -22,8 +22,8 @@ import {
   Star
 } from "lucide-react"
 import { toast } from "sonner"
-import type { CustomField } from "@/api/apps/app-store"
-import { useAppVersions } from "@/api/apps/hooks/use-app-store"
+import { isContainerWebApp, type CustomField } from "@/api/apps/app-store"
+import { useAppDetail, useAppVersions } from "@/api/apps/hooks/use-app-store"
 import { useCylo } from "@/api/cylos/hooks/use-cylos"
 import {
   useInstalledApp,
@@ -44,7 +44,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { isLaunchWeekEnabled } from "@/config/launch-week-flags"
+import {
+  isLaunchWeekEnabled,
+  isNextLaunchWeekEnabled
+} from "@/config/launch-week-flags"
 import { WS_EVENTS, WS_SERVER_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
 import { ROUTES } from "@/constants/routes"
@@ -66,6 +69,7 @@ import { BoostCard } from "./_components/boost-card"
 import { CustomDomainsCard } from "./_components/custom-domains-card"
 import { CustomTablesCard } from "./_components/custom-tables-card"
 import { PortAssignmentsTab } from "./_components/port-assignments-tab"
+import { RedirectsCard } from "./_components/redirects-card"
 
 const ICON_BASE_URL = "https://api.appbox.co/assets/images/apps/icons/"
 
@@ -364,6 +368,12 @@ export default function InstalledAppDetailPage({
   const { data: app, isLoading, error } = useInstalledApp(appId)
   const { data: cylo, isLoading: cyloLoading } = useCylo(app?.cylo_id ?? 0)
   const { data: appVersions } = useAppVersions(app?.app_id ?? 0)
+  // The instance payload has no IsWebApp, so read it from the catalog app,
+  // and only once redirects are open to this user.
+  const redirectsEnabled = isNextLaunchWeekEnabled("day_2", isAdmin)
+  const { data: catalogApp } = useAppDetail(
+    redirectsEnabled ? (app?.app_id ?? 0) : 0
+  )
   const revealCustomFieldMutation = useRevealInstalledAppCustomField(appId)
   const [revealedCustomFieldValues, setRevealedCustomFieldValues] = useState<
     Record<string, string>
@@ -1001,6 +1011,15 @@ export default function InstalledAppDetailPage({
                 appEnabled={app.enabled}
               />
             )}
+
+          {redirectsEnabled && catalogApp && isContainerWebApp(catalogApp) && (
+            <RedirectsCard
+              appId={app.id}
+              cyloId={app.cylo_id}
+              appState={app.state}
+              appEnabled={app.enabled}
+            />
+          )}
 
           <AppDevPanel appId={appId} onJobChange={setJob} />
         </TabsContent>
