@@ -28,6 +28,7 @@ import {
 import type { Domain } from "@/api/domains/domains"
 import { Link } from "@/i18n/routing"
 import { ShellRail } from "../app-shell"
+import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"
@@ -266,7 +267,10 @@ function UsedBy({ row }: { row: Row }) {
   )
   return row.domain.instance_id ? (
     <Link
-      href={kumoRoutes.installedApp(row.domain.instance_id)}
+      href={crumbHref(
+        kumoRoutes.installedApp(row.domain.instance_id),
+        "domains"
+      )}
       className="flex max-w-56 min-w-0 items-center gap-2 text-kumo-default no-underline hover:underline"
     >
       {label}

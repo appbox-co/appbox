@@ -3,6 +3,7 @@ import { cn, LayerCard } from "@cloudflare/kumo"
 import type { CyloSummary } from "@/api/cylos/cylos"
 import { Link } from "@/i18n/routing"
 import { formatBytes, formatStorageGB } from "@/lib/utils/format"
+import type { CrumbSource } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { percentOf, usageTone } from "../shared"
 import { AppStrip, type StripApp } from "../ui/app-strip"
@@ -58,12 +59,15 @@ function Stat({
 export function AppboxCard({
   cylo,
   usage,
-  apps = []
+  apps = [],
+  from
 }: {
   cylo: CyloSummary
   usage?: ServiceUsage
   /** Installed apps, pinned first. Shown as a shortcut strip. */
   apps?: StripApp[]
+  /** The page the card is on, for the breadcrumbs of the apps it opens. */
+  from?: CrumbSource
 }) {
   const storageUsed = usage?.storageUsedGb ?? cylo.storage_used
   const storagePercent = percentOf(storageUsed, cylo.storage_total)
@@ -125,7 +129,7 @@ export function AppboxCard({
         {apps.length > 0 && (
           <div className="flex items-center gap-3 border-t border-kumo-hairline pt-3">
             <span className="shrink-0 text-kumo-subtle">{COPY.apps}</span>
-            <AppStrip apps={apps} label={COPY.appsOn(cylo.name)} />
+            <AppStrip apps={apps} label={COPY.appsOn(cylo.name)} from={from} />
           </div>
         )}
       </LayerCard.Primary>

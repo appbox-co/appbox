@@ -171,7 +171,11 @@ function AppShortcuts({ row }: { row: Row }) {
 
   return (
     <div className="flex w-44 @min-[75rem]:w-52">
-      <AppStrip apps={row.apps} label={COPY.appsOn(row.cylo.name)} />
+      <AppStrip
+        apps={row.apps}
+        label={COPY.appsOn(row.cylo.name)}
+        from="appboxes"
+      />
     </div>
   )
 }
@@ -660,6 +664,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                     cylo={row.cylo}
                     usage={row.usage}
                     apps={row.apps}
+                    from="appboxes"
                   />
                 </li>
               ))}
