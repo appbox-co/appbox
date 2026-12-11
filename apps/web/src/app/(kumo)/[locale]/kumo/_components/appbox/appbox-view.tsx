@@ -25,6 +25,7 @@ import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { ActionDialog } from "../ui/actions-dialog"
 import { ViewSkeleton } from "../ui/skeletons"
+import { useTabParam } from "../use-tab-param"
 import { CyloAlerts } from "./cylo-alerts"
 import { CyloCharts } from "./cylo-charts"
 import { CyloUsageRail, CyloUsageStrip } from "./cylo-usage"
@@ -68,7 +69,7 @@ export function AppboxView({
   onRestart
 }: AppboxViewProps) {
   const t = useTranslations("appboxmanager")
-  const [activeTab, setActiveTab] = useState("summary")
+  const [activeTab, setActiveTab] = useTabParam("summary")
   const [restartOpen, setRestartOpen] = useState(false)
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
     cyloState.status === "ready" ? cyloState.data.id : undefined
@@ -112,19 +113,24 @@ export function AppboxView({
         }
       : apps
 
+  const tabs = [
+    { value: "summary", label: t("cyloDetail.summary") },
+    { value: "file-explorer", label: t("cyloDetail.fileExplorer") },
+    ...(dedicatedIpv4
+      ? [{ value: "dedicated-ipv4", label: IPV4_COPY.title }]
+      : [])
+  ]
+  const tab = tabs.some((entry) => entry.value === activeTab)
+    ? activeTab
+    : "summary"
+
   return (
     <div className="grid grid-cols-1 gap-6">
       <ShellBar>
         <Tabs
           variant="segmented"
-          tabs={[
-            { value: "summary", label: t("cyloDetail.summary") },
-            { value: "file-explorer", label: t("cyloDetail.fileExplorer") },
-            ...(dedicatedIpv4
-              ? [{ value: "dedicated-ipv4", label: IPV4_COPY.title }]
-              : [])
-          ]}
-          value={activeTab}
+          tabs={tabs}
+          value={tab}
           onValueChange={setActiveTab}
         />
         <Button
@@ -197,7 +203,7 @@ export function AppboxView({
         <CyloUsageRail cylo={cylo} />
       </ShellRail>
 
-      {activeTab === "summary" && (
+      {tab === "summary" && (
         <>
           <CyloAlerts
             cylo={cylo}
@@ -227,11 +233,11 @@ export function AppboxView({
         </>
       )}
 
-      {activeTab === "file-explorer" && (
+      {tab === "file-explorer" && (
         <FileExplorer cyloId={cylo.id} serverName={cylo.server_name} />
       )}
 
-      {activeTab === "dedicated-ipv4" && dedicatedIpv4 && (
+      {tab === "dedicated-ipv4" && (
         <DedicatedIpv4Section scope={{ kind: "appbox", cyloId: cylo.id }} />
       )}
     </div>

@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import {
   Button,
@@ -33,6 +32,7 @@ import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
 import { ViewSkeleton } from "../ui/skeletons"
+import { useTabParam } from "../use-tab-param"
 import { AppActions } from "./app-actions"
 import { AppAlerts } from "./app-alerts"
 import { AppConsole } from "./app-console"
@@ -106,7 +106,7 @@ export function InstalledAppView({
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
     appState.status === "ready" ? appState.data.cylo_id : undefined
   )
-  const [activeTab, setActiveTab] = useState("overview")
+  const [activeTab, setActiveTab] = useTabParam("overview")
 
   if (appState.status === "loading") return <ViewSkeleton icon aside />
 
