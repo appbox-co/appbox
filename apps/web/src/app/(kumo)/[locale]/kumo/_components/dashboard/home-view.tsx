@@ -289,7 +289,7 @@ function buildRecommendations(
   for (const cylo of cylos) {
     const appbox = {
       action: COPY.viewAppbox,
-      href: crumbHref(kumoRoutes.appbox(cylo.id), "home")
+      href: kumoRoutes.appbox(cylo.id)
     }
     if (cylo.status === "suspended") {
       items.push({
@@ -554,7 +554,7 @@ export function HomeView({
           {(cylo) => (
             <LinkRow
               key={cylo.id}
-              href={crumbHref(kumoRoutes.appbox(cylo.id), "home")}
+              href={kumoRoutes.appbox(cylo.id)}
               icon={
                 <span
                   className={cn("size-2 rounded-full", statusDot(cylo.status))}
@@ -637,7 +637,7 @@ export function HomeView({
           {(app) => (
             <LinkRow
               key={app.id}
-              href={crumbHref(kumoRoutes.appStoreApp(app.id), "home")}
+              href={kumoRoutes.appStoreApp(app.id)}
               icon={<AppIcon icon={app.icon_image} name={app.display_name} />}
             >
               {app.display_name}
@@ -655,7 +655,7 @@ export function HomeView({
           {(app) => (
             <LinkRow
               key={app.id}
-              href={crumbHref(kumoRoutes.appStoreApp(app.id), "home")}
+              href={kumoRoutes.appStoreApp(app.id)}
               icon={<AppIcon icon={app.icon_image} name={app.display_name} />}
             >
               {app.display_name}

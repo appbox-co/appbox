@@ -131,10 +131,7 @@ export function AddressTable({
           <AppboxMark />
           {context === "account" ? (
             <span className="grid min-w-0 gap-0.5">
-              <Link
-                href={crumbHref(kumoRoutes.appbox(address.cylo_id), from)}
-                className={LINK}
-              >
+              <Link href={kumoRoutes.appbox(address.cylo_id)} className={LINK}>
                 {appboxName(address.cylo_id)}
               </Link>
               <span className="truncate text-kumo-subtle">{COPY.allApps}</span>

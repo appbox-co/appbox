@@ -267,7 +267,10 @@ function UsedBy({ row }: { row: Row }) {
   )
   return row.domain.instance_id ? (
     <Link
-      href={crumbHref(kumoRoutes.installedApp(row.domain.instance_id), "domains")}
+      href={crumbHref(
+        kumoRoutes.installedApp(row.domain.instance_id),
+        "domains"
+      )}
       className="flex max-w-56 min-w-0 items-center gap-2 text-kumo-default no-underline hover:underline"
     >
       {label}
@@ -285,7 +288,7 @@ function AppboxLink({ row }: { row: Row }) {
   }
   return (
     <Link
-      href={crumbHref(kumoRoutes.appbox(row.domain.cylo_id), "domains")}
+      href={kumoRoutes.appbox(row.domain.cylo_id)}
       className="block max-w-40 truncate text-kumo-default no-underline hover:underline"
     >
       {row.appbox}
