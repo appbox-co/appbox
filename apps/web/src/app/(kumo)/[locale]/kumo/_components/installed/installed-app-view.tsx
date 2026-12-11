@@ -352,6 +352,7 @@ export function InstalledAppView({
             {isNextLaunchWeekEnabled("day_2", isAdmin) && (
               <Redirects
                 appId={app.id}
+                appOwnerId={app.user_id}
                 catalogueAppId={app.app_id}
                 cyloId={app.cylo_id}
                 appState={app.state}
