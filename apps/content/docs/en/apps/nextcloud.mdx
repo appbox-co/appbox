@@ -59,10 +59,10 @@ If you turned on **Euro-Office** but Nextcloud has less than 8 GB, Nextcloud wor
   src="/docs-images/nextcloud/euro-office-turned-off.webp"
   alt="Nextcloud notification titled Euro-Office is turned off, saying this Nextcloud has 7.6 GB of memory and Euro-Office needs at least 8 GB"
   width="350"
-  height="297"
+  height="167"
 />
 
-If you turned on Euro-Office, you can [change the boost on the installed app](/docs/platform/app-boost#change-the-boost-on-an-installed-app) later, without reinstalling. Nextcloud keeps running while its memory changes. At 10 slots or more, Euro-Office is ready within about 10 minutes. Below 10 slots, it turns off within about two minutes and the admin account gets the notification again.
+If you turned on Euro-Office, you can [change the boost on the installed app](/docs/platform/app-boost#change-the-boost-on-an-installed-app) later, without reinstalling. Nextcloud keeps running while its memory changes. At 10 slots or more, Euro-Office is ready within a few minutes. Below 10 slots, it turns off within about two minutes and the admin account gets the notification again.
 
 ### Create or open a document
 
@@ -96,7 +96,7 @@ If another app adds files to Nextcloud's own folder, Nextcloud doesn't list them
 
 ## Updates
 
-You can't update Nextcloud from its app page. If Appbox updates your installation to 35.0.0-8, it keeps your files, users, settings and database, and Euro-Office stays off.
+You can't update Nextcloud from its app page. If Appbox updates your installation, it keeps your files, users, settings and database. Euro-Office stays on if you turned it on when you installed Nextcloud, and off if you didn't.
 
 You choose Euro-Office in the install dialog only: the app's page shows the setting under **Configuration**, but you can't change it there.
 
@@ -106,7 +106,7 @@ You choose Euro-Office in the install dialog only: the app's page shows the sett
 | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The **New** menu has no **New document**, **New spreadsheet** or **New presentation**, and office files don't open in an editor | Euro-Office is off. On Nextcloud's app page, check that **Configuration** shows **Euro-Office** as **Enabled** and that the **App Boost** card shows at least `8.00 GB` of **RAM**. |
 | A notification says **Euro-Office is turned off**                                                                               | Nextcloud has less than 8 GB of memory. Raise its boost to 10 slots or more. The notification stays until you dismiss it.                                                           |
-| You raised the boost, but there's still no editor                                                                               | Wait up to 10 minutes for Euro-Office to start.                                                                                                                                     |
+| You raised the boost, but there's still no editor                                                                               | Wait a few minutes for Euro-Office to start, then reload the page.                                                                                                                  |
 | **Configuration** shows **Euro-Office** as **Disabled**                                                                         | Nextcloud was installed with Euro-Office off. You can't turn it on from the app page.                                                                                               |
 
 ## More help
