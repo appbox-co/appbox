@@ -122,7 +122,7 @@ export default function KumoInstalledAppPage({
   const { data: cylo } = useCylo(app?.cylo_id ?? 0)
   const { data: appVersions } = useAppVersions(app?.app_id ?? 0)
   // Only for the breadcrumbs of an app opened from its App Store page
-  const { data: catalogueApp } = useAppDetail(
+  const { data: catalogueApp, isLoading: catalogueLoading } = useAppDetail(
     from === ("appstore-app" satisfies CrumbSource) ? (app?.app_id ?? 0) : 0
   )
   const revealCustomFieldMutation = useRevealInstalledAppCustomField(appId)
@@ -314,10 +314,18 @@ export default function KumoInstalledAppPage({
     }
   }
 
+  // The shell shows no breadcrumbs without a title. Holding the title until
+  // the names in the trail have loaded makes the trail appear once, instead
+  // of a placeholder ("Installed app") that changes when the app arrives.
+  const crumbTitle =
+    isLoading || catalogueLoading
+      ? undefined
+      : (app?.display_name ?? COPY.fallbackTitle)
+
   return (
     <AppShell
       width="wide"
-      title={app?.display_name ?? COPY.fallbackTitle}
+      title={crumbTitle}
       parents={trailFrom(from, app, catalogueApp, tAppStore("title"))}
       currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
       {...shell}
