@@ -134,6 +134,36 @@ export function dedicatedEndpoints(
     .map((a) => `${a.address}:${hostPort}`)
 }
 
+/**
+ * The custom ports that point at an app, as rows of its Ports tab: the port
+ * or range on one of its Appbox's addresses, and the app's port it reaches.
+ * A range keeps its port numbers. Like the app's host ports, they forward
+ * nothing while the Appbox's move to another server finishes.
+ */
+export function customPortsOf(
+  app: { id: number; cylo_id: number },
+  addresses: readonly DedicatedIpv4Address[]
+) {
+  return addresses
+    .filter(
+      (a) => a.cylo_id === app.cylo_id && canForward(a) && !a.removal_pending
+    )
+    .flatMap((a) =>
+      (a.forwards ?? [])
+        .filter((f) => f.instance_id === app.id)
+        .map((f) => {
+          const range = f.port_to !== f.port_from
+          const ports = range ? `${f.port_from}-${f.port_to}` : `${f.port_from}`
+          return {
+            id: f.id,
+            internal_port: range ? ports : `${f.target_port}`,
+            protocol: f.protocol,
+            at: `${a.address}:${ports}`
+          }
+        })
+    )
+}
+
 /** The add-a-port form as typed: number fields are strings, empty if blank. */
 export interface ForwardForm {
   protocol: "tcp" | "udp"
