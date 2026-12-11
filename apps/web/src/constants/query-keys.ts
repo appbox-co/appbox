@@ -44,7 +44,10 @@ export const queryKeys = {
     all: ["domains"] as const,
     byCylo: (cyloId: number) => ["domains", "cylo", cyloId] as const,
     byInstance: (instanceId: number) =>
-      ["domains", "instance", instanceId] as const
+      ["domains", "instance", instanceId] as const,
+    // Under byInstance, so invalidating that refreshes the redirects too.
+    redirectsByInstance: (instanceId: number) =>
+      ["domains", "instance", instanceId, "redirects"] as const
   },
   pinnedApps: {
     byCylo: (cyloId: number) => ["pinnedApps", "cylo", cyloId] as const

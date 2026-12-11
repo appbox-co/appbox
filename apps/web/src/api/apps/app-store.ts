@@ -384,8 +384,25 @@ export interface DomainHostOptions {
   rootDomain?: boolean
 }
 
-function domainHostBody(subdomain: string, options?: DomainHostOptions) {
+/** How cylo-api's domain routes name the hostname on a base domain. */
+export type DomainHostBody = { subdomain: string } | { root_domain: true }
+
+export function domainHostBody(
+  subdomain: string,
+  options?: DomainHostOptions
+): DomainHostBody {
   return options?.rootDomain ? { root_domain: true } : { subdomain }
+}
+
+/**
+ * A web app in a container, not a VM. Only these can use the root of a
+ * customer's own domain or answer for redirects; cylo-api's
+ * DomainMutationService::appSupportsRootDomain is the same rule.
+ */
+export function isContainerWebApp(
+  app: Pick<AppStoreItem, "IsWebApp" | "type">
+): boolean {
+  return Number(app.IsWebApp) === 1 && (app.type ?? "").toLowerCase() !== "vm"
 }
 
 /**
@@ -395,11 +412,7 @@ function domainHostBody(subdomain: string, options?: DomainHostOptions) {
 export function supportsRootDomain(
   app: Pick<AppStoreItem, "RequiresDomain" | "IsWebApp" | "type">
 ): boolean {
-  return (
-    Number(app.RequiresDomain) === 1 &&
-    Number(app.IsWebApp) === 1 &&
-    (app.type ?? "").toLowerCase() !== "vm"
-  )
+  return Number(app.RequiresDomain) === 1 && isContainerWebApp(app)
 }
 
 /**
@@ -423,7 +436,10 @@ export interface DnsCheckResult {
   verified: boolean
   expected_ip?: string
   resolved_ip?: string
-  /** Root domains only: what is wrong with the records, when not verified. */
+  /**
+   * Root domains and redirect sources: what is wrong with the records, when
+   * not verified.
+   */
   problem?: string | null
 }
 
