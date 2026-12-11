@@ -44,6 +44,7 @@ export const queryKeys = {
   },
   domains: {
     all: ["domains"] as const,
+    byUser: (userId: number) => ["domains", "user", userId] as const,
     byCylo: (cyloId: number) => ["domains", "cylo", cyloId] as const,
     byInstance: (instanceId: number) =>
       ["domains", "instance", instanceId] as const,

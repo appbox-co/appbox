@@ -59,17 +59,20 @@ function errorMessage(error: unknown, fallback: string): string {
 function AddRedirectDialog({
   appId,
   cyloId,
+  ownerId,
   open,
   onOpenChange
 }: {
   appId: number
   cyloId: number
+  /** Set when an admin works on another user's app: list that user's domains. */
+  ownerId?: number
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
   const { cylos } = useAuth()
-  const { data: domains = [] } = useDomains()
+  const { data: domains = [] } = useDomains(ownerId)
   const { data: appDomains = [] } = useInstanceDomains(appId)
   const addMutation = useAddInstanceRedirect(appId)
 
@@ -200,6 +203,7 @@ function AddRedirectDialog({
               value={domainId}
               enabled={open}
               disabled={addMutation.isPending}
+              ownerId={ownerId}
               onSelect={handleSelectDomain}
             />
           </div>
@@ -305,16 +309,23 @@ function AddRedirectDialog({
 
 function RedirectsPanel({
   appId,
+  appOwnerId,
   cyloId,
   appState,
   appEnabled
 }: {
   appId: number
+  appOwnerId: number
   cyloId: number
   appState: number
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const { user, isAdmin } = useAuth()
+  // The source and target must be the app owner's (cylo-api checks), so an
+  // admin on another user's app picks from that user's domains.
+  const ownerId =
+    isAdmin && appOwnerId > 0 && appOwnerId !== user.id ? appOwnerId : undefined
   const { data: redirects = [], isLoading } = useInstanceRedirects(appId)
   const deleteMutation = useDeleteInstanceDomain(appId)
 
@@ -429,6 +440,7 @@ function RedirectsPanel({
           key={addKey}
           appId={appId}
           cyloId={cyloId}
+          ownerId={ownerId}
           open={addOpen}
           onOpenChange={setAddOpen}
         />
@@ -467,12 +479,15 @@ function RedirectsPanel({
 /** Redirects are offered on web apps that run in a container. */
 export function Redirects({
   appId,
+  appOwnerId,
   catalogueAppId,
   cyloId,
   appState,
   appEnabled
 }: {
   appId: number
+  /** The account that owns the app. */
+  appOwnerId: number
   /** The app's id in the catalogue, which says whether it is a web app. */
   catalogueAppId: number
   cyloId: number
@@ -484,6 +499,7 @@ export function Redirects({
   return (
     <RedirectsPanel
       appId={appId}
+      appOwnerId={appOwnerId}
       cyloId={cyloId}
       appState={appState}
       appEnabled={appEnabled}

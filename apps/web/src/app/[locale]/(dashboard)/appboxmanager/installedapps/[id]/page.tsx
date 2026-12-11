@@ -1015,6 +1015,7 @@ export default function InstalledAppDetailPage({
           {redirectsEnabled && catalogApp && isContainerWebApp(catalogApp) && (
             <RedirectsCard
               appId={app.id}
+              appOwnerId={app.user_id}
               cyloId={app.cylo_id}
               appState={app.state}
               appEnabled={app.enabled}
