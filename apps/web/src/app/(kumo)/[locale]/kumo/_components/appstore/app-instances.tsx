@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { Link } from "@/i18n/routing"
+import { crumbHref } from "../breadcrumb-flow"
 import {
   InstanceBulkActions,
   InstanceRowActions,
@@ -17,7 +18,6 @@ import {
   useInstanceRunner,
   type InstanceAction
 } from "../installed/instance-controls"
-import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"

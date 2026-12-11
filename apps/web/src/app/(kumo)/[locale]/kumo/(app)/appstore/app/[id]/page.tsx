@@ -14,7 +14,6 @@ import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../../_lib/use-account-shell"
 import { useInstanceActions } from "../../../_lib/use-instance-actions"
 import { AppShell } from "../../../../_components/app-shell"
-import { crumbsFrom } from "../../../../_components/breadcrumb-flow"
 import { AppDetailView } from "../../../../_components/appstore/app-detail-view"
 import { Comments } from "../../../../_components/comments/comments"
 import { InstallGuardsPanel } from "../../../../_components/dev/install-guards-panel"
@@ -67,9 +66,7 @@ function KumoAppDetail({ appId }: { appId: number }) {
     <AppShell
       width="wide"
       title={app?.display_name ?? t("title")}
-      parents={crumbsFrom(searchParams.get("from") ?? undefined, [
-        { label: t("title"), href: kumoRoutes.appStore }
-      ])}
+      parents={[{ label: t("title"), href: kumoRoutes.appStore }]}
       currentDesignHref={ROUTES.APP_STORE_APP(appId)}
       {...shell}
     >

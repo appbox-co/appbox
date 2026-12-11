@@ -11,6 +11,7 @@ import {
   useInstalledApp,
   useRevealInstalledAppCustomField
 } from "@/api/installed-apps/hooks/use-installed-apps"
+import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import {
   usePinApp,
   usePinnedApps,
@@ -28,14 +29,64 @@ import { useWebSocket } from "@/providers/websocket-provider"
 import { InstalledAppDevPanel } from "../../_dev/installed-app-dev-panel"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import { AppShell } from "../../../_components/app-shell"
-import { crumbsFrom } from "../../../_components/breadcrumb-flow"
+import type { CrumbSource } from "../../../_components/breadcrumb-flow"
+import { COPY as IPV4_COPY } from "../../../_components/dedicated-ipv4/copy"
 import { InstalledAppView } from "../../../_components/installed/installed-app-view"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
 const COPY = {
   installedApps: "Installed apps",
-  fallbackTitle: "Installed app"
+  fallbackTitle: "Installed app",
+  appboxes: "Appboxes",
+  domains: "Custom domains"
 } as const
+
+interface Crumb {
+  label: string
+  href: string
+}
+
+/**
+ * The breadcrumbs between the home crumb and the app: the trail of the page
+ * it was opened from, then that page (see `breadcrumb-flow.ts`). Without a
+ * known `from` the app sits under Installed apps. The Appbox and App Store
+ * crumbs wait for the app and its catalogue entry to load.
+ */
+function trailFrom(
+  from: string | undefined,
+  app: InstalledApp | undefined,
+  catalogueApp: { id: number; display_name: string } | undefined,
+  appStoreTitle: string
+): Crumb[] {
+  const appboxes = { label: COPY.appboxes, href: kumoRoutes.appboxes }
+  const appStore = { label: appStoreTitle, href: kumoRoutes.appStore }
+  const trails: Record<CrumbSource, Crumb[]> = {
+    home: [],
+    appboxes: [appboxes],
+    appbox: app
+      ? [
+          appboxes,
+          { label: app.cylo_name, href: kumoRoutes.appbox(app.cylo_id) }
+        ]
+      : [appboxes],
+    domains: [{ label: COPY.domains, href: kumoRoutes.domains }],
+    "dedicated-ipv4": [
+      { label: IPV4_COPY.title, href: kumoRoutes.dedicatedIpv4 }
+    ],
+    "appstore-app": catalogueApp
+      ? [
+          appStore,
+          {
+            label: catalogueApp.display_name,
+            href: kumoRoutes.appStoreApp(catalogueApp.id)
+          }
+        ]
+      : [appStore]
+  }
+  return from && Object.hasOwn(trails, from)
+    ? trails[from as CrumbSource]
+    : [{ label: COPY.installedApps, href: kumoRoutes.installedApps }]
+}
 
 interface KumoInstalledAppPageProps {
   params: Promise<{ id: string; locale: string }>
@@ -55,6 +106,7 @@ export default function KumoInstalledAppPage({
   const { from } = use(searchParams)
   const appId = Number(id)
   const t = useTranslations("appboxmanager.appDetail")
+  const tAppStore = useTranslations("appstore")
   const router = useRouter()
   const { shell } = useAccountShell()
 
@@ -266,17 +318,7 @@ export default function KumoInstalledAppPage({
     <AppShell
       width="wide"
       title={app?.display_name ?? COPY.fallbackTitle}
-      parents={crumbsFrom(
-        from,
-        [{ label: COPY.installedApps, href: kumoRoutes.installedApps }],
-        {
-          appbox: cylo && { id: cylo.id, name: cylo.name },
-          catalogueApp: catalogueApp && {
-            id: catalogueApp.id,
-            name: catalogueApp.display_name
-          }
-        }
-      )}
+      parents={trailFrom(from, app, catalogueApp, tAppStore("title"))}
       currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
       {...shell}
     >
