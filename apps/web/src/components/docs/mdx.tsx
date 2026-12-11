@@ -161,9 +161,18 @@ interface MdxProps {
   source: string
   /** Path relative to apps/content, used to resolve code imports */
   sourceFilePath: string
-  /** Renders the page with these instead (the Kumo blog has its own). */
+  /**
+   * Renders HTML elements with these instead (the Kumo blog has its own). The
+   * content's own components, such as <Callout>, stay available.
+   */
   components?: MdxComponents
 }
+
+// The components the content uses by name (<Callout>, <Steps> and so on), as
+// opposed to the HTML elements above them in the map.
+const contentComponents = Object.fromEntries(
+  Object.entries(components).filter(([name]) => /^[A-Z]/.test(name))
+)
 
 // One compiled module per file. An edited file replaces its old module, and a
 // failed compile isn't kept, so the next render tries again.
@@ -203,7 +212,9 @@ export async function Mdx({
 
   return (
     <div className="mdx">
-      <Content components={own ?? components} />
+      <Content
+        components={own ? { ...contentComponents, ...own } : components}
+      />
     </div>
   )
 }

@@ -2136,11 +2136,14 @@ button.ks-btn-white {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 0.875em;
 }
+/* The shared MDX pipeline colours code with a dark theme (Aura), so code
+   blocks keep its background whatever the page's mode. */
 .ks-blog-prose pre {
   overflow-x: auto;
   padding: 16px 18px;
   border-radius: 10px;
-  background: var(--color-kumo-elevated);
+  background: #15141b;
+  color: #edecee;
   box-shadow: 0 0 0 1px var(--color-kumo-hairline);
   font-size: 13.5px;
   line-height: 1.6;

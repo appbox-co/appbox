@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { useFormatter } from "next-intl"
 import Image from "next/image"
 import { cn } from "@cloudflare/kumo"
@@ -61,10 +60,7 @@ export function PostByline({
   )
 }
 
-/**
- * A post's picture. Some posts name one that doesn't exist, so one that
- * fails to load gives way to the Appbox mark (or, with `optional`, nothing).
- */
+/** A post's picture; without one, the Appbox mark (or, with `optional`, nothing). */
 export function PostCover({
   src,
   optional = false,
@@ -76,18 +72,16 @@ export function PostCover({
   priority?: boolean
   className?: string
 }) {
-  const [failed, setFailed] = useState(false)
-  if ((!src || failed) && optional) return null
+  if (!src && optional) return null
   return (
     <span className={cn("ks-blog-cover", className)}>
-      {src && !failed ? (
+      {src ? (
         <Image
           src={src}
           alt=""
           fill
           priority={priority}
           sizes="(min-width: 1200px) 600px, (min-width: 900px) 50vw, 100vw"
-          onError={() => setFailed(true)}
         />
       ) : (
         <span className="ks-blog-brand">

@@ -6,6 +6,8 @@ import type { ComponentProps } from "react"
 import Image from "next/image"
 import { LinkSimpleIcon } from "@phosphor-icons/react/ssr"
 import type { MdxComponents } from "@/components/docs/mdx"
+import { Link } from "@/i18n/routing"
+import { kumoHref } from "../kumo-href"
 
 /** Props the shared MDX pipeline adds to code blocks, which aren't HTML. */
 type PreProps = ComponentProps<"pre"> & {
@@ -19,7 +21,13 @@ type PreProps = ComponentProps<"pre"> & {
   __pnpmCommand__?: string
 }
 
-export const blogMdxComponents: MdxComponents = {
+/**
+ * The components for a post. Links to apps, the catalogue and other posts
+ * open their Kumo pages; `apps` turns an App Store id into an app's name.
+ */
+export const blogMdxComponents = (
+  apps: { id?: number; display_name: string }[]
+): MdxComponents => ({
   // The page shows the title above the text, so its copy in the text goes.
   h1: () => null,
   a: ({ className, href = "", children, ...props }: ComponentProps<"a">) => {
@@ -29,6 +37,14 @@ export const blogMdxComponents: MdxComponents = {
         <a {...props} href={href} className="ks-blog-anchor">
           <LinkSimpleIcon size={16} aria-hidden="true" />
         </a>
+      )
+    }
+    const kumo = kumoHref(href, apps)
+    if (kumo) {
+      return (
+        <Link {...props} href={kumo}>
+          {children}
+        </Link>
       )
     }
     const external = /^(https?:)?\/\/|^mailto:/.test(href)
@@ -70,4 +86,4 @@ export const blogMdxComponents: MdxComponents = {
     __pnpmCommand__: _pnpm,
     ...props
   }: PreProps) => <pre {...props} />
-}
+})

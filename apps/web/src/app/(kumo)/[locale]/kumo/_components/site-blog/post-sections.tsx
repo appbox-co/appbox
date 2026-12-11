@@ -15,24 +15,30 @@ export function PostSections({
   const [current, setCurrent] = useState(sections[0]?.url)
 
   useEffect(() => {
-    const idOf = (url: string) => decodeURIComponent(url.slice(1))
-    const inView = new Map<string, boolean>()
-    // A section counts as read once its heading is in the top third of the window.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          inView.set(entry.target.id, entry.isIntersecting)
-        }
-        const top = sections.find((section) => inView.get(idOf(section.url)))
-        if (top) setCurrent(top.url)
-      },
-      { rootMargin: "0px 0px -66% 0px" }
+    const headings = sections.map((section) =>
+      document.getElementById(decodeURIComponent(section.url.slice(1)))
     )
-    for (const section of sections) {
-      const heading = document.getElementById(idOf(section.url))
-      if (heading) observer.observe(heading)
+    let frame = 0
+    // The section being read is the last one whose heading has reached the
+    // top third of the window.
+    const mark = () => {
+      frame = 0
+      const line = window.innerHeight / 3
+      let index = 0
+      headings.forEach((heading, i) => {
+        if (heading && heading.getBoundingClientRect().top <= line) index = i
+      })
+      setCurrent(sections[index]?.url)
     }
-    return () => observer.disconnect()
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(mark)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(frame)
+    }
   }, [sections])
 
   return (

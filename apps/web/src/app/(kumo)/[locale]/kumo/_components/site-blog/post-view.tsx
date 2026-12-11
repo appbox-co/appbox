@@ -12,8 +12,8 @@ import { kumoRoutes } from "../kumo-routes"
 import type { ListedPost, PostView } from "./blog-data"
 import { CopyLinkButton } from "./copy-link-button"
 import { KudosButton } from "./kudos-button"
+import { ClosingBand } from "../site/closing-band"
 import { blogMdxComponents } from "./mdx-components"
-import { PostClosingBand } from "./post-band"
 import { PostByline, PostCover, PostDate, PostRows } from "./post-parts"
 import { PostSections } from "./post-sections"
 import { topicName } from "./topics"
@@ -24,7 +24,11 @@ const COPY = {
   topics: "Topics",
   github: "GitHub",
   more: "More from the blog",
-  allPosts: "All posts"
+  allPosts: "All posts",
+  bandHeading: "Get your Appbox.",
+  bandText: "Pick a plan and install your first app.",
+  seePlans: "See plans",
+  browseApps: "Browse apps"
 } as const
 
 /** The blog, filtered to one topic. */
@@ -37,6 +41,7 @@ export function SitePostView({
   sourceFilePath,
   topics,
   related,
+  apps,
   icons
 }: {
   post: PostView
@@ -45,6 +50,8 @@ export function SitePostView({
   /** The post's topics that the blog can be filtered by. */
   topics: string[]
   related: ListedPost[]
+  /** The catalogue, for links in the post to apps in the App Store. */
+  apps: { id?: number; display_name: string }[]
   /** App name → icon file, for the closing band. */
   icons: Record<string, string>
 }) {
@@ -78,7 +85,7 @@ export function SitePostView({
             <Mdx
               source={source}
               sourceFilePath={sourceFilePath}
-              components={blogMdxComponents}
+              components={blogMdxComponents(apps)}
             />
           </div>
           <TanstackQueryProvider>
@@ -129,6 +136,7 @@ export function SitePostView({
             <LinkButton
               href={`https://github.com/${post.author.github}`}
               external
+              variant="secondary"
               icon={<GithubLogoIcon />}
             >
               {COPY.github}
@@ -149,7 +157,21 @@ export function SitePostView({
         </section>
       )}
 
-      <PostClosingBand icons={icons} />
+      <ClosingBand
+        icons={icons}
+        heading={COPY.bandHeading}
+        text={COPY.bandText}
+        actions={
+          <>
+            <Link className="ks-btn-white" href={kumoRoutes.plans}>
+              {COPY.seePlans}
+            </Link>
+            <Link className="ks-btn-clear" href={kumoRoutes.apps}>
+              {COPY.browseApps}
+            </Link>
+          </>
+        }
+      />
     </>
   )
 }

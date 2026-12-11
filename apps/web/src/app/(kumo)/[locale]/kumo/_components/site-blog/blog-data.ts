@@ -2,6 +2,8 @@
  * The blog's posts for the Kumo pages, read from apps/content/blog on the
  * server, in the visitor's language where a post has been translated.
  */
+import fs from "node:fs"
+import path from "node:path"
 import { routing } from "@/i18n/routing-config"
 import { getAllBlogs, type Blog } from "@/lib/content"
 import { getTableOfContents } from "@/lib/opendocs/utils/toc"
@@ -39,14 +41,32 @@ function split(post: Blog) {
 /** The post's title again, as the first line of its text. */
 const LEADING_TITLE = /^\s*#\s/
 
+/** The social images in public/blog-og, read once. */
+let socialImages: Set<string> | undefined
+function isSocialImage(file: string) {
+  if (!socialImages) {
+    try {
+      socialImages = new Set(
+        fs.readdirSync(path.join(process.cwd(), "public/blog-og"))
+      )
+    } catch {
+      socialImages = new Set()
+    }
+  }
+  return socialImages.has(file)
+}
+
 /**
- * The picture a post names in its frontmatter. Most name one of their own
- * images, in /blog-images; the others name a social image, in /blog-og.
+ * The picture a post names in its frontmatter (og_image), or null when that
+ * file doesn't exist. Most posts name one of their own images, which the
+ * post shows from /blog-images; a few name a social image in /blog-og; some
+ * name a file that is in neither (project #7 has the item).
  */
 function coverOf(post: Blog) {
   if (!post.og_image) return null
   const own = `/blog-images/${post.og_image}`
-  return post.body.raw.includes(own) ? own : `/blog-og/${post.og_image}`
+  if (post.body.raw.includes(own)) return own
+  return isSocialImage(post.og_image) ? `/blog-og/${post.og_image}` : null
 }
 
 function listed(post: Blog): ListedPost {

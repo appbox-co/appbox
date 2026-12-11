@@ -49,6 +49,7 @@ export default async function KumoBlogPostPage({
   if (!post) notFound()
 
   const posts = getPosts(locale)
+  const apps = await getApps(true)
   const topics = new Set(topicsOf(posts).map((topic) => topic.value))
   const { view } = post
 
@@ -104,7 +105,8 @@ export default async function KumoBlogPostPage({
         sourceFilePath={post.sourceFilePath}
         topics={view.topics.filter((topic) => topics.has(topic))}
         related={relatedPosts(view.slug, posts, RELATED_LIMIT)}
-        icons={appIcons(await getApps(true))}
+        apps={apps}
+        icons={appIcons(apps)}
       />
     </>
   )
