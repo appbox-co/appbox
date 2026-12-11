@@ -8,6 +8,7 @@ import {
   getDomainsForInstall,
   type DomainOption
 } from "@/api/apps/app-store"
+import { getBaseDomainsOf } from "@/api/domains/domains"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -65,6 +66,12 @@ interface BaseDomainSelectorProps {
   disabled?: boolean
   fallbackDomain?: DomainOption | null
   allowedBlockedDomains?: string[]
+  /**
+   * List this user's base domains instead of the signed-in user's, for an
+   * admin working on another user's app. Adding a domain is not offered then:
+   * it would go to the admin's own account.
+   */
+  ownerId?: number
   onSelect: (id: string, domain: DomainOption | null) => void
 }
 
@@ -77,6 +84,7 @@ export function BaseDomainSelector({
   disabled = false,
   fallbackDomain,
   allowedBlockedDomains,
+  ownerId,
   onSelect
 }: BaseDomainSelectorProps) {
   const t = useTranslations("appstore")
@@ -124,7 +132,9 @@ export function BaseDomainSelector({
   const fetchDomains = useCallback(async () => {
     setLoadingDomains(true)
     try {
-      const items = await getDomainsForInstall()
+      const items = ownerId
+        ? await getBaseDomainsOf(ownerId)
+        : await getDomainsForInstall()
       const merged = [...items]
       if (
         fallbackDomain &&
@@ -144,7 +154,7 @@ export function BaseDomainSelector({
     } finally {
       setLoadingDomains(false)
     }
-  }, [fallbackDomain, shouldIncludeDomain])
+  }, [ownerId, fallbackDomain, shouldIncludeDomain])
 
   useEffect(() => {
     if (enabled) {
@@ -357,20 +367,22 @@ export function BaseDomainSelector({
                 )}
               </div>
 
-              <div className="border-t p-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false)
-                    setShowAddNew(true)
-                    setDomainSearch("")
-                  }}
-                  className="flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground"
-                >
-                  <Plus className="mr-2 size-4" />
-                  {t("install.domain.addNewDomain")}
-                </button>
-              </div>
+              {!ownerId && (
+                <div className="border-t p-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false)
+                      setShowAddNew(true)
+                      setDomainSearch("")
+                    }}
+                    className="flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground"
+                  >
+                    <Plus className="mr-2 size-4" />
+                    {t("install.domain.addNewDomain")}
+                  </button>
+                </div>
+              )}
             </div>
           </PopoverContent>
         </Popover>
