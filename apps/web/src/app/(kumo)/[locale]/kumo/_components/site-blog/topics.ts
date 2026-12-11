@@ -10,6 +10,7 @@ const TOPIC_NAMES: Record<string, string> = {
   n8n: "n8n",
   openclaw: "OpenClaw",
   php: "PHP",
+  "self-hosted": "Self-hosted",
   ssl: "SSL",
   vps: "VPS"
 }

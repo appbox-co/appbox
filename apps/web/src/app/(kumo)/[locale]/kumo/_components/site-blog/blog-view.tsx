@@ -94,7 +94,11 @@ export function SiteBlogView({
             <span>{COPY.tagline}</span>
           </h1>
           <p className="ks-lead text-kumo-subtle">{COPY.lead}</p>
-          <LinkButton href="/feed/blog.xml" icon={RssSimpleIcon}>
+          <LinkButton
+            href="/feed/blog.xml"
+            variant="secondary"
+            icon={RssSimpleIcon}
+          >
             {COPY.rss}
           </LinkButton>
         </div>
