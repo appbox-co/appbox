@@ -15,6 +15,10 @@ export const kumoRoutes = {
   /** The blog: every post, and one post by its slug without the language. */
   blog: "/kumo/blog",
   blogPost: (slug: string) => `/kumo/blog/${encodeURIComponent(slug)}`,
+  /** The docs: the overview, and a page by its path ("platform/app-boost"). */
+  docs: "/kumo/docs",
+  doc: (path: string) =>
+    `/kumo/docs/${path.split("/").map(encodeURIComponent).join("/")}`,
   plans: "/kumo#plans",
   installedApps: "/kumo/installedapps",
   installedApp: (id: number | string) => `/kumo/installedapps/${id}`,

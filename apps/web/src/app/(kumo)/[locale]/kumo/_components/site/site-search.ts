@@ -31,7 +31,7 @@ export function siteSearchData(locale: string, apps: App[]): SiteSearchData {
         return {
           title: doc.title,
           section: docsSectionTitle(path[0]),
-          href: `/docs/${path.join("/")}`
+          href: kumoRoutes.doc(path.join("/"))
         }
       }),
     posts: getAllBlogs()
