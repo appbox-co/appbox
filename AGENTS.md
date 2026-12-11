@@ -98,8 +98,10 @@ still have flaws nobody has found. Hence the order of preference below.
   firmware signing: ML-DSA-87 or LMS.
 - Certificates and CAs: ECDSA P-384. RSA-3072 only for a client that can't
   use ECDSA.
-- SSH keys: `ecdsa-sha2-nistp384` until OpenSSH supports post-quantum keys.
-  Limit where each key may log in from.
+- SSH user and host keys: `ecdsa-sha2-nistp384`, then `ssh-mldsa87-p384`
+  (ML-DSA-87 with P-384) once a released OpenSSH supports it. Not
+  `ssh-mldsa44-ed25519`, whose classical half is Ed25519. Limit where each
+  key may log in from.
 - TLS 1.3 for new services. TLS 1.2 only for a named client that needs it,
   with ECDHE P-384 and AES-256-GCM.
 - Never turn off certificate or host key checks (`InsecureSkipVerify`,

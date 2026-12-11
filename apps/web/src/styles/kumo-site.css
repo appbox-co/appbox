@@ -344,7 +344,7 @@
 .ks-band {
   position: relative;
   overflow: hidden;
-  padding: 96px 24px 0;
+  padding: 96px 24px;
   border-radius: 16px;
   text-align: center;
   color: oklch(99% 0 0);
@@ -359,6 +359,11 @@
   background-size:
     auto,
     10px 10px;
+}
+/* The home page's ticker runs along the band's foot, so that band has no
+   padding below it. Elsewhere the content sits in the middle of the band. */
+.ks-band:has(.ks-ticker) {
+  padding-bottom: 0;
 }
 .ks-band-h {
   position: relative;
@@ -414,7 +419,8 @@
 .ks-float {
   position: absolute;
   left: var(--x);
-  top: var(--y);
+  /* The bands differ in height; a tile never sits below the band's foot */
+  top: min(var(--y), calc(100% - 72px));
   display: grid;
   place-items: center;
   width: 58px;
