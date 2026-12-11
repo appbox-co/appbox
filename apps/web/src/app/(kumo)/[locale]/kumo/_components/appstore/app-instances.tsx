@@ -17,6 +17,7 @@ import {
   useInstanceRunner,
   type InstanceAction
 } from "../installed/instance-controls"
+import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"
@@ -195,7 +196,10 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
                         className="size-6"
                       />
                       <Link
-                        href={kumoRoutes.installedApp(app.id)}
+                        href={crumbHref(
+                          kumoRoutes.installedApp(app.id),
+                          "appstore-app"
+                        )}
                         className="font-medium text-kumo-default no-underline hover:underline"
                       >
                         {app.display_name}

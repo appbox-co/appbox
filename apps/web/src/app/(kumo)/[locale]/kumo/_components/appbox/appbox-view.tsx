@@ -221,6 +221,7 @@ export function AppboxView({
               pinned={pinned}
               onAction={onAppAction}
               onTogglePin={onTogglePin}
+              from="appbox"
             />
           </section>
         </>

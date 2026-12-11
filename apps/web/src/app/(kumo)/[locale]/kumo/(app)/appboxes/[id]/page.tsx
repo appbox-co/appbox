@@ -18,6 +18,7 @@ import { toLoadable } from "../../_lib/use-account-apps"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import { useInstanceActions } from "../../_lib/use-instance-actions"
 import { AppShell } from "../../../_components/app-shell"
+import { crumbsFrom } from "../../../_components/breadcrumb-flow"
 import { AppboxView } from "../../../_components/appbox/appbox-view"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
@@ -25,11 +26,16 @@ const FALLBACK_TITLE = "Appbox"
 
 interface KumoAppboxPageProps {
   params: Promise<{ id: string; locale: string }>
+  searchParams: Promise<{ from?: string }>
 }
 
 /** Kumo prototype of one Appbox's page, on live account data. */
-export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
+export default function KumoAppboxPage({
+  params,
+  searchParams
+}: KumoAppboxPageProps) {
   const { id } = use(params)
+  const { from } = use(searchParams)
   const cyloId = Number(id)
   const { shell } = useAccountShell()
 
@@ -89,7 +95,9 @@ export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
     <AppShell
       width="wide"
       title={cylo?.name ?? FALLBACK_TITLE}
-      parents={[{ label: "Appboxes", href: kumoRoutes.appboxes }]}
+      parents={crumbsFrom(from, [
+        { label: "Appboxes", href: kumoRoutes.appboxes }
+      ])}
       currentDesignHref={ROUTES.APPBOX_DETAIL(cyloId)}
       {...shell}
     >
