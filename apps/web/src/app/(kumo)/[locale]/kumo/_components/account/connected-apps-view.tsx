@@ -76,6 +76,7 @@ function RevokeButton({ grant, onRevoke }: GrantProps) {
 
 /** One app as a table row. Columns appear as the table gets room for them. */
 function GrantRow(props: GrantProps) {
+  const t = useTranslations("account.connectedApps")
   const { grant, catalog } = props
 
   return (
@@ -100,10 +101,10 @@ function GrantRow(props: GrantProps) {
         />
       </Table.Cell>
       <Table.Cell className="hidden @min-[60rem]:table-cell">
-        <When value={grant.created_at} />
+        <When value={grant.created_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[50rem]:table-cell">
-        <When value={grant.last_used_at} />
+        <When value={grant.last_used_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell>
         <span className="flex justify-end">
@@ -129,8 +130,14 @@ function GrantCard(props: GrantProps) {
         />
       )
     },
-    { label: t("created"), value: <When value={grant.created_at} /> },
-    { label: t("lastUsed"), value: <When value={grant.last_used_at} /> }
+    {
+      label: t("created"),
+      value: <When value={grant.created_at} never={t("never")} />
+    },
+    {
+      label: t("lastUsed"),
+      value: <When value={grant.last_used_at} never={t("never")} />
+    }
   ]
 
   return (
