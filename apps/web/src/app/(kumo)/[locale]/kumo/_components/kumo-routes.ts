@@ -29,6 +29,7 @@ export const kumoRoutes = {
   profile: "/kumo/account/profile",
   twoFactor: "/kumo/account/2fa-setup",
   apiKeys: "/kumo/account/api-keys",
+  connectedApps: "/kumo/account/connected-apps",
   abuseReports: "/kumo/account/abuse",
   abuseReport: (id: number | string) => `/kumo/account/abuse/${id}`,
   // While Kumo is for admins only, its own sign-in page is closed to the
