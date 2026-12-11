@@ -41,21 +41,6 @@ function split(post: Blog) {
 /** The post's title again, as the first line of its text. */
 const LEADING_TITLE = /^\s*#\s/
 
-/** The social images in public/blog-og, read once. */
-let socialImages: Set<string> | undefined
-function isSocialImage(file: string) {
-  if (!socialImages) {
-    try {
-      socialImages = new Set(
-        fs.readdirSync(path.join(process.cwd(), "public/blog-og"))
-      )
-    } catch {
-      socialImages = new Set()
-    }
-  }
-  return socialImages.has(file)
-}
-
 /**
  * The picture a post names in its frontmatter (og_image), or null when that
  * file doesn't exist. Most posts name one of their own images, which the
@@ -66,7 +51,8 @@ function coverOf(post: Blog) {
   if (!post.og_image) return null
   const own = `/blog-images/${post.og_image}`
   if (post.body.raw.includes(own)) return own
-  return isSocialImage(post.og_image) ? `/blog-og/${post.og_image}` : null
+  const social = path.join(process.cwd(), "public/blog-og", post.og_image)
+  return fs.existsSync(social) ? `/blog-og/${post.og_image}` : null
 }
 
 function listed(post: Blog): ListedPost {
