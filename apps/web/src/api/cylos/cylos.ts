@@ -27,6 +27,8 @@ export interface CyloSummary {
   server_ip?: string
   whmcs_serviceid?: string
   created_at?: string
+  /** The Appbox's server can give it dedicated IPv4: only in Amsterdam. */
+  dedicated_ipv4_available?: boolean
 }
 
 export interface MigrationProgress {
@@ -88,6 +90,18 @@ export interface CyloStats {
   disk_history: { timestamp: string; used: number; total: number }[]
   diskio_history: { timestamp: string; user_util: number; io_util: number }[]
   network_history: { timestamp: string; upload: number; download: number }[]
+  /** Each dedicated address the Appbox has now, sorted by address. */
+  dedicated_ipv4?: DedicatedIpv4Traffic[]
+}
+
+/** A dedicated IPv4 address's traffic over the server's uplink. */
+export interface DedicatedIpv4Traffic {
+  address: string
+  /** Mbps per interval. Upload is traffic leaving the address. */
+  network_history: { timestamp: string; upload: number; download: number }[]
+  /** The last 30 days, whatever the range. */
+  upload_total_bytes: number
+  download_total_bytes: number
 }
 
 export interface CyloDiskQuota {
@@ -144,7 +158,9 @@ export async function getCylosSummary(userId?: number): Promise<CyloSummary[]> {
       server_id: Number(row.server_id ?? 0),
       server_ip: String(row.server_ip ?? ""),
       whmcs_serviceid: String(row.whmcs_serviceid ?? ""),
-      created_at: String(row.created_at ?? "")
+      created_at: String(row.created_at ?? ""),
+      // An API from before the field says nothing, which counts as no.
+      dedicated_ipv4_available: row.dedicated_ipv4_available === true
     }
   })
 }

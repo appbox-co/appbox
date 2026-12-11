@@ -151,12 +151,28 @@ const components = {
   )
 }
 
+/** What an MDX page renders each element and component with. */
+export type MdxComponents = NonNullable<
+  ComponentProps<Awaited<ReturnType<typeof evaluate>>["default"]>["components"]
+>
+
 interface MdxProps {
   /** MDX source, without frontmatter */
   source: string
   /** Path relative to apps/content, used to resolve code imports */
   sourceFilePath: string
+  /**
+   * Renders HTML elements with these instead (the Kumo blog has its own). The
+   * content's own components, such as <Callout>, stay available.
+   */
+  components?: MdxComponents
 }
+
+// The components the content uses by name (<Callout>, <Steps> and so on), as
+// opposed to the HTML elements above them in the map.
+const contentComponents = Object.fromEntries(
+  Object.entries(components).filter(([name]) => /^[A-Z]/.test(name))
+)
 
 // One compiled module per file. An edited file replaces its old module, and a
 // failed compile isn't kept, so the next render tries again.
@@ -187,12 +203,18 @@ function compile(source: string, sourceFilePath: string) {
   return mdxModule
 }
 
-export async function Mdx({ source, sourceFilePath }: MdxProps) {
+export async function Mdx({
+  source,
+  sourceFilePath,
+  components: own
+}: MdxProps) {
   const { default: Content } = await compile(source, sourceFilePath)
 
   return (
     <div className="mdx">
-      <Content components={components} />
+      <Content
+        components={own ? { ...contentComponents, ...own } : components}
+      />
     </div>
   )
 }

@@ -16,9 +16,11 @@ import {
 import { cn } from "@/lib/utils"
 
 const BLOG_KUDOS_TOKEN_KEY = "appbox_blog_kudos_token"
-const HOVER_CHARGE_MS = 900
+/** How long a hover (or a press on a touch screen) takes to send kudos. */
+export const HOVER_CHARGE_MS = 900
 
-function getOrCreateBrowserToken(): string {
+/** This browser's kudos token, shared by the current and Kumo blogs. */
+export function getOrCreateBrowserToken(): string {
   const existing = window.localStorage.getItem(BLOG_KUDOS_TOKEN_KEY)
 
   if (existing) {

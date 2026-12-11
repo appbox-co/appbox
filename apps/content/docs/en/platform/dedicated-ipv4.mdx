@@ -39,7 +39,7 @@ Only Appboxes in Amsterdam can take an address. A suspended Appbox, or one that'
 
 Your apps answer on the address, on the host ports they already use. An app that answers at `mybox.appboxes.co:<port>` also answers at `<your address>:<port>`. To find an app's ports, open the app's page and select the **Ports** tab: the **Host Port** column lists them. Ports 80 and 443 aren't forwarded: your web apps' addresses, such as `app.mybox.appboxes.co`, stay on the shared proxy as before.
 
-New outbound connections leave from the Appbox's primary address. A download client reaching its peers, or an app calling an outside service, connects from it. Connections that were open before the change keep their old address until they close.
+Outbound connections leave from the Appbox's primary address. A download client reaching its peers, or an app calling an outside service, connects from it. When the Appbox gets its first address, or its primary changes, your apps' open connections to the internet, such as IRC sessions or downloads, are disconnected. When they reconnect, they use the new address.
 
 Only your apps answer on the address. The server's own services don't listen on it, and nothing on it reaches another customer's Appbox.
 
@@ -48,7 +48,7 @@ Only your apps answer on the address. The server's own services don't listen on 
 An Appbox can hold more than one address. Your apps answer on all of them. One of them is the **primary**: new outbound connections leave from the primary only.
 
 - The first address you assign to an Appbox becomes its primary.
-- To change it, select **Make primary** next to another address on the same Appbox. New outbound connections switch to that address.
+- To change it, select **Make primary** next to another address on the same Appbox. Outbound connections switch to that address, and open ones are disconnected.
 - When you assign another address, tick **Make it the primary address** to switch the source at the same time.
 
 ## Unassign or move an address
@@ -58,7 +58,7 @@ An Appbox can hold more than one address. Your apps answer on all of them. One o
 
 Your apps stop answering on the address straight away. The address stays yours, and is shown as **Being removed** until the old server confirms that it has let go of it, usually within a few minutes. After that it shows as **Not assigned**, and you can assign it to any of your Appboxes in Amsterdam.
 
-The primary address can only be unassigned when it's the last address on its Appbox. If the Appbox has others, make one of them primary first. When the last address is unassigned, the Appbox's outbound connections go back to the server's shared address.
+The primary address can only be unassigned when it's the last address on its Appbox. If the Appbox has others, make one of them primary first. When the last address is unassigned, the Appbox's outbound connections go back to the server's shared address, and open ones are disconnected.
 
 ## When the Appbox moves or is suspended
 

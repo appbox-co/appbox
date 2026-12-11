@@ -772,7 +772,9 @@
       "2fa_code_error": "Code must be 6 digits",
       "2fa_submit": "Verify",
       "2fa_back": "Back to login",
-      "error_2fa_invalid": "Invalid verification code"
+      "error_2fa_invalid": "Invalid verification code",
+      "app_wall_title": "{count, plural, one {# one-click app.} other {# one-click apps.}}",
+      "app_wall_title_no_count": "One-click apps."
     },
     "branding": {
       "tagline": "Your Cloud, Your Rules",
@@ -910,6 +912,7 @@
         "cylo_adminnormalquota": "The Appbox is no longer low on space and can function normally.",
         "cylo_restarting": "Your Appbox is restarting now, your apps will be offline temporarily.",
         "cylo_restarted": "Your Appbox has finished restarting, your apps should be online shortly.",
+        "cylo_heavydiskio": "Nothing has been limited. Check your email for ways to reduce disk activity.",
         "blog": "We've just posted a new blog entry, click below to read it!",
         "hwfailure_newfailure": "A server has an issue, please look into this ASAP!",
         "criticalalert_newalert": "New critical alert, please look into this ASAP!",
@@ -1047,7 +1050,8 @@
         "rootDomainInUse": "{domain} is already used by another app.",
         "domainIpMismatch": "The IP of the domain does not match the server.",
         "selectDomain": "Please select a domain",
-        "validating": "Validating..."
+        "validating": "Validating...",
+        "fieldError": "{field}: {message}"
       },
       "searchField": {
         "selectAppboxFirst": "Select an Appbox first",
@@ -1502,7 +1506,20 @@
       "show": "Show",
       "hide": "Hide",
       "copy": "Copy",
-      "customTablesRevealFailed": "Failed to reveal value."
+      "customTablesRevealFailed": "Failed to reveal value.",
+      "vmControlPending": "A VM power request is still pending. Wait for it to finish before changing power or resources.",
+      "customTablesDuplicateValue": "A row with that value already exists. Choose a different value.",
+      "customTablesMutationQueued": "The change has been queued.",
+      "customTablesMutationRowFallback": "Row #{id}",
+      "customTablesFailedHistory": "Previous failed changes ({count})",
+      "customTablesFailedHistoryDescription": "These are past attempts, not the current status of the rows.",
+      "customTablesPastMutationFailed": "{action, select, create {Creating this row} update {Updating this row} other {Saving this change}} failed. Attempt #{id}.",
+      "customTablesAdmissionPending": "We couldn't confirm this change was queued. Use Retry to continue the saved change.",
+      "customTablesRetry": "Retry",
+      "customTablesRetryFailed": "Could not retry this change. Please try again or contact support.",
+      "customTablesMutationPending": "{action, select, create {Creating this row. It will appear when the job completes.} update {Updating this row. The new settings will appear when the job completes.} other {Saving this change.}}",
+      "customTablesMutationFailed": "{action, select, create {Creating this row} update {Updating this row} other {Saving this change}} failed. Check the job details and try again.",
+      "customTablesMutationUnknown": "The result of {action, select, create {creating this row} update {updating this row} other {saving this change}} is unknown. Contact support before trying it again."
     },
     "domains": {
       "title": "Custom Domains",
@@ -1572,7 +1589,8 @@
       "assignMakePrimary": "Make it the primary address",
       "assignMakePrimaryHint": "New outbound connections from the Appbox will leave from this address instead of the current primary.",
       "primaryTitle": "Change the primary address",
-      "primaryDescription": "New outbound connections from {appbox} will leave from {address} instead of {current}. Connections that are already open keep their address.",
+      "primaryDescription": "New outbound connections from {appbox} will leave from {address} instead of {current}.",
+      "disconnectWarning": "Open connections from your apps to the internet, such as IRC sessions or downloads, will be disconnected. When they reconnect, they use the new address.",
       "unassignTitle": "Unassign {address}",
       "unassignDescription": "Apps on {appbox} stop answering on {address}. The address stays yours, and you can assign it again once the server has removed it, usually within a few minutes.",
       "unassignPrimaryNote": "This is the Appbox's last address, so its outbound connections will leave from the server's shared address again.",
