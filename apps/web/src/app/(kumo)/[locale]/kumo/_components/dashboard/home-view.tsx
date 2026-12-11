@@ -31,6 +31,7 @@ import { getNotificationSubtext } from "@/components/dashboard/notification-help
 import { Link } from "@/i18n/routing"
 import { formatStorageGB } from "@/lib/utils/format"
 import { AppboxCard } from "../appbox/appbox-card"
+import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { useQuickSearch } from "../quick-search"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
@@ -288,7 +289,7 @@ function buildRecommendations(
   for (const cylo of cylos) {
     const appbox = {
       action: COPY.viewAppbox,
-      href: kumoRoutes.appbox(cylo.id)
+      href: crumbHref(kumoRoutes.appbox(cylo.id), "home")
     }
     if (cylo.status === "suspended") {
       items.push({
@@ -408,6 +409,7 @@ function LiveAppboxCard({
     <AppboxCard
       cylo={cylo}
       apps={apps}
+      from="home"
       usage={{
         storageUsedGb: quota?.used_gb,
         uploadBytes: bandwidth?.upload_bytes,
@@ -552,7 +554,7 @@ export function HomeView({
           {(cylo) => (
             <LinkRow
               key={cylo.id}
-              href={kumoRoutes.appbox(cylo.id)}
+              href={crumbHref(kumoRoutes.appbox(cylo.id), "home")}
               icon={
                 <span
                   className={cn("size-2 rounded-full", statusDot(cylo.status))}
@@ -575,7 +577,7 @@ export function HomeView({
           {({ app, cylo }) => (
             <LinkRow
               key={app.id}
-              href={kumoRoutes.installedApp(app.id)}
+              href={crumbHref(kumoRoutes.installedApp(app.id), "home")}
               icon={<AppIcon icon={app.icon} name={app.name} />}
               context={showAppbox ? cylo.name : undefined}
             >
@@ -635,7 +637,7 @@ export function HomeView({
           {(app) => (
             <LinkRow
               key={app.id}
-              href={kumoRoutes.appStoreApp(app.id)}
+              href={crumbHref(kumoRoutes.appStoreApp(app.id), "home")}
               icon={<AppIcon icon={app.icon_image} name={app.display_name} />}
             >
               {app.display_name}
@@ -653,7 +655,7 @@ export function HomeView({
           {(app) => (
             <LinkRow
               key={app.id}
-              href={kumoRoutes.appStoreApp(app.id)}
+              href={crumbHref(kumoRoutes.appStoreApp(app.id), "home")}
               icon={<AppIcon icon={app.icon_image} name={app.display_name} />}
             >
               {app.display_name}

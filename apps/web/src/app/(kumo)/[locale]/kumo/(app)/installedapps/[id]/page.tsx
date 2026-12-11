@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
-import { useAppVersions } from "@/api/apps/hooks/use-app-store"
+import { useAppDetail, useAppVersions } from "@/api/apps/hooks/use-app-store"
 import { useCylo } from "@/api/cylos/hooks/use-cylos"
 import {
   useInstalledApp,
@@ -28,6 +28,7 @@ import { useWebSocket } from "@/providers/websocket-provider"
 import { InstalledAppDevPanel } from "../../_dev/installed-app-dev-panel"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import { AppShell } from "../../../_components/app-shell"
+import { crumbsFrom } from "../../../_components/breadcrumb-flow"
 import { InstalledAppView } from "../../../_components/installed/installed-app-view"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
@@ -38,6 +39,7 @@ const COPY = {
 
 interface KumoInstalledAppPageProps {
   params: Promise<{ id: string; locale: string }>
+  searchParams: Promise<{ from?: string }>
 }
 
 /**
@@ -46,9 +48,11 @@ interface KumoInstalledAppPageProps {
  * links to Kumo's pages.
  */
 export default function KumoInstalledAppPage({
-  params
+  params,
+  searchParams
 }: KumoInstalledAppPageProps) {
   const { id } = use(params)
+  const { from } = use(searchParams)
   const appId = Number(id)
   const t = useTranslations("appboxmanager.appDetail")
   const router = useRouter()
@@ -65,6 +69,10 @@ export default function KumoInstalledAppPage({
   })
   const { data: cylo } = useCylo(app?.cylo_id ?? 0)
   const { data: appVersions } = useAppVersions(app?.app_id ?? 0)
+  // Only for the breadcrumbs of an app opened from its App Store page
+  const { data: catalogueApp } = useAppDetail(
+    from === "appstore-app" ? (app?.app_id ?? 0) : 0
+  )
   const revealCustomFieldMutation = useRevealInstalledAppCustomField(appId)
   const [revealedCustomFieldValues, setRevealedCustomFieldValues] = useState<
     Record<string, string>
@@ -258,7 +266,17 @@ export default function KumoInstalledAppPage({
     <AppShell
       width="wide"
       title={app?.display_name ?? COPY.fallbackTitle}
-      parents={[{ label: COPY.installedApps, href: kumoRoutes.installedApps }]}
+      parents={crumbsFrom(
+        from,
+        [{ label: COPY.installedApps, href: kumoRoutes.installedApps }],
+        {
+          appbox: cylo && { id: cylo.id, name: cylo.name },
+          catalogueApp: catalogueApp && {
+            id: catalogueApp.id,
+            name: catalogueApp.display_name
+          }
+        }
+      )}
       currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
       {...shell}
     >
