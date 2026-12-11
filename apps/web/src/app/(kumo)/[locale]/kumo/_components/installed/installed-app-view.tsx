@@ -17,7 +17,10 @@ import {
 import type { AppVersion } from "@/api/apps/app-store"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
-import { isLaunchWeekEnabled } from "@/config/launch-week-flags"
+import {
+  isLaunchWeekEnabled,
+  isNextLaunchWeekEnabled
+} from "@/config/launch-week-flags"
 import { Link } from "@/i18n/routing"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useAuth } from "@/providers/auth-provider"
@@ -43,6 +46,7 @@ import { CustomFields } from "./custom-fields"
 import { CustomTables } from "./custom-tables"
 import { InstanceStatusBadge } from "./instance-controls"
 import { PortAssignments } from "./port-assignments"
+import { Redirects } from "./redirects"
 
 /**
  * Prototype-only copy, in English and sentence case (a Kumo rule the existing
@@ -344,6 +348,16 @@ export function InstalledAppView({
                   appEnabled={app.enabled}
                 />
               )}
+
+            {isNextLaunchWeekEnabled("day_2", isAdmin) && (
+              <Redirects
+                appId={app.id}
+                catalogueAppId={app.app_id}
+                cyloId={app.cylo_id}
+                appState={app.state}
+                appEnabled={app.enabled}
+              />
+            )}
           </div>
 
           <aside className="grid grid-cols-1 gap-4 lg:sticky lg:top-0">
