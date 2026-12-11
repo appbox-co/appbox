@@ -6,12 +6,13 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import type { PortAssignment } from "@/api/installed-apps/port-assignments"
 import { PortAssignments } from "../installed/port-assignments"
 import { COPY } from "./copy"
-import { canForward, dedicatedEndpoints } from "./logic"
+import { canForward, customPortsOf, dedicatedEndpoints } from "./logic"
 
 /**
  * An app's Ports tab with each port's address on the Appbox's dedicated
- * IPv4 addresses. The server doesn't forward a VM's console ports, so a VM
- * shows none until it is known which those are.
+ * IPv4 addresses, and the custom ports that point at the app. The server
+ * doesn't forward a VM's console ports, so a VM shows no address for its
+ * host ports until it is known which those are.
  */
 export function AppPortsWithDedicatedIpv4({ app }: { app: InstalledApp }) {
   const { data: addresses = [] } = useMyDedicatedIpv4()
@@ -37,7 +38,11 @@ export function AppPortsWithDedicatedIpv4({ app }: { app: InstalledApp }) {
     <PortAssignments
       serverName={app.server_name}
       instanceId={app.id}
-      endpoints={{ label: COPY.title, of: endpointsOf }}
+      endpoints={{
+        label: COPY.title,
+        of: endpointsOf,
+        extraRows: customPortsOf(app, addresses)
+      }}
     />
   )
 }
