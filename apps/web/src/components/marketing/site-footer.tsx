@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 import { Icons } from "@/components/shared/icons"
+import { InfoEmail } from "@/components/shared/info-email"
 import { Footer2 } from "@/components/ui/shadcnblocks-com-footer2"
 import { siteConfig } from "@/config/site"
 
@@ -83,6 +84,7 @@ async function SiteFooter() {
       }
     ],
     copyright: t("footer.copyright", { year: new Date().getFullYear() }),
+    contact: <InfoEmail />,
     bottomLinks: []
   }
 

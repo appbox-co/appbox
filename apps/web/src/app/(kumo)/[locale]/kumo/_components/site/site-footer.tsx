@@ -1,4 +1,5 @@
 import { Icons } from "@/components/shared/icons"
+import { InfoEmail } from "@/components/shared/info-email"
 import { siteConfig } from "@/config/site"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
@@ -73,9 +74,16 @@ export function SiteFooter() {
       ))}
       <div className="ks-foot-bar">
         <span>© {new Date().getFullYear()} Appbox</span>
-        <a href={siteConfig.links.github.url} target="_blank" rel="noreferrer">
-          {siteConfig.links.github.label}
-        </a>
+        <span className="flex gap-4">
+          <InfoEmail />
+          <a
+            href={siteConfig.links.github.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {siteConfig.links.github.label}
+          </a>
+        </span>
       </div>
     </footer>
   )
