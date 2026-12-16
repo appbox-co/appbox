@@ -1,11 +1,7 @@
 import type { ReactNode } from "react"
 import { kumoRoutes } from "../../_components/kumo-routes"
 import { docSections } from "../../_components/site-docs/docs-data"
-import {
-  DOCS_NAV_LABEL,
-  DocsSidebar
-} from "../../_components/site-docs/docs-nav"
-import { SideNavMenu } from "../../_components/ui/side-nav"
+import { DocsMenu, DocsSidebar } from "../../_components/site-docs/docs-nav"
 
 /**
  * The docs' frame: every page in a column beside the overview and each page
@@ -33,11 +29,7 @@ export default async function KumoDocsLayout({
         <DocsSidebar sections={sections} />
       </aside>
       <div className="min-w-0">
-        <SideNavMenu
-          label={DOCS_NAV_LABEL}
-          overview={kumoRoutes.docs}
-          sections={sections}
-        />
+        <DocsMenu sections={sections} />
         {children}
       </div>
     </section>
