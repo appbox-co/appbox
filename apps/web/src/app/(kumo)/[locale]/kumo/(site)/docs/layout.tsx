@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { kumoRoutes } from "../../_components/kumo-routes"
 import { docSections } from "../../_components/site-docs/docs-data"
 import { DocsMenu, DocsSidebar } from "../../_components/site-docs/docs-nav"
 
@@ -17,7 +18,10 @@ export default async function KumoDocsLayout({
   const sections = docSections((await params).locale).map((section) => ({
     id: section.id,
     title: section.title,
-    pages: section.pages.map(({ path, title }) => ({ path, title }))
+    pages: section.pages.map(({ path, title }) => ({
+      href: kumoRoutes.doc(path),
+      title
+    }))
   }))
   return (
     <section className="ks-cell ks-docs">

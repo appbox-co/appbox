@@ -9,7 +9,6 @@ interface FooterColumn {
   links: { title: string; href: string }[]
 }
 
-/** Pages without a Kumo version yet open in the current design. */
 const COLUMNS: FooterColumn[] = [
   {
     title: "Product",
@@ -42,9 +41,12 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Legal",
     links: [
-      { title: "Terms of service", href: "/policies/terms-of-service" },
-      { title: "Privacy", href: "/policies/global-privacy-practices" },
-      { title: "All policies", href: "/policies" }
+      {
+        title: "Terms of service",
+        href: kumoRoutes.policy("terms-of-service")
+      },
+      { title: "Privacy", href: kumoRoutes.policy("global-privacy-practices") },
+      { title: "All policies", href: kumoRoutes.policies }
     ]
   }
 ]
