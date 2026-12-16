@@ -1,7 +1,4 @@
-/*
- * Where the public site's header and footer lead. Pages that have no Kumo
- * version yet (the policies) open in the current design.
- */
+/* Where the public site's header and footer lead. */
 import {
   AppWindowIcon,
   ArrowsLeftRightIcon,
