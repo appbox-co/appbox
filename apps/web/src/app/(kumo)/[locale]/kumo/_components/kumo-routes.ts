@@ -19,6 +19,9 @@ export const kumoRoutes = {
   docs: "/kumo/docs",
   doc: (path: string) =>
     `/kumo/docs/${path.split("/").map(encodeURIComponent).join("/")}`,
+  /** The policies: the overview, and one policy by its slug. */
+  policies: "/kumo/policies",
+  policy: (slug: string) => `/kumo/policies/${encodeURIComponent(slug)}`,
   plans: "/kumo#plans",
   installedApps: "/kumo/installedapps",
   installedApp: (id: number | string) => `/kumo/installedapps/${id}`,
