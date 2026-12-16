@@ -9,7 +9,6 @@ interface FooterColumn {
   links: { title: string; href: string }[]
 }
 
-/** Pages without a Kumo version yet open in the current design. */
 const COLUMNS: FooterColumn[] = [
   {
     title: "Product",

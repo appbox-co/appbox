@@ -61,7 +61,11 @@ function split(policy: Policy) {
   return { locale, slug: rest.join("/") }
 }
 
-/** Every policy, in the visitor's language or else in English. */
+/**
+ * Every policy, in the visitor's language or else in English. A translation
+ * shows only its own date: a legal page must not claim a change its text
+ * doesn't have yet.
+ */
 function policiesIn(locale: string) {
   const all = getAllPolicies()
   const translated = new Map(
@@ -69,16 +73,9 @@ function policiesIn(locale: string) {
       .filter((policy) => split(policy).locale === locale)
       .map((policy) => [split(policy).slug, policy])
   )
-  // A translation follows its English policy, so it shows that policy's date
-  // until it has one of its own.
   return all
     .filter((policy) => split(policy).locale === routing.defaultLocale)
-    .map((policy) => {
-      const translation = translated.get(split(policy).slug)
-      return translation
-        ? { ...translation, updated: translation.updated ?? policy.updated }
-        : policy
-    })
+    .map((policy) => translated.get(split(policy).slug) ?? policy)
 }
 
 const linkTo = (policy: Policy): PolicyLink => ({

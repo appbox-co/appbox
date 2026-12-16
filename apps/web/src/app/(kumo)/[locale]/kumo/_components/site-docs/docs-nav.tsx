@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import { cn } from "@cloudflare/kumo"
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 import { kumoRoutes } from "../kumo-routes"
-import { SideNav, type SideNavSection } from "../ui/side-nav"
+import { SideNav, SideNavMenu, type SideNavSection } from "../ui/side-nav"
 
-export const DOCS_NAV_LABEL = "Docs pages"
+const LABEL = "Docs pages"
 
 const COPY = {
   filter: "Filter",
@@ -46,11 +46,18 @@ export function DocsSidebar({ sections }: { sections: SideNavSection[] }) {
         <kbd className={cn(query && "invisible")}>/</kbd>
       </label>
       <SideNav
-        label={DOCS_NAV_LABEL}
+        label={LABEL}
         overview={kumoRoutes.docs}
         sections={sections}
         query={query}
       />
     </div>
+  )
+}
+
+/** The pages behind a "Docs pages" button on a narrow screen. */
+export function DocsMenu({ sections }: { sections: SideNavSection[] }) {
+  return (
+    <SideNavMenu label={LABEL} overview={kumoRoutes.docs} sections={sections} />
   )
 }
