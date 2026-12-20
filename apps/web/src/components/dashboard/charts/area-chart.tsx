@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils"
 
 interface YKeyConfig {
+  stackId?: string
   key: string
   color: string
   label: string
@@ -26,7 +27,7 @@ interface ReferenceLineConfig {
 }
 
 interface DashboardAreaChartProps {
-  data: Array<Record<string, number | string>>
+  data: Array<Record<string, number | string | null>>
   xKey: string
   yKeys: YKeyConfig[]
   height?: number
@@ -186,6 +187,8 @@ export function DashboardAreaChart({
               key={yKey.key}
               type="monotone"
               dataKey={yKey.key}
+              stackId={yKey.stackId}
+              connectNulls={false}
               name={yKey.label}
               stroke={yKey.color}
               strokeWidth={1.5}
