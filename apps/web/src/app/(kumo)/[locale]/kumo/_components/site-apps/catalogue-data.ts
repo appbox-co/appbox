@@ -4,10 +4,6 @@
  * marketing pages, so these calls cost little after the first.
  */
 import { cache } from "react"
-import {
-  getAlternativePage,
-  getAlternativePages
-} from "@/api/appbox/alternative-pages"
 import { AppDetailsError, getAppDetails } from "@/api/appbox/app-details"
 import { getApps } from "@/api/appbox/apps"
 import type { AppDetails } from "@/api/appbox/hooks/use-app-details"
@@ -31,12 +27,6 @@ export interface ListedApp extends CardApp {
   cover: ScreenshotImage | null
 }
 
-/** An alternatives page that lists an app. */
-export interface AlternativeLink {
-  slug: string
-  name: string
-}
-
 /**
  * At most this many API requests at once. On a cold cache the catalogue
  * reads every app's details and the alternatives pages, and all at once is
@@ -45,7 +35,10 @@ export interface AlternativeLink {
 const CONCURRENT_REQUESTS = 6
 
 /** `Promise.all` over `items`, with at most CONCURRENT_REQUESTS running. */
-async function mapLimited<T, R>(items: T[], read: (item: T) => Promise<R>) {
+export async function mapLimited<T, R>(
+  items: T[],
+  read: (item: T) => Promise<R>
+) {
   const results = new Array<R>(items.length)
   let next = 0
   const worker = async () => {
@@ -157,37 +150,4 @@ export async function getRelatedApps(
     apps.map((other) => listedDetails(other.display_name))
   )
   return apps.map((other, index) => toListedApp(other, details[index], index))
-}
-
-/**
- * App name → the alternatives pages that list it. The pages name their apps
- * only in their details, so each page is read; the index is built once per
- * request. A page that can't be read is left out: the links are extra.
- */
-const getAlternativesIndex = cache(async () => {
-  const index = new Map<string, AlternativeLink[]>()
-  const summaries = await getAlternativePages().catch((error) => {
-    console.error("Could not read the alternatives pages", error)
-    return []
-  })
-  const pages = await mapLimited(summaries, (summary) =>
-    getAlternativePage(summary.slug).catch((error) => {
-      console.error(`Could not read alternatives page ${summary.slug}`, error)
-      return null
-    })
-  )
-  for (const page of pages) {
-    if (!page) continue
-    for (const entry of page.alternatives) {
-      if (entry.type !== "appbox_app") continue
-      const links = index.get(entry.app.display_name) ?? []
-      links.push({ slug: page.slug, name: page.competitor_name })
-      index.set(entry.app.display_name, links)
-    }
-  }
-  return index
-})
-
-export async function alternativesFor(name: string) {
-  return (await getAlternativesIndex()).get(name) ?? []
 }

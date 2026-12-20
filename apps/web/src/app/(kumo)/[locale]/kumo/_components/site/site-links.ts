@@ -1,7 +1,4 @@
-/*
- * Where the public site's header and footer lead. Pages that have no Kumo
- * version yet (docs, blog, policies) open in the current design.
- */
+/* Where the public site's header and footer lead. */
 import {
   AppWindowIcon,
   ArrowsLeftRightIcon,
@@ -67,13 +64,13 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: LightningIcon,
               title: "App Boost",
               text: "More CPU and RAM for one app",
-              href: "/docs/platform/app-boost"
+              href: kumoRoutes.doc("platform/app-boost")
             },
             {
               icon: SnowflakeIcon,
               title: "App Freeze",
               text: "Pause an app and free its slots",
-              href: "/docs/platform/app-freeze"
+              href: kumoRoutes.doc("platform/app-freeze")
             }
           ]
         },
@@ -101,13 +98,13 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: GlobeIcon,
               title: "Custom domains",
               text: "Your own domain on any app",
-              href: "/docs/platform/custom-domains"
+              href: kumoRoutes.doc("platform/custom-domains")
             },
             {
               icon: CodeIcon,
               title: "Developer API",
               text: "Manage apps from scripts",
-              href: "/docs/developer-api"
+              href: kumoRoutes.doc("developer-api")
             }
           ]
         }
@@ -124,13 +121,13 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: BookOpenIcon,
               title: "Documentation",
               text: "Read the docs",
-              href: "/docs"
+              href: kumoRoutes.docs
             },
             {
               icon: NewspaperIcon,
               title: "Blog",
               text: "Latest articles and news",
-              href: "/blog"
+              href: kumoRoutes.blog
             },
             {
               icon: StackIcon,
@@ -142,7 +139,7 @@ export function siteMenus(appCount: number): SiteMenu[] {
               icon: ArrowsLeftRightIcon,
               title: "Alternatives",
               text: "Apps and what they replace",
-              href: "/alternativesto"
+              href: kumoRoutes.alternatives
             }
           ]
         },

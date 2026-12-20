@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import {
   Badge,
   Banner,
@@ -9,8 +9,7 @@ import {
   Dialog,
   Empty,
   Input,
-  Table,
-  Tooltip
+  Table
 } from "@cloudflare/kumo"
 import {
   CheckIcon,
@@ -37,7 +36,6 @@ import {
   hasSameScopes
 } from "@/components/account/api-key-scopes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
-import { useRelativeTime } from "../ui/short-date"
 import { ListSkeleton } from "../ui/skeletons"
 import {
   compareText,
@@ -49,6 +47,7 @@ import {
 } from "../ui/sort-head"
 import { RecentAuthDialog } from "./recent-auth-dialog"
 import { ScopePicker, scopesHintId, ScopeSummary } from "./scope-picker"
+import { When } from "./when"
 
 /**
  * Prototype-only copy, in English and sentence case (a Kumo rule the existing
@@ -155,38 +154,6 @@ function Prefix({ value }: { value: string }) {
   )
 }
 
-/**
- * A date and time, as the current table shows them; how long ago (or how far
- * ahead) that is shows on hover. "Never" where there is none.
- */
-function When({ value }: { value: string | null }) {
-  const t = useTranslations("account.apiKeys")
-  const locale = useLocale()
-  const relativeTime = useRelativeTime()
-  const date = value ? new Date(value) : null
-  if (!date || Number.isNaN(date.getTime())) {
-    return <span className="text-kumo-subtle">{t("never")}</span>
-  }
-
-  return (
-    <Tooltip
-      content={relativeTime(date)}
-      render={
-        <time
-          dateTime={value ?? undefined}
-          className="whitespace-nowrap text-kumo-subtle tabular-nums"
-          suppressHydrationWarning
-        />
-      }
-    >
-      {new Intl.DateTimeFormat(locale, {
-        dateStyle: "medium",
-        timeStyle: "short"
-      }).format(date)}
-    </Tooltip>
-  )
-}
-
 interface RowActionsProps {
   row: Row
   catalog: ApiKeyScopeCatalog | undefined
@@ -228,6 +195,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
 
 /** One key as a table row. Columns appear as the table gets room for them. */
 function KeyRow(props: RowActionsProps) {
+  const t = useTranslations("account.apiKeys")
   const { key, status } = props.row
 
   return (
@@ -259,13 +227,13 @@ function KeyRow(props: RowActionsProps) {
         />
       </Table.Cell>
       <Table.Cell className="hidden @min-[76rem]:table-cell">
-        <When value={key.created_at} />
+        <When value={key.created_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[50rem]:table-cell">
-        <When value={key.last_used_at} />
+        <When value={key.last_used_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[60rem]:table-cell">
-        <When value={key.expires_at} />
+        <When value={key.expires_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell>
         <RowActions {...props} />
@@ -291,9 +259,18 @@ function KeyCard(props: RowActionsProps) {
         />
       )
     },
-    { label: t("created"), value: <When value={key.created_at} /> },
-    { label: t("lastUsed"), value: <When value={key.last_used_at} /> },
-    { label: t("expiresAt"), value: <When value={key.expires_at} /> }
+    {
+      label: t("created"),
+      value: <When value={key.created_at} never={t("never")} />
+    },
+    {
+      label: t("lastUsed"),
+      value: <When value={key.last_used_at} never={t("never")} />
+    },
+    {
+      label: t("expiresAt"),
+      value: <When value={key.expires_at} never={t("never")} />
+    }
   ]
 
   return (

@@ -8,6 +8,20 @@ export const kumoRoutes = {
   /** The public catalogue, and one app's public page, named as on the current site. */
   apps: "/kumo/apps",
   app: (name: string) => `/kumo/apps/${encodeURIComponent(name)}`,
+  /** The alternatives pages: an index, and one page per service they replace. */
+  alternatives: "/kumo/alternativesto",
+  alternative: (slug: string) =>
+    `/kumo/alternativesto/${encodeURIComponent(slug)}`,
+  /** The blog: every post, and one post by its slug without the language. */
+  blog: "/kumo/blog",
+  blogPost: (slug: string) => `/kumo/blog/${encodeURIComponent(slug)}`,
+  /** The docs: the overview, and a page by its path ("platform/app-boost"). */
+  docs: "/kumo/docs",
+  doc: (path: string) =>
+    `/kumo/docs/${path.split("/").map(encodeURIComponent).join("/")}`,
+  /** The policies: the overview, and one policy by its slug. */
+  policies: "/kumo/policies",
+  policy: (slug: string) => `/kumo/policies/${encodeURIComponent(slug)}`,
   plans: "/kumo#plans",
   installedApps: "/kumo/installedapps",
   installedApp: (id: number | string) => `/kumo/installedapps/${id}`,
@@ -18,6 +32,7 @@ export const kumoRoutes = {
   profile: "/kumo/account/profile",
   twoFactor: "/kumo/account/2fa-setup",
   apiKeys: "/kumo/account/api-keys",
+  connectedApps: "/kumo/account/connected-apps",
   abuseReports: "/kumo/account/abuse",
   abuseReport: (id: number | string) => `/kumo/account/abuse/${id}`,
   // While Kumo is for admins only, its own sign-in page is closed to the

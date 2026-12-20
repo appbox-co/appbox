@@ -30,6 +30,8 @@ interface Footer2Props {
   tagline?: string
   menuItems?: MenuItem[]
   copyright?: string
+  /** Shown before the bottom links. */
+  contact?: React.ReactNode
   bottomLinks?: {
     text: string
     url: string
@@ -87,6 +89,7 @@ const Footer2 = ({
     }
   ],
   copyright = "© 2024 Copyright. All rights reserved.",
+  contact,
   bottomLinks = [
     { text: "Terms and Conditions", url: "#" },
     { text: "Privacy Policy", url: "#" }
@@ -132,6 +135,9 @@ const Footer2 = ({
           <div className="text-muted-foreground mt-24 flex flex-col justify-between gap-4 border-t pt-8 text-sm font-medium md:flex-row md:items-center">
             <p>{copyright}</p>
             <ul className="flex gap-4">
+              {contact && (
+                <li className="hover:text-primary underline">{contact}</li>
+              )}
               {bottomLinks.map((link, linkIdx) => (
                 <li key={linkIdx} className="hover:text-primary underline">
                   <Link

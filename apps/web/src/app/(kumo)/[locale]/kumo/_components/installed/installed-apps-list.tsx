@@ -26,6 +26,7 @@ import {
 import type { CyloSummary } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { Link } from "@/i18n/routing"
+import { crumbHref, type CrumbSource } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"
@@ -159,6 +160,8 @@ export interface InstalledAppsListProps {
   /** The status filter, when the page also sets it from elsewhere. */
   status?: string
   onStatusChange?: (status: string) => void
+  /** The page the list is on, for the breadcrumbs of the app it opens. */
+  from?: CrumbSource
 }
 
 /* -------------------------------------------------------------------------- */
@@ -176,12 +179,13 @@ interface RowProps {
   pinned: boolean
   pinBusy: boolean
   onTogglePin: () => void
+  from?: CrumbSource
 }
 
-function NameLink({ app }: { app: InstalledApp }) {
+function NameLink({ app, from }: { app: InstalledApp; from?: CrumbSource }) {
   return (
     <Link
-      href={kumoRoutes.installedApp(app.id)}
+      href={crumbHref(kumoRoutes.installedApp(app.id), from)}
       className="truncate font-medium text-kumo-default no-underline hover:underline"
     >
       {app.display_name}
@@ -272,7 +276,8 @@ function InstalledAppRow({
   onRun,
   pinned,
   pinBusy,
-  onTogglePin
+  onTogglePin,
+  from
 }: RowProps) {
   const formatDate = useInstalledDate()
 
@@ -300,7 +305,7 @@ function InstalledAppRow({
             className="size-7"
           />
           <span className="grid min-w-0 gap-0.5">
-            <NameLink app={app} />
+            <NameLink app={app} from={from} />
             <DomainLink domain={app.domain} className="@4xl:hidden" />
           </span>
         </span>
@@ -349,7 +354,8 @@ function InstalledAppCard({
   onRun,
   pinned,
   pinBusy,
-  onTogglePin
+  onTogglePin,
+  from
 }: RowProps) {
   const formatDate = useInstalledDate()
 
@@ -374,7 +380,7 @@ function InstalledAppCard({
         <div className="grid min-w-0 flex-1 gap-0.5">
           <div className="flex min-w-0 items-center gap-2">
             <h3 className="grid min-w-0 text-base">
-              <NameLink app={app} />
+              <NameLink app={app} from={from} />
             </h3>
             <InstanceStatusBadge status={app.status} />
           </div>
@@ -433,7 +439,8 @@ export function InstalledAppsList({
   onAction,
   onTogglePin,
   status: statusProp,
-  onStatusChange
+  onStatusChange,
+  from
 }: InstalledAppsListProps) {
   const t = useTranslations("appboxmanager.installedApps")
 
@@ -534,7 +541,8 @@ export function InstalledAppsList({
     onRun: (action) => void runRow(action, app),
     pinned: pinned.has(app.id),
     pinBusy: pinBusy.has(app.id),
-    onTogglePin: () => void togglePin(app)
+    onTogglePin: () => void togglePin(app),
+    from
   })
 
   return (

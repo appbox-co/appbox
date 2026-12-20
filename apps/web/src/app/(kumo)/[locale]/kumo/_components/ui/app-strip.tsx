@@ -7,6 +7,7 @@ import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import type { PinnedApp } from "@/api/pinned-apps/pinned-apps"
 import { Link } from "@/i18n/routing"
+import { crumbHref, type CrumbSource } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { APP_ICON_BASE_URL } from "../shared"
 
@@ -55,6 +56,8 @@ interface AppStripProps {
   apps: StripApp[]
   /** Accessible name for the list, e.g. "Apps on media-box". */
   label: string
+  /** The page the strip is on, for the breadcrumbs of the app it opens. */
+  from?: CrumbSource
 }
 
 const COPY = {
@@ -67,7 +70,7 @@ const COPY = {
  * One-click shortcuts to every app on an Appbox. Scrolls sideways when the
  * icons do not fit; the edge fade comes from Kumo's `data-overflowing` styles.
  */
-export function AppStrip({ apps, label }: AppStripProps) {
+export function AppStrip({ apps, label, from }: AppStripProps) {
   const listRef = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState({ start: false, end: false })
   const overflowing = edges.start || edges.end
@@ -155,7 +158,7 @@ export function AppStrip({ apps, label }: AppStripProps) {
                 }
                 render={
                   <Link
-                    href={kumoRoutes.installedApp(app.id)}
+                    href={crumbHref(kumoRoutes.installedApp(app.id), from)}
                     aria-label={app.name}
                     className="flex size-7 cursor-pointer items-center justify-center overflow-hidden rounded-md bg-kumo-tint text-sm font-medium text-kumo-subtle no-underline ring ring-kumo-hairline outline-none hover:ring-2 hover:ring-kumo-brand focus-visible:ring-2 focus-visible:ring-kumo-brand"
                   />

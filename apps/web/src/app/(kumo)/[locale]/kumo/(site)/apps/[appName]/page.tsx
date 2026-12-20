@@ -6,6 +6,7 @@ import { markdownToPlainText } from "@/lib/marketing/marketing-content"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 import { APP_ICON_BASE_URL } from "../../../_components/shared"
+import { alternativesFor } from "../../../_components/site-alternatives/alternatives-data"
 import {
   blocksOf,
   faqOf,
@@ -13,7 +14,6 @@ import {
 } from "../../../_components/site-apps/app-page"
 import { SiteAppView } from "../../../_components/site-apps/app-view"
 import {
-  alternativesFor,
   getPublicApp,
   getRelatedApps
 } from "../../../_components/site-apps/catalogue-data"

@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import {
   Button,
@@ -18,11 +17,15 @@ import {
 import type { AppVersion } from "@/api/apps/app-store"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
-import { isLaunchWeekEnabled } from "@/config/launch-week-flags"
+import {
+  isLaunchWeekEnabled,
+  isNextLaunchWeekEnabled
+} from "@/config/launch-week-flags"
 import { Link } from "@/i18n/routing"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useAuth } from "@/providers/auth-provider"
 import { ShellBar } from "../app-shell"
+import { AppPortsWithDedicatedIpv4 } from "../dedicated-ipv4/app-ports"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { canHoldAddress } from "../dedicated-ipv4/logic"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
@@ -32,6 +35,7 @@ import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
 import { ViewSkeleton } from "../ui/skeletons"
+import { useTabParam } from "../use-tab-param"
 import { AppActions } from "./app-actions"
 import { AppAlerts } from "./app-alerts"
 import { AppConsole } from "./app-console"
@@ -42,6 +46,7 @@ import { CustomFields } from "./custom-fields"
 import { CustomTables } from "./custom-tables"
 import { InstanceStatusBadge } from "./instance-controls"
 import { PortAssignments } from "./port-assignments"
+import { Redirects } from "./redirects"
 
 /**
  * Prototype-only copy, in English and sentence case (a Kumo rule the existing
@@ -83,6 +88,8 @@ export interface InstalledAppViewProps {
   onRevealField: (fieldId: number) => Promise<string | undefined>
 }
 
+const DEFAULT_TAB = "overview"
+
 /**
  * One installed app: what state it is in, what can be done to it, and the
  * details needed to use it. Laid out like Cloudflare's Worker page: tabs and
@@ -105,7 +112,7 @@ export function InstalledAppView({
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
     appState.status === "ready" ? appState.data.cylo_id : undefined
   )
-  const [activeTab, setActiveTab] = useState("overview")
+  const [activeTab, setActiveTab] = useTabParam(DEFAULT_TAB)
 
   if (appState.status === "loading") return <ViewSkeleton icon aside />
 
@@ -175,7 +182,7 @@ export function InstalledAppView({
   ]
   const tab = tabs.some((entry) => entry.value === activeTab)
     ? activeTab
-    : "overview"
+    : DEFAULT_TAB
   const pinLabel = pinned ? COPY.unpin : COPY.pin
 
   return (
@@ -341,6 +348,17 @@ export function InstalledAppView({
                   appEnabled={app.enabled}
                 />
               )}
+
+            {isNextLaunchWeekEnabled("day_2", isAdmin) && (
+              <Redirects
+                appId={app.id}
+                appOwnerId={app.user_id}
+                catalogueAppId={app.app_id}
+                cyloId={app.cylo_id}
+                appState={app.state}
+                appEnabled={app.enabled}
+              />
+            )}
           </div>
 
           <aside className="grid grid-cols-1 gap-4 lg:sticky lg:top-0">
@@ -413,9 +431,12 @@ export function InstalledAppView({
         </div>
       )}
 
-      {tab === "ports" && (
-        <PortAssignments serverName={app.server_name} instanceId={app.id} />
-      )}
+      {tab === "ports" &&
+        (dedicatedIpv4 ? (
+          <AppPortsWithDedicatedIpv4 app={app} />
+        ) : (
+          <PortAssignments serverName={app.server_name} instanceId={app.id} />
+        ))}
 
       {tab === "console" && showConsole && (
         <AppConsole

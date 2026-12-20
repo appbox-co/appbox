@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { Link } from "@/i18n/routing"
+import { crumbHref } from "../breadcrumb-flow"
 import {
   InstanceBulkActions,
   InstanceRowActions,
@@ -195,7 +196,10 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
                         className="size-6"
                       />
                       <Link
-                        href={kumoRoutes.installedApp(app.id)}
+                        href={crumbHref(
+                          kumoRoutes.installedApp(app.id),
+                          "appstore-app"
+                        )}
                         className="font-medium text-kumo-default no-underline hover:underline"
                       >
                         {app.display_name}

@@ -16,14 +16,14 @@ export function useDedicatedIpv4Enabled() {
 
 /**
  * Whether one Appbox's pages show dedicated IPv4: the account sees it, and
- * the Appbox's server can give it an address. Until the Appbox list has
- * loaded, the answer is no.
+ * the Appbox's server can give it an address. While the Appbox list is
+ * loading the answer is `undefined`, which callers can treat as no; a page
+ * opened on its Dedicated IPv4 tab waits for it instead.
  */
 export function useDedicatedIpv4ForAppbox(cyloId: number | undefined) {
   const enabled = useDedicatedIpv4Enabled()
-  const { data: cylos } = useCylosSummary()
-  return (
-    enabled &&
-    !!cylos?.find((cylo) => cylo.id === cyloId)?.dedicated_ipv4_available
-  )
+  const { data: cylos, isLoading } = useCylosSummary()
+  if (!enabled) return false
+  if (isLoading) return undefined
+  return !!cylos?.find((cylo) => cylo.id === cyloId)?.dedicated_ipv4_available
 }

@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image"
 import { cn } from "@cloudflare/kumo"
 import { APP_ICON_BASE_URL } from "../shared"

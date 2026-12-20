@@ -32,7 +32,7 @@ export function blocksOf(app: AppDetails): MarketingBlock[] {
   return parseMarketingBlocks(app.marketing_content) ?? []
 }
 
-function blocksOfType<T extends MarketingBlock["type"]>(
+export function blocksOfType<T extends MarketingBlock["type"]>(
   blocks: MarketingBlock[],
   type: T
 ) {

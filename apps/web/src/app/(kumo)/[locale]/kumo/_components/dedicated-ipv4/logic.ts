@@ -98,6 +98,70 @@ export function canForward(address: DedicatedIpv4Address) {
   return address.cylo_id !== null && address.instance_id === null
 }
 
+/**
+ * The addresses that forward ports to an Appbox's apps: those it shares with
+ * all its apps. When the Appbox moves server, its addresses stay on it but
+ * forward nothing until the old server has let them go (`removal_pending`).
+ */
+function forwardingAddresses(
+  addresses: readonly DedicatedIpv4Address[],
+  cyloId: number
+) {
+  return addresses.filter(
+    (a) => a.cylo_id === cyloId && canForward(a) && !a.removal_pending
+  )
+}
+
+/**
+ * Where else one of an app's host ports answers: on each address its Appbox
+ * forwards on, as the server's own address does. An app's own address is
+ * routed to it whole, so it has no host ports, and a custom port on an
+ * address takes that port. `skip` names host ports the server doesn't
+ * forward on them: a VM's console ports.
+ */
+export function dedicatedEndpoints(
+  port: { host_port: number; protocol: string | null },
+  addresses: readonly DedicatedIpv4Address[],
+  cyloId: number,
+  skip: readonly number[] = []
+) {
+  const { protocol, host_port: hostPort } = port
+  if ((protocol !== "tcp" && protocol !== "udp") || skip.includes(hostPort))
+    return []
+  const takenByCustomPort = (address: DedicatedIpv4Address) =>
+    (address.forwards ?? []).some(
+      (f) =>
+        f.protocol === protocol &&
+        f.port_from <= hostPort &&
+        hostPort <= f.port_to
+    )
+  return forwardingAddresses(addresses, cyloId)
+    .filter((a) => !takenByCustomPort(a))
+    .map((a) => `${a.address}:${hostPort}`)
+}
+
+/**
+ * The custom ports that point at an app, as rows of its Ports tab: the port
+ * or range on one of the addresses its Appbox forwards on, and the app's
+ * port it reaches. A range keeps its port numbers.
+ */
+export function customPortsOf(
+  app: { id: number; cylo_id: number },
+  addresses: readonly DedicatedIpv4Address[]
+) {
+  return forwardingAddresses(addresses, app.cylo_id).flatMap((a) =>
+    (a.forwards ?? [])
+      .filter((f) => f.instance_id === app.id)
+      .map((f) => ({
+        id: f.id,
+        internal_port:
+          f.port_to === f.port_from ? `${f.target_port}` : portSpan(f),
+        protocol: f.protocol,
+        at: `${a.address}:${portSpan(f)}`
+      }))
+  )
+}
+
 /** The add-a-port form as typed: number fields are strings, empty if blank. */
 export interface ForwardForm {
   protocol: "tcp" | "udp"
@@ -134,16 +198,19 @@ export function forwardRequest(
   }
 }
 
+/** A forward's port or range on the address: "8080" or "27015-27030". */
+function portSpan(forward: { port_from: number; port_to?: number }) {
+  const to = forward.port_to ?? forward.port_from
+  return to === forward.port_from
+    ? `${forward.port_from}`
+    : `${forward.port_from}-${to}`
+}
+
 /** A forward's ports on the address: "TCP 8080" or "UDP 27015-27030". */
 export function forwardPorts(
   forward: Pick<DedicatedIpv4Forward, "protocol" | "port_from"> & {
     port_to?: number
   }
 ) {
-  const to = forward.port_to ?? forward.port_from
-  const ports =
-    to === forward.port_from
-      ? `${forward.port_from}`
-      : `${forward.port_from}-${to}`
-  return `${forward.protocol.toUpperCase()} ${ports}`
+  return `${forward.protocol.toUpperCase()} ${portSpan(forward)}`
 }

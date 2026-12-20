@@ -1,4 +1,5 @@
 import { Icons } from "@/components/shared/icons"
+import { InfoEmail } from "@/components/shared/info-email"
 import { siteConfig } from "@/config/site"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
@@ -8,7 +9,6 @@ interface FooterColumn {
   links: { title: string; href: string }[]
 }
 
-/** Pages without a Kumo version yet open in the current design. */
 const COLUMNS: FooterColumn[] = [
   {
     title: "Product",
@@ -22,9 +22,9 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Resources",
     links: [
-      { title: "Docs", href: "/docs" },
-      { title: "Blog", href: "/blog" },
-      { title: "Alternatives", href: "/alternativesto" }
+      { title: "Docs", href: kumoRoutes.docs },
+      { title: "Blog", href: kumoRoutes.blog },
+      { title: "Alternatives", href: kumoRoutes.alternatives }
     ]
   },
   {
@@ -41,9 +41,12 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Legal",
     links: [
-      { title: "Terms of service", href: "/policies/terms-of-service" },
-      { title: "Privacy", href: "/policies/global-privacy-practices" },
-      { title: "All policies", href: "/policies" }
+      {
+        title: "Terms of service",
+        href: kumoRoutes.policy("terms-of-service")
+      },
+      { title: "Privacy", href: kumoRoutes.policy("global-privacy-practices") },
+      { title: "All policies", href: kumoRoutes.policies }
     ]
   }
 ]
@@ -73,9 +76,16 @@ export function SiteFooter() {
       ))}
       <div className="ks-foot-bar">
         <span>© {new Date().getFullYear()} Appbox</span>
-        <a href={siteConfig.links.github.url} target="_blank" rel="noreferrer">
-          {siteConfig.links.github.label}
-        </a>
+        <span className="flex gap-4">
+          <InfoEmail />
+          <a
+            href={siteConfig.links.github.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {siteConfig.links.github.label}
+          </a>
+        </span>
       </div>
     </footer>
   )

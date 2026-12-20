@@ -102,7 +102,7 @@ export const COPY = {
 
   primaryTitle: "Change the primary address",
   primaryDescription: (target: string, address: string, current: string) =>
-    `New outbound connections from ${target} will leave from ${address} instead of ${current}. Connections that are already open keep their address.`,
+    `New outbound connections from ${target} will leave from ${address} instead of ${current}.`,
   unassignTitle: (address: string) => `Unassign ${address}`,
   unassignDescription: (target: string, address: string) =>
     `${target} stops answering on ${address}. The address stays yours, and you can assign it again once the server has removed it, usually within a few minutes.`,
@@ -110,6 +110,9 @@ export const COPY = {
     "This is the Appbox's last address, so its apps' outbound connections will leave from the server's shared address again.",
   unassignLastApp: (app: string) =>
     `This is the last address of ${app}, so its outbound connections will stop leaving from it.`,
+  /** When the address a target's apps connect out from changes. */
+  disconnects: (target: string) =>
+    `Open connections from ${target} to the internet, such as IRC sessions or downloads, will be disconnected. When they reconnect, they use the new address.`,
 
   assigned: (address: string, target: string) =>
     `${address} is now on ${target}.`,
