@@ -64,6 +64,8 @@ import { RestoreDialog } from "./restore-dialog"
 import { RestoreStatus } from "./restore-status"
 
 const PAGE = 10
+/** A finished restore stays on the tab for a day. */
+const DAY_MS = 24 * 60 * 60 * 1000
 
 function useDateTime() {
   const format = useFormatter()
@@ -232,9 +234,16 @@ export function BackupsTab({ cyloId }: { cyloId: number }) {
   const history = data?.history ?? []
   const points = data?.recovery_points ?? []
   // The running restore (or one in `unknown`, which blocks new ones), else
-  // the newest.
+  // the newest if it finished within the last day.
   const { data: restoreList } = useRestores(cyloId)
-  const shownRestore = restoreList?.active ?? restoreList?.restores[0]
+  const [openedAt] = useState(() => Date.now())
+  const newest = restoreList?.restores[0]
+  const shownRestore =
+    restoreList?.active ??
+    (newest?.finished_at &&
+    openedAt - parseApiDate(newest.finished_at).getTime() < DAY_MS
+      ? newest
+      : undefined)
   const restoreRunning = !!restoreList?.active
   const restoreApplying =
     !!shownRestore && RUNNING_RESTORE_STATES.includes(shownRestore.state)
