@@ -424,6 +424,13 @@ export function RestoreDialog({
                         t("confirm.noApps")
                     })}
               </p>
+              {mode === "full" && addedSince.length > 0 && (
+                <p>
+                  {t("confirm.fullAddedStop", {
+                    apps: addedSince.map((a) => a.display_name).join(", ")
+                  })}
+                </p>
+              )}
               <p>
                 {mode === "app"
                   ? t("confirm.appReplaced", { time: when })
