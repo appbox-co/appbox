@@ -19,7 +19,7 @@ export function isLaunchWeekEnabled(flag: FlagKey, isAdmin = false): boolean {
 export const nextLaunchWeekFlags = {
   // Backups and restore on the Appbox page. cylo-api has its own switch
   // (LaunchWeek::APPBOX_BACKUPS_ENABLED); turn both on together.
-  appbox_backups: false,
+  appbox_backups: true,
   day_1: false,
   day_2: false,
   day_3: false,
