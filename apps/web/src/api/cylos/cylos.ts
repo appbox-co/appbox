@@ -115,7 +115,6 @@ export interface CyloDiskQuota {
   backup_used_gb?: number
   apps_files_used_gb?: number
   backup_temporary_gb?: number
-  backup_measured_at?: string
   used_gb: number
 }
 

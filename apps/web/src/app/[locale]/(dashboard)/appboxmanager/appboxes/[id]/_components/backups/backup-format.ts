@@ -14,20 +14,13 @@ export function parseApiDate(value: string): Date {
 
 /**
  * The folder under storage that restored files go to, named after the
- * recovery point's time in UTC (as the host names it): "Restored/2026-12-20 03.00".
+ * recovery point's time in UTC as the host names it: "Restored/2026-12-20 03.00".
+ * Inside it, files keep their place: storage/..., apps/<domain>/...
  */
 export function restoredFolder(createdAt: string): string {
   const d = parseApiDate(createdAt)
   const pad = (n: number) => String(n).padStart(2, "0")
   return `Restored/${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}.${pad(d.getUTCMinutes())}`
-}
-
-/**
- * A folder the host reported, as the customer sees it: "/home/storage/x"
- * becomes "storage/x".
- */
-export function customerPath(folder: string): string {
-  return folder.replace(/^\/home\//, "")
 }
 
 /** An app from a recovery point, for display. */

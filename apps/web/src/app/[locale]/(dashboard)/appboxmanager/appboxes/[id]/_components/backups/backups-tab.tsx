@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import { useQueryClient } from "@tanstack/react-query"
 import {
   History,
   Loader2,
@@ -25,7 +26,6 @@ import {
   useBackups,
   useCreateBackupPlan,
   useRemoveBackupPlan,
-  useRestore,
   useRestores,
   useRunBackup,
   useUpdateBackupPlan
@@ -51,6 +51,7 @@ import {
   TableHeader,
   TableRow
 } from "@/components/ui/table"
+import { queryKeys } from "@/constants/query-keys"
 import { cn } from "@/lib/utils"
 import {
   isOneOf,
@@ -158,12 +159,11 @@ function PlanCard({
           </p>
           <p className="text-xs text-muted-foreground">
             {schedule} · {s.timezone}
-            {s.retention_mode === "appbox" &&
-              ` · ${t("plan.keeps", {
-                daily: s.keep_daily,
-                weekly: s.keep_weekly,
-                monthly: s.keep_monthly
-              })}`}
+            {` · ${t("plan.keeps", {
+              daily: s.keep_daily,
+              weekly: s.keep_weekly,
+              monthly: s.keep_monthly
+            })}`}
           </p>
           {lastRun && (
             <p className="text-xs text-muted-foreground">
@@ -211,6 +211,7 @@ function PlanCard({
 export function BackupsTab({ cyloId }: { cyloId: number }) {
   const t = useTranslations("appboxmanager.backups")
   const dateTime = useDateTime()
+  const queryClient = useQueryClient()
   const { data, error, isLoading } = useBackups(cyloId)
   const { data: cylo } = useCylo(cyloId)
   const { data: cylos } = useCylosSummary()
@@ -233,23 +234,33 @@ export function BackupsTab({ cyloId }: { cyloId: number }) {
   const history = data?.history ?? []
   const points = data?.recovery_points ?? []
   // The running restore (or one in `unknown`, which blocks new ones), else
-  // the newest for a day after it ended.
+  // the newest if it finished within the last day.
   const { data: restoreList } = useRestores(cyloId)
-  const latest = restoreList?.active ?? restoreList?.restores[0]
-  const { data: followed } = useRestore(
-    cyloId,
-    latest && RUNNING_RESTORE_STATES.includes(latest.state) ? latest.id : null
-  )
-  const current = followed?.id === latest?.id ? followed : latest
   const [openedAt] = useState(() => Date.now())
-  const restoreRunning =
-    !!current &&
-    (RUNNING_RESTORE_STATES.includes(current.state) ||
-      current.state === "unknown")
-  const endedRecently =
-    !!current?.finished_at &&
-    openedAt - parseApiDate(current.finished_at).getTime() < DAY_MS
-  const shownRestore = restoreRunning || endedRecently ? current : undefined
+  const newest = restoreList?.restores[0]
+  const shownRestore =
+    restoreList?.active ??
+    (newest?.finished_at &&
+    openedAt - parseApiDate(newest.finished_at).getTime() < DAY_MS
+      ? newest
+      : undefined)
+  const restoreRunning = !!restoreList?.active
+  const restoreApplying =
+    !!shownRestore && RUNNING_RESTORE_STATES.includes(shownRestore.state)
+  // When a restore ends, apps have stopped and started and files changed.
+  const wasApplying = useRef(false)
+  useEffect(() => {
+    if (wasApplying.current && !restoreApplying) {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.backups.byCylo(cyloId),
+        exact: true
+      })
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.installedApps.byCylo(cyloId)
+      })
+    }
+    wasApplying.current = restoreApplying
+  }, [restoreApplying, cyloId, queryClient])
   const backupRunning = history.some((r) => ACTIVE_RUN_STATES.includes(r.state))
 
   const destinations = (cylos ?? [])
@@ -384,11 +395,7 @@ export function BackupsTab({ cyloId }: { cyloId: number }) {
                 <PlanCard
                   key={plan.id}
                   plan={plan}
-                  destinationName={
-                    plan.destination_kind === "external"
-                      ? (plan.repository_url ?? "")
-                      : cyloNameOf(plan.destination_cylo_id)
-                  }
+                  destinationName={cyloNameOf(plan.destination_cylo_id)}
                   lastRun={lastRunOf(plan.id)}
                   busy={planBusy}
                   canRun={!backupRunning && !restoreRunning}

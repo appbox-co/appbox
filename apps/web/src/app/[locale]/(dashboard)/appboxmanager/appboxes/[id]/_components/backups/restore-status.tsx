@@ -10,7 +10,6 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { cn, formatBytes } from "@/lib/utils"
 import {
-  customerPath,
   isOneOf,
   parseApiDate,
   RESTORE_ERROR_CODES,
@@ -34,11 +33,12 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const steps = STEPS[restore.mode]
   const active = RUNNING_RESTORE_STATES.includes(restore.state)
   const reached = steps.indexOf(restore.state)
-  const done = restore.progress?.bytes_done
-  const total = restore.progress?.bytes_total
-  const showBytes =
-    active && typeof total === "number" && total > 0 && typeof done === "number"
-  const percent = showBytes ? Math.min(100, (done! / total!) * 100) : 0
+  // The host reports the size once, when the download starts.
+  const total =
+    active && restore.progress?.phase === "downloading"
+      ? restore.progress.bytes_total
+      : undefined
+  // e.g. "storage/Restored/2026-12-20 03.00"
   const folder = restore.result?.folder
 
   return (
@@ -91,21 +91,10 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
         </ol>
       )}
 
-      {showBytes && (
-        <div className="space-y-1">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full rounded-full bg-primary transition-all duration-500"
-              style={{ width: `${percent}%` }}
-            />
-          </div>
-          <p className="text-xs tabular-nums text-muted-foreground">
-            {t("bytes", {
-              done: formatBytes(done!),
-              total: formatBytes(total!)
-            })}
-          </p>
-        </div>
+      {typeof total === "number" && total > 0 && (
+        <p className="text-xs tabular-nums text-muted-foreground">
+          {t("downloading", { total: formatBytes(total) })}
+        </p>
       )}
 
       {active && restore.mode !== "files" && (
@@ -119,12 +108,15 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
             <p>{t(`done.${restore.mode}`)}</p>
             {folder && (
               <p>
-                {t.rich("restoredTo", {
-                  folder: customerPath(folder),
-                  path: (chunks) => (
-                    <span className="break-all font-mono">{chunks}</span>
-                  )
-                })}
+                {t.rich(
+                  restore.mode === "full" ? "restoredToFull" : "restoredTo",
+                  {
+                    folder,
+                    path: (chunks) => (
+                      <span className="break-all font-mono">{chunks}</span>
+                    )
+                  }
+                )}
               </p>
             )}
           </div>
@@ -140,13 +132,8 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
                 ? t(`errors.${restore.error_code}`)
                 : t("errors.other", { code: restore.error_code ?? "-" })}
             </p>
-            {restore.mode !== "files" && (
-              <p>
-                {restore.result?.rolled_back === false
-                  ? t("notRolledBack")
-                  : t("rolledBack")}
-              </p>
-            )}
+            {/* A rollback that fails ends as `unknown`, not here. */}
+            {restore.mode !== "files" && <p>{t("rolledBack")}</p>}
           </div>
         </div>
       )}

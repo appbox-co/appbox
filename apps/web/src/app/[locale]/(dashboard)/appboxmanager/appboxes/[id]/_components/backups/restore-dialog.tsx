@@ -17,7 +17,11 @@ import type {
   RestoreMode,
   RestoreRequest
 } from "@/api/backups/backups"
-import { useRestore, useStartRestore } from "@/api/backups/use-backups"
+import {
+  useRestores,
+  useSnapshotFiles,
+  useStartRestore
+} from "@/api/backups/use-backups"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -131,19 +135,29 @@ export function RestoreDialog({
   const [restoreId, setRestoreId] = useState<string | null>(null)
 
   const start = useStartRestore(cyloId)
-  const { data: restore } = useRestore(cyloId, restoreId)
+  const { data: restoreList } = useRestores(cyloId)
+  const restore =
+    restoreList?.restores.find((r) => r.id === restoreId) ?? start.data
+  // The top level of the recovery point also lists its apps.
+  const top = useSnapshotFiles(cyloId, point.id, "/")
 
   const when = format.dateTime(parseApiDate(point.created_at), {
     dateStyle: "medium",
     timeStyle: "short"
   })
   const folder = `storage/${restoredFolder(point.created_at)}/`
-  // null: the app list couldn't be read, so only files can be restored.
-  const apps = point.apps
+  // undefined while loading; null when the list couldn't be read, so only
+  // files can be restored.
+  const apps = top.isLoading
+    ? undefined
+    : ((top.data && "entries" in top.data ? top.data.apps : undefined) ?? null)
   const stillInstalled = (apps ?? []).filter((a) => a.installed)
   const gone = (apps ?? []).filter((a) => !a.installed)
   const inPoint = new Set((apps ?? []).map((a) => a.id))
-  const addedSince = installedApps.filter((a) => !inPoint.has(a.id))
+  // System apps (on every Appbox) aren't in recovery points' app lists.
+  const addedSince = installedApps.filter(
+    (a) => !inPoint.has(a.id) && a.cylo_default !== 1
+  )
   const chosenApp = stillInstalled.find((a) => a.id === appId)
   const nameMatches = typed.trim() === cyloName
 
@@ -227,7 +241,7 @@ export function RestoreDialog({
                   type="button"
                   role="radio"
                   aria-checked={mode === c.mode}
-                  disabled={c.mode !== "files" && apps === null}
+                  disabled={c.mode !== "files" && !apps}
                   onClick={() => setMode(c.mode)}
                   className={cn(
                     "flex items-start gap-3 rounded-lg border p-4 text-left transition-colors hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-50",
@@ -246,6 +260,15 @@ export function RestoreDialog({
                 </button>
               ))}
             </div>
+            {apps === undefined && (
+              <p
+                role="status"
+                className="flex items-center gap-2 text-sm text-muted-foreground"
+              >
+                <Loader2 className="size-4 animate-spin" />
+                {t("loadingApps")}
+              </p>
+            )}
             {apps === null && (
               <p className="text-sm text-muted-foreground">
                 {t("appsUnreadable")}

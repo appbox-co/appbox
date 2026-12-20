@@ -188,7 +188,6 @@ export function DashboardAreaChart({
               type="monotone"
               dataKey={yKey.key}
               stackId={yKey.stackId}
-              connectNulls={false}
               name={yKey.label}
               stroke={yKey.color}
               strokeWidth={1.5}

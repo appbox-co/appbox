@@ -45,9 +45,9 @@ function Checkbox({
 
 /**
  * Browse a recovery point and tick the files and folders to restore. The
- * top level is Home and each app's folder, as the API lists them. Other
- * folders are read from the backup on demand, so one can take a few
- * seconds to open.
+ * top level is Home (Docker apps' folders are in /home/apps) and each VM's
+ * folder in /private/apps, as the API lists them. Other folders are read
+ * from the backup on demand, so one can take a few seconds to open.
  */
 export function SnapshotFilePicker({
   cyloId,
@@ -67,7 +67,7 @@ export function SnapshotFilePicker({
   const [dir, setDir] = useState(TOP)
   const { data, error, isLoading } = useSnapshotFiles(cyloId, runId, dir)
 
-  /** Home or an app's folder: its path and the name customers know it by. */
+  /** Home or a VM's folder: its path and the name customers know it by. */
   function rootOf(path: string) {
     if (within(path, HOME)) return { path: HOME, label: t("home") }
     if (!path.startsWith(APPS)) return null
@@ -180,14 +180,21 @@ export function SnapshotFilePicker({
               const path = entryPath(entry)
               const name = entryName(entry)
               const parent = coveredBy(path)
+              // A whole VM folder holds its disks, which the API won't
+              // restore as files; the files inside can still be picked.
+              const vmFolder = dir === TOP && entry.app_id !== undefined
               return (
                 <li key={path} className="flex items-center gap-3 px-3 py-2">
-                  <Checkbox
-                    checked={isSelected(path)}
-                    disabled={!!parent}
-                    label={t("select", { name })}
-                    onChange={(on) => toggle(path, on)}
-                  />
+                  {vmFolder ? (
+                    <span aria-hidden className="size-4 shrink-0" />
+                  ) : (
+                    <Checkbox
+                      checked={isSelected(path)}
+                      disabled={!!parent}
+                      label={t("select", { name })}
+                      onChange={(on) => toggle(path, on)}
+                    />
+                  )}
                   {entry.type === "dir" ? (
                     <button
                       type="button"
