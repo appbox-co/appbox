@@ -1700,7 +1700,6 @@
         "keep_monthly": "Monthly",
         "keepHint": "Older recovery points are deleted once they fall outside these counts.",
         "keepHintHourly": "Every recovery point from the last 24 hours is kept too. Older ones are deleted once they fall outside these counts.",
-        "serverRetention": "The destination server decides which recovery points to keep. Appbox doesn't delete any.",
         "cancel": "Cancel",
         "save": "Save",
         "add": "Add destination"
@@ -1734,7 +1733,7 @@
           },
           "full": {
             "title": "Whole Appbox",
-            "description": "Put your Home folder and every app from the backup back as they were. Those apps stop while their data is replaced."
+            "description": "Put your Home folder and the apps from the backup back as they were. Every app stops during the restore and starts again only if it was running. Apps removed since the backup aren't installed again."
           }
         },
         "blocked": "A backup or restore is running on this Appbox. You can start a restore when it finishes.",
@@ -1744,7 +1743,7 @@
         "close": "Close",
         "startFailed": "The restore couldn't start. Try again in a moment.",
         "starting": "Starting the restore…",
-        "filesWhere": "Restored files go to <path>{folder}</path>, in the same folders they were in. If that folder already exists, a number is added to its name.",
+        "filesWhere": "Restored files go to <path>{folder}</path>, in the folders they had under Home, for example <path>{folder}storage/Movies</path>. If that folder already exists, a number is added to its name.",
         "restoreFiles": "{count, plural, =0 {Restore} one {Restore # item} other {Restore # items}}",
         "appLabel": "Choose the app to restore",
         "noApps": "None of the apps in this backup are installed now. To get an app's files back, restore them with Files and folders.",
@@ -1755,7 +1754,7 @@
           "restoredHint": "Your Home folder, and these apps as they were in the backup:",
           "restoredEmpty": "No apps from this backup are installed now. Only your Home folder is restored.",
           "addedTitle": "Installed since this backup",
-          "addedHint": "Their data isn't touched, but they stop and start again while your Home folder is replaced.",
+          "addedHint": "Their data isn't touched. They stop during the restore and start again only if they were running.",
           "addedEmpty": "None.",
           "goneTitle": "Files copied to storage",
           "goneHint": "Removed since this backup. They aren't installed again; their files are copied to {folder}.",
@@ -1774,7 +1773,7 @@
           "restoreApp": "Restore {app}",
           "restoreFull": "Restore whole Appbox",
           "appRestart": "If the app was running before the restore, it starts again when the restore finishes.",
-          "fullAddedStop": "These apps keep their data but also stop and start again: {apps}."
+          "fullAddedStop": "These apps keep their data, but they stop too and start again only if they were running: {apps}."
         },
         "title": {
           "files": "File restore",
@@ -1800,27 +1799,25 @@
             "staging": "Download the data from the backup",
             "ready": "Prepare the restore",
             "restoring": "Stop the app and replace its data",
-            "checking": "Start the app and check it runs",
+            "checking": "Start the app if it was running and check it",
             "complete": "Done"
           },
           "full": {
             "staging": "Download the data from the backup",
             "ready": "Prepare the restore",
             "restoring": "Stop the apps and replace their data",
-            "checking": "Start the apps and check they run",
+            "checking": "Start the apps that were running and check them",
             "complete": "Done"
           }
         },
-        "bytes": "{done} of {total} downloaded",
         "activeHint": "You can close this page. The restore carries on, and you can check on it from this tab.",
         "done": {
           "files": "Your files are restored.",
-          "app": "The app is restored and running. The data it replaced has been deleted.",
+          "app": "The app is restored. The data it replaced has been deleted.",
           "full": "Your Appbox is restored. The data it replaced has been deleted."
         },
         "restoredTo": "They are in <path>{folder}</path>.",
         "rolledBack": "Your apps and data are as they were before the restore.",
-        "notRolledBack": "Some data may already have been replaced. We've alerted our team, and they will check your Appbox.",
         "unknown": "We lost track of this restore while it was running, so we can't tell whether it finished. We've alerted our team, and they will check your Appbox. New backups and restores are on hold until then.",
         "errors": {
           "insufficient_space": "There isn't enough free space on this Appbox to download the backup. Free up some space, then try again.",
@@ -1829,7 +1826,10 @@
           "other": "Something went wrong (error code {code})."
         },
         "tooMany": "You can restore up to {max} items at a time. Select a folder that holds them, or restore them in batches.",
-        "appsUnreadable": "The list of apps in this backup couldn't be read, so only files and folders can be restored from it."
+        "appsUnreadable": "The list of apps in this backup couldn't be read, so only files and folders can be restored from it.",
+        "downloading": "Downloading {total} from the backup.",
+        "loadingApps": "Reading the apps in this backup…",
+        "restoredToFull": "Files of apps removed since the backup are in <path>{folder}</path>."
       },
       "runErrors": {
         "overlapping_operation": "Skipped because another backup or restore was running.",

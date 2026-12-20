@@ -42,9 +42,7 @@ export const queryKeys = {
     byCylo: (cyloId: number) => ["backups", cyloId] as const,
     files: (cyloId: number, runId: string, path: string) =>
       ["backups", cyloId, "runs", runId, "files", path] as const,
-    restores: (cyloId: number) => ["backups", cyloId, "restores"] as const,
-    restore: (cyloId: number, restoreId: string) =>
-      ["backups", cyloId, "restores", restoreId] as const
+    restores: (cyloId: number) => ["backups", cyloId, "restores"] as const
   },
   dedicatedIpv4: {
     all: ["dedicatedIpv4"] as const,

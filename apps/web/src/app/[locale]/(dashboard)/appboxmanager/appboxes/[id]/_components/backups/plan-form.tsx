@@ -86,7 +86,6 @@ export function PlanForm({
   ) => setSettings((s) => ({ ...s, [key]: value }))
 
   const minute = Number(settings.time.slice(3)) || 0
-  const serverRetention = settings.retention_mode === "server"
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -111,13 +110,7 @@ export function PlanForm({
         />
       </div>
 
-      {plan ? (
-        plan.destination_kind === "external" && (
-          <p className="break-all text-sm text-muted-foreground">
-            {plan.repository_url}
-          </p>
-        )
-      ) : (
+      {!plan && (
         <div className="space-y-2">
           <Label htmlFor={`${id}-destination`}>{t("destination")}</Label>
           <Select value={destination} onValueChange={setDestination}>
@@ -232,38 +225,34 @@ export function PlanForm({
         <p className="text-xs text-muted-foreground">{t("scheduleHint")}</p>
       </fieldset>
 
-      {serverRetention ? (
-        <p className="text-sm text-muted-foreground">{t("serverRetention")}</p>
-      ) : (
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium">{t("keep")}</legend>
-          <div className="grid grid-cols-3 gap-3">
-            {(["daily", "weekly", "monthly"] as const).map((period) => (
-              <div className="space-y-2" key={period}>
-                <Label htmlFor={`${id}-keep-${period}`}>
-                  {t(`keep_${period}`)}
-                </Label>
-                <Input
-                  id={`${id}-keep-${period}`}
-                  type="number"
-                  min={0}
-                  max={KEEP_LIMITS[period]}
-                  value={settings[`keep_${period}`]}
-                  onChange={(e) =>
-                    setting(`keep_${period}`, Number(e.target.value))
-                  }
-                  required
-                />
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {settings.frequency === "hourly"
-              ? t("keepHintHourly")
-              : t("keepHint")}
-          </p>
-        </fieldset>
-      )}
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-medium">{t("keep")}</legend>
+        <div className="grid grid-cols-3 gap-3">
+          {(["daily", "weekly", "monthly"] as const).map((period) => (
+            <div className="space-y-2" key={period}>
+              <Label htmlFor={`${id}-keep-${period}`}>
+                {t(`keep_${period}`)}
+              </Label>
+              <Input
+                id={`${id}-keep-${period}`}
+                type="number"
+                min={0}
+                max={KEEP_LIMITS[period]}
+                value={settings[`keep_${period}`]}
+                onChange={(e) =>
+                  setting(`keep_${period}`, Number(e.target.value))
+                }
+                required
+              />
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {settings.frequency === "hourly"
+            ? t("keepHintHourly")
+            : t("keepHint")}
+        </p>
+      </fieldset>
 
       {error && (
         <p role="alert" className="text-sm text-destructive">
