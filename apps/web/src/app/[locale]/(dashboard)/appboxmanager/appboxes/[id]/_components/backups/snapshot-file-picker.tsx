@@ -6,19 +6,18 @@ import { ChevronRight, Home, Loader2, X } from "lucide-react"
 import type { RecoveryPointApp, SnapshotEntry } from "@/api/backups/backups"
 import { useSnapshotFiles } from "@/api/backups/use-backups"
 import { Button } from "@/components/ui/button"
+import {
+  appLabel,
+  isWithin,
+  joinPath,
+  parseApiDate,
+  SNAPSHOT_HOME,
+  SNAPSHOT_TOP,
+  SNAPSHOT_VM_APPS,
+  toggleSelection
+} from "@/lib/backup-format"
 import { formatBytes } from "@/lib/utils"
 import { FileIcon } from "../file-explorer/file-icon"
-import { appLabel, parseApiDate } from "./backup-format"
-
-const TOP = "/"
-const HOME = "/home"
-const APPS = "/private/apps/"
-
-const join = (dir: string, name: string) => `${dir.replace(/\/$/, "")}/${name}`
-
-/** `path` is `parent` or inside it. */
-const within = (path: string, parent: string) =>
-  path === parent || path.startsWith(`${parent}/`)
 
 function Checkbox({
   checked,
@@ -64,17 +63,18 @@ export function SnapshotFilePicker({
 }) {
   const t = useTranslations("appboxmanager.backups.picker")
   const format = useFormatter()
-  const [dir, setDir] = useState(TOP)
+  const [dir, setDir] = useState(SNAPSHOT_TOP)
   const { data, error, isLoading } = useSnapshotFiles(cyloId, runId, dir)
 
   /** Home or a VM's folder: its path and the name customers know it by. */
   function rootOf(path: string) {
-    if (within(path, HOME)) return { path: HOME, label: t("home") }
-    if (!path.startsWith(APPS)) return null
-    const folder = path.slice(APPS.length).split("/")[0]
+    if (isWithin(path, SNAPSHOT_HOME))
+      return { path: SNAPSHOT_HOME, label: t("home") }
+    if (!path.startsWith(SNAPSHOT_VM_APPS)) return null
+    const folder = path.slice(SNAPSHOT_VM_APPS.length).split("/")[0]
     const app = apps.find((a) => a.domain === folder)
     return {
-      path: APPS + folder,
+      path: SNAPSHOT_VM_APPS + folder,
       label: app
         ? t("appFolder", { app: appLabel(app), domain: folder })
         : folder
@@ -90,25 +90,19 @@ export function SnapshotFilePicker({
           .split("/")
           .filter(Boolean)
           .map((name, i, parts) => ({
-            path: join(root.path, parts.slice(0, i + 1).join("/")),
+            path: joinPath(root.path, parts.slice(0, i + 1).join("/")),
             label: name
           }))
       ]
     : []
 
   const coveredBy = (path: string) =>
-    selected.find((s) => s !== path && within(path, s))
+    selected.find((s) => s !== path && isWithin(path, s))
   const isSelected = (path: string) =>
     selected.includes(path) || !!coveredBy(path)
 
-  function toggle(path: string, on: boolean) {
-    if (on) {
-      // A folder replaces anything already ticked inside it.
-      onChange([...selected.filter((s) => !within(s, path)), path])
-    } else {
-      onChange(selected.filter((s) => s !== path))
-    }
-  }
+  const toggle = (path: string, on: boolean) =>
+    onChange(toggleSelection(selected, path, on))
 
   const label = (path: string) => {
     const r = rootOf(path)
@@ -116,9 +110,11 @@ export function SnapshotFilePicker({
   }
 
   const entryPath = (entry: SnapshotEntry) =>
-    entry.path ?? join(dir, entry.name)
+    entry.path ?? joinPath(dir, entry.name)
   const entryName = (entry: SnapshotEntry) =>
-    dir === TOP ? (rootOf(entryPath(entry))?.label ?? entry.name) : entry.name
+    dir === SNAPSHOT_TOP
+      ? (rootOf(entryPath(entry))?.label ?? entry.name)
+      : entry.name
 
   const listing = data && "entries" in data ? data : undefined
   const pending = isLoading || (data && "pending" in data)
@@ -137,8 +133,8 @@ export function SnapshotFilePicker({
           variant="ghost"
           size="sm"
           className="h-7 px-2"
-          onClick={() => setDir(TOP)}
-          aria-current={dir === TOP ? "location" : undefined}
+          onClick={() => setDir(SNAPSHOT_TOP)}
+          aria-current={dir === SNAPSHOT_TOP ? "location" : undefined}
         >
           {t("top")}
         </Button>
@@ -182,7 +178,8 @@ export function SnapshotFilePicker({
               const parent = coveredBy(path)
               // A whole VM folder holds its disks, which the API won't
               // restore as files; the files inside can still be picked.
-              const vmFolder = dir === TOP && entry.app_id !== undefined
+              const vmFolder =
+                dir === SNAPSHOT_TOP && entry.app_id !== undefined
               return (
                 <li key={path} className="flex items-center gap-3 px-3 py-2">
                   {vmFolder ? (
@@ -201,7 +198,7 @@ export function SnapshotFilePicker({
                       className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm hover:underline"
                       onClick={() => setDir(path)}
                     >
-                      {path === HOME ? (
+                      {path === SNAPSHOT_HOME ? (
                         <Home className="size-5 shrink-0 text-blue-400" />
                       ) : (
                         <FileIcon name={entry.name} type="dir" />
