@@ -12,10 +12,9 @@ import {
 import { ArrowClockwiseIcon, HardDrivesIcon } from "@phosphor-icons/react"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
-import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
-import { useAuth } from "@/providers/auth-provider"
 import { RAIL_FALLBACK, ShellBar, ShellRail } from "../app-shell"
 import { BackupsSection } from "../backups/backups-section"
+import { useBackupsEnabled } from "../backups/use-backups-enabled"
 import { COPY as IPV4_COPY } from "../dedicated-ipv4/copy"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
@@ -79,8 +78,7 @@ export function AppboxView({
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
     cyloState.status === "ready" ? cyloState.data.id : undefined
   )
-  const { isAdmin } = useAuth()
-  const backupsEnabled = isNextLaunchWeekEnabled("appbox_backups", isAdmin)
+  const backupsEnabled = useBackupsEnabled()
 
   if (cyloState.status === "loading") return <ViewSkeleton />
 

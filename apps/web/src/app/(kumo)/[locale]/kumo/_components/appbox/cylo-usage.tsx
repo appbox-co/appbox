@@ -5,6 +5,7 @@ import { cn } from "@cloudflare/kumo"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import { useCyloBandwidth, useCyloDiskQuota } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import { useBackupStorageParts } from "../backups/use-backups-enabled"
 import {
   UsageRailSection,
   UsageStrip,
@@ -29,10 +30,12 @@ function useCyloUsage(cylo: CyloDetail, userId?: number): UsageFigures {
   const { data: quota } = useCyloDiskQuota(cylo.id)
   const { data: bandwidth } = useCyloBandwidth(cylo.id)
   const { data: installedApps } = useInstalledApps(cylo.id, userId)
+  const storagePartsOf = useBackupStorageParts()
 
   return {
     storageUsed: quota?.used_gb ?? cylo.storage_used,
     storageTotal: cylo.storage_total,
+    storageParts: storagePartsOf(quota),
     uploadUsed: bandwidth?.upload_bytes ?? cylo.upload_used,
     downloadUsed: bandwidth?.download_bytes ?? cylo.download_used,
     slotsUsed: cylo.app_slots_used,

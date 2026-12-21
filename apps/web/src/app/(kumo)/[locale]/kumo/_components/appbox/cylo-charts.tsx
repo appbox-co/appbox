@@ -7,9 +7,16 @@ import type { CyloDetail } from "@/api/cylos/cylos"
 import { useCyloStats } from "@/api/cylos/hooks/use-cylos"
 import { formatBytes } from "@/lib/utils"
 import { useWebSocket } from "@/providers/websocket-provider"
+import { useBackupsEnabled } from "../backups/use-backups-enabled"
 import { Panel } from "../ui/panel"
 import { STATS_COLORS, type StatsThreshold } from "../ui/stats-chart"
-import { Metric, MetricGroup, type MetricState } from "../ui/stats-metric"
+import {
+  Metric,
+  MetricGroup,
+  type MetricSeries,
+  type MetricState
+} from "../ui/stats-metric"
+import { KUMO_BACKUP_COLOR } from "./usage-summary"
 
 /**
  * Prototype-only copy, in English and sentence case. The series names are
@@ -185,6 +192,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
 
   const [statsRange, setStatsRange] = useState("24h")
   const { data: stats } = useCyloStats(cyloId, statsRange)
+  const backupsEnabled = useBackupsEnabled()
 
   const { sendToServer } = useWebSocket()
 
@@ -203,9 +211,12 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
       (stats?.disk_history ?? []).map((d) => ({
         timestamp: d.timestamp,
         used: d.used,
-        total: d.total
+        total: d.total,
+        // Backups kept on this Appbox, at the points where the host measured them.
+        ...(backupsEnabled &&
+          d.backup_used !== undefined && { backup_used: d.backup_used })
       })),
-    [stats]
+    [stats, backupsEnabled]
   )
   const diskioData = useMemo(
     () =>
@@ -228,6 +239,33 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
 
   /* ---- Series stats ---- */
   const diskStats = useMemo(() => computeStats(diskData, "used"), [diskData])
+  const backupStats = useMemo(
+    () => computeStats(diskData, "backup_used"),
+    [diskData]
+  )
+  const diskSeries: MetricSeries[] = [
+    // Drawn first, under the total, as on the disk utilisation chart.
+    ...(backupStats.current !== null
+      ? [
+          {
+            key: "backup_used",
+            label: t("backups.storage.backups"),
+            color: KUMO_BACKUP_COLOR,
+            // Measured less often than disk use: join the points.
+            connectNulls: true,
+            current: backupStats.current,
+            peak: backupStats.peak
+          }
+        ]
+      : []),
+    {
+      key: "used",
+      label: COPY.used,
+      color: STATS_COLORS.primary,
+      current: diskStats.current,
+      peak: diskStats.peak
+    }
+  ]
   const ioTotalStats = useMemo(
     () => computeStats(diskioData, "io_util"),
     [diskioData]
@@ -281,15 +319,8 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
           layout="row"
           title={t("cyloDetail.diskUsage")}
           variant="area"
-          series={[
-            {
-              key: "used",
-              label: COPY.used,
-              color: STATS_COLORS.primary,
-              current: diskStats.current,
-              peak: diskStats.peak
-            }
-          ]}
+          series={diskSeries}
+          reverseFigures
           data={diskData}
           state={stateOf(diskData)}
           format={(v) => formatBytes(v, 2)}
