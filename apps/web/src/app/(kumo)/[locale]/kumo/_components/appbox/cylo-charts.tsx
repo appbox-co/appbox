@@ -246,7 +246,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
   const diskSeries: MetricSeries[] = [
     // Drawn first, under the total, as on the disk utilisation chart. Left out
     // when the Appbox kept no backups in this range.
-    ...(backupStats.current !== null && (backupStats.peak ?? 0) > 0
+    ...((backupStats.peak ?? 0) > 0
       ? [
           {
             key: "backup_used",

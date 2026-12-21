@@ -13,7 +13,7 @@ import { useBackupStorageParts } from "../backups/use-backups-enabled"
 /** Live usage that overrides the figures in an Appbox summary once known. */
 export interface ServiceUsage {
   storageUsedGb?: number
-  /** Set when backups are on and the host has measured them. */
+  /** Set when backups are on, measured, and the Appbox keeps some. */
   storageParts?: BackupStorageParts | null
   uploadBytes?: number
   downloadBytes?: number
