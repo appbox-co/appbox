@@ -9,7 +9,7 @@ import { isAdminRole } from "@/lib/auth/roles"
 // "everyone": open to all, as at launch.
 export type KumoAccess = "admins" | "everyone"
 
-export const kumoAccess: KumoAccess = "admins"
+export const kumoAccess: KumoAccess = "everyone"
 
 /** Whether an account with these roles may open Kumo; `undefined` when signed out. */
 export function canOpenKumo(roles: string | undefined) {
