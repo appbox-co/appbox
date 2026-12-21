@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import type { InfiniteData } from "@tanstack/react-query"
 import { toast } from "sonner"
 import type { Comment, CommentsPage } from "@/api/comments/comments"
-import type { CyloDetail, CyloSummary } from "@/api/cylos/cylos"
+import type { CyloDetail, CyloDiskQuota, CyloSummary } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import type { Notification } from "@/api/notifications/notifications"
 import { WS_EVENTS, WS_SERVER_EVENTS } from "@/constants/events"
@@ -1237,9 +1237,19 @@ export function useWsQueryInvalidation(wsContext?: {
 
         case WS_SERVER_EVENTS.QUOTA_UPDATE:
           if (typeof data.cylo_id === "number") {
-            queryClient.setQueryData(queryKeys.cylos.quota(data.cylo_id), {
-              used_gb: data.used_gb as number
-            })
+            // The backup fields come only with a fresh host measurement;
+            // without them the dashboard shows total use only.
+            const gb = (value: unknown) =>
+              typeof value === "number" ? value : undefined
+            queryClient.setQueryData<CyloDiskQuota>(
+              queryKeys.cylos.quota(data.cylo_id),
+              {
+                used_gb: data.used_gb as number,
+                backup_used_gb: gb(data.backup_used_gb),
+                apps_files_used_gb: gb(data.apps_files_used_gb),
+                backup_temporary_gb: gb(data.backup_temporary_gb)
+              }
+            )
           }
           break
       }
