@@ -19,6 +19,7 @@ import {
   useCyloStats,
   useRestartCylo
 } from "@/api/cylos/hooks/use-cylos"
+import { BACKUP_STORAGE_COLOR } from "@/components/dashboard/backup-storage-meter"
 import { DashboardAreaChart } from "@/components/dashboard/charts/area-chart"
 import { ChartWrapper } from "@/components/dashboard/charts/chart-wrapper"
 import type { SeriesStat } from "@/components/dashboard/charts/chart-wrapper"
@@ -47,6 +48,7 @@ import { formatBytes } from "@/lib/utils"
 import { requestRangeUntilFresh } from "@/lib/websocket/range-request"
 import { useAuth } from "@/providers/auth-provider"
 import { useWebSocket } from "@/providers/websocket-provider"
+import { BackupsTab } from "./_components/backups/backups-tab"
 import { CyloAlerts } from "./_components/cylo-alerts"
 import { CyloDevPanel } from "./_components/cylo-dev-panel"
 import { CyloStats } from "./_components/cylo-stats"
@@ -82,7 +84,7 @@ function DetailSkeleton() {
 
 /** Compute peak / current / avg for a numeric key across a data array. */
 function computeStats(
-  data: Array<Record<string, number | string>>,
+  data: Array<Record<string, number | string | null>>,
   key: string
 ): { peak: number | null; current: number | null; avg: number | null } {
   const vals = data.map((d) => Number(d[key])).filter((v) => isFinite(v))
@@ -173,6 +175,7 @@ export default function CyloDetailPage({ params }: CyloDetailPageProps) {
   const t = useTranslations("appboxmanager")
   const { isAdmin } = useAuth()
   const dedicatedIpv4Enabled = isNextLaunchWeekEnabled("day_4", isAdmin)
+  const backupsEnabled = isNextLaunchWeekEnabled("appbox_backups", isAdmin)
 
   const [statsRange, setStatsRange] = useState("24h")
   const [activeTab, setActiveTab] = useState("summary")
@@ -239,9 +242,17 @@ export default function CyloDetailPage({ params }: CyloDetailPageProps) {
       (stats?.disk_history ?? []).map((d) => ({
         timestamp: d.timestamp,
         used: d.used,
-        total: d.total
+        total: d.total,
+        legacy_used:
+          backupsEnabled &&
+          d.backup_used !== undefined &&
+          d.apps_files_used !== undefined
+            ? null
+            : d.used,
+        apps_files_used: backupsEnabled ? (d.apps_files_used ?? null) : null,
+        backup_used: backupsEnabled ? (d.backup_used ?? null) : null
       })),
-    [stats]
+    [stats, backupsEnabled]
   )
   const diskioData = useMemo(
     () =>
@@ -484,6 +495,9 @@ export default function CyloDetailPage({ params }: CyloDetailPageProps) {
               {t("dedicatedIpv4.title")}
             </TabsTrigger>
           )}
+          {backupsEnabled && (
+            <TabsTrigger value="backups">{t("backups.title")}</TabsTrigger>
+          )}
         </TabsList>
 
         {/* ── Summary tab ──────────────────────────────────────────────── */}
@@ -510,7 +524,35 @@ export default function CyloDetailPage({ params }: CyloDetailPageProps) {
               <DashboardAreaChart
                 data={diskData}
                 xKey="timestamp"
-                yKeys={[{ key: "used", color: "#49CCF9", label: "Used" }]}
+                yKeys={
+                  backupsEnabled
+                    ? [
+                        {
+                          key: "legacy_used",
+                          color: "#49CCF9",
+                          label: t("backups.storage.totalUsed")
+                        },
+                        {
+                          key: "apps_files_used",
+                          color: "#49CCF9",
+                          label: t("backups.storage.appsAndFiles"),
+                          stackId: "storage"
+                        },
+                        {
+                          key: "backup_used",
+                          color: BACKUP_STORAGE_COLOR,
+                          label: t("backups.storage.backups"),
+                          stackId: "storage"
+                        }
+                      ]
+                    : [
+                        {
+                          key: "used",
+                          color: "#49CCF9",
+                          label: "Used"
+                        }
+                      ]
+                }
                 height={210}
                 xAxisFormatter={xAxisFormatter}
                 yAxisFormatter={formatBytesAxis}
@@ -600,6 +642,12 @@ export default function CyloDetailPage({ params }: CyloDetailPageProps) {
               <DedicatedIpv4BuyButton />
             </div>
             <DedicatedIpv4Panel cyloId={cyloId} />
+          </TabsContent>
+        )}
+
+        {backupsEnabled && (
+          <TabsContent value="backups" className="mt-6 min-w-0">
+            <BackupsTab cyloId={cyloId} />
           </TabsContent>
         )}
       </Tabs>
