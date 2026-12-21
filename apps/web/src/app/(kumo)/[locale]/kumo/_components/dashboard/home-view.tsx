@@ -29,10 +29,9 @@ import { useCyloBandwidth, useCyloDiskQuota } from "@/api/cylos/hooks/use-cylos"
 import type { Notification } from "@/api/notifications/notifications"
 import { getNotificationSubtext } from "@/components/dashboard/notification-helpers"
 import { Link } from "@/i18n/routing"
-import { backupStorageBreakdown } from "@/lib/backup-storage"
 import { formatStorageGB } from "@/lib/utils/format"
 import { AppboxCard } from "../appbox/appbox-card"
-import { useBackupsEnabled } from "../backups/use-backups-enabled"
+import { useBackupStorageParts } from "../backups/use-backups-enabled"
 import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { useQuickSearch } from "../quick-search"
@@ -406,7 +405,7 @@ function LiveAppboxCard({
 }) {
   const { data: quota } = useCyloDiskQuota(cylo.id)
   const { data: bandwidth } = useCyloBandwidth(cylo.id)
-  const backupsEnabled = useBackupsEnabled()
+  const storagePartsOf = useBackupStorageParts()
 
   return (
     <AppboxCard
@@ -415,7 +414,7 @@ function LiveAppboxCard({
       from="home"
       usage={{
         storageUsedGb: quota?.used_gb,
-        storageParts: backupsEnabled ? backupStorageBreakdown(quota) : null,
+        storageParts: storagePartsOf(quota),
         uploadBytes: bandwidth?.upload_bytes,
         downloadBytes: bandwidth?.download_bytes
       }}

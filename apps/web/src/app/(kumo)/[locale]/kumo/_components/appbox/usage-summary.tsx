@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { cn } from "@cloudflare/kumo"
 import { ArrowDownIcon, ArrowUpIcon } from "@phosphor-icons/react"
-import type { backupStorageBreakdown } from "@/lib/backup-storage"
+import type { BackupStorageParts } from "@/lib/backup-storage"
 import { formatBytes, formatStorageGB } from "@/lib/utils"
 import { percentOf, usageTone } from "../shared"
 import { STATS_COLORS } from "../ui/stats-chart"
@@ -22,16 +22,11 @@ const COPY = {
   boostSlots: (count: number) => `${count} slot${count === 1 ? "" : "s"}`
 } as const
 
-/** GB used by apps and files, by backups kept on the Appbox, and by a backup in progress. */
-export type StorageParts = NonNullable<
-  ReturnType<typeof backupStorageBreakdown>
->
-
 /**
  * Colour of the backups share of storage, in the bar and on the disk chart:
  * Kumo's neutral second series.
  */
-export const BACKUP_STORAGE_COLOR = STATS_COLORS.secondary
+export const KUMO_BACKUP_COLOR = STATS_COLORS.secondary
 
 /** What an Appbox, or several added together, are using. */
 export interface UsageFigures {
@@ -40,7 +35,7 @@ export interface UsageFigures {
   /** GB. */
   storageTotal: number
   /** Set when backups are on and the host has measured them. */
-  storageParts?: StorageParts | null
+  storageParts?: BackupStorageParts | null
   /** Bytes sent in the last 30 days. */
   uploadUsed: number
   /** Bytes received in the last 30 days. */
@@ -93,7 +88,7 @@ export function StorageMeter({
   used: number
   /** GB. */
   total: number
-  parts?: StorageParts | null
+  parts?: BackupStorageParts | null
 }) {
   const t = useTranslations("appboxmanager.backups.storage")
   const percent = percentOf(used, total)
@@ -125,7 +120,7 @@ export function StorageMeter({
         className="h-full"
         style={{
           width: `${(parts.backup / scale) * 100}%`,
-          backgroundColor: BACKUP_STORAGE_COLOR
+          backgroundColor: KUMO_BACKUP_COLOR
         }}
       />
     </div>
@@ -137,7 +132,7 @@ export function StorageLegend({
   parts,
   className
 }: {
-  parts: StorageParts
+  parts: BackupStorageParts
   className?: string
 }) {
   const t = useTranslations("appboxmanager.backups.storage")
@@ -155,7 +150,7 @@ export function StorageLegend({
         <span
           aria-hidden="true"
           className="size-1.5 rounded-full"
-          style={{ backgroundColor: BACKUP_STORAGE_COLOR }}
+          style={{ backgroundColor: KUMO_BACKUP_COLOR }}
         />
         {t("backupsValue", { size: formatStorageGB(parts.backup) })}
       </span>

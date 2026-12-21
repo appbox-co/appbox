@@ -5,15 +5,27 @@ import type { CyloDiskQuota } from "@/api/cylos/cylos"
  * them. ws-gateway leaves the fields out when the measurement is stale, so
  * their absence means total usage only.
  */
-export function backupStorageBreakdown(quota?: CyloDiskQuota) {
+export function backupStorageBreakdown(
+  quota?: CyloDiskQuota
+): BackupStorageParts | null {
   if (
     typeof quota?.backup_used_gb !== "number" ||
     typeof quota.apps_files_used_gb !== "number"
   )
     return null
   return {
-    backup: quota.backup_used_gb,
-    normal: quota.apps_files_used_gb,
-    temporary: quota.backup_temporary_gb ?? 0
+    backup: toHundredths(quota.backup_used_gb),
+    normal: toHundredths(quota.apps_files_used_gb),
+    temporary: toHundredths(quota.backup_temporary_gb ?? 0)
   }
 }
+
+/** GB, each to two decimals as the host rounds the total. */
+export interface BackupStorageParts {
+  backup: number
+  normal: number
+  temporary: number
+}
+
+// The host subtracts backups from a rounded total, which leaves float noise.
+const toHundredths = (gb: number) => Math.round(gb * 100) / 100
