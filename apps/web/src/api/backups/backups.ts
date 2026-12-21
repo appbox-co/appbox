@@ -115,7 +115,12 @@ export interface BackupRestore {
   state: RestoreState
   error_code: string | null
   /** While running: the host's last report. */
-  progress: { phase: string; at: string; bytes_total?: number } | null
+  progress: {
+    phase: string
+    at: string
+    bytes_done?: number
+    bytes_total?: number
+  } | null
   /** Once finished: what the host reported. Every field is optional. */
   result: {
     /** Where restored files went, e.g. "storage/Restored/2026-12-20 03.00". */
