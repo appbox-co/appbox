@@ -14,12 +14,13 @@ export function backupStorageBreakdown(
     typeof quota.apps_files_used_gb !== "number"
   )
     return null
-  const parts = {
-    backup: toHundredths(quota.backup_used_gb),
+  const backup = toHundredths(quota.backup_used_gb)
+  if (backup <= 0) return null
+  return {
+    backup,
     normal: toHundredths(quota.apps_files_used_gb),
     temporary: toHundredths(quota.backup_temporary_gb ?? 0)
   }
-  return parts.backup > 0 || parts.temporary > 0 ? parts : null
 }
 
 /** GB, each to two decimals as the host rounds the total. */
