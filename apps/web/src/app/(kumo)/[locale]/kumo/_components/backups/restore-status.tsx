@@ -24,14 +24,9 @@ import { cn, formatBytes } from "@/lib/utils"
 
 export function RestoreStateBadge({ state }: { state: RestoreState }) {
   const t = useTranslations("appboxmanager.backups.restore")
+  // Running states are warnings, as Kumo shows an app that is changing.
   const variant =
-    state === "complete"
-      ? "success"
-      : state === "failed"
-        ? "error"
-        : state === "unknown"
-          ? "warning"
-          : "info"
+    state === "complete" ? "success" : state === "failed" ? "error" : "warning"
   return (
     <Badge variant={variant} appearance="dot">
       {t(`state.${state}`)}

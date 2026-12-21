@@ -60,14 +60,15 @@ function useDateTime() {
 
 function RunStateBadge({ state }: { state: BackupRunState }) {
   const t = useTranslations("appboxmanager.backups")
+  // Running states are warnings, as Kumo shows an app that is changing.
   const variant =
     state === "complete"
       ? "success"
       : state === "failed"
         ? "error"
-        : state === "unknown" || state === "skipped"
-          ? "warning"
-          : "info"
+        : state === "skipped"
+          ? "neutral"
+          : "warning"
   return (
     <Badge variant={variant} appearance="dot">
       {t(`runState.${state}`)}
