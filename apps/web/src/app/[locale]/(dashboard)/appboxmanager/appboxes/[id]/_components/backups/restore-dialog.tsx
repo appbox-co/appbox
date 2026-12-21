@@ -35,8 +35,13 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {
+  appLabel,
+  MAX_RESTORE_PATHS,
+  parseApiDate,
+  restoredFolder
+} from "@/lib/backup-format"
 import { cn } from "@/lib/utils"
-import { appLabel, parseApiDate, restoredFolder } from "./backup-format"
 import { RestoreStatus } from "./restore-status"
 import { SnapshotFilePicker } from "./snapshot-file-picker"
 
@@ -92,9 +97,6 @@ function AppList({
     </section>
   )
 }
-
-/** The API takes at most this many paths in one files restore. */
-const MAX_PATHS = 100
 
 const pointApp = (a: RecoveryPointApp) => ({
   key: String(a.id),
@@ -311,9 +313,9 @@ export function RestoreDialog({
                 )
               })}
             </p>
-            {paths.length > MAX_PATHS && (
+            {paths.length > MAX_RESTORE_PATHS && (
               <p role="alert" className="text-sm text-destructive">
-                {t("tooMany", { max: MAX_PATHS })}
+                {t("tooMany", { max: MAX_RESTORE_PATHS })}
               </p>
             )}
             {startError}
@@ -322,7 +324,9 @@ export function RestoreDialog({
               <Button
                 type="button"
                 disabled={
-                  !paths.length || paths.length > MAX_PATHS || start.isPending
+                  !paths.length ||
+                  paths.length > MAX_RESTORE_PATHS ||
+                  start.isPending
                 }
                 onClick={submit}
               >

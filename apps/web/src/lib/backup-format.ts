@@ -1,4 +1,8 @@
-import type { BackupRunState, RestoreState } from "@/api/backups/backups"
+import type {
+  BackupRunState,
+  RestoreMode,
+  RestoreState
+} from "@/api/backups/backups"
 
 /**
  * PostgreSQL sends timestamps as "2026-12-20 03:00:12.5+00". Make them ISO
@@ -85,4 +89,40 @@ export function isOneOf<T extends string>(
   code: string | null | undefined
 ): code is T {
   return (list as readonly string[]).includes(code ?? "")
+}
+
+/** The steps a restore of each kind goes through, in order. */
+export const RESTORE_STEPS: Record<RestoreMode, RestoreState[]> = {
+  files: ["staging", "complete"],
+  app: ["staging", "ready", "restoring", "checking", "complete"],
+  full: ["staging", "ready", "restoring", "checking", "complete"]
+}
+
+/** The API takes at most this many paths in one files restore. */
+export const MAX_RESTORE_PATHS = 100
+
+/* Paths in a recovery point, as the file listing names them. */
+
+/** The top level: Home and each VM's folder. */
+export const SNAPSHOT_TOP = "/"
+export const SNAPSHOT_HOME = "/home"
+/** VMs' folders are under this, one per app domain. */
+export const SNAPSHOT_VM_APPS = "/private/apps/"
+
+export const joinPath = (dir: string, name: string) =>
+  `${dir.replace(/\/$/, "")}/${name}`
+
+/** `path` is `parent` or inside it. */
+export const isWithin = (path: string, parent: string) =>
+  path === parent || path.startsWith(`${parent}/`)
+
+/** Ticks or unticks `path`. A folder replaces anything ticked inside it. */
+export function toggleSelection(
+  selected: string[],
+  path: string,
+  on: boolean
+): string[] {
+  return on
+    ? [...selected.filter((s) => !isWithin(s, path)), path]
+    : selected.filter((s) => s !== path)
 }
