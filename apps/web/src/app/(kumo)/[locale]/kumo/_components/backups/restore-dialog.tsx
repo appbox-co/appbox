@@ -338,7 +338,7 @@ export function RestoreDialog({
                 <Radio.Group
                   legend={t("appLabel")}
                   appearance="card"
-                  value={appId ?? undefined}
+                  value={appId ?? ""}
                   onValueChange={(value) => setAppId(String(value))}
                 >
                   {stillInstalled.map((app) => (
