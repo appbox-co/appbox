@@ -38,6 +38,8 @@ export interface StatsSeries {
   key: string
   label: string
   color: string
+  /** Draw through points that have no value, for a series measured less often. */
+  connectNulls?: boolean
 }
 
 /** A dashed horizontal marker, drawn only while it is inside the y range. */
@@ -189,6 +191,7 @@ export function StatsChart({
               strokeLinecap: "round",
               strokeLinejoin: "round",
               dot: false,
+              connectNulls: line.connectNulls ?? false,
               activeDot: {
                 r: 4,
                 fill: line.color,

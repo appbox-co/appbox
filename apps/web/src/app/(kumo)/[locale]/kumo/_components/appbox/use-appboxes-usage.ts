@@ -7,10 +7,14 @@ import type {
   CyloSummary
 } from "@/api/cylos/cylos"
 import { queryKeys } from "@/constants/query-keys"
+import type { BackupStorageParts } from "@/lib/backup-storage"
+import { useBackupStorageParts } from "../backups/use-backups-enabled"
 
 /** Live usage that overrides the figures in an Appbox summary once known. */
 export interface ServiceUsage {
   storageUsedGb?: number
+  /** Set when backups are on, measured, and the Appbox keeps some. */
+  storageParts?: BackupStorageParts | null
   uploadBytes?: number
   downloadBytes?: number
 }
@@ -33,6 +37,7 @@ export function useAppboxesUsage(
       enabled: false
     }))
   })
+  const storagePartsOf = useBackupStorageParts()
   const bandwidths = useQueries({
     queries: cylos.map((cylo) => ({
       queryKey: queryKeys.cylos.bandwidth(cylo.id),
@@ -46,6 +51,7 @@ export function useAppboxesUsage(
       cylo.id,
       {
         storageUsedGb: quotas[index]?.data?.used_gb,
+        storageParts: storagePartsOf(quotas[index]?.data),
         uploadBytes: bandwidths[index]?.data?.upload_bytes,
         downloadBytes: bandwidths[index]?.data?.download_bytes
       }

@@ -51,7 +51,7 @@ import {
 } from "./appbox-status"
 import { Sparkline } from "./sparkline"
 import {
-  Meter,
+  StorageMeter,
   UsageRailSection,
   UsageStrip,
   type UsageFigures
@@ -303,10 +303,11 @@ function AppboxRow({ row }: { row: Row }) {
               {formatStorageGB(cylo.storage_total)}
             </span>
           </div>
-          <Meter
+          <StorageMeter
             label={`${cylo.name}: ${COPY.storage.toLowerCase()}`}
-            percent={row.storagePercent}
-            valueText={`${row.storagePercent}%`}
+            used={row.storageUsed}
+            total={cylo.storage_total}
+            parts={row.usage.storageParts}
           />
         </div>
       </Table.Cell>
