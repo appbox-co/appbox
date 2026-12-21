@@ -34,7 +34,7 @@ export interface UsageFigures {
   storageUsed: number
   /** GB. */
   storageTotal: number
-  /** Set when backups are on and the host has measured them. */
+  /** Set when backups are on, measured, and the Appbox keeps some. */
   storageParts?: BackupStorageParts | null
   /** Bytes sent in the last 30 days. */
   uploadUsed: number
