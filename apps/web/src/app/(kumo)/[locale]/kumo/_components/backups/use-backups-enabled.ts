@@ -13,7 +13,8 @@ export function useBackupsEnabled() {
 
 /**
  * Splits a quota into apps and files and backups, while backups are open to
- * this account. Null when they are not, or the host has not measured them.
+ * this account. Null when they are not, when the host has not measured them,
+ * or when the Appbox keeps no backups.
  */
 export function useBackupStorageParts() {
   const enabled = useBackupsEnabled()

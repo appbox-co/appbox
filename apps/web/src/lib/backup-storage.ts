@@ -3,7 +3,8 @@ import type { CyloDiskQuota } from "@/api/cylos/cylos"
 /**
  * Apps and files, and backups kept on this Appbox, when the host has measured
  * them. ws-gateway leaves the fields out when the measurement is stale, so
- * their absence means total usage only.
+ * their absence means total usage only. An Appbox that keeps no backups shows
+ * total usage only too.
  */
 export function backupStorageBreakdown(
   quota?: CyloDiskQuota
@@ -13,8 +14,10 @@ export function backupStorageBreakdown(
     typeof quota.apps_files_used_gb !== "number"
   )
     return null
+  const backup = toHundredths(quota.backup_used_gb)
+  if (backup <= 0) return null
   return {
-    backup: toHundredths(quota.backup_used_gb),
+    backup,
     normal: toHundredths(quota.apps_files_used_gb),
     temporary: toHundredths(quota.backup_temporary_gb ?? 0)
   }
