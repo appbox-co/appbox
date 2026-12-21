@@ -1,13 +1,14 @@
 import type { ReactNode } from "react"
-import { cn, LayerCard } from "@cloudflare/kumo"
+import { LayerCard } from "@cloudflare/kumo"
 import type { CyloSummary } from "@/api/cylos/cylos"
 import { Link } from "@/i18n/routing"
 import { formatBytes, formatStorageGB } from "@/lib/utils/format"
 import type { CrumbSource } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
-import { percentOf, usageTone } from "../shared"
+import { percentOf } from "../shared"
 import { AppStrip, type StripApp } from "../ui/app-strip"
 import { AppboxStatusBadges } from "./appbox-status"
+import { StorageLegend, StorageMeter } from "./usage-summary"
 import { type ServiceUsage } from "./use-appboxes-usage"
 
 /**
@@ -102,20 +103,19 @@ export function AppboxCard({
               formatStorageGB(cylo.storage_total)
             )}
           >
-            <dd
-              role="meter"
-              aria-label={COPY.storage}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.min(storagePercent, 100)}
-              aria-valuetext={`${storagePercent}%`}
-              className="h-1.5 overflow-hidden rounded-full bg-kumo-fill"
-            >
-              <div
-                className={cn("h-full rounded-full", usageTone(storagePercent))}
-                style={{ width: `${Math.min(storagePercent, 100)}%` }}
+            <dd>
+              <StorageMeter
+                label={COPY.storage}
+                used={storageUsed}
+                total={cylo.storage_total}
+                parts={usage?.storageParts}
               />
             </dd>
+            {usage?.storageParts && (
+              <dd>
+                <StorageLegend parts={usage.storageParts} />
+              </dd>
+            )}
           </Stat>
           <Stat
             label={COPY.appSlots}

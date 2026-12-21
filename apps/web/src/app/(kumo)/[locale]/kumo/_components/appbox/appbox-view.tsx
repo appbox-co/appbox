@@ -13,6 +13,8 @@ import { ArrowClockwiseIcon, HardDrivesIcon } from "@phosphor-icons/react"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { RAIL_FALLBACK, ShellBar, ShellRail } from "../app-shell"
+import { BackupsSection } from "../backups/backups-section"
+import { useBackupsEnabled } from "../backups/use-backups-enabled"
 import { COPY as IPV4_COPY } from "../dedicated-ipv4/copy"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
@@ -76,6 +78,7 @@ export function AppboxView({
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
     cyloState.status === "ready" ? cyloState.data.id : undefined
   )
+  const backupsEnabled = useBackupsEnabled()
 
   if (cyloState.status === "loading") return <ViewSkeleton />
 
@@ -124,6 +127,9 @@ export function AppboxView({
   const tabs = [
     { value: "summary", label: t("cyloDetail.summary") },
     { value: "file-explorer", label: t("cyloDetail.fileExplorer") },
+    ...(backupsEnabled
+      ? [{ value: "backups", label: t("backups.title") }]
+      : []),
     ...(dedicatedIpv4
       ? [{ value: "dedicated-ipv4", label: IPV4_COPY.title }]
       : [])
@@ -244,6 +250,8 @@ export function AppboxView({
       {tab === "file-explorer" && (
         <FileExplorer cyloId={cylo.id} serverName={cylo.server_name} />
       )}
+
+      {tab === "backups" && <BackupsSection cylo={cylo} />}
 
       {tab === "dedicated-ipv4" && (
         <DedicatedIpv4Section scope={{ kind: "appbox", cyloId: cylo.id }} />
