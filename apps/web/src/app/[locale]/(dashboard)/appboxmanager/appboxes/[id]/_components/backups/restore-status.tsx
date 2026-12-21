@@ -4,24 +4,17 @@ import { useFormatter, useTranslations } from "next-intl"
 import { AlertTriangle, Check, CircleX, Loader2 } from "lucide-react"
 import {
   RUNNING_RESTORE_STATES,
-  type BackupRestore,
-  type RestoreState
+  type BackupRestore
 } from "@/api/backups/backups"
 import { Badge } from "@/components/ui/badge"
-import { cn, formatBytes } from "@/lib/utils"
 import {
   isOneOf,
   parseApiDate,
   RESTORE_ERROR_CODES,
+  RESTORE_STEPS,
   restoreStateClass
-} from "./backup-format"
-
-/** The steps a restore of each kind goes through, in order. */
-const STEPS: Record<BackupRestore["mode"], RestoreState[]> = {
-  files: ["staging", "complete"],
-  app: ["staging", "ready", "restoring", "checking", "complete"],
-  full: ["staging", "ready", "restoring", "checking", "complete"]
-}
+} from "@/lib/backup-format"
+import { cn, formatBytes } from "@/lib/utils"
 
 /**
  * Where a restore is and how it ended. Used in the restore dialog after
@@ -30,7 +23,7 @@ const STEPS: Record<BackupRestore["mode"], RestoreState[]> = {
 export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const t = useTranslations("appboxmanager.backups.restore")
   const format = useFormatter()
-  const steps = STEPS[restore.mode]
+  const steps = RESTORE_STEPS[restore.mode]
   const active = RUNNING_RESTORE_STATES.includes(restore.state)
   const reached = steps.indexOf(restore.state)
   // The host reports the size once, when the download starts.
