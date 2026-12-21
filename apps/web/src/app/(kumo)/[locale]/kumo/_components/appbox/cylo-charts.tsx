@@ -16,7 +16,7 @@ import {
   type MetricSeries,
   type MetricState
 } from "../ui/stats-metric"
-import { BACKUP_STORAGE_COLOR } from "./usage-summary"
+import { KUMO_BACKUP_COLOR } from "./usage-summary"
 
 /**
  * Prototype-only copy, in English and sentence case. The series names are
@@ -250,7 +250,9 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
           {
             key: "backup_used",
             label: t("backups.storage.backups"),
-            color: BACKUP_STORAGE_COLOR,
+            color: KUMO_BACKUP_COLOR,
+            // Measured less often than disk use: join the points.
+            connectNulls: true,
             current: backupStats.current,
             peak: backupStats.peak
           }
