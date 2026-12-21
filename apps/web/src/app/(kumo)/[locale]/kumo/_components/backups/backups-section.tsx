@@ -522,6 +522,8 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
 
       <RecoveryPoints
         points={points}
+        // A whole-Appbox restore lists the apps installed since the backup,
+        // which it stops too, so it waits for the app list.
         canRestore={!!installedApps}
         onRestore={setRestoreFrom}
       />

@@ -22,7 +22,7 @@ import {
 } from "@/lib/backup-format"
 import { cn, formatBytes } from "@/lib/utils"
 
-export function RestoreStateBadge({ state }: { state: RestoreState }) {
+function RestoreStateBadge({ state }: { state: RestoreState }) {
   const t = useTranslations("appboxmanager.backups.restore")
   // Running states are warnings, as Kumo shows an app that is changing.
   const variant =

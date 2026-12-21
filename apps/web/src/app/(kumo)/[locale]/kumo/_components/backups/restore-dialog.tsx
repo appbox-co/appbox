@@ -226,8 +226,10 @@ export function RestoreDialog({
         ]
 
   return (
+    // One role for every step: Kumo renders a different component per role,
+    // so changing it would remount the dialog.
     <Dialog.Root
-      role={step === "confirm" ? "alertdialog" : "dialog"}
+      role="dialog"
       open
       onOpenChange={(open) => {
         if (!open && !start.isPending) onClose()

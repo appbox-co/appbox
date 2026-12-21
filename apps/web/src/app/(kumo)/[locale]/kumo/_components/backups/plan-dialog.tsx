@@ -84,7 +84,22 @@ export function PlanDialog({
     daily: t("daily"),
     weekly: t("weekly")
   } as const
-  const ready = !!name.trim() && (!!plan || destination !== null)
+  // ActionDialog is not a form, so the fields' own limits are checked here,
+  // as the browser checks them in the current design's form.
+  const keepValid = (["daily", "weekly", "monthly"] as const).every(
+    (period) => {
+      const value = settings[`keep_${period}`]
+      return (
+        Number.isInteger(value) && value >= 0 && value <= KEEP_LIMITS[period]
+      )
+    }
+  )
+  const ready =
+    !!name.trim() &&
+    (!!plan || destination !== null) &&
+    /^\d{2}:\d{2}$/.test(settings.time) &&
+    !!settings.timezone.trim() &&
+    keepValid
 
   return (
     <ActionDialog
