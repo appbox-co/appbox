@@ -64,28 +64,6 @@ when a step was too slow to use. Nothing to file when it simply worked.
 The item is in addition to your report, never instead of it: a verification
 that could not run is still reported as not verified.
 
-### When you find a bug
-
-A bug in code that is already merged or deployed got past every check there
-is. Whatever you were working on, and whether or not you fix it, file how to
-catch that kind of bug before production next time. Do it without asking.
-
-```bash
-# Is the gap already there?
-gh project item-list 8 --owner appbox-co --limit 500 --format json \
-  --jq '.items[] | select(.status != "Done") | .title'
-
-gh project item-create 8 --owner appbox-co \
-  --title "Catch before production: <the gap, in one line>" \
-  --body "<what broke and since which change, why the tests, journeys and review missed it, the check that would have caught it and where it belongs>"
-```
-
-Name a check someone can build: a test for a named function, a step in a
-named journey, an alert on a named signal. If an open item covers the same
-gap, name it in your report instead of filing a second one. A bug that your
-own checks caught before the merge needs no item. Leave out customer names,
-ticket text and secrets; a ticket number is enough.
-
 ## Rules
 
 - Never test against production. Never sign in with a real customer account.
