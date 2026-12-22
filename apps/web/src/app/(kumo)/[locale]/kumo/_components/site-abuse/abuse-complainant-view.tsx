@@ -18,7 +18,11 @@ import {
   type AbuseReportDetail
 } from "@/api/account/account"
 import { AbuseTimeline } from "../account/abuse-report-view"
-import { AbuseGroupBadge, AbuseStatusBadge } from "../account/abuse-status"
+import {
+  abuseGroup,
+  AbuseGroupBadge,
+  AbuseStatusBadge
+} from "../account/abuse-status"
 import { Comments } from "../comments/comments"
 import { kumoRoutes } from "../kumo-routes"
 import { AppRow } from "../site-apps/app-row"
@@ -146,6 +150,9 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
       />
     )
   }
+  // The API takes no messages on a closed report, and shows none either.
+  const group = abuseGroup(report.status, report.statusCode)
+  const closed = group === "resolved" || group === "closed"
 
   return (
     <>
@@ -165,7 +172,15 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
                 />
               )}
             </div>
-            <p className="ks-tagline">{t("intro")}</p>
+            <p className="ks-tagline">
+              {closed
+                ? t.rich("introClosed", {
+                    email: (address) => (
+                      <Link href={`mailto:${address}`}>{address}</Link>
+                    )
+                  })
+                : t("intro")}
+            </p>
             <Link
               href={kumoRoutes.policy("content-abuse-policy")}
               className="w-fit"
@@ -195,16 +210,18 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
               {report.description || tAccount("abuse.noDescription")}
             </p>
           </AppRow>
-          <section className="ks-app-row">
-            <Comments
-              commentType="abuseReportComplainant"
-              relId={report.id}
-              enableVoting={false}
-              enableReplies={false}
-              title={t("messages")}
-              authToken={token}
-            />
-          </section>
+          {!closed && (
+            <section className="ks-app-row">
+              <Comments
+                commentType="abuseReportComplainant"
+                relId={report.id}
+                enableVoting={false}
+                enableReplies={false}
+                title={t("messages")}
+                authToken={token}
+              />
+            </section>
+          )}
         </div>
         <aside className="ks-app-aside">
           <div className="ks-app-stick">
