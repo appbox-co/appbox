@@ -777,16 +777,19 @@ export function useWsQueryInvalidation(wsContext?: {
             queryClient.setQueriesData<CyloSummary[]>(
               { queryKey: queryKeys.cylos.all },
               (prev) =>
-                prev?.map((cylo) =>
-                  cylo.id === cyloId
-                    ? {
-                        ...cylo,
-                        status: "migrating",
-                        is_migrating: true,
-                        is_copying_live: isCopyingLive
-                      }
-                    : cylo
-                )
+                // The key also matches the details of one Appbox.
+                Array.isArray(prev)
+                  ? prev.map((cylo) =>
+                      cylo.id === cyloId
+                        ? {
+                            ...cylo,
+                            status: "migrating",
+                            is_migrating: true,
+                            is_copying_live: isCopyingLive
+                          }
+                        : cylo
+                    )
+                  : prev
             )
             if (isCopyingLive) {
               // The apps are up. Any that were marked as migrating before the
