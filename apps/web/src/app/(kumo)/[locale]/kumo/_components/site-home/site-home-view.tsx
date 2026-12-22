@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import { useTranslations } from "next-intl"
-import { Badge, LinkButton } from "@cloudflare/kumo"
+import { Badge, Link as KumoLink, LinkButton } from "@cloudflare/kumo"
 import {
   AppWindowIcon,
   ArrowRightIcon,
@@ -10,7 +10,8 @@ import {
   HardDrivesIcon,
   LightningIcon,
   RocketIcon,
-  TerminalWindowIcon
+  TerminalWindowIcon,
+  type Icon
 } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
 import { Link } from "@/i18n/routing"
@@ -27,7 +28,6 @@ import type {
 import { HeroScene } from "./hero-scene"
 import { InstallScene } from "./install-scene"
 import { AppsWall, InstallCounter } from "./live-parts"
-import { Fact, FeatureRow, Heading } from "./parts"
 import { Plans } from "./plans"
 import { ServersScene } from "./servers-scene"
 import { AssistantScene, ConnectScene, HardwareScene } from "./small-scenes"
@@ -47,6 +47,86 @@ export interface SiteHomeViewProps {
 
 /** The second line of a two-tone heading, in the quieter text colour. */
 const quiet = (chunks: ReactNode) => <span>{chunks}</span>
+
+/** Two-tone heading: one message, its second line marked with `quiet`. */
+function Heading({
+  children,
+  as: Tag = "h2"
+}: {
+  children: ReactNode
+  as?: "h1" | "h2"
+}) {
+  return <Tag className={Tag === "h1" ? "ks-h1" : "ks-h2"}>{children}</Tag>
+}
+
+function FeatureIcon({ icon: IconComponent }: { icon: Icon }) {
+  return (
+    <IconComponent size={22} className="text-kumo-brand" aria-hidden="true" />
+  )
+}
+
+function Fact({
+  icon,
+  title,
+  children
+}: {
+  icon: Icon
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <div className="ks-fact">
+      <FeatureIcon icon={icon} />
+      <h3>{title}</h3>
+      <p className="text-kumo-subtle">{children}</p>
+    </div>
+  )
+}
+
+function FeatureRow({
+  id,
+  icon,
+  heading,
+  text,
+  more,
+  points,
+  flip = false,
+  scene
+}: {
+  id?: string
+  icon: Icon
+  heading: ReactNode
+  text: string
+  more: { label: string; href: string }
+  points?: { title: string; text: string }[]
+  flip?: boolean
+  scene: ReactNode
+}) {
+  return (
+    <section id={id} className={`ks-cell ks-row${flip ? " ks-flip" : ""}`}>
+      <div className="ks-copy">
+        <FeatureIcon icon={icon} />
+        <Heading>{heading}</Heading>
+        <p className="ks-p text-kumo-subtle">{text}</p>
+        {points && (
+          <dl className="ks-points">
+            {points.map((point) => (
+              <div key={point.title}>
+                <dt className="font-medium">{point.title}</dt>
+                <dd className="mt-0.5 text-kumo-subtle">{point.text}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <KumoLink href={more.href} className="mt-1">
+          {more.label}
+          <ArrowRightIcon size={14} aria-hidden="true" />
+        </KumoLink>
+      </div>
+      <div className="ks-art">{scene}</div>
+    </section>
+  )
+}
 
 function Tile({
   title,

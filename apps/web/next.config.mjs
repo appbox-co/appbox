@@ -47,17 +47,6 @@ const nextConfig = {
         source: "/:locale([a-z]{2})/kumo/:path*",
         destination: "/:locale/:path*",
         permanent: false
-      },
-      // The App Store searches on its own page. The parameters are kept.
-      {
-        source: "/appstore/search",
-        destination: "/appstore",
-        permanent: false
-      },
-      {
-        source: "/:locale([a-z]{2})/appstore/search",
-        destination: "/:locale/appstore",
-        permanent: false
       }
     ]
   },

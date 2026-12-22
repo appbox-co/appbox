@@ -1009,7 +1009,6 @@ export default function InstalledAppDetailPage({
                 cyloId={app.cylo_id}
                 appState={app.state}
                 appEnabled={app.enabled}
-                isVmApp={isVmApp}
               />
             )}
 
