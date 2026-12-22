@@ -1836,7 +1836,7 @@
         "overlapping_operation": "Skipped because another backup or restore was running.",
         "dispatch_uncertain": "We couldn't confirm the backup started. Our team will check it before it runs again.",
         "destination_full": "The destination Appbox was low on disk space, so its apps were stopped and it couldn't take this backup. Free up some space there, then run the backup again. You can restore from it once its apps are running.",
-        "destination_space_limit": "We stopped this backup because the destination Appbox was running out of disk space. Your earlier backups there are safe. Free up some space on it, then run the backup again.",
+        "destination_space_limit": "We stopped this backup because the destination Appbox was running out of disk space. Your earlier backups there are safe. It needs room for the whole backup plus 8 GB. Free up some space on it, then run the backup again.",
         "other": "Error code {code}."
       }
     }
