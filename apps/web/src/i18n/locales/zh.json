@@ -1826,6 +1826,7 @@
       "runErrors": {
         "overlapping_operation": "已跳过，因为当时有另一个备份或恢复正在运行。",
         "dispatch_uncertain": "我们无法确认备份是否已开始。在它再次运行之前，我们的团队会进行检查。",
+        "destination_full": "目的地 Appbox 的磁盘空间不足，因此它的应用已被停止，它也无法接收此备份。请在该 Appbox 上释放一些空间，然后重新运行备份。该 Appbox 上的应用运行后，你就可以从那里恢复。",
         "other": "错误代码 {code}。"
       }
     }
