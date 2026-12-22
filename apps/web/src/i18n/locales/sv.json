@@ -1505,6 +1505,8 @@
       "copy": "Kopiera",
       "customTablesRevealFailed": "Det gick inte att visa värdet.",
       "vmControlPending": "En begäran om att starta, stoppa eller starta om VM:en väntar fortfarande. Vänta tills den är klar innan du ändrar strömläge eller resurser.",
+      "customTablesDuplicateValue": "Det finns redan en rad med det värdet. Välj ett annat värde.",
+      "customTablesMutationQueued": "Ändringen har lagts i kö.",
       "customTablesMutationRowFallback": "Rad #{id}",
       "customTablesFailedHistory": "Tidigare misslyckade ändringar ({count})",
       "customTablesFailedHistoryDescription": "Det här är tidigare försök, inte radernas aktuella status.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Visa lösenord",
       "hidePassword": "Dölj lösenord",
       "copied": "Kopierat",
-      "loading": "Läser in"
+      "loading": "Läser in",
+      "generatePassword": "Generera lösenord"
     },
     "shell": {
       "quickSearch": "Snabbsök",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Det gick inte att låsa upp.",
       "runQuestion": "Vill du verkligen köra {label}?",
       "popupsBlocked": "Tillåt popupfönster för Appbox.",
-      "generatePassword": "Generera lösenord",
       "columns": "Kolumner",
       "hideSecret": "Dölj {title}",
       "revealSecret": "Visa {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Ta bort kommentaren?",
       "loadFailed": "Det gick inte att läsa in kommentarerna. Försök igen.",
       "empty": "Inga kommentarer än."
+    },
+    "install": {
+      "invalidConfiguration": "Ogiltig konfiguration av installationsfält.",
+      "errorTitle": "{title} (fel {status})",
+      "noBoostSlots": "Det finns inga lediga boostplatser för den här Appboxen.",
+      "boostUnavailable": "Boost är inte tillgängligt för den här Appboxen just nu.",
+      "openUrl": "Öppna URL",
+      "dns": {
+        "help": "Behöver du hjälp att lägga till posten?",
+        "provider": "Välj din DNS-leverantör...",
+        "type": "Typ",
+        "host": "Värd / namn",
+        "value": "Värde (IP)",
+        "copyHost": "Kopiera värdnamn",
+        "loadIp": "Klicka på \"{button}\" för att hämta IP-adressen",
+        "open": "Öppna {name}",
+        "otherProvider": "Annan leverantör",
+        "steps": {
+          "cloudflare": "Logga in på dash.cloudflare.com och välj din domän.\nGå till DNS -> Records -> Add record.\nStäll in Type på A, Name på \"{host}\" och IPv4 address på {ip}.\nStäll in Proxy status på \"DNS only\" (grått moln).\nKlicka på Save.",
+          "namecheap": "Logga in på namecheap.com -> Domain List -> Manage vid din domän.\nKlicka på fliken Advanced DNS.\nKlicka på Add New Record under Host Records.\nStäll in Type på A Record, Host på \"{host}\", Value på {ip} och TTL på Automatic.\nKlicka på den gröna bocken för att spara.",
+          "godaddy": "Logga in på godaddy.com -> My Products -> DNS bredvid din domän.\nKlicka på Add under DNS Records.\nStäll in Type på A, Name på \"{host}\", Value på {ip} och TTL på 1 hour.\nKlicka på Save.",
+          "squarespace": "Logga in på account.squarespace.com -> Domains -> din domän.\nKlicka på DNS Settings -> Custom Records -> Add Record.\nStäll in Type på A, Host på \"{host}\" och Data på {ip}.\nKlicka på Save.",
+          "route53": "Öppna Route 53-konsolen -> Hosted zones -> din domän.\nKlicka på Create record.\nStäll in Record name på \"{host}\", Type på A, Value på {ip} och TTL på 300.\nKlicka på Create records.",
+          "digitalocean": "Logga in på DigitalOcean -> Networking -> Domains -> din domän.\nVälj A i listan över posttyper.\nStäll in Hostname på \"{host}\", Will Direct To på {ip} och TTL på 3600.\nKlicka på Create Record.",
+          "other": "Logga in i din DNS-leverantörs kontrollpanel.\nLeta upp avsnittet för DNS-hantering för din domän.\nSkapa en ny A-post med Host/Name \"{host}\" som pekar mot {ip}.\nStäll in TTL på 300 eller Automatic om det finns.\nSpara och klicka sedan på \"{button}\" nedan."
+        }
+      }
     }
   }
 }

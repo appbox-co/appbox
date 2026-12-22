@@ -40,7 +40,6 @@ export function ActionFormField({
   error?: string
   onChange: (next: Parameters<typeof toFieldValue>[0]) => void
 }) {
-  const tk = useTranslations("kumo.installed")
   const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
@@ -138,7 +137,7 @@ export function ActionFormField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? tk("generatePassword")}
+              {tCommon("generatePassword")}
             </Button>
           ) : null}
         </div>

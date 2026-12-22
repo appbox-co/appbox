@@ -2142,7 +2142,8 @@
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "copied": "Copied",
-      "loading": "Loading"
+      "loading": "Loading",
+      "generatePassword": "Generate password"
     },
     "shell": {
       "quickSearch": "Quick search",
@@ -2746,7 +2747,6 @@
       "unfreezeFailed": "Failed to unfreeze.",
       "runQuestion": "Are you sure you want to run {label}?",
       "popupsBlocked": "Allow pop-ups for Appbox.",
-      "generatePassword": "Generate password",
       "columns": "Columns",
       "hideSecret": "Hide {title}",
       "revealSecret": "Reveal {title}",
@@ -3111,6 +3111,33 @@
       "deleteTitle": "Delete comment?",
       "loadFailed": "Failed to load comments. Please try again.",
       "empty": "No comments yet."
+    },
+    "install": {
+      "invalidConfiguration": "Invalid installation field configuration.",
+      "errorTitle": "{title} (Error {status})",
+      "noBoostSlots": "No boost slots are available for this Appbox.",
+      "boostUnavailable": "Boost is currently unavailable for this Appbox.",
+      "openUrl": "Open URL",
+      "dns": {
+        "help": "Need help adding this record?",
+        "provider": "Select your DNS provider...",
+        "type": "Type",
+        "host": "Host / Name",
+        "value": "Value (IP)",
+        "copyHost": "Copy host name",
+        "loadIp": "Click \"{button}\" to load the IP",
+        "open": "Open {name}",
+        "otherProvider": "Other provider",
+        "steps": {
+          "cloudflare": "Log in to dash.cloudflare.com and select your domain.\nGo to DNS -> Records -> Add record.\nSet Type to A, Name to \"{host}\", IPv4 address to {ip}.\nSet Proxy status to \"DNS only\" (grey cloud).\nClick Save.",
+          "namecheap": "Log in to namecheap.com -> Domain List -> Manage your domain.\nClick the Advanced DNS tab.\nUnder Host Records click Add New Record.\nSet Type to A Record, Host to \"{host}\", Value to {ip}, TTL to Automatic.\nClick the green checkmark to save.",
+          "godaddy": "Log in to godaddy.com -> My Products -> DNS next to your domain.\nUnder DNS Records click Add.\nSet Type to A, Name to \"{host}\", Value to {ip}, TTL to 1 hour.\nClick Save.",
+          "squarespace": "Log in to account.squarespace.com -> Domains -> your domain.\nClick DNS Settings -> Custom Records -> Add Record.\nSet Type to A, Host to \"{host}\", Data to {ip}.\nClick Save.",
+          "route53": "Open the Route 53 console -> Hosted zones -> your domain.\nClick Create record.\nSet Record name to \"{host}\", Type to A, Value to {ip}, TTL to 300.\nClick Create records.",
+          "digitalocean": "Log in to DigitalOcean -> Networking -> Domains -> your domain.\nSelect A from the record type dropdown.\nSet Hostname to \"{host}\", Will Direct To to {ip}, TTL to 3600.\nClick Create Record.",
+          "other": "Log in to your DNS provider's control panel.\nFind the DNS management section for your domain.\nCreate a new A record with Host/Name \"{host}\" pointing to {ip}.\nSet TTL to 300 or Automatic if available.\nSave, then click \"{button}\" below."
+        }
+      }
     }
   }
 }

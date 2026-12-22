@@ -1505,6 +1505,8 @@
       "copy": "Copiază",
       "customTablesRevealFailed": "Valoarea nu a putut fi afișată.",
       "vmControlPending": "O cerere de pornire, oprire sau repornire a VM-ului este încă în așteptare. Așteaptă finalizarea ei înainte de a modifica alimentarea sau resursele.",
+      "customTablesDuplicateValue": "Există deja un rând cu această valoare. Alege o altă valoare.",
+      "customTablesMutationQueued": "Modificarea a fost pusă în coadă.",
       "customTablesMutationRowFallback": "Rândul #{id}",
       "customTablesFailedHistory": "Modificări anterioare nereușite ({count})",
       "customTablesFailedHistoryDescription": "Acestea sunt încercări anterioare, nu starea actuală a rândurilor.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Arată parola",
       "hidePassword": "Ascunde parola",
       "copied": "Copiat",
-      "loading": "Se încarcă"
+      "loading": "Se încarcă",
+      "generatePassword": "Generează parolă"
     },
     "shell": {
       "quickSearch": "Căutare rapidă",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Dezghețarea nu a reușit.",
       "runQuestion": "Sigur vrei să rulezi {label}?",
       "popupsBlocked": "Permite ferestrele pop-up pentru Appbox.",
-      "generatePassword": "Generează parolă",
       "columns": "Coloane",
       "hideSecret": "Ascunde {title}",
       "revealSecret": "Arată {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Ștergi comentariul?",
       "loadFailed": "Comentariile nu au putut fi încărcate. Încearcă din nou.",
       "empty": "Încă nu există comentarii."
+    },
+    "install": {
+      "invalidConfiguration": "Configurație nevalidă pentru un câmp de instalare.",
+      "errorTitle": "{title} (Eroare {status})",
+      "noBoostSlots": "Nu există sloturi de boost disponibile pentru acest Appbox.",
+      "boostUnavailable": "Boost nu este disponibil momentan pentru acest Appbox.",
+      "openUrl": "Deschide URL-ul",
+      "dns": {
+        "help": "Ai nevoie de ajutor pentru a adăuga această înregistrare?",
+        "provider": "Selectează furnizorul tău DNS...",
+        "type": "Tip",
+        "host": "Gazdă / Nume",
+        "value": "Valoare (IP)",
+        "copyHost": "Copiază numele gazdei",
+        "loadIp": "Dă clic pe \"{button}\" pentru a încărca IP-ul",
+        "open": "Deschide {name}",
+        "otherProvider": "Alt furnizor",
+        "steps": {
+          "cloudflare": "Autentifică-te pe dash.cloudflare.com și selectează domeniul tău.\nMergi la DNS -> Records -> Add record.\nSetează Type la A, Name la \"{host}\" și IPv4 address la {ip}.\nSetează Proxy status la \"DNS only\" (nor gri).\nDă clic pe Save.",
+          "namecheap": "Autentifică-te pe namecheap.com -> Domain List -> Manage la domeniul tău.\nDă clic pe fila Advanced DNS.\nLa Host Records, dă clic pe Add New Record.\nSetează Type la A Record, Host la \"{host}\", Value la {ip} și TTL la Automatic.\nDă clic pe bifa verde pentru a salva.",
+          "godaddy": "Autentifică-te pe godaddy.com -> My Products -> DNS de lângă domeniul tău.\nLa DNS Records, dă clic pe Add.\nSetează Type la A, Name la \"{host}\", Value la {ip} și TTL la 1 hour.\nDă clic pe Save.",
+          "squarespace": "Autentifică-te pe account.squarespace.com -> Domains -> domeniul tău.\nDă clic pe DNS Settings -> Custom Records -> Add Record.\nSetează Type la A, Host la \"{host}\" și Data la {ip}.\nDă clic pe Save.",
+          "route53": "Deschide consola Route 53 -> Hosted zones -> domeniul tău.\nDă clic pe Create record.\nSetează Record name la \"{host}\", Type la A, Value la {ip} și TTL la 300.\nDă clic pe Create records.",
+          "digitalocean": "Autentifică-te în DigitalOcean -> Networking -> Domains -> domeniul tău.\nSelectează A din lista de tipuri de înregistrare.\nSetează Hostname la \"{host}\", Will Direct To la {ip} și TTL la 3600.\nDă clic pe Create Record.",
+          "other": "Autentifică-te în panoul de control al furnizorului tău DNS.\nGăsește secțiunea de administrare DNS pentru domeniul tău.\nCreează o nouă înregistrare A cu Host/Name \"{host}\" care indică spre {ip}.\nSetează TTL la 300 sau Automatic, dacă este disponibil.\nSalvează, apoi dă clic pe \"{button}\" mai jos."
+        }
+      }
     }
   }
 }

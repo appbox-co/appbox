@@ -1505,6 +1505,8 @@
       "copy": "Kopiraj",
       "customTablesRevealFailed": "Prikaz vrijednosti nije uspio.",
       "vmControlPending": "Zahtjev za pokretanje, zaustavljanje ili ponovno pokretanje VM-a još je na čekanju. Pričekajte da se dovrši prije promjene napajanja ili resursa.",
+      "customTablesDuplicateValue": "Redak s tom vrijednošću već postoji. Odaberite drugu vrijednost.",
+      "customTablesMutationQueued": "Promjena je stavljena u red čekanja.",
       "customTablesMutationRowFallback": "Redak br. {id}",
       "customTablesFailedHistory": "Prethodne neuspjele promjene ({count})",
       "customTablesFailedHistoryDescription": "Ovo su raniji pokušaji, a ne trenutačno stanje redaka.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Prikaži lozinku",
       "hidePassword": "Sakrij lozinku",
       "copied": "Kopirano",
-      "loading": "Učitavanje"
+      "loading": "Učitavanje",
+      "generatePassword": "Generiraj lozinku"
     },
     "shell": {
       "quickSearch": "Brzo pretraživanje",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Odmrzavanje nije uspjelo.",
       "runQuestion": "Jeste li sigurni da želite pokrenuti radnju {label}?",
       "popupsBlocked": "Dopustite skočne prozore za Appbox.",
-      "generatePassword": "Generiraj lozinku",
       "columns": "Stupci",
       "hideSecret": "Sakrij: {title}",
       "revealSecret": "Otkrij: {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Izbrisati komentar?",
       "loadFailed": "Učitavanje komentara nije uspjelo. Pokušajte ponovno.",
       "empty": "Još nema komentara."
+    },
+    "install": {
+      "invalidConfiguration": "Neispravna konfiguracija polja za instalaciju.",
+      "errorTitle": "{title} (pogreška {status})",
+      "noBoostSlots": "Za ovaj Appbox nema dostupnih boost slotova.",
+      "boostUnavailable": "Boost trenutačno nije dostupan za ovaj Appbox.",
+      "openUrl": "Otvori URL",
+      "dns": {
+        "help": "Trebate li pomoć pri dodavanju ovog zapisa?",
+        "provider": "Odaberite svog DNS pružatelja...",
+        "type": "Vrsta",
+        "host": "Host / naziv",
+        "value": "Vrijednost (IP)",
+        "copyHost": "Kopiraj naziv hosta",
+        "loadIp": "Kliknite „{button}” za učitavanje IP adrese",
+        "open": "Otvori {name}",
+        "otherProvider": "Drugi pružatelj",
+        "steps": {
+          "cloudflare": "Prijavite se na dash.cloudflare.com i odaberite svoju domenu.\nIdite na DNS -> Records -> Add record.\nPostavite Type na A, Name na \"{host}\", IPv4 address na {ip}.\nPostavite Proxy status na \"DNS only\" (sivi oblak).\nKliknite Save.",
+          "namecheap": "Prijavite se na namecheap.com -> Domain List -> Manage pokraj svoje domene.\nKliknite karticu Advanced DNS.\nPod Host Records kliknite Add New Record.\nPostavite Type na A Record, Host na \"{host}\", Value na {ip}, TTL na Automatic.\nKliknite zelenu kvačicu za spremanje.",
+          "godaddy": "Prijavite se na godaddy.com -> My Products -> DNS pokraj svoje domene.\nPod DNS Records kliknite Add.\nPostavite Type na A, Name na \"{host}\", Value na {ip}, TTL na 1 hour.\nKliknite Save.",
+          "squarespace": "Prijavite se na account.squarespace.com -> Domains -> vaša domena.\nKliknite DNS Settings -> Custom Records -> Add Record.\nPostavite Type na A, Host na \"{host}\", Data na {ip}.\nKliknite Save.",
+          "route53": "Otvorite Route 53 console -> Hosted zones -> vaša domena.\nKliknite Create record.\nPostavite Record name na \"{host}\", Type na A, Value na {ip}, TTL na 300.\nKliknite Create records.",
+          "digitalocean": "Prijavite se na DigitalOcean -> Networking -> Domains -> vaša domena.\nNa padajućem popisu vrsta zapisa odaberite A.\nPostavite Hostname na \"{host}\", Will Direct To na {ip}, TTL na 3600.\nKliknite Create Record.",
+          "other": "Prijavite se na upravljačku ploču svog DNS pružatelja.\nPronađite odjeljak za upravljanje DNS-om svoje domene.\nIzradite novi A zapis s Host/Name \"{host}\" koji pokazuje na {ip}.\nPostavite TTL na 300 ili na Automatic ako je dostupno.\nSpremite, a zatim kliknite „{button}” u nastavku."
+        }
+      }
     }
   }
 }

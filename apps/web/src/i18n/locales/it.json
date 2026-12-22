@@ -1505,6 +1505,8 @@
       "copy": "Copia",
       "customTablesRevealFailed": "Impossibile mostrare il valore.",
       "vmControlPending": "Una richiesta di avvio, arresto o riavvio della VM è ancora in attesa. Aspetta che termini prima di modificare l'alimentazione o le risorse.",
+      "customTablesDuplicateValue": "Esiste già una riga con questo valore. Scegli un valore diverso.",
+      "customTablesMutationQueued": "La modifica è stata messa in coda.",
       "customTablesMutationRowFallback": "Riga n. {id}",
       "customTablesFailedHistory": "Modifiche precedenti non riuscite ({count})",
       "customTablesFailedHistoryDescription": "Sono tentativi passati, non lo stato attuale delle righe.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Mostra password",
       "hidePassword": "Nascondi password",
       "copied": "Copiato",
-      "loading": "Caricamento"
+      "loading": "Caricamento",
+      "generatePassword": "Genera password"
     },
     "shell": {
       "quickSearch": "Ricerca rapida",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Scongelamento non riuscito.",
       "runQuestion": "Vuoi davvero eseguire {label}?",
       "popupsBlocked": "Consenti i popup per Appbox.",
-      "generatePassword": "Genera password",
       "columns": "Colonne",
       "hideSecret": "Nascondi {title}",
       "revealSecret": "Mostra {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Eliminare il commento?",
       "loadFailed": "Impossibile caricare i commenti. Riprova.",
       "empty": "Ancora nessun commento."
+    },
+    "install": {
+      "invalidConfiguration": "Configurazione dei campi di installazione non valida.",
+      "errorTitle": "{title} (errore {status})",
+      "noBoostSlots": "Non ci sono slot boost disponibili per questa Appbox.",
+      "boostUnavailable": "Il boost non è al momento disponibile per questa Appbox.",
+      "openUrl": "Apri URL",
+      "dns": {
+        "help": "Ti serve aiuto per aggiungere questo record?",
+        "provider": "Seleziona il tuo provider DNS...",
+        "type": "Tipo",
+        "host": "Host / Nome",
+        "value": "Valore (IP)",
+        "copyHost": "Copia nome host",
+        "loadIp": "Clicca su \"{button}\" per caricare l'IP",
+        "open": "Apri {name}",
+        "otherProvider": "Altro provider",
+        "steps": {
+          "cloudflare": "Accedi a dash.cloudflare.com e seleziona il tuo dominio.\nVai su DNS -> Records -> Add record.\nImposta Type su A, Name su \"{host}\", IPv4 address su {ip}.\nImposta Proxy status su \"DNS only\" (nuvola grigia).\nClicca su Save.",
+          "namecheap": "Accedi a namecheap.com -> Domain List -> Manage accanto al tuo dominio.\nClicca sulla scheda Advanced DNS.\nIn Host Records clicca su Add New Record.\nImposta Type su A Record, Host su \"{host}\", Value su {ip}, TTL su Automatic.\nClicca sul segno di spunta verde per salvare.",
+          "godaddy": "Accedi a godaddy.com -> My Products -> DNS accanto al tuo dominio.\nIn DNS Records clicca su Add.\nImposta Type su A, Name su \"{host}\", Value su {ip}, TTL su 1 hour.\nClicca su Save.",
+          "squarespace": "Accedi a account.squarespace.com -> Domains -> il tuo dominio.\nClicca su DNS Settings -> Custom Records -> Add Record.\nImposta Type su A, Host su \"{host}\", Data su {ip}.\nClicca su Save.",
+          "route53": "Apri la Route 53 console -> Hosted zones -> il tuo dominio.\nClicca su Create record.\nImposta Record name su \"{host}\", Type su A, Value su {ip}, TTL su 300.\nClicca su Create records.",
+          "digitalocean": "Accedi a DigitalOcean -> Networking -> Domains -> il tuo dominio.\nSeleziona A dal menu a discesa del tipo di record.\nImposta Hostname su \"{host}\", Will Direct To su {ip}, TTL su 3600.\nClicca su Create Record.",
+          "other": "Accedi al pannello di controllo del tuo provider DNS.\nTrova la sezione di gestione DNS del tuo dominio.\nCrea un nuovo record A con Host/Name \"{host}\" che punti a {ip}.\nImposta TTL su 300 o su Automatic, se disponibile.\nSalva, poi clicca su \"{button}\" qui sotto."
+        }
+      }
     }
   }
 }

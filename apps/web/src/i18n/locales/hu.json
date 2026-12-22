@@ -1505,6 +1505,8 @@
       "copy": "Másolás",
       "customTablesRevealFailed": "Nem sikerült megjeleníteni az értéket.",
       "vmControlPending": "Egy VM-hez tartozó indítási, leállítási vagy újraindítási kérés még függőben van. Várd meg, amíg befejeződik, mielőtt módosítod az energiaállapotot vagy az erőforrásokat.",
+      "customTablesDuplicateValue": "Már van sor ezzel az értékkel. Válassz másik értéket.",
+      "customTablesMutationQueued": "A módosítás bekerült a várólistára.",
       "customTablesMutationRowFallback": "{id}. számú sor",
       "customTablesFailedHistory": "Korábbi sikertelen módosítások ({count})",
       "customTablesFailedHistoryDescription": "Ezek korábbi próbálkozások, nem a sorok jelenlegi állapotát mutatják.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Jelszó megjelenítése",
       "hidePassword": "Jelszó elrejtése",
       "copied": "Másolva",
-      "loading": "Betöltés"
+      "loading": "Betöltés",
+      "generatePassword": "Jelszó generálása"
     },
     "shell": {
       "quickSearch": "Gyorskeresés",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "A fagyasztás feloldása nem sikerült.",
       "runQuestion": "Biztosan futtatod ezt: {label}?",
       "popupsBlocked": "Engedélyezd a felugró ablakokat az Appbox számára.",
-      "generatePassword": "Jelszó generálása",
       "columns": "Oszlopok",
       "hideSecret": "{title} elrejtése",
       "revealSecret": "{title} megjelenítése",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Törlöd a hozzászólást?",
       "loadFailed": "Nem sikerült betölteni a hozzászólásokat. Próbáld újra.",
       "empty": "Még nincs hozzászólás."
+    },
+    "install": {
+      "invalidConfiguration": "Érvénytelen a telepítési mezők konfigurációja.",
+      "errorTitle": "{title} (hiba: {status})",
+      "noBoostSlots": "Ehhez az Appboxhoz nincs elérhető boost slot.",
+      "boostUnavailable": "A boost jelenleg nem érhető el ehhez az Appboxhoz.",
+      "openUrl": "URL megnyitása",
+      "dns": {
+        "help": "Segítségre van szükséged a rekord hozzáadásához?",
+        "provider": "Válaszd ki a DNS-szolgáltatódat...",
+        "type": "Típus",
+        "host": "Host / Név",
+        "value": "Érték (IP)",
+        "copyHost": "Hosztnév másolása",
+        "loadIp": "Az IP betöltéséhez kattints ide: „{button}”",
+        "open": "{name} megnyitása",
+        "otherProvider": "Más szolgáltató",
+        "steps": {
+          "cloudflare": "Jelentkezz be a dash.cloudflare.com oldalon, és válaszd ki a domainedet.\nLépj ide: DNS -> Records -> Add record.\nÁllítsd be: Type: A, Name: \"{host}\", IPv4 address: {ip}.\nA Proxy status legyen \"DNS only\" (szürke felhő).\nKattints a Save gombra.",
+          "namecheap": "Jelentkezz be: namecheap.com -> Domain List -> Manage a domained mellett.\nKattints az Advanced DNS fülre.\nA Host Records alatt kattints az Add New Record gombra.\nÁllítsd be: Type: A Record, Host: \"{host}\", Value: {ip}, TTL: Automatic.\nA mentéshez kattints a zöld pipára.",
+          "godaddy": "Jelentkezz be: godaddy.com -> My Products -> DNS a domained mellett.\nA DNS Records alatt kattints az Add gombra.\nÁllítsd be: Type: A, Name: \"{host}\", Value: {ip}, TTL: 1 hour.\nKattints a Save gombra.",
+          "squarespace": "Jelentkezz be: account.squarespace.com -> Domains -> a domained.\nKattints ide: DNS Settings -> Custom Records -> Add Record.\nÁllítsd be: Type: A, Host: \"{host}\", Data: {ip}.\nKattints a Save gombra.",
+          "route53": "Nyisd meg: Route 53 console -> Hosted zones -> a domained.\nKattints a Create record gombra.\nÁllítsd be: Record name: \"{host}\", Type: A, Value: {ip}, TTL: 300.\nKattints a Create records gombra.",
+          "digitalocean": "Jelentkezz be: DigitalOcean -> Networking -> Domains -> a domained.\nA rekordtípus legördülő listájában válaszd az A lehetőséget.\nÁllítsd be: Hostname: \"{host}\", Will Direct To: {ip}, TTL: 3600.\nKattints a Create Record gombra.",
+          "other": "Jelentkezz be a DNS-szolgáltatód vezérlőpultjára.\nKeresd meg a domained DNS-kezelési részét.\nHozz létre egy új A rekordot, amelynél a Host/Name \"{host}\", és a(z) {ip} címre mutat.\nA TTL legyen 300, vagy ha elérhető, Automatic.\nMentsd el, majd kattints lent erre: „{button}”."
+        }
+      }
     }
   }
 }

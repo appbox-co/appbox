@@ -1505,6 +1505,8 @@
       "copy": "คัดลอก",
       "customTablesRevealFailed": "แสดงค่าไม่สำเร็จ",
       "vmControlPending": "ยังมีคำขอเกี่ยวกับการเปิดปิด VM ที่รอดำเนินการอยู่ โปรดรอให้เสร็จสิ้นก่อนเปลี่ยนสถานะการเปิดปิดหรือทรัพยากร",
+      "customTablesDuplicateValue": "มีแถวที่ใช้ค่านี้อยู่แล้ว โปรดเลือกค่าอื่น",
+      "customTablesMutationQueued": "เพิ่มการเปลี่ยนแปลงเข้าคิวแล้ว",
       "customTablesMutationRowFallback": "แถว #{id}",
       "customTablesFailedHistory": "การเปลี่ยนแปลงที่ไม่สำเร็จก่อนหน้านี้ ({count})",
       "customTablesFailedHistoryDescription": "รายการเหล่านี้คือความพยายามที่ผ่านมา ไม่ใช่สถานะปัจจุบันของแถว",
@@ -1899,7 +1901,8 @@
       "showPassword": "แสดงรหัสผ่าน",
       "hidePassword": "ซ่อนรหัสผ่าน",
       "copied": "คัดลอกแล้ว",
-      "loading": "กำลังโหลด"
+      "loading": "กำลังโหลด",
+      "generatePassword": "สร้างรหัสผ่าน"
     },
     "shell": {
       "quickSearch": "ค้นหาด่วน",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Unfreeze ไม่สำเร็จ",
       "runQuestion": "ต้องการรัน {label} ใช่หรือไม่",
       "popupsBlocked": "โปรดอนุญาตป๊อปอัปสำหรับ Appbox",
-      "generatePassword": "สร้างรหัสผ่าน",
       "columns": "คอลัมน์",
       "hideSecret": "ซ่อน{title}",
       "revealSecret": "แสดง{title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "ลบความคิดเห็น?",
       "loadFailed": "โหลดความคิดเห็นไม่สำเร็จ โปรดลองอีกครั้ง",
       "empty": "ยังไม่มีความคิดเห็น"
+    },
+    "install": {
+      "invalidConfiguration": "การกำหนดค่าช่องสำหรับการติดตั้งไม่ถูกต้อง",
+      "errorTitle": "{title} (ข้อผิดพลาด {status})",
+      "noBoostSlots": "ไม่มี boost slot ว่างสำหรับ Appbox นี้",
+      "boostUnavailable": "ขณะนี้ Appbox นี้ใช้ Boost ไม่ได้",
+      "openUrl": "เปิด URL",
+      "dns": {
+        "help": "ต้องการความช่วยเหลือในการเพิ่ม record นี้หรือไม่?",
+        "provider": "เลือกผู้ให้บริการ DNS ของคุณ...",
+        "type": "ประเภท",
+        "host": "โฮสต์ / ชื่อ",
+        "value": "ค่า (IP)",
+        "copyHost": "คัดลอกชื่อโฮสต์",
+        "loadIp": "คลิก “{button}” เพื่อโหลด IP",
+        "open": "เปิด {name}",
+        "otherProvider": "ผู้ให้บริการอื่น",
+        "steps": {
+          "cloudflare": "เข้าสู่ระบบที่ dash.cloudflare.com แล้วเลือกโดเมนของคุณ\nไปที่ DNS -> Records -> Add record\nตั้ง Type เป็น A, Name เป็น \"{host}\" และ IPv4 address เป็น {ip}\nตั้ง Proxy status เป็น \"DNS only\" (เมฆสีเทา)\nคลิก Save",
+          "namecheap": "เข้าสู่ระบบที่ namecheap.com -> Domain List -> Manage ที่โดเมนของคุณ\nคลิกแท็บ Advanced DNS\nใต้ Host Records ให้คลิก Add New Record\nตั้ง Type เป็น A Record, Host เป็น \"{host}\", Value เป็น {ip} และ TTL เป็น Automatic\nคลิกเครื่องหมายถูกสีเขียวเพื่อบันทึก",
+          "godaddy": "เข้าสู่ระบบที่ godaddy.com -> My Products -> DNS ข้างโดเมนของคุณ\nใต้ DNS Records ให้คลิก Add\nตั้ง Type เป็น A, Name เป็น \"{host}\", Value เป็น {ip} และ TTL เป็น 1 hour\nคลิก Save",
+          "squarespace": "เข้าสู่ระบบที่ account.squarespace.com -> Domains -> โดเมนของคุณ\nคลิก DNS Settings -> Custom Records -> Add Record\nตั้ง Type เป็น A, Host เป็น \"{host}\" และ Data เป็น {ip}\nคลิก Save",
+          "route53": "เปิดคอนโซล Route 53 -> Hosted zones -> โดเมนของคุณ\nคลิก Create record\nตั้ง Record name เป็น \"{host}\", Type เป็น A, Value เป็น {ip} และ TTL เป็น 300\nคลิก Create records",
+          "digitalocean": "เข้าสู่ระบบที่ DigitalOcean -> Networking -> Domains -> โดเมนของคุณ\nเลือก A จากเมนูประเภท record\nตั้ง Hostname เป็น \"{host}\", Will Direct To เป็น {ip} และ TTL เป็น 3600\nคลิก Create Record",
+          "other": "เข้าสู่ระบบแผงควบคุมของผู้ให้บริการ DNS ของคุณ\nหาส่วนจัดการ DNS ของโดเมนของคุณ\nสร้าง A record ใหม่โดยให้ Host/Name เป็น \"{host}\" ชี้ไปที่ {ip}\nตั้ง TTL เป็น 300 หรือ Automatic ถ้ามี\nบันทึก แล้วคลิก “{button}” ด้านล่าง"
+        }
+      }
     }
   }
 }

@@ -1505,6 +1505,8 @@
       "copy": "Kopiëren",
       "customTablesRevealFailed": "Waarde tonen mislukt.",
       "vmControlPending": "Er loopt nog een verzoek om de VM te starten, te stoppen of opnieuw te starten. Wacht tot het is voltooid voordat je de VM-status of resources wijzigt.",
+      "customTablesDuplicateValue": "Er bestaat al een rij met die waarde. Kies een andere waarde.",
+      "customTablesMutationQueued": "De wijziging staat in de wachtrij.",
       "customTablesMutationRowFallback": "Rij #{id}",
       "customTablesFailedHistory": "Eerdere mislukte wijzigingen ({count})",
       "customTablesFailedHistoryDescription": "Dit zijn eerdere pogingen, niet de huidige status van de rijen.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Wachtwoord tonen",
       "hidePassword": "Wachtwoord verbergen",
       "copied": "Gekopieerd",
-      "loading": "Laden"
+      "loading": "Laden",
+      "generatePassword": "Wachtwoord genereren"
     },
     "shell": {
       "quickSearch": "Snel zoeken",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Unfreezen mislukt.",
       "runQuestion": "Weet je zeker dat je {label} wilt uitvoeren?",
       "popupsBlocked": "Sta pop-ups toe voor Appbox.",
-      "generatePassword": "Wachtwoord genereren",
       "columns": "Kolommen",
       "hideSecret": "{title} verbergen",
       "revealSecret": "{title} tonen",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Reactie verwijderen?",
       "loadFailed": "Reacties laden mislukt. Probeer het opnieuw.",
       "empty": "Nog geen reacties."
+    },
+    "install": {
+      "invalidConfiguration": "Ongeldige configuratie van een installatieveld.",
+      "errorTitle": "{title} (Fout {status})",
+      "noBoostSlots": "Er zijn geen boost-slots beschikbaar voor deze Appbox.",
+      "boostUnavailable": "Boost is momenteel niet beschikbaar voor deze Appbox.",
+      "openUrl": "URL openen",
+      "dns": {
+        "help": "Hulp nodig bij het toevoegen van dit record?",
+        "provider": "Selecteer je DNS-provider...",
+        "type": "Type",
+        "host": "Host / naam",
+        "value": "Waarde (IP)",
+        "copyHost": "Hostnaam kopiëren",
+        "loadIp": "Klik op \"{button}\" om het IP-adres te laden",
+        "open": "{name} openen",
+        "otherProvider": "Andere provider",
+        "steps": {
+          "cloudflare": "Log in op dash.cloudflare.com en selecteer je domein.\nGa naar DNS -> Records -> Add record.\nZet Type op A, Name op \"{host}\" en IPv4 address op {ip}.\nZet Proxy status op \"DNS only\" (grijze wolk).\nKlik op Save.",
+          "namecheap": "Log in op namecheap.com -> Domain List -> Manage bij je domein.\nKlik op het tabblad Advanced DNS.\nKlik onder Host Records op Add New Record.\nZet Type op A Record, Host op \"{host}\", Value op {ip} en TTL op Automatic.\nKlik op het groene vinkje om op te slaan.",
+          "godaddy": "Log in op godaddy.com -> My Products -> DNS naast je domein.\nKlik onder DNS Records op Add.\nZet Type op A, Name op \"{host}\", Value op {ip} en TTL op 1 hour.\nKlik op Save.",
+          "squarespace": "Log in op account.squarespace.com -> Domains -> je domein.\nKlik op DNS Settings -> Custom Records -> Add Record.\nZet Type op A, Host op \"{host}\" en Data op {ip}.\nKlik op Save.",
+          "route53": "Open de Route 53-console -> Hosted zones -> je domein.\nKlik op Create record.\nZet Record name op \"{host}\", Type op A, Value op {ip} en TTL op 300.\nKlik op Create records.",
+          "digitalocean": "Log in bij DigitalOcean -> Networking -> Domains -> je domein.\nSelecteer A in de keuzelijst voor het recordtype.\nZet Hostname op \"{host}\", Will Direct To op {ip} en TTL op 3600.\nKlik op Create Record.",
+          "other": "Log in op het configuratiescherm van je DNS-provider.\nZoek het onderdeel voor DNS-beheer van je domein.\nMaak een nieuw A-record met Host/Name \"{host}\" dat naar {ip} wijst.\nZet TTL op 300 of op Automatic als dat kan.\nSla op en klik daarna hieronder op \"{button}\"."
+        }
+      }
     }
   }
 }

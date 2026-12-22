@@ -49,23 +49,23 @@ function shape(message) {
   return [...parts].sort().join(" ")
 }
 
-/** The messages a file names outright, in the namespaces it opens. */
+/**
+ * The messages a file uses: every text in it that names one in a namespace the
+ * file opens, whether it is passed to the translator or kept in a list first.
+ * For a name with a variable part, such as `status.${key}`, that is all of them.
+ */
 function namesIn(source, known) {
-  const names = []
-  const openings =
-    /const (\w+) = (?:await getTranslations|useTranslations)\(\s*(?:\{[^}]*?namespace:\s*)?(?:"([^"]*)")?/g
-  for (const [, translate, namespace] of source.matchAll(openings)) {
-    const calls = new RegExp(
-      `(?<![\\w.])${translate}(?:\\.(?:rich|markup|raw))?\\(\\s*"([^"]+)"`,
-      "g"
-    )
-    for (const [, key] of source.matchAll(calls)) {
-      const name = namespace ? `${namespace}.${key}` : key
-      // A file can open two namespaces under one name.
-      if (known.has(name)) names.push(name)
-    }
-  }
-  return names
+  const namespaces = source.matchAll(
+    /(?:getTranslations|useTranslations)\(\s*(?:\{[^}]*?namespace:\s*)?(?:"([^"]*)")?/g
+  )
+  const texts = [...source.matchAll(/["`]([\w.-]+)(\$\{)?/g)]
+  return [...namespaces].flatMap(([, namespace]) =>
+    texts.flatMap(([, text, variable]) => {
+      const name = namespace ? `${namespace}.${text}` : text
+      if (!variable) return known.has(name) ? [name] : []
+      return [...known.keys()].filter((key) => key.startsWith(name))
+    })
+  )
 }
 
 const english = new Map(flatten(await read("en.json")))

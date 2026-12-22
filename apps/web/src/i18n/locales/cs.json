@@ -1505,6 +1505,8 @@
       "copy": "Kopírovat",
       "customTablesRevealFailed": "Hodnotu se nepodařilo zobrazit.",
       "vmControlPending": "Požadavek na spuštění, zastavení nebo restart VM stále čeká na vyřízení. Než změníte stav napájení nebo prostředky, počkejte na jeho dokončení.",
+      "customTablesDuplicateValue": "Řádek s touto hodnotou už existuje. Zvolte jinou hodnotu.",
+      "customTablesMutationQueued": "Změna byla zařazena do fronty.",
       "customTablesMutationRowFallback": "Řádek č. {id}",
       "customTablesFailedHistory": "Předchozí neúspěšné změny ({count})",
       "customTablesFailedHistoryDescription": "Jde o dřívější pokusy, nikoli o aktuální stav řádků.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Zobrazit heslo",
       "hidePassword": "Skrýt heslo",
       "copied": "Zkopírováno",
-      "loading": "Načítání"
+      "loading": "Načítání",
+      "generatePassword": "Vygenerovat heslo"
     },
     "shell": {
       "quickSearch": "Rychlé hledání",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Rozmrazení se nezdařilo.",
       "runQuestion": "Opravdu chcete spustit {label}?",
       "popupsBlocked": "Povolte vyskakovací okna pro Appbox.",
-      "generatePassword": "Vygenerovat heslo",
       "columns": "Sloupce",
       "hideSecret": "Skrýt {title}",
       "revealSecret": "Zobrazit {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Smazat komentář?",
       "loadFailed": "Komentáře se nepodařilo načíst. Zkuste to znovu.",
       "empty": "Zatím žádné komentáře."
+    },
+    "install": {
+      "invalidConfiguration": "Neplatná konfigurace instalačních polí.",
+      "errorTitle": "{title} (Chyba {status})",
+      "noBoostSlots": "Pro tento Appbox nejsou k dispozici žádné boost sloty.",
+      "boostUnavailable": "Boost pro tento Appbox momentálně není k dispozici.",
+      "openUrl": "Otevřít URL",
+      "dns": {
+        "help": "Potřebujete pomoc s přidáním tohoto záznamu?",
+        "provider": "Vyberte svého poskytovatele DNS...",
+        "type": "Typ",
+        "host": "Hostitel / název",
+        "value": "Hodnota (IP)",
+        "copyHost": "Kopírovat název hostitele",
+        "loadIp": "Kliknutím na „{button}“ načtete IP adresu",
+        "open": "Otevřít {name}",
+        "otherProvider": "Jiný poskytovatel",
+        "steps": {
+          "cloudflare": "Přihlaste se na dash.cloudflare.com a vyberte svou doménu.\nPřejděte na DNS -> Records -> Add record.\nNastavte Type na A, Name na \"{host}\" a IPv4 address na {ip}.\nNastavte Proxy status na \"DNS only\" (šedý mrak).\nKlikněte na Save.",
+          "namecheap": "Přihlaste se na namecheap.com -> Domain List -> Manage u své domény.\nKlikněte na kartu Advanced DNS.\nV části Host Records klikněte na Add New Record.\nNastavte Type na A Record, Host na \"{host}\", Value na {ip} a TTL na Automatic.\nUložte kliknutím na zelenou fajfku.",
+          "godaddy": "Přihlaste se na godaddy.com -> My Products -> DNS u své domény.\nV části DNS Records klikněte na Add.\nNastavte Type na A, Name na \"{host}\", Value na {ip} a TTL na 1 hour.\nKlikněte na Save.",
+          "squarespace": "Přihlaste se na account.squarespace.com -> Domains -> vaše doména.\nKlikněte na DNS Settings -> Custom Records -> Add Record.\nNastavte Type na A, Host na \"{host}\" a Data na {ip}.\nKlikněte na Save.",
+          "route53": "Otevřete konzoli Route 53 -> Hosted zones -> vaše doména.\nKlikněte na Create record.\nNastavte Record name na \"{host}\", Type na A, Value na {ip} a TTL na 300.\nKlikněte na Create records.",
+          "digitalocean": "Přihlaste se do DigitalOcean -> Networking -> Domains -> vaše doména.\nV rozevírací nabídce typu záznamu vyberte A.\nNastavte Hostname na \"{host}\", Will Direct To na {ip} a TTL na 3600.\nKlikněte na Create Record.",
+          "other": "Přihlaste se do ovládacího panelu svého poskytovatele DNS.\nNajděte sekci pro správu DNS své domény.\nVytvořte nový A záznam s Host/Name \"{host}\" směřující na {ip}.\nNastavte TTL na 300 nebo Automatic, pokud je k dispozici.\nUložte a poté klikněte níže na „{button}“."
+        }
+      }
     }
   }
 }

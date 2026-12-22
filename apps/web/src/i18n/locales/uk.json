@@ -1505,6 +1505,8 @@
       "copy": "Копіювати",
       "customTablesRevealFailed": "Не вдалося показати значення.",
       "vmControlPending": "Запит на керування живленням VM ще обробляється. Дочекайтеся його завершення, перш ніж змінювати живлення чи ресурси.",
+      "customTablesDuplicateValue": "Рядок із таким значенням уже існує. Виберіть інше значення.",
+      "customTablesMutationQueued": "Зміну поставлено в чергу.",
       "customTablesMutationRowFallback": "Рядок #{id}",
       "customTablesFailedHistory": "Попередні невдалі зміни ({count})",
       "customTablesFailedHistoryDescription": "Це минулі спроби, а не поточний стан рядків.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Показати пароль",
       "hidePassword": "Приховати пароль",
       "copied": "Скопійовано",
-      "loading": "Завантаження"
+      "loading": "Завантаження",
+      "generatePassword": "Згенерувати пароль"
     },
     "shell": {
       "quickSearch": "Швидкий пошук",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Не вдалося розморозити.",
       "runQuestion": "Виконати дію «{label}»?",
       "popupsBlocked": "Дозвольте спливні вікна для Appbox.",
-      "generatePassword": "Згенерувати пароль",
       "columns": "Стовпці",
       "hideSecret": "Приховати: {title}",
       "revealSecret": "Показати: {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Видалити коментар?",
       "loadFailed": "Не вдалося завантажити коментарі. Спробуйте ще раз.",
       "empty": "Коментарів ще немає."
+    },
+    "install": {
+      "invalidConfiguration": "Некоректне налаштування полів встановлення.",
+      "errorTitle": "{title} (помилка {status})",
+      "noBoostSlots": "Для цього Appbox немає вільних boost-слотів.",
+      "boostUnavailable": "Boost зараз недоступний для цього Appbox.",
+      "openUrl": "Відкрити URL",
+      "dns": {
+        "help": "Потрібна допомога з додаванням цього запису?",
+        "provider": "Оберіть свого DNS-провайдера...",
+        "type": "Тип",
+        "host": "Хост / ім'я",
+        "value": "Значення (IP)",
+        "copyHost": "Скопіювати ім'я хоста",
+        "loadIp": "Натисніть «{button}», щоб завантажити IP-адресу",
+        "open": "Відкрити {name}",
+        "otherProvider": "Інший провайдер",
+        "steps": {
+          "cloudflare": "Увійдіть на dash.cloudflare.com і оберіть свій домен.\nПерейдіть у DNS -> Records -> Add record.\nУкажіть Type: A, Name: \"{host}\", IPv4 address: {ip}.\nУстановіть Proxy status: \"DNS only\" (сіра хмарка).\nНатисніть Save.",
+          "namecheap": "Увійдіть на namecheap.com -> Domain List -> Manage біля вашого домену.\nВідкрийте вкладку Advanced DNS.\nУ розділі Host Records натисніть Add New Record.\nУкажіть Type: A Record, Host: \"{host}\", Value: {ip}, TTL: Automatic.\nНатисніть зелену галочку, щоб зберегти.",
+          "godaddy": "Увійдіть на godaddy.com -> My Products -> DNS біля вашого домену.\nУ розділі DNS Records натисніть Add.\nУкажіть Type: A, Name: \"{host}\", Value: {ip}, TTL: 1 hour.\nНатисніть Save.",
+          "squarespace": "Увійдіть на account.squarespace.com -> Domains -> ваш домен.\nНатисніть DNS Settings -> Custom Records -> Add Record.\nУкажіть Type: A, Host: \"{host}\", Data: {ip}.\nНатисніть Save.",
+          "route53": "Відкрийте консоль Route 53 -> Hosted zones -> ваш домен.\nНатисніть Create record.\nУкажіть Record name: \"{host}\", Type: A, Value: {ip}, TTL: 300.\nНатисніть Create records.",
+          "digitalocean": "Увійдіть у DigitalOcean -> Networking -> Domains -> ваш домен.\nОберіть A у списку типів записів.\nУкажіть Hostname: \"{host}\", Will Direct To: {ip}, TTL: 3600.\nНатисніть Create Record.",
+          "other": "Увійдіть у панель керування вашого DNS-провайдера.\nЗнайдіть розділ керування DNS для вашого домену.\nСтворіть новий A-запис із Host/Name \"{host}\", що вказує на {ip}.\nУстановіть TTL: 300 або Automatic, якщо доступно.\nЗбережіть, а потім натисніть «{button}» нижче."
+        }
+      }
     }
   }
 }

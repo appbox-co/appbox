@@ -1505,6 +1505,8 @@
       "copy": "کاپی",
       "customTablesRevealFailed": "قدر ظاہر نہیں ہو سکی۔",
       "vmControlPending": "VM کی پاور سے متعلق ایک درخواست ابھی زیر التوا ہے۔ پاور یا وسائل تبدیل کرنے سے پہلے اس کے مکمل ہونے کا انتظار کریں۔",
+      "customTablesDuplicateValue": "اس قدر والی قطار پہلے سے موجود ہے۔ کوئی اور قدر منتخب کریں۔",
+      "customTablesMutationQueued": "تبدیلی کیو (queue) میں شامل کر دی گئی ہے۔",
       "customTablesMutationRowFallback": "قطار #{id}",
       "customTablesFailedHistory": "پچھلی ناکام تبدیلیاں ({count})",
       "customTablesFailedHistoryDescription": "یہ ماضی کی کوششیں ہیں، قطاروں کی موجودہ حالت نہیں۔",
@@ -1899,7 +1901,8 @@
       "showPassword": "پاس ورڈ دکھائیں",
       "hidePassword": "پاس ورڈ چھپائیں",
       "copied": "کاپی ہو گیا",
-      "loading": "لوڈ ہو رہا ہے"
+      "loading": "لوڈ ہو رہا ہے",
+      "generatePassword": "پاس ورڈ بنائیں"
     },
     "shell": {
       "quickSearch": "فوری تلاش",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "بحال نہیں ہو سکی۔",
       "runQuestion": "کیا آپ واقعی {label} چلانا چاہتے ہیں؟",
       "popupsBlocked": "Appbox کے لیے پاپ اپس کی اجازت دیں۔",
-      "generatePassword": "پاس ورڈ بنائیں",
       "columns": "کالمز",
       "hideSecret": "{title} چھپائیں",
       "revealSecret": "{title} دکھائیں",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "تبصرہ حذف کریں؟",
       "loadFailed": "تبصرے لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
       "empty": "ابھی کوئی تبصرہ نہیں۔"
+    },
+    "install": {
+      "invalidConfiguration": "انسٹالیشن فیلڈ کی ترتیب درست نہیں۔",
+      "errorTitle": "{title} (خرابی {status})",
+      "noBoostSlots": "اس Appbox کے لیے کوئی boost slots دستیاب نہیں۔",
+      "boostUnavailable": "اس Appbox کے لیے Boost فی الحال دستیاب نہیں۔",
+      "openUrl": "URL کھولیں",
+      "dns": {
+        "help": "یہ record شامل کرنے میں مدد چاہیے؟",
+        "provider": "اپنا DNS provider منتخب کریں...",
+        "type": "قسم",
+        "host": "Host / نام",
+        "value": "قدر (IP)",
+        "copyHost": "Host name کاپی کریں",
+        "loadIp": "IP لوڈ کرنے کے لیے \"{button}\" پر کلک کریں",
+        "open": "{name} کھولیں",
+        "otherProvider": "کوئی اور provider",
+        "steps": {
+          "cloudflare": "dash.cloudflare.com پر لاگ ان کریں اور اپنا ڈومین منتخب کریں۔\nDNS -> Records -> Add record پر جائیں۔\nType کو A، Name کو \"{host}\" اور IPv4 address کو {ip} پر سیٹ کریں۔\nProxy status کو \"DNS only\" (سرمئی بادل) پر سیٹ کریں۔\nSave پر کلک کریں۔",
+          "namecheap": "namecheap.com پر لاگ ان کریں -> Domain List -> اپنے ڈومین کے ساتھ Manage۔\nAdvanced DNS ٹیب پر کلک کریں۔\nHost Records کے تحت Add New Record پر کلک کریں۔\nType کو A Record، Host کو \"{host}\"، Value کو {ip} اور TTL کو Automatic پر سیٹ کریں۔\nمحفوظ کرنے کے لیے سبز ٹک پر کلک کریں۔",
+          "godaddy": "godaddy.com پر لاگ ان کریں -> My Products -> اپنے ڈومین کے ساتھ DNS۔\nDNS Records کے تحت Add پر کلک کریں۔\nType کو A، Name کو \"{host}\"، Value کو {ip} اور TTL کو 1 hour پر سیٹ کریں۔\nSave پر کلک کریں۔",
+          "squarespace": "account.squarespace.com پر لاگ ان کریں -> Domains -> آپ کا ڈومین۔\nDNS Settings -> Custom Records -> Add Record پر کلک کریں۔\nType کو A، Host کو \"{host}\" اور Data کو {ip} پر سیٹ کریں۔\nSave پر کلک کریں۔",
+          "route53": "Route 53 console کھولیں -> Hosted zones -> آپ کا ڈومین۔\nCreate record پر کلک کریں۔\nRecord name کو \"{host}\"، Type کو A، Value کو {ip} اور TTL کو 300 پر سیٹ کریں۔\nCreate records پر کلک کریں۔",
+          "digitalocean": "DigitalOcean پر لاگ ان کریں -> Networking -> Domains -> آپ کا ڈومین۔\nrecord type کی فہرست سے A منتخب کریں۔\nHostname کو \"{host}\"، Will Direct To کو {ip} اور TTL کو 3600 پر سیٹ کریں۔\nCreate Record پر کلک کریں۔",
+          "other": "اپنے DNS provider کے control panel میں لاگ ان کریں۔\nاپنے ڈومین کا DNS management سیکشن تلاش کریں۔\nHost/Name \"{host}\" کے ساتھ ایک نیا A record بنائیں جو {ip} کی طرف point کرے۔\nTTL کو 300، یا دستیاب ہو تو Automatic پر سیٹ کریں۔\nمحفوظ کریں، پھر نیچے \"{button}\" پر کلک کریں۔"
+        }
+      }
     }
   }
 }

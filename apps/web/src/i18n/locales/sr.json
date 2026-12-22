@@ -1505,6 +1505,8 @@
       "copy": "Копирај",
       "customTablesRevealFailed": "Није успело откривање вредности.",
       "vmControlPending": "Захтев за управљање напајањем VM је још на чекању. Сачекајте да се заврши пре него што промените напајање или ресурсе.",
+      "customTablesDuplicateValue": "Ред са том вредношћу већ постоји. Изаберите другу вредност.",
+      "customTablesMutationQueued": "Измена је стављена у ред за извршавање.",
       "customTablesMutationRowFallback": "Ред #{id}",
       "customTablesFailedHistory": "Претходне неуспеле измене ({count})",
       "customTablesFailedHistoryDescription": "Ово су ранији покушаји, а не тренутно стање редова.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Прикажи лозинку",
       "hidePassword": "Сакриј лозинку",
       "copied": "Копирано",
-      "loading": "Учитавање"
+      "loading": "Учитавање",
+      "generatePassword": "Генериши лозинку"
     },
     "shell": {
       "quickSearch": "Брза претрага",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Одмрзавање није успело.",
       "runQuestion": "Да ли сте сигурни да желите да покренете радњу {label}?",
       "popupsBlocked": "Дозволите искачуће прозоре за Appbox.",
-      "generatePassword": "Генериши лозинку",
       "columns": "Колоне",
       "hideSecret": "Сакриј: {title}",
       "revealSecret": "Откриј: {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Обрисати коментар?",
       "loadFailed": "Није успело учитавање коментара. Покушајте поново.",
       "empty": "Још нема коментара."
+    },
+    "install": {
+      "invalidConfiguration": "Неважећа конфигурација поља за инсталацију.",
+      "errorTitle": "{title} (Грешка {status})",
+      "noBoostSlots": "Нема доступних boost слотова за овај Appbox.",
+      "boostUnavailable": "Boost тренутно није доступан за овај Appbox.",
+      "openUrl": "Отвори URL",
+      "dns": {
+        "help": "Треба вам помоћ при додавању овог записа?",
+        "provider": "Изаберите свог DNS провајдера...",
+        "type": "Тип",
+        "host": "Host / Name",
+        "value": "Вредност (IP)",
+        "copyHost": "Копирај име хоста",
+        "loadIp": "Кликните на „{button}“ да бисте учитали IP адресу",
+        "open": "Отвори {name}",
+        "otherProvider": "Други провајдер",
+        "steps": {
+          "cloudflare": "Пријавите се на dash.cloudflare.com и изаберите свој домен.\nИдите на DNS -> Records -> Add record.\nПоставите Type на A, Name на \"{host}\", а IPv4 address на {ip}.\nПоставите Proxy status на \"DNS only\" (сиви облак).\nКликните на Save.",
+          "namecheap": "Пријавите се на namecheap.com -> Domain List -> Manage код свог домена.\nКликните на картицу Advanced DNS.\nУ одељку Host Records кликните на Add New Record.\nПоставите Type на A Record, Host на \"{host}\", Value на {ip}, а TTL на Automatic.\nКликните на зелену квачицу да сачувате.",
+          "godaddy": "Пријавите се на godaddy.com -> My Products -> DNS поред свог домена.\nУ одељку DNS Records кликните на Add.\nПоставите Type на A, Name на \"{host}\", Value на {ip}, а TTL на 1 hour.\nКликните на Save.",
+          "squarespace": "Пријавите се на account.squarespace.com -> Domains -> ваш домен.\nКликните на DNS Settings -> Custom Records -> Add Record.\nПоставите Type на A, Host на \"{host}\", а Data на {ip}.\nКликните на Save.",
+          "route53": "Отворите Route 53 конзолу -> Hosted zones -> ваш домен.\nКликните на Create record.\nПоставите Record name на \"{host}\", Type на A, Value на {ip}, а TTL на 300.\nКликните на Create records.",
+          "digitalocean": "Пријавите се на DigitalOcean -> Networking -> Domains -> ваш домен.\nИзаберите A из падајуће листе типова записа.\nПоставите Hostname на \"{host}\", Will Direct To на {ip}, а TTL на 3600.\nКликните на Create Record.",
+          "other": "Пријавите се на контролну таблу свог DNS провајдера.\nПронађите одељак за управљање DNS-ом за свој домен.\nНаправите нови A запис са Host/Name \"{host}\" који показује на {ip}.\nПоставите TTL на 300 или Automatic ако је доступно.\nСачувајте, а затим кликните на „{button}“ испод."
+        }
+      }
     }
   }
 }

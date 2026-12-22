@@ -1505,6 +1505,8 @@
       "copy": "Kopiraj",
       "customTablesRevealFailed": "Vrednosti ni bilo mogoče razkriti.",
       "vmControlPending": "Zahteva za upravljanje napajanja VM še čaka. Preden spremenite napajanje ali vire, počakajte, da se konča.",
+      "customTablesDuplicateValue": "Vrstica s to vrednostjo že obstaja. Izberite drugo vrednost.",
+      "customTablesMutationQueued": "Sprememba je uvrščena v čakalno vrsto.",
       "customTablesMutationRowFallback": "Vrstica #{id}",
       "customTablesFailedHistory": "Prejšnje neuspele spremembe ({count})",
       "customTablesFailedHistoryDescription": "To so pretekli poskusi, ne trenutno stanje vrstic.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Prikaži geslo",
       "hidePassword": "Skrij geslo",
       "copied": "Kopirano",
-      "loading": "Nalaganje"
+      "loading": "Nalaganje",
+      "generatePassword": "Ustvari geslo"
     },
     "shell": {
       "quickSearch": "Hitro iskanje",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Odmrznitev ni uspela.",
       "runQuestion": "Ali res želite zagnati {label}?",
       "popupsBlocked": "Dovolite pojavna okna za Appbox.",
-      "generatePassword": "Ustvari geslo",
       "columns": "Stolpci",
       "hideSecret": "Skrij {title}",
       "revealSecret": "Razkrij {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Izbrišem komentar?",
       "loadFailed": "Komentarjev ni bilo mogoče naložiti. Poskusite znova.",
       "empty": "Komentarjev še ni."
+    },
+    "install": {
+      "invalidConfiguration": "Neveljavna konfiguracija polja za namestitev.",
+      "errorTitle": "{title} (Napaka {status})",
+      "noBoostSlots": "Za ta Appbox ni na voljo nobenega mesta za pospešitev.",
+      "boostUnavailable": "Pospešitev za ta Appbox trenutno ni na voljo.",
+      "openUrl": "Odpri URL",
+      "dns": {
+        "help": "Potrebujete pomoč pri dodajanju tega zapisa?",
+        "provider": "Izberite ponudnika DNS...",
+        "type": "Vrsta",
+        "host": "Gostitelj / Ime",
+        "value": "Vrednost (IP)",
+        "copyHost": "Kopiraj ime gostitelja",
+        "loadIp": "Kliknite \"{button}\", da naložite IP",
+        "open": "Odpri {name}",
+        "otherProvider": "Drug ponudnik",
+        "steps": {
+          "cloudflare": "Prijavite se na dash.cloudflare.com in izberite svojo domeno.\nPojdite na DNS -> Records -> Add record.\nType nastavite na A, Name na \"{host}\", IPv4 address pa na {ip}.\nProxy status nastavite na \"DNS only\" (siv oblak).\nKliknite Save.",
+          "namecheap": "Prijavite se na namecheap.com -> Domain List -> Manage pri svoji domeni.\nKliknite zavihek Advanced DNS.\nV razdelku Host Records kliknite Add New Record.\nType nastavite na A Record, Host na \"{host}\", Value na {ip}, TTL pa na Automatic.\nZa shranjevanje kliknite zeleno kljukico.",
+          "godaddy": "Prijavite se na godaddy.com -> My Products -> DNS ob svoji domeni.\nV razdelku DNS Records kliknite Add.\nType nastavite na A, Name na \"{host}\", Value na {ip}, TTL pa na 1 hour.\nKliknite Save.",
+          "squarespace": "Prijavite se na account.squarespace.com -> Domains -> vaša domena.\nKliknite DNS Settings -> Custom Records -> Add Record.\nType nastavite na A, Host na \"{host}\", Data pa na {ip}.\nKliknite Save.",
+          "route53": "Odprite konzolo Route 53 -> Hosted zones -> vaša domena.\nKliknite Create record.\nRecord name nastavite na \"{host}\", Type na A, Value na {ip}, TTL pa na 300.\nKliknite Create records.",
+          "digitalocean": "Prijavite se v DigitalOcean -> Networking -> Domains -> vaša domena.\nNa spustnem seznamu vrst zapisov izberite A.\nHostname nastavite na \"{host}\", Will Direct To na {ip}, TTL pa na 3600.\nKliknite Create Record.",
+          "other": "Prijavite se v nadzorno ploščo svojega ponudnika DNS.\nPoiščite razdelek za upravljanje DNS za svojo domeno.\nUstvarite nov zapis A s Host/Name \"{host}\", ki kaže na {ip}.\nTTL nastavite na 300 ali Automatic, če je na voljo.\nShranite, nato spodaj kliknite \"{button}\"."
+        }
+      }
     }
   }
 }

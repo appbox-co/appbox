@@ -1505,6 +1505,8 @@
       "copy": "Αντιγραφή",
       "customTablesRevealFailed": "Αποτυχία εμφάνισης της τιμής.",
       "vmControlPending": "Ένα αίτημα εκκίνησης, διακοπής ή επανεκκίνησης του VM εκκρεμεί ακόμη. Περιμένετε να ολοκληρωθεί πριν αλλάξετε την κατάσταση λειτουργίας ή τους πόρους.",
+      "customTablesDuplicateValue": "Υπάρχει ήδη γραμμή με αυτή την τιμή. Επιλέξτε διαφορετική τιμή.",
+      "customTablesMutationQueued": "Η αλλαγή μπήκε στην ουρά.",
       "customTablesMutationRowFallback": "Γραμμή #{id}",
       "customTablesFailedHistory": "Προηγούμενες αποτυχημένες αλλαγές ({count})",
       "customTablesFailedHistoryDescription": "Πρόκειται για παλαιότερες προσπάθειες, όχι για την τρέχουσα κατάσταση των γραμμών.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Εμφάνιση κωδικού",
       "hidePassword": "Απόκρυψη κωδικού",
       "copied": "Αντιγράφηκε",
-      "loading": "Φόρτωση"
+      "loading": "Φόρτωση",
+      "generatePassword": "Δημιουργία κωδικού"
     },
     "shell": {
       "quickSearch": "Γρήγορη αναζήτηση",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Το ξεπάγωμα απέτυχε.",
       "runQuestion": "Θέλετε σίγουρα να εκτελέσετε την ενέργεια {label};",
       "popupsBlocked": "Επιτρέψτε τα αναδυόμενα παράθυρα για το Appbox.",
-      "generatePassword": "Δημιουργία κωδικού",
       "columns": "Στήλες",
       "hideSecret": "Απόκρυψη {title}",
       "revealSecret": "Εμφάνιση {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Διαγραφή σχολίου;",
       "loadFailed": "Αποτυχία φόρτωσης των σχολίων. Δοκιμάστε ξανά.",
       "empty": "Δεν υπάρχουν ακόμα σχόλια."
+    },
+    "install": {
+      "invalidConfiguration": "Μη έγκυρη ρύθμιση των πεδίων εγκατάστασης.",
+      "errorTitle": "{title} (Σφάλμα {status})",
+      "noBoostSlots": "Δεν υπάρχουν διαθέσιμες θέσεις boost για αυτό το Appbox.",
+      "boostUnavailable": "Το Boost δεν είναι διαθέσιμο αυτήν τη στιγμή για αυτό το Appbox.",
+      "openUrl": "Άνοιγμα URL",
+      "dns": {
+        "help": "Χρειάζεστε βοήθεια για να προσθέσετε αυτήν την εγγραφή;",
+        "provider": "Επιλέξτε τον πάροχο DNS σας...",
+        "type": "Τύπος",
+        "host": "Host / Όνομα",
+        "value": "Τιμή (IP)",
+        "copyHost": "Αντιγραφή ονόματος host",
+        "loadIp": "Κάντε κλικ στο «{button}» για να φορτωθεί η IP",
+        "open": "Άνοιγμα {name}",
+        "otherProvider": "Άλλος πάροχος",
+        "steps": {
+          "cloudflare": "Συνδεθείτε στο dash.cloudflare.com και επιλέξτε το domain σας.\nΜεταβείτε στο DNS -> Records -> Add record.\nΟρίστε το Type σε A, το Name σε \"{host}\" και το IPv4 address σε {ip}.\nΟρίστε το Proxy status σε \"DNS only\" (γκρι σύννεφο).\nΚάντε κλικ στο Save.",
+          "namecheap": "Συνδεθείτε στο namecheap.com -> Domain List -> Manage στο domain σας.\nΚάντε κλικ στην καρτέλα Advanced DNS.\nΣτην ενότητα Host Records κάντε κλικ στο Add New Record.\nΟρίστε το Type σε A Record, το Host σε \"{host}\", το Value σε {ip} και το TTL σε Automatic.\nΚάντε κλικ στο πράσινο σημάδι επιλογής για αποθήκευση.",
+          "godaddy": "Συνδεθείτε στο godaddy.com -> My Products -> DNS δίπλα στο domain σας.\nΣτην ενότητα DNS Records κάντε κλικ στο Add.\nΟρίστε το Type σε A, το Name σε \"{host}\", το Value σε {ip} και το TTL σε 1 hour.\nΚάντε κλικ στο Save.",
+          "squarespace": "Συνδεθείτε στο account.squarespace.com -> Domains -> το domain σας.\nΚάντε κλικ στο DNS Settings -> Custom Records -> Add Record.\nΟρίστε το Type σε A, το Host σε \"{host}\" και το Data σε {ip}.\nΚάντε κλικ στο Save.",
+          "route53": "Ανοίξτε την κονσόλα Route 53 -> Hosted zones -> το domain σας.\nΚάντε κλικ στο Create record.\nΟρίστε το Record name σε \"{host}\", το Type σε A, το Value σε {ip} και το TTL σε 300.\nΚάντε κλικ στο Create records.",
+          "digitalocean": "Συνδεθείτε στο DigitalOcean -> Networking -> Domains -> το domain σας.\nΕπιλέξτε A από το αναπτυσσόμενο μενού τύπου εγγραφής.\nΟρίστε το Hostname σε \"{host}\", το Will Direct To σε {ip} και το TTL σε 3600.\nΚάντε κλικ στο Create Record.",
+          "other": "Συνδεθείτε στον πίνακα ελέγχου του παρόχου DNS σας.\nΒρείτε την ενότητα διαχείρισης DNS για το domain σας.\nΔημιουργήστε μια νέα εγγραφή A με Host/Name \"{host}\" που δείχνει στο {ip}.\nΟρίστε το TTL σε 300 ή Automatic, αν υπάρχει.\nΑποθηκεύστε και μετά κάντε κλικ στο «{button}» παρακάτω."
+        }
+      }
     }
   }
 }

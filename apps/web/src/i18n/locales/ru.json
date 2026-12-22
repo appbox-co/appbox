@@ -1505,6 +1505,8 @@
       "copy": "Копировать",
       "customTablesRevealFailed": "Не удалось показать значение.",
       "vmControlPending": "Запрос на управление питанием VM ещё выполняется. Дождитесь его завершения, прежде чем менять состояние питания или ресурсы.",
+      "customTablesDuplicateValue": "Строка с таким значением уже есть. Выберите другое значение.",
+      "customTablesMutationQueued": "Изменение поставлено в очередь.",
       "customTablesMutationRowFallback": "Строка #{id}",
       "customTablesFailedHistory": "Предыдущие неудачные изменения ({count})",
       "customTablesFailedHistoryDescription": "Это прошлые попытки, а не текущее состояние строк.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Показать пароль",
       "hidePassword": "Скрыть пароль",
       "copied": "Скопировано",
-      "loading": "Загрузка"
+      "loading": "Загрузка",
+      "generatePassword": "Сгенерировать пароль"
     },
     "shell": {
       "quickSearch": "Быстрый поиск",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Не удалось разморозить.",
       "runQuestion": "Выполнить действие «{label}»?",
       "popupsBlocked": "Разрешите всплывающие окна для Appbox.",
-      "generatePassword": "Сгенерировать пароль",
       "columns": "Столбцы",
       "hideSecret": "Скрыть: {title}",
       "revealSecret": "Показать: {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Удалить комментарий?",
       "loadFailed": "Не удалось загрузить комментарии. Попробуйте ещё раз.",
       "empty": "Комментариев пока нет."
+    },
+    "install": {
+      "invalidConfiguration": "Неверная конфигурация поля установки.",
+      "errorTitle": "{title} (Ошибка {status})",
+      "noBoostSlots": "Для этого Appbox нет доступных Boost Slots.",
+      "boostUnavailable": "Boost сейчас недоступен для этого Appbox.",
+      "openUrl": "Открыть URL",
+      "dns": {
+        "help": "Нужна помощь с добавлением этой записи?",
+        "provider": "Выберите своего DNS-провайдера...",
+        "type": "Тип",
+        "host": "Хост / Имя",
+        "value": "Значение (IP)",
+        "copyHost": "Скопировать имя хоста",
+        "loadIp": "Нажмите «{button}», чтобы загрузить IP",
+        "open": "Открыть {name}",
+        "otherProvider": "Другой провайдер",
+        "steps": {
+          "cloudflare": "Войдите на dash.cloudflare.com и выберите свой домен.\nПерейдите в DNS -> Records -> Add record.\nУкажите Type: A, Name: \"{host}\", IPv4 address: {ip}.\nДля Proxy status выберите \"DNS only\" (серое облако).\nНажмите Save.",
+          "namecheap": "Войдите на namecheap.com -> Domain List -> Manage у вашего домена.\nОткройте вкладку Advanced DNS.\nВ разделе Host Records нажмите Add New Record.\nУкажите Type: A Record, Host: \"{host}\", Value: {ip}, TTL: Automatic.\nНажмите зелёную галочку, чтобы сохранить.",
+          "godaddy": "Войдите на godaddy.com -> My Products -> DNS рядом с вашим доменом.\nВ разделе DNS Records нажмите Add.\nУкажите Type: A, Name: \"{host}\", Value: {ip}, TTL: 1 hour.\nНажмите Save.",
+          "squarespace": "Войдите на account.squarespace.com -> Domains -> ваш домен.\nНажмите DNS Settings -> Custom Records -> Add Record.\nУкажите Type: A, Host: \"{host}\", Data: {ip}.\nНажмите Save.",
+          "route53": "Откройте консоль Route 53 -> Hosted zones -> ваш домен.\nНажмите Create record.\nУкажите Record name: \"{host}\", Type: A, Value: {ip}, TTL: 300.\nНажмите Create records.",
+          "digitalocean": "Войдите в DigitalOcean -> Networking -> Domains -> ваш домен.\nВыберите A в списке типов записей.\nУкажите Hostname: \"{host}\", Will Direct To: {ip}, TTL: 3600.\nНажмите Create Record.",
+          "other": "Войдите в панель управления вашего DNS-провайдера.\nНайдите раздел управления DNS для своего домена.\nСоздайте новую A-запись с Host/Name \"{host}\", указывающую на {ip}.\nУстановите TTL 300 или Automatic, если такой вариант есть.\nСохраните запись и нажмите «{button}» ниже."
+        }
+      }
     }
   }
 }

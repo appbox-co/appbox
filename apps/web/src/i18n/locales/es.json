@@ -1505,6 +1505,8 @@
       "copy": "Copiar",
       "customTablesRevealFailed": "No se ha podido mostrar el valor.",
       "vmControlPending": "Todavía hay pendiente una solicitud de encendido, apagado o reinicio de la VM. Espera a que termine antes de cambiar el estado de encendido o los recursos.",
+      "customTablesDuplicateValue": "Ya existe una fila con ese valor. Elige otro valor.",
+      "customTablesMutationQueued": "El cambio se ha puesto en cola.",
       "customTablesMutationRowFallback": "Fila n.º {id}",
       "customTablesFailedHistory": "Cambios fallidos anteriores ({count})",
       "customTablesFailedHistoryDescription": "Son intentos anteriores, no el estado actual de las filas.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Mostrar contraseña",
       "hidePassword": "Ocultar contraseña",
       "copied": "Copiado",
-      "loading": "Cargando"
+      "loading": "Cargando",
+      "generatePassword": "Generar contraseña"
     },
     "shell": {
       "quickSearch": "Búsqueda rápida",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "No se ha podido descongelar.",
       "runQuestion": "¿Seguro que quieres ejecutar {label}?",
       "popupsBlocked": "Permite las ventanas emergentes de Appbox.",
-      "generatePassword": "Generar contraseña",
       "columns": "Columnas",
       "hideSecret": "Ocultar {title}",
       "revealSecret": "Mostrar {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "¿Eliminar el comentario?",
       "loadFailed": "No se han podido cargar los comentarios. Inténtalo de nuevo.",
       "empty": "Aún no hay comentarios."
+    },
+    "install": {
+      "invalidConfiguration": "La configuración de los campos de instalación no es válida.",
+      "errorTitle": "{title} (error {status})",
+      "noBoostSlots": "No hay slots de boost disponibles para este Appbox.",
+      "boostUnavailable": "Boost no está disponible en este momento para este Appbox.",
+      "openUrl": "Abrir URL",
+      "dns": {
+        "help": "¿Necesitas ayuda para añadir este registro?",
+        "provider": "Selecciona tu proveedor de DNS...",
+        "type": "Tipo",
+        "host": "Host / Nombre",
+        "value": "Valor (IP)",
+        "copyHost": "Copiar nombre de host",
+        "loadIp": "Haz clic en «{button}» para cargar la IP",
+        "open": "Abrir {name}",
+        "otherProvider": "Otro proveedor",
+        "steps": {
+          "cloudflare": "Inicia sesión en dash.cloudflare.com y selecciona tu dominio.\nVe a DNS -> Records -> Add record.\nPon Type en A, Name en \"{host}\" e IPv4 address en {ip}.\nPon Proxy status en \"DNS only\" (nube gris).\nHaz clic en Save.",
+          "namecheap": "Inicia sesión en namecheap.com -> Domain List -> Manage en tu dominio.\nHaz clic en la pestaña Advanced DNS.\nEn Host Records, haz clic en Add New Record.\nPon Type en A Record, Host en \"{host}\", Value en {ip} y TTL en Automatic.\nHaz clic en la marca verde para guardar.",
+          "godaddy": "Inicia sesión en godaddy.com -> My Products -> DNS junto a tu dominio.\nEn DNS Records, haz clic en Add.\nPon Type en A, Name en \"{host}\", Value en {ip} y TTL en 1 hour.\nHaz clic en Save.",
+          "squarespace": "Inicia sesión en account.squarespace.com -> Domains -> tu dominio.\nHaz clic en DNS Settings -> Custom Records -> Add Record.\nPon Type en A, Host en \"{host}\" y Data en {ip}.\nHaz clic en Save.",
+          "route53": "Abre la consola de Route 53 -> Hosted zones -> tu dominio.\nHaz clic en Create record.\nPon Record name en \"{host}\", Type en A, Value en {ip} y TTL en 300.\nHaz clic en Create records.",
+          "digitalocean": "Inicia sesión en DigitalOcean -> Networking -> Domains -> tu dominio.\nSelecciona A en el desplegable de tipo de registro.\nPon Hostname en \"{host}\", Will Direct To en {ip} y TTL en 3600.\nHaz clic en Create Record.",
+          "other": "Inicia sesión en el panel de control de tu proveedor de DNS.\nBusca la sección de gestión de DNS de tu dominio.\nCrea un nuevo registro A con Host/Name \"{host}\" que apunte a {ip}.\nPon TTL en 300 o en Automatic si está disponible.\nGuarda y luego haz clic en «{button}» más abajo."
+        }
+      }
     }
   }
 }

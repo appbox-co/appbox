@@ -1505,6 +1505,8 @@
       "copy": "কপি",
       "customTablesRevealFailed": "মানটি দেখানো যায়নি।",
       "vmControlPending": "VM চালু, বন্ধ বা রিস্টার্ট করার একটি অনুরোধ এখনও অপেক্ষমাণ। পাওয়ার বা রিসোর্স পরিবর্তন করার আগে সেটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+      "customTablesDuplicateValue": "এই মানের একটি row আগে থেকেই আছে। অন্য একটি মান বেছে নিন।",
+      "customTablesMutationQueued": "পরিবর্তনটি সারিতে (queue) যোগ করা হয়েছে।",
       "customTablesMutationRowFallback": "{id} নং row",
       "customTablesFailedHistory": "আগের ব্যর্থ পরিবর্তন ({count})",
       "customTablesFailedHistoryDescription": "এগুলো আগের চেষ্টা, row-গুলোর বর্তমান অবস্থা নয়।",
@@ -1899,7 +1901,8 @@
       "showPassword": "পাসওয়ার্ড দেখুন",
       "hidePassword": "পাসওয়ার্ড লুকান",
       "copied": "কপি হয়েছে",
-      "loading": "লোড হচ্ছে"
+      "loading": "লোড হচ্ছে",
+      "generatePassword": "পাসওয়ার্ড তৈরি করুন"
     },
     "shell": {
       "quickSearch": "দ্রুত সার্চ",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "আনফ্রিজ করা যায়নি।",
       "runQuestion": "আপনি কি নিশ্চিত যে {label} চালাতে চান?",
       "popupsBlocked": "Appbox-এর জন্য পপ-আপের অনুমতি দিন।",
-      "generatePassword": "পাসওয়ার্ড তৈরি করুন",
       "columns": "কলাম",
       "hideSecret": "{title} লুকান",
       "revealSecret": "{title} দেখান",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "মন্তব্য মুছবেন?",
       "loadFailed": "মন্তব্য লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
       "empty": "এখনও কোনো মন্তব্য নেই।"
+    },
+    "install": {
+      "invalidConfiguration": "ইনস্টলেশন field-এর কনফিগারেশন সঠিক নয়।",
+      "errorTitle": "{title} (ত্রুটি {status})",
+      "noBoostSlots": "এই Appbox-এর জন্য কোনো boost স্লট available নেই।",
+      "boostUnavailable": "এই Appbox-এর জন্য Boost এখন available নেই।",
+      "openUrl": "URL খুলুন",
+      "dns": {
+        "help": "এই record যোগ করতে সাহায্য দরকার?",
+        "provider": "আপনার DNS provider select করুন...",
+        "type": "ধরন",
+        "host": "হোস্ট / নাম",
+        "value": "মান (IP)",
+        "copyHost": "host name copy করুন",
+        "loadIp": "IP load করতে \"{button}\"-এ ক্লিক করুন",
+        "open": "{name} খুলুন",
+        "otherProvider": "অন্য provider",
+        "steps": {
+          "cloudflare": "dash.cloudflare.com-এ log in করুন এবং আপনার domain বেছে নিন।\nDNS -> Records -> Add record-এ যান।\nType-এ A, Name-এ \"{host}\" এবং IPv4 address-এ {ip} দিন।\nProxy status \"DNS only\" (ধূসর cloud) করুন।\nSave-এ ক্লিক করুন।",
+          "namecheap": "namecheap.com -> Domain List -> আপনার domain-এর Manage-এ log in করে যান।\nAdvanced DNS ট্যাবে ক্লিক করুন।\nHost Records-এর নিচে Add New Record-এ ক্লিক করুন।\nType-এ A Record, Host-এ \"{host}\", Value-তে {ip} এবং TTL-এ Automatic দিন।\nসেভ করতে সবুজ টিক চিহ্নে ক্লিক করুন।",
+          "godaddy": "godaddy.com -> My Products -> আপনার domain-এর পাশের DNS-এ log in করে যান।\nDNS Records-এর নিচে Add-এ ক্লিক করুন।\nType-এ A, Name-এ \"{host}\", Value-তে {ip} এবং TTL-এ 1 hour দিন।\nSave-এ ক্লিক করুন।",
+          "squarespace": "account.squarespace.com -> Domains -> আপনার domain-এ log in করে যান।\nDNS Settings -> Custom Records -> Add Record-এ ক্লিক করুন।\nType-এ A, Host-এ \"{host}\" এবং Data-তে {ip} দিন।\nSave-এ ক্লিক করুন।",
+          "route53": "Route 53 console -> Hosted zones -> আপনার domain খুলুন।\nCreate record-এ ক্লিক করুন।\nRecord name-এ \"{host}\", Type-এ A, Value-তে {ip} এবং TTL-এ 300 দিন।\nCreate records-এ ক্লিক করুন।",
+          "digitalocean": "DigitalOcean -> Networking -> Domains -> আপনার domain-এ log in করে যান।\nrecord type dropdown থেকে A বেছে নিন।\nHostname-এ \"{host}\", Will Direct To-তে {ip} এবং TTL-এ 3600 দিন।\nCreate Record-এ ক্লিক করুন।",
+          "other": "আপনার DNS provider-এর control panel-এ log in করুন।\nআপনার domain-এর DNS management অংশটি খুঁজুন।\n{ip}-এর দিকে pointing করা Host/Name \"{host}\" সহ একটি নতুন A record তৈরি করুন।\nTTL 300 বা available থাকলে Automatic দিন।\nসেভ করুন, তারপর নিচের \"{button}\"-এ ক্লিক করুন।"
+        }
+      }
     }
   }
 }

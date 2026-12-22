@@ -1505,6 +1505,8 @@
       "copy": "Kopier",
       "customTablesRevealFailed": "Kunne ikke vise verdien.",
       "vmControlPending": "En forespørsel om å starte, stoppe eller starte VM-en på nytt venter fortsatt. Vent til den er ferdig før du endrer strømtilstand eller ressurser.",
+      "customTablesDuplicateValue": "Det finnes allerede en rad med den verdien. Velg en annen verdi.",
+      "customTablesMutationQueued": "Endringen er satt i kø.",
       "customTablesMutationRowFallback": "Rad #{id}",
       "customTablesFailedHistory": "Tidligere mislykkede endringer ({count})",
       "customTablesFailedHistoryDescription": "Dette er tidligere forsøk, ikke den nåværende statusen til radene.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Vis passord",
       "hidePassword": "Skjul passord",
       "copied": "Kopiert",
-      "loading": "Laster inn"
+      "loading": "Laster inn",
+      "generatePassword": "Generer passord"
     },
     "shell": {
       "quickSearch": "Hurtigsøk",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Kunne ikke oppheve frysingen.",
       "runQuestion": "Er du sikker på at du vil kjøre {label}?",
       "popupsBlocked": "Tillat popup-vinduer for Appbox.",
-      "generatePassword": "Generer passord",
       "columns": "Kolonner",
       "hideSecret": "Skjul {title}",
       "revealSecret": "Vis {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Slette kommentaren?",
       "loadFailed": "Kunne ikke laste inn kommentarene. Prøv igjen.",
       "empty": "Ingen kommentarer ennå."
+    },
+    "install": {
+      "invalidConfiguration": "Ugyldig konfigurasjon av installasjonsfelt.",
+      "errorTitle": "{title} (Feil {status})",
+      "noBoostSlots": "Ingen boost-plasser er tilgjengelige for denne Appboxen.",
+      "boostUnavailable": "Boost er for øyeblikket ikke tilgjengelig for denne Appboxen.",
+      "openUrl": "Åpne URL",
+      "dns": {
+        "help": "Trenger du hjelp med å legge til denne oppføringen?",
+        "provider": "Velg DNS-leverandøren din...",
+        "type": "Type",
+        "host": "Vert / navn",
+        "value": "Verdi (IP)",
+        "copyHost": "Kopier vertsnavn",
+        "loadIp": "Klikk på \"{button}\" for å laste inn IP-adressen",
+        "open": "Åpne {name}",
+        "otherProvider": "Annen leverandør",
+        "steps": {
+          "cloudflare": "Logg inn på dash.cloudflare.com og velg domenet ditt.\nGå til DNS -> Records -> Add record.\nSett Type til A, Name til \"{host}\" og IPv4 address til {ip}.\nSett Proxy status til \"DNS only\" (grå sky).\nKlikk på Save.",
+          "namecheap": "Logg inn på namecheap.com -> Domain List -> Manage ved domenet ditt.\nKlikk på fanen Advanced DNS.\nKlikk på Add New Record under Host Records.\nSett Type til A Record, Host til \"{host}\", Value til {ip} og TTL til Automatic.\nKlikk på den grønne haken for å lagre.",
+          "godaddy": "Logg inn på godaddy.com -> My Products -> DNS ved siden av domenet ditt.\nKlikk på Add under DNS Records.\nSett Type til A, Name til \"{host}\", Value til {ip} og TTL til 1 hour.\nKlikk på Save.",
+          "squarespace": "Logg inn på account.squarespace.com -> Domains -> domenet ditt.\nKlikk på DNS Settings -> Custom Records -> Add Record.\nSett Type til A, Host til \"{host}\" og Data til {ip}.\nKlikk på Save.",
+          "route53": "Åpne Route 53-konsollen -> Hosted zones -> domenet ditt.\nKlikk på Create record.\nSett Record name til \"{host}\", Type til A, Value til {ip} og TTL til 300.\nKlikk på Create records.",
+          "digitalocean": "Logg inn på DigitalOcean -> Networking -> Domains -> domenet ditt.\nVelg A i nedtrekkslisten for oppføringstype.\nSett Hostname til \"{host}\", Will Direct To til {ip} og TTL til 3600.\nKlikk på Create Record.",
+          "other": "Logg inn på kontrollpanelet hos DNS-leverandøren din.\nFinn delen for DNS-administrasjon for domenet ditt.\nOpprett en ny A-oppføring med Host/Name \"{host}\" som peker til {ip}.\nSett TTL til 300 eller Automatic hvis det er mulig.\nLagre, og klikk deretter på \"{button}\" nedenfor."
+        }
+      }
     }
   }
 }

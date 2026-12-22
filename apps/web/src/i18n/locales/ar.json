@@ -1505,6 +1505,8 @@
       "copy": "نسخ",
       "customTablesRevealFailed": "تعذر إظهار القيمة.",
       "vmControlPending": "لا يزال هناك طلب تشغيل أو إيقاف للـ VM قيد الانتظار. انتظر حتى يكتمل قبل تغيير حالة التشغيل أو الموارد.",
+      "customTablesDuplicateValue": "يوجد بالفعل صف بهذه القيمة. اختر قيمة مختلفة.",
+      "customTablesMutationQueued": "تمت إضافة التغيير إلى قائمة الانتظار.",
       "customTablesMutationRowFallback": "الصف رقم {id}",
       "customTablesFailedHistory": "التغييرات السابقة التي فشلت ({count})",
       "customTablesFailedHistoryDescription": "هذه محاولات سابقة، وليست الحالة الحالية للصفوف.",
@@ -1899,7 +1901,8 @@
       "showPassword": "إظهار كلمة المرور",
       "hidePassword": "إخفاء كلمة المرور",
       "copied": "تم النسخ",
-      "loading": "جارٍ التحميل"
+      "loading": "جارٍ التحميل",
+      "generatePassword": "إنشاء كلمة مرور"
     },
     "shell": {
       "quickSearch": "بحث سريع",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "تعذر إلغاء التجميد.",
       "runQuestion": "هل أنت متأكد من تشغيل {label}؟",
       "popupsBlocked": "اسمح بالنوافذ المنبثقة لموقع Appbox.",
-      "generatePassword": "إنشاء كلمة مرور",
       "columns": "الأعمدة",
       "hideSecret": "إخفاء {title}",
       "revealSecret": "إظهار {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "حذف التعليق؟",
       "loadFailed": "تعذر تحميل التعليقات. يرجى المحاولة مرة أخرى.",
       "empty": "لا توجد تعليقات بعد."
+    },
+    "install": {
+      "invalidConfiguration": "إعداد حقول التثبيت غير صالح.",
+      "errorTitle": "{title} (خطأ {status})",
+      "noBoostSlots": "لا تتوفر Boost Slots لهذا Appbox.",
+      "boostUnavailable": "Boost غير متاح حالياً لهذا Appbox.",
+      "openUrl": "فتح الرابط",
+      "dns": {
+        "help": "هل تحتاج إلى مساعدة في إضافة هذا السجل؟",
+        "provider": "اختر مزوّد DNS...",
+        "type": "النوع",
+        "host": "المضيف / الاسم",
+        "value": "القيمة (IP)",
+        "copyHost": "نسخ اسم المضيف",
+        "loadIp": "انقر على \"{button}\" لتحميل عنوان IP",
+        "open": "فتح {name}",
+        "otherProvider": "مزوّد آخر",
+        "steps": {
+          "cloudflare": "سجّل الدخول إلى dash.cloudflare.com واختر نطاقك.\nانتقل إلى DNS -> Records -> Add record.\nاضبط Type على A، وName على \"{host}\"، وIPv4 address على {ip}.\nاضبط Proxy status على \"DNS only\" (السحابة الرمادية).\nانقر على Save.",
+          "namecheap": "سجّل الدخول إلى namecheap.com -> Domain List -> Manage لنطاقك.\nانقر على علامة التبويب Advanced DNS.\nضمن Host Records انقر على Add New Record.\nاضبط Type على A Record، وHost على \"{host}\"، وValue على {ip}، وTTL على Automatic.\nانقر على علامة الصح الخضراء للحفظ.",
+          "godaddy": "سجّل الدخول إلى godaddy.com -> My Products -> DNS بجانب نطاقك.\nضمن DNS Records انقر على Add.\nاضبط Type على A، وName على \"{host}\"، وValue على {ip}، وTTL على 1 hour.\nانقر على Save.",
+          "squarespace": "سجّل الدخول إلى account.squarespace.com -> Domains -> نطاقك.\nانقر على DNS Settings -> Custom Records -> Add Record.\nاضبط Type على A، وHost على \"{host}\"، وData على {ip}.\nانقر على Save.",
+          "route53": "افتح وحدة تحكم Route 53 -> Hosted zones -> نطاقك.\nانقر على Create record.\nاضبط Record name على \"{host}\"، وType على A، وValue على {ip}، وTTL على 300.\nانقر على Create records.",
+          "digitalocean": "سجّل الدخول إلى DigitalOcean -> Networking -> Domains -> نطاقك.\nاختر A من القائمة المنسدلة لنوع السجل.\nاضبط Hostname على \"{host}\"، وWill Direct To على {ip}، وTTL على 3600.\nانقر على Create Record.",
+          "other": "سجّل الدخول إلى لوحة تحكم مزوّد DNS لديك.\nابحث عن قسم إدارة DNS لنطاقك.\nأنشئ سجل A جديداً يكون فيه Host/Name هو \"{host}\" ويشير إلى {ip}.\nاضبط TTL على 300 أو Automatic إن كان متاحاً.\nاحفظ، ثم انقر على \"{button}\" أدناه."
+        }
+      }
     }
   }
 }

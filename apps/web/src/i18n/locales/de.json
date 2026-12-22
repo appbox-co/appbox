@@ -1505,6 +1505,8 @@
       "copy": "Kopieren",
       "customTablesRevealFailed": "Wert konnte nicht angezeigt werden.",
       "vmControlPending": "Eine Anfrage zum Starten, Stoppen oder Neustarten der VM ist noch offen. Warte, bis sie abgeschlossen ist, bevor du den Betriebszustand oder die Ressourcen änderst.",
+      "customTablesDuplicateValue": "Eine Zeile mit diesem Wert gibt es bereits. Wähle einen anderen Wert.",
+      "customTablesMutationQueued": "Die Änderung wurde in die Warteschlange gestellt.",
       "customTablesMutationRowFallback": "Zeile #{id}",
       "customTablesFailedHistory": "Frühere fehlgeschlagene Änderungen ({count})",
       "customTablesFailedHistoryDescription": "Das sind frühere Versuche, nicht der aktuelle Status der Zeilen.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Passwort anzeigen",
       "hidePassword": "Passwort verbergen",
       "copied": "Kopiert",
-      "loading": "Wird geladen"
+      "loading": "Wird geladen",
+      "generatePassword": "Passwort erzeugen"
     },
     "shell": {
       "quickSearch": "Schnellsuche",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Auftauen fehlgeschlagen.",
       "runQuestion": "Möchtest du {label} wirklich ausführen?",
       "popupsBlocked": "Erlaube Pop-ups für Appbox.",
-      "generatePassword": "Passwort erzeugen",
       "columns": "Spalten",
       "hideSecret": "{title} verbergen",
       "revealSecret": "{title} anzeigen",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Kommentar löschen?",
       "loadFailed": "Kommentare konnten nicht geladen werden. Bitte versuche es erneut.",
       "empty": "Noch keine Kommentare."
+    },
+    "install": {
+      "invalidConfiguration": "Ungültige Konfiguration der Installationsfelder.",
+      "errorTitle": "{title} (Fehler {status})",
+      "noBoostSlots": "Für diese Appbox sind keine Boost-Slots verfügbar.",
+      "boostUnavailable": "Boost ist für diese Appbox derzeit nicht verfügbar.",
+      "openUrl": "URL öffnen",
+      "dns": {
+        "help": "Brauchst du Hilfe beim Hinzufügen dieses Records?",
+        "provider": "DNS-Anbieter auswählen...",
+        "type": "Typ",
+        "host": "Host / Name",
+        "value": "Wert (IP)",
+        "copyHost": "Hostnamen kopieren",
+        "loadIp": "Klicke auf „{button}“, um die IP zu laden",
+        "open": "{name} öffnen",
+        "otherProvider": "Anderer Anbieter",
+        "steps": {
+          "cloudflare": "Melde dich bei dash.cloudflare.com an und wähle deine Domain aus.\nGehe zu DNS -> Records -> Add record.\nSetze Type auf A, Name auf \"{host}\" und IPv4 address auf {ip}.\nSetze Proxy status auf \"DNS only\" (graue Wolke).\nKlicke auf Save.",
+          "namecheap": "Melde dich bei namecheap.com an -> Domain List -> Manage bei deiner Domain.\nKlicke auf den Tab Advanced DNS.\nKlicke unter Host Records auf Add New Record.\nSetze Type auf A Record, Host auf \"{host}\", Value auf {ip} und TTL auf Automatic.\nKlicke zum Speichern auf das grüne Häkchen.",
+          "godaddy": "Melde dich bei godaddy.com an -> My Products -> DNS neben deiner Domain.\nKlicke unter DNS Records auf Add.\nSetze Type auf A, Name auf \"{host}\", Value auf {ip} und TTL auf 1 hour.\nKlicke auf Save.",
+          "squarespace": "Melde dich bei account.squarespace.com an -> Domains -> deine Domain.\nKlicke auf DNS Settings -> Custom Records -> Add Record.\nSetze Type auf A, Host auf \"{host}\" und Data auf {ip}.\nKlicke auf Save.",
+          "route53": "Öffne die Route 53-Konsole -> Hosted zones -> deine Domain.\nKlicke auf Create record.\nSetze Record name auf \"{host}\", Type auf A, Value auf {ip} und TTL auf 300.\nKlicke auf Create records.",
+          "digitalocean": "Melde dich bei DigitalOcean an -> Networking -> Domains -> deine Domain.\nWähle A im Dropdown für den Record-Typ aus.\nSetze Hostname auf \"{host}\", Will Direct To auf {ip} und TTL auf 3600.\nKlicke auf Create Record.",
+          "other": "Melde dich im Kontrollpanel deines DNS-Anbieters an.\nSuche den Bereich für die DNS-Verwaltung deiner Domain.\nErstelle einen neuen A-Record mit Host/Name \"{host}\", der auf {ip} zeigt.\nSetze TTL auf 300 oder Automatic, falls verfügbar.\nSpeichere und klicke dann unten auf „{button}“."
+        }
+      }
     }
   }
 }

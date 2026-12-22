@@ -66,11 +66,15 @@ function isPlatformDomain(domain: Domain) {
   )
 }
 
-/** A domain the account owns, a subdomain of one, or a domain on its own. */
-type DomainKind = "base" | "managed" | "custom"
+/**
+ * A domain the account owns, a name that redirects to another, a subdomain of
+ * an owned domain, or a domain on its own.
+ */
+type DomainKind = "base" | "redirect" | "managed" | "custom"
 
 function kindOf(domain: Domain): DomainKind {
   if (domain.type === "domain") return "base"
+  if (domain.redirect_to) return "redirect"
   if (domain.type === "subdomain" && domain.parent !== null) return "managed"
   return "custom"
 }
@@ -79,6 +83,7 @@ function kindOf(domain: Domain): DomainKind {
 const KINDS = [
   { value: "base", labelKey: "typeBase", variant: "info" },
   { value: "managed", labelKey: "typeManaged", variant: "secondary" },
+  { value: "redirect", labelKey: "typeRedirect", variant: "neutral" },
   { value: "custom", labelKey: "typeCustom", variant: "outline" }
 ] as const satisfies readonly { value: DomainKind; [key: string]: string }[]
 
@@ -184,7 +189,10 @@ function KindBadge({ kind }: { kind: DomainKind }) {
   return <Badge variant={entry.variant}>{t(entry.labelKey)}</Badge>
 }
 
-/** The name itself. A domain an app answers on opens that app's address. */
+/**
+ * The name itself, and where it leads for a redirect. A domain an app answers
+ * on opens that app's address.
+ */
 function DomainName({ row, className }: { row: Row; className?: string }) {
   const tKumo = useTranslations("kumo.domains")
   const { domain } = row.domain
@@ -203,18 +211,31 @@ function DomainName({ row, className }: { row: Row; className?: string }) {
   }
 
   return (
-    <a
-      href={`https://${domain}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={tKumo("open", { domain })}
-      className={cn(
-        "block max-w-full truncate font-mono text-[0.9em] text-kumo-default no-underline hover:underline",
-        className
+    <span className="grid min-w-0">
+      <a
+        href={`https://${domain}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={tKumo("open", { domain })}
+        className={cn(
+          "block max-w-full truncate font-mono text-[0.9em] text-kumo-default no-underline hover:underline",
+          className
+        )}
+      >
+        {domain}
+      </a>
+      {row.domain.redirect_to && (
+        <span
+          title={row.domain.redirect_to}
+          className={cn(
+            "block max-w-full truncate font-mono text-[0.9em] text-kumo-subtle",
+            className
+          )}
+        >
+          → {row.domain.redirect_to}
+        </span>
       )}
-    >
-      {domain}
-    </a>
+    </span>
   )
 }
 
@@ -525,7 +546,9 @@ export function DomainsView({
       // The current page's rule for who gets the button, limited to the
       // domains the check can actually run for.
       checkable: domainKind === "custom" && isCheckable(domain) ? domain : null,
-      canDelete: children === 0 && domainKind !== "managed",
+      // An app's address or redirect is removed from the app's own page.
+      canDelete:
+        children === 0 && domainKind !== "managed" && domainKind !== "redirect",
       deleteBlocked: children > 0 && domainKind === "base"
     }
   })

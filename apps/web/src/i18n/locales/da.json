@@ -1505,6 +1505,8 @@
       "copy": "Kopiér",
       "customTablesRevealFailed": "Kunne ikke vise værdien.",
       "vmControlPending": "En anmodning om at starte, stoppe eller genstarte VM'en afventer stadig. Vent, til den er færdig, før du ændrer strømtilstand eller ressourcer.",
+      "customTablesDuplicateValue": "Der findes allerede en række med den værdi. Vælg en anden værdi.",
+      "customTablesMutationQueued": "Ændringen er sat i kø.",
       "customTablesMutationRowFallback": "Række #{id}",
       "customTablesFailedHistory": "Tidligere mislykkede ændringer ({count})",
       "customTablesFailedHistoryDescription": "Det er tidligere forsøg, ikke rækkernes aktuelle status.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Vis adgangskode",
       "hidePassword": "Skjul adgangskode",
       "copied": "Kopieret",
-      "loading": "Indlæser"
+      "loading": "Indlæser",
+      "generatePassword": "Generer adgangskode"
     },
     "shell": {
       "quickSearch": "Hurtig søgning",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Kunne ikke ophæve frysningen.",
       "runQuestion": "Er du sikker på, at du vil køre {label}?",
       "popupsBlocked": "Tillad pop op-vinduer for Appbox.",
-      "generatePassword": "Generer adgangskode",
       "columns": "Kolonner",
       "hideSecret": "Skjul {title}",
       "revealSecret": "Vis {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Slet kommentar?",
       "loadFailed": "Kommentarerne kunne ikke indlæses. Prøv igen.",
       "empty": "Ingen kommentarer endnu."
+    },
+    "install": {
+      "invalidConfiguration": "Ugyldig konfiguration af installationsfelter.",
+      "errorTitle": "{title} (Fejl {status})",
+      "noBoostSlots": "Der er ingen ledige boost-slots til denne Appbox.",
+      "boostUnavailable": "Boost er ikke tilgængelig for denne Appbox lige nu.",
+      "openUrl": "Åbn URL",
+      "dns": {
+        "help": "Brug for hjælp til at tilføje denne record?",
+        "provider": "Vælg din DNS-udbyder...",
+        "type": "Type",
+        "host": "Host / navn",
+        "value": "Værdi (IP)",
+        "copyHost": "Kopiér værtsnavn",
+        "loadIp": "Klik på \"{button}\" for at indlæse IP-adressen",
+        "open": "Åbn {name}",
+        "otherProvider": "Anden udbyder",
+        "steps": {
+          "cloudflare": "Log ind på dash.cloudflare.com, og vælg dit domæne.\nGå til DNS -> Records -> Add record.\nSæt Type til A, Name til \"{host}\" og IPv4 address til {ip}.\nSæt Proxy status til \"DNS only\" (grå sky).\nKlik på Save.",
+          "namecheap": "Log ind på namecheap.com -> Domain List -> Manage ud for dit domæne.\nKlik på fanen Advanced DNS.\nUnder Host Records skal du klikke på Add New Record.\nSæt Type til A Record, Host til \"{host}\", Value til {ip} og TTL til Automatic.\nKlik på det grønne flueben for at gemme.",
+          "godaddy": "Log ind på godaddy.com -> My Products -> DNS ud for dit domæne.\nUnder DNS Records skal du klikke på Add.\nSæt Type til A, Name til \"{host}\", Value til {ip} og TTL til 1 hour.\nKlik på Save.",
+          "squarespace": "Log ind på account.squarespace.com -> Domains -> dit domæne.\nKlik på DNS Settings -> Custom Records -> Add Record.\nSæt Type til A, Host til \"{host}\" og Data til {ip}.\nKlik på Save.",
+          "route53": "Åbn Route 53-konsollen -> Hosted zones -> dit domæne.\nKlik på Create record.\nSæt Record name til \"{host}\", Type til A, Value til {ip} og TTL til 300.\nKlik på Create records.",
+          "digitalocean": "Log ind på DigitalOcean -> Networking -> Domains -> dit domæne.\nVælg A i rullelisten med recordtyper.\nSæt Hostname til \"{host}\", Will Direct To til {ip} og TTL til 3600.\nKlik på Create Record.",
+          "other": "Log ind på din DNS-udbyders kontrolpanel.\nFind afsnittet til DNS-administration for dit domæne.\nOpret en ny A record med Host/Name \"{host}\", der peger på {ip}.\nSæt TTL til 300 eller Automatic, hvis det er muligt.\nGem, og klik derefter på \"{button}\" nedenfor."
+        }
+      }
     }
   }
 }

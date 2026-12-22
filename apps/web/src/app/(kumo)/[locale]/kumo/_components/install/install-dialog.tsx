@@ -13,7 +13,8 @@ import {
 import type { AppStoreItem } from "@/api/apps/app-store"
 import {
   computeInstallGuards,
-  getEffectiveAppSlots
+  getEffectiveAppSlots,
+  supportsRootDomain
 } from "@/api/apps/app-store"
 import {
   useAppBoostInfo,
@@ -23,7 +24,10 @@ import {
 } from "@/api/apps/hooks/use-app-store"
 import { useInstallValidation } from "@/api/apps/hooks/use-install-validation"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
-import { isLaunchWeekEnabled } from "@/config/launch-week-flags"
+import {
+  isLaunchWeekEnabled,
+  isNextLaunchWeekEnabled
+} from "@/config/launch-week-flags"
 import type { Cylo } from "@/lib/auth/session"
 import {
   clearInactiveInstallValues,
@@ -50,11 +54,6 @@ import {
   type InstallGuard
 } from "./logic"
 import { appCategoryIds, usePlanRestrictions } from "./use-plan-restrictions"
-
-/** Not in the translations: the current dialog's close button says this too. */
-const COPY = {
-  close: "Close"
-} as const
 
 /* -------------------------------------------------------------------------- */
 /*  Install dialog                                                             */
@@ -85,8 +84,9 @@ export function InstallDialog({
   onInstalled
 }: InstallDialogProps) {
   const t = useTranslations("appstore")
+  const tAll = useTranslations()
   const router = useRouter()
-  const { cylos: sessionCylos, user } = useAuth()
+  const { cylos: sessionCylos, user, isAdmin } = useAuth()
   const effectiveUserId = targetUserId ?? user?.id ?? 0
   const effectiveUserRole = targetUserRole ?? user?.roles
   const { data: cylosSummary } = useCylosSummary()
@@ -209,9 +209,18 @@ export function InstallDialog({
       (app.subdomain ? app.subdomain.trim().toLowerCase() : "") ||
       app.display_name.toLowerCase().replace(/[^a-z0-9-]/g, "") ||
       "",
+    rootDomain: false,
     dnsVerified: false
   })
   const [domainError, setDomainError] = useState<string>()
+  // Launch week day 2. cylo-api checks the caller, so this follows the
+  // signed-in user rather than the user an admin installs for.
+  const allowRootDomain =
+    supportsRootDomain(app) && isNextLaunchWeekEnabled("day_2", isAdmin)
+  const installOnRootDomain =
+    allowRootDomain &&
+    domainState.domainType === "custom" &&
+    domainState.rootDomain
   const [subdomainError, setSubdomainError] = useState<string>()
 
   const requiresDomain = app.RequiresDomain === 1
@@ -252,10 +261,10 @@ export function InstallDialog({
         error:
           error instanceof Error
             ? error.message
-            : "Invalid installation field configuration."
+            : tAll("kumo.install.invalidConfiguration")
       }
     }
-  }, [customFields, fieldValuesWithDefaults])
+  }, [customFields, fieldValuesWithDefaults, tAll])
 
   const visibleFields = useMemo(() => {
     return Object.entries(customFields).filter(([fname, field]) => {
@@ -520,7 +529,11 @@ export function InstallDialog({
         (domainState.domainType === "appbox"
           ? String(selectedCyloData?.domain_id ?? "")
           : "")
-      payload.subdomain = domainState.subdomain.trim().toLowerCase()
+      if (installOnRootDomain) {
+        payload.root_domain = true
+      } else {
+        payload.subdomain = domainState.subdomain.trim().toLowerCase()
+      }
       payload.domain_id = Number(effectiveDomainId)
     }
     for (const [name, field] of Object.entries(customFields)) {
@@ -542,6 +555,7 @@ export function InstallDialog({
     effectiveUserId,
     requiresDomain,
     domainState,
+    installOnRootDomain,
     selectedCyloData?.domain_id,
     showBoostSlider,
     boostSlots,
@@ -555,7 +569,9 @@ export function InstallDialog({
       !!selectedCylo &&
       customFieldsValid &&
       !installMutation.isPending &&
-      (!requiresDomain || validInstallSubdomain(domainState.subdomain.trim()))
+      (!requiresDomain ||
+        installOnRootDomain ||
+        validInstallSubdomain(domainState.subdomain.trim()))
   )
 
   // A server error on a field the dialog shows appears beside it. Any other
@@ -656,6 +672,7 @@ export function InstallDialog({
       domainType: "appbox",
       selectedDomainId: "",
       subdomain: defaultSubdomain,
+      rootDomain: false,
       dnsVerified: false
     })
     setDomainError(undefined)
@@ -702,7 +719,10 @@ export function InstallDialog({
         setDomainError(undefined)
       }
       const trimmedSub = domainState.subdomain.trim()
-      if (!trimmedSub) {
+      if (installOnRootDomain) {
+        // No subdomain to check; availability errors still block.
+        if (subdomainError) valid = false
+      } else if (!trimmedSub) {
         setSubdomainError(t("install.validation.required"))
         valid = false
       } else if (!validInstallSubdomain(trimmedSub)) {
@@ -726,6 +746,7 @@ export function InstallDialog({
     fieldActivity,
     requiresDomain,
     domainState,
+    installOnRootDomain,
     subdomainError,
     selectedCyloData?.domain_id,
     t
@@ -755,11 +776,7 @@ export function InstallDialog({
         router.push(kumoRoutes.installedApp(result.id))
       }
     } catch (error) {
-      const parsed = parseInstallError(
-        error,
-        t("install.dialog.installFailed"),
-        customFields
-      )
+      const parsed = parseInstallError(error, customFields, tAll)
       if (Object.keys(parsed.fieldErrors).length > 0) {
         setFieldErrors((prev) => ({ ...prev, ...parsed.fieldErrors }))
       }
@@ -807,8 +824,8 @@ export function InstallDialog({
   const boostUnavailableReason =
     boostInfo?.boost_install_block_reason ||
     (maxInstallBoostSlots <= 0
-      ? "No boost slots are available for this Appbox."
-      : "Boost is currently unavailable for this Appbox.")
+      ? tAll("kumo.install.noBoostSlots")
+      : tAll("kumo.install.boostUnavailable"))
   const boostUpgradeUrl = selectedCyloData?.whmcs_serviceid
     ? upgradeUrl(selectedCyloData.whmcs_serviceid)
     : undefined
@@ -836,12 +853,8 @@ export function InstallDialog({
 
   const parsedInstallError = useMemo(() => {
     if (!installMutation.error) return null
-    return parseInstallError(
-      installMutation.error,
-      t("install.dialog.installFailed"),
-      customFields
-    )
-  }, [installMutation.error, t, customFields])
+    return parseInstallError(installMutation.error, customFields, tAll)
+  }, [installMutation.error, tAll, customFields])
 
   // Apps with fields to fill in get the wider dialog, as in the current design.
   const wide = hasCustomFields || requiresDomain
@@ -1030,6 +1043,7 @@ export function InstallDialog({
                   cylos.find((c) => String(c.id) === selectedCylo) ?? null
                 }
                 state={domainState}
+                allowRootDomain={allowRootDomain}
                 domainError={
                   domainError ?? preflight.fieldErrors.domain_id?.message
                 }
@@ -1132,7 +1146,7 @@ export function InstallDialog({
               <Button
                 variant="ghost"
                 shape="square"
-                aria-label={COPY.close}
+                aria-label={tAll("kumo.common.close")}
                 icon={XIcon}
                 className="absolute end-4 top-4"
               />

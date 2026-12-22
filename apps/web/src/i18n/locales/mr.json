@@ -1505,6 +1505,8 @@
       "copy": "कॉपी",
       "customTablesRevealFailed": "मूल्य दाखवता आले नाही.",
       "vmControlPending": "VM ची पॉवर विनंती अजून प्रलंबित आहे. पॉवर किंवा संसाधने बदलण्यापूर्वी ती पूर्ण होण्याची वाट पाहा.",
+      "customTablesDuplicateValue": "या मूल्याची row आधीच अस्तित्वात आहे. वेगळे मूल्य निवडा.",
+      "customTablesMutationQueued": "बदल रांगेत जोडला गेला आहे.",
       "customTablesMutationRowFallback": "Row क्र. {id}",
       "customTablesFailedHistory": "आधीचे अयशस्वी बदल ({count})",
       "customTablesFailedHistoryDescription": "हे पूर्वीचे प्रयत्न आहेत, rows ची सध्याची स्थिती नाही.",
@@ -1899,7 +1901,8 @@
       "showPassword": "पासवर्ड दाखवा",
       "hidePassword": "पासवर्ड लपवा",
       "copied": "कॉपी झाले",
-      "loading": "लोड होत आहे"
+      "loading": "लोड होत आहे",
+      "generatePassword": "पासवर्ड तयार करा"
     },
     "shell": {
       "quickSearch": "झटपट शोध",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "अनफ्रीझ करता आले नाही.",
       "runQuestion": "तुम्हाला नक्की {label} चालवायचे आहे का?",
       "popupsBlocked": "Appbox साठी पॉप-अपला परवानगी द्या.",
-      "generatePassword": "पासवर्ड तयार करा",
       "columns": "कॉलम",
       "hideSecret": "{title} लपवा",
       "revealSecret": "{title} दाखवा",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "टिप्पणी हटवायची?",
       "loadFailed": "टिप्पण्या लोड करता आल्या नाहीत. कृपया पुन्हा प्रयत्न करा.",
       "empty": "अजून टिप्पण्या नाहीत."
+    },
+    "install": {
+      "invalidConfiguration": "इन्स्टॉलेशन field ची configuration अवैध आहे.",
+      "errorTitle": "{title} (त्रुटी {status})",
+      "noBoostSlots": "या Appbox साठी कोणतेही बूस्ट स्लॉट उपलब्ध नाहीत.",
+      "boostUnavailable": "या Appbox साठी Boost सध्या उपलब्ध नाही.",
+      "openUrl": "URL उघडा",
+      "dns": {
+        "help": "हा record जोडण्यासाठी मदत हवी आहे?",
+        "provider": "तुमचा DNS provider निवडा...",
+        "type": "प्रकार",
+        "host": "Host / नाव",
+        "value": "मूल्य (IP)",
+        "copyHost": "Host name copy करा",
+        "loadIp": "IP load करण्यासाठी \"{button}\" वर क्लिक करा",
+        "open": "{name} उघडा",
+        "otherProvider": "इतर provider",
+        "steps": {
+          "cloudflare": "dash.cloudflare.com वर लॉग इन करा आणि तुमचा domain निवडा.\nDNS -> Records -> Add record वर जा.\nType A, Name \"{host}\" आणि IPv4 address {ip} असे सेट करा.\nProxy status \"DNS only\" (राखाडी ढग) वर सेट करा.\nSave वर क्लिक करा.",
+          "namecheap": "namecheap.com वर लॉग इन करा -> Domain List -> तुमच्या domain शेजारील Manage.\nAdvanced DNS टॅबवर क्लिक करा.\nHost Records खाली Add New Record वर क्लिक करा.\nType A Record, Host \"{host}\", Value {ip} आणि TTL Automatic असे सेट करा.\nजतन करण्यासाठी हिरव्या चेकमार्कवर क्लिक करा.",
+          "godaddy": "godaddy.com वर लॉग इन करा -> My Products -> तुमच्या domain शेजारील DNS.\nDNS Records खाली Add वर क्लिक करा.\nType A, Name \"{host}\", Value {ip} आणि TTL 1 hour असे सेट करा.\nSave वर क्लिक करा.",
+          "squarespace": "account.squarespace.com वर लॉग इन करा -> Domains -> तुमचा domain.\nDNS Settings -> Custom Records -> Add Record वर क्लिक करा.\nType A, Host \"{host}\" आणि Data {ip} असे सेट करा.\nSave वर क्लिक करा.",
+          "route53": "Route 53 console उघडा -> Hosted zones -> तुमचा domain.\nCreate record वर क्लिक करा.\nRecord name \"{host}\", Type A, Value {ip} आणि TTL 300 असे सेट करा.\nCreate records वर क्लिक करा.",
+          "digitalocean": "DigitalOcean वर लॉग इन करा -> Networking -> Domains -> तुमचा domain.\nRecord type च्या dropdown मधून A निवडा.\nHostname \"{host}\", Will Direct To {ip} आणि TTL 3600 असे सेट करा.\nCreate Record वर क्लिक करा.",
+          "other": "तुमच्या DNS provider च्या control panel मध्ये लॉग इन करा.\nतुमच्या domain साठीचा DNS management विभाग शोधा.\nHost/Name \"{host}\" असलेला आणि {ip} कडे point करणारा नवीन A record तयार करा.\nTTL 300 वर, किंवा उपलब्ध असल्यास Automatic वर सेट करा.\nजतन करा, मग खालील \"{button}\" वर क्लिक करा."
+        }
+      }
     }
   }
 }

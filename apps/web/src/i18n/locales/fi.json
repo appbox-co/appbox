@@ -1505,6 +1505,8 @@
       "copy": "Kopioi",
       "customTablesRevealFailed": "Arvon näyttäminen epäonnistui.",
       "vmControlPending": "VM:n käynnistys-, pysäytys- tai uudelleenkäynnistyspyyntö on vielä kesken. Odota sen valmistumista ennen kuin muutat virtatilaa tai resursseja.",
+      "customTablesDuplicateValue": "Rivi, jolla on tämä arvo, on jo olemassa. Valitse toinen arvo.",
+      "customTablesMutationQueued": "Muutos lisättiin jonoon.",
       "customTablesMutationRowFallback": "Rivi #{id}",
       "customTablesFailedHistory": "Aiemmat epäonnistuneet muutokset ({count})",
       "customTablesFailedHistoryDescription": "Nämä ovat aiempia yrityksiä, eivät rivien nykyinen tila.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Näytä salasana",
       "hidePassword": "Piilota salasana",
       "copied": "Kopioitu",
-      "loading": "Ladataan"
+      "loading": "Ladataan",
+      "generatePassword": "Luo salasana"
     },
     "shell": {
       "quickSearch": "Pikahaku",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Jäädytyksen poisto epäonnistui.",
       "runQuestion": "Haluatko varmasti suorittaa toiminnon {label}?",
       "popupsBlocked": "Salli Appboxin ponnahdusikkunat.",
-      "generatePassword": "Luo salasana",
       "columns": "Sarakkeet",
       "hideSecret": "Piilota: {title}",
       "revealSecret": "Näytä: {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Poistetaanko kommentti?",
       "loadFailed": "Kommenttien lataaminen epäonnistui. Yritä uudelleen.",
       "empty": "Ei kommentteja vielä."
+    },
+    "install": {
+      "invalidConfiguration": "Asennuskenttien määritys on virheellinen.",
+      "errorTitle": "{title} (virhe {status})",
+      "noBoostSlots": "Tälle Appboxille ei ole vapaita Boost-slotteja.",
+      "boostUnavailable": "Boost ei ole tällä hetkellä käytettävissä tälle Appboxille.",
+      "openUrl": "Avaa URL-osoite",
+      "dns": {
+        "help": "Tarvitsetko apua tämän tietueen lisäämiseen?",
+        "provider": "Valitse DNS-palveluntarjoajasi...",
+        "type": "Tyyppi",
+        "host": "Host / nimi",
+        "value": "Arvo (IP)",
+        "copyHost": "Kopioi isäntänimi",
+        "loadIp": "Lataa IP-osoite valitsemalla \"{button}\"",
+        "open": "Avaa {name}",
+        "otherProvider": "Muu palveluntarjoaja",
+        "steps": {
+          "cloudflare": "Kirjaudu osoitteeseen dash.cloudflare.com ja valitse verkkotunnuksesi.\nSiirry kohtaan DNS -> Records -> Add record.\nAseta Type-kenttään A, Name-kenttään \"{host}\" ja IPv4 address -kenttään {ip}.\nAseta Proxy status -asetukseksi \"DNS only\" (harmaa pilvi).\nNapsauta Save.",
+          "namecheap": "Kirjaudu osoitteeseen namecheap.com -> Domain List -> Manage verkkotunnuksesi kohdalla.\nNapsauta Advanced DNS -välilehteä.\nNapsauta Host Records -kohdassa Add New Record.\nAseta Type-kenttään A Record, Host-kenttään \"{host}\", Value-kenttään {ip} ja TTL-kenttään Automatic.\nTallenna napsauttamalla vihreää valintamerkkiä.",
+          "godaddy": "Kirjaudu osoitteeseen godaddy.com -> My Products -> DNS verkkotunnuksesi vieressä.\nNapsauta DNS Records -kohdassa Add.\nAseta Type-kenttään A, Name-kenttään \"{host}\", Value-kenttään {ip} ja TTL-kenttään 1 hour.\nNapsauta Save.",
+          "squarespace": "Kirjaudu osoitteeseen account.squarespace.com -> Domains -> verkkotunnuksesi.\nNapsauta DNS Settings -> Custom Records -> Add Record.\nAseta Type-kenttään A, Host-kenttään \"{host}\" ja Data-kenttään {ip}.\nNapsauta Save.",
+          "route53": "Avaa Route 53 -konsoli -> Hosted zones -> verkkotunnuksesi.\nNapsauta Create record.\nAseta Record name -kenttään \"{host}\", Type-kenttään A, Value-kenttään {ip} ja TTL-kenttään 300.\nNapsauta Create records.",
+          "digitalocean": "Kirjaudu palveluun DigitalOcean -> Networking -> Domains -> verkkotunnuksesi.\nValitse tietuetyypin pudotusvalikosta A.\nAseta Hostname-kenttään \"{host}\", Will Direct To -kenttään {ip} ja TTL-kenttään 3600.\nNapsauta Create Record.",
+          "other": "Kirjaudu DNS-palveluntarjoajasi hallintapaneeliin.\nEtsi verkkotunnuksesi DNS-hallintaosio.\nLuo uusi A-tietue, jonka Host/Name on \"{host}\" ja joka osoittaa osoitteeseen {ip}.\nAseta TTL-arvoksi 300 tai Automatic, jos se on valittavissa.\nTallenna ja valitse sitten alta \"{button}\"."
+        }
+      }
     }
   }
 }

@@ -1505,6 +1505,8 @@
       "copy": "コピー",
       "customTablesRevealFailed": "値を表示できませんでした。",
       "vmControlPending": "VM の電源操作のリクエストがまだ処理中です。電源やリソースを変更する前に、完了するまでお待ちください。",
+      "customTablesDuplicateValue": "その値の行はすでに存在します。別の値を選んでください。",
+      "customTablesMutationQueued": "変更をキューに追加しました。",
       "customTablesMutationRowFallback": "行 #{id}",
       "customTablesFailedHistory": "過去に失敗した変更（{count}）",
       "customTablesFailedHistoryDescription": "これらは過去の試行であり、行の現在の状態ではありません。",
@@ -1899,7 +1901,8 @@
       "showPassword": "パスワードを表示",
       "hidePassword": "パスワードを非表示",
       "copied": "コピーしました",
-      "loading": "読み込み中"
+      "loading": "読み込み中",
+      "generatePassword": "パスワードを生成"
     },
     "shell": {
       "quickSearch": "クイック検索",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "凍結の解除に失敗しました。",
       "runQuestion": "{label} を実行してもよろしいですか？",
       "popupsBlocked": "Appbox のポップアップを許可してください。",
-      "generatePassword": "パスワードを生成",
       "columns": "列",
       "hideSecret": "{title}を非表示",
       "revealSecret": "{title}を表示",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "コメントを削除しますか？",
       "loadFailed": "コメントの読み込みに失敗しました。もう一度お試しください。",
       "empty": "コメントはまだありません。"
+    },
+    "install": {
+      "invalidConfiguration": "インストール項目の設定が正しくありません。",
+      "errorTitle": "{title}（エラー {status}）",
+      "noBoostSlots": "この Appbox で利用できる Boost スロットはありません。",
+      "boostUnavailable": "この Appbox では現在 Boost を利用できません。",
+      "openUrl": "URL を開く",
+      "dns": {
+        "help": "このレコードの追加方法がわかりませんか？",
+        "provider": "DNS プロバイダーを選択...",
+        "type": "種類",
+        "host": "ホスト / 名前",
+        "value": "値（IP）",
+        "copyHost": "ホスト名をコピー",
+        "loadIp": "「{button}」をクリックして IP を読み込んでください",
+        "open": "{name} を開く",
+        "otherProvider": "その他のプロバイダー",
+        "steps": {
+          "cloudflare": "dash.cloudflare.com にログインし、ドメインを選択します。\nDNS -> Records -> Add record の順に進みます。\nType を A、Name を \"{host}\"、IPv4 address を {ip} に設定します。\nProxy status を \"DNS only\"（グレーの雲）に設定します。\nSave をクリックします。",
+          "namecheap": "namecheap.com にログインし、Domain List -> ドメインの横の Manage を開きます。\nAdvanced DNS タブをクリックします。\nHost Records の下にある Add New Record をクリックします。\nType を A Record、Host を \"{host}\"、Value を {ip}、TTL を Automatic に設定します。\n緑色のチェックマークをクリックして保存します。",
+          "godaddy": "godaddy.com にログインし、My Products -> ドメインの横の DNS を開きます。\nDNS Records の下にある Add をクリックします。\nType を A、Name を \"{host}\"、Value を {ip}、TTL を 1 hour に設定します。\nSave をクリックします。",
+          "squarespace": "account.squarespace.com にログインし、Domains -> 対象のドメインを開きます。\nDNS Settings -> Custom Records -> Add Record の順にクリックします。\nType を A、Host を \"{host}\"、Data を {ip} に設定します。\nSave をクリックします。",
+          "route53": "Route 53 console を開き、Hosted zones -> 対象のドメインを選択します。\nCreate record をクリックします。\nRecord name を \"{host}\"、Type を A、Value を {ip}、TTL を 300 に設定します。\nCreate records をクリックします。",
+          "digitalocean": "DigitalOcean にログインし、Networking -> Domains -> 対象のドメインを開きます。\nレコードタイプのドロップダウンから A を選択します。\nHostname を \"{host}\"、Will Direct To を {ip}、TTL を 3600 に設定します。\nCreate Record をクリックします。",
+          "other": "DNS プロバイダーの管理画面にログインします。\nドメインの DNS 管理セクションを開きます。\nHost/Name が \"{host}\" で {ip} を指す A レコードを新しく作成します。\nTTL を 300、または選べる場合は Automatic に設定します。\n保存してから、下の「{button}」をクリックします。"
+        }
+      }
     }
   }
 }

@@ -1505,6 +1505,8 @@
       "copy": "Kopyala",
       "customTablesRevealFailed": "Değer gösterilemedi.",
       "vmControlPending": "Bekleyen bir VM güç isteği var. Güç durumunu veya kaynakları değiştirmeden önce isteğin tamamlanmasını bekleyin.",
+      "customTablesDuplicateValue": "Bu değere sahip bir satır zaten var. Farklı bir değer seçin.",
+      "customTablesMutationQueued": "Değişiklik sıraya alındı.",
       "customTablesMutationRowFallback": "Satır #{id}",
       "customTablesFailedHistory": "Önceki başarısız değişiklikler ({count})",
       "customTablesFailedHistoryDescription": "Bunlar geçmiş denemelerdir, satırların güncel durumu değildir.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Parolayı göster",
       "hidePassword": "Parolayı gizle",
       "copied": "Kopyalandı",
-      "loading": "Yükleniyor"
+      "loading": "Yükleniyor",
+      "generatePassword": "Parola oluştur"
     },
     "shell": {
       "quickSearch": "Hızlı arama",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Dondurma kaldırılamadı.",
       "runQuestion": "{label} işlemini çalıştırmak istediğinizden emin misiniz?",
       "popupsBlocked": "Appbox için açılır pencerelere izin verin.",
-      "generatePassword": "Parola oluştur",
       "columns": "Sütunlar",
       "hideSecret": "Gizle: {title}",
       "revealSecret": "Göster: {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Yorum silinsin mi?",
       "loadFailed": "Yorumlar yüklenemedi. Lütfen tekrar deneyin.",
       "empty": "Henüz yorum yok."
+    },
+    "install": {
+      "invalidConfiguration": "Kurulum alanı yapılandırması geçersiz.",
+      "errorTitle": "{title} (Hata {status})",
+      "noBoostSlots": "Bu Appbox için kullanılabilir boost slotu yok.",
+      "boostUnavailable": "Boost şu anda bu Appbox için kullanılamıyor.",
+      "openUrl": "URL adresini aç",
+      "dns": {
+        "help": "Bu kaydı eklemek için yardım mı gerekiyor?",
+        "provider": "DNS sağlayıcınızı seçin...",
+        "type": "Tür",
+        "host": "Host / Ad",
+        "value": "Değer (IP)",
+        "copyHost": "Host adını kopyala",
+        "loadIp": "IP adresini yüklemek için \"{button}\" düğmesine tıklayın",
+        "open": "{name} sitesini aç",
+        "otherProvider": "Diğer sağlayıcı",
+        "steps": {
+          "cloudflare": "dash.cloudflare.com adresinde oturum açın ve domaininizi seçin.\nDNS -> Records -> Add record yolunu izleyin.\nType alanını A, Name alanını \"{host}\", IPv4 address alanını {ip} olarak ayarlayın.\nProxy status ayarını \"DNS only\" (gri bulut) yapın.\nSave düğmesine tıklayın.",
+          "namecheap": "namecheap.com adresinde oturum açın -> Domain List -> domaininizin yanındaki Manage.\nAdvanced DNS sekmesine tıklayın.\nHost Records altında Add New Record seçeneğine tıklayın.\nType alanını A Record, Host alanını \"{host}\", Value alanını {ip}, TTL alanını Automatic olarak ayarlayın.\nKaydetmek için yeşil onay işaretine tıklayın.",
+          "godaddy": "godaddy.com adresinde oturum açın -> My Products -> domaininizin yanındaki DNS.\nDNS Records altında Add düğmesine tıklayın.\nType alanını A, Name alanını \"{host}\", Value alanını {ip}, TTL alanını 1 hour olarak ayarlayın.\nSave düğmesine tıklayın.",
+          "squarespace": "account.squarespace.com adresinde oturum açın -> Domains -> domaininiz.\nDNS Settings -> Custom Records -> Add Record yolunu izleyin.\nType alanını A, Host alanını \"{host}\", Data alanını {ip} olarak ayarlayın.\nSave düğmesine tıklayın.",
+          "route53": "Route 53 konsolunu açın -> Hosted zones -> domaininiz.\nCreate record düğmesine tıklayın.\nRecord name alanını \"{host}\", Type alanını A, Value alanını {ip}, TTL alanını 300 olarak ayarlayın.\nCreate records düğmesine tıklayın.",
+          "digitalocean": "DigitalOcean hesabınızda oturum açın -> Networking -> Domains -> domaininiz.\nKayıt türü açılır listesinden A seçin.\nHostname alanını \"{host}\", Will Direct To alanını {ip}, TTL alanını 3600 olarak ayarlayın.\nCreate Record düğmesine tıklayın.",
+          "other": "DNS sağlayıcınızın kontrol panelinde oturum açın.\nDomaininizin DNS yönetimi bölümünü bulun.\nHost/Name değeri \"{host}\" olan ve {ip} adresini gösteren yeni bir A kaydı oluşturun.\nTTL değerini 300 veya varsa Automatic yapın.\nKaydedin, ardından aşağıdaki \"{button}\" düğmesine tıklayın."
+        }
+      }
     }
   }
 }

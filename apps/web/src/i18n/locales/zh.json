@@ -1499,6 +1499,8 @@
       "copy": "复制",
       "customTablesRevealFailed": "无法显示该值。",
       "vmControlPending": "还有一个 VM 电源请求正在处理中。请等它完成后再更改电源状态或资源。",
+      "customTablesDuplicateValue": "已存在具有该值的行。请选择其他值。",
+      "customTablesMutationQueued": "更改已加入队列。",
       "customTablesMutationRowFallback": "行 #{id}",
       "customTablesFailedHistory": "之前失败的更改（{count}）",
       "customTablesFailedHistoryDescription": "这些是过去的尝试记录，并非各行的当前状态。",
@@ -1893,7 +1895,8 @@
       "showPassword": "显示密码",
       "hidePassword": "隐藏密码",
       "copied": "已复制",
-      "loading": "正在加载"
+      "loading": "正在加载",
+      "generatePassword": "生成密码"
     },
     "shell": {
       "quickSearch": "快速搜索",
@@ -2497,7 +2500,6 @@
       "unfreezeFailed": "解冻失败。",
       "runQuestion": "确定要运行 {label} 吗？",
       "popupsBlocked": "请允许 Appbox 弹出窗口。",
-      "generatePassword": "生成密码",
       "columns": "列",
       "hideSecret": "隐藏{title}",
       "revealSecret": "显示{title}",
@@ -2862,6 +2864,33 @@
       "deleteTitle": "删除评论？",
       "loadFailed": "加载评论失败。请重试。",
       "empty": "还没有评论。"
+    },
+    "install": {
+      "invalidConfiguration": "安装字段配置无效。",
+      "errorTitle": "{title}（错误 {status}）",
+      "noBoostSlots": "此 Appbox 没有可用的 Boost Slots。",
+      "boostUnavailable": "此 Appbox 当前无法使用 Boost。",
+      "openUrl": "打开网址",
+      "dns": {
+        "help": "添加此记录需要帮助吗？",
+        "provider": "选择你的 DNS 服务商...",
+        "type": "类型",
+        "host": "主机 / 名称",
+        "value": "值（IP）",
+        "copyHost": "复制主机名",
+        "loadIp": "点击“{button}”以加载 IP",
+        "open": "打开 {name}",
+        "otherProvider": "其他服务商",
+        "steps": {
+          "cloudflare": "登录 dash.cloudflare.com 并选择你的域名。\n前往 DNS -> Records -> Add record。\n将 Type 设为 A，Name 设为“{host}”，IPv4 address 设为 {ip}。\n将 Proxy status 设为“DNS only”（灰色云朵）。\n点击 Save。",
+          "namecheap": "登录 namecheap.com -> Domain List -> 点击你的域名旁的 Manage。\n点击 Advanced DNS 标签页。\n在 Host Records 下点击 Add New Record。\n将 Type 设为 A Record，Host 设为“{host}”，Value 设为 {ip}，TTL 设为 Automatic。\n点击绿色对勾保存。",
+          "godaddy": "登录 godaddy.com -> My Products -> 你的域名旁的 DNS。\n在 DNS Records 下点击 Add。\n将 Type 设为 A，Name 设为“{host}”，Value 设为 {ip}，TTL 设为 1 hour。\n点击 Save。",
+          "squarespace": "登录 account.squarespace.com -> Domains -> 你的域名。\n点击 DNS Settings -> Custom Records -> Add Record。\n将 Type 设为 A，Host 设为“{host}”，Data 设为 {ip}。\n点击 Save。",
+          "route53": "打开 Route 53 控制台 -> Hosted zones -> 你的域名。\n点击 Create record。\n将 Record name 设为“{host}”，Type 设为 A，Value 设为 {ip}，TTL 设为 300。\n点击 Create records。",
+          "digitalocean": "登录 DigitalOcean -> Networking -> Domains -> 你的域名。\n在记录类型下拉菜单中选择 A。\n将 Hostname 设为“{host}”，Will Direct To 设为 {ip}，TTL 设为 3600。\n点击 Create Record。",
+          "other": "登录你的 DNS 服务商控制面板。\n找到你的域名的 DNS 管理部分。\n新建一条 A 记录，Host/Name 填“{host}”，指向 {ip}。\n将 TTL 设为 300，或在可用时设为 Automatic。\n保存后，点击下方的“{button}”。"
+        }
+      }
     }
   }
 }

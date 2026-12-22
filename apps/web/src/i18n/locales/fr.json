@@ -1505,6 +1505,8 @@
       "copy": "Copier",
       "customTablesRevealFailed": "Impossible d'afficher la valeur.",
       "vmControlPending": "Une demande de démarrage, d'arrêt ou de redémarrage de la VM est encore en attente. Attendez qu'elle se termine avant de modifier l'alimentation ou les ressources.",
+      "customTablesDuplicateValue": "Une ligne avec cette valeur existe déjà. Choisissez une autre valeur.",
+      "customTablesMutationQueued": "La modification a été mise en file d'attente.",
       "customTablesMutationRowFallback": "Ligne n° {id}",
       "customTablesFailedHistory": "Modifications précédentes en échec ({count})",
       "customTablesFailedHistoryDescription": "Il s'agit d'anciennes tentatives, et non de l'état actuel des lignes.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Afficher le mot de passe",
       "hidePassword": "Masquer le mot de passe",
       "copied": "Copié",
-      "loading": "Chargement"
+      "loading": "Chargement",
+      "generatePassword": "Générer un mot de passe"
     },
     "shell": {
       "quickSearch": "Recherche rapide",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Échec du dégel.",
       "runQuestion": "Voulez-vous vraiment exécuter {label} ?",
       "popupsBlocked": "Autorisez les fenêtres pop-up pour Appbox.",
-      "generatePassword": "Générer un mot de passe",
       "columns": "Colonnes",
       "hideSecret": "Masquer {title}",
       "revealSecret": "Révéler {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Supprimer le commentaire ?",
       "loadFailed": "Impossible de charger les commentaires. Veuillez réessayer.",
       "empty": "Aucun commentaire pour le moment."
+    },
+    "install": {
+      "invalidConfiguration": "Configuration des champs d'installation non valide.",
+      "errorTitle": "{title} (erreur {status})",
+      "noBoostSlots": "Aucun slot de boost n'est disponible pour cette Appbox.",
+      "boostUnavailable": "Le boost est actuellement indisponible pour cette Appbox.",
+      "openUrl": "Ouvrir l'URL",
+      "dns": {
+        "help": "Besoin d'aide pour ajouter cet enregistrement ?",
+        "provider": "Sélectionnez votre fournisseur DNS...",
+        "type": "Type",
+        "host": "Hôte / Nom",
+        "value": "Valeur (IP)",
+        "copyHost": "Copier le nom d'hôte",
+        "loadIp": "Cliquez sur « {button} » pour charger l'IP",
+        "open": "Ouvrir {name}",
+        "otherProvider": "Autre fournisseur",
+        "steps": {
+          "cloudflare": "Connectez-vous à dash.cloudflare.com et sélectionnez votre domaine.\nAllez dans DNS -> Records -> Add record.\nRéglez Type sur A, Name sur \"{host}\", IPv4 address sur {ip}.\nRéglez Proxy status sur \"DNS only\" (nuage gris).\nCliquez sur Save.",
+          "namecheap": "Connectez-vous à namecheap.com -> Domain List -> Manage à côté de votre domaine.\nCliquez sur l'onglet Advanced DNS.\nSous Host Records, cliquez sur Add New Record.\nRéglez Type sur A Record, Host sur \"{host}\", Value sur {ip}, TTL sur Automatic.\nCliquez sur la coche verte pour enregistrer.",
+          "godaddy": "Connectez-vous à godaddy.com -> My Products -> DNS à côté de votre domaine.\nSous DNS Records, cliquez sur Add.\nRéglez Type sur A, Name sur \"{host}\", Value sur {ip}, TTL sur 1 hour.\nCliquez sur Save.",
+          "squarespace": "Connectez-vous à account.squarespace.com -> Domains -> votre domaine.\nCliquez sur DNS Settings -> Custom Records -> Add Record.\nRéglez Type sur A, Host sur \"{host}\", Data sur {ip}.\nCliquez sur Save.",
+          "route53": "Ouvrez la console Route 53 -> Hosted zones -> votre domaine.\nCliquez sur Create record.\nRéglez Record name sur \"{host}\", Type sur A, Value sur {ip}, TTL sur 300.\nCliquez sur Create records.",
+          "digitalocean": "Connectez-vous à DigitalOcean -> Networking -> Domains -> votre domaine.\nSélectionnez A dans la liste déroulante des types d'enregistrement.\nRéglez Hostname sur \"{host}\", Will Direct To sur {ip}, TTL sur 3600.\nCliquez sur Create Record.",
+          "other": "Connectez-vous au panneau de contrôle de votre fournisseur DNS.\nTrouvez la section de gestion DNS de votre domaine.\nCréez un enregistrement A avec Host/Name \"{host}\" pointant vers {ip}.\nRéglez TTL sur 300 ou Automatic si disponible.\nEnregistrez, puis cliquez sur « {button} » ci-dessous."
+        }
+      }
     }
   }
 }

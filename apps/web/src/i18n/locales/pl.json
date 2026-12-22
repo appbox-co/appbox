@@ -1505,6 +1505,8 @@
       "copy": "Kopiuj",
       "customTablesRevealFailed": "Nie udało się wyświetlić wartości.",
       "vmControlPending": "Żądanie uruchomienia, zatrzymania lub ponownego uruchomienia VM wciąż oczekuje. Poczekaj na jego zakończenie, zanim zmienisz stan zasilania lub zasoby.",
+      "customTablesDuplicateValue": "Wiersz z tą wartością już istnieje. Wybierz inną wartość.",
+      "customTablesMutationQueued": "Zmiana trafiła do kolejki.",
       "customTablesMutationRowFallback": "Wiersz #{id}",
       "customTablesFailedHistory": "Poprzednie nieudane zmiany ({count})",
       "customTablesFailedHistoryDescription": "To wcześniejsze próby, a nie obecny stan wierszy.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Pokaż hasło",
       "hidePassword": "Ukryj hasło",
       "copied": "Skopiowano",
-      "loading": "Ładowanie"
+      "loading": "Ładowanie",
+      "generatePassword": "Wygeneruj hasło"
     },
     "shell": {
       "quickSearch": "Szybkie wyszukiwanie",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Nie udało się odmrozić.",
       "runQuestion": "Czy na pewno chcesz uruchomić {label}?",
       "popupsBlocked": "Zezwól na wyskakujące okna dla Appbox.",
-      "generatePassword": "Wygeneruj hasło",
       "columns": "Kolumny",
       "hideSecret": "Ukryj {title}",
       "revealSecret": "Pokaż {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Usunąć komentarz?",
       "loadFailed": "Nie udało się wczytać komentarzy. Spróbuj ponownie.",
       "empty": "Brak komentarzy."
+    },
+    "install": {
+      "invalidConfiguration": "Nieprawidłowa konfiguracja pola instalacji.",
+      "errorTitle": "{title} (Błąd {status})",
+      "noBoostSlots": "Brak dostępnych slotów boostu dla tego Appboxa.",
+      "boostUnavailable": "Boost jest obecnie niedostępny dla tego Appboxa.",
+      "openUrl": "Otwórz URL",
+      "dns": {
+        "help": "Potrzebujesz pomocy z dodaniem tego rekordu?",
+        "provider": "Wybierz dostawcę DNS...",
+        "type": "Typ",
+        "host": "Host / Nazwa",
+        "value": "Wartość (IP)",
+        "copyHost": "Kopiuj nazwę hosta",
+        "loadIp": "Kliknij „{button}”, aby wczytać adres IP",
+        "open": "Otwórz {name}",
+        "otherProvider": "Inny dostawca",
+        "steps": {
+          "cloudflare": "Zaloguj się na dash.cloudflare.com i wybierz swoją domenę.\nPrzejdź do DNS -> Records -> Add record.\nUstaw Type na A, Name na \"{host}\", a IPv4 address na {ip}.\nUstaw Proxy status na \"DNS only\" (szara chmurka).\nKliknij Save.",
+          "namecheap": "Zaloguj się na namecheap.com -> Domain List -> Manage przy swojej domenie.\nKliknij kartę Advanced DNS.\nW sekcji Host Records kliknij Add New Record.\nUstaw Type na A Record, Host na \"{host}\", Value na {ip}, a TTL na Automatic.\nKliknij zielony znacznik, aby zapisać.",
+          "godaddy": "Zaloguj się na godaddy.com -> My Products -> DNS obok swojej domeny.\nW sekcji DNS Records kliknij Add.\nUstaw Type na A, Name na \"{host}\", Value na {ip}, a TTL na 1 hour.\nKliknij Save.",
+          "squarespace": "Zaloguj się na account.squarespace.com -> Domains -> Twoja domena.\nKliknij DNS Settings -> Custom Records -> Add Record.\nUstaw Type na A, Host na \"{host}\", a Data na {ip}.\nKliknij Save.",
+          "route53": "Otwórz konsolę Route 53 -> Hosted zones -> Twoja domena.\nKliknij Create record.\nUstaw Record name na \"{host}\", Type na A, Value na {ip}, a TTL na 300.\nKliknij Create records.",
+          "digitalocean": "Zaloguj się do DigitalOcean -> Networking -> Domains -> Twoja domena.\nWybierz A z listy typów rekordów.\nUstaw Hostname na \"{host}\", Will Direct To na {ip}, a TTL na 3600.\nKliknij Create Record.",
+          "other": "Zaloguj się do panelu swojego dostawcy DNS.\nZnajdź sekcję zarządzania DNS dla swojej domeny.\nUtwórz nowy rekord A z Host/Name \"{host}\" wskazujący na {ip}.\nUstaw TTL na 300 lub Automatic, jeśli jest dostępne.\nZapisz, a następnie kliknij „{button}” poniżej."
+        }
+      }
     }
   }
 }

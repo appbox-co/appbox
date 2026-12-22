@@ -1505,6 +1505,8 @@
       "copy": "కాపీ",
       "customTablesRevealFailed": "విలువను చూపించడంలో విఫలమైంది.",
       "vmControlPending": "VM పవర్ అభ్యర్థన ఒకటి ఇంకా పెండింగ్‌లో ఉంది. పవర్ లేదా resources మార్చే ముందు అది పూర్తయ్యే వరకు వేచి ఉండండి.",
+      "customTablesDuplicateValue": "ఈ విలువతో row ఇప్పటికే ఉంది. వేరే విలువను ఎంచుకోండి.",
+      "customTablesMutationQueued": "మార్పు queueలో చేర్చబడింది.",
       "customTablesMutationRowFallback": "Row నంబర్ {id}",
       "customTablesFailedHistory": "గతంలో విఫలమైన మార్పులు ({count})",
       "customTablesFailedHistoryDescription": "ఇవి గత ప్రయత్నాలు, rows ప్రస్తుత స్థితి కాదు.",
@@ -1899,7 +1901,8 @@
       "showPassword": "పాస్‌వర్డ్ చూపించండి",
       "hidePassword": "పాస్‌వర్డ్ దాచండి",
       "copied": "కాపీ అయింది",
-      "loading": "లోడ్ అవుతోంది"
+      "loading": "లోడ్ అవుతోంది",
+      "generatePassword": "పాస్‌వర్డ్ రూపొందించండి"
     },
     "shell": {
       "quickSearch": "క్విక్ సెర్చ్",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "అన్‌ఫ్రీజ్ కాలేదు.",
       "runQuestion": "మీరు ఖచ్చితంగా {label}ను అమలు చేయాలనుకుంటున్నారా?",
       "popupsBlocked": "Appbox కోసం పాప్-అప్‌లను అనుమతించండి.",
-      "generatePassword": "పాస్‌వర్డ్ రూపొందించండి",
       "columns": "కాలమ్‌లు",
       "hideSecret": "{title} దాచండి",
       "revealSecret": "{title} చూపించండి",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "వ్యాఖ్యను తొలగించాలా?",
       "loadFailed": "వ్యాఖ్యలు లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
       "empty": "ఇంకా వ్యాఖ్యలు లేవు."
+    },
+    "install": {
+      "invalidConfiguration": "ఇన్‌స్టాలేషన్ field configuration చెల్లదు.",
+      "errorTitle": "{title} (లోపం {status})",
+      "noBoostSlots": "ఈ Appbox కు boost slots అందుబాటులో లేవు.",
+      "boostUnavailable": "ఈ Appbox కు Boost ప్రస్తుతం అందుబాటులో లేదు.",
+      "openUrl": "URL తెరవండి",
+      "dns": {
+        "help": "ఈ record జోడించడంలో సహాయం కావాలా?",
+        "provider": "మీ DNS provider ను ఎంచుకోండి...",
+        "type": "రకం",
+        "host": "హోస్ట్ / పేరు",
+        "value": "విలువ (IP)",
+        "copyHost": "Host పేరు copy చేయండి",
+        "loadIp": "IP load చేయడానికి \"{button}\" పై క్లిక్ చేయండి",
+        "open": "{name} తెరవండి",
+        "otherProvider": "ఇతర provider",
+        "steps": {
+          "cloudflare": "dash.cloudflare.com లో log in అయి మీ domain ఎంచుకోండి.\nDNS -> Records -> Add record కు వెళ్లండి.\nType ను A గా, Name ను \"{host}\" గా, IPv4 address ను {ip} గా సెట్ చేయండి.\nProxy status ను \"DNS only\" (బూడిద రంగు cloud) గా సెట్ చేయండి.\nSave క్లిక్ చేయండి.",
+          "namecheap": "namecheap.com లో log in అవ్వండి -> Domain List -> మీ domain పక్కన Manage.\nAdvanced DNS tab పై క్లిక్ చేయండి.\nHost Records కింద Add New Record క్లిక్ చేయండి.\nType ను A Record గా, Host ను \"{host}\" గా, Value ను {ip} గా, TTL ను Automatic గా సెట్ చేయండి.\nసేవ్ చేయడానికి ఆకుపచ్చ checkmark క్లిక్ చేయండి.",
+          "godaddy": "godaddy.com లో log in అవ్వండి -> My Products -> మీ domain పక్కన DNS.\nDNS Records కింద Add క్లిక్ చేయండి.\nType ను A గా, Name ను \"{host}\" గా, Value ను {ip} గా, TTL ను 1 hour గా సెట్ చేయండి.\nSave క్లిక్ చేయండి.",
+          "squarespace": "account.squarespace.com లో log in అవ్వండి -> Domains -> మీ domain.\nDNS Settings -> Custom Records -> Add Record క్లిక్ చేయండి.\nType ను A గా, Host ను \"{host}\" గా, Data ను {ip} గా సెట్ చేయండి.\nSave క్లిక్ చేయండి.",
+          "route53": "Route 53 console తెరవండి -> Hosted zones -> మీ domain.\nCreate record క్లిక్ చేయండి.\nRecord name ను \"{host}\" గా, Type ను A గా, Value ను {ip} గా, TTL ను 300 గా సెట్ చేయండి.\nCreate records క్లిక్ చేయండి.",
+          "digitalocean": "DigitalOcean లో log in అవ్వండి -> Networking -> Domains -> మీ domain.\nRecord type dropdown నుండి A ఎంచుకోండి.\nHostname ను \"{host}\" గా, Will Direct To ను {ip} గా, TTL ను 3600 గా సెట్ చేయండి.\nCreate Record క్లిక్ చేయండి.",
+          "other": "మీ DNS provider control panel లో log in అవ్వండి.\nమీ domain కోసం DNS management విభాగాన్ని కనుగొనండి.\n{ip} కు point చేసే కొత్త A record ను Host/Name \"{host}\" తో సృష్టించండి.\nTTL ను 300 గా, లేదా అందుబాటులో ఉంటే Automatic గా సెట్ చేయండి.\nసేవ్ చేసి, తర్వాత కింద ఉన్న \"{button}\" పై క్లిక్ చేయండి."
+        }
+      }
     }
   }
 }

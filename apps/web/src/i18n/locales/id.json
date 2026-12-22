@@ -1505,6 +1505,8 @@
       "copy": "Salin",
       "customTablesRevealFailed": "Gagal menampilkan nilai.",
       "vmControlPending": "Permintaan untuk memulai, menghentikan, atau memulai ulang VM masih menunggu. Tunggu hingga selesai sebelum mengubah daya atau sumber daya.",
+      "customTablesDuplicateValue": "Baris dengan nilai itu sudah ada. Pilih nilai lain.",
+      "customTablesMutationQueued": "Perubahan sudah masuk antrean.",
       "customTablesMutationRowFallback": "Baris #{id}",
       "customTablesFailedHistory": "Perubahan gagal sebelumnya ({count})",
       "customTablesFailedHistoryDescription": "Ini adalah percobaan terdahulu, bukan status baris saat ini.",
@@ -1899,7 +1901,8 @@
       "showPassword": "Tampilkan password",
       "hidePassword": "Sembunyikan password",
       "copied": "Disalin",
-      "loading": "Memuat"
+      "loading": "Memuat",
+      "generatePassword": "Buat password"
     },
     "shell": {
       "quickSearch": "Pencarian cepat",
@@ -2503,7 +2506,6 @@
       "unfreezeFailed": "Gagal mengaktifkan kembali.",
       "runQuestion": "Yakin ingin menjalankan {label}?",
       "popupsBlocked": "Izinkan pop-up untuk Appbox.",
-      "generatePassword": "Buat password",
       "columns": "Kolom",
       "hideSecret": "Sembunyikan {title}",
       "revealSecret": "Tampilkan {title}",
@@ -2868,6 +2870,33 @@
       "deleteTitle": "Hapus komentar?",
       "loadFailed": "Gagal memuat komentar. Coba lagi.",
       "empty": "Belum ada komentar."
+    },
+    "install": {
+      "invalidConfiguration": "Konfigurasi kolom instalasi tidak valid.",
+      "errorTitle": "{title} (Kesalahan {status})",
+      "noBoostSlots": "Tidak ada slot boost yang tersedia untuk Appbox ini.",
+      "boostUnavailable": "Boost saat ini tidak tersedia untuk Appbox ini.",
+      "openUrl": "Buka URL",
+      "dns": {
+        "help": "Perlu bantuan menambahkan record ini?",
+        "provider": "Pilih penyedia DNS Anda...",
+        "type": "Tipe",
+        "host": "Host / Nama",
+        "value": "Nilai (IP)",
+        "copyHost": "Salin nama host",
+        "loadIp": "Klik \"{button}\" untuk memuat IP",
+        "open": "Buka {name}",
+        "otherProvider": "Penyedia lain",
+        "steps": {
+          "cloudflare": "Masuk ke dash.cloudflare.com dan pilih domain Anda.\nBuka DNS -> Records -> Add record.\nAtur Type ke A, Name ke \"{host}\", IPv4 address ke {ip}.\nAtur Proxy status ke \"DNS only\" (awan abu-abu).\nKlik Save.",
+          "namecheap": "Masuk ke namecheap.com -> Domain List -> Manage di samping domain Anda.\nKlik tab Advanced DNS.\nDi bawah Host Records, klik Add New Record.\nAtur Type ke A Record, Host ke \"{host}\", Value ke {ip}, TTL ke Automatic.\nKlik tanda centang hijau untuk menyimpan.",
+          "godaddy": "Masuk ke godaddy.com -> My Products -> DNS di samping domain Anda.\nDi bawah DNS Records, klik Add.\nAtur Type ke A, Name ke \"{host}\", Value ke {ip}, TTL ke 1 hour.\nKlik Save.",
+          "squarespace": "Masuk ke account.squarespace.com -> Domains -> domain Anda.\nKlik DNS Settings -> Custom Records -> Add Record.\nAtur Type ke A, Host ke \"{host}\", Data ke {ip}.\nKlik Save.",
+          "route53": "Buka Route 53 console -> Hosted zones -> domain Anda.\nKlik Create record.\nAtur Record name ke \"{host}\", Type ke A, Value ke {ip}, TTL ke 300.\nKlik Create records.",
+          "digitalocean": "Masuk ke DigitalOcean -> Networking -> Domains -> domain Anda.\nPilih A dari dropdown tipe record.\nAtur Hostname ke \"{host}\", Will Direct To ke {ip}, TTL ke 3600.\nKlik Create Record.",
+          "other": "Masuk ke panel kontrol penyedia DNS Anda.\nCari bagian pengelolaan DNS untuk domain Anda.\nBuat record A baru dengan Host/Name \"{host}\" yang mengarah ke {ip}.\nAtur TTL ke 300, atau Automatic jika tersedia.\nSimpan, lalu klik \"{button}\" di bawah."
+        }
+      }
     }
   }
 }
