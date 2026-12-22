@@ -24,6 +24,7 @@ import {
   useUnfreezeApp,
   type InstalledApp
 } from "@/api/installed-apps/hooks/use-installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { usePinApp } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { getPinnedApps, unpinApp } from "@/api/pinned-apps/pinned-apps"
 import type { PinnedApp } from "@/api/pinned-apps/pinned-apps"
@@ -115,6 +116,7 @@ function isEligibleForBulkAction(
   if (action === "stop")
     return !isTransitioning && !isFrozen && app.status === "online"
   if (action === "restart") return !isTransitioning && !isFrozen && !isStopped
+  if (app.power_only) return false
   if (action === "freeze") return !isTransitioning && !isFrozen
   return isFrozen
 }
@@ -241,6 +243,7 @@ function RowActions({ app }: { app: InstalledApp }) {
               className="size-7"
               disabled={
                 isTransitioning ||
+                app.power_only ||
                 freezeMutation.isPending ||
                 unfreezeMutation.isPending
               }
@@ -481,18 +484,12 @@ export default function InstalledAppsPage() {
   // Load all apps (limit=999 applied in the API function)
   const { data: apps, isLoading } = useInstalledApps()
   const { data: cylos } = useCylosSummary()
-  const migratingCyloIds = useMemo(
-    () => new Set((cylos ?? []).filter((c) => c.is_migrating).map((c) => c.id)),
-    [cylos]
-  )
-  const appsWithEffectiveStatus = useMemo(
-    () =>
-      (apps ?? []).map((app) => ({
-        ...app,
-        status: migratingCyloIds.has(app.cylo_id) ? "migrating" : app.status
-      })),
-    [apps, migratingCyloIds]
-  )
+  const appsWithEffectiveStatus = useMemo(() => {
+    const cylosById = new Map((cylos ?? []).map((c) => [c.id, c]))
+    return (apps ?? []).map((app) =>
+      withMigrationStatus(app, cylosById.get(app.cylo_id))
+    )
+  }, [apps, cylos])
 
   // Fetch pinned apps for every unique cylo present in the installed apps list.
   const cyloIds = useMemo(
