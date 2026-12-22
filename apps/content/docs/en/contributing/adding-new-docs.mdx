@@ -1,6 +1,7 @@
 ---
 title: Adding new docs
 description: Add new documents to your documentation site and blog.
+updated: 2026-12-11
 sort: 2
 ---
 
@@ -21,6 +22,7 @@ MDX documents are stored in the `apps/content/docs/[language]` and `apps/content
 ---
 title: Document Title
 description: Document Description.
+updated: 2026-12-11
 sort: 1
 ---
 ```
@@ -29,6 +31,7 @@ The following metadata fields are supported:
 
 - `title` (required): The title of the document.
 - `description` (required): A brief description of the document.
+- `updated` (optional): The date you last changed what the page tells readers, as `YYYY-MM-DD`, so readers can see how current it is. Change it when the instructions change, not for a typo.
 - `sort` (optional): A number that determines the order of the document in its section. Documents with a `sort` value come first, lowest first. Documents without one follow, sorted alphabetically by title.
 - `links` (optional): Links to related documents, API references, source code, etc.
 - `toc` (optional): Whether to show the table of contents. Defaults to `true`.

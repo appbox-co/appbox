@@ -18,6 +18,8 @@ export interface InstalledApp {
   install_failed_reason?: string
   port: number
   cylo_id: number
+  /** The account that owns the app. */
+  user_id: number
   cylo_name: string
   server_name: string
   domain: string
@@ -162,6 +164,7 @@ function mapInstalledApp(raw: Record<string, unknown>): InstalledApp {
         : undefined,
     port: Number(raw.port ?? 0),
     cylo_id: Number(raw.cylo_id ?? 0),
+    user_id: Number(raw.user_id ?? 0),
     cylo_name: String(raw.cyloname ?? ""),
     server_name: String(raw.server_name ?? ""),
     domain: String(raw.domain ?? ""),

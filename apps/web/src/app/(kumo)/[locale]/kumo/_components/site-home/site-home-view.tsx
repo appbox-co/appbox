@@ -255,7 +255,7 @@ export function SiteHomeView({
         text="Give one app more CPU and RAM from your spare app slots. You don't need to change plans, and Docker apps pick up the new resources without a restart."
         more={{
           label: "Read about App Boost",
-          href: "/docs/platform/app-boost"
+          href: kumoRoutes.doc("platform/app-boost")
         }}
         flip
         scene={<BoostScene />}

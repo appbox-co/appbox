@@ -9,6 +9,7 @@ import {
   getDomainsForInstall,
   type DomainOption
 } from "@/api/apps/app-store"
+import { getBaseDomainsOf } from "@/api/domains/domains"
 import { FieldError, Notice } from "../ui/field-parts"
 import { getSafeAddDomainError, isBlockedDomain } from "./logic"
 
@@ -19,6 +20,12 @@ interface BaseDomainSelectorProps {
   disabled?: boolean
   fallbackDomain?: DomainOption | null
   allowedBlockedDomains?: string[]
+  /**
+   * List this user's base domains instead of the signed-in user's, for an
+   * admin working on another user's app. Adding a domain is not offered then:
+   * it would go to the admin's own account.
+   */
+  ownerId?: number
   onSelect: (id: string, domain: DomainOption | null) => void
 }
 
@@ -32,6 +39,7 @@ export function BaseDomainSelector({
   disabled = false,
   fallbackDomain,
   allowedBlockedDomains,
+  ownerId,
   onSelect
 }: BaseDomainSelectorProps) {
   const t = useTranslations("appstore")
@@ -78,7 +86,9 @@ export function BaseDomainSelector({
   const fetchDomains = useCallback(async () => {
     setLoadingDomains(true)
     try {
-      const items = await getDomainsForInstall()
+      const items = ownerId
+        ? await getBaseDomainsOf(ownerId)
+        : await getDomainsForInstall()
       const merged = [...items]
       if (
         fallbackDomain &&
@@ -98,7 +108,7 @@ export function BaseDomainSelector({
     } finally {
       setLoadingDomains(false)
     }
-  }, [fallbackDomain, shouldIncludeDomain])
+  }, [ownerId, fallbackDomain, shouldIncludeDomain])
 
   useEffect(() => {
     if (enabled) {
@@ -275,17 +285,19 @@ export function BaseDomainSelector({
               </Combobox.Content>
             </Combobox>
           </div>
-          <Button
-            variant="secondary"
-            icon={PlusIcon}
-            disabled={disabled}
-            onClick={() => {
-              setShowAddNew(true)
-              setDomainSearch("")
-            }}
-          >
-            {t("install.domain.addNewDomain")}
-          </Button>
+          {!ownerId && (
+            <Button
+              variant="secondary"
+              icon={PlusIcon}
+              disabled={disabled}
+              onClick={() => {
+                setShowAddNew(true)
+                setDomainSearch("")
+              }}
+            >
+              {t("install.domain.addNewDomain")}
+            </Button>
+          )}
         </div>
       )}
       {error && <FieldError>{error}</FieldError>}

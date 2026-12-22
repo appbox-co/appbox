@@ -6,12 +6,15 @@ const COPY = {
   title: "On this page"
 } as const
 
-/** "On this page": the post's sections, the one being read marked. */
-export function PostSections({
-  sections
-}: {
-  sections: { title: string; url: string }[]
-}) {
+/** A heading the list links to; depth 3 sits under the section before it. */
+export interface PageSection {
+  title: string
+  url: string
+  depth?: 2 | 3
+}
+
+/** "On this page": an article's sections, the one being read marked. */
+export function OnThisPage({ sections }: { sections: PageSection[] }) {
   const [current, setCurrent] = useState(sections[0]?.url)
 
   useEffect(() => {
@@ -42,11 +45,11 @@ export function PostSections({
   }, [sections])
 
   return (
-    <nav aria-label={COPY.title} className="ks-blog-sections">
-      <p className="ks-blog-date">{COPY.title}</p>
+    <nav aria-label={COPY.title} className="ks-on-this-page">
+      <p className="ks-mono">{COPY.title}</p>
       <ol>
         {sections.map((section) => (
-          <li key={section.url}>
+          <li key={section.url} data-depth={section.depth}>
             <a
               href={section.url}
               aria-current={section.url === current ? "location" : undefined}

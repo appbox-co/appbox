@@ -1,10 +1,13 @@
 "use client"
 
 import type { ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import { cn } from "@cloudflare/kumo"
 import { ArrowDownIcon, ArrowUpIcon } from "@phosphor-icons/react"
+import type { BackupStorageParts } from "@/lib/backup-storage"
 import { formatBytes, formatStorageGB } from "@/lib/utils"
 import { percentOf, usageTone } from "../shared"
+import { STATS_COLORS } from "../ui/stats-chart"
 import { UsageRing } from "../ui/usage-ring"
 
 /**
@@ -19,12 +22,20 @@ const COPY = {
   boostSlots: (count: number) => `${count} slot${count === 1 ? "" : "s"}`
 } as const
 
+/**
+ * Colour of the backups share of storage, in the bar and on the disk chart:
+ * Kumo's neutral second series.
+ */
+export const KUMO_BACKUP_COLOR = STATS_COLORS.secondary
+
 /** What an Appbox, or several added together, are using. */
 export interface UsageFigures {
   /** GB. */
   storageUsed: number
   /** GB. */
   storageTotal: number
+  /** Set when backups are on, measured, and the Appbox keeps some. */
+  storageParts?: BackupStorageParts | null
   /** Bytes sent in the last 30 days. */
   uploadUsed: number
   /** Bytes received in the last 30 days. */
@@ -59,6 +70,96 @@ export function Meter({
         style={{ width: `${Math.min(percent, 100)}%` }}
       />
     </div>
+  )
+}
+
+/**
+ * The storage bar. With `parts`, apps and files and the backups kept on the
+ * Appbox are drawn one after the other; otherwise one bar for the total.
+ */
+export function StorageMeter({
+  label,
+  used,
+  total,
+  parts
+}: {
+  label: string
+  /** GB. */
+  used: number
+  /** GB. */
+  total: number
+  parts?: BackupStorageParts | null
+}) {
+  const t = useTranslations("appboxmanager.backups.storage")
+  const percent = percentOf(used, total)
+  if (!parts) {
+    return <Meter label={label} percent={percent} valueText={`${percent}%`} />
+  }
+
+  const scale = Math.max(total, used, 1)
+  return (
+    <div
+      role="meter"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.min(percent, 100)}
+      aria-valuetext={t("breakdownValue", {
+        files: formatStorageGB(parts.normal),
+        backups: formatStorageGB(parts.backup),
+        used: formatStorageGB(used),
+        total: formatStorageGB(total)
+      })}
+      className="flex h-1.5 overflow-hidden rounded-full bg-kumo-fill"
+    >
+      <div
+        className={cn("h-full", usageTone(percent))}
+        style={{ width: `${(parts.normal / scale) * 100}%` }}
+      />
+      <div
+        className="h-full"
+        style={{
+          width: `${(parts.backup / scale) * 100}%`,
+          backgroundColor: KUMO_BACKUP_COLOR
+        }}
+      />
+    </div>
+  )
+}
+
+/** Under the storage figure: how much is apps and files, and how much backups. */
+export function StorageLegend({
+  parts,
+  className
+}: {
+  parts: BackupStorageParts
+  className?: string
+}) {
+  const t = useTranslations("appboxmanager.backups.storage")
+  return (
+    <span
+      className={cn(
+        "flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-kumo-subtle tabular-nums",
+        className
+      )}
+    >
+      <span className="whitespace-nowrap">
+        {t("appsAndFilesValue", { size: formatStorageGB(parts.normal) })}
+      </span>
+      <span className="flex items-center gap-1.5 whitespace-nowrap">
+        <span
+          aria-hidden="true"
+          className="size-1.5 rounded-full"
+          style={{ backgroundColor: KUMO_BACKUP_COLOR }}
+        />
+        {t("backupsValue", { size: formatStorageGB(parts.backup) })}
+      </span>
+      {parts.temporary > 0 && (
+        <span>
+          {t("temporaryValue", { size: formatStorageGB(parts.temporary) })}
+        </span>
+      )}
+    </span>
   )
 }
 
@@ -126,7 +227,6 @@ function StripCell({
 }
 
 export function UsageStrip({ figures }: { figures: UsageFigures }) {
-  const storagePercent = percentOf(figures.storageUsed, figures.storageTotal)
   const slotsPercent = percentOf(figures.slotsUsed, figures.slotsTotal)
 
   return (
@@ -136,11 +236,13 @@ export function UsageStrip({ figures }: { figures: UsageFigures }) {
         value={formatStorageGB(figures.storageUsed)}
         suffix={`/ ${formatStorageGB(figures.storageTotal)}`}
       >
-        <Meter
+        <StorageMeter
           label={COPY.storage}
-          percent={storagePercent}
-          valueText={`${storagePercent}%`}
+          used={figures.storageUsed}
+          total={figures.storageTotal}
+          parts={figures.storageParts}
         />
+        {figures.storageParts && <StorageLegend parts={figures.storageParts} />}
       </StripCell>
       <StripCell
         label={COPY.bandwidth}
@@ -220,6 +322,12 @@ export function UsageRailSection({
             {formatStorageGB(figures.storageUsed)} /{" "}
             {formatStorageGB(figures.storageTotal)}
           </span>
+          {figures.storageParts && (
+            <StorageLegend
+              parts={figures.storageParts}
+              className="justify-end"
+            />
+          )}
         </RailRow>
         <RailRow
           ring={percentOf(figures.slotsUsed, figures.slotsTotal)}

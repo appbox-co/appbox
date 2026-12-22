@@ -148,7 +148,7 @@ export function KudosButton({ slug }: { slug: string }) {
         </span>
         <span className="ks-kudos-text" aria-hidden="true">
           <span className="ks-kudos-count">{format.number(count)}</span>
-          <span className="ks-blog-date">{sent ? COPY.sent : COPY.kudos}</span>
+          <span className="ks-mono">{sent ? COPY.sent : COPY.kudos}</span>
         </span>
       </button>
       {error && (

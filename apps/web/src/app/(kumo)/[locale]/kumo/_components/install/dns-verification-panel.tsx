@@ -24,10 +24,14 @@ import { DNS_PROVIDERS, type DnsProvider } from "./logic"
 
 function DnsProviderGuide({
   fullDomain,
-  ip
+  ip,
+  rootDomain = false,
+  host: explicitHost
 }: {
   fullDomain: string
   ip: string
+  rootDomain?: boolean
+  host?: string
 }) {
   const [open, setOpen] = useState(false)
   const [selectedProvider, setSelectedProvider] = useState<DnsProvider | null>(
@@ -35,9 +39,12 @@ function DnsProviderGuide({
   )
 
   const host =
-    fullDomain.split(".").length > 2
-      ? fullDomain.split(".").slice(0, -2).join(".")
-      : "@"
+    explicitHost ??
+    (rootDomain
+      ? "@"
+      : fullDomain.split(".").length > 2
+        ? fullDomain.split(".").slice(0, -2).join(".")
+        : "@")
 
   const steps = selectedProvider ? selectedProvider.steps(host, ip) : []
 
@@ -126,22 +133,38 @@ function CopyButton({
 
 interface DnsVerificationPanelProps {
   subdomain: string
+  /** Check the base domain itself (fullDomain) rather than a subdomain. */
+  rootDomain?: boolean
+  /**
+   * The record's host label, such as "www". Pass it for a hostname that must
+   * have one A record and no other records, like a redirect source: the
+   * instructions then say so, as they do for a root domain.
+   */
+  host?: string
   domainId: number
   cyloId: number
   fullDomain: string
   serverIp: string
   dnsVerified: boolean
   onVerified: (verified: boolean) => void
+  /**
+   * Replaces the default check (POST domains/checkdns/v2). Keep it stable
+   * with useCallback: a new function starts a new check.
+   */
+  check?: () => Promise<DnsCheckResult>
 }
 
 export function DnsVerificationPanel({
   subdomain,
+  rootDomain = false,
+  host,
   domainId,
   cyloId,
   fullDomain,
   serverIp,
   dnsVerified,
-  onVerified
+  onVerified,
+  check
 }: DnsVerificationPanelProps) {
   const t = useTranslations("appstore")
   const [checking, setChecking] = useState(false)
@@ -149,14 +172,19 @@ export function DnsVerificationPanel({
     serverIp ? { verified: false, expected_ip: serverIp } : null
   )
   const [copied, setCopied] = useState<"domain" | "ip" | null>(null)
+  const hostReady = rootDomain || Boolean(subdomain.trim())
 
   const runVerification = useCallback(
     async (resetResult = false) => {
-      if (!subdomain.trim() || !domainId || !cyloId) return
+      if (!hostReady || !domainId || !cyloId) return
       setChecking(true)
       if (resetResult) setResult(null)
       try {
-        const res = await checkSubdomainDns(subdomain, domainId, cyloId)
+        const res = check
+          ? await check()
+          : await checkSubdomainDns(subdomain, domainId, cyloId, {
+              rootDomain
+            })
         setResult(res)
         onVerified(res.verified)
       } catch {
@@ -166,20 +194,20 @@ export function DnsVerificationPanel({
         setChecking(false)
       }
     },
-    [subdomain, domainId, cyloId, onVerified]
+    [hostReady, subdomain, rootDomain, domainId, cyloId, onVerified, check]
   )
 
   useEffect(() => {
     setResult(serverIp ? { verified: false, expected_ip: serverIp } : null)
     onVerified(false)
-    if (!subdomain.trim() || !domainId || !cyloId) return
+    if (!hostReady || !domainId || !cyloId) return
 
     const timer = setTimeout(() => {
       void runVerification()
     }, 600)
 
     return () => clearTimeout(timer)
-  }, [subdomain, domainId, cyloId, serverIp, onVerified, runVerification])
+  }, [hostReady, domainId, cyloId, serverIp, onVerified, runVerification])
 
   const handleVerify = async () => {
     await runVerification(true)
@@ -208,7 +236,14 @@ export function DnsVerificationPanel({
       <div className="grid gap-1">
         <p className="font-medium">{t("install.domain.dnsSetupTitle")}</p>
         <p className="text-sm leading-snug text-kumo-subtle">
-          {t("install.domain.dnsInstruction")}
+          {rootDomain
+            ? t("install.domain.dnsInstructionRoot", { domain: fullDomain })
+            : host
+              ? t("install.domain.dnsInstructionHost", {
+                  domain: fullDomain,
+                  host
+                })
+              : t("install.domain.dnsInstruction")}
         </p>
       </div>
 
@@ -249,7 +284,12 @@ export function DnsVerificationPanel({
       </div>
 
       {result?.expected_ip && (
-        <DnsProviderGuide fullDomain={fullDomain} ip={result.expected_ip} />
+        <DnsProviderGuide
+          fullDomain={fullDomain}
+          ip={result.expected_ip}
+          rootDomain={rootDomain}
+          host={host}
+        />
       )}
 
       {result && !result.verified && (
@@ -258,8 +298,8 @@ export function DnsVerificationPanel({
             <XCircleIcon aria-hidden="true" size={16} weight="fill" />
           </span>
           <div className="grid gap-0.5">
-            <p>{t("install.domain.dnsNotPointing")}</p>
-            {result.resolved_ip && (
+            <p>{result.problem || t("install.domain.dnsNotPointing")}</p>
+            {result.resolved_ip && !result.problem && (
               <p className="text-sm text-kumo-subtle">
                 {t("install.domain.dnsResolvedTo", { ip: result.resolved_ip })}
               </p>
@@ -271,7 +311,7 @@ export function DnsVerificationPanel({
       <Button
         variant="secondary"
         onClick={handleVerify}
-        disabled={checking || !subdomain}
+        disabled={checking || !hostReady}
         loading={checking}
       >
         {checking

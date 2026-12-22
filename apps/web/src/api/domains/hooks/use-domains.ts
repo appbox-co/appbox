@@ -5,26 +5,37 @@ import { queryKeys } from "@/constants/query-keys"
 import { useAuth } from "@/providers/auth-provider"
 import {
   addInstanceDomain,
+  addInstanceRedirect,
   deleteDomain,
   deleteInstanceDomain,
   getDomains,
   getInstanceDomainConfig,
   getInstanceDomains,
+  listInstanceRedirects,
   type AddInstanceDomainPayload,
   type Domain,
   type InstanceDomain,
-  type InstanceDomainConfigResponse
+  type InstanceDomainConfigResponse,
+  type InstanceRedirect,
+  type InstanceRedirectPayload
 } from "../domains"
 
 /* -------------------------------------------------------------------------- */
 /*  Queries                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export function useDomains() {
+/**
+ * The signed-in user's domains, or another user's (userId): cylo-api lists
+ * another user's domains for admins only.
+ */
+export function useDomains(userId?: number) {
   const { user } = useAuth()
   return useQuery({
-    queryKey: queryKeys.domains.all,
-    queryFn: () => getDomains(user.id)
+    queryKey:
+      userId === undefined
+        ? queryKeys.domains.all
+        : queryKeys.domains.byUser(userId),
+    queryFn: () => getDomains(userId ?? user.id)
   })
 }
 
@@ -32,6 +43,14 @@ export function useInstanceDomains(instanceId: number) {
   return useQuery({
     queryKey: queryKeys.domains.byInstance(instanceId),
     queryFn: () => getInstanceDomains(instanceId),
+    enabled: instanceId > 0
+  })
+}
+
+export function useInstanceRedirects(instanceId: number) {
+  return useQuery({
+    queryKey: queryKeys.domains.redirectsByInstance(instanceId),
+    queryFn: () => listInstanceRedirects(instanceId),
     enabled: instanceId > 0
   })
 }
@@ -77,6 +96,20 @@ export function useAddInstanceDomain(instanceId: number) {
   })
 }
 
+export function useAddInstanceRedirect(instanceId: number) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: InstanceRedirectPayload) =>
+      addInstanceRedirect(instanceId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.domains.redirectsByInstance(instanceId)
+      })
+      queryClient.invalidateQueries({ queryKey: queryKeys.domains.all })
+    }
+  })
+}
+
 export function useInstanceDomainConfig(instanceId: number) {
   return useMutation({
     mutationFn: (domain: string) => getInstanceDomainConfig(instanceId, domain)
@@ -87,5 +120,7 @@ export type { Domain }
 export type {
   InstanceDomain,
   InstanceDomainConfigResponse,
-  AddInstanceDomainPayload
+  AddInstanceDomainPayload,
+  InstanceRedirect,
+  InstanceRedirectPayload
 }

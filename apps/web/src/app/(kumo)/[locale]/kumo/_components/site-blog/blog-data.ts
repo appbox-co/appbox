@@ -6,7 +6,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { routing } from "@/i18n/routing-config"
 import { getAllBlogs, type Blog } from "@/lib/content"
-import { getTableOfContents } from "@/lib/opendocs/utils/toc"
+import { articleSections } from "../ui/article-sections"
 import { topicName } from "./topics"
 
 /** A post as the lists show it. */
@@ -37,9 +37,6 @@ function split(post: Blog) {
   const [locale, ...rest] = post.slugAsParams.split("/")
   return { locale, slug: rest.join("/") }
 }
-
-/** The post's title again, as the first line of its text. */
-const LEADING_TITLE = /^\s*#\s/
 
 /**
  * The picture a post names in its frontmatter (og_image), or null when that
@@ -118,13 +115,7 @@ export async function getPost(locale: string, slug: string) {
   const post = postsIn(locale).find((item) => split(item).slug === slug)
   if (!post) return null
 
-  // Almost every post opens with its title as a heading, which the page
-  // already shows, so the sections are the headings under it.
-  const toc = await getTableOfContents(post.body.raw)
-  const top = toc.items ?? []
-  const sections = (LEADING_TITLE.test(post.body.raw) ? (top[0]?.items ?? []) : top)
-    .filter((item) => item.title && item.url)
-    .map((item) => ({ title: item.title, url: item.url }))
+  const sections = await articleSections(post.body.raw, { skipTitle: true })
 
   const view: PostView = {
     ...listed(post),

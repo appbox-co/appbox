@@ -1,12 +1,12 @@
 /*
- * What the public pages' ⌘K search lists: the catalogue's apps, the docs and
- * the blog posts in the visitor's language. Server-side, so the layout can
- * build it.
+ * What the public pages' ⌘K search lists: the catalogue's apps, the docs as
+ * their sidebar lists them, and the blog posts in the visitor's language.
+ * Server-side, so the layout can build it.
  */
 import type { App } from "@/api/appbox/hooks/use-apps"
-import { docsSectionTitle } from "@/config/docs"
-import { getAllBlogs, getAllDocs } from "@/lib/content"
+import { getAllBlogs } from "@/lib/content"
 import { kumoRoutes } from "../kumo-routes"
+import { docSections } from "../site-docs/docs-data"
 import { catalogueApp, type CatalogueApp } from "../site-home/catalogue"
 
 export interface SiteSearchData {
@@ -24,16 +24,14 @@ export function siteSearchData(locale: string, apps: App[]): SiteSearchData {
     apps: [...apps]
       .sort((a, b) => a.display_name.localeCompare(b.display_name))
       .map(catalogueApp),
-    docs: getAllDocs()
-      .filter((doc) => inLocale(doc.slugAsParams))
-      .map((doc) => {
-        const path = withoutLocale(doc.slugAsParams)
-        return {
-          title: doc.title,
-          section: docsSectionTitle(path[0]),
-          href: `/docs/${path.join("/")}`
-        }
-      }),
+    // The pages the docs' sidebar lists, so the two agree
+    docs: docSections(locale).flatMap((section) =>
+      section.pages.map((page) => ({
+        title: page.title,
+        section: section.title,
+        href: kumoRoutes.doc(page.path)
+      }))
+    ),
     posts: getAllBlogs()
       .filter((post) => inLocale(post.slugAsParams))
       .sort((a, b) => b.date.localeCompare(a.date))

@@ -2,11 +2,12 @@
 
 import { Link as KumoLink } from "@cloudflare/kumo"
 import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
+import { kumoRoutes } from "../kumo-routes"
 import { Panel } from "../ui/panel"
 import { COPY } from "./copy"
 import { BuyAddressLink, DedicatedIpv4Section } from "./dedicated-ipv4-section"
 
-const DOCS_URL = "/docs/platform/dedicated-ipv4"
+const DOCS_URL = kumoRoutes.doc("platform/dedicated-ipv4")
 
 const HOW_IT_WORKS = [
   { title: COPY.howAllTitle, text: COPY.howAll },
