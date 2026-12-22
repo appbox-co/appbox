@@ -60,6 +60,7 @@ function SearchFieldInput({
   fieldValues: Record<string, string>
 }) {
   const t = useTranslations("appstore")
+  const tCommon = useTranslations("kumo.common")
   const [options, setOptions] = useState<SearchOption[]>([])
   const [loading, setLoading] = useState(false)
   const autoSelected = useRef(false)
@@ -196,7 +197,7 @@ function SearchFieldInput({
         />
         {loading ? (
           <div className="flex items-center justify-center py-6 text-kumo-subtle">
-            <Loader size="sm" />
+            <Loader size="sm" aria-label={tCommon("loading")} />
           </div>
         ) : (
           <>
@@ -222,7 +223,7 @@ function SearchFieldInput({
 /* -------------------------------------------------------------------------- */
 
 /**
- * The dialog's share of the current design's FormFieldRenderer. Install
+ * The dialog's share of the older design's FormFieldRenderer. Install
  * fields only ever map to text, email, number, password or select, so its
  * toggle, textarea and search branches have no counterpart here.
  */
@@ -237,6 +238,7 @@ function FormField({
   error?: string
   onChange: (next: Parameters<typeof toFieldValue>[0]) => void
 }) {
+  const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -252,7 +254,7 @@ function FormField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the current design: the value seeds the
+          // Uncontrolled, as in the older design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}
@@ -282,7 +284,11 @@ function FormField({
               <InputGroup.Button
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showPassword
+                    ? tCommon("hidePassword")
+                    : tCommon("showPassword")
+                }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
               />
@@ -299,7 +305,7 @@ function FormField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? "Generate password"}
+              {tCommon("generatePassword")}
             </Button>
           ) : null}
         </div>
@@ -368,6 +374,7 @@ export function CustomFieldInput({
   fieldValues: Record<string, string>
 }) {
   const t = useTranslations("appstore")
+  const tKumo = useTranslations("kumo.install")
   const fieldType = field.type
 
   if (fieldType === "search") {
@@ -424,7 +431,7 @@ export function CustomFieldInput({
               external
               variant="secondary"
               shape="square"
-              aria-label="Open URL"
+              aria-label={tKumo("openUrl")}
               icon={ArrowSquareOutIcon}
             />
           ) : null}

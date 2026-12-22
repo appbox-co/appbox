@@ -27,9 +27,11 @@ export function PasswordInput({
   error,
   autoFocus
 }: PasswordInputProps) {
-  const t = useTranslations("kumo.auth")
+  const tCommon = useTranslations("kumo.common")
   const [visible, setVisible] = useState(false)
-  const toggleLabel = visible ? t("hidePassword") : t("showPassword")
+  const toggleLabel = visible
+    ? tCommon("hidePassword")
+    : tCommon("showPassword")
 
   return (
     // `match: true` shows the message whatever the browser's own validity says.

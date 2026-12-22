@@ -167,6 +167,7 @@ export function CustomDomainConfigDialog({
   onCopy
 }: CustomDomainConfigDialogProps) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
 
   const snippetLabels = {
     fileLabel: t("customDomainsFile"),
@@ -240,7 +241,7 @@ export function CustomDomainConfigDialog({
 
           <footer className="flex shrink-0 justify-end gap-2 border-t border-kumo-line px-6 py-4">
             <Button variant="secondary" onClick={() => onOpenChange(false)}>
-              {t("customDomainsClose")}
+              {tCommon("close")}
             </Button>
           </footer>
 
@@ -249,7 +250,7 @@ export function CustomDomainConfigDialog({
               <Button
                 variant="ghost"
                 shape="square"
-                aria-label={t("customDomainsClose")}
+                aria-label={tCommon("close")}
                 icon={XIcon}
                 className="absolute end-4 top-4"
               />

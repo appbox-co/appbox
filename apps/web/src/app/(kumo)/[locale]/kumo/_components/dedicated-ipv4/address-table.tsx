@@ -106,6 +106,7 @@ export function AddressTable({
   onAction
 }: AddressTableProps) {
   const t = useTranslations("kumo.ipv4")
+  const tCommon = useTranslations("kumo.common")
   const appboxName = (id: number) => appboxNames.get(id) ?? `#${id}`
   // The app pages it links to show where they were opened from
   const from =
@@ -246,7 +247,7 @@ export function AddressTable({
             </Table.Head>
             {context !== "app" && <Table.Head>{t("status")}</Table.Head>}
             <Table.Head>
-              <span className="sr-only">{t("actions")}</span>
+              <span className="sr-only">{tCommon("actions")}</span>
             </Table.Head>
           </Table.Row>
         </Table.Header>

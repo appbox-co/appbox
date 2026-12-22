@@ -32,7 +32,7 @@ export function ScreenshotDialog({
   controls?: ReactNode
   onKeyDown?: KeyboardEventHandler<HTMLDivElement>
 }) {
-  const t = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -51,7 +51,7 @@ export function ScreenshotDialog({
                   variant="ghost"
                   shape="square"
                   icon={XIcon}
-                  aria-label={t("close")}
+                  aria-label={tCommon("close")}
                 />
               }
             />

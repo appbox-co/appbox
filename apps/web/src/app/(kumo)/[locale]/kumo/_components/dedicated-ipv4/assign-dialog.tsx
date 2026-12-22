@@ -66,6 +66,7 @@ export function AssignDialog({
   onAssign
 }: AssignDialogProps) {
   const t = useTranslations("kumo.ipv4")
+  const tCommon = useTranslations("kumo.common")
   const free = all.filter(
     (a) => a.cylo_id === null && !a.removal_pending && !a.suspended
   )
@@ -122,7 +123,7 @@ export function AssignDialog({
       title={title}
       description={t("assignDescription")}
       error={error}
-      cancelLabel={t("cancel")}
+      cancelLabel={tCommon("cancel")}
       cancelDisabled={pending}
       onCancel={() => onOpenChange(false)}
       confirmLabel={t("assign")}

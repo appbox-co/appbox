@@ -42,7 +42,7 @@ export function CustomTableField({
   error?: string
   onChange: (next: FieldChange) => void
 }) {
-  const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -106,7 +106,9 @@ export function CustomTableField({
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
                 aria-label={
-                  showPassword ? tk("hidePassword") : tk("showPassword")
+                  showPassword
+                    ? tCommon("hidePassword")
+                    : tCommon("showPassword")
                 }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
@@ -125,7 +127,7 @@ export function CustomTableField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? tk("generatePassword")}
+              {tCommon("generatePassword")}
             </Button>
           ) : null}
         </div>

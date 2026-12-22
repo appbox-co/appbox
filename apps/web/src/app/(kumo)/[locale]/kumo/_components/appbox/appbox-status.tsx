@@ -7,7 +7,7 @@ type Tone = "success" | "warning" | "error" | "neutral"
 
 export interface AppboxStatusFilter {
   value: string
-  /** Names it under `status` and `filterTo` in `kumo.appbox`. */
+  /** Names it for useAppboxStatusLabel, and under `filterTo` in `kumo.appbox`. */
   labelKey:
     | "online"
     | "offline"
@@ -61,15 +61,23 @@ export const APPBOX_STATUS_FILTERS: AppboxStatusFilter[] = [
   state("suspended", "error")
 ]
 
+/** A state or warning as shown to the customer, worded as on installed apps. */
+export function useAppboxStatusLabel() {
+  const t = useTranslations("common.status")
+  const tKumo = useTranslations("kumo.appbox")
+  return ({ labelKey }: AppboxStatusFilter) =>
+    labelKey === "lowQuota" ? tKumo("lowOnStorage") : t(labelKey)
+}
+
 export function AppboxStatusBadge({ filter }: { filter: AppboxStatusFilter }) {
-  const t = useTranslations("kumo.appbox")
+  const labelOf = useAppboxStatusLabel()
   return (
     <Badge
       variant={filter.tone}
       appearance={filter.state ? "dot" : undefined}
       className="shrink-0"
     >
-      {t(`status.${filter.labelKey}`)}
+      {labelOf(filter)}
     </Badge>
   )
 }

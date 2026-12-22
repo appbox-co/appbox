@@ -64,6 +64,7 @@ export function CustomPortsDialog({
   onRemove
 }: CustomPortsDialogProps) {
   const t = useTranslations("kumo.ipv4")
+  const tCommon = useTranslations("kumo.common")
   const [protocol, setProtocol] = useState<"tcp" | "udp">("tcp")
   const [form, setForm] = useState(EMPTY_FORM)
   const set = (change: Partial<typeof EMPTY_FORM>) =>
@@ -86,7 +87,7 @@ export function CustomPortsDialog({
       title={address ? t("portsTitle", { address: address.address }) : ""}
       description={t("portsDescription", { appbox: appboxName })}
       error={error}
-      cancelLabel={t("close")}
+      cancelLabel={tCommon("close")}
       cancelDisabled={busy}
       // Without the form, the first control is a port's Remove button.
       cancelAutoFocus={full || appsHere.length === 0}
@@ -197,7 +198,7 @@ export function CustomPortsDialog({
                     {t("appPort")}
                   </Table.Head>
                   <Table.Head>
-                    <span className="sr-only">{t("actions")}</span>
+                    <span className="sr-only">{tCommon("actions")}</span>
                   </Table.Head>
                 </Table.Row>
               </Table.Header>

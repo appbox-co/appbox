@@ -107,7 +107,7 @@ function useLastValue<T>(value: T | null): T | null {
  */
 function CustomTablePanel({ table }: { table: CustomTableDefinition }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const { tableId, instanceId } = parseTableRef(table.APIRoute)
 
   const { data: rows = [], isLoading } = useCustomTableRows(tableId, instanceId)
@@ -741,7 +741,7 @@ function CustomTablePanel({ table }: { table: CustomTableDefinition }) {
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tk("clearSearch")}
+                    aria-label={tCommon("clearSearch")}
                     onClick={() => {
                       setQuery("")
                       firstPage()
