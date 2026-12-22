@@ -21,6 +21,9 @@ export const nextLaunchWeekFlags = {
   // (LaunchWeek::APPBOX_BACKUPS_ENABLED); turn both on together.
   appbox_backups: false,
   day_1: false,
+  // Base domains and redirects. cylo-api has its own switches
+  // (LaunchWeek::ROOT_DOMAINS_ENABLED and REDIRECTS_ENABLED); turn those on
+  // first and off last.
   day_2: true,
   day_3: false,
   day_4: false,

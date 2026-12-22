@@ -20,9 +20,9 @@ You need a domain you own and access to its DNS settings at your registrar or DN
 
 <img
   src="/docs-images/custom-domains/install-custom-domain.webp"
-  alt="Install dialog with Custom Domain selected, example.com as the base domain and myapp as the subdomain"
+  alt="Install dialog with Custom Domain selected, example.com as the base domain, Subdomain as the address and myapp as the subdomain"
   width="512"
-  height="325"
+  height="396"
 />
 
 6. Add the record from the **DNS Setup** panel at your DNS provider, as described in the next section.
@@ -58,7 +58,7 @@ If your domain uses Cloudflare, set the record's proxy status to **DNS only** (g
 **Appboxes > Custom Domains** lists the domains you've added as **Base**, the app addresses on them as **Managed**, each with the app it opens, and your redirects as **Redirect**, each with the address it leads to.
 
 - Uninstalling an app removes its address.
-- To remove a domain you no longer use, select the **Delete domain** icon on its **Base** row. The icon is unavailable while an app or a redirect still uses that domain.
+- To remove a domain you no longer use, select the **Delete domain** icon on its **Base** row. The icon is unavailable while an app or a redirect still has an address on that domain.
 
 ## More than one domain on a VPS
 
@@ -81,4 +81,4 @@ Adding or removing a domain that isn't under your Appbox's own domain restarts t
 | **DNS is not pointing to the correct IP yet.**            | The record is missing or has a different IP, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**. |
 | The check keeps failing on a Cloudflare domain            | Set the record to **DNS only** instead of proxied.                                                                                                                              |
 | **This domain is reserved and cannot be used.**           | Domains under `appboxes.co`, `appbox.co`, `abx.bz`, `cylo.io` and `cylo.net` belong to Appbox. Choose **Appbox Domain** to use your Appbox's own address.                       |
-| **This subdomain is already in use, please try another.** | Another app already uses that address. Choose another subdomain, or uninstall the app that uses it.                                                                             |
+| **This subdomain is already in use, please try another.** | Another app or a redirect already uses that address. Choose another subdomain, uninstall that app or remove the redirect.                                                       |
