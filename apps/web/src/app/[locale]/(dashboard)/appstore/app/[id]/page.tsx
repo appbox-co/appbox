@@ -30,6 +30,7 @@ import {
   useAppVersions,
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
+import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import {
   useFreezeApp,
   useInstalledApps,
@@ -39,6 +40,7 @@ import {
   useUnfreezeApp,
   type InstalledApp
 } from "@/api/installed-apps/hooks/use-installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { Comments } from "@/components/dashboard/comments"
 import { DataTable } from "@/components/dashboard/data-table/data-table"
 import {
@@ -199,6 +201,7 @@ function InstalledInstanceRowActions({ app }: { app: InstalledApp }) {
         className="size-7"
         disabled={
           isTransitioning ||
+          app.power_only ||
           freezeMutation.isPending ||
           unfreezeMutation.isPending
         }
@@ -369,6 +372,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
   const { data: versions, isLoading: versionsLoading } = useAppVersions(appId)
   const { data: installedApps, isLoading: installedAppsLoading } =
     useInstalledApps()
+  const { data: cylosSummary } = useCylosSummary()
   const startMutation = useStartApp()
   const stopMutation = useStopApp()
   const restartMutation = useRestartApp()
@@ -554,9 +558,14 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
   const versionRows =
     nestedVersions.length > 0 ? nestedVersions : (versions ?? [])
   const showVersionsLoading = nestedVersions.length === 0 && versionsLoading
-  const appInstances = (installedApps ?? []).filter(
-    (instance) => instance.app_id === app.id
-  )
+  const appInstances = (installedApps ?? [])
+    .filter((instance) => instance.app_id === app.id)
+    .map((instance) =>
+      withMigrationStatus(
+        instance,
+        cylosSummary?.find((cylo) => cylo.id === instance.cylo_id)
+      )
+    )
 
   const handleInstalledRowClick = (
     row: InstalledApp,
@@ -596,6 +605,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
           )
         if (action === "restart")
           return !isTransitioning && !isFrozen && !isStopped
+        if (installedApp.power_only) return false
         if (action === "freeze") return !isTransitioning && !isFrozen
         return isFrozen
       })

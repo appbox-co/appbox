@@ -70,6 +70,7 @@ export function canRunInBulk(action: InstanceAction, app: InstalledApp) {
   if (action === "stop")
     return !transitioning && !frozen && app.status === "online"
   if (action === "restart") return !transitioning && !frozen && !stopped
+  if (app.power_only) return false
   if (action === "freeze") return !transitioning && !frozen
   return frozen
 }
@@ -82,7 +83,7 @@ function rowDisabled(action: InstanceAction, app: InstalledApp) {
   if (action === "start") return running || frozen || transitioning
   if (action === "stop" || action === "restart")
     return stopped || frozen || transitioning
-  return transitioning
+  return transitioning || app.power_only === true
 }
 
 export function statusLabel(status: string) {

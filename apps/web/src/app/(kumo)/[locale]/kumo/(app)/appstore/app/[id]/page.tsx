@@ -9,6 +9,7 @@ import {
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../../_lib/use-account-shell"
@@ -26,7 +27,7 @@ function KumoAppDetail({ appId }: { appId: number }) {
   const t = useTranslations("appstore")
   const searchParams = useSearchParams()
   const { cylos } = useAuth()
-  const { shell } = useAccountShell()
+  const { shell, cylosSummary } = useAccountShell()
 
   const appQuery = useAppDetail(appId)
   const versionsQuery = useAppVersions(appId)
@@ -86,9 +87,16 @@ function KumoAppDetail({ appId }: { appId: number }) {
               ? { status: "error" }
               : {
                   status: "ready",
-                  data: (installedApps.data ?? []).filter(
-                    (instance) => instance.app_id === appId
-                  )
+                  data: (installedApps.data ?? [])
+                    .filter((instance) => instance.app_id === appId)
+                    .map((instance) =>
+                      withMigrationStatus(
+                        instance,
+                        cylosSummary.data?.find(
+                          (cylo) => cylo.id === instance.cylo_id
+                        )
+                      )
+                    )
                 }
         }
         minimumPlan={minimumPlan}
