@@ -223,9 +223,6 @@ export default function KumoInstalledAppPage({
         type: "active"
       })
       queryClient.invalidateQueries({ queryKey: queryKeys.installedApps.all })
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.customTables.byInstance(appId)
-      })
     },
     [appId, queryClient]
   )
@@ -241,7 +238,8 @@ export default function KumoInstalledAppPage({
       }
 
       // "add" = install complete, "updated" = update complete: cylo-api has committed its flag
-      // changes at this point, so refetch to clear the transitional banner and load custom fields.
+      // changes at this point, so refetch to clear the transitional banner and load custom fields
+      // and tables. A finished job alone may be an uninstall, whose tables are already gone.
       if (notif.action === "add" || notif.action === "updated") {
         queryClient.invalidateQueries({
           queryKey: queryKeys.installedApps.detail(appId)
@@ -251,6 +249,9 @@ export default function KumoInstalledAppPage({
           type: "active"
         })
         queryClient.invalidateQueries({ queryKey: queryKeys.installedApps.all })
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.customTables.byInstance(appId)
+        })
       }
     },
     [appId, app, router, queryClient]
