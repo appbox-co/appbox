@@ -123,6 +123,18 @@ function useVersionColumns(appSlotsFallback: number): ColumnDef<AppVersion>[] {
   ]
 }
 
+/** Whether an app is in a state in which it can't be controlled. */
+function isBusy(app: InstalledApp) {
+  return (
+    app.status === "restarting" ||
+    app.status === "installing" ||
+    app.status === "failed" ||
+    app.status === "updating" ||
+    app.status === "deleting" ||
+    app.status === "migrating"
+  )
+}
+
 function InstalledInstanceRowActions({ app }: { app: InstalledApp }) {
   const startMutation = useStartApp()
   const stopMutation = useStopApp()
@@ -133,12 +145,7 @@ function InstalledInstanceRowActions({ app }: { app: InstalledApp }) {
   const isRunning = app.status === "online"
   const isStopped = app.status === "offline" || app.status === "inactive"
   const isFrozen = app.status === "frozen"
-  const isTransitioning =
-    app.status === "restarting" ||
-    app.status === "installing" ||
-    app.status === "failed" ||
-    app.status === "updating" ||
-    app.status === "deleting"
+  const isTransitioning = isBusy(app)
 
   const handleAction = (e: React.MouseEvent, fn: () => void) => {
     e.stopPropagation()
@@ -590,12 +597,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
           installedApp.status === "offline" ||
           installedApp.status === "inactive"
         const isFrozen = installedApp.status === "frozen"
-        const isTransitioning =
-          installedApp.status === "restarting" ||
-          installedApp.status === "installing" ||
-          installedApp.status === "failed" ||
-          installedApp.status === "updating" ||
-          installedApp.status === "deleting"
+        const isTransitioning = isBusy(installedApp)
 
         if (action === "start")
           return !isTransitioning && !isFrozen && isStopped
@@ -884,12 +886,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                               installedApp.status === "offline" ||
                               installedApp.status === "inactive"
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning =
-                              installedApp.status === "restarting" ||
-                              installedApp.status === "installing" ||
-                              installedApp.status === "failed" ||
-                              installedApp.status === "updating" ||
-                              installedApp.status === "deleting"
+                            const isTransitioning = isBusy(installedApp)
                             return !isTransitioning && !isFrozen && isStopped
                           })
                         }
@@ -912,12 +909,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                           bulkAction !== null ||
                           !selectedRows.some((installedApp) => {
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning =
-                              installedApp.status === "restarting" ||
-                              installedApp.status === "installing" ||
-                              installedApp.status === "failed" ||
-                              installedApp.status === "updating" ||
-                              installedApp.status === "deleting"
+                            const isTransitioning = isBusy(installedApp)
                             return (
                               !isTransitioning &&
                               !isFrozen &&
@@ -947,12 +939,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                               installedApp.status === "offline" ||
                               installedApp.status === "inactive"
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning =
-                              installedApp.status === "restarting" ||
-                              installedApp.status === "installing" ||
-                              installedApp.status === "failed" ||
-                              installedApp.status === "updating" ||
-                              installedApp.status === "deleting"
+                            const isTransitioning = isBusy(installedApp)
                             return !isTransitioning && !isFrozen && !isStopped
                           })
                         }
@@ -975,13 +962,12 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                           bulkAction !== null ||
                           !selectedRows.some((installedApp) => {
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning =
-                              installedApp.status === "restarting" ||
-                              installedApp.status === "installing" ||
-                              installedApp.status === "failed" ||
-                              installedApp.status === "updating" ||
-                              installedApp.status === "deleting"
-                            return !isTransitioning && !isFrozen
+                            const isTransitioning = isBusy(installedApp)
+                            return (
+                              !isTransitioning &&
+                              !isFrozen &&
+                              !installedApp.power_only
+                            )
                           })
                         }
                         onClick={() =>
@@ -1002,7 +988,9 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                         disabled={
                           bulkAction !== null ||
                           !selectedRows.some(
-                            (installedApp) => installedApp.status === "frozen"
+                            (installedApp) =>
+                              installedApp.status === "frozen" &&
+                              !installedApp.power_only
                           )
                         }
                         onClick={() =>
