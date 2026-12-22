@@ -1766,7 +1766,7 @@
           "fullStops": "Every app on this Appbox stops during the restore. These apps have their data replaced: {apps}.",
           "noApps": "none",
           "appReplaced": "Its data is replaced with the copy from {time}. Changes made since then are lost.",
-          "fullReplaced": "Your Home folder, including storage, and these apps' data are replaced with the copies from {time}. Files added or changed since then are lost.",
+          "fullReplaced": "Your Home folder, including storage, and the data of the apps being restored are replaced with the copies from {time}. Files added or changed since then are lost.",
           "notKept": "The data being replaced is not kept. You can't undo this restore.",
           "restart": "Apps that were running before the restore are started again when it finishes.",
           "typeName": "Type the Appbox name, <strong>{name}</strong>, to confirm",
@@ -2062,8 +2062,7 @@
       "reauthDescription": "Connecting an app needs a recent sign-in. Enter your password to continue.",
       "redirectApp": "The <code>{scheme}</code> app",
       "returningApp": "Opening the {scheme} app",
-      "cancelAndReturnApp": "Cancel and open the {scheme} app",
-      "allScopes": "Choose from all scopes"
+      "cancelAndReturnApp": "Cancel and open the {scheme} app"
     },
     "error": {
       "metaTitle": "Connection failed",
@@ -2144,8 +2143,7 @@
       "hidePassword": "Hide password",
       "copied": "Copied",
       "loading": "Loading",
-      "generatePassword": "Generate password",
-      "retry": "Try again"
+      "generatePassword": "Generate password"
     },
     "shell": {
       "quickSearch": "Quick search",
@@ -2191,9 +2189,7 @@
       "enterRecoveryCode": "Enter one of your recovery codes",
       "passwordResetPasskeys": "Password reset successfully! Any passkeys on your account were removed; add them again from the two-factor page once you are signed in.",
       "or": "or",
-      "signInWithPasskey": "Sign in with a passkey",
-      "checkFailedTitle": "Couldn't check your sign-in",
-      "checkFailedDescription": "You haven't been signed out. Wait a minute, then try again."
+      "signInWithPasskey": "Sign in with a passkey"
     },
     "site": {
       "searchPlaceholder": "Search apps, docs and blog posts",
@@ -3084,29 +3080,6 @@
         "newCodes": "New recovery codes",
         "copyAll": "Copy all"
       }
-    },
-    "abuseComplainant": {
-      "intro": "Thank you for your report. You can follow it on this page at any time, and add information in the messages below.",
-      "introClosed": "Thank you for your report. It is closed, so you can't add messages to it any more. If you have new information, email <email>abusebox@appbox.co</email>.",
-      "policyLink": "What an abuse report needs to include",
-      "resolve": "Resolve and close",
-      "resolveTitle": "Resolve this report?",
-      "resolveDescription": "This closes the case. You can't reopen it from this page.",
-      "resolveFailed": "Couldn't close the report. Please try again.",
-      "closedTitle": "Report closed",
-      "closedDescription": "Thank you. We've emailed you a new link to this report, because the one you used no longer works.",
-      "yourReport": "Your report",
-      "messages": "Messages",
-      "reportId": "Report ID",
-      "allegedDate": "Alleged date",
-      "notifier": "Notifier",
-      "ip": "IP address",
-      "port": "Port",
-      "filename": "Filename",
-      "noLinkTitle": "Invalid or missing link",
-      "noLinkDescription": "This page needs the link from your abuse report email. Open it from the email we sent you.",
-      "notFoundTitle": "Report not found",
-      "notFoundDescription": "This report may not exist, or the link has expired."
     },
     "comments": {
       "title": "Comments",

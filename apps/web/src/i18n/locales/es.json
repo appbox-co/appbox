@@ -1596,6 +1596,244 @@
       "unassigned": "{address} está desasignada.",
       "appliedLater": "El servidor aplicará el cambio en cinco minutos.",
       "actionFailed": "No ha funcionado. Inténtalo de nuevo en un momento."
+    },
+    "backups": {
+      "title": "Copias de seguridad",
+      "description": "Programa copias de seguridad de este Appbox en otro de tus Appboxes y restaura archivos, una app o todo el Appbox desde cualquier punto de recuperación.",
+      "add": "Añadir un destino",
+      "loading": "Cargando copias de seguridad…",
+      "loadFailed": "No se pudieron cargar las copias de seguridad. Inténtalo de nuevo en un momento.",
+      "anotherAppbox": "otro Appbox",
+      "paused": "En pausa",
+      "expired": "Eliminado por las reglas de retención",
+      "showMore": "Mostrar {count} más",
+      "destinations": "Destinos",
+      "emptyTitle": "Aún no hay copias de seguridad",
+      "emptyBody": "Añade un destino para elegir cuál de tus Appboxes guarda las copias de seguridad y con qué frecuencia se hacen.",
+      "emptyNoAppbox": "Las copias de seguridad van a otro Appbox de tu cuenta. Para añadir un destino, necesitas un segundo Appbox que esté en línea y no tenga poco almacenamiento.",
+      "points": "Puntos de recuperación",
+      "pointsHint": "Cada copia de seguridad completada es un punto de recuperación desde el que puedes restaurar.",
+      "pointsEmpty": "Los puntos de recuperación aparecen aquí cuando termina una copia de seguridad.",
+      "restoreButton": "Restaurar",
+      "history": "Historial",
+      "historyEmpty": "Las copias de seguridad aparecen aquí cuando empiezan.",
+      "removeTitle": "¿Eliminar esta programación?",
+      "removeBody": "No se harán más copias de seguridad para {name}. Los puntos de recuperación ya creados siguen disponibles para restaurar hasta que las reglas de retención los eliminen.",
+      "schedule": {
+        "hourly": "Cada hora, en el minuto {minute}",
+        "daily": "Cada día: {time}",
+        "weekly": "Cada semana: {day}, {time}"
+      },
+      "plan": {
+        "to": "Destino: <appbox>{name}</appbox>",
+        "keeps": "puntos conservados: diarios {daily}, semanales {weekly}, mensuales {monthly}",
+        "last": "Última copia de seguridad: {time}",
+        "run": "Hacer copia ahora",
+        "pause": "Pausar",
+        "resume": "Reanudar",
+        "edit": "Editar",
+        "remove": "Eliminar"
+      },
+      "runState": {
+        "queued": "En cola",
+        "capturing": "Leyendo archivos",
+        "uploading": "Subiendo",
+        "verifying": "Verificando",
+        "complete": "Completada",
+        "failed": "Fallida",
+        "skipped": "Omitida",
+        "unknown": "Pendiente de revisión"
+      },
+      "col": {
+        "started": "Inicio",
+        "destination": "Destino",
+        "status": "Estado",
+        "finished": "Fin"
+      },
+      "toast": {
+        "added": "Destino añadido",
+        "preparing": "El Appbox de destino se está preparando. Las copias de seguridad empezarán cuando esté listo.",
+        "saved": "Configuración de copias de seguridad guardada",
+        "started": "Copia de seguridad iniciada. Aparece en el historial.",
+        "skipped": "Ya hay una copia de seguridad o una restauración en curso, así que la copia de seguridad que acabas de pedir se ha omitido.",
+        "paused": "Copias de seguridad en pausa",
+        "resumed": "Copias de seguridad reanudadas",
+        "removed": "Programación eliminada. Sus puntos de recuperación se conservan.",
+        "failed": "No ha funcionado. Inténtalo de nuevo en un momento."
+      },
+      "storage": {
+        "label": "Almacenamiento",
+        "totalUsed": "Total usado",
+        "appsAndFiles": "Apps y archivos",
+        "backups": "Copias de seguridad",
+        "appsAndFilesValue": "Apps y archivos {size}",
+        "backupsValue": "Copias de seguridad {size}",
+        "temporaryValue": "{size} de ese espacio son temporales, para una copia de seguridad en curso",
+        "totalValue": "{used} de {total} usados",
+        "breakdownValue": "Apps y archivos {files}, copias de seguridad {backups}. {used} de {total} usados."
+      },
+      "form": {
+        "addTitle": "Añadir un destino para las copias de seguridad",
+        "editTitle": "Configuración de copias de seguridad",
+        "description": "Pausar o eliminar una programación no elimina las copias de seguridad ya hechas.",
+        "name": "Nombre",
+        "namePlaceholder": "Cada noche en mi segundo Appbox",
+        "destination": "Appbox de destino",
+        "destinationPlaceholder": "Elige un Appbox",
+        "destinationHint": "Las copias de seguridad usan almacenamiento de ese Appbox. No usan ningún App Slot.",
+        "schedule": "Programación",
+        "frequency": "Frecuencia",
+        "hourly": "Cada hora",
+        "daily": "Cada día",
+        "weekly": "Cada semana",
+        "day": "Día",
+        "time": "Hora",
+        "minute": "Minuto de la hora",
+        "timezone": "Zona horaria",
+        "scheduleHint": "Las apps siguen funcionando durante una copia de seguridad. Los archivos se leen uno tras otro, así que un archivo modificado durante la copia de seguridad puede guardarse tal como estaba en un momento ligeramente distinto al de los demás. Si el cambio al horario de verano se salta la hora elegida, la copia de seguridad de ese día se omite.",
+        "keep": "Puntos de recuperación que se conservan",
+        "keep_daily": "Diario",
+        "keep_weekly": "Semanal",
+        "keep_monthly": "Mensual",
+        "keepHint": "Cuando se superan estas cantidades, se eliminan los puntos de recuperación más antiguos.",
+        "keepHintHourly": "También se conservan todos los puntos de recuperación de las últimas 24 horas. Los anteriores se eliminan cuando superan estas cantidades.",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "add": "Añadir destino"
+      },
+      "picker": {
+        "location": "Carpeta en el punto de recuperación",
+        "top": "Todas las carpetas",
+        "home": "Inicio",
+        "appFolder": "{app} ({domain})",
+        "select": "Seleccionar {name}",
+        "unselect": "Quitar {name} de la selección",
+        "reading": "Leyendo esta carpeta de la copia de seguridad. Puede tardar unos segundos.",
+        "loadFailed": "No se pudo leer esta carpeta de la copia de seguridad.",
+        "empty": "Esta carpeta está vacía.",
+        "truncated": "Solo se muestran los primeros 2.000 elementos de esta carpeta. Para restaurar uno que no aparece, selecciona la carpeta entera.",
+        "selectedCount": "{count, plural, =0 {Nada seleccionado} one {# elemento seleccionado} other {# elementos seleccionados}}",
+        "clear": "Deseleccionar todo"
+      },
+      "restore": {
+        "dialogTitle": "Restaurar",
+        "dialogDescription": "Desde la copia de seguridad del {time}, guardada en {destination}.",
+        "chooseLabel": "Qué restaurar",
+        "mode": {
+          "files": {
+            "title": "Archivos y carpetas",
+            "description": "Recupera archivos copiándolos en una carpeta nueva de tu almacenamiento. No se sobrescribe nada en el Appbox y no se detiene ninguna app."
+          },
+          "app": {
+            "title": "Una app",
+            "description": "Devuelve una app al estado en que estaba. La app se detiene mientras se sustituyen sus datos. También funciona con máquinas virtuales."
+          },
+          "full": {
+            "title": "Todo el Appbox",
+            "description": "Devuelve tu carpeta Inicio y las apps de la copia de seguridad al estado en que estaban. Todas las apps se detienen durante la restauración y solo vuelven a iniciarse las que estaban en ejecución. Las apps eliminadas después de la copia de seguridad no se vuelven a instalar."
+          }
+        },
+        "blocked": "Hay una copia de seguridad o una restauración en curso en este Appbox. Podrás iniciar una restauración cuando termine.",
+        "cancel": "Cancelar",
+        "next": "Siguiente",
+        "back": "Atrás",
+        "close": "Cerrar",
+        "startFailed": "No se pudo iniciar la restauración. Inténtalo de nuevo en un momento.",
+        "starting": "Iniciando la restauración…",
+        "filesWhere": "Los archivos restaurados van a <path>{folder}</path>. Si esa carpeta ya existe, se añade un número a su nombre. Dentro de ella, los archivos quedan en las mismas carpetas en las que estaban en Inicio, por ejemplo <path>{folder}storage/Movies</path>.",
+        "restoreFiles": "{count, plural, =0 {Restaurar} one {Restaurar # elemento} other {Restaurar # elementos}}",
+        "appLabel": "Elige la app que quieres restaurar",
+        "noApps": "Ninguna de las apps de esta copia de seguridad está instalada ahora. Para recuperar los archivos de una app, restáuralos con «Archivos y carpetas».",
+        "goneHint": "Apps que ya no están instaladas: {apps}. Para recuperar sus archivos, usa «Archivos y carpetas».",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Lo que se restaura",
+          "restoredHint": "Tu carpeta Inicio y estas apps, tal como estaban en la copia de seguridad:",
+          "restoredEmpty": "Ninguna app de esta copia de seguridad está instalada ahora. Solo se restaura tu carpeta Inicio.",
+          "addedTitle": "Instaladas después de esta copia de seguridad",
+          "addedHint": "Sus datos no se tocan. Estas apps se detienen durante la restauración y solo vuelven a iniciarse si estaban en ejecución.",
+          "addedEmpty": "Ninguna app.",
+          "goneTitle": "Archivos copiados en el almacenamiento",
+          "goneHint": "Apps eliminadas después de esta copia de seguridad. No se vuelven a instalar; sus archivos se copian en {folder}.",
+          "goneEmpty": "Ninguna app."
+        },
+        "confirm": {
+          "title": "Revisa antes de restaurar",
+          "appStops": "{app} se detiene mientras se sustituyen sus datos.",
+          "fullStops": "Todas las apps de este Appbox se detienen durante la restauración. Apps cuyos datos se sustituyen: {apps}.",
+          "noApps": "ninguna",
+          "appReplaced": "Sus datos se sustituyen por la copia del {time}. Los cambios hechos desde entonces se pierden.",
+          "fullReplaced": "Tu carpeta Inicio, incluido el almacenamiento, y los datos de las apps que se restauran se sustituyen por las copias del {time}. Los archivos añadidos o modificados desde entonces se pierden.",
+          "notKept": "Los datos sustituidos no se conservan. Esta restauración no se puede deshacer.",
+          "restart": "Las apps que estaban en ejecución antes de la restauración se vuelven a iniciar cuando esta termina.",
+          "typeName": "Escribe el nombre del Appbox, <strong>{name}</strong>, para confirmar",
+          "restoreApp": "Restaurar {app}",
+          "restoreFull": "Restaurar todo el Appbox",
+          "appRestart": "Si la app estaba en ejecución antes de la restauración, vuelve a iniciarse cuando esta termina.",
+          "fullAddedStop": "Estas apps conservan sus datos, pero también se detienen y solo vuelven a iniciarse si estaban en ejecución: {apps}."
+        },
+        "title": {
+          "files": "Restauración de archivos",
+          "app": "Restauración de una app",
+          "full": "Restauración de todo el Appbox"
+        },
+        "from": "desde la copia de seguridad del {time}",
+        "state": {
+          "staging": "Descargando",
+          "ready": "Lista",
+          "restoring": "Restaurando",
+          "checking": "Comprobando",
+          "complete": "Completada",
+          "failed": "Fallida",
+          "unknown": "Pendiente de revisión"
+        },
+        "step": {
+          "files": {
+            "staging": "Descargar los archivos de la copia de seguridad",
+            "complete": "Copiarlos en tu almacenamiento"
+          },
+          "app": {
+            "staging": "Descargar los datos de la copia de seguridad",
+            "ready": "Preparar la restauración",
+            "restoring": "Detener la app y sustituir sus datos",
+            "checking": "Iniciar la app si estaba en ejecución y comprobarla",
+            "complete": "Hecho"
+          },
+          "full": {
+            "staging": "Descargar los datos de la copia de seguridad",
+            "ready": "Preparar la restauración",
+            "restoring": "Detener las apps y sustituir sus datos",
+            "checking": "Iniciar las apps que estaban en ejecución y comprobarlas",
+            "complete": "Hecho"
+          }
+        },
+        "activeHint": "Puedes cerrar esta página. La restauración continúa y puedes ver cómo va desde la pestaña «Copias de seguridad».",
+        "done": {
+          "files": "Tus archivos se han restaurado.",
+          "app": "La app se ha restaurado. Los datos sustituidos se han eliminado.",
+          "full": "Tu Appbox se ha restaurado. Los datos sustituidos se han eliminado."
+        },
+        "restoredTo": "Están en <path>{folder}</path>.",
+        "rolledBack": "Tus apps y tus datos están como antes de la restauración.",
+        "unknown": "Perdimos el seguimiento de esta restauración mientras estaba en curso, así que no podemos saber si terminó. Hemos avisado a nuestro equipo, que revisará tu Appbox. Hasta entonces, las nuevas copias de seguridad y restauraciones quedan en espera.",
+        "errors": {
+          "insufficient_space": "No hay suficiente espacio libre en este Appbox para descargar la copia de seguridad. Libera algo de espacio e inténtalo de nuevo.",
+          "dispatch_failed": "No se pudo iniciar la restauración. No se ha cambiado nada en tu Appbox. Inténtalo de nuevo.",
+          "restore_health_check_failed": "Las apps restauradas no se iniciaron correctamente, así que la restauración se ha deshecho.",
+          "other": "Se ha producido un error (código de error {code})."
+        },
+        "tooMany": "Puedes restaurar hasta {max} elementos a la vez. Selecciona una carpeta que los contenga o restáuralos en varias tandas.",
+        "appsUnreadable": "No se pudo leer la lista de apps de esta copia de seguridad, así que solo se pueden restaurar archivos y carpetas desde ella.",
+        "downloading": "Descargando {total} de la copia de seguridad.",
+        "downloaded": "{done} de {total} descargados.",
+        "loadingApps": "Leyendo las apps de esta copia de seguridad…",
+        "restoredToFull": "Los archivos de las apps eliminadas después de la copia de seguridad están en <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Omitida porque había otra copia de seguridad o restauración en curso.",
+        "dispatch_uncertain": "No pudimos confirmar que la copia de seguridad se iniciara. Nuestro equipo la revisará antes de que vuelva a ejecutarse.",
+        "other": "Código de error {code}."
+      }
     }
   },
   "account": {
@@ -1821,8 +2059,7 @@
       "reauthDescription": "Conectar una app requiere un inicio de sesión reciente. Introduce tu contraseña para continuar.",
       "redirectApp": "La app <code>{scheme}</code>",
       "returningApp": "Abriendo la app {scheme}",
-      "cancelAndReturnApp": "Cancelar y abrir la app {scheme}",
-      "allScopes": "Elegir entre todos los permisos"
+      "cancelAndReturnApp": "Cancelar y abrir la app {scheme}"
     },
     "error": {
       "metaTitle": "La conexión ha fallado",
@@ -1903,8 +2140,7 @@
       "hidePassword": "Ocultar contraseña",
       "copied": "Copiado",
       "loading": "Cargando",
-      "generatePassword": "Generar contraseña",
-      "retry": "Reintentar"
+      "generatePassword": "Generar contraseña"
     },
     "shell": {
       "quickSearch": "Búsqueda rápida",
@@ -1950,9 +2186,7 @@
       "enterRecoveryCode": "Introduce uno de tus códigos de recuperación",
       "passwordResetPasskeys": "¡Contraseña restablecida correctamente! Se han eliminado las llaves de acceso de tu cuenta; vuelve a añadirlas desde la página de autenticación de dos factores cuando hayas iniciado sesión.",
       "or": "o",
-      "signInWithPasskey": "Iniciar sesión con una llave de acceso",
-      "checkFailedTitle": "No se ha podido comprobar tu sesión",
-      "checkFailedDescription": "No se ha cerrado tu sesión. Espera un minuto e inténtalo de nuevo."
+      "signInWithPasskey": "Iniciar sesión con una llave de acceso"
     },
     "site": {
       "searchPlaceholder": "Buscar apps, documentación y artículos",
@@ -2843,29 +3077,6 @@
         "newCodes": "Nuevos códigos de recuperación",
         "copyAll": "Copiar todos"
       }
-    },
-    "abuseComplainant": {
-      "intro": "Gracias por tu informe. Puedes seguirlo en esta página en cualquier momento y añadir información en los mensajes de abajo.",
-      "introClosed": "Gracias por tu informe. Está cerrado, así que ya no puedes añadirle mensajes. Si tienes información nueva, escribe a <email>abusebox@appbox.co</email>.",
-      "policyLink": "Qué debe incluir un informe de abuso",
-      "resolve": "Resolver y cerrar",
-      "resolveTitle": "¿Resolver este informe?",
-      "resolveDescription": "Esto cierra el caso. No puedes volver a abrirlo desde esta página.",
-      "resolveFailed": "No se pudo cerrar el informe. Inténtalo de nuevo.",
-      "closedTitle": "Informe cerrado",
-      "closedDescription": "Gracias. Te hemos enviado por correo un enlace nuevo a este informe, porque el que usaste ya no funciona.",
-      "yourReport": "Tu informe",
-      "messages": "Mensajes",
-      "reportId": "ID del informe",
-      "allegedDate": "Fecha alegada",
-      "notifier": "Denunciante",
-      "ip": "Dirección IP",
-      "port": "Puerto",
-      "filename": "Nombre del archivo",
-      "noLinkTitle": "Enlace no válido o ausente",
-      "noLinkDescription": "Esta página necesita el enlace del correo de tu informe de abuso. Ábrela desde el correo que te enviamos.",
-      "notFoundTitle": "Informe no encontrado",
-      "notFoundDescription": "Es posible que este informe no exista o que el enlace haya caducado."
     },
     "comments": {
       "title": "Comentarios",

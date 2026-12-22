@@ -1596,6 +1596,244 @@
       "unassigned": "{address} atanmadı.",
       "appliedLater": "Sunucu değişikliği beş dakika içinde uygular.",
       "actionFailed": "Olmadı. Biraz sonra tekrar deneyin."
+    },
+    "backups": {
+      "title": "Yedekler",
+      "description": "Bu Appbox'ı bir zamanlamaya göre başka bir Appbox'ınıza yedekleyin; dosyaları, bir uygulamayı veya Appbox'ın tamamını herhangi bir kurtarma noktasından geri yükleyin.",
+      "add": "Hedef ekle",
+      "loading": "Yedekler yükleniyor…",
+      "loadFailed": "Yedekler yüklenemedi. Biraz sonra tekrar deneyin.",
+      "anotherAppbox": "başka bir Appbox",
+      "paused": "Duraklatıldı",
+      "expired": "Saklama kuralı gereği silindi",
+      "showMore": "{count} tane daha göster",
+      "destinations": "Hedefler",
+      "emptyTitle": "Henüz yedek yok",
+      "emptyBody": "Yedeklerin hangi Appbox'ınızda saklanacağını ve yedeklemenin ne sıklıkla yapılacağını seçmek için bir hedef ekleyin.",
+      "emptyNoAppbox": "Yedekler, hesabınızdaki başka bir Appbox'a kaydedilir. Hedef ekleyebilmek için çevrimiçi olan ve depolama alanı azalmamış ikinci bir Appbox'a ihtiyacınız var.",
+      "points": "Kurtarma noktaları",
+      "pointsHint": "Tamamlanan her yedekleme, geri yükleme yapabileceğiniz bir kurtarma noktasıdır.",
+      "pointsEmpty": "Bir yedekleme tamamlandığında kurtarma noktaları burada görünür.",
+      "restoreButton": "Geri yükle",
+      "history": "Geçmiş",
+      "historyEmpty": "Yedeklemeler başladığında burada görünür.",
+      "removeTitle": "Bu zamanlama kaldırılsın mı?",
+      "removeBody": "{name} için artık yedekleme yapılmaz. Daha önce oluşturduğu kurtarma noktaları, saklama kuralı gereği silinene kadar geri yükleme için kullanılabilir.",
+      "schedule": {
+        "hourly": "Her saatin {minute}. dakikasında",
+        "daily": "Her gün saat {time}",
+        "weekly": "Her {day} saat {time}"
+      },
+      "plan": {
+        "to": "Hedef: <appbox>{name}</appbox>",
+        "keeps": "saklanan: {daily} günlük, {weekly} haftalık, {monthly} aylık",
+        "last": "Son yedekleme: {time}",
+        "run": "Şimdi yedekle",
+        "pause": "Duraklat",
+        "resume": "Sürdür",
+        "edit": "Düzenle",
+        "remove": "Kaldır"
+      },
+      "runState": {
+        "queued": "Sırada",
+        "capturing": "Dosyalar okunuyor",
+        "uploading": "Karşıya yükleniyor",
+        "verifying": "Doğrulanıyor",
+        "complete": "Tamamlandı",
+        "failed": "Başarısız",
+        "skipped": "Atlandı",
+        "unknown": "İnceleme gerekiyor"
+      },
+      "col": {
+        "started": "Başlangıç",
+        "destination": "Hedef",
+        "status": "Durum",
+        "finished": "Bitiş"
+      },
+      "toast": {
+        "added": "Hedef eklendi",
+        "preparing": "Hedef Appbox hazırlanıyor. Hazır olduğunda yedeklemeler başlar.",
+        "saved": "Yedekleme ayarları kaydedildi",
+        "started": "Yedekleme başladı. Geçmiş bölümünde görünür.",
+        "skipped": "Zaten başka bir yedekleme veya geri yükleme sürdüğü için bu yedekleme atlandı.",
+        "paused": "Yedeklemeler duraklatıldı",
+        "resumed": "Yedeklemeler sürdürülüyor",
+        "removed": "Zamanlama kaldırıldı. Kurtarma noktaları saklanıyor.",
+        "failed": "Olmadı. Biraz sonra tekrar deneyin."
+      },
+      "storage": {
+        "label": "Depolama",
+        "totalUsed": "Toplam kullanım",
+        "appsAndFiles": "Uygulamalar ve dosyalar",
+        "backups": "Yedekler",
+        "appsAndFilesValue": "Uygulamalar ve dosyalar {size}",
+        "backupsValue": "Yedekler {size}",
+        "temporaryValue": "Bunun {size} kadarı geçicidir ve devam eden bir yedekleme içindir",
+        "totalValue": "{used} / {total} kullanılıyor",
+        "breakdownValue": "Uygulamalar ve dosyalar {files}, yedekler {backups}. {used} / {total} kullanılıyor."
+      },
+      "form": {
+        "addTitle": "Yedekleme hedefi ekle",
+        "editTitle": "Yedekleme ayarları",
+        "description": "Bir zamanlamayı duraklatmak veya kaldırmak, daha önce alınmış yedekleri silmez.",
+        "name": "Ad",
+        "namePlaceholder": "Her gece ikinci Appbox'ıma",
+        "destination": "Yedeklerin kaydedileceği Appbox",
+        "destinationPlaceholder": "Bir Appbox seçin",
+        "destinationHint": "Yedekler o Appbox'taki depolama alanını kullanır. App slotu kullanmaz.",
+        "schedule": "Zamanlama",
+        "frequency": "Ne sıklıkla",
+        "hourly": "Her saat",
+        "daily": "Her gün",
+        "weekly": "Her hafta",
+        "day": "Gün",
+        "time": "Saat",
+        "minute": "Saatin kaçıncı dakikasında",
+        "timezone": "Saat dilimi",
+        "scheduleHint": "Uygulamalar yedekleme sırasında çalışmaya devam eder. Dosyalar sırayla okunur. Bu nedenle yedekleme sırasında değişen bir dosya, diğerlerinden biraz farklı bir andaki hâliyle kaydedilebilir. Yaz saati değişikliği nedeniyle seçilen saat atlanırsa o günün yedeklemesi de atlanır.",
+        "keep": "Saklanacak kurtarma noktaları",
+        "keep_daily": "Günlük",
+        "keep_weekly": "Haftalık",
+        "keep_monthly": "Aylık",
+        "keepHint": "Eski kurtarma noktaları, bu sayıların dışında kaldığında silinir.",
+        "keepHintHourly": "Son 24 saatteki tüm kurtarma noktaları da saklanır. Daha eski olanlar, bu sayıların dışında kaldığında silinir.",
+        "cancel": "İptal",
+        "save": "Kaydet",
+        "add": "Hedef ekle"
+      },
+      "picker": {
+        "location": "Kurtarma noktasındaki klasör",
+        "top": "Tüm klasörler",
+        "home": "Ana dizin",
+        "appFolder": "{app} ({domain})",
+        "select": "Seç: {name}",
+        "unselect": "Seçimden çıkar: {name}",
+        "reading": "Bu klasör yedekten okunuyor. Bu işlem birkaç saniye sürebilir.",
+        "loadFailed": "Bu klasör yedekten okunamadı.",
+        "empty": "Bu klasör boş.",
+        "truncated": "Bu klasördeki yalnızca ilk 2.000 öğe listeleniyor. Gösterilmeyen bir öğeyi geri yüklemek için klasörün tamamını seçin.",
+        "selectedCount": "{count, plural, =0 {Hiçbir şey seçilmedi} one {# öğe seçildi} other {# öğe seçildi}}",
+        "clear": "Temizle"
+      },
+      "restore": {
+        "dialogTitle": "Geri yükle",
+        "dialogDescription": "{time} tarihinde alınan ve {destination} üzerinde saklanan yedekten.",
+        "chooseLabel": "Geri yüklenecekler",
+        "mode": {
+          "files": {
+            "title": "Dosyalar ve klasörler",
+            "description": "Dosyaları depolama alanınızdaki yeni bir klasöre geri kopyalayın. Appbox'taki hiçbir şeyin üzerine yazılmaz ve hiçbir uygulama durmaz."
+          },
+          "app": {
+            "title": "Tek uygulama",
+            "description": "Bir uygulamayı yedekteki hâline döndürün. Verileri değiştirilirken uygulama durur. Bu seçenek sanal makinelerde de çalışır."
+          },
+          "full": {
+            "title": "Appbox'ın tamamı",
+            "description": "Ana dizininizi ve yedekteki uygulamaları yedekteki hâllerine döndürün. Geri yükleme sırasında tüm uygulamalar durur ve yalnızca öncesinde çalışanlar yeniden başlar. Yedeklemeden sonra kaldırılan uygulamalar yeniden kurulmaz."
+          }
+        },
+        "blocked": "Bu Appbox'ta bir yedekleme veya geri yükleme sürüyor. Bittiğinde geri yükleme başlatabilirsiniz.",
+        "cancel": "İptal",
+        "next": "Sonraki",
+        "back": "Geri",
+        "close": "Kapat",
+        "startFailed": "Geri yükleme başlatılamadı. Biraz sonra tekrar deneyin.",
+        "starting": "Geri yükleme başlatılıyor…",
+        "filesWhere": "Geri yüklenen dosyalar, Ana dizin altında bulundukları klasörlerle birlikte <path>{folder}</path> konumuna kaydedilir. Örneğin: <path>{folder}storage/Movies</path>. <path>{folder}</path> klasörü zaten varsa adına bir sayı eklenir.",
+        "restoreFiles": "{count, plural, =0 {Geri yükle} one {# öğeyi geri yükle} other {# öğeyi geri yükle}}",
+        "appLabel": "Geri yüklenecek uygulamayı seçin",
+        "noApps": "Bu yedekteki uygulamaların hiçbiri şu anda kurulu değil. Bir uygulamanın dosyalarını geri almak için bunları \"Dosyalar ve klasörler\" ile geri yükleyin.",
+        "goneHint": "Artık kurulu olmayanlar: {apps}. Dosyalarını geri almak için \"Dosyalar ve klasörler\" seçeneğini kullanın.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Geri yüklenenler",
+          "restoredHint": "Ana dizininiz ve yedekteki hâlleriyle şu uygulamalar:",
+          "restoredEmpty": "Bu yedekteki uygulamaların hiçbiri şu anda kurulu değil. Yalnızca Ana dizininiz geri yüklenir.",
+          "addedTitle": "Bu yedeklemeden sonra kurulanlar",
+          "addedHint": "Verilerine dokunulmaz. Geri yükleme sırasında dururlar ve yalnızca öncesinde çalışanlar yeniden başlar.",
+          "addedEmpty": "Yok.",
+          "goneTitle": "Dosyaları depolama alanına kopyalananlar",
+          "goneHint": "Bu yedeklemeden sonra kaldırıldılar. Yeniden kurulmazlar, dosyaları {folder} konumuna kopyalanır.",
+          "goneEmpty": "Yok."
+        },
+        "confirm": {
+          "title": "Geri yüklemeden önce kontrol edin",
+          "appStops": "Verileri değiştirilirken {app} durur.",
+          "fullStops": "Geri yükleme sırasında bu Appbox'taki tüm uygulamalar durur. Verileri değiştirilecek uygulamalar: {apps}.",
+          "noApps": "yok",
+          "appReplaced": "Verilerinin yerini {time} tarihli kopya alır. O zamandan beri yapılan değişiklikler kaybolur.",
+          "fullReplaced": "Depolama klasörü dahil Ana dizininiz ve geri yüklenecek uygulamaların verileri, {time} tarihli kopyalarla değiştirilir. O zamandan beri eklenen veya değiştirilen dosyalar kaybolur.",
+          "notKept": "Üzerine yazılan veriler saklanmaz. Bu geri yükleme geri alınamaz.",
+          "restart": "Geri yüklemeden önce çalışan uygulamalar, geri yükleme bittiğinde yeniden başlatılır.",
+          "typeName": "Onaylamak için Appbox'ın adını yazın: <strong>{name}</strong>",
+          "restoreApp": "Geri yükle: {app}",
+          "restoreFull": "Appbox'ın tamamını geri yükle",
+          "appRestart": "Uygulama geri yüklemeden önce çalışıyorduysa geri yükleme bittiğinde yeniden başlar.",
+          "fullAddedStop": "Şu uygulamaların verileri korunur, ancak onlar da durur ve yalnızca öncesinde çalışanlar yeniden başlar: {apps}."
+        },
+        "title": {
+          "files": "Dosya geri yükleme",
+          "app": "Uygulama geri yükleme",
+          "full": "Appbox'ın tamamını geri yükleme"
+        },
+        "from": "{time} tarihli yedekten",
+        "state": {
+          "staging": "İndiriliyor",
+          "ready": "Hazır",
+          "restoring": "Geri yükleniyor",
+          "checking": "Kontrol ediliyor",
+          "complete": "Tamamlandı",
+          "failed": "Başarısız",
+          "unknown": "İnceleme gerekiyor"
+        },
+        "step": {
+          "files": {
+            "staging": "Dosyaları yedekten indirme",
+            "complete": "Dosyaları depolama alanınıza kopyalama"
+          },
+          "app": {
+            "staging": "Verileri yedekten indirme",
+            "ready": "Geri yüklemeyi hazırlama",
+            "restoring": "Uygulamayı durdurma ve verilerini değiştirme",
+            "checking": "Uygulamayı başlatma (çalışıyorduysa) ve kontrol etme",
+            "complete": "Tamamlandı"
+          },
+          "full": {
+            "staging": "Verileri yedekten indirme",
+            "ready": "Geri yüklemeyi hazırlama",
+            "restoring": "Uygulamaları durdurma ve verilerini değiştirme",
+            "checking": "Öncesinde çalışan uygulamaları başlatma ve kontrol etme",
+            "complete": "Tamamlandı"
+          }
+        },
+        "activeHint": "Bu sayfayı kapatabilirsiniz. Geri yükleme devam eder ve durumunu Yedekler sekmesinden kontrol edebilirsiniz.",
+        "done": {
+          "files": "Dosyalarınız geri yüklendi.",
+          "app": "Uygulama geri yüklendi. Üzerine yazılan veriler silindi.",
+          "full": "Appbox'ınız geri yüklendi. Üzerine yazılan veriler silindi."
+        },
+        "restoredTo": "Dosyaların konumu: <path>{folder}</path>.",
+        "rolledBack": "Uygulamalarınız ve verileriniz geri yüklemeden önceki hâlinde.",
+        "unknown": "Bu geri yükleme sürerken takibini kaybettik, bu nedenle tamamlanıp tamamlanmadığını bilemiyoruz. Ekibimize haber verdik, Appbox'ınızı kontrol edecekler. O zamana kadar yeni yedeklemeler ve geri yüklemeler beklemede.",
+        "errors": {
+          "insufficient_space": "Bu Appbox'ta yedeği indirmek için yeterli boş alan yok. Biraz alan açın, sonra tekrar deneyin.",
+          "dispatch_failed": "Geri yükleme başlatılamadı. Appbox'ınızda hiçbir şey değiştirilmedi. Tekrar deneyin.",
+          "restore_health_check_failed": "Geri yüklenen uygulamalar düzgün başlamadığı için geri yükleme geri alındı.",
+          "other": "Bir sorun oluştu (hata kodu {code})."
+        },
+        "tooMany": "Tek seferde en fazla {max} öğe geri yükleyebilirsiniz. Öğeleri içeren bir klasör seçin veya öğeleri gruplar hâlinde geri yükleyin.",
+        "appsUnreadable": "Bu yedekteki uygulamaların listesi okunamadı, bu nedenle yedekten yalnızca dosyalar ve klasörler geri yüklenebilir.",
+        "downloading": "Yedekten {total} indiriliyor.",
+        "downloaded": "{done} / {total} indirildi.",
+        "loadingApps": "Bu yedekteki uygulamalar okunuyor…",
+        "restoredToFull": "Yedeklemeden sonra kaldırılan uygulamaların dosyalarının konumu: <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Başka bir yedekleme veya geri yükleme sürdüğü için atlandı.",
+        "dispatch_uncertain": "Yedeklemenin başladığını doğrulayamadık. Yeniden çalıştırılmadan önce ekibimiz kontrol edecek.",
+        "other": "Hata kodu {code}."
+      }
     }
   },
   "account": {
@@ -1821,8 +2059,7 @@
       "reauthDescription": "Bir uygulamayı bağlamak için yakın zamanda oturum açmış olmanız gerekir. Devam etmek için parolanızı girin.",
       "redirectApp": "<code>{scheme}</code> uygulaması",
       "returningApp": "{scheme} uygulaması açılıyor",
-      "cancelAndReturnApp": "İptal et ve {scheme} uygulamasını aç",
-      "allScopes": "Tüm izinler arasından seç"
+      "cancelAndReturnApp": "İptal et ve {scheme} uygulamasını aç"
     },
     "error": {
       "metaTitle": "Bağlantı başarısız",
@@ -1903,8 +2140,7 @@
       "hidePassword": "Parolayı gizle",
       "copied": "Kopyalandı",
       "loading": "Yükleniyor",
-      "generatePassword": "Parola oluştur",
-      "retry": "Tekrar dene"
+      "generatePassword": "Parola oluştur"
     },
     "shell": {
       "quickSearch": "Hızlı arama",
@@ -1950,9 +2186,7 @@
       "enterRecoveryCode": "Kurtarma kodlarınızdan birini girin",
       "passwordResetPasskeys": "Parolanız sıfırlandı! Hesabınızdaki geçiş anahtarları kaldırıldı; oturum açtıktan sonra iki faktörlü kimlik doğrulama sayfasından yeniden ekleyin.",
       "or": "veya",
-      "signInWithPasskey": "Geçiş anahtarıyla oturum aç",
-      "checkFailedTitle": "Oturumunuz kontrol edilemedi",
-      "checkFailedDescription": "Oturumunuz kapatılmadı. Bir dakika bekleyip tekrar deneyin."
+      "signInWithPasskey": "Geçiş anahtarıyla oturum aç"
     },
     "site": {
       "searchPlaceholder": "Uygulama, belge ve blog yazısı arayın",
@@ -2843,29 +3077,6 @@
         "newCodes": "Yeni kurtarma kodları",
         "copyAll": "Tümünü kopyala"
       }
-    },
-    "abuseComplainant": {
-      "intro": "Bildiriminiz için teşekkür ederiz. Raporu bu sayfadan istediğiniz zaman takip edebilir ve aşağıdaki mesajlarda bilgi ekleyebilirsiniz.",
-      "introClosed": "Raporunuz için teşekkürler. Rapor kapatıldığı için artık mesaj ekleyemezsiniz. Yeni bilgileriniz varsa <email>abusebox@appbox.co</email> adresine e-posta gönderin.",
-      "policyLink": "Kötüye kullanım raporunda neler bulunmalı",
-      "resolve": "Çöz ve kapat",
-      "resolveTitle": "Bu rapor çözülsün mü?",
-      "resolveDescription": "Bu işlem dosyayı kapatır. Bu sayfadan yeniden açamazsınız.",
-      "resolveFailed": "Rapor kapatılamadı. Lütfen tekrar deneyin.",
-      "closedTitle": "Rapor kapatıldı",
-      "closedDescription": "Teşekkürler. Kullandığınız bağlantı artık çalışmadığı için size bu raporun yeni bağlantısını e-postayla gönderdik.",
-      "yourReport": "Raporunuz",
-      "messages": "Mesajlar",
-      "reportId": "Rapor kimliği",
-      "allegedDate": "İddia edilen tarih",
-      "notifier": "Şikayetçi",
-      "ip": "IP adresi",
-      "port": "Port",
-      "filename": "Dosya adı",
-      "noLinkTitle": "Geçersiz veya eksik bağlantı",
-      "noLinkDescription": "Bu sayfa için kötüye kullanım raporu e-postanızdaki bağlantı gerekir. Sayfayı size gönderdiğimiz e-postadan açın.",
-      "notFoundTitle": "Rapor bulunamadı",
-      "notFoundDescription": "Bu rapor mevcut olmayabilir veya bağlantının süresi dolmuş olabilir."
     },
     "comments": {
       "title": "Yorumlar",

@@ -1590,6 +1590,244 @@
       "unassigned": "{address} 已取消分配。",
       "appliedLater": "服务器会在五分钟内应用此更改。",
       "actionFailed": "操作未成功。请稍后再试。"
+    },
+    "backups": {
+      "title": "备份",
+      "description": "按计划将此 Appbox 备份到你的另一个 Appbox，并可从任意恢复点恢复文件、单个应用或整个 Appbox。",
+      "add": "添加目的地",
+      "loading": "正在加载备份…",
+      "loadFailed": "无法加载备份。请稍后重试。",
+      "anotherAppbox": "另一个 Appbox",
+      "paused": "已暂停",
+      "expired": "已按保留规则移除",
+      "showMore": "再显示 {count} 个",
+      "destinations": "目的地",
+      "emptyTitle": "还没有备份",
+      "emptyBody": "添加目的地，选择用你的哪个 Appbox 保存备份，以及多久备份一次。",
+      "emptyNoAppbox": "备份会保存到你账户中的另一个 Appbox。你需要有第二个在线且存储空间充足的 Appbox，才能添加目的地。",
+      "points": "恢复点",
+      "pointsHint": "每个已完成的备份都是一个恢复点，你可以从中恢复。",
+      "pointsEmpty": "备份完成后，恢复点会显示在这里。",
+      "restoreButton": "恢复",
+      "history": "历史记录",
+      "historyEmpty": "备份开始后会显示在这里。",
+      "removeTitle": "移除此备份计划？",
+      "removeBody": "{name} 将不再运行备份。它已创建的恢复点仍可用于恢复，直到按保留规则移除。",
+      "schedule": {
+        "hourly": "每小时的第 {minute} 分钟",
+        "daily": "每天 {time}",
+        "weekly": "每{day} {time}"
+      },
+      "plan": {
+        "to": "目的地：<appbox>{name}</appbox>",
+        "keeps": "保留 {daily} 个每日、{weekly} 个每周、{monthly} 个每月恢复点",
+        "last": "上次备份：{time}",
+        "run": "立即备份",
+        "pause": "暂停",
+        "resume": "继续",
+        "edit": "编辑",
+        "remove": "移除"
+      },
+      "runState": {
+        "queued": "排队中",
+        "capturing": "正在读取文件",
+        "uploading": "正在上传",
+        "verifying": "正在验证",
+        "complete": "已完成",
+        "failed": "失败",
+        "skipped": "已跳过",
+        "unknown": "待核查"
+      },
+      "col": {
+        "started": "开始时间",
+        "destination": "目的地",
+        "status": "状态",
+        "finished": "结束时间"
+      },
+      "toast": {
+        "added": "已添加目的地",
+        "preparing": "正在设置目的地 Appbox。准备就绪后，备份就会开始。",
+        "saved": "已保存备份设置",
+        "started": "备份已开始，会显示在“历史记录”中。",
+        "skipped": "已有其他备份或恢复正在运行，因此跳过了这次备份。",
+        "paused": "已暂停备份",
+        "resumed": "已继续备份",
+        "removed": "已移除备份计划，其恢复点会保留。",
+        "failed": "操作未成功。请稍后重试。"
+      },
+      "storage": {
+        "label": "存储",
+        "totalUsed": "总用量",
+        "appsAndFiles": "应用和文件",
+        "backups": "备份",
+        "appsAndFilesValue": "应用和文件 {size}",
+        "backupsValue": "备份 {size}",
+        "temporaryValue": "其中 {size} 是临时占用，用于正在进行的备份",
+        "totalValue": "已用 {used}，共 {total}",
+        "breakdownValue": "应用和文件 {files}，备份 {backups}。已用 {used}，共 {total}。"
+      },
+      "form": {
+        "addTitle": "添加备份目的地",
+        "editTitle": "备份设置",
+        "description": "暂停或移除备份计划不会删除已有的备份。",
+        "name": "名称",
+        "namePlaceholder": "每晚备份到我的第二个 Appbox",
+        "destination": "用于保存备份的 Appbox",
+        "destinationPlaceholder": "选择 Appbox",
+        "destinationHint": "备份会占用该 Appbox 的存储空间，但不占用 App Slot。",
+        "schedule": "备份计划",
+        "frequency": "频率",
+        "hourly": "每小时",
+        "daily": "每天",
+        "weekly": "每周",
+        "day": "星期",
+        "time": "时间",
+        "minute": "每小时的第几分钟",
+        "timezone": "时区",
+        "scheduleHint": "备份期间应用会继续运行。文件是逐个读取的，因此如果某个文件在备份期间发生更改，它被保存的时间点可能与其他文件略有不同。如果夏令时切换跳过了所选时间，当天的备份也会跳过。",
+        "keep": "要保留的恢复点",
+        "keep_daily": "每日",
+        "keep_weekly": "每周",
+        "keep_monthly": "每月",
+        "keepHint": "较早的恢复点超出这些数量后会被删除。",
+        "keepHintHourly": "过去 24 小时内的所有恢复点也会保留。更早的恢复点超出这些数量后会被删除。",
+        "cancel": "取消",
+        "save": "保存",
+        "add": "添加目的地"
+      },
+      "picker": {
+        "location": "恢复点中的文件夹",
+        "top": "所有文件夹",
+        "home": "主目录",
+        "appFolder": "{app} ({domain})",
+        "select": "选择 {name}",
+        "unselect": "取消选择 {name}",
+        "reading": "正在从备份中读取此文件夹，可能需要几秒钟。",
+        "loadFailed": "无法从备份中读取此文件夹。",
+        "empty": "此文件夹为空。",
+        "truncated": "仅列出此文件夹中的前 2,000 个项目。要恢复未显示的项目，请选择整个文件夹。",
+        "selectedCount": "{count, plural, =0 {未选择任何项目} other {已选择 # 个项目}}",
+        "clear": "清除"
+      },
+      "restore": {
+        "dialogTitle": "恢复",
+        "dialogDescription": "来自 {time} 的备份，保存在 {destination} 上。",
+        "chooseLabel": "要恢复的内容",
+        "mode": {
+          "files": {
+            "title": "文件和文件夹",
+            "description": "将文件复制回你存储空间中的一个新文件夹。不会覆盖 Appbox 上的任何内容，也不会停止任何应用。"
+          },
+          "app": {
+            "title": "单个应用",
+            "description": "将一个应用恢复到备份时的状态。替换数据期间，该应用会停止。虚拟机同样适用。"
+          },
+          "full": {
+            "title": "整个 Appbox",
+            "description": "将你的主目录和备份中的应用恢复到备份时的状态。恢复期间所有应用都会停止，只有原本在运行的应用才会重新启动。备份之后移除的应用不会重新安装。"
+          }
+        },
+        "blocked": "此 Appbox 上有备份或恢复正在运行。等它结束后，你就可以开始恢复。",
+        "cancel": "取消",
+        "next": "下一步",
+        "back": "返回",
+        "close": "关闭",
+        "startFailed": "无法开始恢复。请稍后重试。",
+        "starting": "正在开始恢复…",
+        "filesWhere": "恢复的文件会保存到 <path>{folder}</path>，并沿用它们在主目录下的文件夹结构，例如 <path>{folder}storage/Movies</path>。如果 <path>{folder}</path> 已存在，其名称中会添加一个数字。",
+        "restoreFiles": "{count, plural, =0 {恢复} other {恢复 # 个项目}}",
+        "appLabel": "选择要恢复的应用",
+        "noApps": "此备份中的应用目前都没有安装。要找回某个应用的文件，请通过“文件和文件夹”恢复。",
+        "goneHint": "目前已不再安装的应用：{apps}。要找回它们的文件，请使用“文件和文件夹”。",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "会恢复的内容",
+          "restoredHint": "你的主目录，以及以下应用（恢复到备份时的状态）：",
+          "restoredEmpty": "此备份中的应用目前都没有安装。只会恢复你的主目录。",
+          "addedTitle": "此备份之后安装的应用",
+          "addedHint": "它们的数据不会改动。这些应用会在恢复期间停止，只有原本在运行的才会重新启动。",
+          "addedEmpty": "无。",
+          "goneTitle": "文件会复制到存储空间的应用",
+          "goneHint": "这些应用在此备份之后已移除。它们不会重新安装，其文件会复制到 {folder}。",
+          "goneEmpty": "无。"
+        },
+        "confirm": {
+          "title": "恢复前请检查",
+          "appStops": "替换数据期间，{app} 会停止。",
+          "fullStops": "恢复期间，此 Appbox 上的所有应用都会停止。以下应用的数据会被替换：{apps}。",
+          "noApps": "无",
+          "appReplaced": "它的数据会被替换为 {time} 的副本。在那之后所做的更改会丢失。",
+          "fullReplaced": "你的主目录（包括其中的存储文件夹）以及要恢复的应用的数据会被替换为 {time} 的副本。在那之后添加或更改的文件会丢失。",
+          "notKept": "被替换的数据不会保留。此次恢复无法撤销。",
+          "restart": "恢复前正在运行的应用会在恢复结束后重新启动。",
+          "typeName": "输入 Appbox 名称 <strong>{name}</strong> 以确认",
+          "restoreApp": "恢复 {app}",
+          "restoreFull": "恢复整个 Appbox",
+          "appRestart": "如果该应用在恢复前正在运行，恢复结束后会重新启动。",
+          "fullAddedStop": "以下应用会保留自己的数据，但同样会停止，只有原本在运行的才会重新启动：{apps}。"
+        },
+        "title": {
+          "files": "文件恢复",
+          "app": "应用恢复",
+          "full": "整个 Appbox 的恢复"
+        },
+        "from": "来自 {time} 的备份",
+        "state": {
+          "staging": "正在下载",
+          "ready": "已就绪",
+          "restoring": "正在恢复",
+          "checking": "正在检查",
+          "complete": "已完成",
+          "failed": "失败",
+          "unknown": "待核查"
+        },
+        "step": {
+          "files": {
+            "staging": "从备份下载文件",
+            "complete": "将文件复制到你的存储空间"
+          },
+          "app": {
+            "staging": "从备份下载数据",
+            "ready": "准备恢复",
+            "restoring": "停止应用并替换其数据",
+            "checking": "启动应用（如果之前在运行）并进行检查",
+            "complete": "完成"
+          },
+          "full": {
+            "staging": "从备份下载数据",
+            "ready": "准备恢复",
+            "restoring": "停止应用并替换其数据",
+            "checking": "启动之前在运行的应用并进行检查",
+            "complete": "完成"
+          }
+        },
+        "activeHint": "你可以关闭此页面。恢复会继续进行，你可以在“备份”标签页中查看进展。",
+        "done": {
+          "files": "你的文件已恢复。",
+          "app": "应用已恢复。被替换的数据已删除。",
+          "full": "你的 Appbox 已恢复。被替换的数据已删除。"
+        },
+        "restoredTo": "文件位于 <path>{folder}</path>。",
+        "rolledBack": "你的应用和数据与恢复前一样。",
+        "unknown": "这次恢复进行期间，我们丢失了它的状态信息，因此无法判断它是否已完成。我们已通知团队，他们会检查你的 Appbox。检查完成前，新的备份和恢复会暂停。",
+        "errors": {
+          "insufficient_space": "此 Appbox 的可用空间不足，无法下载备份。请释放一些空间，然后重试。",
+          "dispatch_failed": "无法开始恢复。你的 Appbox 上没有任何内容被更改。请重试。",
+          "restore_health_check_failed": "恢复的应用未能正常启动，因此已撤销此次恢复。",
+          "other": "出了点问题（错误代码 {code}）。"
+        },
+        "tooMany": "一次最多可以恢复 {max} 个项目。请选择包含这些项目的文件夹，或分批恢复。",
+        "appsUnreadable": "无法读取此备份中的应用列表，因此只能从中恢复文件和文件夹。",
+        "downloading": "正在从备份下载 {total}。",
+        "downloaded": "已下载 {done}，共 {total}。",
+        "loadingApps": "正在读取此备份中的应用…",
+        "restoredToFull": "备份之后移除的应用，其文件位于 <path>{folder}</path>。"
+      },
+      "runErrors": {
+        "overlapping_operation": "已跳过，因为当时有另一个备份或恢复正在运行。",
+        "dispatch_uncertain": "我们无法确认备份是否已开始。在它再次运行之前，我们的团队会进行检查。",
+        "other": "错误代码 {code}。"
+      }
     }
   },
   "account": {
@@ -1815,8 +2053,7 @@
       "reauthDescription": "连接应用需要近期登录。请输入密码以继续。",
       "redirectApp": "<code>{scheme}</code> 应用",
       "returningApp": "正在打开 {scheme} 应用",
-      "cancelAndReturnApp": "取消并打开 {scheme} 应用",
-      "allScopes": "从所有权限范围中选择"
+      "cancelAndReturnApp": "取消并打开 {scheme} 应用"
     },
     "error": {
       "metaTitle": "连接失败",
@@ -1897,8 +2134,7 @@
       "hidePassword": "隐藏密码",
       "copied": "已复制",
       "loading": "正在加载",
-      "generatePassword": "生成密码",
-      "retry": "重试"
+      "generatePassword": "生成密码"
     },
     "shell": {
       "quickSearch": "快速搜索",
@@ -1944,9 +2180,7 @@
       "enterRecoveryCode": "输入你的一个恢复代码",
       "passwordResetPasskeys": "密码重置成功！你账号上的通行密钥已全部移除；登录后请在双因素认证页面重新添加。",
       "or": "或",
-      "signInWithPasskey": "使用通行密钥登录",
-      "checkFailedTitle": "无法检查你的登录状态",
-      "checkFailedDescription": "你并未退出登录。请等待一分钟后重试。"
+      "signInWithPasskey": "使用通行密钥登录"
     },
     "site": {
       "searchPlaceholder": "搜索应用、文档和博客文章",
@@ -2837,29 +3071,6 @@
         "newCodes": "新的恢复代码",
         "copyAll": "全部复制"
       }
-    },
-    "abuseComplainant": {
-      "intro": "感谢您的举报。您可以随时在此页面查看进展，并在下方消息中补充信息。",
-      "introClosed": "感谢您的报告。该报告已关闭，因此无法再添加消息。如有新信息，请发送邮件至 <email>abusebox@appbox.co</email>。",
-      "policyLink": "滥用报告需要包含的内容",
-      "resolve": "解决并关闭",
-      "resolveTitle": "要将此报告标记为已解决吗？",
-      "resolveDescription": "这会关闭该案件。您无法从此页面重新打开。",
-      "resolveFailed": "无法关闭报告。请重试。",
-      "closedTitle": "报告已关闭",
-      "closedDescription": "谢谢。您使用的链接已失效，我们已通过邮件向您发送此报告的新链接。",
-      "yourReport": "您的报告",
-      "messages": "消息",
-      "reportId": "报告 ID",
-      "allegedDate": "所称日期",
-      "notifier": "投诉方",
-      "ip": "IP 地址",
-      "port": "端口",
-      "filename": "文件名",
-      "noLinkTitle": "链接无效或缺失",
-      "noLinkDescription": "此页面需要滥用报告邮件中的链接。请从我们发送给您的邮件中打开。",
-      "notFoundTitle": "未找到报告",
-      "notFoundDescription": "此报告可能不存在，或者链接已过期。"
     },
     "comments": {
       "title": "评论",

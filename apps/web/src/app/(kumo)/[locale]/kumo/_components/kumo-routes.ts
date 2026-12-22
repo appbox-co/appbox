@@ -19,7 +19,6 @@ export const kumoRoutes = {
   /** The policies: the overview, and one policy by its slug. */
   policies: "/policies",
   policy: (slug: string) => `/policies/${encodeURIComponent(slug)}`,
-  reddit: "/reddit",
   plans: "/#plans-section",
   installedApps: "/appboxmanager/installedapps",
   installedApp: (id: number | string) => `/appboxmanager/installedapps/${id}`,

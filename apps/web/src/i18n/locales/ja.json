@@ -1596,6 +1596,244 @@
       "unassigned": "{address} の割り当てを解除しました。",
       "appliedLater": "サーバーは 5 分以内に変更を反映します。",
       "actionFailed": "うまくいきませんでした。しばらくしてからもう一度お試しください。"
+    },
+    "backups": {
+      "title": "バックアップ",
+      "description": "この Appbox をスケジュールに従ってお持ちの別の Appbox にバックアップし、任意の復元ポイントからファイル、アプリ、または Appbox 全体を復元できます。",
+      "add": "バックアップ先を追加",
+      "loading": "バックアップを読み込み中…",
+      "loadFailed": "バックアップを読み込めませんでした。しばらくしてからもう一度お試しください。",
+      "anotherAppbox": "別の Appbox",
+      "paused": "一時停止中",
+      "expired": "保持ルールにより削除",
+      "showMore": "さらに {count} 件を表示",
+      "destinations": "バックアップ先",
+      "emptyTitle": "バックアップはまだありません",
+      "emptyBody": "バックアップ先を追加して、どの Appbox にバックアップを保存するか、どのくらいの頻度で実行するかを選択してください。",
+      "emptyNoAppbox": "バックアップは、アカウント内の別の Appbox に保存されます。バックアップ先を追加するには、オンラインで、ストレージが残りわずかになっていない 2 つ目の Appbox が必要です。",
+      "points": "復元ポイント",
+      "pointsHint": "完了したバックアップはそれぞれ復元ポイントになり、そこから復元できます。",
+      "pointsEmpty": "バックアップが完了すると、復元ポイントがここに表示されます。",
+      "restoreButton": "復元",
+      "history": "履歴",
+      "historyEmpty": "バックアップが始まると、ここに表示されます。",
+      "removeTitle": "このスケジュールを削除しますか？",
+      "removeBody": "{name} のバックアップは今後実行されません。作成済みの復元ポイントは、保持ルールによって削除されるまで復元に使用できます。",
+      "schedule": {
+        "hourly": "毎時 {minute} 分",
+        "daily": "毎日 {time}",
+        "weekly": "毎週{day} {time}"
+      },
+      "plan": {
+        "to": "バックアップ先: <appbox>{name}</appbox>",
+        "keeps": "保持数: 日次 {daily}、週次 {weekly}、月次 {monthly}",
+        "last": "前回のバックアップ: {time}",
+        "run": "今すぐバックアップ",
+        "pause": "一時停止",
+        "resume": "再開",
+        "edit": "編集",
+        "remove": "削除"
+      },
+      "runState": {
+        "queued": "待機中",
+        "capturing": "ファイルを読み取り中",
+        "uploading": "アップロード中",
+        "verifying": "検証中",
+        "complete": "完了",
+        "failed": "失敗",
+        "skipped": "スキップ",
+        "unknown": "確認待ち"
+      },
+      "col": {
+        "started": "開始",
+        "destination": "バックアップ先",
+        "status": "ステータス",
+        "finished": "終了"
+      },
+      "toast": {
+        "added": "バックアップ先を追加しました",
+        "preparing": "バックアップ先の Appbox を設定しています。準備ができるとバックアップが始まります。",
+        "saved": "バックアップ設定を保存しました",
+        "started": "バックアップを開始しました。「履歴」に表示されます。",
+        "skipped": "既に別のバックアップまたは復元が実行中のため、今回のバックアップはスキップされました。",
+        "paused": "バックアップを一時停止しました",
+        "resumed": "バックアップを再開しました",
+        "removed": "スケジュールを削除しました。復元ポイントは保持されます。",
+        "failed": "処理に失敗しました。しばらくしてからもう一度お試しください。"
+      },
+      "storage": {
+        "label": "ストレージ",
+        "totalUsed": "合計使用量",
+        "appsAndFiles": "アプリとファイル",
+        "backups": "バックアップ",
+        "appsAndFilesValue": "アプリとファイル {size}",
+        "backupsValue": "バックアップ {size}",
+        "temporaryValue": "うち {size} は、実行中のバックアップのための一時的な使用分です",
+        "totalValue": "{total} 中 {used} を使用",
+        "breakdownValue": "アプリとファイル {files}、バックアップ {backups}。{total} 中 {used} を使用。"
+      },
+      "form": {
+        "addTitle": "バックアップ先を追加",
+        "editTitle": "バックアップ設定",
+        "description": "スケジュールを一時停止または削除しても、作成済みのバックアップは削除されません。",
+        "name": "名前",
+        "namePlaceholder": "毎晩 2 つ目の Appbox へ",
+        "destination": "バックアップ先の Appbox",
+        "destinationPlaceholder": "Appbox を選択",
+        "destinationHint": "バックアップはその Appbox のストレージを使用します。App Slot は使用しません。",
+        "schedule": "スケジュール",
+        "frequency": "頻度",
+        "hourly": "毎時",
+        "daily": "毎日",
+        "weekly": "毎週",
+        "day": "曜日",
+        "time": "時刻",
+        "minute": "毎時何分",
+        "timezone": "タイムゾーン",
+        "scheduleHint": "バックアップ中もアプリは動作し続けます。ファイルは 1 つずつ順に読み取られるため、バックアップ中に変更されたファイルは、ほかのファイルとは少し異なる時点の内容で保存されることがあります。夏時間の切り替えで選択した時刻が飛ばされる場合、その日のバックアップはスキップされます。",
+        "keep": "保持する復元ポイント",
+        "keep_daily": "日次",
+        "keep_weekly": "週次",
+        "keep_monthly": "月次",
+        "keepHint": "古い復元ポイントは、これらの数を超えると削除されます。",
+        "keepHintHourly": "過去 24 時間の復元ポイントもすべて保持されます。それより古いものは、これらの数を超えると削除されます。",
+        "cancel": "キャンセル",
+        "save": "保存",
+        "add": "バックアップ先を追加"
+      },
+      "picker": {
+        "location": "復元ポイント内のフォルダー",
+        "top": "すべてのフォルダー",
+        "home": "ホーム",
+        "appFolder": "{app} ({domain})",
+        "select": "{name} を選択",
+        "unselect": "{name} を選択から外す",
+        "reading": "このフォルダーをバックアップから読み取っています。数秒かかることがあります。",
+        "loadFailed": "このフォルダーをバックアップから読み取れませんでした。",
+        "empty": "このフォルダーは空です。",
+        "truncated": "このフォルダー内の最初の 2,000 件のみを表示しています。表示されていない項目を復元するには、フォルダー全体を選択してください。",
+        "selectedCount": "{count, plural, =0 {何も選択されていません} other {# 件を選択中}}",
+        "clear": "クリア"
+      },
+      "restore": {
+        "dialogTitle": "復元",
+        "dialogDescription": "{time} に作成され、{destination} に保存されているバックアップから復元します。",
+        "chooseLabel": "復元する対象",
+        "mode": {
+          "files": {
+            "title": "ファイルとフォルダー",
+            "description": "ファイルをストレージ内の新しいフォルダーにコピーして戻します。Appbox 上のデータは一切上書きされず、アプリも停止しません。"
+          },
+          "app": {
+            "title": "1 つのアプリ",
+            "description": "1 つのアプリをバックアップ時の状態に戻します。データを置き換える間、アプリは停止します。仮想マシンでも利用できます。"
+          },
+          "full": {
+            "title": "Appbox 全体",
+            "description": "ホームフォルダーとバックアップ内のアプリを、バックアップ時の状態に戻します。復元中はすべてのアプリが停止し、実行中だったアプリだけが再び起動します。バックアップ後に削除されたアプリは再インストールされません。"
+          }
+        },
+        "blocked": "この Appbox でバックアップまたは復元が実行中です。終了すると、復元を開始できます。",
+        "cancel": "キャンセル",
+        "next": "次へ",
+        "back": "戻る",
+        "close": "閉じる",
+        "startFailed": "復元を開始できませんでした。しばらくしてからもう一度お試しください。",
+        "starting": "復元を開始しています…",
+        "filesWhere": "復元したファイルは、ホームにあったときのフォルダー構成のまま <path>{folder}</path> に保存されます（例: <path>{folder}storage/Movies</path>）。<path>{folder}</path> が既に存在する場合は、そのフォルダー名に番号が追加されます。",
+        "restoreFiles": "{count, plural, =0 {復元} other {# 件を復元}}",
+        "appLabel": "復元するアプリを選択",
+        "noApps": "このバックアップ内のアプリは、現在どれもインストールされていません。アプリのファイルを取り戻すには、「ファイルとフォルダー」で復元してください。",
+        "goneHint": "現在はインストールされていないアプリ: {apps}。ファイルを取り戻すには、「ファイルとフォルダー」を使用してください。",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "復元されるもの",
+          "restoredHint": "ホームフォルダーと、次のアプリ（バックアップ時の状態に戻ります）:",
+          "restoredEmpty": "このバックアップ内のアプリは、現在どれもインストールされていません。ホームフォルダーのみが復元されます。",
+          "addedTitle": "このバックアップ後にインストールされたアプリ",
+          "addedHint": "データは変更されません。復元中は停止し、実行中だった場合のみ再び起動します。",
+          "addedEmpty": "ありません。",
+          "goneTitle": "ファイルがストレージにコピーされるアプリ",
+          "goneHint": "このバックアップ後に削除されたアプリです。再インストールはされず、ファイルが {folder} にコピーされます。",
+          "goneEmpty": "ありません。"
+        },
+        "confirm": {
+          "title": "復元する前に確認してください",
+          "appStops": "データを置き換える間、{app} は停止します。",
+          "fullStops": "復元中は、この Appbox 上のすべてのアプリが停止します。データが置き換えられるアプリ: {apps}。",
+          "noApps": "なし",
+          "appReplaced": "データは {time} 時点のコピーに置き換えられます。それ以降に加えた変更は失われます。",
+          "fullReplaced": "ホームフォルダー（ストレージフォルダーを含む）と、復元するアプリのデータは、{time} 時点のコピーに置き換えられます。それ以降に追加または変更されたファイルは失われます。",
+          "notKept": "置き換えられるデータは保持されません。この復元は元に戻せません。",
+          "restart": "復元前に実行中だったアプリは、復元が終わると再び起動します。",
+          "typeName": "確認のため、Appbox の名前 <strong>{name}</strong> を入力してください",
+          "restoreApp": "{app} を復元",
+          "restoreFull": "Appbox 全体を復元",
+          "appRestart": "復元前にアプリが実行中だった場合は、復元が終わると再び起動します。",
+          "fullAddedStop": "次のアプリのデータはそのまま残りますが、アプリは同じく停止し、実行中だった場合のみ再び起動します: {apps}。"
+        },
+        "title": {
+          "files": "ファイルの復元",
+          "app": "アプリの復元",
+          "full": "Appbox 全体の復元"
+        },
+        "from": "{time} のバックアップから",
+        "state": {
+          "staging": "ダウンロード中",
+          "ready": "準備完了",
+          "restoring": "復元中",
+          "checking": "動作確認中",
+          "complete": "完了",
+          "failed": "失敗",
+          "unknown": "確認待ち"
+        },
+        "step": {
+          "files": {
+            "staging": "バックアップからファイルをダウンロード",
+            "complete": "ファイルをストレージにコピー"
+          },
+          "app": {
+            "staging": "バックアップからデータをダウンロード",
+            "ready": "復元を準備",
+            "restoring": "アプリを停止してデータを置き換え",
+            "checking": "実行中だった場合はアプリを起動し、動作を確認",
+            "complete": "完了"
+          },
+          "full": {
+            "staging": "バックアップからデータをダウンロード",
+            "ready": "復元を準備",
+            "restoring": "アプリを停止してデータを置き換え",
+            "checking": "実行中だったアプリを起動し、動作を確認",
+            "complete": "完了"
+          }
+        },
+        "activeHint": "このページは閉じてもかまいません。復元はそのまま続き、「バックアップ」タブで状況を確認できます。",
+        "done": {
+          "files": "ファイルを復元しました。",
+          "app": "アプリを復元しました。置き換えられた元のデータは削除されました。",
+          "full": "Appbox を復元しました。置き換えられた元のデータは削除されました。"
+        },
+        "restoredTo": "ファイルは <path>{folder}</path> にあります。",
+        "rolledBack": "アプリとデータは復元前の状態です。",
+        "unknown": "この復元の実行中に状況を追跡できなくなったため、完了したかどうかを確認できません。担当チームに通知済みで、チームが Appbox を確認します。それまで、新しいバックアップと復元は保留されます。",
+        "errors": {
+          "insufficient_space": "この Appbox には、バックアップをダウンロードできるだけの空き容量がありません。空き容量を増やしてから、もう一度お試しください。",
+          "dispatch_failed": "復元を開始できませんでした。Appbox には何も変更が加えられていません。もう一度お試しください。",
+          "restore_health_check_failed": "復元したアプリが正常に起動しなかったため、復元を取り消しました。",
+          "other": "問題が発生しました（エラーコード {code}）。"
+        },
+        "tooMany": "一度に復元できるのは {max} 件までです。項目が入っているフォルダーを選択するか、数回に分けて復元してください。",
+        "appsUnreadable": "このバックアップ内のアプリの一覧を読み取れなかったため、復元できるのはファイルとフォルダーのみです。",
+        "downloading": "バックアップから {total} をダウンロードしています。",
+        "downloaded": "{total} 中 {done} をダウンロードしました。",
+        "loadingApps": "このバックアップ内のアプリを読み取り中…",
+        "restoredToFull": "バックアップ後に削除されたアプリのファイルは <path>{folder}</path> にあります。"
+      },
+      "runErrors": {
+        "overlapping_operation": "別のバックアップまたは復元が実行中だったため、スキップされました。",
+        "dispatch_uncertain": "バックアップが開始されたことを確認できませんでした。次に実行される前に、担当チームが確認します。",
+        "other": "エラーコード {code}。"
+      }
     }
   },
   "account": {
@@ -1821,8 +2059,7 @@
       "reauthDescription": "アプリを接続するには、最近のサインインが必要です。続行するにはパスワードを入力してください。",
       "redirectApp": "<code>{scheme}</code> アプリ",
       "returningApp": "{scheme} アプリを開いています",
-      "cancelAndReturnApp": "キャンセルして {scheme} アプリを開く",
-      "allScopes": "すべてのスコープから選択"
+      "cancelAndReturnApp": "キャンセルして {scheme} アプリを開く"
     },
     "error": {
       "metaTitle": "接続に失敗しました",
@@ -1903,8 +2140,7 @@
       "hidePassword": "パスワードを非表示",
       "copied": "コピーしました",
       "loading": "読み込み中",
-      "generatePassword": "パスワードを生成",
-      "retry": "再試行"
+      "generatePassword": "パスワードを生成"
     },
     "shell": {
       "quickSearch": "クイック検索",
@@ -1950,9 +2186,7 @@
       "enterRecoveryCode": "復旧コードを 1 つ入力してください",
       "passwordResetPasskeys": "パスワードをリセットしました。アカウントのパスキーはすべて削除されています。サインイン後、二要素認証のページから追加し直してください。",
       "or": "または",
-      "signInWithPasskey": "パスキーでサインイン",
-      "checkFailedTitle": "ログイン状態を確認できませんでした",
-      "checkFailedDescription": "ログアウトはされていません。1分ほど待ってから、もう一度お試しください。"
+      "signInWithPasskey": "パスキーでサインイン"
     },
     "site": {
       "searchPlaceholder": "アプリ、ドキュメント、ブログ記事を検索",
@@ -2843,29 +3077,6 @@
         "newCodes": "新しい復旧コード",
         "copyAll": "すべてコピー"
       }
-    },
-    "abuseComplainant": {
-      "intro": "ご報告ありがとうございます。このページでいつでも状況を確認でき、下のメッセージで情報を追加できます。",
-      "introClosed": "ご報告ありがとうございます。この報告は終了したため、メッセージを追加できません。新しい情報がある場合は、<email>abusebox@appbox.co</email> までメールでお知らせください。",
-      "policyLink": "不正利用報告に必要な内容",
-      "resolve": "解決して終了",
-      "resolveTitle": "この報告を解決済みにしますか?",
-      "resolveDescription": "この案件は終了します。このページから再開することはできません。",
-      "resolveFailed": "報告を終了できませんでした。もう一度お試しください。",
-      "closedTitle": "報告を終了しました",
-      "closedDescription": "ありがとうございます。ご利用のリンクは使えなくなったため、この報告への新しいリンクをメールでお送りしました。",
-      "yourReport": "あなたの報告",
-      "messages": "メッセージ",
-      "reportId": "報告 ID",
-      "allegedDate": "申し立てられた日付",
-      "notifier": "申立人",
-      "ip": "IP アドレス",
-      "port": "ポート",
-      "filename": "ファイル名",
-      "noLinkTitle": "リンクが無効か、見つかりません",
-      "noLinkDescription": "このページを開くには、不正利用報告のメールに記載されたリンクが必要です。お送りしたメールから開いてください。",
-      "notFoundTitle": "報告が見つかりません",
-      "notFoundDescription": "この報告は存在しないか、リンクの有効期限が切れている可能性があります。"
     },
     "comments": {
       "title": "コメント",

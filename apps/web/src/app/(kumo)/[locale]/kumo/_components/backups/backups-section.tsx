@@ -372,8 +372,8 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
   }, [restoreApplying, cyloId, queryClient])
   const backupRunning = history.some((r) => ACTIVE_RUN_STATES.includes(r.state))
 
-  // Nothing installs on an Appbox that is low on storage, the backup storage
-  // included, so its destination would never be ready.
+  // An Appbox low on storage has its apps stopped and refuses installs, so
+  // backup storage can't be set up or run on it.
   const destinations = (cylos ?? [])
     .filter((c) => c.id !== cyloId && c.status === "online" && !c.is_low_quota)
     .map((c) => ({ id: c.id, name: c.name }))
