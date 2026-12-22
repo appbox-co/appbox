@@ -1596,6 +1596,246 @@
       "unassigned": "{address} non è più assegnato.",
       "appliedLater": "Il server applicherà la modifica entro cinque minuti.",
       "actionFailed": "Non ha funzionato. Riprova tra un attimo."
+    },
+    "backups": {
+      "title": "Backup",
+      "description": "Pianifica il backup di questa Appbox su un'altra delle tue Appbox e ripristina file, un'app o l'intera Appbox da qualsiasi punto di ripristino.",
+      "add": "Aggiungi una destinazione",
+      "loading": "Caricamento dei backup…",
+      "loadFailed": "Non è stato possibile caricare i backup. Riprova tra un momento.",
+      "anotherAppbox": "un'altra Appbox",
+      "paused": "In pausa",
+      "expired": "Rimosso dalle regole di conservazione",
+      "showMore": "Mostra di più ({count})",
+      "destinations": "Destinazioni",
+      "emptyTitle": "Ancora nessun backup",
+      "emptyBody": "Aggiungi una destinazione per scegliere quale delle tue Appbox conserva i backup e con quale frequenza vengono eseguiti.",
+      "emptyNoAppbox": "I backup vanno su un'altra Appbox del tuo account. Per aggiungere una destinazione ti serve una seconda Appbox che sia online e non abbia poco spazio nello storage.",
+      "points": "Punti di ripristino",
+      "pointsHint": "Ogni backup completato è un punto di ripristino da cui puoi avviare un ripristino.",
+      "pointsEmpty": "I punti di ripristino compaiono qui quando un backup è completato.",
+      "restoreButton": "Ripristina",
+      "history": "Cronologia",
+      "historyEmpty": "I backup compaiono qui quando iniziano.",
+      "removeTitle": "Rimuovere questa pianificazione?",
+      "removeBody": "Non verranno più eseguiti backup per {name}. I punti di ripristino già creati restano disponibili per il ripristino finché le regole di conservazione non li rimuovono.",
+      "schedule": {
+        "hourly": "Ogni ora al minuto {minute}",
+        "daily": "Ogni giorno alle ore {time}",
+        "weekly": "Ogni {day} alle ore {time}"
+      },
+      "plan": {
+        "to": "Su <appbox>{name}</appbox>",
+        "keeps": "punti conservati: giornalieri {daily}, settimanali {weekly}, mensili {monthly}",
+        "last": "Ultimo backup: {time}",
+        "run": "Esegui backup ora",
+        "pause": "Metti in pausa",
+        "resume": "Riprendi",
+        "edit": "Modifica",
+        "remove": "Rimuovi"
+      },
+      "runState": {
+        "queued": "In coda",
+        "capturing": "Lettura dei file",
+        "uploading": "Invio in corso",
+        "verifying": "Verifica in corso",
+        "complete": "Completato",
+        "failed": "Non riuscito",
+        "skipped": "Saltato",
+        "unknown": "In attesa di revisione"
+      },
+      "col": {
+        "started": "Inizio",
+        "destination": "Destinazione",
+        "status": "Stato",
+        "finished": "Fine"
+      },
+      "toast": {
+        "added": "Destinazione aggiunta",
+        "preparing": "L'Appbox di destinazione è in fase di preparazione. I backup inizieranno quando sarà pronta.",
+        "saved": "Impostazioni di backup salvate",
+        "started": "Backup avviato. Compare nella cronologia.",
+        "skipped": "È già in corso un backup o un ripristino, quindi il backup che hai appena richiesto è stato saltato.",
+        "paused": "Backup messi in pausa",
+        "resumed": "Backup ripresi",
+        "removed": "Pianificazione rimossa. I suoi punti di ripristino vengono conservati.",
+        "failed": "Non ha funzionato. Riprova tra un momento."
+      },
+      "storage": {
+        "label": "Storage",
+        "totalUsed": "Totale usato",
+        "appsAndFiles": "App e file",
+        "backups": "Backup",
+        "appsAndFilesValue": "App e file {size}",
+        "backupsValue": "Backup {size}",
+        "temporaryValue": "{size} di questo spazio sono temporanei, per un backup in corso",
+        "totalValue": "{used} di {total} usati",
+        "breakdownValue": "App e file {files}, backup {backups}. {used} di {total} usati."
+      },
+      "form": {
+        "addTitle": "Aggiungi una destinazione di backup",
+        "editTitle": "Impostazioni di backup",
+        "description": "Mettere in pausa o rimuovere una pianificazione non elimina i backup già eseguiti.",
+        "name": "Nome",
+        "namePlaceholder": "Ogni notte sulla mia seconda Appbox",
+        "destination": "Appbox di destinazione",
+        "destinationPlaceholder": "Scegli un'Appbox",
+        "destinationHint": "I backup usano lo storage di quell'Appbox. Non usano App Slot.",
+        "schedule": "Pianificazione",
+        "frequency": "Frequenza",
+        "hourly": "Ogni ora",
+        "daily": "Ogni giorno",
+        "weekly": "Ogni settimana",
+        "day": "Giorno",
+        "time": "Ora",
+        "minute": "Minuto dell'ora",
+        "timezone": "Fuso orario",
+        "scheduleHint": "Le app restano in esecuzione durante un backup. I file vengono letti uno dopo l'altro, quindi un file modificato durante il backup può essere salvato com'era in un momento leggermente diverso rispetto agli altri. Se il passaggio all'ora legale fa saltare l'orario scelto, il backup di quel giorno viene saltato.",
+        "keep": "Punti di ripristino da conservare",
+        "keep_daily": "Giornaliero",
+        "keep_weekly": "Settimanale",
+        "keep_monthly": "Mensile",
+        "keepHint": "Quando si superano queste quantità, i punti di ripristino più vecchi vengono eliminati.",
+        "keepHintHourly": "Vengono conservati anche tutti i punti di ripristino delle ultime 24 ore. Quelli precedenti vengono eliminati quando superano queste quantità.",
+        "cancel": "Annulla",
+        "save": "Salva",
+        "add": "Aggiungi destinazione"
+      },
+      "picker": {
+        "location": "Cartella nel punto di ripristino",
+        "top": "Tutte le cartelle",
+        "home": "Home",
+        "appFolder": "{app} ({domain})",
+        "select": "Seleziona {name}",
+        "unselect": "Rimuovi {name} dalla selezione",
+        "reading": "Lettura di questa cartella dal backup. Può richiedere qualche secondo.",
+        "loadFailed": "Non è stato possibile leggere questa cartella dal backup.",
+        "empty": "Questa cartella è vuota.",
+        "truncated": "Sono elencati solo i primi 2.000 elementi di questa cartella. Per ripristinarne uno che non compare, seleziona l'intera cartella.",
+        "selectedCount": "{count, plural, =0 {Nessun elemento selezionato} one {# elemento selezionato} other {# elementi selezionati}}",
+        "clear": "Deseleziona tutto"
+      },
+      "restore": {
+        "dialogTitle": "Ripristina",
+        "dialogDescription": "Dal backup del giorno {time}, conservato su {destination}.",
+        "chooseLabel": "Cosa ripristinare",
+        "mode": {
+          "files": {
+            "title": "File e cartelle",
+            "description": "Recupera i file copiandoli in una nuova cartella del tuo storage. Sull'Appbox non viene sovrascritto nulla e nessuna app si ferma."
+          },
+          "app": {
+            "title": "Un'app",
+            "description": "Riporta un'app allo stato in cui era. L'app si ferma mentre i suoi dati vengono sostituiti. Funziona anche con le macchine virtuali."
+          },
+          "full": {
+            "title": "Intera Appbox",
+            "description": "Riporta la tua cartella Home e le app del backup allo stato in cui erano. Tutte le app si fermano durante il ripristino e si riavviano solo quelle che erano in esecuzione. Le app rimosse dopo il backup non vengono reinstallate."
+          }
+        },
+        "blocked": "Su questa Appbox è in corso un backup o un ripristino. Potrai avviare un ripristino quando sarà terminato.",
+        "cancel": "Annulla",
+        "next": "Avanti",
+        "back": "Indietro",
+        "close": "Chiudi",
+        "startFailed": "Non è stato possibile avviare il ripristino. Riprova tra un momento.",
+        "starting": "Avvio del ripristino…",
+        "filesWhere": "I file ripristinati vanno in <path>{folder}</path>. Se questa cartella esiste già, al suo nome viene aggiunto un numero. Al suo interno i file si trovano nelle stesse cartelle in cui erano in Home, ad esempio <path>{folder}storage/Movies</path>.",
+        "restoreFiles": "{count, plural, =0 {Ripristina} one {Ripristina # elemento} other {Ripristina # elementi}}",
+        "appLabel": "Scegli l'app da ripristinare",
+        "noApps": "Nessuna delle app di questo backup è installata al momento. Per recuperare i file di un'app, ripristinali con «File e cartelle».",
+        "goneHint": "App non più installate: {apps}. Per recuperare i loro file, usa «File e cartelle».",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Cosa viene ripristinato",
+          "restoredHint": "La tua cartella Home e queste app, com'erano nel backup:",
+          "restoredEmpty": "Nessuna app di questo backup è installata al momento. Viene ripristinata solo la tua cartella Home.",
+          "addedTitle": "Installate dopo questo backup",
+          "addedHint": "I loro dati non vengono toccati. Queste app si fermano durante il ripristino e si riavviano solo se erano in esecuzione.",
+          "addedEmpty": "Nessuna app.",
+          "goneTitle": "File copiati nello storage",
+          "goneHint": "App rimosse dopo questo backup. Non vengono reinstallate; i loro file vengono copiati in {folder}.",
+          "goneEmpty": "Nessuna app."
+        },
+        "confirm": {
+          "title": "Controlla prima di ripristinare",
+          "appStops": "{app} si ferma mentre i suoi dati vengono sostituiti.",
+          "fullStops": "Tutte le app di questa Appbox si fermano durante il ripristino. App i cui dati vengono sostituiti: {apps}.",
+          "noApps": "nessuna",
+          "appReplaced": "I suoi dati vengono sostituiti con la copia del giorno {time}. Le modifiche fatte da allora vanno perse.",
+          "fullReplaced": "La tua cartella Home, storage incluso, e i dati delle app da ripristinare vengono sostituiti con le copie del giorno {time}. I file aggiunti o modificati da allora vanno persi.",
+          "notKept": "I dati sostituiti non vengono conservati. Questo ripristino non può essere annullato.",
+          "restart": "Le app che erano in esecuzione prima del ripristino vengono riavviate quando termina.",
+          "typeName": "Digita il nome dell'Appbox, <strong>{name}</strong>, per confermare",
+          "restoreApp": "Ripristina {app}",
+          "restoreFull": "Ripristina l'intera Appbox",
+          "appRestart": "Se l'app era in esecuzione prima del ripristino, si riavvia quando il ripristino termina.",
+          "fullAddedStop": "Queste app mantengono i loro dati, ma si fermano anche loro e si riavviano solo se erano in esecuzione: {apps}."
+        },
+        "title": {
+          "files": "Ripristino di file",
+          "app": "Ripristino di un'app",
+          "full": "Ripristino dell'intera Appbox"
+        },
+        "from": "dal backup del giorno {time}",
+        "state": {
+          "staging": "Download in corso",
+          "ready": "Pronto",
+          "restoring": "Ripristino in corso",
+          "checking": "Controllo in corso",
+          "complete": "Completato",
+          "failed": "Non riuscito",
+          "unknown": "In attesa di revisione"
+        },
+        "step": {
+          "files": {
+            "staging": "Download dei file dal backup",
+            "complete": "Copia dei file nel tuo storage"
+          },
+          "app": {
+            "staging": "Download dei dati dal backup",
+            "ready": "Preparazione del ripristino",
+            "restoring": "Arresto dell'app e sostituzione dei suoi dati",
+            "checking": "Avvio dell'app, se era in esecuzione, e controllo",
+            "complete": "Fatto"
+          },
+          "full": {
+            "staging": "Download dei dati dal backup",
+            "ready": "Preparazione del ripristino",
+            "restoring": "Arresto delle app e sostituzione dei loro dati",
+            "checking": "Avvio delle app che erano in esecuzione e controllo",
+            "complete": "Fatto"
+          }
+        },
+        "activeHint": "Puoi chiudere questa pagina. Il ripristino prosegue e puoi controllare a che punto è dalla scheda «Backup».",
+        "done": {
+          "files": "I tuoi file sono stati ripristinati.",
+          "app": "L'app è stata ripristinata. I dati sostituiti sono stati eliminati.",
+          "full": "La tua Appbox è stata ripristinata. I dati sostituiti sono stati eliminati."
+        },
+        "restoredTo": "Si trovano in <path>{folder}</path>.",
+        "rolledBack": "Le tue app e i tuoi dati sono com'erano prima del ripristino.",
+        "unknown": "Abbiamo perso traccia di questo ripristino mentre era in corso, quindi non possiamo dire se sia terminato. Abbiamo avvisato il nostro team, che controllerà la tua Appbox. Fino ad allora i nuovi backup e ripristini sono sospesi.",
+        "errors": {
+          "insufficient_space": "Su questa Appbox non c'è abbastanza spazio libero per scaricare il backup. Libera un po' di spazio, poi riprova.",
+          "dispatch_failed": "Non è stato possibile avviare il ripristino. Sulla tua Appbox non è stato modificato nulla. Riprova.",
+          "restore_health_check_failed": "Le app ripristinate non si sono avviate correttamente, quindi il ripristino è stato annullato.",
+          "other": "Si è verificato un errore (codice di errore {code})."
+        },
+        "tooMany": "Puoi ripristinare fino a {max} elementi alla volta. Seleziona una cartella che li contiene oppure ripristinali in più volte.",
+        "appsUnreadable": "Non è stato possibile leggere l'elenco delle app di questo backup, quindi puoi ripristinarne solo file e cartelle.",
+        "downloading": "Download di {total} dal backup.",
+        "downloaded": "{done} di {total} scaricati.",
+        "loadingApps": "Lettura delle app di questo backup…",
+        "restoredToFull": "I file delle app rimosse dopo il backup si trovano in <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Saltato perché era in corso un altro backup o ripristino.",
+        "dispatch_uncertain": "Non siamo riusciti a confermare l'avvio del backup. Il nostro team lo controllerà prima che venga eseguito di nuovo.",
+        "destination_full": "L'Appbox di destinazione aveva poco spazio su disco, quindi le sue app sono state arrestate e non ha potuto ricevere questo backup. Libera un po' di spazio su quell'Appbox, poi esegui di nuovo il backup. Potrai ripristinare da lì quando le sue app saranno in esecuzione.",
+        "destination_space_limit": "Abbiamo interrotto questo backup perché l'Appbox di destinazione stava esaurendo lo spazio su disco. I tuoi backup precedenti sono al sicuro lì. Libera sull'Appbox di destinazione abbastanza spazio per i nuovi dati più 8 GiB, poi esegui di nuovo il backup.",
+        "other": "Codice di errore {code}."
+      }
     }
   },
   "account": {

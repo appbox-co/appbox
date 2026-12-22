@@ -1596,6 +1596,246 @@
       "unassigned": "{address} est retirée.",
       "appliedLater": "Le serveur appliquera la modification dans les cinq minutes.",
       "actionFailed": "Ça n'a pas fonctionné. Réessayez dans un instant."
+    },
+    "backups": {
+      "title": "Sauvegardes",
+      "description": "Planifiez la sauvegarde de cette Appbox sur une autre de vos Appboxes, et restaurez des fichiers, une app ou toute l'Appbox depuis n'importe quel point de récupération.",
+      "add": "Ajouter une destination",
+      "loading": "Chargement des sauvegardes…",
+      "loadFailed": "Les sauvegardes n'ont pas pu être chargées. Réessayez dans un instant.",
+      "anotherAppbox": "une autre Appbox",
+      "paused": "En pause",
+      "expired": "Supprimé par les règles de conservation",
+      "showMore": "Afficher {count} de plus",
+      "destinations": "Destinations",
+      "emptyTitle": "Aucune sauvegarde pour le moment",
+      "emptyBody": "Ajoutez une destination pour choisir laquelle de vos Appboxes conserve les sauvegardes et à quelle fréquence elles sont effectuées.",
+      "emptyNoAppbox": "Les sauvegardes sont envoyées vers une autre Appbox de votre compte. Pour ajouter une destination, il vous faut une deuxième Appbox qui soit en ligne et ne manque pas d'espace de stockage.",
+      "points": "Points de récupération",
+      "pointsHint": "Chaque sauvegarde terminée est un point de récupération à partir duquel vous pouvez effectuer une restauration.",
+      "pointsEmpty": "Les points de récupération apparaissent ici dès qu'une sauvegarde est terminée.",
+      "restoreButton": "Restaurer",
+      "history": "Historique",
+      "historyEmpty": "Les sauvegardes apparaissent ici lorsqu'elles commencent.",
+      "removeTitle": "Supprimer cette planification ?",
+      "removeBody": "Plus aucune sauvegarde ne sera effectuée pour {name}. Les points de récupération déjà créés restent disponibles pour une restauration jusqu'à ce que les règles de conservation les suppriment.",
+      "schedule": {
+        "hourly": "Toutes les heures à la minute {minute}",
+        "daily": "Tous les jours à {time}",
+        "weekly": "Chaque {day} à {time}"
+      },
+      "plan": {
+        "to": "Vers <appbox>{name}</appbox>",
+        "keeps": "points conservés : quotidiens {daily}, hebdomadaires {weekly}, mensuels {monthly}",
+        "last": "Dernière sauvegarde : {time}",
+        "run": "Sauvegarder maintenant",
+        "pause": "Mettre en pause",
+        "resume": "Reprendre",
+        "edit": "Modifier",
+        "remove": "Supprimer"
+      },
+      "runState": {
+        "queued": "En file d'attente",
+        "capturing": "Lecture des fichiers",
+        "uploading": "Envoi en cours",
+        "verifying": "Vérification en cours",
+        "complete": "Terminée",
+        "failed": "Échec",
+        "skipped": "Ignorée",
+        "unknown": "En attente d'examen"
+      },
+      "col": {
+        "started": "Début",
+        "destination": "Destination",
+        "status": "Statut",
+        "finished": "Fin"
+      },
+      "toast": {
+        "added": "Destination ajoutée",
+        "preparing": "L'Appbox de destination est en cours de préparation. Les sauvegardes commenceront dès qu'elle sera prête.",
+        "saved": "Paramètres de sauvegarde enregistrés",
+        "started": "Sauvegarde lancée. Elle apparaît dans l'historique.",
+        "skipped": "Une sauvegarde ou une restauration est déjà en cours. La sauvegarde que vous venez de demander a donc été ignorée.",
+        "paused": "Sauvegardes mises en pause",
+        "resumed": "Sauvegardes reprises",
+        "removed": "Planification supprimée. Ses points de récupération sont conservés.",
+        "failed": "Ça n'a pas fonctionné. Réessayez dans un instant."
+      },
+      "storage": {
+        "label": "Stockage",
+        "totalUsed": "Total utilisé",
+        "appsAndFiles": "Apps et fichiers",
+        "backups": "Sauvegardes",
+        "appsAndFilesValue": "Apps et fichiers {size}",
+        "backupsValue": "Sauvegardes {size}",
+        "temporaryValue": "{size} de cet espace sont temporaires, pour une sauvegarde en cours",
+        "totalValue": "{used} utilisés sur {total}",
+        "breakdownValue": "Apps et fichiers {files}, sauvegardes {backups}. {used} utilisés sur {total}."
+      },
+      "form": {
+        "addTitle": "Ajouter une destination de sauvegarde",
+        "editTitle": "Paramètres de sauvegarde",
+        "description": "Mettre en pause ou supprimer une planification ne supprime pas les sauvegardes déjà effectuées.",
+        "name": "Nom",
+        "namePlaceholder": "Chaque nuit vers ma deuxième Appbox",
+        "destination": "Appbox de destination",
+        "destinationPlaceholder": "Choisir une Appbox",
+        "destinationHint": "Les sauvegardes utilisent le stockage de cette Appbox. Elles n'utilisent pas d'app slot.",
+        "schedule": "Planification",
+        "frequency": "Fréquence",
+        "hourly": "Toutes les heures",
+        "daily": "Tous les jours",
+        "weekly": "Toutes les semaines",
+        "day": "Jour",
+        "time": "Heure",
+        "minute": "Minute de l'heure",
+        "timezone": "Fuseau horaire",
+        "scheduleHint": "Les apps continuent de fonctionner pendant une sauvegarde. Les fichiers sont lus l'un après l'autre. Un fichier modifié pendant la sauvegarde peut donc être enregistré tel qu'il était à un moment légèrement différent des autres. Si le passage à l'heure d'été fait sauter l'heure choisie, la sauvegarde de ce jour-là est ignorée.",
+        "keep": "Points de récupération à conserver",
+        "keep_daily": "Quotidien",
+        "keep_weekly": "Hebdomadaire",
+        "keep_monthly": "Mensuel",
+        "keepHint": "Au-delà de ces quantités, les points de récupération les plus anciens sont supprimés.",
+        "keepHintHourly": "Tous les points de récupération des dernières 24 heures sont aussi conservés. Ceux qui sont plus anciens sont supprimés lorsqu'ils dépassent ces quantités.",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "add": "Ajouter la destination"
+      },
+      "picker": {
+        "location": "Dossier dans le point de récupération",
+        "top": "Tous les dossiers",
+        "home": "Accueil",
+        "appFolder": "{app} ({domain})",
+        "select": "Sélectionner {name}",
+        "unselect": "Retirer {name} de la sélection",
+        "reading": "Lecture de ce dossier dans la sauvegarde. Cela peut prendre quelques secondes.",
+        "loadFailed": "Ce dossier n'a pas pu être lu dans la sauvegarde.",
+        "empty": "Ce dossier est vide.",
+        "truncated": "Seuls les 2 000 premiers éléments de ce dossier sont affichés. Pour restaurer un élément qui n'apparaît pas, sélectionnez le dossier entier.",
+        "selectedCount": "{count, plural, =0 {Aucun élément sélectionné} one {# élément sélectionné} other {# éléments sélectionnés}}",
+        "clear": "Tout désélectionner"
+      },
+      "restore": {
+        "dialogTitle": "Restaurer",
+        "dialogDescription": "Depuis la sauvegarde du {time}, conservée sur {destination}.",
+        "chooseLabel": "Que voulez-vous restaurer ?",
+        "mode": {
+          "files": {
+            "title": "Fichiers et dossiers",
+            "description": "Recopiez des fichiers dans un nouveau dossier de votre stockage. Rien n'est écrasé sur l'Appbox et aucune app ne s'arrête."
+          },
+          "app": {
+            "title": "Une app",
+            "description": "Remettez une app dans l'état où elle était. L'app s'arrête pendant le remplacement de ses données. Cela fonctionne aussi pour les machines virtuelles."
+          },
+          "full": {
+            "title": "Toute l'Appbox",
+            "description": "Remettez votre dossier Accueil et les apps de la sauvegarde dans l'état où ils étaient. Toutes les apps s'arrêtent pendant la restauration et seules celles qui étaient en cours d'exécution redémarrent. Les apps supprimées après la sauvegarde ne sont pas réinstallées."
+          }
+        },
+        "blocked": "Une sauvegarde ou une restauration est en cours sur cette Appbox. Une fois l'opération terminée, vous pourrez lancer une restauration.",
+        "cancel": "Annuler",
+        "next": "Suivant",
+        "back": "Retour",
+        "close": "Fermer",
+        "startFailed": "La restauration n'a pas pu démarrer. Réessayez dans un instant.",
+        "starting": "Lancement de la restauration…",
+        "filesWhere": "Les fichiers restaurés vont dans <path>{folder}</path>. Si ce dossier existe déjà, un numéro est ajouté à son nom. Les fichiers y sont rangés dans les mêmes dossiers que sous Accueil, par exemple <path>{folder}storage/Movies</path>.",
+        "restoreFiles": "{count, plural, =0 {Restaurer} one {Restaurer # élément} other {Restaurer # éléments}}",
+        "appLabel": "Choisir l'app à restaurer",
+        "noApps": "Aucune des apps de cette sauvegarde n'est installée actuellement. Pour récupérer les fichiers d'une app, restaurez-les avec « Fichiers et dossiers ».",
+        "goneHint": "Apps qui ne sont plus installées : {apps}. Pour récupérer leurs fichiers, utilisez « Fichiers et dossiers ».",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Ce qui sera restauré",
+          "restoredHint": "Votre dossier Accueil, et ces apps telles qu'elles étaient dans la sauvegarde :",
+          "restoredEmpty": "Aucune app de cette sauvegarde n'est installée actuellement. Seul votre dossier Accueil est restauré.",
+          "addedTitle": "Installées après cette sauvegarde",
+          "addedHint": "Leurs données ne sont pas modifiées. Ces apps s'arrêtent pendant la restauration et ne redémarrent que si elles étaient en cours d'exécution.",
+          "addedEmpty": "Aucune app.",
+          "goneTitle": "Fichiers copiés dans le stockage",
+          "goneHint": "Apps supprimées après cette sauvegarde. Elles ne sont pas réinstallées ; leurs fichiers sont copiés dans {folder}.",
+          "goneEmpty": "Aucune app."
+        },
+        "confirm": {
+          "title": "Vérifiez avant de restaurer",
+          "appStops": "{app} s'arrête pendant le remplacement de ses données.",
+          "fullStops": "Toutes les apps de cette Appbox s'arrêtent pendant la restauration. Apps dont les données sont remplacées : {apps}.",
+          "noApps": "aucune",
+          "appReplaced": "Ses données sont remplacées par la copie du {time}. Les modifications effectuées depuis sont perdues.",
+          "fullReplaced": "Votre dossier Accueil, stockage compris, et les données des apps à restaurer sont remplacés par les copies du {time}. Les fichiers ajoutés ou modifiés depuis sont perdus.",
+          "notKept": "Les données remplacées ne sont pas conservées. Cette restauration est irréversible.",
+          "restart": "Les apps qui étaient en cours d'exécution avant la restauration sont redémarrées une fois celle-ci terminée.",
+          "typeName": "Saisissez le nom de l'Appbox, <strong>{name}</strong>, pour confirmer",
+          "restoreApp": "Restaurer {app}",
+          "restoreFull": "Restaurer toute l'Appbox",
+          "appRestart": "Si l'app était en cours d'exécution avant la restauration, elle redémarre une fois celle-ci terminée.",
+          "fullAddedStop": "Ces apps gardent leurs données, mais elles s'arrêtent aussi et ne redémarrent que si elles étaient en cours d'exécution : {apps}."
+        },
+        "title": {
+          "files": "Restauration de fichiers",
+          "app": "Restauration d'une app",
+          "full": "Restauration de toute l'Appbox"
+        },
+        "from": "depuis la sauvegarde du {time}",
+        "state": {
+          "staging": "Téléchargement en cours",
+          "ready": "Prête",
+          "restoring": "Restauration en cours",
+          "checking": "Contrôle en cours",
+          "complete": "Terminée",
+          "failed": "Échec",
+          "unknown": "En attente d'examen"
+        },
+        "step": {
+          "files": {
+            "staging": "Téléchargement des fichiers depuis la sauvegarde",
+            "complete": "Copie des fichiers dans votre stockage"
+          },
+          "app": {
+            "staging": "Téléchargement des données depuis la sauvegarde",
+            "ready": "Préparation de la restauration",
+            "restoring": "Arrêt de l'app et remplacement de ses données",
+            "checking": "Démarrage de l'app si elle était en cours d'exécution, puis contrôle",
+            "complete": "Terminé"
+          },
+          "full": {
+            "staging": "Téléchargement des données depuis la sauvegarde",
+            "ready": "Préparation de la restauration",
+            "restoring": "Arrêt des apps et remplacement de leurs données",
+            "checking": "Démarrage des apps qui étaient en cours d'exécution, puis contrôle",
+            "complete": "Terminé"
+          }
+        },
+        "activeHint": "Vous pouvez fermer cette page. La restauration se poursuit et vous pouvez suivre son avancement depuis l'onglet « Sauvegardes ».",
+        "done": {
+          "files": "Vos fichiers sont restaurés.",
+          "app": "L'app est restaurée. Les données remplacées ont été supprimées.",
+          "full": "Votre Appbox est restaurée. Les données remplacées ont été supprimées."
+        },
+        "restoredTo": "Ils se trouvent dans <path>{folder}</path>.",
+        "rolledBack": "Vos apps et vos données sont telles qu'elles étaient avant la restauration.",
+        "unknown": "Nous avons perdu le suivi de cette restauration pendant qu'elle était en cours et nous ne pouvons donc pas dire si elle s'est terminée. Nous avons prévenu notre équipe, qui va vérifier votre Appbox. D'ici là, les nouvelles sauvegardes et restaurations sont suspendues.",
+        "errors": {
+          "insufficient_space": "Il n'y a pas assez d'espace libre sur cette Appbox pour télécharger la sauvegarde. Libérez de l'espace, puis réessayez.",
+          "dispatch_failed": "La restauration n'a pas pu démarrer. Rien n'a été modifié sur votre Appbox. Réessayez.",
+          "restore_health_check_failed": "Les apps restaurées n'ont pas démarré correctement, la restauration a donc été annulée.",
+          "other": "Une erreur s'est produite (code d'erreur {code})."
+        },
+        "tooMany": "Vous pouvez restaurer jusqu'à {max} éléments à la fois. Sélectionnez un dossier qui les contient ou restaurez-les en plusieurs fois.",
+        "appsUnreadable": "La liste des apps de cette sauvegarde n'a pas pu être lue. Vous ne pouvez donc en restaurer que des fichiers et des dossiers.",
+        "downloading": "Téléchargement de {total} depuis la sauvegarde.",
+        "downloaded": "{done} téléchargés sur {total}.",
+        "loadingApps": "Lecture des apps de cette sauvegarde…",
+        "restoredToFull": "Les fichiers des apps supprimées après la sauvegarde se trouvent dans <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Ignorée, car une autre sauvegarde ou restauration était en cours.",
+        "dispatch_uncertain": "Nous n'avons pas pu confirmer que la sauvegarde a démarré. Notre équipe va la vérifier avant qu'elle soit relancée.",
+        "destination_full": "Comme l'Appbox de destination manquait d'espace disque, ses apps ont été arrêtées et elle n'a pas pu recevoir cette sauvegarde. Libérez de l'espace sur cette Appbox, puis relancez la sauvegarde. Vous pourrez restaurer à partir de l'Appbox de destination quand ses apps seront en cours d'exécution.",
+        "destination_space_limit": "Nous avons arrêté cette sauvegarde, car l'Appbox de destination allait manquer d'espace disque. Vos sauvegardes précédentes y sont intactes. Libérez sur l'Appbox de destination assez d'espace pour les nouvelles données, plus 8 GiB, puis relancez la sauvegarde.",
+        "other": "Code d'erreur {code}."
+      }
     }
   },
   "account": {

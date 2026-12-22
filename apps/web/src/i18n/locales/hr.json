@@ -1596,6 +1596,246 @@
       "unassigned": "Dodjela {address} je uklonjena.",
       "appliedLater": "Poslužitelj će primijeniti promjenu u roku od pet minuta.",
       "actionFailed": "Nije uspjelo. Pokušajte ponovno za trenutak."
+    },
+    "backups": {
+      "title": "Sigurnosne kopije",
+      "description": "Izrađujte sigurnosne kopije ovog Appboxa na drugom svom Appboxu prema rasporedu i vraćajte datoteke, aplikaciju ili cijeli Appbox iz bilo koje točke oporavka.",
+      "add": "Dodaj odredište",
+      "loading": "Učitavanje sigurnosnih kopija…",
+      "loadFailed": "Sigurnosne kopije nije bilo moguće učitati. Pokušajte ponovno za koji trenutak.",
+      "anotherAppbox": "drugi Appbox",
+      "paused": "Pauzirano",
+      "expired": "Uklonjeno prema pravilima čuvanja",
+      "showMore": "Prikaži još {count}",
+      "destinations": "Odredišta",
+      "emptyTitle": "Još nema sigurnosnih kopija",
+      "emptyBody": "Dodajte odredište da biste odabrali koji od vaših Appboxa čuva sigurnosne kopije i koliko se često izrađuju.",
+      "emptyNoAppbox": "Sigurnosne kopije spremaju se na drugi Appbox na vašem računu. Da biste mogli dodati odredište, trebate još jedan Appbox koji je online i kojem ne ponestaje slobodne pohrane.",
+      "points": "Točke oporavka",
+      "pointsHint": "Svaka dovršena sigurnosna kopija je točka oporavka iz koje možete vratiti podatke.",
+      "pointsEmpty": "Točke oporavka pojavljuju se ovdje kad se izrada sigurnosne kopije dovrši.",
+      "restoreButton": "Vrati",
+      "history": "Povijest",
+      "historyEmpty": "Sigurnosne kopije pojavljuju se ovdje kad njihova izrada počne.",
+      "removeTitle": "Ukloniti ovaj raspored?",
+      "removeBody": "Za raspored „{name}” više se neće izrađivati sigurnosne kopije. Točke oporavka koje su već izrađene ostaju dostupne za vraćanje dok se ne uklone prema pravilima čuvanja.",
+      "schedule": {
+        "hourly": "Svaki sat u {minute}. minuti",
+        "daily": "Svaki dan u {time}",
+        "weekly": "Svaki tjedan: {day} u {time}"
+      },
+      "plan": {
+        "to": "Odredište: <appbox>{name}</appbox>",
+        "keeps": "čuva se dnevnih: {daily}, tjednih: {weekly}, mjesečnih: {monthly}",
+        "last": "Zadnja sigurnosna kopija: {time}",
+        "run": "Izradi kopiju sada",
+        "pause": "Pauziraj",
+        "resume": "Nastavi",
+        "edit": "Uredi",
+        "remove": "Ukloni"
+      },
+      "runState": {
+        "queued": "U redu čekanja",
+        "capturing": "Čitanje datoteka",
+        "uploading": "Slanje",
+        "verifying": "Provjera",
+        "complete": "Dovršeno",
+        "failed": "Nije uspjelo",
+        "skipped": "Preskočeno",
+        "unknown": "Čeka pregled"
+      },
+      "col": {
+        "started": "Početak",
+        "destination": "Odredište",
+        "status": "Status",
+        "finished": "Završetak"
+      },
+      "toast": {
+        "added": "Odredište je dodano",
+        "preparing": "Odredišni Appbox se priprema. Izrada sigurnosnih kopija počinje kad bude spreman.",
+        "saved": "Postavke sigurnosnih kopija su spremljene",
+        "started": "Izrada sigurnosne kopije je počela. Prikazana je u odjeljku Povijest.",
+        "skipped": "Izrada sigurnosne kopije ili vraćanje već je u tijeku pa je sigurnosna kopija koju ste upravo zatražili preskočena.",
+        "paused": "Izrada sigurnosnih kopija je pauzirana",
+        "resumed": "Izrada sigurnosnih kopija je nastavljena",
+        "removed": "Raspored je uklonjen. Njegove točke oporavka ostaju sačuvane.",
+        "failed": "Nije uspjelo. Pokušajte ponovno za koji trenutak."
+      },
+      "storage": {
+        "label": "Pohrana",
+        "totalUsed": "Ukupno iskorišteno",
+        "appsAndFiles": "Aplikacije i datoteke",
+        "backups": "Sigurnosne kopije",
+        "appsAndFilesValue": "Aplikacije i datoteke {size}",
+        "backupsValue": "Sigurnosne kopije {size}",
+        "temporaryValue": "{size} od toga zauzeto je privremeno, za sigurnosnu kopiju u izradi",
+        "totalValue": "Iskorišteno {used} od {total}",
+        "breakdownValue": "Aplikacije i datoteke {files}, sigurnosne kopije {backups}. Iskorišteno {used} od {total}."
+      },
+      "form": {
+        "addTitle": "Dodaj odredište za sigurnosne kopije",
+        "editTitle": "Postavke sigurnosnih kopija",
+        "description": "Pauziranjem ili uklanjanjem rasporeda ne brišu se već izrađene sigurnosne kopije.",
+        "name": "Naziv",
+        "namePlaceholder": "Svake noći na moj drugi Appbox",
+        "destination": "Appbox na koji se spremaju sigurnosne kopije",
+        "destinationPlaceholder": "Odaberite Appbox",
+        "destinationHint": "Sigurnosne kopije zauzimaju pohranu na tom Appboxu. Ne zauzimaju App slot.",
+        "schedule": "Raspored",
+        "frequency": "Koliko često",
+        "hourly": "Svaki sat",
+        "daily": "Svaki dan",
+        "weekly": "Svaki tjedan",
+        "day": "Dan",
+        "time": "Vrijeme",
+        "minute": "Minuta u satu",
+        "timezone": "Vremenska zona",
+        "scheduleHint": "Aplikacije nastavljaju raditi tijekom izrade sigurnosne kopije. Datoteke se čitaju jedna po jedna pa datoteka promijenjena tijekom izrade može biti spremljena u stanju iz malo drukčijeg trenutka nego ostale. Ako se zbog pomicanja sata na ljetno vrijeme preskoči odabrano vrijeme, preskače se i sigurnosna kopija za taj dan.",
+        "keep": "Točke oporavka koje se čuvaju",
+        "keep_daily": "Dnevne",
+        "keep_weekly": "Tjedne",
+        "keep_monthly": "Mjesečne",
+        "keepHint": "Starije točke oporavka brišu se kad ih ima više nego što je ovdje zadano.",
+        "keepHintHourly": "Čuvaju se i sve točke oporavka iz posljednja 24 sata. Starije se brišu kad ih ima više nego što je ovdje zadano.",
+        "cancel": "Odustani",
+        "save": "Spremi",
+        "add": "Dodaj odredište"
+      },
+      "picker": {
+        "location": "Mapa u točki oporavka",
+        "top": "Sve mape",
+        "home": "Početna mapa",
+        "appFolder": "{app} ({domain})",
+        "select": "Odaberi {name}",
+        "unselect": "Ukloni {name} iz odabira",
+        "reading": "Čitanje ove mape iz sigurnosne kopije. To može potrajati nekoliko sekundi.",
+        "loadFailed": "Ovu mapu nije bilo moguće pročitati iz sigurnosne kopije.",
+        "empty": "Ova mapa je prazna.",
+        "truncated": "Prikazano je samo prvih 2.000 stavki u ovoj mapi. Da biste vratili stavku koja nije prikazana, odaberite cijelu mapu.",
+        "selectedCount": "{count, plural, =0 {Ništa nije odabrano} one {Odabrana # stavka} few {Odabrane # stavke} other {Odabrano # stavki}}",
+        "clear": "Poništi odabir"
+      },
+      "restore": {
+        "dialogTitle": "Vraćanje",
+        "dialogDescription": "Iz sigurnosne kopije izrađene {time}, koja se čuva ovdje: {destination}.",
+        "chooseLabel": "Što želite vratiti",
+        "mode": {
+          "files": {
+            "title": "Datoteke i mape",
+            "description": "Datoteke se kopiraju natrag u novu mapu u vašoj pohrani. Na Appboxu se ništa neće prebrisati i nijedna se aplikacija neće zaustaviti."
+          },
+          "app": {
+            "title": "Jedna aplikacija",
+            "description": "Jedna aplikacija vraća se u stanje u kojem je bila. Aplikacija se zaustavlja dok se njezini podaci zamjenjuju. To vrijedi i za virtualne strojeve."
+          },
+          "full": {
+            "title": "Cijeli Appbox",
+            "description": "Vaša početna mapa i aplikacije iz sigurnosne kopije vraćaju se u stanje u kojem su bile. Sve se aplikacije zaustavljaju tijekom vraćanja i ponovno se pokreću samo ako su prije toga radile. Aplikacije uklonjene nakon izrade sigurnosne kopije ne instaliraju se ponovno."
+          }
+        },
+        "blocked": "Na ovom Appboxu u tijeku je izrada sigurnosne kopije ili vraćanje. Vraćanje možete pokrenuti kad to završi.",
+        "cancel": "Odustani",
+        "next": "Dalje",
+        "back": "Natrag",
+        "close": "Zatvori",
+        "startFailed": "Vraćanje se nije moglo pokrenuti. Pokušajte ponovno za koji trenutak.",
+        "starting": "Pokretanje vraćanja…",
+        "filesWhere": "Vraćene datoteke spremaju se u <path>{folder}</path>, u mape u kojima su bile unutar početne mape, na primjer <path>{folder}storage/Movies</path>. Ako mapa <path>{folder}</path> već postoji, njezinu se nazivu dodaje broj.",
+        "restoreFiles": "{count, plural, =0 {Vrati} one {Vrati # stavku} few {Vrati # stavke} other {Vrati # stavki}}",
+        "appLabel": "Odaberite aplikaciju koju želite vratiti",
+        "noApps": "Nijedna aplikacija iz ove sigurnosne kopije trenutačno nije instalirana. Da biste ponovno dobili datoteke neke aplikacije, vratite ih pomoću opcije Datoteke i mape.",
+        "goneHint": "Više nije instalirano: {apps}. Da biste ponovno dobili njihove datoteke, upotrijebite opciju Datoteke i mape.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Bit će vraćeno",
+          "restoredHint": "Vaša početna mapa i ove aplikacije, onakve kakve su bile u sigurnosnoj kopiji:",
+          "restoredEmpty": "Nijedna aplikacija iz ove sigurnosne kopije trenutačno nije instalirana. Vraća se samo vaša početna mapa.",
+          "addedTitle": "Instalirano nakon ove sigurnosne kopije",
+          "addedHint": "Podaci ovih aplikacija ostaju netaknuti. Aplikacije se zaustavljaju tijekom vraćanja i ponovno se pokreću samo ako su prije toga radile.",
+          "addedEmpty": "Nijedna.",
+          "goneTitle": "Datoteke će biti kopirane u pohranu",
+          "goneHint": "Ove su aplikacije uklonjene nakon ove sigurnosne kopije. Ne instaliraju se ponovno, a njihove se datoteke kopiraju u {folder}.",
+          "goneEmpty": "Nijedna."
+        },
+        "confirm": {
+          "title": "Provjerite prije vraćanja",
+          "appStops": "Aplikacija {app} zaustavlja se dok se njezini podaci zamjenjuju.",
+          "fullStops": "Sve aplikacije na ovom Appboxu zaustavljaju se tijekom vraćanja. Aplikacije čiji se podaci zamjenjuju: {apps}.",
+          "noApps": "nijedna",
+          "appReplaced": "Njezini se podaci zamjenjuju kopijom od {time}. Promjene napravljene od tada bit će izgubljene.",
+          "fullReplaced": "Vaša početna mapa, uključujući pohranu, i podaci aplikacija koje se vraćaju zamjenjuju se kopijama od {time}. Datoteke dodane ili promijenjene od tada bit će izgubljene.",
+          "notKept": "Podaci koji se zamjenjuju ne čuvaju se. Ovo vraćanje ne možete poništiti.",
+          "restart": "Aplikacije koje su radile prije vraćanja ponovno se pokreću kad vraćanje završi.",
+          "typeName": "Za potvrdu upišite naziv Appboxa: <strong>{name}</strong>",
+          "restoreApp": "Vrati aplikaciju {app}",
+          "restoreFull": "Vrati cijeli Appbox",
+          "appRestart": "Ako je aplikacija radila prije vraćanja, ponovno se pokreće kad vraćanje završi.",
+          "fullAddedStop": "Ove aplikacije zadržavaju svoje podatke, ali se i one zaustavljaju i ponovno se pokreću samo ako su prije toga radile: {apps}."
+        },
+        "title": {
+          "files": "Vraćanje datoteka",
+          "app": "Vraćanje aplikacije",
+          "full": "Vraćanje cijelog Appboxa"
+        },
+        "from": "iz kopije od {time}",
+        "state": {
+          "staging": "Preuzimanje",
+          "ready": "Spremno",
+          "restoring": "Vraćanje",
+          "checking": "Provjera",
+          "complete": "Dovršeno",
+          "failed": "Nije uspjelo",
+          "unknown": "Čeka pregled"
+        },
+        "step": {
+          "files": {
+            "staging": "Preuzimanje datoteka iz sigurnosne kopije",
+            "complete": "Kopiranje datoteka u vašu pohranu"
+          },
+          "app": {
+            "staging": "Preuzimanje podataka iz sigurnosne kopije",
+            "ready": "Priprema vraćanja",
+            "restoring": "Zaustavljanje aplikacije i zamjena njezinih podataka",
+            "checking": "Pokretanje aplikacije, ako je radila, i njezina provjera",
+            "complete": "Gotovo"
+          },
+          "full": {
+            "staging": "Preuzimanje podataka iz sigurnosne kopije",
+            "ready": "Priprema vraćanja",
+            "restoring": "Zaustavljanje aplikacija i zamjena njihovih podataka",
+            "checking": "Pokretanje aplikacija koje su radile i njihova provjera",
+            "complete": "Gotovo"
+          }
+        },
+        "activeHint": "Možete zatvoriti ovu stranicu. Vraćanje se nastavlja, a kako napreduje možete provjeriti na kartici Sigurnosne kopije.",
+        "done": {
+          "files": "Vaše su datoteke vraćene.",
+          "app": "Aplikacija je vraćena. Podaci koji su zamijenjeni izbrisani su.",
+          "full": "Vaš Appbox je vraćen. Podaci koji su zamijenjeni izbrisani su."
+        },
+        "restoredTo": "Nalaze se u mapi <path>{folder}</path>.",
+        "rolledBack": "Vaše aplikacije i podaci u istom su stanju kao prije vraćanja.",
+        "unknown": "Dok je ovo vraćanje bilo u tijeku, izgubili smo uvid u njegovo stanje pa ne možemo reći je li dovršeno. Obavijestili smo svoj tim, koji će provjeriti vaš Appbox. Do tada su nove sigurnosne kopije i vraćanja na čekanju.",
+        "errors": {
+          "insufficient_space": "Na ovom Appboxu nema dovoljno slobodnog prostora za preuzimanje sigurnosne kopije. Oslobodite nešto prostora i pokušajte ponovno.",
+          "dispatch_failed": "Vraćanje se nije moglo pokrenuti. Ništa na vašem Appboxu nije promijenjeno. Pokušajte ponovno.",
+          "restore_health_check_failed": "Vraćene aplikacije nisu se ispravno pokrenule pa je vraćanje poništeno.",
+          "other": "Nešto je pošlo po zlu (kôd pogreške {code})."
+        },
+        "tooMany": "Odjednom možete vratiti najviše {max} stavki. Odaberite mapu koja ih sadrži ili ih vratite u više navrata.",
+        "appsUnreadable": "Popis aplikacija u ovoj sigurnosnoj kopiji nije bilo moguće pročitati pa se iz nje mogu vratiti samo datoteke i mape.",
+        "downloading": "Preuzimanje {total} iz sigurnosne kopije.",
+        "downloaded": "Preuzeto {done} od {total}.",
+        "loadingApps": "Čitanje aplikacija u ovoj sigurnosnoj kopiji…",
+        "restoredToFull": "Datoteke aplikacija uklonjenih nakon izrade sigurnosne kopije nalaze se u mapi <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Preskočeno jer je u tijeku bila druga izrada sigurnosne kopije ili vraćanje.",
+        "dispatch_uncertain": "Nismo mogli potvrditi da je izrada sigurnosne kopije počela. Naš će tim to provjeriti prije sljedećeg pokretanja.",
+        "destination_full": "Odredišnom Appboxu ponestajalo je prostora na disku pa su njegove aplikacije zaustavljene i nije mogao primiti ovu sigurnosnu kopiju. Oslobodite nešto prostora na njemu, a zatim ponovno pokrenite izradu sigurnosne kopije. Podatke s njega možete vratiti kad njegove aplikacije budu radile.",
+        "destination_space_limit": "Zaustavili smo izradu ove sigurnosne kopije jer je odredišnom Appboxu ponestajalo prostora na disku. Vaše ranije sigurnosne kopije ondje su netaknute. Na odredišnom Appboxu oslobodite dovoljno prostora za nove podatke i još 8 GiB, a zatim ponovno pokrenite izradu sigurnosne kopije.",
+        "other": "Kôd pogreške {code}."
+      }
     }
   },
   "account": {

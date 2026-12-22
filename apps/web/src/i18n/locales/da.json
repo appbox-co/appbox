@@ -1596,6 +1596,246 @@
       "unassigned": "Tildelingen af {address} er fjernet.",
       "appliedLater": "Serveren anvender ændringen inden for fem minutter.",
       "actionFailed": "Det virkede ikke. Prøv igen om lidt."
+    },
+    "backups": {
+      "title": "Backups",
+      "description": "Tag backup af denne Appbox til en af dine andre Appboxes efter en tidsplan, og gendan filer, en app eller hele din Appbox fra et hvilket som helst gendannelsespunkt.",
+      "add": "Tilføj en destination",
+      "loading": "Indlæser backups…",
+      "loadFailed": "Dine backups kunne ikke indlæses. Prøv igen om lidt.",
+      "anotherAppbox": "en anden Appbox",
+      "paused": "Sat på pause",
+      "expired": "Fjernet efter opbevaringsreglerne",
+      "showMore": "Vis {count} til",
+      "destinations": "Destinationer",
+      "emptyTitle": "Ingen backups endnu",
+      "emptyBody": "Tilføj en destination for at vælge, hvilken af dine Appboxes der skal gemme dine backups, og hvor ofte de skal køre.",
+      "emptyNoAppbox": "Backups gemmes på en anden Appbox på din konto. Du skal have endnu en Appbox, som er online og ikke mangler lagerplads, før du kan tilføje en destination.",
+      "points": "Gendannelsespunkter",
+      "pointsHint": "Hver færdig backup er et gendannelsespunkt, du kan gendanne fra.",
+      "pointsEmpty": "Gendannelsespunkter vises her, når en backup er færdig.",
+      "restoreButton": "Gendan",
+      "history": "Historik",
+      "historyEmpty": "Backups vises her, når de starter.",
+      "removeTitle": "Vil du fjerne denne tidsplan?",
+      "removeBody": "Der køres ikke flere backups for {name}. Du kan stadig gendanne fra de gendannelsespunkter, der allerede er oprettet, indtil de fjernes efter opbevaringsreglerne.",
+      "schedule": {
+        "hourly": "Hver time ved minut {minute}",
+        "daily": "Hver dag kl. {time}",
+        "weekly": "Hver {day} kl. {time}"
+      },
+      "plan": {
+        "to": "Til <appbox>{name}</appbox>",
+        "keeps": "beholder {daily} (dagligt), {weekly} (ugentligt), {monthly} (månedligt)",
+        "last": "Seneste backup: {time}",
+        "run": "Tag backup nu",
+        "pause": "Sæt på pause",
+        "resume": "Genoptag",
+        "edit": "Rediger",
+        "remove": "Fjern"
+      },
+      "runState": {
+        "queued": "I kø",
+        "capturing": "Læser filer",
+        "uploading": "Uploader",
+        "verifying": "Verificerer",
+        "complete": "Fuldført",
+        "failed": "Mislykkedes",
+        "skipped": "Sprunget over",
+        "unknown": "Skal tjekkes af os"
+      },
+      "col": {
+        "started": "Startet",
+        "destination": "Destination",
+        "status": "Status",
+        "finished": "Afsluttet"
+      },
+      "toast": {
+        "added": "Destination tilføjet",
+        "preparing": "Den Appbox, du valgte som destination, bliver sat op. Backups starter, når den er klar.",
+        "saved": "Backupindstillinger gemt",
+        "started": "Backup startet. Den vises under ”Historik”.",
+        "skipped": "Der kører allerede en backup eller gendannelse, så den backup, du ville starte, blev sprunget over.",
+        "paused": "Backups sat på pause",
+        "resumed": "Backups genoptaget",
+        "removed": "Tidsplan fjernet. Dens gendannelsespunkter beholdes.",
+        "failed": "Det virkede ikke. Prøv igen om lidt."
+      },
+      "storage": {
+        "label": "Lager",
+        "totalUsed": "Brugt i alt",
+        "appsAndFiles": "Apps og filer",
+        "backups": "Backups",
+        "appsAndFilesValue": "Apps og filer {size}",
+        "backupsValue": "Backups {size}",
+        "temporaryValue": "{size} af det er midlertidigt, til en igangværende backup",
+        "totalValue": "{used} af {total} brugt",
+        "breakdownValue": "Apps og filer {files}, backups {backups}. {used} af {total} brugt."
+      },
+      "form": {
+        "addTitle": "Tilføj en backupdestination",
+        "editTitle": "Backupindstillinger",
+        "description": "Backups, der allerede er taget, slettes ikke, når du sætter en tidsplan på pause eller fjerner den.",
+        "name": "Navn",
+        "namePlaceholder": "Hver nat til min anden Appbox",
+        "destination": "Appbox, som backups gemmes på",
+        "destinationPlaceholder": "Vælg en Appbox",
+        "destinationHint": "Backups bruger lager på den Appbox, du vælger. De bruger ingen app slots.",
+        "schedule": "Tidsplan",
+        "frequency": "Hvor ofte",
+        "hourly": "Hver time",
+        "daily": "Hver dag",
+        "weekly": "Hver uge",
+        "day": "Dag",
+        "time": "Tidspunkt",
+        "minute": "Minut efter hel time",
+        "timezone": "Tidszone",
+        "scheduleHint": "Dine apps kører videre under en backup. Filerne læses én efter én, så en fil, der ændres under backuppen, kan stamme fra et lidt andet tidspunkt end de andre. Hvis det valgte tidspunkt falder væk, når uret stilles til eller fra sommertid, springes den dags backup over.",
+        "keep": "Gendannelsespunkter, der skal beholdes",
+        "keep_daily": "Dagligt",
+        "keep_weekly": "Ugentligt",
+        "keep_monthly": "Månedligt",
+        "keepHint": "Ældre gendannelsespunkter slettes, når de falder uden for disse antal.",
+        "keepHintHourly": "Alle gendannelsespunkter fra de seneste 24 timer beholdes også. Ældre slettes, når de falder uden for disse antal.",
+        "cancel": "Annuller",
+        "save": "Gem",
+        "add": "Tilføj destination"
+      },
+      "picker": {
+        "location": "Mappe i gendannelsespunktet",
+        "top": "Alle mapper",
+        "home": "Hjem",
+        "appFolder": "{app} ({domain})",
+        "select": "Vælg {name}",
+        "unselect": "Fjern {name} fra valget",
+        "reading": "Læser denne mappe fra backuppen. Det kan tage et par sekunder.",
+        "loadFailed": "Denne mappe kunne ikke læses fra backuppen.",
+        "empty": "Denne mappe er tom.",
+        "truncated": "Kun de første 2.000 elementer i denne mappe vises. Vælg hele mappen, hvis du vil gendanne et element, der ikke vises.",
+        "selectedCount": "{count, plural, =0 {Intet valgt} one {# element valgt} other {# elementer valgt}}",
+        "clear": "Ryd valg"
+      },
+      "restore": {
+        "dialogTitle": "Gendan",
+        "dialogDescription": "Fra backuppen taget {time}, gemt på {destination}.",
+        "chooseLabel": "Hvad der skal gendannes",
+        "mode": {
+          "files": {
+            "title": "Filer og mapper",
+            "description": "Kopiér filer tilbage til en ny mappe i dit lager. Intet på din Appbox overskrives, og ingen apps stopper."
+          },
+          "app": {
+            "title": "Én app",
+            "description": "Gendan én app, som den var. Appen stopper, mens dens data erstattes. Det virker også for virtuelle maskiner."
+          },
+          "full": {
+            "title": "Hele din Appbox",
+            "description": "Gendan din hjemmemappe og de apps, der er i backuppen, som de var. Alle apps stopper under gendannelsen og starter kun igen, hvis de kørte. Apps, der er fjernet siden backuppen, installeres ikke igen."
+          }
+        },
+        "blocked": "Der kører en backup eller gendannelse på denne Appbox. Du kan starte en gendannelse, når den er færdig.",
+        "cancel": "Annuller",
+        "next": "Næste",
+        "back": "Tilbage",
+        "close": "Luk",
+        "startFailed": "Gendannelsen kunne ikke startes. Prøv igen om lidt.",
+        "starting": "Starter gendannelsen…",
+        "filesWhere": "Gendannede filer lægges i <path>{folder}</path> med samme mappestruktur som under Hjem, for eksempel <path>{folder}storage/Movies</path>. Hvis <path>{folder}</path> allerede findes, føjes der et tal til mappens navn.",
+        "restoreFiles": "{count, plural, =0 {Gendan} one {Gendan # element} other {Gendan # elementer}}",
+        "appLabel": "Vælg den app, der skal gendannes",
+        "noApps": "Ingen apps fra denne backup er installeret nu. Hvis du vil have filerne fra en app tilbage, skal du gendanne dem med ”Filer og mapper”.",
+        "goneHint": "Ikke længere installeret: {apps}. Brug ”Filer og mapper” for at få deres filer tilbage.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Gendannes",
+          "restoredHint": "Din hjemmemappe og disse apps, som de var i backuppen:",
+          "restoredEmpty": "Ingen apps fra denne backup er installeret nu. Kun din hjemmemappe gendannes.",
+          "addedTitle": "Installeret siden denne backup",
+          "addedHint": "Deres data røres ikke. De stopper under gendannelsen og starter kun igen, hvis de kørte.",
+          "addedEmpty": "Ingen.",
+          "goneTitle": "Filer, der kopieres til dit lager",
+          "goneHint": "Fjernet siden denne backup. Disse apps installeres ikke igen. Deres filer kopieres til {folder}.",
+          "goneEmpty": "Ingen."
+        },
+        "confirm": {
+          "title": "Tjek, før du gendanner",
+          "appStops": "{app} stopper, mens appens data erstattes.",
+          "fullStops": "Alle apps på denne Appbox stopper under gendannelsen. Disse apps får deres data erstattet: {apps}.",
+          "noApps": "ingen",
+          "appReplaced": "Appens data erstattes med kopien fra {time}. Ændringer, der er foretaget siden da, går tabt.",
+          "fullReplaced": "Din hjemmemappe, inklusive dit lager, og data for de apps, der gendannes, erstattes med kopierne fra {time}. Filer, der er tilføjet eller ændret siden da, går tabt.",
+          "notKept": "De data, der erstattes, gemmes ikke. Du kan ikke fortryde denne gendannelse.",
+          "restart": "Apps, der kørte før gendannelsen, startes igen, når den er færdig.",
+          "typeName": "Skriv navnet på denne Appbox, <strong>{name}</strong>, for at bekræfte",
+          "restoreApp": "Gendan {app}",
+          "restoreFull": "Gendan hele din Appbox",
+          "appRestart": "Hvis appen kørte før gendannelsen, startes den igen, når gendannelsen er færdig.",
+          "fullAddedStop": "Disse apps beholder deres data, men de stopper også og starter kun igen, hvis de kørte: {apps}."
+        },
+        "title": {
+          "files": "Gendannelse af filer",
+          "app": "Gendannelse af app",
+          "full": "Gendannelse af hele din Appbox"
+        },
+        "from": "fra backuppen taget {time}",
+        "state": {
+          "staging": "Downloader",
+          "ready": "Klar",
+          "restoring": "Gendanner",
+          "checking": "Tjekker",
+          "complete": "Fuldført",
+          "failed": "Mislykkedes",
+          "unknown": "Skal tjekkes af os"
+        },
+        "step": {
+          "files": {
+            "staging": "Download filerne fra backuppen",
+            "complete": "Kopiér dem til dit lager"
+          },
+          "app": {
+            "staging": "Download data fra backuppen",
+            "ready": "Forbered gendannelsen",
+            "restoring": "Stop appen, og erstat dens data",
+            "checking": "Start appen, hvis den kørte, og tjek den",
+            "complete": "Færdig"
+          },
+          "full": {
+            "staging": "Download data fra backuppen",
+            "ready": "Forbered gendannelsen",
+            "restoring": "Stop dine apps, og erstat deres data",
+            "checking": "Start de apps, der kørte, og tjek dem",
+            "complete": "Færdig"
+          }
+        },
+        "activeHint": "Du kan lukke denne side. Gendannelsen fortsætter, og du kan følge den på fanen ”Backups”.",
+        "done": {
+          "files": "Dine filer er gendannet.",
+          "app": "Appen er gendannet. De data, der blev erstattet, er slettet.",
+          "full": "Din Appbox er gendannet. De data, der blev erstattet, er slettet."
+        },
+        "restoredTo": "De ligger i <path>{folder}</path>.",
+        "rolledBack": "Dine apps og data er, som de var før gendannelsen.",
+        "unknown": "Vi kunne ikke længere følge denne gendannelse, mens den kørte, så vi ved ikke, om den blev færdig. Vi har givet vores team besked, og de tjekker din Appbox. Indtil da er nye backups og gendannelser sat på pause.",
+        "errors": {
+          "insufficient_space": "Der er ikke nok ledig plads på denne Appbox til at downloade backuppen. Frigør noget plads, og prøv igen.",
+          "dispatch_failed": "Gendannelsen kunne ikke startes. Intet på din Appbox blev ændret. Prøv igen.",
+          "restore_health_check_failed": "De gendannede apps startede ikke korrekt, så gendannelsen blev rullet tilbage.",
+          "other": "Noget gik galt (fejlkode {code})."
+        },
+        "tooMany": "Du kan gendanne op til {max} elementer ad gangen. Vælg en mappe, der indeholder dem, eller gendan dem i flere omgange.",
+        "appsUnreadable": "Listen over apps i denne backup kunne ikke læses, så kun filer og mapper kan gendannes fra den.",
+        "downloading": "Downloader {total} fra backuppen.",
+        "downloaded": "{done} af {total} er downloadet.",
+        "loadingApps": "Læser apps i denne backup…",
+        "restoredToFull": "Filer fra apps, der er fjernet siden backuppen, ligger i <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Sprunget over, fordi en anden backup eller gendannelse kørte.",
+        "dispatch_uncertain": "Vi kunne ikke bekræfte, at backuppen startede. Vores team tjekker den, før den kører igen.",
+        "destination_full": "Den Appbox, du valgte som destination, manglede diskplads, så dens apps blev stoppet, og den kunne ikke modtage denne backup. Frigør noget plads på den, og kør backuppen igen. Du kan gendanne fra destinationen, når dens apps kører.",
+        "destination_space_limit": "Vi stoppede denne backup, fordi den Appbox, du valgte som destination, var ved at løbe tør for diskplads. Dine tidligere backups på den er i sikkerhed. Frigør nok plads på destinationen til de nye data plus 8 GiB, og kør så backuppen igen.",
+        "other": "Fejlkode {code}."
+      }
     }
   },
   "account": {

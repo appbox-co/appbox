@@ -1596,6 +1596,246 @@
       "unassigned": "Přiřazení {address} bylo zrušeno.",
       "appliedLater": "Server změnu použije do pěti minut.",
       "actionFailed": "Nepovedlo se. Zkuste to za chvíli znovu."
+    },
+    "backups": {
+      "title": "Zálohy",
+      "description": "Zálohujte tento Appbox podle plánu na jiný ze svých Appboxů a obnovujte soubory, aplikaci nebo celý Appbox z libovolného bodu obnovení.",
+      "add": "Přidat cíl",
+      "loading": "Načítají se zálohy…",
+      "loadFailed": "Zálohy se nepodařilo načíst. Zkuste to za chvíli znovu.",
+      "anotherAppbox": "jiný Appbox",
+      "paused": "Pozastaveno",
+      "expired": "Odebráno podle pravidel uchovávání",
+      "showMore": "Zobrazit ještě {count}",
+      "destinations": "Cíle",
+      "emptyTitle": "Zatím žádné zálohy",
+      "emptyBody": "Přidáním cíle určíte, který z vašich Appboxů bude uchovávat zálohy a jak často se budou spouštět.",
+      "emptyNoAppbox": "Zálohy se ukládají na jiný Appbox ve vašem účtu. Než budete moct přidat cíl, potřebujete druhý Appbox, který je online a kterému nedochází místo v úložišti.",
+      "points": "Body obnovení",
+      "pointsHint": "Každá dokončená záloha je bod obnovení, ze kterého můžete obnovit data.",
+      "pointsEmpty": "Body obnovení se tu objeví, jakmile se nějaká záloha dokončí.",
+      "restoreButton": "Obnovit",
+      "history": "Historie",
+      "historyEmpty": "Zálohy se tu objeví, jakmile se spustí.",
+      "removeTitle": "Odebrat tento plán?",
+      "removeBody": "Plán „{name}“ už nespustí žádné další zálohy. Body obnovení, které už vytvořil, zůstanou k dispozici pro obnovení, dokud je neodeberou pravidla uchovávání.",
+      "schedule": {
+        "hourly": "Každou hodinu, {minute} min po celé",
+        "daily": "Každý den v {time}",
+        "weekly": "Každý týden: {day}, {time}"
+      },
+      "plan": {
+        "to": "Cíl: <appbox>{name}</appbox>",
+        "keeps": "uchovává denní: {daily}, týdenní: {weekly}, měsíční: {monthly}",
+        "last": "Poslední záloha: {time}",
+        "run": "Zálohovat teď",
+        "pause": "Pozastavit",
+        "resume": "Pokračovat",
+        "edit": "Upravit",
+        "remove": "Odebrat"
+      },
+      "runState": {
+        "queued": "Ve frontě",
+        "capturing": "Čtení souborů",
+        "uploading": "Nahrávání",
+        "verifying": "Ověřování",
+        "complete": "Dokončeno",
+        "failed": "Nezdařilo se",
+        "skipped": "Přeskočeno",
+        "unknown": "Čeká na kontrolu"
+      },
+      "col": {
+        "started": "Začátek",
+        "destination": "Cíl",
+        "status": "Stav",
+        "finished": "Konec"
+      },
+      "toast": {
+        "added": "Cíl byl přidán",
+        "preparing": "Cílový Appbox se připravuje. Zálohy se začnou spouštět, až bude připravený.",
+        "saved": "Nastavení zálohování bylo uloženo",
+        "started": "Záloha se spustila. Zobrazuje se v části Historie.",
+        "skipped": "Už běží jiná záloha nebo obnovení, takže tato záloha byla přeskočena.",
+        "paused": "Zálohování je pozastaveno",
+        "resumed": "Zálohování pokračuje",
+        "removed": "Plán byl odebrán. Jeho body obnovení zůstávají zachovány.",
+        "failed": "Nepovedlo se. Zkuste to za chvíli znovu."
+      },
+      "storage": {
+        "label": "Úložiště",
+        "totalUsed": "Celkem využito",
+        "appsAndFiles": "Aplikace a soubory",
+        "backups": "Zálohy",
+        "appsAndFilesValue": "Aplikace a soubory {size}",
+        "backupsValue": "Zálohy {size}",
+        "temporaryValue": "Z toho {size} dočasně, pro probíhající zálohu",
+        "totalValue": "Využito {used} z {total}",
+        "breakdownValue": "Aplikace a soubory {files}, zálohy {backups}. Využito {used} z {total}."
+      },
+      "form": {
+        "addTitle": "Přidat cíl zálohování",
+        "editTitle": "Nastavení zálohování",
+        "description": "Pozastavením ani odebráním plánu se už vytvořené zálohy nesmažou.",
+        "name": "Název",
+        "namePlaceholder": "Každou noc na můj druhý Appbox",
+        "destination": "Appbox, na který se má zálohovat",
+        "destinationPlaceholder": "Vyberte Appbox",
+        "destinationHint": "Zálohy využívají úložiště na cílovém Appboxu. App slot nezabírají.",
+        "schedule": "Plán",
+        "frequency": "Jak často",
+        "hourly": "Každou hodinu",
+        "daily": "Každý den",
+        "weekly": "Každý týden",
+        "day": "Den",
+        "time": "Čas",
+        "minute": "Minuty po celé hodině",
+        "timezone": "Časové pásmo",
+        "scheduleHint": "Aplikace během zálohování běží dál. Soubory se čtou jeden po druhém, takže soubor změněný během zálohování se může uložit v podobě z trochu jiného okamžiku než ostatní. Pokud se zvolený čas při přechodu na letní čas přeskočí, záloha se ten den přeskočí také.",
+        "keep": "Kolik bodů obnovení uchovávat",
+        "keep_daily": "Denní",
+        "keep_weekly": "Týdenní",
+        "keep_monthly": "Měsíční",
+        "keepHint": "Starší body obnovení se smažou, jakmile se do těchto počtů nevejdou.",
+        "keepHintHourly": "Uchovávají se také všechny body obnovení za posledních 24 hodin. Starší se smažou, jakmile se do těchto počtů nevejdou.",
+        "cancel": "Zrušit",
+        "save": "Uložit",
+        "add": "Přidat cíl"
+      },
+      "picker": {
+        "location": "Složka v bodu obnovení",
+        "top": "Všechny složky",
+        "home": "Domovská složka",
+        "appFolder": "{app} ({domain})",
+        "select": "Vybrat {name}",
+        "unselect": "Odebrat {name} z výběru",
+        "reading": "Tato složka se načítá ze zálohy. Může to trvat několik sekund.",
+        "loadFailed": "Tuto složku se nepodařilo ze zálohy načíst.",
+        "empty": "Tato složka je prázdná.",
+        "truncated": "Zobrazuje se jen prvních 2 000 položek v této složce. Chcete-li obnovit položku, která není vidět, vyberte celou složku.",
+        "selectedCount": "{count, plural, =0 {Nic není vybráno} one {Vybrána # položka} few {Vybrány # položky} many {Vybráno # položky} other {Vybráno # položek}}",
+        "clear": "Zrušit výběr"
+      },
+      "restore": {
+        "dialogTitle": "Obnovení",
+        "dialogDescription": "Ze zálohy vytvořené {time}, uložené na Appboxu {destination}.",
+        "chooseLabel": "Co obnovit",
+        "mode": {
+          "files": {
+            "title": "Soubory a složky",
+            "description": "Zkopíruje soubory zpět do nové složky ve vašem úložišti. Na Appboxu se nic nepřepíše a žádné aplikace se nezastaví."
+          },
+          "app": {
+            "title": "Jednu aplikaci",
+            "description": "Vrátí jednu aplikaci do stavu, v jakém byla v době zálohy. Aplikace se na dobu nahrazování dat zastaví. Funguje to i pro virtuální počítače."
+          },
+          "full": {
+            "title": "Celý Appbox",
+            "description": "Vrátí vaši domovskou složku a aplikace ze zálohy do stavu, v jakém byly. Všechny aplikace se během obnovení zastaví a znovu se spustí jen ty, které běžely. Aplikace odebrané od vytvoření zálohy se znovu nenainstalují."
+          }
+        },
+        "blocked": "Na tomto Appboxu běží záloha nebo obnovení. Až skončí, můžete spustit obnovení.",
+        "cancel": "Zrušit",
+        "next": "Další",
+        "back": "Zpět",
+        "close": "Zavřít",
+        "startFailed": "Obnovení se nepodařilo spustit. Zkuste to za chvíli znovu.",
+        "starting": "Spouští se obnovení…",
+        "filesWhere": "Obnovené soubory se uloží do <path>{folder}</path>, do stejných složek, ve kterých byly v domovské složce, například <path>{folder}storage/Movies</path>. Pokud složka <path>{folder}</path> už existuje, přidá se k jejímu názvu číslo.",
+        "restoreFiles": "{count, plural, =0 {Obnovit} one {Obnovit # položku} few {Obnovit # položky} many {Obnovit # položky} other {Obnovit # položek}}",
+        "appLabel": "Vyberte aplikaci, kterou chcete obnovit",
+        "noApps": "Žádná z aplikací v této záloze teď není nainstalovaná. Chcete-li získat zpět soubory některé aplikace, obnovte je pomocí možnosti „Soubory a složky“.",
+        "goneHint": "Už nejsou nainstalované: {apps}. Jejich soubory získáte zpět pomocí možnosti „Soubory a složky“.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Obnoví se",
+          "restoredHint": "Vaše domovská složka a tyto aplikace ve stavu, v jakém byly v záloze:",
+          "restoredEmpty": "Žádná aplikace z této zálohy teď není nainstalovaná. Obnoví se jen vaše domovská složka.",
+          "addedTitle": "Nainstalované od vytvoření této zálohy",
+          "addedHint": "Jejich data zůstanou beze změny. Během obnovení se zastaví a znovu se spustí, jen pokud běžely.",
+          "addedEmpty": "Žádné.",
+          "goneTitle": "Soubory zkopírované do úložiště",
+          "goneHint": "Odebrané od vytvoření této zálohy. Znovu se nenainstalují, jejich soubory se zkopírují do {folder}.",
+          "goneEmpty": "Žádné."
+        },
+        "confirm": {
+          "title": "Zkontrolujte před obnovením",
+          "appStops": "Aplikace {app} se na dobu nahrazování dat zastaví.",
+          "fullStops": "Všechny aplikace na tomto Appboxu se během obnovení zastaví. Data se nahradí u těchto aplikací: {apps}.",
+          "noApps": "žádné",
+          "appReplaced": "Data aplikace se nahradí kopií z {time}. Změny provedené od té doby budou ztraceny.",
+          "fullReplaced": "Vaše domovská složka včetně složky úložiště a data obnovovaných aplikací se nahradí kopiemi z {time}. Soubory přidané nebo změněné od té doby budou ztraceny.",
+          "notKept": "Nahrazovaná data se neuchovají. Toto obnovení nelze vrátit zpět.",
+          "restart": "Aplikace, které před obnovením běžely, se po jeho dokončení znovu spustí.",
+          "typeName": "Pro potvrzení napište název Appboxu: <strong>{name}</strong>",
+          "restoreApp": "Obnovit {app}",
+          "restoreFull": "Obnovit celý Appbox",
+          "appRestart": "Pokud aplikace před obnovením běžela, po jeho dokončení se znovu spustí.",
+          "fullAddedStop": "Tyto aplikace si svá data ponechají, ale také se zastaví a znovu se spustí, jen pokud běžely: {apps}."
+        },
+        "title": {
+          "files": "Obnovení souborů",
+          "app": "Obnovení aplikace",
+          "full": "Obnovení celého Appboxu"
+        },
+        "from": "ze zálohy z {time}",
+        "state": {
+          "staging": "Stahování",
+          "ready": "Připraveno",
+          "restoring": "Obnovování",
+          "checking": "Kontrola",
+          "complete": "Dokončeno",
+          "failed": "Nezdařilo se",
+          "unknown": "Čeká na kontrolu"
+        },
+        "step": {
+          "files": {
+            "staging": "Stažení souborů ze zálohy",
+            "complete": "Zkopírování do vašeho úložiště"
+          },
+          "app": {
+            "staging": "Stažení dat ze zálohy",
+            "ready": "Příprava obnovení",
+            "restoring": "Zastavení aplikace a nahrazení jejích dat",
+            "checking": "Spuštění aplikace, pokud běžela, a její kontrola",
+            "complete": "Hotovo"
+          },
+          "full": {
+            "staging": "Stažení dat ze zálohy",
+            "ready": "Příprava obnovení",
+            "restoring": "Zastavení aplikací a nahrazení jejich dat",
+            "checking": "Spuštění aplikací, které běžely, a jejich kontrola",
+            "complete": "Hotovo"
+          }
+        },
+        "activeHint": "Tuto stránku můžete zavřít. Obnovení poběží dál a jeho průběh můžete sledovat na kartě „Zálohy“.",
+        "done": {
+          "files": "Vaše soubory jsou obnovené.",
+          "app": "Aplikace je obnovená. Data, která obnovení nahradilo, byla smazána.",
+          "full": "Váš Appbox je obnovený. Data, která obnovení nahradilo, byla smazána."
+        },
+        "restoredTo": "Najdete je ve složce <path>{folder}</path>.",
+        "rolledBack": "Vaše aplikace a data jsou ve stavu, v jakém byly před obnovením.",
+        "unknown": "Během tohoto obnovení jsme ztratili přehled o jeho průběhu, takže nedokážeme říct, jestli se dokončilo. Upozornili jsme náš tým, který váš Appbox zkontroluje. Do té doby jsou nové zálohy a obnovení pozastavené.",
+        "errors": {
+          "insufficient_space": "Na tomto Appboxu není dost volného místa ke stažení zálohy. Uvolněte místo a zkuste to znovu.",
+          "dispatch_failed": "Obnovení se nepodařilo spustit. Na vašem Appboxu se nic nezměnilo. Zkuste to znovu.",
+          "restore_health_check_failed": "Obnovené aplikace se nespustily správně, proto bylo obnovení vráceno zpět.",
+          "other": "Něco se pokazilo (kód chyby {code})."
+        },
+        "tooMany": "Najednou můžete obnovit nejvýše {max} položek. Vyberte složku, která je obsahuje, nebo je obnovte po částech.",
+        "appsUnreadable": "Seznam aplikací v této záloze se nepodařilo načíst, takže z ní lze obnovit jen soubory a složky.",
+        "downloading": "Stahuje se {total} ze zálohy.",
+        "downloaded": "Staženo {done} z {total}.",
+        "loadingApps": "Načítají se aplikace v této záloze…",
+        "restoredToFull": "Soubory aplikací odebraných od vytvoření zálohy jsou ve složce <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Přeskočeno, protože běžela jiná záloha nebo obnovení.",
+        "dispatch_uncertain": "Nepodařilo se nám potvrdit, že se záloha spustila. Náš tým ji zkontroluje, než se spustí znovu.",
+        "destination_full": "Cílovému Appboxu docházelo místo na disku, takže jeho aplikace byly zastaveny a tuto zálohu nemohl přijmout. Uvolněte na něm místo a pak zálohu spusťte znovu. Obnovovat z něj můžete, až jeho aplikace poběží.",
+        "destination_space_limit": "Tuto zálohu jsme zastavili, protože na cílovém Appboxu docházelo místo na disku. Vaše dřívější zálohy na něm jsou v bezpečí. Uvolněte na cílovém Appboxu dost místa pro nová data a k tomu 8 GiB a pak zálohu spusťte znovu.",
+        "other": "Kód chyby {code}."
+      }
     }
   },
   "account": {

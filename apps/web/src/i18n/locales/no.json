@@ -1596,6 +1596,246 @@
       "unassigned": "Tildelingen av {address} er fjernet.",
       "appliedLater": "Serveren bruker endringen i løpet av fem minutter.",
       "actionFailed": "Det fungerte ikke. Prøv igjen om litt."
+    },
+    "backups": {
+      "title": "Sikkerhetskopier",
+      "description": "Sikkerhetskopier denne Appboxen til en annen av Appboxene dine etter en tidsplan, og gjenopprett filer, en app eller hele Appboxen fra et hvilket som helst gjenopprettingspunkt.",
+      "add": "Legg til en destinasjon",
+      "loading": "Laster sikkerhetskopier…",
+      "loadFailed": "Sikkerhetskopiene kunne ikke lastes. Prøv igjen om litt.",
+      "anotherAppbox": "en annen Appbox",
+      "paused": "Satt på pause",
+      "expired": "Fjernet av oppbevaringsreglene",
+      "showMore": "Vis {count} til",
+      "destinations": "Destinasjoner",
+      "emptyTitle": "Ingen sikkerhetskopier ennå",
+      "emptyBody": "Legg til en destinasjon for å velge hvilken av Appboxene dine som skal lagre sikkerhetskopiene, og hvor ofte de skal kjøres.",
+      "emptyNoAppbox": "Sikkerhetskopiene lagres på en annen Appbox på kontoen din. Før du kan legge til en destinasjon, trenger du enda en Appbox, og den må være online og ikke ha lite lagringsplass.",
+      "points": "Gjenopprettingspunkter",
+      "pointsHint": "Hver fullførte sikkerhetskopi er et gjenopprettingspunkt du kan gjenopprette fra.",
+      "pointsEmpty": "Gjenopprettingspunkter vises her når en sikkerhetskopi er fullført.",
+      "restoreButton": "Gjenopprett",
+      "history": "Historikk",
+      "historyEmpty": "Sikkerhetskopier vises her når de starter.",
+      "removeTitle": "Vil du fjerne denne tidsplanen?",
+      "removeBody": "Det kjøres ingen flere sikkerhetskopier for {name}. Du kan fortsatt gjenopprette fra gjenopprettingspunktene den allerede har laget, helt til oppbevaringsreglene fjerner dem.",
+      "schedule": {
+        "hourly": "Hver time kl. xx:{minute}",
+        "daily": "Hver dag kl. {time}",
+        "weekly": "Hver {day} kl. {time}"
+      },
+      "plan": {
+        "to": "Til <appbox>{name}</appbox>",
+        "keeps": "beholder daglige: {daily}, ukentlige: {weekly}, månedlige: {monthly}",
+        "last": "Siste sikkerhetskopi: {time}",
+        "run": "Sikkerhetskopier nå",
+        "pause": "Sett på pause",
+        "resume": "Gjenoppta",
+        "edit": "Rediger",
+        "remove": "Fjern"
+      },
+      "runState": {
+        "queued": "I kø",
+        "capturing": "Leser filer",
+        "uploading": "Laster opp",
+        "verifying": "Verifiserer",
+        "complete": "Fullført",
+        "failed": "Mislyktes",
+        "skipped": "Hoppet over",
+        "unknown": "Venter på gjennomgang"
+      },
+      "col": {
+        "started": "Startet",
+        "destination": "Destinasjon",
+        "status": "Status",
+        "finished": "Avsluttet"
+      },
+      "toast": {
+        "added": "Destinasjonen er lagt til",
+        "preparing": "Destinasjons-Appboxen klargjøres. Sikkerhetskopieringen starter når den er klar.",
+        "saved": "Innstillingene for sikkerhetskopiering er lagret",
+        "started": "Sikkerhetskopieringen har startet. Den vises under Historikk.",
+        "skipped": "En sikkerhetskopiering eller gjenoppretting kjører allerede, så sikkerhetskopieringen du nettopp ba om, ble hoppet over.",
+        "paused": "Sikkerhetskopieringen er satt på pause",
+        "resumed": "Sikkerhetskopieringen er gjenopptatt",
+        "removed": "Tidsplanen er fjernet. Gjenopprettingspunktene fra den beholdes.",
+        "failed": "Det gikk ikke. Prøv igjen om litt."
+      },
+      "storage": {
+        "label": "Lagring",
+        "totalUsed": "Totalt brukt",
+        "appsAndFiles": "Apper og filer",
+        "backups": "Sikkerhetskopier",
+        "appsAndFilesValue": "Apper og filer {size}",
+        "backupsValue": "Sikkerhetskopier {size}",
+        "temporaryValue": "{size} av dette er midlertidig, for en sikkerhetskopiering som pågår",
+        "totalValue": "{used} av {total} brukt",
+        "breakdownValue": "Apper og filer {files}, sikkerhetskopier {backups}. {used} av {total} brukt."
+      },
+      "form": {
+        "addTitle": "Legg til en destinasjon for sikkerhetskopier",
+        "editTitle": "Innstillinger for sikkerhetskopiering",
+        "description": "Sikkerhetskopier som allerede er laget, slettes ikke når du setter en tidsplan på pause eller fjerner den.",
+        "name": "Navn",
+        "namePlaceholder": "Hver natt til den andre Appboxen min",
+        "destination": "Appbox det skal sikkerhetskopieres til",
+        "destinationPlaceholder": "Velg en Appbox",
+        "destinationHint": "Sikkerhetskopiene bruker lagringsplass på den Appboxen. De bruker ingen app-plass.",
+        "schedule": "Tidsplan",
+        "frequency": "Hvor ofte",
+        "hourly": "Hver time",
+        "daily": "Hver dag",
+        "weekly": "Hver uke",
+        "day": "Dag",
+        "time": "Klokkeslett",
+        "minute": "Minutter over hel time",
+        "timezone": "Tidssone",
+        "scheduleHint": "Appene fortsetter å kjøre under sikkerhetskopieringen. Filene leses én etter én, så en fil som endres underveis, kan bli lagret slik den var på et litt annet tidspunkt enn de andre. Hvis det valgte klokkeslettet faller bort når klokken stilles til sommertid, hoppes sikkerhetskopieringen over den dagen.",
+        "keep": "Gjenopprettingspunkter som skal beholdes",
+        "keep_daily": "Daglige",
+        "keep_weekly": "Ukentlige",
+        "keep_monthly": "Månedlige",
+        "keepHint": "Eldre gjenopprettingspunkter slettes når de faller utenfor disse antallene.",
+        "keepHintHourly": "Alle gjenopprettingspunkter fra de siste 24 timene beholdes også. Eldre punkter slettes når de faller utenfor disse antallene.",
+        "cancel": "Avbryt",
+        "save": "Lagre",
+        "add": "Legg til destinasjon"
+      },
+      "picker": {
+        "location": "Mappe i gjenopprettingspunktet",
+        "top": "Alle mapper",
+        "home": "Hjem",
+        "appFolder": "{app} ({domain})",
+        "select": "Velg {name}",
+        "unselect": "Fjern {name} fra utvalget",
+        "reading": "Leser denne mappen fra sikkerhetskopien. Det kan ta noen sekunder.",
+        "loadFailed": "Denne mappen kunne ikke leses fra sikkerhetskopien.",
+        "empty": "Denne mappen er tom.",
+        "truncated": "Bare de første 2 000 elementene i denne mappen vises. Velg hele mappen for å gjenopprette et element som ikke vises.",
+        "selectedCount": "{count, plural, =0 {Ingenting valgt} one {# element valgt} other {# elementer valgt}}",
+        "clear": "Tøm utvalget"
+      },
+      "restore": {
+        "dialogTitle": "Gjenopprett",
+        "dialogDescription": "Fra sikkerhetskopien som ble tatt {time}, lagret på {destination}.",
+        "chooseLabel": "Hva som skal gjenopprettes",
+        "mode": {
+          "files": {
+            "title": "Filer og mapper",
+            "description": "Kopier filer tilbake til en ny mappe i lagringen din. Ingenting på Appboxen overskrives, og ingen apper stoppes."
+          },
+          "app": {
+            "title": "Én app",
+            "description": "Gjenopprett én app slik den var. Appen stoppes mens dataene erstattes. Dette fungerer også for virtuelle maskiner."
+          },
+          "full": {
+            "title": "Hele Appboxen",
+            "description": "Gjenopprett Hjem-mappen din og appene fra sikkerhetskopien slik de var. Alle apper stoppes under gjenopprettingen og startes igjen bare hvis de kjørte. Apper som er fjernet etter sikkerhetskopien, installeres ikke på nytt."
+          }
+        },
+        "blocked": "En sikkerhetskopiering eller gjenoppretting kjører på denne Appboxen. Når den er ferdig, kan du starte en gjenoppretting.",
+        "cancel": "Avbryt",
+        "next": "Neste",
+        "back": "Tilbake",
+        "close": "Lukk",
+        "startFailed": "Gjenopprettingen kunne ikke starte. Prøv igjen om litt.",
+        "starting": "Starter gjenopprettingen…",
+        "filesWhere": "Gjenopprettede filer legges i <path>{folder}</path>. Hvis den mappen finnes fra før, legges det til et tall i navnet. Der havner filene i de samme mappene som de lå i under Hjem, for eksempel <path>{folder}storage/Movies</path>.",
+        "restoreFiles": "{count, plural, =0 {Gjenopprett} one {Gjenopprett # element} other {Gjenopprett # elementer}}",
+        "appLabel": "Velg appen som skal gjenopprettes",
+        "noApps": "Ingen av appene i denne sikkerhetskopien er installert nå. Bruk «Filer og mapper» for å få tilbake filene til en app.",
+        "goneHint": "Ikke installert lenger: {apps}. Bruk «Filer og mapper» for å få tilbake filene deres.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Gjenopprettes",
+          "restoredHint": "Hjem-mappen din og disse appene, slik de var i sikkerhetskopien:",
+          "restoredEmpty": "Ingen apper fra denne sikkerhetskopien er installert nå. Bare Hjem-mappen din gjenopprettes.",
+          "addedTitle": "Installert etter denne sikkerhetskopien",
+          "addedHint": "Dataene deres røres ikke. Appene stoppes under gjenopprettingen og startes igjen bare hvis de kjørte.",
+          "addedEmpty": "Ingen.",
+          "goneTitle": "Filer som kopieres til lagringen",
+          "goneHint": "Fjernet etter denne sikkerhetskopien. Appene installeres ikke på nytt, men filene deres kopieres til {folder}.",
+          "goneEmpty": "Ingen."
+        },
+        "confirm": {
+          "title": "Kontroller før du gjenoppretter",
+          "appStops": "{app} stoppes mens dataene i appen erstattes.",
+          "fullStops": "Alle apper på denne Appboxen stoppes under gjenopprettingen. Disse appene får dataene sine erstattet: {apps}.",
+          "noApps": "ingen",
+          "appReplaced": "Dataene i appen erstattes med kopien fra {time}. Endringer som er gjort etter det, går tapt.",
+          "fullReplaced": "Hjem-mappen din, inkludert lagringen, og dataene i appene som gjenopprettes, erstattes med kopiene fra {time}. Filer som er lagt til eller endret etter det, går tapt.",
+          "notKept": "Dataene som erstattes, blir ikke tatt vare på. Du kan ikke angre denne gjenopprettingen.",
+          "restart": "Apper som kjørte før gjenopprettingen, startes igjen når den er ferdig.",
+          "typeName": "Skriv inn navnet på Appboxen, <strong>{name}</strong>, for å bekrefte",
+          "restoreApp": "Gjenopprett {app}",
+          "restoreFull": "Gjenopprett hele Appboxen",
+          "appRestart": "Hvis appen kjørte før gjenopprettingen, startes den igjen når gjenopprettingen er ferdig.",
+          "fullAddedStop": "Disse appene beholder dataene sine, men de stoppes også og startes igjen bare hvis de kjørte: {apps}."
+        },
+        "title": {
+          "files": "Gjenoppretting av filer",
+          "app": "Gjenoppretting av app",
+          "full": "Gjenoppretting av hele Appboxen"
+        },
+        "from": "fra sikkerhetskopien tatt {time}",
+        "state": {
+          "staging": "Laster ned",
+          "ready": "Klar",
+          "restoring": "Gjenoppretter",
+          "checking": "Kontrollerer",
+          "complete": "Fullført",
+          "failed": "Mislyktes",
+          "unknown": "Venter på gjennomgang"
+        },
+        "step": {
+          "files": {
+            "staging": "Filene lastes ned fra sikkerhetskopien",
+            "complete": "Filene kopieres til lagringen din"
+          },
+          "app": {
+            "staging": "Dataene lastes ned fra sikkerhetskopien",
+            "ready": "Gjenopprettingen klargjøres",
+            "restoring": "Appen stoppes, og dataene erstattes",
+            "checking": "Appen startes hvis den kjørte, og kontrolleres",
+            "complete": "Ferdig"
+          },
+          "full": {
+            "staging": "Dataene lastes ned fra sikkerhetskopien",
+            "ready": "Gjenopprettingen klargjøres",
+            "restoring": "Appene stoppes, og dataene deres erstattes",
+            "checking": "Appene som kjørte, startes og kontrolleres",
+            "complete": "Ferdig"
+          }
+        },
+        "activeHint": "Du kan lukke denne siden. Gjenopprettingen fortsetter, og du kan følge med på den fra fanen «Sikkerhetskopier».",
+        "done": {
+          "files": "Filene dine er gjenopprettet.",
+          "app": "Appen er gjenopprettet. Dataene som ble erstattet, er slettet.",
+          "full": "Appboxen din er gjenopprettet. Dataene som ble erstattet, er slettet."
+        },
+        "restoredTo": "De ligger i <path>{folder}</path>.",
+        "rolledBack": "Appene og dataene dine er slik de var før gjenopprettingen.",
+        "unknown": "Vi mistet oversikten over denne gjenopprettingen mens den pågikk, så vi vet ikke om den ble fullført. Vi har varslet teamet vårt, og de kommer til å sjekke Appboxen din. Nye sikkerhetskopieringer og gjenopprettinger står på vent til det er gjort.",
+        "errors": {
+          "insufficient_space": "Det er ikke nok ledig plass på denne Appboxen til å laste ned sikkerhetskopien. Frigjør litt plass, og prøv igjen.",
+          "dispatch_failed": "Gjenopprettingen kunne ikke starte. Ingenting på Appboxen din ble endret. Prøv igjen.",
+          "restore_health_check_failed": "De gjenopprettede appene startet ikke som de skulle, så gjenopprettingen ble angret.",
+          "other": "Noe gikk galt (feilkode {code})."
+        },
+        "tooMany": "Du kan gjenopprette opptil {max} elementer om gangen. Velg en mappe som inneholder dem, eller gjenopprett dem i flere omganger.",
+        "appsUnreadable": "Listen over apper i denne sikkerhetskopien kunne ikke leses, så bare filer og mapper kan gjenopprettes fra den.",
+        "downloading": "Laster ned {total} fra sikkerhetskopien.",
+        "downloaded": "Lastet ned {done} av {total}.",
+        "loadingApps": "Leser appene i denne sikkerhetskopien…",
+        "restoredToFull": "Filene til apper som er fjernet etter sikkerhetskopien, ligger i <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Hoppet over fordi en annen sikkerhetskopiering eller gjenoppretting kjørte.",
+        "dispatch_uncertain": "Vi kunne ikke bekrefte at sikkerhetskopieringen startet. Teamet vårt sjekker den før den kjøres igjen.",
+        "destination_full": "Destinasjons-Appboxen hadde lite diskplass, så appene på den ble stoppet, og den kunne ikke ta imot denne sikkerhetskopien. Frigjør litt plass der, og kjør sikkerhetskopieringen igjen. Du kan gjenopprette fra destinasjonen når appene på den kjører.",
+        "destination_space_limit": "Vi stoppet denne sikkerhetskopieringen fordi destinasjons-Appboxen holdt på å gå tom for diskplass. De tidligere sikkerhetskopiene dine der er trygge. Frigjør nok plass på destinasjons-Appboxen til de nye dataene pluss 8 GiB, og kjør sikkerhetskopieringen igjen.",
+        "other": "Feilkode {code}."
+      }
     }
   },
   "account": {

@@ -1596,6 +1596,246 @@
       "unassigned": "A(z) {address} hozzárendelése megszűnt.",
       "appliedLater": "A szerver öt percen belül alkalmazza a módosítást.",
       "actionFailed": "Nem sikerült. Próbáld újra egy perc múlva."
+    },
+    "backups": {
+      "title": "Biztonsági mentések",
+      "description": "Készíts ütemezett biztonsági mentést erről az Appboxról egy másik Appboxodra, és állíts vissza fájlokat, egy alkalmazást vagy a teljes Appboxot bármelyik helyreállítási pontból.",
+      "add": "Célhely hozzáadása",
+      "loading": "Biztonsági mentések betöltése…",
+      "loadFailed": "A biztonsági mentéseket nem sikerült betölteni. Próbáld újra egy kicsit később.",
+      "anotherAppbox": "egy másik Appbox",
+      "paused": "Szüneteltetve",
+      "expired": "A megőrzési szabályok eltávolították",
+      "showMore": "További {count} megjelenítése",
+      "destinations": "Célhelyek",
+      "emptyTitle": "Még nincs biztonsági mentés",
+      "emptyBody": "Adj hozzá egy célhelyet, és válaszd ki, melyik Appboxod tárolja a biztonsági mentéseket, és milyen gyakran készüljenek.",
+      "emptyNoAppbox": "A biztonsági mentések a fiókodhoz tartozó másik Appboxra kerülnek. Célhely hozzáadásához szükséged van egy második Appboxra, amely online van, és nem kevés rajta a tárhely.",
+      "points": "Helyreállítási pontok",
+      "pointsHint": "Minden befejezett biztonsági mentés egy helyreállítási pont, amelyből visszaállíthatsz.",
+      "pointsEmpty": "A helyreállítási pontok itt jelennek meg, amint egy biztonsági mentés befejeződik.",
+      "restoreButton": "Visszaállítás",
+      "history": "Előzmények",
+      "historyEmpty": "A biztonsági mentések itt jelennek meg, amikor elindulnak.",
+      "removeTitle": "Eltávolítod ezt az ütemezést?",
+      "removeBody": "Nem készül több biztonsági mentés ezzel az ütemezéssel: {name}. A már létrehozott helyreállítási pontjaiból továbbra is visszaállíthatsz, amíg a megőrzési szabályok el nem távolítják őket.",
+      "schedule": {
+        "hourly": "Minden óra {minute}. percében",
+        "daily": "Minden nap {time}-kor",
+        "weekly": "Minden héten: {day}, {time}"
+      },
+      "plan": {
+        "to": "Célhely: <appbox>{name}</appbox>",
+        "keeps": "megőrzött pontok: napi {daily}, heti {weekly}, havi {monthly}",
+        "last": "Utolsó biztonsági mentés: {time}",
+        "run": "Biztonsági mentés most",
+        "pause": "Szüneteltetés",
+        "resume": "Folytatás",
+        "edit": "Szerkesztés",
+        "remove": "Eltávolítás"
+      },
+      "runState": {
+        "queued": "Sorban áll",
+        "capturing": "Fájlok olvasása",
+        "uploading": "Feltöltés",
+        "verifying": "Ellenőrzés",
+        "complete": "Befejezve",
+        "failed": "Sikertelen",
+        "skipped": "Kihagyva",
+        "unknown": "Felülvizsgálatra vár"
+      },
+      "col": {
+        "started": "Kezdés",
+        "destination": "Célhely",
+        "status": "Állapot",
+        "finished": "Befejezés"
+      },
+      "toast": {
+        "added": "Célhely hozzáadva",
+        "preparing": "A célhelyként választott Appbox előkészítése folyamatban van. A biztonsági mentések akkor indulnak, amikor készen áll.",
+        "saved": "A biztonsági mentés beállításai elmentve",
+        "started": "A biztonsági mentés elindult. Az Előzmények között látható.",
+        "skipped": "Már fut egy biztonsági mentés vagy visszaállítás, ezért az imént kért biztonsági mentés kimaradt.",
+        "paused": "A biztonsági mentések szüneteltetve",
+        "resumed": "A biztonsági mentések folytatódnak",
+        "removed": "Ütemezés eltávolítva. A helyreállítási pontjai megmaradnak.",
+        "failed": "Ez nem sikerült. Próbáld újra egy kicsit később."
+      },
+      "storage": {
+        "label": "Tárhely",
+        "totalUsed": "Összes foglalt",
+        "appsAndFiles": "Alkalmazások és fájlok",
+        "backups": "Biztonsági mentések",
+        "appsAndFilesValue": "Alkalmazások és fájlok {size}",
+        "backupsValue": "Biztonsági mentések {size}",
+        "temporaryValue": "Ebből {size} ideiglenes, egy folyamatban lévő biztonsági mentéshez",
+        "totalValue": "{used} / {total} foglalt",
+        "breakdownValue": "Alkalmazások és fájlok {files}, biztonsági mentések {backups}. {used} / {total} foglalt."
+      },
+      "form": {
+        "addTitle": "Célhely hozzáadása a biztonsági mentésekhez",
+        "editTitle": "A biztonsági mentés beállításai",
+        "description": "Az ütemezés szüneteltetése vagy eltávolítása nem törli a már elkészült biztonsági mentéseket.",
+        "name": "Név",
+        "namePlaceholder": "Éjszakánként a második Appboxomra",
+        "destination": "Appbox, amelyre a biztonsági mentés készül",
+        "destinationPlaceholder": "Válassz Appboxot",
+        "destinationHint": "A biztonsági mentések azon az Appboxon foglalnak tárhelyet. App slotot nem foglalnak.",
+        "schedule": "Ütemezés",
+        "frequency": "Milyen gyakran",
+        "hourly": "Minden órában",
+        "daily": "Minden nap",
+        "weekly": "Minden héten",
+        "day": "Nap",
+        "time": "Időpont",
+        "minute": "Az óra hányadik percében",
+        "timezone": "Időzóna",
+        "scheduleHint": "Az alkalmazások a biztonsági mentés alatt is futnak. A fájlok beolvasása egymás után történik, ezért ha egy fájl közben módosul, kicsit más időpontból származó állapota kerülhet a biztonsági mentésbe, mint a többié. Ha a nyári időszámításra való átállás miatt a kiválasztott időpont kimarad, az aznapi biztonsági mentés is kimarad.",
+        "keep": "Megőrzendő helyreállítási pontok",
+        "keep_daily": "Napi",
+        "keep_weekly": "Heti",
+        "keep_monthly": "Havi",
+        "keepHint": "A régebbi helyreállítási pontok törlődnek, amint már nem férnek bele ezekbe a darabszámokba.",
+        "keepHintHourly": "Az elmúlt 24 óra összes helyreállítási pontja is megmarad. A régebbiek törlődnek, amint már nem férnek bele ezekbe a darabszámokba.",
+        "cancel": "Mégse",
+        "save": "Mentés",
+        "add": "Célhely hozzáadása"
+      },
+      "picker": {
+        "location": "Mappa a helyreállítási pontban",
+        "top": "Minden mappa",
+        "home": "Saját mappa",
+        "appFolder": "{app} ({domain})",
+        "select": "{name} kijelölése",
+        "unselect": "{name} eltávolítása a kijelölésből",
+        "reading": "A mappa beolvasása a biztonsági mentésből. Ez eltarthat néhány másodpercig.",
+        "loadFailed": "Ezt a mappát nem sikerült beolvasni a biztonsági mentésből.",
+        "empty": "Ez a mappa üres.",
+        "truncated": "A mappának csak az első 2000 eleme látható a listában. Ha olyan elemet szeretnél visszaállítani, amely nem látszik, jelöld ki az egész mappát.",
+        "selectedCount": "{count, plural, =0 {Semmi sincs kijelölve} one {# elem kijelölve} other {# elem kijelölve}}",
+        "clear": "Kijelölés megszüntetése"
+      },
+      "restore": {
+        "dialogTitle": "Visszaállítás",
+        "dialogDescription": "A {time}-kor készült biztonsági mentésből. Célhely: {destination}.",
+        "chooseLabel": "Mit szeretnél visszaállítani?",
+        "mode": {
+          "files": {
+            "title": "Fájlok és mappák",
+            "description": "Fájlok visszamásolása egy új mappába a tárhelyeden. Az Appboxon semmi sem íródik felül, és egyetlen alkalmazás sem áll le."
+          },
+          "app": {
+            "title": "Egy alkalmazás",
+            "description": "Egy alkalmazás visszaállítása a korábbi állapotába. Az alkalmazás leáll, amíg az adatai lecserélődnek. Ez virtuális gépeknél is működik."
+          },
+          "full": {
+            "title": "Teljes Appbox",
+            "description": "A saját mappád és a biztonsági mentésben lévő alkalmazások visszaállítása a korábbi állapotukba. A visszaállítás idejére minden alkalmazás leáll, és csak akkor indul újra, ha előtte futott. A biztonsági mentés óta eltávolított alkalmazások nem települnek újra."
+          }
+        },
+        "blocked": "Ezen az Appboxon éppen biztonsági mentés vagy visszaállítás fut. Akkor indíthatsz visszaállítást, ha ez befejeződött.",
+        "cancel": "Mégse",
+        "next": "Következő",
+        "back": "Vissza",
+        "close": "Bezárás",
+        "startFailed": "A visszaállítást nem sikerült elindítani. Próbáld újra egy kicsit később.",
+        "starting": "Visszaállítás indítása…",
+        "filesWhere": "A visszaállított fájlok ebbe a mappába kerülnek: <path>{folder}</path>. Ha ez a mappa már létezik, a neve kiegészül egy számmal. Ezen belül a fájlok ugyanazokba a mappákba kerülnek, amelyekben a saját mappádban voltak, például: <path>{folder}storage/Movies</path>.",
+        "restoreFiles": "{count, plural, =0 {Visszaállítás} one {# elem visszaállítása} other {# elem visszaállítása}}",
+        "appLabel": "Válaszd ki a visszaállítandó alkalmazást",
+        "noApps": "A biztonsági mentésben lévő alkalmazások közül most egy sincs telepítve. Ha egy alkalmazás fájljait szeretnéd visszakapni, állítsd vissza őket a „Fájlok és mappák” lehetőséggel.",
+        "goneHint": "Már nincs telepítve: {apps}. Ha a fájljaikat szeretnéd visszakapni, használd a „Fájlok és mappák” lehetőséget.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Visszaállítandó",
+          "restoredHint": "A saját mappád és ezek az alkalmazások, a biztonsági mentésben rögzített állapotukban:",
+          "restoredEmpty": "A biztonsági mentésben lévő alkalmazások közül most egy sincs telepítve. Csak a saját mappád áll vissza.",
+          "addedTitle": "A biztonsági mentés óta telepítve",
+          "addedHint": "Az adataik érintetlenek maradnak. A visszaállítás idejére leállnak, és csak akkor indulnak újra, ha előtte futottak.",
+          "addedEmpty": "Nincs ilyen.",
+          "goneTitle": "A tárhelyre másolt fájlok",
+          "goneHint": "A biztonsági mentés óta eltávolítva. Ezek az alkalmazások nem települnek újra, a fájljaik ide másolódnak: {folder}.",
+          "goneEmpty": "Nincs ilyen."
+        },
+        "confirm": {
+          "title": "Ellenőrizd a visszaállítás előtt",
+          "appStops": "{app} leáll, amíg az adatai lecserélődnek.",
+          "fullStops": "A visszaállítás idejére az Appboxon lévő összes alkalmazás leáll. Ezeknek az alkalmazásoknak az adatai cserélődnek le: {apps}.",
+          "noApps": "nincs ilyen",
+          "appReplaced": "Az adatai helyére a {time}-kor készült másolat kerül. Az azóta végzett módosítások elvesznek.",
+          "fullReplaced": "A saját mappád, a tárhellyel együtt, valamint a visszaállítandó alkalmazások adatai lecserélődnek a {time}-kor készült másolatokra. Az azóta hozzáadott vagy módosított fájlok elvesznek.",
+          "notKept": "A lecserélt adatok nem maradnak meg. Ezt a visszaállítást nem tudod visszavonni.",
+          "restart": "A visszaállítás előtt futó alkalmazások újraindulnak, amikor a visszaállítás befejeződik.",
+          "typeName": "A megerősítéshez írd be az Appbox nevét: <strong>{name}</strong>",
+          "restoreApp": "{app} visszaállítása",
+          "restoreFull": "Teljes Appbox visszaállítása",
+          "appRestart": "Ha az alkalmazás futott a visszaállítás előtt, újraindul, amikor a visszaállítás befejeződik.",
+          "fullAddedStop": "Ezeknek az alkalmazásoknak az adatai megmaradnak, de ezek is leállnak, és csak akkor indulnak újra, ha előtte futottak: {apps}."
+        },
+        "title": {
+          "files": "Fájlok visszaállítása",
+          "app": "Alkalmazás visszaállítása",
+          "full": "Teljes Appbox visszaállítása"
+        },
+        "from": "a {time}-kor készült biztonsági mentésből",
+        "state": {
+          "staging": "Letöltés",
+          "ready": "Készen áll",
+          "restoring": "Visszaállítás folyamatban",
+          "checking": "Ellenőrzés",
+          "complete": "Befejezve",
+          "failed": "Sikertelen",
+          "unknown": "Felülvizsgálatra vár"
+        },
+        "step": {
+          "files": {
+            "staging": "A fájlok letöltése a biztonsági mentésből",
+            "complete": "A fájlok másolása a tárhelyedre"
+          },
+          "app": {
+            "staging": "Az adatok letöltése a biztonsági mentésből",
+            "ready": "A visszaállítás előkészítése",
+            "restoring": "Az alkalmazás leállítása és az adatai cseréje",
+            "checking": "Az alkalmazás elindítása, ha futott, és ellenőrzése",
+            "complete": "Kész"
+          },
+          "full": {
+            "staging": "Az adatok letöltése a biztonsági mentésből",
+            "ready": "A visszaállítás előkészítése",
+            "restoring": "Az alkalmazások leállítása és az adataik cseréje",
+            "checking": "A korábban futó alkalmazások elindítása és ellenőrzése",
+            "complete": "Kész"
+          }
+        },
+        "activeHint": "Bezárhatod ezt az oldalt. A visszaállítás folytatódik, és a „Biztonsági mentések” fülön követheted.",
+        "done": {
+          "files": "A fájljaidat visszaállítottuk.",
+          "app": "Az alkalmazást visszaállítottuk. A lecserélt adatokat töröltük.",
+          "full": "Az Appboxodat visszaállítottuk. A lecserélt adatokat töröltük."
+        },
+        "restoredTo": "Itt találod őket: <path>{folder}</path>.",
+        "rolledBack": "Az alkalmazásaid és az adataid ugyanolyan állapotban vannak, mint a visszaállítás előtt.",
+        "unknown": "Futás közben szem elől tévesztettük ezt a visszaállítást, ezért nem tudjuk megmondani, hogy befejeződött-e. Értesítettük a csapatunkat, és ellenőrizni fogják az Appboxodat. Az új biztonsági mentések és visszaállítások addig várakoznak.",
+        "errors": {
+          "insufficient_space": "Nincs elég szabad hely ezen az Appboxon a biztonsági mentés letöltéséhez. Szabadíts fel némi helyet, majd próbáld újra.",
+          "dispatch_failed": "A visszaállítást nem sikerült elindítani. Az Appboxodon semmi sem változott. Próbáld újra.",
+          "restore_health_check_failed": "A visszaállított alkalmazások nem indultak el megfelelően, ezért a visszaállítást visszavontuk.",
+          "other": "Hiba történt (hibakód: {code})."
+        },
+        "tooMany": "Egyszerre legfeljebb {max} elemet állíthatsz vissza. Jelölj ki egy mappát, amely tartalmazza őket, vagy állítsd vissza őket több részletben.",
+        "appsUnreadable": "A biztonsági mentésben lévő alkalmazások listáját nem sikerült beolvasni, ezért csak fájlok és mappák állíthatók vissza belőle.",
+        "downloading": "{total} letöltése a biztonsági mentésből.",
+        "downloaded": "Letöltve: {done} / {total}.",
+        "loadingApps": "A biztonsági mentésben lévő alkalmazások beolvasása…",
+        "restoredToFull": "A biztonsági mentés óta eltávolított alkalmazások fájljai itt vannak: <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Kimaradt, mert egy másik biztonsági mentés vagy visszaállítás futott.",
+        "dispatch_uncertain": "Nem tudtuk megerősíteni, hogy a biztonsági mentés elindult. A csapatunk ellenőrzi, mielőtt újra futna.",
+        "destination_full": "A célhelyként választott Appboxon kevés volt a lemezterület, ezért az alkalmazásai leálltak, és nem tudta fogadni ezt a biztonsági mentést. Szabadíts fel rajta némi helyet, majd futtasd újra a biztonsági mentést. Akkor állíthatsz vissza róla, amikor az alkalmazásai futnak.",
+        "destination_space_limit": "Leállítottuk ezt a biztonsági mentést, mert a célhelyként választott Appboxon fogyóban volt a lemezterület. A korábbi biztonsági mentéseid ott biztonságban vannak. Szabadíts fel a célhelyen elég helyet az új adatoknak, plusz 8 GiB helyet, majd futtasd újra a biztonsági mentést.",
+        "other": "Hibakód: {code}."
+      }
     }
   },
   "account": {

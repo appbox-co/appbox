@@ -1596,6 +1596,246 @@
       "unassigned": "Dodelitev {address} je odstranjena.",
       "appliedLater": "Strežnik bo spremembo uveljavil v petih minutah.",
       "actionFailed": "Ni uspelo. Poskusite znova čez trenutek."
+    },
+    "backups": {
+      "title": "Varnostne kopije",
+      "description": "Varnostno kopirajte ta Appbox po urniku na drug svoj Appbox in obnovite datoteke, aplikacijo ali celoten Appbox iz katere koli obnovitvene točke.",
+      "add": "Dodaj cilj",
+      "loading": "Nalaganje varnostnih kopij…",
+      "loadFailed": "Varnostnih kopij ni bilo mogoče naložiti. Poskusite znova čez trenutek.",
+      "anotherAppbox": "drug Appbox",
+      "paused": "Začasno ustavljeno",
+      "expired": "Odstranjeno po pravilih hrambe",
+      "showMore": "Prikaži še {count}",
+      "destinations": "Cilji",
+      "emptyTitle": "Varnostnih kopij še ni",
+      "emptyBody": "Dodajte cilj, da izberete, na katerem od vaših Appboxov se hranijo varnostne kopije in kako pogosto se izdelujejo.",
+      "emptyNoAppbox": "Varnostne kopije se shranjujejo na drug Appbox v vašem računu. Preden lahko dodate cilj, potrebujete drugi Appbox, ki je povezan in mu ne zmanjkuje prostora.",
+      "points": "Obnovitvene točke",
+      "pointsHint": "Vsaka dokončana varnostna kopija je obnovitvena točka, iz katere lahko obnovite podatke.",
+      "pointsEmpty": "Obnovitvene točke se prikažejo tukaj, ko se varnostna kopija dokonča.",
+      "restoreButton": "Obnovi",
+      "history": "Zgodovina",
+      "historyEmpty": "Varnostne kopije se prikažejo tukaj, ko se začnejo izdelovati.",
+      "removeTitle": "Želite odstraniti ta urnik?",
+      "removeBody": "Urnik »{name}« ne bo več izdeloval varnostnih kopij. Obnovitvene točke, ki jih je že ustvaril, ostanejo na voljo za obnovitev, dokler jih ne odstranijo pravila hrambe.",
+      "schedule": {
+        "hourly": "Vsako uro, {minute} min čez polno uro",
+        "daily": "Vsak dan ob {time}",
+        "weekly": "Vsak teden: {day}, {time}"
+      },
+      "plan": {
+        "to": "Cilj: <appbox>{name}</appbox>",
+        "keeps": "hrani dnevne: {daily}, tedenske: {weekly}, mesečne: {monthly}",
+        "last": "Zadnja varnostna kopija: {time}",
+        "run": "Varnostno kopiraj zdaj",
+        "pause": "Začasno ustavi",
+        "resume": "Nadaljuj",
+        "edit": "Uredi",
+        "remove": "Odstrani"
+      },
+      "runState": {
+        "queued": "V čakalni vrsti",
+        "capturing": "Branje datotek",
+        "uploading": "Pošiljanje",
+        "verifying": "Preverjanje",
+        "complete": "Dokončano",
+        "failed": "Ni uspelo",
+        "skipped": "Preskočeno",
+        "unknown": "Čaka na pregled"
+      },
+      "col": {
+        "started": "Začetek",
+        "destination": "Cilj",
+        "status": "Stanje",
+        "finished": "Konec"
+      },
+      "toast": {
+        "added": "Cilj je dodan",
+        "preparing": "Ciljni Appbox se pripravlja. Varnostno kopiranje se začne, ko bo pripravljen.",
+        "saved": "Nastavitve varnostnega kopiranja so shranjene",
+        "started": "Varnostno kopiranje se je začelo. Prikazano je v razdelku Zgodovina.",
+        "skipped": "Drugo varnostno kopiranje ali obnovitev že poteka, zato je bila ta varnostna kopija preskočena.",
+        "paused": "Varnostno kopiranje je začasno ustavljeno",
+        "resumed": "Varnostno kopiranje se nadaljuje",
+        "removed": "Urnik je odstranjen. Njegove obnovitvene točke se ohranijo.",
+        "failed": "Ni uspelo. Poskusite znova čez trenutek."
+      },
+      "storage": {
+        "label": "Shramba",
+        "totalUsed": "Skupaj zasedeno",
+        "appsAndFiles": "Aplikacije in datoteke",
+        "backups": "Varnostne kopije",
+        "appsAndFilesValue": "Aplikacije in datoteke {size}",
+        "backupsValue": "Varnostne kopije {size}",
+        "temporaryValue": "Od tega {size} začasno, za varnostno kopijo v izdelavi",
+        "totalValue": "Zasedeno {used} od {total}",
+        "breakdownValue": "Aplikacije in datoteke {files}, varnostne kopije {backups}. Zasedeno {used} od {total}."
+      },
+      "form": {
+        "addTitle": "Dodaj cilj za varnostne kopije",
+        "editTitle": "Nastavitve varnostnega kopiranja",
+        "description": "Če urnik začasno ustavite ali odstranite, se že izdelane varnostne kopije ne izbrišejo.",
+        "name": "Ime",
+        "namePlaceholder": "Vsako noč na moj drugi Appbox",
+        "destination": "Appbox, na katerega se shranjujejo varnostne kopije",
+        "destinationPlaceholder": "Izberite Appbox",
+        "destinationHint": "Varnostne kopije zasedejo prostor v shrambi ciljnega Appboxa. Ne zasedejo mesta za aplikacije.",
+        "schedule": "Urnik",
+        "frequency": "Kako pogosto",
+        "hourly": "Vsako uro",
+        "daily": "Vsak dan",
+        "weekly": "Vsak teden",
+        "day": "Dan",
+        "time": "Ura",
+        "minute": "Minute čez polno uro",
+        "timezone": "Časovni pas",
+        "scheduleHint": "Aplikacije med varnostnim kopiranjem tečejo naprej. Datoteke se berejo ena za drugo, zato se lahko datoteka, spremenjena med varnostnim kopiranjem, shrani v stanju iz nekoliko drugačnega trenutka kot druge. Če se izbrana ura pri prehodu na poletni čas preskoči, se varnostna kopija za ta dan preskoči.",
+        "keep": "Koliko obnovitvenih točk hraniti",
+        "keep_daily": "Dnevne",
+        "keep_weekly": "Tedenske",
+        "keep_monthly": "Mesečne",
+        "keepHint": "Starejše obnovitvene točke se izbrišejo, ko presežejo te omejitve.",
+        "keepHintHourly": "Hranijo se tudi vse obnovitvene točke iz zadnjih 24 ur. Starejše se izbrišejo, ko presežejo te omejitve.",
+        "cancel": "Prekliči",
+        "save": "Shrani",
+        "add": "Dodaj cilj"
+      },
+      "picker": {
+        "location": "Mapa v obnovitveni točki",
+        "top": "Vse mape",
+        "home": "Domača mapa",
+        "appFolder": "{app} ({domain})",
+        "select": "Izberi {name}",
+        "unselect": "Odstrani {name} iz izbora",
+        "reading": "Branje te mape iz varnostne kopije. To lahko traja nekaj sekund.",
+        "loadFailed": "Te mape ni bilo mogoče prebrati iz varnostne kopije.",
+        "empty": "Ta mapa je prazna.",
+        "truncated": "Prikazanih je samo prvih 2.000 elementov v tej mapi. Če želite obnoviti element, ki ni prikazan, izberite celotno mapo.",
+        "selectedCount": "{count, plural, =0 {Nič ni izbrano} one {Izbran # element} two {Izbrana # elementa} few {Izbrani # elementi} other {Izbranih # elementov}}",
+        "clear": "Počisti izbor"
+      },
+      "restore": {
+        "dialogTitle": "Obnovitev",
+        "dialogDescription": "Iz varnostne kopije, ustvarjene {time}, shranjene na Appboxu {destination}.",
+        "chooseLabel": "Kaj želite obnoviti",
+        "mode": {
+          "files": {
+            "title": "Datoteke in mape",
+            "description": "Kopirajte datoteke nazaj v novo mapo v svoji shrambi. Na Appboxu se nič ne prepiše in nobena aplikacija se ne ustavi."
+          },
+          "app": {
+            "title": "Eno aplikacijo",
+            "description": "Povrnite eno aplikacijo v stanje iz varnostne kopije. Aplikacija se za čas zamenjave podatkov ustavi. To deluje tudi za navidezne računalnike."
+          },
+          "full": {
+            "title": "Celoten Appbox",
+            "description": "Povrnite svojo domačo mapo in aplikacije iz varnostne kopije v stanje, v kakršnem so bile. Med obnovitvijo se ustavijo vse aplikacije, znova pa se zaženejo samo tiste, ki so tekle. Aplikacije, odstranjene po izdelavi varnostne kopije, se ne namestijo znova."
+          }
+        },
+        "blocked": "Na tem Appboxu poteka varnostno kopiranje ali obnovitev. Ko se konča, lahko začnete obnovitev.",
+        "cancel": "Prekliči",
+        "next": "Naprej",
+        "back": "Nazaj",
+        "close": "Zapri",
+        "startFailed": "Obnovitve ni bilo mogoče začeti. Poskusite znova čez trenutek.",
+        "starting": "Začenjanje obnovitve…",
+        "filesWhere": "Obnovljene datoteke se shranijo v <path>{folder}</path>, v iste mape, v katerih so bile v domači mapi, na primer <path>{folder}storage/Movies</path>. Če mapa <path>{folder}</path> že obstaja, se njenemu imenu doda številka.",
+        "restoreFiles": "{count, plural, =0 {Obnovi} one {Obnovi # element} two {Obnovi # elementa} few {Obnovi # elemente} other {Obnovi # elementov}}",
+        "appLabel": "Izberite aplikacijo, ki jo želite obnoviti",
+        "noApps": "Nobena od aplikacij v tej varnostni kopiji zdaj ni nameščena. Če želite dobiti nazaj datoteke aplikacije, jih obnovite z možnostjo »Datoteke in mape«.",
+        "goneHint": "Niso več nameščene: {apps}. Če želite dobiti nazaj njihove datoteke, uporabite možnost »Datoteke in mape«.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Kaj bo obnovljeno",
+          "restoredHint": "Vaša domača mapa in te aplikacije, takšne, kot so bile v varnostni kopiji:",
+          "restoredEmpty": "Nobena aplikacija iz te varnostne kopije zdaj ni nameščena. Obnovi se samo vaša domača mapa.",
+          "addedTitle": "Nameščene po izdelavi te varnostne kopije",
+          "addedHint": "Njihovi podatki ostanejo nedotaknjeni. Med obnovitvijo se ustavijo in se znova zaženejo samo, če so tekle.",
+          "addedEmpty": "Nobena.",
+          "goneTitle": "Datoteke, kopirane v shrambo",
+          "goneHint": "Odstranjene po izdelavi te varnostne kopije. Ne namestijo se znova, njihove datoteke pa se kopirajo v {folder}.",
+          "goneEmpty": "Nobena."
+        },
+        "confirm": {
+          "title": "Preverite pred obnovitvijo",
+          "appStops": "Aplikacija {app} se za čas zamenjave podatkov ustavi.",
+          "fullStops": "Med obnovitvijo se ustavijo vse aplikacije na tem Appboxu. Aplikacije, katerih podatki se zamenjajo: {apps}.",
+          "noApps": "nobena",
+          "appReplaced": "Podatki aplikacije se zamenjajo s kopijo z dne {time}. Spremembe, narejene od takrat, bodo izgubljene.",
+          "fullReplaced": "Vaša domača mapa, vključno z mapo shrambe v njej, in podatki aplikacij, ki se obnavljajo, se zamenjajo s kopijami z dne {time}. Datoteke, dodane ali spremenjene od takrat, bodo izgubljene.",
+          "notKept": "Zamenjani podatki se ne ohranijo. Te obnovitve ni mogoče razveljaviti.",
+          "restart": "Aplikacije, ki so pred obnovitvijo tekle, se po njenem koncu znova zaženejo.",
+          "typeName": "Za potrditev vnesite ime Appboxa: <strong>{name}</strong>",
+          "restoreApp": "Obnovi {app}",
+          "restoreFull": "Obnovi celoten Appbox",
+          "appRestart": "Če je aplikacija pred obnovitvijo tekla, se po koncu obnovitve znova zažene.",
+          "fullAddedStop": "Te aplikacije obdržijo svoje podatke, vendar se tudi ustavijo in se znova zaženejo samo, če so tekle: {apps}."
+        },
+        "title": {
+          "files": "Obnovitev datotek",
+          "app": "Obnovitev aplikacije",
+          "full": "Obnovitev celotnega Appboxa"
+        },
+        "from": "iz varnostne kopije z dne {time}",
+        "state": {
+          "staging": "Prenašanje",
+          "ready": "Pripravljeno",
+          "restoring": "Obnavljanje",
+          "checking": "Preverjanje",
+          "complete": "Dokončano",
+          "failed": "Ni uspelo",
+          "unknown": "Čaka na pregled"
+        },
+        "step": {
+          "files": {
+            "staging": "Prenos datotek iz varnostne kopije",
+            "complete": "Kopiranje datotek v vašo shrambo"
+          },
+          "app": {
+            "staging": "Prenos podatkov iz varnostne kopije",
+            "ready": "Priprava obnovitve",
+            "restoring": "Ustavitev aplikacije in zamenjava njenih podatkov",
+            "checking": "Zagon aplikacije, če je tekla, in njeno preverjanje",
+            "complete": "Končano"
+          },
+          "full": {
+            "staging": "Prenos podatkov iz varnostne kopije",
+            "ready": "Priprava obnovitve",
+            "restoring": "Ustavitev aplikacij in zamenjava njihovih podatkov",
+            "checking": "Zagon aplikacij, ki so tekle, in njihovo preverjanje",
+            "complete": "Končano"
+          }
+        },
+        "activeHint": "To stran lahko zaprete. Obnovitev teče naprej, njen potek pa lahko preverite na zavihku »Varnostne kopije«.",
+        "done": {
+          "files": "Vaše datoteke so obnovljene.",
+          "app": "Aplikacija je obnovljena. Podatki, ki jih je obnovitev zamenjala, so izbrisani.",
+          "full": "Vaš Appbox je obnovljen. Podatki, ki jih je obnovitev zamenjala, so izbrisani."
+        },
+        "restoredTo": "Najdete jih v <path>{folder}</path>.",
+        "rolledBack": "Vaše aplikacije in podatki so takšni, kot so bili pred obnovitvijo.",
+        "unknown": "Med potekom te obnovitve smo izgubili sled za njo, zato ne moremo ugotoviti, ali se je končala. Obvestili smo svojo ekipo, ki bo preverila vaš Appbox. Do takrat so nove varnostne kopije in obnovitve zadržane.",
+        "errors": {
+          "insufficient_space": "Na tem Appboxu ni dovolj prostega prostora za prenos varnostne kopije. Sprostite nekaj prostora in poskusite znova.",
+          "dispatch_failed": "Obnovitve ni bilo mogoče začeti. Na vašem Appboxu se ni nič spremenilo. Poskusite znova.",
+          "restore_health_check_failed": "Obnovljene aplikacije se niso pravilno zagnale, zato je bila obnovitev razveljavljena.",
+          "other": "Nekaj je šlo narobe (koda napake {code})."
+        },
+        "tooMany": "Naenkrat lahko obnovite največ {max} elementov. Izberite mapo, ki jih vsebuje, ali pa jih obnovite po delih.",
+        "appsUnreadable": "Seznama aplikacij v tej varnostni kopiji ni bilo mogoče prebrati, zato lahko iz nje obnovite samo datoteke in mape.",
+        "downloading": "Prenašanje {total} iz varnostne kopije.",
+        "downloaded": "Preneseno {done} od {total}.",
+        "loadingApps": "Branje aplikacij v tej varnostni kopiji…",
+        "restoredToFull": "Datoteke aplikacij, odstranjenih po izdelavi varnostne kopije, so v <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Preskočeno, ker je potekalo drugo varnostno kopiranje ali obnovitev.",
+        "dispatch_uncertain": "Nismo mogli potrditi, da se je varnostno kopiranje začelo. Naša ekipa ga bo preverila, preden se znova zažene.",
+        "destination_full": "Ciljnemu Appboxu je zmanjkovalo prostora na disku, zato so bile njegove aplikacije ustavljene in te varnostne kopije ni mogel sprejeti. Sprostite nekaj prostora na njem in nato znova zaženite varnostno kopiranje. Podatke z njega lahko obnovite, ko njegove aplikacije tečejo.",
+        "destination_space_limit": "To varnostno kopiranje smo ustavili, ker je ciljnemu Appboxu zmanjkovalo prostora na disku. Vaše prejšnje varnostne kopije na njem so varne. Na ciljnem Appboxu sprostite dovolj prostora za nove podatke in še 8 GiB, nato znova zaženite varnostno kopiranje.",
+        "other": "Koda napake {code}."
+      }
     }
   },
   "account": {

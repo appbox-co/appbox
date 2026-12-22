@@ -1596,6 +1596,246 @@
       "unassigned": "Penetapan {address} telah dilepas.",
       "appliedLater": "Server akan menerapkan perubahan dalam lima menit.",
       "actionFailed": "Tidak berhasil. Coba lagi sebentar lagi."
+    },
+    "backups": {
+      "title": "Cadangan",
+      "description": "Cadangkan Appbox ini ke Appbox Anda yang lain sesuai jadwal, dan pulihkan file, satu aplikasi, atau seluruh Appbox dari titik pemulihan mana pun.",
+      "add": "Tambahkan tujuan",
+      "loading": "Memuat cadangan…",
+      "loadFailed": "Cadangan tidak dapat dimuat. Coba lagi sebentar lagi.",
+      "anotherAppbox": "Appbox lain",
+      "paused": "Dijeda",
+      "expired": "Dihapus sesuai aturan retensi",
+      "showMore": "Tampilkan {count} lagi",
+      "destinations": "Tujuan",
+      "emptyTitle": "Belum ada cadangan",
+      "emptyBody": "Tambahkan tujuan untuk memilih di Appbox Anda yang mana cadangan disimpan dan seberapa sering pencadangan berjalan.",
+      "emptyNoAppbox": "Cadangan disimpan di Appbox lain di akun Anda. Anda memerlukan Appbox kedua yang online dan penyimpanannya tidak hampir penuh sebelum dapat menambahkan tujuan.",
+      "points": "Titik pemulihan",
+      "pointsHint": "Setiap pencadangan yang selesai adalah titik pemulihan yang dapat Anda gunakan untuk pemulihan.",
+      "pointsEmpty": "Titik pemulihan muncul di sini setelah pencadangan selesai.",
+      "restoreButton": "Pulihkan",
+      "history": "Riwayat",
+      "historyEmpty": "Pencadangan muncul di sini saat dimulai.",
+      "removeTitle": "Hapus jadwal ini?",
+      "removeBody": "Pencadangan untuk {name} tidak akan berjalan lagi. Titik pemulihan yang sudah dibuatnya tetap tersedia untuk dipulihkan sampai dihapus sesuai aturan retensi.",
+      "schedule": {
+        "hourly": "Setiap jam pada menit ke-{minute}",
+        "daily": "Setiap hari pukul {time}",
+        "weekly": "Setiap {day} pukul {time}"
+      },
+      "plan": {
+        "to": "Ke <appbox>{name}</appbox>",
+        "keeps": "menyimpan {daily} harian, {weekly} mingguan, {monthly} bulanan",
+        "last": "Pencadangan terakhir {time}",
+        "run": "Cadangkan sekarang",
+        "pause": "Jeda",
+        "resume": "Lanjutkan",
+        "edit": "Edit",
+        "remove": "Hapus"
+      },
+      "runState": {
+        "queued": "Dalam antrean",
+        "capturing": "Membaca file",
+        "uploading": "Mengunggah",
+        "verifying": "Memverifikasi",
+        "complete": "Selesai",
+        "failed": "Gagal",
+        "skipped": "Dilewati",
+        "unknown": "Perlu ditinjau"
+      },
+      "col": {
+        "started": "Mulai",
+        "destination": "Tujuan",
+        "status": "Status",
+        "finished": "Selesai"
+      },
+      "toast": {
+        "added": "Tujuan ditambahkan",
+        "preparing": "Appbox tujuan sedang disiapkan. Pencadangan dimulai setelah Appbox itu siap.",
+        "saved": "Pengaturan pencadangan disimpan",
+        "started": "Pencadangan dimulai dan muncul di “Riwayat”.",
+        "skipped": "Pencadangan atau pemulihan sudah berjalan, jadi pencadangan yang baru Anda minta dilewati.",
+        "paused": "Pencadangan dijeda",
+        "resumed": "Pencadangan dilanjutkan",
+        "removed": "Jadwal dihapus. Titik pemulihannya tetap disimpan.",
+        "failed": "Tidak berhasil. Coba lagi sebentar lagi."
+      },
+      "storage": {
+        "label": "Penyimpanan",
+        "totalUsed": "Total terpakai",
+        "appsAndFiles": "Aplikasi dan file",
+        "backups": "Cadangan",
+        "appsAndFilesValue": "Aplikasi dan file {size}",
+        "backupsValue": "Cadangan {size}",
+        "temporaryValue": "{size} di antaranya bersifat sementara, untuk pencadangan yang sedang berjalan",
+        "totalValue": "{used} dari {total} terpakai",
+        "breakdownValue": "Aplikasi dan file {files}, cadangan {backups}. {used} dari {total} terpakai."
+      },
+      "form": {
+        "addTitle": "Tambahkan tujuan pencadangan",
+        "editTitle": "Pengaturan pencadangan",
+        "description": "Menjeda atau menghapus jadwal tidak menghapus cadangan yang sudah dibuat.",
+        "name": "Nama",
+        "namePlaceholder": "Setiap malam ke Appbox kedua saya",
+        "destination": "Appbox tujuan pencadangan",
+        "destinationPlaceholder": "Pilih Appbox",
+        "destinationHint": "Cadangan memakai penyimpanan di Appbox itu. Cadangan tidak memakai app slot.",
+        "schedule": "Jadwal",
+        "frequency": "Seberapa sering",
+        "hourly": "Setiap jam",
+        "daily": "Setiap hari",
+        "weekly": "Setiap minggu",
+        "day": "Hari",
+        "time": "Waktu",
+        "minute": "Menit dalam setiap jam",
+        "timezone": "Zona waktu",
+        "scheduleHint": "Aplikasi tetap berjalan selama pencadangan. File dibaca satu per satu, jadi file yang berubah selama pencadangan mungkin tersimpan dalam versi dari waktu yang sedikit berbeda dengan file lainnya. Jika pergantian waktu musim panas membuat waktu yang dipilih terlewat, pencadangan hari itu dilewati.",
+        "keep": "Titik pemulihan yang disimpan",
+        "keep_daily": "Harian",
+        "keep_weekly": "Mingguan",
+        "keep_monthly": "Bulanan",
+        "keepHint": "Titik pemulihan lama dihapus setelah melebihi jumlah ini.",
+        "keepHintHourly": "Setiap titik pemulihan dari 24 jam terakhir juga disimpan. Yang lebih lama dihapus setelah melebihi jumlah ini.",
+        "cancel": "Batal",
+        "save": "Simpan",
+        "add": "Tambahkan tujuan"
+      },
+      "picker": {
+        "location": "Folder di titik pemulihan",
+        "top": "Semua folder",
+        "home": "Home",
+        "appFolder": "{app} ({domain})",
+        "select": "Pilih {name}",
+        "unselect": "Keluarkan {name} dari pilihan",
+        "reading": "Membaca folder ini dari cadangan. Ini mungkin memerlukan beberapa detik.",
+        "loadFailed": "Folder ini tidak dapat dibaca dari cadangan.",
+        "empty": "Folder ini kosong.",
+        "truncated": "Hanya 2.000 item pertama di folder ini yang ditampilkan. Untuk memulihkan item yang tidak ditampilkan, pilih seluruh folder.",
+        "selectedCount": "{count, plural, =0 {Tidak ada yang dipilih} other {# item dipilih}}",
+        "clear": "Kosongkan pilihan"
+      },
+      "restore": {
+        "dialogTitle": "Pulihkan",
+        "dialogDescription": "Dari cadangan yang dibuat pada {time} dan disimpan di {destination}.",
+        "chooseLabel": "Yang akan dipulihkan",
+        "mode": {
+          "files": {
+            "title": "File dan folder",
+            "description": "Salin file kembali ke folder baru di penyimpanan Anda. Tidak ada yang ditimpa di Appbox dan tidak ada aplikasi yang berhenti."
+          },
+          "app": {
+            "title": "Satu aplikasi",
+            "description": "Kembalikan satu aplikasi ke keadaan saat dicadangkan. Aplikasi berhenti selama datanya diganti. Ini juga berlaku untuk mesin virtual."
+          },
+          "full": {
+            "title": "Seluruh Appbox",
+            "description": "Kembalikan folder Home Anda dan aplikasi dari cadangan ke keadaan saat dicadangkan. Semua aplikasi berhenti selama pemulihan dan hanya dijalankan lagi jika sebelumnya berjalan. Aplikasi yang dihapus setelah pencadangan tidak diinstal lagi."
+          }
+        },
+        "blocked": "Pencadangan atau pemulihan sedang berjalan di Appbox ini. Anda dapat memulai pemulihan setelah proses itu selesai.",
+        "cancel": "Batal",
+        "next": "Berikutnya",
+        "back": "Kembali",
+        "close": "Tutup",
+        "startFailed": "Pemulihan tidak dapat dimulai. Coba lagi sebentar lagi.",
+        "starting": "Memulai pemulihan…",
+        "filesWhere": "File yang dipulihkan masuk ke <path>{folder}</path>, di dalam folder yang sama seperti di Home, misalnya <path>{folder}storage/Movies</path>. Jika folder <path>{folder}</path> sudah ada, sebuah angka ditambahkan ke namanya.",
+        "restoreFiles": "{count, plural, =0 {Pulihkan} other {Pulihkan # item}}",
+        "appLabel": "Pilih aplikasi yang akan dipulihkan",
+        "noApps": "Tidak ada aplikasi di cadangan ini yang saat ini terinstal. Untuk mendapatkan kembali file sebuah aplikasi, pulihkan dengan “File dan folder”.",
+        "goneHint": "Tidak lagi terinstal: {apps}. Untuk mendapatkan kembali filenya, gunakan “File dan folder”.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Akan dipulihkan",
+          "restoredHint": "Folder Home Anda, dan aplikasi berikut sesuai keadaannya di cadangan:",
+          "restoredEmpty": "Tidak ada aplikasi dari cadangan ini yang saat ini terinstal. Hanya folder Home Anda yang dipulihkan.",
+          "addedTitle": "Diinstal setelah pencadangan ini",
+          "addedHint": "Datanya tidak diubah. Aplikasi ini berhenti selama pemulihan dan hanya dijalankan lagi jika sebelumnya berjalan.",
+          "addedEmpty": "Tidak ada.",
+          "goneTitle": "File yang disalin ke penyimpanan",
+          "goneHint": "Dihapus setelah pencadangan ini. Aplikasi ini tidak diinstal lagi; filenya disalin ke {folder}.",
+          "goneEmpty": "Tidak ada."
+        },
+        "confirm": {
+          "title": "Periksa sebelum memulihkan",
+          "appStops": "{app} berhenti selama datanya diganti.",
+          "fullStops": "Semua aplikasi di Appbox ini berhenti selama pemulihan. Data aplikasi berikut diganti: {apps}.",
+          "noApps": "tidak ada",
+          "appReplaced": "Datanya diganti dengan salinan dari {time}. Perubahan yang dibuat setelah itu akan hilang.",
+          "fullReplaced": "Folder Home Anda, termasuk penyimpanan, dan data aplikasi yang dipulihkan akan diganti dengan salinan dari {time}. File yang ditambahkan atau diubah setelah itu akan hilang.",
+          "notKept": "Data yang digantikan tidak disimpan. Pemulihan ini tidak dapat dibatalkan.",
+          "restart": "Aplikasi yang sedang berjalan sebelum pemulihan akan dijalankan lagi setelah pemulihan selesai.",
+          "typeName": "Ketik nama Appbox, <strong>{name}</strong>, untuk mengonfirmasi",
+          "restoreApp": "Pulihkan {app}",
+          "restoreFull": "Pulihkan seluruh Appbox",
+          "appRestart": "Jika aplikasi berjalan sebelum pemulihan, aplikasi itu dijalankan lagi setelah pemulihan selesai.",
+          "fullAddedStop": "Data aplikasi berikut tetap ada, tetapi aplikasinya juga berhenti dan hanya dijalankan lagi jika sebelumnya berjalan: {apps}."
+        },
+        "title": {
+          "files": "Pemulihan file",
+          "app": "Pemulihan aplikasi",
+          "full": "Pemulihan seluruh Appbox"
+        },
+        "from": "dari cadangan {time}",
+        "state": {
+          "staging": "Mengunduh",
+          "ready": "Siap",
+          "restoring": "Memulihkan",
+          "checking": "Memeriksa",
+          "complete": "Selesai",
+          "failed": "Gagal",
+          "unknown": "Perlu ditinjau"
+        },
+        "step": {
+          "files": {
+            "staging": "Mengunduh file dari cadangan",
+            "complete": "Menyalinnya ke penyimpanan Anda"
+          },
+          "app": {
+            "staging": "Mengunduh data dari cadangan",
+            "ready": "Menyiapkan pemulihan",
+            "restoring": "Menghentikan aplikasi dan mengganti datanya",
+            "checking": "Menjalankan aplikasi jika sebelumnya berjalan, dan memeriksanya",
+            "complete": "Selesai"
+          },
+          "full": {
+            "staging": "Mengunduh data dari cadangan",
+            "ready": "Menyiapkan pemulihan",
+            "restoring": "Menghentikan aplikasi dan mengganti datanya",
+            "checking": "Menjalankan aplikasi yang sebelumnya berjalan, dan memeriksanya",
+            "complete": "Selesai"
+          }
+        },
+        "activeHint": "Anda dapat menutup halaman ini. Pemulihan tetap berjalan, dan Anda dapat memeriksanya dari tab “Cadangan”.",
+        "done": {
+          "files": "File Anda telah dipulihkan.",
+          "app": "Aplikasi telah dipulihkan. Data yang digantikan telah dihapus.",
+          "full": "Appbox Anda telah dipulihkan. Data yang digantikan telah dihapus."
+        },
+        "restoredTo": "File berada di <path>{folder}</path>.",
+        "rolledBack": "Aplikasi dan data Anda sama seperti sebelum pemulihan.",
+        "unknown": "Kami kehilangan jejak pemulihan ini saat masih berjalan, jadi kami tidak dapat memastikan apakah pemulihan ini selesai. Kami telah memberi tahu tim kami, dan mereka akan memeriksa Appbox Anda. Sampai saat itu, tidak ada pencadangan atau pemulihan baru yang dijalankan di Appbox ini.",
+        "errors": {
+          "insufficient_space": "Ruang kosong di Appbox ini tidak cukup untuk mengunduh cadangan. Bebaskan sebagian ruang, lalu coba lagi.",
+          "dispatch_failed": "Pemulihan tidak dapat dimulai. Tidak ada yang berubah di Appbox Anda. Coba lagi.",
+          "restore_health_check_failed": "Aplikasi yang dipulihkan tidak dapat dimulai dengan benar, jadi pemulihan dibatalkan.",
+          "other": "Terjadi kesalahan (kode kesalahan {code})."
+        },
+        "tooMany": "Anda dapat memulihkan hingga {max} item sekaligus. Pilih folder yang berisi item tersebut, atau pulihkan secara bertahap.",
+        "appsUnreadable": "Daftar aplikasi di cadangan ini tidak dapat dibaca, jadi hanya file dan folder yang dapat dipulihkan darinya.",
+        "downloading": "Mengunduh {total} dari cadangan.",
+        "downloaded": "{done} dari {total} telah diunduh.",
+        "loadingApps": "Membaca aplikasi di cadangan ini…",
+        "restoredToFull": "File dari aplikasi yang dihapus setelah pencadangan berada di <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Dilewati karena pencadangan atau pemulihan lain sedang berjalan.",
+        "dispatch_uncertain": "Kami tidak dapat memastikan pencadangan sudah dimulai. Tim kami akan memeriksanya sebelum pencadangan berjalan lagi.",
+        "destination_full": "Ruang disk di Appbox tujuan hampir habis, sehingga aplikasinya dihentikan dan Appbox itu tidak dapat menerima cadangan ini. Bebaskan sebagian ruang di sana, lalu jalankan pencadangan lagi. Anda dapat memulihkan dari Appbox itu setelah aplikasinya berjalan.",
+        "destination_space_limit": "Kami menghentikan pencadangan ini karena ruang disk di Appbox tujuan hampir habis. Cadangan Anda sebelumnya di sana aman. Bebaskan ruang yang cukup di Appbox tujuan untuk data baru ditambah 8 GiB, lalu jalankan pencadangan lagi.",
+        "other": "Kode kesalahan {code}."
+      }
     }
   },
   "account": {
