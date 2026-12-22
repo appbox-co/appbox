@@ -1744,7 +1744,7 @@
     "connectedApps": {
       "title": "Forbundne apps",
       "description": "Apps, du har givet lov til at administrere din Appbox, f.eks. Claude, ChatGPT eller Cursor.",
-      "explainer": "Forbundne apps handler som dig via udvikler-API'et, begrænset til de tilladelser, du har godkendt. Udlogning af Appbox afbryder dem ikke; en ændring af din adgangskode eller dine tofaktorindstillinger gør.",
+      "explainer": "Forbundne apps handler som dig via udvikler-API'et, begrænset til de tilladelser, du har godkendt. Hvis du nulstiller en glemt adgangskode eller slår tofaktorgodkendelse til eller fra, afbrydes de. Det gør de ikke, hvis du logger ud af Appbox eller ændrer din adgangskode i kontoindstillingerne.",
       "notAvailable": "Forbundne apps er ikke tilgængelige endnu.",
       "loadFailed": "Kunne ikke indlæse forbundne apps.",
       "empty": "Ingen forbundne apps endnu.",
