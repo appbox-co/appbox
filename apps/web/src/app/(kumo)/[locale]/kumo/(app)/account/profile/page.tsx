@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import {
   use2FAStatus,
   useChangePassword,
@@ -16,10 +17,9 @@ import {
 import { AppShell } from "../../../_components/app-shell"
 import type { Loadable } from "../../../_components/shared"
 
-const TITLE = "Profile"
-
 /** Kumo prototype of the profile page, on live account data. */
 export default function KumoProfilePage() {
+  const t = useTranslations("account.profile")
   const { user, logout } = useAuth()
   const { shell } = useAccountShell()
   const profile = useProfile(user.id)
@@ -51,7 +51,7 @@ export default function KumoProfilePage() {
   return (
     <AppShell
       width="narrow"
-      title={TITLE}
+      title={t("title")}
       currentDesignHref={ROUTES.PROFILE}
       {...shell}
     >

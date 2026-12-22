@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { usePinApp } from "@/api/pinned-apps/hooks/use-pinned-apps"
@@ -13,10 +14,9 @@ import { AppShell } from "../../_components/app-shell"
 import { AppStatesPanel } from "../../_components/dev/app-states-panel"
 import { InstalledAppsView } from "../../_components/installed/installed-apps-view"
 
-const TITLE = "Installed apps"
-
 /** Kumo prototype of the installed apps list, on live account data. */
 export default function KumoInstalledAppsPage() {
+  const tk = useTranslations("kumo.installed")
   const { shell, cylosSummary, installedApps, pinnedOrder } = useAccountShell({
     watchVmControl: true
   })
@@ -53,7 +53,7 @@ export default function KumoInstalledAppsPage() {
   return (
     <AppShell
       width="wide"
-      title={TITLE}
+      title={tk("title")}
       currentDesignHref={ROUTES.INSTALLED_APPS}
       {...shell}
     >

@@ -53,27 +53,6 @@ import {
   type ButtonField
 } from "./actions-logic"
 
-/**
- * Text the current design has in English only, kept as it is there. The rest
- * of this file's text comes from the translations.
- */
-const COPY = {
-  cancel: "Cancel",
-  confirm: "Confirm",
-  run: "Run",
-  updateQuestion: (name: string, from: string, to: string) =>
-    `Update ${name} from version ${from} to ${to}?`,
-  updateFailed: "Failed to update.",
-  switchQuestion: (from: string, to: string) =>
-    `Switch from version ${from} to ${to}?`,
-  switchNothingSelected: "Select a version to switch to.",
-  switchFailed: "Failed to switch version.",
-  freezeFailed: "Failed to freeze.",
-  unfreezeFailed: "Failed to unfreeze.",
-  runQuestion: (label: string) => `Are you sure you want to run ${label}?`,
-  popupsBlocked: "Allow pop-ups for Appbox."
-} as const
-
 interface AppActionsProps {
   app: InstalledApp
   startOnlyActionable?: boolean
@@ -89,6 +68,8 @@ export function AppActions({
   startOnlyActionable = false
 }: AppActionsProps) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tk = useTranslations("kumo.installed")
+  const tAll = useTranslations()
   const { isAdmin } = useAuth()
   const { data: cylo } = useCylo(app.cylo_id)
   const [uninstallOpen, setUninstallOpen] = useState(false)
@@ -355,7 +336,7 @@ export function AppActions({
                   popup = openHandoffWindow()
                 } catch (error) {
                   toast.error(
-                    error instanceof Error ? error.message : COPY.popupsBlocked
+                    error instanceof Error ? error.message : tk("popupsBlocked")
                   )
                   return
                 }
@@ -395,24 +376,24 @@ export function AppActions({
             {updateNotes}
             {hasUpdate && defaultVersion && (
               <p>
-                {COPY.updateQuestion(
-                  app.display_name,
-                  app.version,
-                  defaultVersion
-                )}
+                {tk("updateQuestion", {
+                  name: app.display_name,
+                  from: app.version,
+                  to: defaultVersion
+                })}
               </p>
             )}
           </>
         }
         error={
           updateMutation.isError
-            ? (updateMutation.error?.message ?? COPY.updateFailed)
+            ? (updateMutation.error?.message ?? tk("updateFailed"))
             : undefined
         }
-        cancelLabel={COPY.cancel}
+        cancelLabel={t("customDomainsCancel")}
         cancelDisabled={updateMutation.isPending}
         onCancel={() => setUpdateConfirmOpen(false)}
-        confirmLabel={COPY.confirm}
+        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
         confirmLoading={updateMutation.isPending}
         confirmDisabled={
           isVmControlPending || updateMutation.isPending || !updateVersionId
@@ -437,17 +418,17 @@ export function AppActions({
       <ActionDialog
         open={freezeConfirmOpen}
         onOpenChange={setFreezeConfirmOpen}
-        title={`${t("freeze")} ${app.display_name}`}
+        title={tk("namedAction.freeze", { name: app.display_name })}
         description={t("confirmFreeze")}
         error={
           freezeMutation.isError
-            ? (freezeMutation.error?.message ?? COPY.freezeFailed)
+            ? (freezeMutation.error?.message ?? tk("freezeFailed"))
             : undefined
         }
-        cancelLabel={COPY.cancel}
+        cancelLabel={t("customDomainsCancel")}
         cancelDisabled={freezeMutation.isPending}
         onCancel={() => setFreezeConfirmOpen(false)}
-        confirmLabel={COPY.confirm}
+        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
         confirmLoading={freezeMutation.isPending}
         confirmDisabled={isVmControlPending || freezeMutation.isPending}
         onConfirm={() => {
@@ -462,17 +443,17 @@ export function AppActions({
       <ActionDialog
         open={unfreezeConfirmOpen}
         onOpenChange={setUnfreezeConfirmOpen}
-        title={`${t("unfreeze")} ${app.display_name}`}
+        title={tk("namedAction.unfreeze", { name: app.display_name })}
         description={t("confirmUnfreeze")}
         error={
           unfreezeMutation.isError
-            ? (unfreezeMutation.error?.message ?? COPY.unfreezeFailed)
+            ? (unfreezeMutation.error?.message ?? tk("unfreezeFailed"))
             : undefined
         }
-        cancelLabel={COPY.cancel}
+        cancelLabel={t("customDomainsCancel")}
         cancelDisabled={unfreezeMutation.isPending}
         onCancel={() => setUnfreezeConfirmOpen(false)}
-        confirmLabel={COPY.confirm}
+        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
         confirmLoading={unfreezeMutation.isPending}
         confirmDisabled={isVmControlPending || unfreezeMutation.isPending}
         onConfirm={() => {
@@ -488,9 +469,9 @@ export function AppActions({
         alert
         open={uninstallOpen}
         onOpenChange={setUninstallOpen}
-        title={`${t("uninstall")} ${app.display_name}`}
+        title={tk("namedAction.uninstall", { name: app.display_name })}
         description={t("confirmUninstall")}
-        cancelLabel={COPY.cancel}
+        cancelLabel={t("customDomainsCancel")}
         cancelDisabled={uninstallMutation.isPending}
         onCancel={() => setUninstallOpen(false)}
         destructive
@@ -511,26 +492,26 @@ export function AppActions({
             {updateNotes}
             <p>
               {selectedSwitchVersion
-                ? COPY.switchQuestion(
-                    app.version,
-                    selectedSwitchVersion.version
-                  )
-                : COPY.switchNothingSelected}
+                ? tk("switchQuestion", {
+                    from: app.version,
+                    to: selectedSwitchVersion.version
+                  })
+                : tk("switchNothingSelected")}
             </p>
           </>
         }
         error={
           switchVersionMutation.isError
-            ? switchVersionMutation.error?.message || COPY.switchFailed
+            ? switchVersionMutation.error?.message || tk("switchFailed")
             : undefined
         }
-        cancelLabel={COPY.cancel}
+        cancelLabel={t("customDomainsCancel")}
         cancelDisabled={switchVersionMutation.isPending}
         onCancel={() => {
           setSwitchConfirmOpen(false)
           setSelectedSwitchVersionId("")
         }}
-        confirmLabel={COPY.confirm}
+        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
         confirmLoading={switchVersionMutation.isPending}
         confirmDisabled={
           isVmControlPending ||
@@ -573,6 +554,7 @@ function CustomButtonItem({
   onConfirm: (payload?: Record<string, unknown>) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tk = useTranslations("kumo.installed")
   const [open, setOpen] = useState(false)
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({})
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
@@ -689,10 +671,12 @@ function CustomButtonItem({
         onOpenChange={setOpen}
         wide={hasForm}
         title={button.dialogTitle ?? button.label}
-        description={button.dialogText ?? COPY.runQuestion(button.label)}
-        cancelLabel={COPY.cancel}
+        description={
+          button.dialogText ?? tk("runQuestion", { label: button.label })
+        }
+        cancelLabel={t("customDomainsCancel")}
         onCancel={() => setOpen(false)}
-        confirmLabel={COPY.run}
+        confirmLabel={tk("run")}
         onConfirm={handleConfirm}
       >
         {hasForm && (

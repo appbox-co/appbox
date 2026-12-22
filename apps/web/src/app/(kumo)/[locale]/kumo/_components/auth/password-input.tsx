@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { InputGroup } from "@cloudflare/kumo"
 import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react"
 
@@ -26,8 +27,9 @@ export function PasswordInput({
   error,
   autoFocus
 }: PasswordInputProps) {
+  const t = useTranslations("kumo.auth")
   const [visible, setVisible] = useState(false)
-  const toggleLabel = visible ? "Hide password" : "Show password"
+  const toggleLabel = visible ? t("hidePassword") : t("showPassword")
 
   return (
     // `match: true` shows the message whatever the browser's own validity says.

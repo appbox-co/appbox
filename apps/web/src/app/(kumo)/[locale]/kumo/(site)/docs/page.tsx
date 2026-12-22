@@ -24,7 +24,7 @@ export default async function KumoDocsPage({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  const sections = docSections((await params).locale)
+  const sections = await docSections((await params).locale)
 
   // What search engines read: the docs and their pages, in reading order.
   const structuredData = {
@@ -57,7 +57,10 @@ export default async function KumoDocsPage({
       />
       {/* The search lives in the URL. */}
       <Suspense>
-        <SiteDocsHome sections={sections} icons={appIcons(await getApps(true))} />
+        <SiteDocsHome
+          sections={sections}
+          icons={appIcons(await getApps(true))}
+        />
       </Suspense>
     </>
   )

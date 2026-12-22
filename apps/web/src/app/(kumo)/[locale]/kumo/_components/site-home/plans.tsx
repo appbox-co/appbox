@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Badge, cn, LayerCard, LinkButton, Tabs } from "@cloudflare/kumo"
 import { CaretRightIcon } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
@@ -11,12 +12,15 @@ type Group = PlansData["data"][number]
 type Plan = Group["plans"][number]
 type Cycle = "monthly" | "quarterly" | "semiannually" | "annually"
 
-const CYCLES: { value: Cycle; label: string; every?: string }[] = [
-  { value: "monthly", label: "Monthly" },
-  { value: "quarterly", label: "Quarterly", every: "3 months" },
-  { value: "semiannually", label: "Semiannually", every: "6 months" },
-  { value: "annually", label: "Annually", every: "year" }
-]
+const CYCLES: Cycle[] = ["monthly", "quarterly", "semiannually", "annually"]
+
+/** The line under the price, by cycle. */
+const BILLED_KEYS = {
+  monthly: "billedMonthly",
+  quarterly: "billedQuarterly",
+  semiannually: "billedSemiannually",
+  annually: "billedAnnually"
+} as const
 
 /** The smallest shared plan that runs Windows VPS; dedicated plans all do. */
 const WINDOWS_TIER = 18000
@@ -67,6 +71,8 @@ function PlanCard({
   boostEnabled: boolean
   showTraffic: boolean
 }) {
+  const t = useTranslations("kumo.home")
+  const tPlans = useTranslations("plans")
   const price = plan.pricing.EUR[cycle]
   const promotion =
     plan.promotion?.active && plan.promotion.applies_to.includes(cycle)
@@ -74,7 +80,6 @@ function PlanCard({
       : undefined
   const promoPrice = promotion?.promotional_pricing.EUR[cycle]
   const promoMonths = promotion?.duration_months ?? 1
-  const every = CYCLES.find((entry) => entry.value === cycle)?.every
   const available = plan.available !== false
   const orderUrl = withAffiliate(
     available
@@ -95,9 +100,11 @@ function PlanCard({
           {plan.short_title}
         </span>
         {plan.recommended ? (
-          <Badge variant="primary">Most popular</Badge>
+          <Badge variant="primary">{t("mostPopular")}</Badge>
         ) : promotion ? (
-          <Badge variant="success">Save {promotion.discount_percentage}%</Badge>
+          <Badge variant="success">
+            {t("savePercent", { percent: promotion.discount_percentage })}
+          </Badge>
         ) : null}
       </LayerCard.Secondary>
       <LayerCard.Primary className="gap-3 px-5 py-4">
@@ -105,52 +112,63 @@ function PlanCard({
           {promoPrice ? (
             <>
               <strong className="text-[26px] leading-tight font-semibold tabular-nums">
-                {promoPrice.discounted_per_month}{" "}
-                <small className="text-base font-normal text-kumo-subtle">
-                  {promoMonths === 1
-                    ? "first month"
-                    : `for ${promoMonths} months`}
-                </small>
+                {t.rich("promoPrice", {
+                  price: promoPrice.discounted_per_month,
+                  count: promoMonths,
+                  small: (chunks) => (
+                    <small className="text-base font-normal text-kumo-subtle">
+                      {chunks}
+                    </small>
+                  )
+                })}
               </strong>
               <span className="text-sm text-kumo-subtle">
-                then {price.per_month} a month
+                {t("thenPrice", { price: price.per_month })}
               </span>
             </>
           ) : (
             <>
               <strong className="text-[26px] leading-tight font-semibold tabular-nums">
-                {price.per_month}{" "}
-                <small className="text-base font-normal text-kumo-subtle">
-                  a month
-                </small>
+                {t.rich("monthlyPrice", {
+                  price: price.per_month,
+                  small: (chunks) => (
+                    <small className="text-base font-normal text-kumo-subtle">
+                      {chunks}
+                    </small>
+                  )
+                })}
               </strong>
               <span className="text-sm text-kumo-subtle">
-                {every ? `${price.billed} every ${every}` : "Billed monthly"}
+                {t(BILLED_KEYS[cycle], { amount: price.billed })}
               </span>
             </>
           )}
         </div>
         <dl className="-my-1 divide-y divide-kumo-hairline">
-          <Spec label="Storage">
+          <Spec label={tPlans("card.storage")}>
             {spaced(plan.storage_capacity)} {plan.storage_type}
           </Spec>
-          {showTraffic && <Spec label="Traffic">{plan.traffic}</Spec>}
-          <Spec label="App slots">{plan.app_slots}</Spec>
-          <Spec label="Connection">{spaced(plan.connection_speed)}</Spec>
-          {boostEnabled && <Spec label="App Boost">Included</Spec>}
+          {showTraffic && (
+            <Spec label={tPlans("card.traffic")}>{plan.traffic}</Spec>
+          )}
+          <Spec label={t("appSlots")}>{plan.app_slots}</Spec>
+          <Spec label={t("connection")}>{spaced(plan.connection_speed)}</Spec>
+          {boostEnabled && (
+            <Spec label="App Boost">{tPlans("card.included")}</Spec>
+          )}
           <Spec label="Windows VPS">
             {supportsWindowsVps(plan, group)
-              ? "Supported"
-              : `NG-${WINDOWS_TIER} and up`}
+              ? tPlans("card.windows_vps_supported")
+              : t("planAndUp", { plan: `NG-${WINDOWS_TIER}` })}
           </Spec>
           {plan.raid && <Spec label="RAID">{plan.raid}</Spec>}
           {plan.number_of_disks ? (
-            <Spec label="Disks">{plan.number_of_disks}</Spec>
+            <Spec label={tPlans("card.disks")}>{plan.number_of_disks}</Spec>
           ) : null}
         </dl>
         {excluded.length > 0 && (
           <div className="flex flex-wrap gap-1 border-t border-kumo-hairline pt-2 text-xs text-kumo-subtle">
-            <span className="w-full">Not included</span>
+            <span className="w-full">{t("notIncluded")}</span>
             {excluded.map((category) => (
               <Badge key={category} variant="secondary">
                 {category}
@@ -165,7 +183,7 @@ function PlanCard({
             className="mt-auto w-full justify-center"
             external
           >
-            Order now
+            {t("orderNow")}
           </LinkButton>
         ) : (
           <LinkButton
@@ -174,7 +192,7 @@ function PlanCard({
             className="mt-auto w-full justify-center"
             external
           >
-            Contact us
+            {t("contactUs")}
           </LinkButton>
         )}
       </LayerCard.Primary>
@@ -194,6 +212,7 @@ function PlanGroup({
   boostEnabled: boolean
   showTraffic: boolean
 }) {
+  const tPlans = useTranslations("plans")
   const [cycle, setCycle] = useState<Cycle>("monthly")
   const [more, setMore] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -225,7 +244,10 @@ function PlanGroup({
         </div>
         <Tabs
           variant="segmented"
-          tabs={CYCLES.map(({ value, label }) => ({ value, label }))}
+          tabs={CYCLES.map((value) => ({
+            value,
+            label: tPlans(`billing_cycles.${value}`)
+          }))}
           value={cycle}
           onValueChange={(value) => setCycle(value as Cycle)}
         />

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { BookOpenIcon, ListIcon } from "@phosphor-icons/react"
 import { Link, usePathname } from "@/i18n/routing"
 
@@ -28,6 +29,7 @@ export function SideNav({
   sections,
   query = ""
 }: SideNavProps & { query?: string }) {
+  const t = useTranslations("kumo.ui")
   const pathname = usePathname()
   const q = query.trim().toLowerCase()
   const current = (href: string) => (pathname === href ? "page" : undefined)
@@ -39,7 +41,7 @@ export function SideNav({
         className="ks-docs-link ks-docs-overview"
       >
         <BookOpenIcon size={15} aria-hidden="true" />
-        Overview
+        {t("overview")}
       </Link>
       {sections.map((section) => {
         const pages = section.pages.filter(

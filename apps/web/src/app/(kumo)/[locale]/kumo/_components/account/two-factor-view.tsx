@@ -36,61 +36,6 @@ import { Panel } from "../ui/panel"
 import { RecentAuthDialog } from "./recent-auth-dialog"
 import { AccountHeader, SettingList, SettingRow } from "./setting-list"
 
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed. Several of
- * these are hard-coded English on the current page too.
- */
-const COPY = {
-  title: "Two-factor authentication",
-  status: "Status",
-  enabled: "Enabled",
-  since: (date: string) => `since ${date}`,
-  recoveryCodes: "Recovery codes",
-  recoveryCodesHint:
-    "Single-use codes for when you cannot use your authenticator app.",
-  remaining: (count: number) => `${count} remaining`,
-  exhausted:
-    "No recovery codes remaining. Regenerate codes now to avoid being locked out.",
-  low: (count: number) =>
-    `Only ${count} recovery code${count === 1 ? "" : "s"} left. Consider regenerating.`,
-  regenerateTitle: "Regenerate recovery codes",
-  regenerateBody:
-    "Replaces every recovery code with a new set. The old codes stop working.",
-  regenerate: "Regenerate codes",
-  regenerateConfirm:
-    "This will invalidate all existing recovery codes and generate new ones. Enter your current 6-digit authenticator code to confirm.",
-  regenerating: "Regenerating…",
-  regenerateFailed:
-    "Failed to regenerate recovery codes. Please check your code.",
-  disableTitle: "Turn off two-factor authentication",
-  disable: "Turn off",
-  disabling: "Turning off…",
-  disableFailed: "Failed to disable 2FA. Please check your code.",
-  required:
-    "Two-factor authentication is required for your account type and cannot be disabled.",
-  useAuthenticator: "Use authenticator app instead",
-  useRecovery: "Use a recovery code instead",
-  cancel: "Cancel",
-  authenticatorCode: "Authenticator code",
-  recoveryCode: "Recovery code",
-  setupTitle: "Set up two-factor authentication",
-  setupBody:
-    "Add an extra layer of security to your account by enabling two-factor authentication with an authenticator app.",
-  setup: "Set up",
-  setupFailed: "Failed to generate 2FA secret. Please try again.",
-  setupExpired: "Your 2FA setup expired. Please start again.",
-  invalidCode: "Invalid verification code. Please try again.",
-  progress: "Two-factor setup progress",
-  steps: ["Scan the QR code", "Enter a code", "Save recovery codes"],
-  turnedOn: "Two-factor authentication is on",
-  signedOut:
-    "You have been signed out. Sign in again with a code from your app to continue.",
-  newCodes: "New recovery codes",
-  copyAll: "Copy all",
-  copied: "Copied"
-} as const
-
 export interface TwoFactorViewProps {
   /** Whether the account has two-factor authentication on. */
   enabled: boolean
@@ -131,9 +76,10 @@ const needsCode = (error: unknown) =>
 
 /** "Working…" beside a spinner, under a code field. */
 function PendingLine({ children }: { children: ReactNode }) {
+  const t = useTranslations("kumo.account")
   return (
     <p role="status" className="flex items-center gap-2 text-kumo-subtle">
-      <Loader size="sm" />
+      <Loader size="sm" aria-label={t("loading")} />
       {children}
     </p>
   )
@@ -153,6 +99,7 @@ function RecoveryCodes({
   onDone: () => void
 }) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
   const [copied, setCopied] = useState(false)
 
   const copyAll = async () => {
@@ -165,7 +112,7 @@ function RecoveryCodes({
     <div className="grid grid-cols-1 gap-5">
       {notice}
       <div className="grid gap-1.5">
-        <h3 className="font-semibold">{COPY.recoveryCodes}</h3>
+        <h3 className="font-semibold">{tKumo("twoFactor.recoveryCodes")}</h3>
         <p className="text-kumo-subtle">
           {t("twoFactor.backupCodesDescription")}
         </p>
@@ -182,7 +129,7 @@ function RecoveryCodes({
           icon={copied ? CheckIcon : CopyIcon}
           onClick={() => void copyAll()}
         >
-          {copied ? COPY.copied : COPY.copyAll}
+          {copied ? tKumo("twoFactor.copied") : tKumo("twoFactor.copyAll")}
         </Button>
         <Button variant="primary" onClick={onDone}>
           {doneLabel}
@@ -288,40 +235,47 @@ function RegenerateCodes({
   onCodes: (codes: string[]) => void
 }) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
   const { code, showForm, pending, reset, start, enter, reauthDialog } =
     useCodeConfirmation({
       submit: onRegenerate,
       onDone: (result) => onCodes(result.recovery_codes),
-      failedMessage: COPY.regenerateFailed
+      failedMessage: tKumo("twoFactor.regenerateFailed")
     })
 
   return (
     <div className="grid grid-cols-1 justify-items-start gap-4">
       {showForm ? (
         <>
-          <p className="text-kumo-subtle">{COPY.regenerateConfirm}</p>
+          <p className="text-kumo-subtle">
+            {tKumo("twoFactor.regenerateConfirm")}
+          </p>
           <CodeInput
-            label={COPY.authenticatorCode}
+            label={tKumo("twoFactor.authenticatorCode")}
             value={code}
             onChange={(value) => enter(value, CODE_LENGTH.totp)}
             disabled={pending}
             autoFocus
           />
-          {pending && <PendingLine>{COPY.regenerating}</PendingLine>}
+          {pending && (
+            <PendingLine>{tKumo("twoFactor.regenerating")}</PendingLine>
+          )}
           <Button onClick={reset} disabled={pending}>
-            {COPY.cancel}
+            {t("apiKeys.cancel")}
           </Button>
         </>
       ) : (
         <>
-          <p className="text-kumo-subtle">{COPY.regenerateBody}</p>
+          <p className="text-kumo-subtle">
+            {tKumo("twoFactor.regenerateBody")}
+          </p>
           <Button
             icon={ArrowsClockwiseIcon}
             onClick={start}
             loading={pending}
             disabled={pending}
           >
-            {COPY.regenerate}
+            {tKumo("twoFactor.regenerate")}
           </Button>
         </>
       )}
@@ -344,6 +298,7 @@ function DisableTwoFactor({
   onDisabled
 }: Pick<TwoFactorViewProps, "onDisable" | "onDisabled">) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
   const [useRecovery, setUseRecovery] = useState(false)
   const {
     code,
@@ -360,7 +315,7 @@ function DisableTwoFactor({
       toast.success(t("twoFactor.disabled"))
       await onDisabled()
     },
-    failedMessage: COPY.disableFailed,
+    failedMessage: tKumo("twoFactor.disableFailed"),
     onReset: () => setUseRecovery(false)
   })
   const handleCode = (value: string) =>
@@ -393,7 +348,7 @@ function DisableTwoFactor({
               <CodeInput
                 key="recovery"
                 kind="recovery"
-                label={COPY.recoveryCode}
+                label={t("apiKeys.recoveryCode")}
                 value={code}
                 onChange={handleCode}
                 disabled={pending}
@@ -403,17 +358,17 @@ function DisableTwoFactor({
           ) : (
             <CodeInput
               key="totp"
-              label={COPY.authenticatorCode}
+              label={tKumo("twoFactor.authenticatorCode")}
               value={code}
               onChange={handleCode}
               disabled={pending}
               autoFocus
             />
           )}
-          {pending && <PendingLine>{COPY.disabling}</PendingLine>}
+          {pending && <PendingLine>{tKumo("twoFactor.disabling")}</PendingLine>}
           <div className="flex flex-wrap items-center gap-2">
             <Button onClick={reset} disabled={pending}>
-              {COPY.cancel}
+              {t("apiKeys.cancel")}
             </Button>
             <Button
               variant="ghost"
@@ -422,7 +377,9 @@ function DisableTwoFactor({
                 clearCode()
               }}
             >
-              {useRecovery ? COPY.useAuthenticator : COPY.useRecovery}
+              {useRecovery
+                ? t("apiKeys.useAuthenticator")
+                : t("apiKeys.useRecoveryCode")}
             </Button>
           </div>
         </>
@@ -436,7 +393,7 @@ function DisableTwoFactor({
             loading={pending}
             disabled={pending}
           >
-            {COPY.disable}
+            {tKumo("twoFactor.disable")}
           </Button>
         </>
       )}
@@ -458,17 +415,25 @@ type SetupStep = "idle" | "generating" | "verifying" | "complete"
 
 const STEP_ORDER: SetupStep[] = ["generating", "verifying", "complete"]
 
+/** Each step's name, in the order above. */
+const STEP_KEYS = [
+  "twoFactor.stepScan",
+  "twoFactor.stepEnter",
+  "twoFactor.stepSave"
+] as const
+
 function Steps({ current }: { current: SetupStep }) {
+  const t = useTranslations("kumo.account")
   const currentIndex = STEP_ORDER.indexOf(current)
 
   return (
-    <ol aria-label={COPY.progress} className="grid grid-cols-3 gap-3">
-      {COPY.steps.map((label, index) => {
+    <ol aria-label={t("twoFactor.progress")} className="grid grid-cols-3 gap-3">
+      {STEP_KEYS.map((key, index) => {
         const active = index === currentIndex
         const done = index < currentIndex
         return (
           <li
-            key={label}
+            key={key}
             aria-current={active ? "step" : undefined}
             className="grid content-start gap-2"
           >
@@ -493,8 +458,12 @@ function Steps({ current }: { current: SetupStep }) {
                   active ? "font-medium" : "text-kumo-subtle"
                 )}
               >
-                {label}
-                {done && <span className="sr-only"> (done)</span>}
+                {done
+                  ? t.rich("twoFactor.stepDone", {
+                      step: t(key),
+                      sr: (chunks) => <span className="sr-only">{chunks}</span>
+                    })
+                  : t(key)}
               </span>
             </span>
             <span
@@ -520,6 +489,7 @@ function QrStep({
   onNext: () => void
 }) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
 
   if (!secret) {
     return <PendingLine>{t("twoFactor.generating")}</PendingLine>
@@ -534,7 +504,10 @@ function QrStep({
       </div>
       <div className="grid max-w-full gap-2">
         <p className="text-kumo-subtle">{t("twoFactor.secretKey")}</p>
-        <ClipboardText text={secret.secret} />
+        <ClipboardText
+          text={secret.secret}
+          labels={{ copyAction: tKumo("copyToClipboard") }}
+        />
       </div>
       <Button variant="primary" onClick={onNext}>
         {t("twoFactor.next")}
@@ -553,13 +526,14 @@ function VerifyStep({
   onBack: () => void
 }) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
   const [code, setCode] = useState("")
 
   return (
     <div className="grid grid-cols-1 justify-items-start gap-5">
       <p className="text-kumo-subtle">{t("twoFactor.enterCode")}</p>
       <CodeInput
-        label={COPY.authenticatorCode}
+        label={tKumo("twoFactor.authenticatorCode")}
         value={code}
         onChange={(value) => {
           setCode(value)
@@ -598,6 +572,7 @@ export function TwoFactorView({
   passkeys
 }: TwoFactorViewProps) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
   const locale = useLocale()
 
   const [step, setStep] = useState<SetupStep>("idle")
@@ -631,7 +606,7 @@ export function TwoFactorView({
         return
       }
 
-      toast.error(COPY.setupFailed)
+      toast.error(tKumo("twoFactor.setupFailed"))
     } finally {
       setStarting(false)
     }
@@ -654,11 +629,11 @@ export function TwoFactorView({
       // cleared, so no code can succeed until setup starts again.
       if (error instanceof ApiError && error.status === 404) {
         setStep("idle")
-        toast.error(COPY.setupExpired)
+        toast.error(tKumo("twoFactor.setupExpired"))
         return
       }
 
-      toast.error(COPY.invalidCode)
+      toast.error(tKumo("twoFactor.invalidCode"))
     } finally {
       setVerifying(false)
     }
@@ -681,10 +656,10 @@ export function TwoFactorView({
       <div className="flex flex-col gap-6">
         <AccountHeader
           icon={<ShieldCheckIcon aria-hidden="true" size={24} />}
-          title={COPY.newCodes}
+          title={tKumo("twoFactor.newCodes")}
           description={t("twoFactor.newRecoveryCodesDescription")}
         />
-        <Panel title={COPY.newCodes}>
+        <Panel title={tKumo("twoFactor.newCodes")}>
           <RecoveryCodes
             codes={newCodes}
             doneLabel={t("twoFactor.done")}
@@ -699,7 +674,7 @@ export function TwoFactorView({
     <div className="flex flex-col gap-6">
       <AccountHeader
         icon={<ShieldCheckIcon aria-hidden="true" size={24} />}
-        title={COPY.title}
+        title={tKumo("twoFactor.title")}
         description={t("twoFactor.description")}
       />
 
@@ -710,22 +685,24 @@ export function TwoFactorView({
             <Banner
               variant="error"
               icon={<WarningCircleIcon weight="fill" />}
-              description={COPY.exhausted}
+              description={tKumo("twoFactor.exhausted")}
             />
           )}
           {status?.recovery_codes_low && !status.recovery_codes_exhausted && (
             <Banner
               variant="alert"
               icon={<WarningIcon weight="fill" />}
-              description={COPY.low(status.recovery_codes_remaining)}
+              description={tKumo("twoFactor.low", {
+                count: status.recovery_codes_remaining
+              })}
             />
           )}
 
-          <Panel title={COPY.status} flush>
+          <Panel title={t("apiKeys.status")} flush>
             <SettingList>
-              <SettingRow label={COPY.title}>
+              <SettingRow label={tKumo("twoFactor.title")}>
                 <Badge variant="success" appearance="dot">
-                  {COPY.enabled}
+                  {t("profile.twoFactorEnabled")}
                 </Badge>
                 {status?.verified_at && (
                   <time
@@ -733,30 +710,31 @@ export function TwoFactorView({
                     className="text-kumo-subtle tabular-nums"
                     suppressHydrationWarning
                   >
-                    {COPY.since(
-                      new Date(status.verified_at).toLocaleDateString(locale, {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric"
-                      })
-                    )}
+                    {tKumo("twoFactor.since", {
+                      date: new Date(status.verified_at).toLocaleDateString(
+                        locale,
+                        { month: "short", day: "numeric", year: "numeric" }
+                      )
+                    })}
                   </time>
                 )}
               </SettingRow>
               {status && (
                 <SettingRow
-                  label={COPY.recoveryCodes}
-                  hint={COPY.recoveryCodesHint}
+                  label={tKumo("twoFactor.recoveryCodes")}
+                  hint={tKumo("twoFactor.recoveryCodesHint")}
                 >
                   <span className="tabular-nums">
-                    {COPY.remaining(status.recovery_codes_remaining)}
+                    {tKumo("twoFactor.remaining", {
+                      count: status.recovery_codes_remaining
+                    })}
                   </span>
                 </SettingRow>
               )}
             </SettingList>
           </Panel>
 
-          <Panel title={COPY.regenerateTitle}>
+          <Panel title={tKumo("twoFactor.regenerateTitle")}>
             <RegenerateCodes
               onRegenerate={onRegenerate}
               onCodes={setNewCodes}
@@ -768,10 +746,10 @@ export function TwoFactorView({
           {status?.required ? (
             <Banner
               icon={<InfoIcon weight="fill" />}
-              description={COPY.required}
+              description={tKumo("twoFactor.required")}
             />
           ) : (
-            <Panel title={COPY.disableTitle}>
+            <Panel title={tKumo("twoFactor.disableTitle")}>
               <DisableTwoFactor onDisable={onDisable} onDisabled={onDisabled} />
             </Panel>
           )}
@@ -780,16 +758,18 @@ export function TwoFactorView({
 
       {/* Off: what it is, and a way to start. */}
       {!enabled && step === "idle" && (
-        <Panel title={COPY.setupTitle}>
+        <Panel title={tKumo("twoFactor.setupTitle")}>
           <div className="grid grid-cols-1 justify-items-start gap-4">
-            <p className="max-w-prose text-kumo-subtle">{COPY.setupBody}</p>
+            <p className="max-w-prose text-kumo-subtle">
+              {tKumo("twoFactor.setupBody")}
+            </p>
             <Button
               variant="primary"
               onClick={() => void startSetup()}
               loading={starting}
               disabled={starting}
             >
-              {COPY.setup}
+              {tKumo("setUp")}
             </Button>
           </div>
         </Panel>
@@ -800,7 +780,7 @@ export function TwoFactorView({
       {step !== "idle" && (
         <>
           <Steps current={step} />
-          <Panel title={COPY.steps[STEP_ORDER.indexOf(step)]}>
+          <Panel title={tKumo(STEP_KEYS[STEP_ORDER.indexOf(step)])}>
             {step === "generating" && (
               <QrStep secret={secret} onNext={() => setStep("verifying")} />
             )}
@@ -818,8 +798,8 @@ export function TwoFactorView({
                 notice={
                   <Banner
                     icon={<CheckCircleIcon weight="fill" />}
-                    title={COPY.turnedOn}
-                    description={COPY.signedOut}
+                    title={tKumo("twoFactor.turnedOn")}
+                    description={tKumo("twoFactor.signedOut")}
                   />
                 }
                 doneLabel={t("twoFactor.done")}
