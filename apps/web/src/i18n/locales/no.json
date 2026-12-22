@@ -1821,7 +1821,8 @@
       "reauthDescription": "Tilkobling av en app krever en nylig innlogging. Skriv inn passordet ditt for å fortsette.",
       "redirectApp": "Appen <code>{scheme}</code>",
       "returningApp": "Åpner appen {scheme}",
-      "cancelAndReturnApp": "Avbryt og åpne appen {scheme}"
+      "cancelAndReturnApp": "Avbryt og åpne appen {scheme}",
+      "allScopes": "Velg blant alle tillatelser"
     },
     "error": {
       "metaTitle": "Tilkoblingen mislyktes",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Skjul passord",
       "copied": "Kopiert",
       "loading": "Laster inn",
-      "generatePassword": "Generer passord"
+      "generatePassword": "Generer passord",
+      "retry": "Prøv igjen"
     },
     "shell": {
       "quickSearch": "Hurtigsøk",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Skriv inn en av gjenopprettingskodene dine",
       "passwordResetPasskeys": "Passordet er tilbakestilt! Alle passnøkler på kontoen din er fjernet. Legg dem til på nytt på siden for tofaktorautentisering når du har logget inn.",
       "or": "eller",
-      "signInWithPasskey": "Logg inn med passnøkkel"
+      "signInWithPasskey": "Logg inn med passnøkkel",
+      "checkFailedTitle": "Kunne ikke kontrollere innloggingen din",
+      "checkFailedDescription": "Du er ikke logget ut. Vent et minutt, og prøv igjen."
     },
     "site": {
       "searchPlaceholder": "Søk etter apper, dokumentasjon og blogginnlegg",
@@ -2839,6 +2843,26 @@
         "newCodes": "Nye gjenopprettingskoder",
         "copyAll": "Kopier alle"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Takk for rapporten. Du kan følge den på denne siden når som helst og legge til informasjon i meldingene nedenfor.",
+      "policyLink": "Hva en misbruksrapport må inneholde",
+      "resolve": "Løs og lukk",
+      "resolveTitle": "Løse denne rapporten?",
+      "resolveDescription": "Dette lukker saken. Du kan ikke åpne den igjen fra denne siden.",
+      "resolveFailed": "Rapporten kunne ikke lukkes. Prøv igjen.",
+      "yourReport": "Rapporten din",
+      "messages": "Meldinger",
+      "reportId": "Rapport-ID",
+      "allegedDate": "Påstått dato",
+      "notifier": "Klager",
+      "ip": "IP-adresse",
+      "port": "Port",
+      "filename": "Filnavn",
+      "noLinkTitle": "Ugyldig eller manglende lenke",
+      "noLinkDescription": "Denne siden trenger lenken fra e-posten om misbruksrapporten din. Åpne den fra e-posten vi sendte deg.",
+      "notFoundTitle": "Fant ikke rapporten",
+      "notFoundDescription": "Rapporten finnes kanskje ikke, eller lenken er utløpt."
     },
     "comments": {
       "title": "Kommentarer",
