@@ -1,7 +1,6 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { useTranslations } from "next-intl"
 import { Button, LayerCard } from "@cloudflare/kumo"
 import { CaretRightIcon } from "@phosphor-icons/react"
 import type { AppCategory, AppStoreItem } from "@/api/apps/app-store"
@@ -19,6 +18,22 @@ import {
   type InstalledCounts
 } from "./app-store-cards"
 import type { AppStoreFilters } from "./use-app-store-filters"
+
+const COPY = {
+  featured: "Featured",
+  featuredHint: "Hand-picked by the Appbox team.",
+  charts: "Top charts",
+  chartsHint: "What other Appbox users are running.",
+  popular: "Most popular",
+  topRated: "Highest rated",
+  newest: "New arrivals",
+  seeAll: "See all",
+  categories: "Browse by category",
+  appCount: (count: number) => `${count} app${count === 1 ? "" : "s"}`,
+  updated: "Recently updated",
+  updatedHint: "Fresh versions, ready to install or update.",
+  newestFirst: "Most recently added first."
+} as const
 
 /** How many of each thing a section shows. */
 const FEATURED_LIMIT = 3
@@ -56,7 +71,6 @@ export function Section({
   onSeeAll?: () => void
   children: ReactNode
 }) {
-  const t = useTranslations("kumo.appstore")
   return (
     <section className="grid grid-cols-1 gap-3">
       <div className="flex items-end justify-between gap-4">
@@ -66,7 +80,7 @@ export function Section({
         </div>
         {onSeeAll && (
           <Button variant="ghost" size="sm" onClick={onSeeAll}>
-            {t("seeAll")}
+            {COPY.seeAll}
           </Button>
         )}
       </div>
@@ -115,13 +129,12 @@ export function RankedList({
   detail?: (app: CardApp) => string
   onSeeAll: () => void
 }) {
-  const t = useTranslations("kumo.appstore")
   return (
     <LayerCard>
       <LayerCard.Secondary className="justify-between">
         <h3>{title}</h3>
         <Button variant="ghost" size="sm" onClick={onSeeAll}>
-          {t("seeAll")}
+          {COPY.seeAll}
         </Button>
       </LayerCard.Secondary>
       <LayerCard.Primary className="gap-0 p-0">
@@ -188,7 +201,6 @@ export function CategoryTiles({
   tiles: CategoryTile[]
   onSelect: (key: string) => void
 }) {
-  const t = useTranslations("kumo.appstore")
   return (
     <ul className="grid list-none grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       {tiles.map((tile) => {
@@ -206,7 +218,7 @@ export function CategoryTiles({
               <span className="grid min-w-0 gap-0.5">
                 <span className="truncate font-medium">{tile.name}</span>
                 <span className="text-sm text-kumo-subtle">
-                  {t("appCount", { count: tile.count })}
+                  {COPY.appCount(tile.count)}
                 </span>
               </span>
             </button>
@@ -233,7 +245,6 @@ export function AppStoreDiscover({
   covers,
   onFiltersChange
 }: DiscoverProps) {
-  const t = useTranslations("kumo.appstore")
   const featured = featuredApps(apps)
   const topRated = [...apps].sort((a, b) => b.rating - a.rating)
   const newest = [...apps].sort(
@@ -260,7 +271,7 @@ export function AppStoreDiscover({
   return (
     <div className="grid grid-cols-1 gap-10">
       {featured.length > 0 && (
-        <Section title={t("featured")} description={t("featuredHint")}>
+        <Section title={COPY.featured} description={COPY.featuredHint}>
           <ul className="grid list-none grid-cols-1 gap-4 md:grid-cols-3">
             {featured.map((app) => (
               <li key={app.id} className="min-w-0">
@@ -275,22 +286,22 @@ export function AppStoreDiscover({
         </Section>
       )}
 
-      <Section title={t("charts")} description={t("chartsHint")}>
+      <Section title={COPY.charts} description={COPY.chartsHint}>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <RankedList
-            title={t("sortPopular")}
+            title={COPY.popular}
             apps={apps.slice(0, CHART_LIMIT)}
             installed={installed}
             onSeeAll={() => onFiltersChange({ sort: "popular" })}
           />
           <RankedList
-            title={t("sortRating")}
+            title={COPY.topRated}
             apps={topRated.slice(0, CHART_LIMIT)}
             installed={installed}
             onSeeAll={() => onFiltersChange({ sort: "rating" })}
           />
           <RankedList
-            title={t("newArrivals")}
+            title={COPY.newest}
             apps={newest.slice(0, CHART_LIMIT)}
             installed={installed}
             onSeeAll={() => onFiltersChange({ sort: "newest" })}
@@ -299,7 +310,7 @@ export function AppStoreDiscover({
       </Section>
 
       {browsable.length > 0 && (
-        <Section title={t("browseByCategory")}>
+        <Section title={COPY.categories}>
           <CategoryTiles
             tiles={browsable.map(({ category, apps: inCategory }) => ({
               key: String(category.id),
@@ -312,8 +323,8 @@ export function AppStoreDiscover({
       )}
 
       <Section
-        title={t("sortUpdated")}
-        description={t("updatedHint")}
+        title={COPY.updated}
+        description={COPY.updatedHint}
         onSeeAll={() => onFiltersChange({ sort: "updated" })}
       >
         <Shelf apps={updated.slice(0, SHELF_LIMIT)} installed={installed} />
@@ -323,7 +334,7 @@ export function AppStoreDiscover({
         <Section
           key={category.id}
           title={category.display_name}
-          description={t("newestFirst")}
+          description={COPY.newestFirst}
           onSeeAll={() =>
             onFiltersChange({ category: String(category.id), sort: "newest" })
           }

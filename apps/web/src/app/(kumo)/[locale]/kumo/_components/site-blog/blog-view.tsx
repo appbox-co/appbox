@@ -1,18 +1,32 @@
 "use client"
 
 import { useState } from "react"
-import { useTranslations } from "next-intl"
 import { Button, Empty, LinkButton } from "@cloudflare/kumo"
 import { NewspaperIcon, RssSimpleIcon } from "@phosphor-icons/react"
 import { Link } from "@/i18n/routing"
 import { AppFilterBar, useFilterQuery } from "../appstore/app-filter-bar"
 import { useAppStoreFilters } from "../appstore/use-app-store-filters"
 import { kumoRoutes } from "../kumo-routes"
-import { EMPTY_IN_CARD } from "../shared"
 import { LongDate } from "../ui/long-date"
+import { EMPTY_IN_CARD } from "../shared"
 import type { ListedPost } from "./blog-data"
 import { PostByline, PostCover, PostRows } from "./post-parts"
 import { topicName } from "./topics"
+
+const COPY = {
+  title: "Blog",
+  tagline: "What's new at Appbox.",
+  lead: "Launches, security notices, maintenance windows and guides to running apps on Appbox.",
+  rss: "RSS feed",
+  search: "Search posts, such as Plex",
+  topic: "Topic",
+  allTopics: "All topics",
+  found: (count: number) => `We found ${count} post${count === 1 ? "" : "s"}`,
+  clearFilters: "Clear filters",
+  loadMore: "Load more",
+  emptyTitle: "No posts match your search",
+  emptyText: "Try another search, or clear the filters."
+} as const
 
 /** Posts listed before "Load more", and how many more each press shows. */
 const PAGE_SIZE = 12
@@ -48,9 +62,6 @@ export function SiteBlogView({
   posts: ListedPost[]
   topics: { value: string; label: string; count: number }[]
 }) {
-  const t = useTranslations("kumo.blog")
-  const tCommon = useTranslations("kumo.common")
-  const tNav = useTranslations("site.navigation")
   const { filters, setFilters, resetFilters } = useAppStoreFilters()
   const { query, changeQuery, clearQuery } = useFilterQuery(filters, setFilters)
   const [shown, setShown] = useState(PAGE_SIZE)
@@ -80,16 +91,16 @@ export function SiteBlogView({
       <section className="ks-cell">
         <div className="ks-apps-hero">
           <h1 className="ks-h1">
-            {tNav("blog")}
-            <span>{t("tagline")}</span>
+            {COPY.title}
+            <span>{COPY.tagline}</span>
           </h1>
-          <p className="ks-lead text-kumo-subtle">{t("lead")}</p>
+          <p className="ks-lead text-kumo-subtle">{COPY.lead}</p>
           <LinkButton
             href="/feed/blog.xml"
             variant="secondary"
             icon={RssSimpleIcon}
           >
-            {t("rss")}
+            {COPY.rss}
           </LinkButton>
         </div>
         <div className="ks-apps-search grid gap-3">
@@ -99,18 +110,18 @@ export function SiteBlogView({
             filters={filters}
             onFiltersChange={setFilters}
             categories={topics}
-            categoryLabels={{ name: t("topic"), all: t("allTopics") }}
+            categoryLabels={{ name: COPY.topic, all: COPY.allTopics }}
             slotOptions={[]}
             sortOptions={[]}
-            searchLabel={t("search")}
+            searchLabel={COPY.search}
           />
           {filtered && (
             <div className="flex min-h-6.5 items-center justify-between gap-3">
               <p className="text-kumo-subtle" aria-live="polite">
-                {t("found", { count: results.length })}
+                {COPY.found(results.length)}
               </p>
               <Button variant="ghost" size="sm" onClick={reset}>
-                {tCommon("clearFilters")}
+                {COPY.clearFilters}
               </Button>
             </div>
           )}
@@ -129,7 +140,7 @@ export function SiteBlogView({
                   variant="secondary"
                   onClick={() => setShown(shown + PAGE_SIZE)}
                 >
-                  {t("loadMore")}
+                  {COPY.loadMore}
                 </Button>
               </div>
             )}
@@ -141,11 +152,11 @@ export function SiteBlogView({
             <Empty
               className={EMPTY_IN_CARD}
               icon={<NewspaperIcon size={40} />}
-              title={t("emptyTitle")}
-              description={t("emptyText")}
+              title={COPY.emptyTitle}
+              description={COPY.emptyText}
               contents={
                 <Button variant="secondary" onClick={reset}>
-                  {tCommon("clearFilters")}
+                  {COPY.clearFilters}
                 </Button>
               }
             />

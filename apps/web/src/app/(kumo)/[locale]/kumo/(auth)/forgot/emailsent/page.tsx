@@ -8,7 +8,7 @@ import { EmailSentView } from "../../../_components/auth/email-sent-view"
 export default function KumoEmailSentPage() {
   return (
     <Suspense>
-      <AuthFrame>
+      <AuthFrame currentDesignHref="/forgot/emailsent">
         <EmailSentView />
       </AuthFrame>
     </Suspense>

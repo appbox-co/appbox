@@ -10,7 +10,7 @@ import { Label, Loader } from "@cloudflare/kumo"
  */
 
 /**
- * A label with the required asterisk the older dialog shows. Kumo's Field
+ * A label with the required asterisk the current dialog shows. Kumo's Field
  * only marks optional fields, and with untranslated text, so the mark is kept.
  */
 export function withRequiredMark(label: ReactNode, required: boolean) {

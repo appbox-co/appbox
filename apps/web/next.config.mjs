@@ -27,40 +27,6 @@ const nextConfig = {
       }
     ]
   },
-  async redirects() {
-    // The Kumo pages' addresses before launch, when only admins could open them.
-    const manager = ":section(appboxes|installedapps|domains|dedicated-ipv4)"
-    return [
-      {
-        source: `/kumo/${manager}/:path*`,
-        destination: "/appboxmanager/:section/:path*",
-        permanent: false
-      },
-      {
-        source: `/:locale([a-z]{2})/kumo/${manager}/:path*`,
-        destination: "/:locale/appboxmanager/:section/:path*",
-        permanent: false
-      },
-      { source: "/kumo", destination: "/", permanent: false },
-      { source: "/kumo/:path+", destination: "/:path+", permanent: false },
-      {
-        source: "/:locale([a-z]{2})/kumo/:path*",
-        destination: "/:locale/:path*",
-        permanent: false
-      },
-      // The App Store searches on its own page. The parameters are kept.
-      {
-        source: "/appstore/search",
-        destination: "/appstore",
-        permanent: false
-      },
-      {
-        source: "/:locale([a-z]{2})/appstore/search",
-        destination: "/:locale/appstore",
-        permanent: false
-      }
-    ]
-  },
   async rewrites() {
     return [
       // Email links use /abusecomplainant/:id?token= — serve en route without changing URL (avoids redirect loop with localePrefix as-needed)
@@ -81,9 +47,9 @@ const nextConfig = {
       // OAuth consent and error pages; /oauth/authorize itself is on api.appbox.co.
       { source: "/oauth/:path*", destination: "/en/oauth/:path*" },
       { source: "/forgot/:path*", destination: "/en/forgot/:path*" },
-      // First-party path for the Google tag loader, which every page loads. A
-      // Cloudflare snippet served it until www.appbox.co moved off Cloudflare's
-      // proxy. The tag ID must match gtag("config") in site-tags.tsx.
+      // First-party path for the Google tag loader, which the [locale] layout
+      // loads. A Cloudflare snippet served it until www.appbox.co moved off
+      // Cloudflare's proxy. The tag ID must match the layout's gtag("config").
       {
         source: "/b5tg",
         destination: "https://www.googletagmanager.com/gtag/js?id=GT-T53F3CT6"

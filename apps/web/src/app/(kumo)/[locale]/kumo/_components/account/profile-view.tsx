@@ -25,6 +25,30 @@ import type { Loadable } from "../shared"
 import { Panel } from "../ui/panel"
 import { AccountHeader, SettingList, SettingRow } from "./setting-list"
 
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  details: "Account details",
+  displayName: "Display name",
+  displayNameHint: "The name shown in the dashboard and on your comments.",
+  edit: "Edit",
+  save: "Save",
+  cancel: "Cancel",
+  twoFactor: "Two-factor authentication",
+  twoFactorHint: "A code from an authenticator app each time you sign in.",
+  setUp: "Set up",
+  manage: "Manage",
+  password: "Change password",
+  currentPassword: "Current password",
+  newPassword: "New password",
+  confirmPassword: "Confirm new password",
+  // The current form's own message, which has no translation string.
+  passwordFailed:
+    "Failed to change password. Please check your current password."
+} as const
+
 export interface ProfileSummary {
   alias: string
   email: string
@@ -57,8 +81,6 @@ function DisplayName({
 }) {
   const t = useTranslations("account")
   const tc = useTranslations("common")
-  const tCommon = useTranslations("kumo.common")
-  const tKumo = useTranslations("kumo.account")
   const [editing, setEditing] = useState(false)
   const [value, setValue] = useState("")
   const [saving, setSaving] = useState(false)
@@ -94,7 +116,7 @@ function DisplayName({
             setEditing(true)
           }}
         >
-          {tCommon("edit")}
+          {COPY.edit}
         </Button>
       </>
     )
@@ -103,7 +125,7 @@ function DisplayName({
   return (
     <>
       <Input
-        aria-label={tKumo("profile.displayName")}
+        aria-label={COPY.displayName}
         className="w-56 max-w-full"
         value={value}
         placeholder={t("profile.aliasPlaceholder")}
@@ -120,10 +142,10 @@ function DisplayName({
         disabled={saving}
         onClick={() => void save()}
       >
-        {tCommon("save")}
+        {COPY.save}
       </Button>
       <Button variant="ghost" disabled={saving} onClick={cancel}>
-        {tCommon("cancel")}
+        {COPY.cancel}
       </Button>
     </>
   )
@@ -133,13 +155,12 @@ function DisplayName({
 /*  Password                                                                   */
 /* -------------------------------------------------------------------------- */
 
-// The current form's rules, unchanged. An empty field's message is written
-// where the field is rendered, in the page's language.
+// The current form's rules, unchanged.
 const passwordSchema = z
   .object({
-    current_password: z.string().min(1),
+    current_password: z.string().min(1, "Required"),
     new_password: z.string().min(8),
-    confirm_password: z.string().min(1)
+    confirm_password: z.string().min(1, "Required")
   })
   .refine((data) => data.new_password === data.confirm_password, {
     path: ["confirm_password"]
@@ -151,7 +172,6 @@ function PasswordForm({
   onChangePassword
 }: Pick<ProfileViewProps, "onChangePassword">) {
   const t = useTranslations("account")
-  const tKumo = useTranslations("kumo.account")
   const {
     register,
     handleSubmit,
@@ -175,7 +195,7 @@ function PasswordForm({
       toast.success(t("password.successSigningOut"))
       reset()
     } catch {
-      toast.error(tKumo("profile.passwordFailed"))
+      toast.error(COPY.passwordFailed)
     }
   }
 
@@ -193,23 +213,21 @@ function PasswordForm({
       <div className="grid max-w-sm grid-cols-1 gap-4">
         <Input
           type="password"
-          label={tKumo("profile.currentPassword")}
+          label={COPY.currentPassword}
           autoComplete="current-password"
-          error={
-            errors.current_password ? tKumo("profile.required") : undefined
-          }
+          error={errors.current_password?.message}
           {...register("current_password")}
         />
         <Input
           type="password"
-          label={tKumo("profile.newPassword")}
+          label={COPY.newPassword}
           autoComplete="new-password"
           error={errors.new_password ? t("password.minLength") : undefined}
           {...register("new_password")}
         />
         <Input
           type="password"
-          label={tKumo("profile.confirmPassword")}
+          label={COPY.confirmPassword}
           autoComplete="new-password"
           error={errors.confirm_password ? t("password.mismatch") : undefined}
           {...register("confirm_password")}
@@ -222,7 +240,7 @@ function PasswordForm({
           loading={isSubmitting}
           disabled={isSubmitting}
         >
-          {tKumo("profile.changePassword")}
+          {COPY.password}
         </Button>
       </div>
     </form>
@@ -261,7 +279,6 @@ export function ProfileView({
 }: ProfileViewProps) {
   const t = useTranslations("account")
   const tc = useTranslations("common")
-  const tKumo = useTranslations("kumo.account")
   const locale = useLocale()
 
   return (
@@ -284,12 +301,9 @@ export function ProfileView({
 
       {profile.status === "ready" && (
         <>
-          <Panel title={tKumo("profile.details")} flush>
+          <Panel title={COPY.details} flush>
             <SettingList>
-              <SettingRow
-                label={tKumo("profile.displayName")}
-                hint={tKumo("profile.displayNameHint")}
-              >
+              <SettingRow label={COPY.displayName} hint={COPY.displayNameHint}>
                 <DisplayName alias={profile.data.alias} onSave={onSaveAlias} />
               </SettingRow>
               <SettingRow label={t("profile.email")}>
@@ -297,10 +311,7 @@ export function ProfileView({
                   {profile.data.email}
                 </span>
               </SettingRow>
-              <SettingRow
-                label={tKumo("twoFactor.title")}
-                hint={tKumo("profile.twoFactorHint")}
-              >
+              <SettingRow label={COPY.twoFactor} hint={COPY.twoFactorHint}>
                 <Badge
                   variant={twoFactorEnabled ? "success" : "warning"}
                   appearance="dot"
@@ -314,7 +325,7 @@ export function ProfileView({
                   size="sm"
                   variant="secondary"
                 >
-                  {twoFactorEnabled ? tKumo("profile.manage") : tKumo("setUp")}
+                  {twoFactorEnabled ? COPY.manage : COPY.setUp}
                 </LinkButton>
               </SettingRow>
               <SettingRow label={t("profile.memberSince")}>
@@ -332,7 +343,7 @@ export function ProfileView({
             </SettingList>
           </Panel>
 
-          <Panel title={tKumo("profile.changePassword")}>
+          <Panel title={COPY.password}>
             <PasswordForm onChangePassword={onChangePassword} />
           </Panel>
         </>

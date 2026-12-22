@@ -23,6 +23,7 @@ import type {
 import { kumoHref } from "../kumo-href"
 import { kumoRoutes } from "../kumo-routes"
 import { blocksOfType, ctaOf, heroOf, metaOf } from "../site-apps/app-page"
+import { mapLimited } from "../site-apps/catalogue-data"
 import { isoDate } from "../ui/api-date"
 
 /** An alternatives page that lists an app. */
@@ -92,8 +93,6 @@ export interface AlternativeView {
   slug: string
   name: string
   headline: string
-  /** The authored headline; without one the view writes its own. */
-  customHeadline?: string
   subheadline?: string
   website?: string
   updatedAt: string
@@ -128,13 +127,11 @@ function appsOf(page: AlternativePageDetails): AppDetails[] {
  */
 const getAllPages = cache(async () => {
   const summaries = await getAlternativePages()
-  const pages = await Promise.all(
-    summaries.map((summary) =>
-      getAlternativePage(summary.slug).catch((error) => {
-        console.error(`Could not read alternatives page ${summary.slug}`, error)
-        return null
-      })
-    )
+  const pages = await mapLimited(summaries, (summary) =>
+    getAlternativePage(summary.slug).catch((error) => {
+      console.error(`Could not read alternatives page ${summary.slug}`, error)
+      return null
+    })
   )
   return pages.filter((page): page is AlternativePageDetails => page !== null)
 })
@@ -311,7 +308,6 @@ export const getAlternative = cache(
       slug: page.slug,
       name: page.competitor_name,
       headline: hero?.headline || `${page.competitor_name} alternatives`,
-      customHeadline: hero?.headline,
       subheadline: hero?.subheadline || page.summary,
       website:
         hero?.website_url && isSafeExternalUrl(hero.website_url)
