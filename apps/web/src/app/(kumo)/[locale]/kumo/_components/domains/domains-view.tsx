@@ -124,8 +124,6 @@ export interface DnsCheck {
   verified: boolean
   expected_ip?: string
   resolved_ip?: string
-  /** Root domains only: what is wrong with the records, when not verified. */
-  problem?: string | null
 }
 
 /** The installed app a domain is attached to. */
@@ -693,14 +691,9 @@ export function DomainsView({
                 <span className="font-mono text-[0.9em] break-all">
                   {checked.domain.domain}
                 </span>
-                {!checked.verified &&
-                  (checked.problem ? (
-                    <> · {checked.problem}</>
-                  ) : (
-                    checked.expected_ip && (
-                      <> · {t("expectedIp", { ip: checked.expected_ip })}</>
-                    )
-                  ))}
+                {!checked.verified && checked.expected_ip && (
+                  <> · {t("expectedIp", { ip: checked.expected_ip })}</>
+                )}
               </>
             }
             action={
