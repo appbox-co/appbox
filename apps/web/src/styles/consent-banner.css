@@ -16,9 +16,10 @@ div.iubenda-uspr-btn {
 /*
  * iubenda lays the unanswered banner over the page, where it covers what is at
  * the bottom of the screen: Sign in on a phone, for one. It takes up room
- * below the page instead, so everything can be scrolled clear of it.
+ * below the page instead, so everything can be scrolled clear of it. iubenda's
+ * own styles load after these; :root is here to outrank them.
  */
-#iubenda-cs-banner.iubenda-cs-visible {
+:root #iubenda-cs-banner.iubenda-cs-visible {
   position: sticky !important;
   inset: auto 0 0 !important;
   height: auto !important;
