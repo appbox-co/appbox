@@ -1,28 +1,26 @@
 ---
 title: Custom domains
 description: Open an app on a domain you own instead of an appboxes.co address, and add the DNS record Appbox asks for.
-updated: 2026-12-29
+updated: 2026-11-24
 ---
 
 Every app you install gets an address on your Appbox's domain, such as `myapp.mybox.appboxes.co`. You can give an app an address on a domain you own instead, such as `myapp.example.com`. You choose this when you install the app, and Appbox shows you the DNS record to add.
-
-To open an app on the whole domain, `example.com`, or to send visitors from one address to another, see [Base domains and redirects](/docs/platform/base-domains-and-redirects).
 
 You need a domain you own and access to its DNS settings at your registrar or DNS provider.
 
 ## Install an app on your domain
 
-1. Open the app in the **App Store** and select **Install**.
+1. Open the app in the **App Store** and select **Get**.
 2. Choose your Appbox and fill in the app's fields as usual.
 3. Under **Domain Type**, select **Custom Domain**.
 4. Open **Base Domain** and pick your domain. If it isn't listed yet, select **Add new domain**, type the domain, for example `example.com`, and select **Add**.
-5. If the dialog shows **Address**, keep **Subdomain** selected. In the **Subdomain** field, type the name the app should open on, for example `myapp`. A green tick and the full address show when the name is free.
+5. In **Subdomain**, type the name the app should open on, for example `myapp`. A green tick and the full address show when the name is free.
 
 <img
   src="/docs-images/custom-domains/install-custom-domain.webp"
-  alt="Install dialog with Custom Domain selected, example.com as the base domain, Subdomain as the address and myapp as the subdomain"
+  alt="Install dialog with Custom Domain selected, example.com as the base domain and myapp as the subdomain"
   width="512"
-  height="396"
+  height="244"
 />
 
 6. Add the record from the **DNS Setup** panel at your DNS provider, as described in the next section.
@@ -43,8 +41,8 @@ The **DNS Setup** panel shows one `A` record:
 <img
   src="/docs-images/custom-domains/dns-setup.webp"
   alt="DNS Setup panel with an A record for myapp.example.com pointing to the Appbox server's IP address, and a Verify Again button"
-  width="492"
-  height="286"
+  width="512"
+  height="287"
 />
 
 Select **Need help adding this record?** for steps at Cloudflare, Namecheap, GoDaddy, Squarespace, AWS Route 53 and DigitalOcean.
@@ -55,10 +53,10 @@ If your domain uses Cloudflare, set the record's proxy status to **DNS only** (g
 
 ## Manage your domains
 
-**Appboxes > Custom Domains** lists the domains you've added as **Base**, the app addresses on them as **Managed**, each with the app it opens, and your redirects as **Redirect**, each with the address it leads to.
+**Appboxes > Custom Domains** lists the domains you've added as **Base**, and the app addresses on them as **Managed**, each with the app it opens.
 
 - Uninstalling an app removes its address.
-- To remove a domain you no longer use, select the **Delete domain** icon on its **Base** row. The icon is unavailable while an app or a redirect still has an address on that domain.
+- To remove a domain you no longer use, select the **Delete Domain** icon on its **Base** row. The icon is unavailable while an app still has an address on that domain.
 
 ## More than one domain on a VPS
 
@@ -81,4 +79,4 @@ Adding or removing a domain that isn't under your Appbox's own domain restarts t
 | **DNS is not pointing to the correct IP yet.**            | The record is missing or has a different IP, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**. |
 | The check keeps failing on a Cloudflare domain            | Set the record to **DNS only** instead of proxied.                                                                                                                              |
 | **This domain is reserved and cannot be used.**           | Domains under `appboxes.co`, `appbox.co`, `abx.bz`, `cylo.io` and `cylo.net` belong to Appbox. Choose **Appbox Domain** to use your Appbox's own address.                       |
-| **This subdomain is already in use, please try another.** | Another app or a redirect already uses that address. Choose another subdomain, uninstall that app or remove the redirect.                                                       |
+| **This subdomain is already in use, please try another.** | Another app already uses that address. Choose another subdomain, or uninstall the app that uses it.                                                                             |
