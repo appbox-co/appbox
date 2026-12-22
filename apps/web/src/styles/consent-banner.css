@@ -22,8 +22,12 @@ div.iubenda-uspr-btn {
   position: sticky !important;
   inset: auto 0 0 !important;
   height: auto !important;
-  /* On a short screen it scrolls, and leaves room for the page. */
+  /*
+   * On a short screen it scrolls, and leaves room for the page. iubenda aligns
+   * the text to the bottom, which would put its first lines out of reach.
+   */
   max-height: calc(100dvh - 8rem) !important;
+  align-items: flex-start !important;
   overflow-y: auto !important;
 }
 
