@@ -302,6 +302,7 @@ export function CustomDomains({
         <CustomDomainsTable
           domains={domains}
           isLoading={isLoading}
+          isVmApp={isVmApp}
           canManage={canManageDomains}
           configPending={configMutation.isPending}
           configDomain={configMutation.variables}
