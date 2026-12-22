@@ -548,6 +548,7 @@ export function BackupsTab({ cyloId }: { cyloId: number }) {
           {editing && (
             <PlanForm
               key={editing === "new" ? "new" : editing.id}
+              cyloId={cyloId}
               plan={editing === "new" ? undefined : editing}
               destinations={destinations}
               pending={createPlan.isPending || updatePlan.isPending}
