@@ -1832,6 +1832,7 @@
       "runErrors": {
         "overlapping_operation": "Överhoppad eftersom en annan säkerhetskopiering eller återställning kördes.",
         "dispatch_uncertain": "Vi kunde inte bekräfta att säkerhetskopieringen startade. Vårt team kontrollerar den innan den körs igen.",
+        "destination_full": "Den Appbox du valde som destination hade ont om diskutrymme, så dess appar stoppades och den kunde inte ta emot den här säkerhetskopian. Frigör utrymme på den och kör sedan säkerhetskopieringen igen. Du kan återställa från destinationen när dess appar är igång.",
         "other": "Felkod {code}."
       }
     }

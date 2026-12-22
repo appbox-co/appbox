@@ -28,7 +28,7 @@ import {
   restoredFolder
 } from "@/lib/backup-format"
 import { LoadingRow } from "../ui/field-parts"
-import { RestoreStatus } from "./restore-status"
+import { path, RestoreStatus } from "./restore-status"
 import { SnapshotFilePicker } from "./snapshot-file-picker"
 
 type Step = "choose" | RestoreMode | "confirm" | "started"
@@ -173,13 +173,6 @@ export function RestoreDialog({
     if (to === "confirm") setTyped("")
     setStep(to)
   }
-
-  // Left to right in every language, or a final "/" moves to the front in Arabic.
-  const path = (chunks: ReactNode) => (
-    <span dir="ltr" className="font-mono text-[0.9em] break-all">
-      {chunks}
-    </span>
-  )
 
   /** The footer: Cancel or Back on the left of the step's own action. */
   const footer = (back: Step | null, action: ReactNode) => (
@@ -396,6 +389,7 @@ export function RestoreDialog({
               />
               <AppList
                 title={t("full.goneTitle")}
+                // Plain text, so no final "/": it would move to the front in Arabic.
                 hint={t("full.goneHint", { folder: `${folder}apps` })}
                 apps={gone.map(pointApp)}
                 empty={t("full.goneEmpty")}

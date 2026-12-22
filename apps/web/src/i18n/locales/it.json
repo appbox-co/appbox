@@ -1832,6 +1832,7 @@
       "runErrors": {
         "overlapping_operation": "Saltato perché era in corso un altro backup o ripristino.",
         "dispatch_uncertain": "Non siamo riusciti a confermare l'avvio del backup. Il nostro team lo controllerà prima che venga eseguito di nuovo.",
+        "destination_full": "L'Appbox di destinazione aveva poco spazio su disco, quindi le sue app sono state arrestate e non ha potuto ricevere questo backup. Libera un po' di spazio su quell'Appbox, poi esegui di nuovo il backup. Potrai ripristinare da lì quando le sue app saranno in esecuzione.",
         "other": "Codice di errore {code}."
       }
     }
