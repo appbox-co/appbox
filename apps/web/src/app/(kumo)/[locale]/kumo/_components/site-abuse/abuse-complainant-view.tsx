@@ -21,7 +21,8 @@ import { AbuseTimeline } from "../account/abuse-report-view"
 import {
   abuseGroup,
   AbuseGroupBadge,
-  AbuseStatusBadge
+  AbuseStatusBadge,
+  UNDER_INVESTIGATION
 } from "../account/abuse-status"
 import { Comments } from "../comments/comments"
 import { kumoRoutes } from "../kumo-routes"
@@ -31,12 +32,6 @@ import { ShortDate } from "../ui/short-date"
 
 /** Waiting for our customer's answer: the one status the reporter can end. */
 const WAITING_FOR_RESPONSE = 1
-
-/**
- * Our team is looking into it. Their labels say why the automatic check
- * failed, which reads as a refusal to the person who sent the report.
- */
-const UNDER_INVESTIGATION = [5, 6, 9, 10, 11]
 
 /** A screen with nothing but a message, in place of the report. */
 function Message({
@@ -203,7 +198,7 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
       <section className="ks-cell ks-app-body">
         <div className="ks-app-main">
           <AppRow title={tAccount("abuse.timeline")}>
-            <AbuseTimeline entries={report.timeline ?? []} />
+            <AbuseTimeline entries={report.timeline ?? []} forReporter />
           </AppRow>
           <AppRow title={t("yourReport")}>
             <p className="ks-prose rounded-lg bg-kumo-tint px-4 py-3 wrap-anywhere whitespace-pre-wrap">

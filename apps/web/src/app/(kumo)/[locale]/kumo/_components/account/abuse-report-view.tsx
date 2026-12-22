@@ -20,6 +20,7 @@ import {
   abuseCodeKey,
   abuseGroup,
   AbuseStatusBadge,
+  UNDER_INVESTIGATION,
   useAbuseStatusText,
   type AbuseGroup
 } from "./abuse-status"
@@ -46,7 +47,14 @@ const CURRENT_STEP_TONE: Record<AbuseGroup, string> = {
 }
 
 /** The steps the case has been through, oldest first, as the older page orders them. */
-export function AbuseTimeline({ entries }: { entries: AbuseTimelineEntry[] }) {
+export function AbuseTimeline({
+  entries,
+  forReporter = false
+}: {
+  entries: AbuseTimelineEntry[]
+  /** Leaves out why the automatic check failed. */
+  forReporter?: boolean
+}) {
   const t = useTranslations("kumo.account")
   const statusText = useAbuseStatusText()
   const relativeTime = useRelativeTime()
@@ -64,9 +72,11 @@ export function AbuseTimeline({ entries }: { entries: AbuseTimelineEntry[] }) {
         const known = ABUSE_STATUS_LABELS[entry.status]
         // What the step's group is worked out from.
         const status = known ?? `Status ${entry.status}`
-        const label = known
-          ? statusText(known, entry.status).full
-          : t("abuse.unknownStatus", { code: entry.status })
+        const label = !known
+          ? t("abuse.unknownStatus", { code: entry.status })
+          : forReporter && UNDER_INVESTIGATION.includes(entry.status)
+            ? t("abuseGroup.open")
+            : statusText(known, entry.status).full
         // What each status means for the case, as the older page words it.
         const message = known
           ? t(`abuseTimeline.${abuseCodeKey(entry.status)}`)

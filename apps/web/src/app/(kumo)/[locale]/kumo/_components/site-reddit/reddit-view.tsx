@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
 import { cn, LinkButton } from "@cloudflare/kumo"
 import {
@@ -18,7 +18,7 @@ import {
   type Icon
 } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
-import { Link } from "@/i18n/routing"
+import { getPathname, Link } from "@/i18n/routing"
 import type { RedditCampaignAttribution } from "@/lib/reddit-campaign-attribution"
 import { directRedditOrderUrl, redditOrderUrl } from "@/lib/reddit-order-url"
 import { hasAdvertisingConsent } from "@/lib/tracking-consent"
@@ -145,6 +145,7 @@ export function RedditView({
   const tHome = useTranslations("kumo.home")
   useQuestionFromLink()
 
+  const locale = useLocale()
   const orderLinks = useMemo<OrderLinks>(
     () => ({
       buildUrl: (billingUrl, cycle) =>
@@ -152,12 +153,16 @@ export function RedditView({
       prepareUrl: (url) => {
         if (!hasAdvertisingConsent()) return url
         // /reddit/order counts the click but leaves out the click id, which
-        // billing needs: count it there, and go straight to billing.
-        fetch(url, { redirect: "manual", keepalive: true }).catch(() => {})
+        // billing needs: count it there, and go straight to billing. It is
+        // called at this language's address, as redirects aren't followed.
+        fetch(getPathname({ href: url, locale }), {
+          redirect: "manual",
+          keepalive: true
+        }).catch(() => {})
         return directRedditOrderUrl(url)
       }
     }),
-    [landingId, attribution]
+    [landingId, attribution, locale]
   )
   const specs = t.raw("spec_strip") as { label: string; value: string }[]
   const cards = t.raw("features_section.cards") as {
