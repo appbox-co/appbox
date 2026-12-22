@@ -21,6 +21,9 @@ div.iubenda-uspr-btn {
   position: sticky !important;
   inset: auto 0 0 !important;
   height: auto !important;
+  /* On a short screen it scrolls, and leaves room for the buttons. */
+  max-height: calc(100dvh - 8rem) !important;
+  overflow-y: auto !important;
 }
 
 /* The dashboard, in either design, shows neither. */
