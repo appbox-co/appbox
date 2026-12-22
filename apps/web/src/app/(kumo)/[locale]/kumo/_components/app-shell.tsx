@@ -550,7 +550,7 @@ export function AppShell({
           </Sidebar.Footer>
         </Sidebar>
 
-        <div className="flex h-svh min-w-0 flex-1 flex-col">
+        <div className="kumo-app flex h-svh min-w-0 flex-1 flex-col">
           <header className="flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line px-3">
             <MobileSidebarTrigger />
             <div className="min-w-0 flex-1">
