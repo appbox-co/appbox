@@ -194,9 +194,20 @@ export type RestoreRequest =
       confirm: string
     }
 
-export const defaultBackupSettings = (timezone = "UTC"): BackupSettings => ({
+// A minute from 04:00 to 07:59 taken from the Appbox's id, so Appboxes that keep the default
+// do not all start at once, while the plans of one Appbox still share a backup: a plan due
+// while another plan's backup runs is skipped. Daylight saving never skips these hours.
+const defaultBackupTime = (cyloId: number): string => {
+  const minute = cyloId % (4 * 60)
+  return `0${4 + Math.floor(minute / 60)}:${String(minute % 60).padStart(2, "0")}`
+}
+
+export const defaultBackupSettings = (
+  cyloId: number,
+  timezone: string
+): BackupSettings => ({
   frequency: "daily",
-  time: "03:00",
+  time: defaultBackupTime(cyloId),
   weekday: 1,
   timezone,
   keep_daily: 7,

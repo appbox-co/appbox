@@ -38,6 +38,7 @@ function timezones(): string[] {
 }
 
 export function PlanForm({
+  cyloId,
   plan,
   destinations,
   pending,
@@ -45,6 +46,8 @@ export function PlanForm({
   onCancel,
   onSave
 }: {
+  /** The Appbox the plan backs up. */
+  cyloId: number
   /** Leave out to add a new destination. */
   plan?: BackupPlan
   /** The owner's other Appboxes that can hold backups. */
@@ -68,7 +71,10 @@ export function PlanForm({
   const [settings, setSettings] = useState<BackupSettings>(
     () =>
       plan?.settings ??
-      defaultBackupSettings(Intl.DateTimeFormat().resolvedOptions().timeZone)
+      defaultBackupSettings(
+        cyloId,
+        Intl.DateTimeFormat().resolvedOptions().timeZone
+      )
   )
   const zones = useMemo(() => timezones(), [])
   const weekdays = useMemo(
