@@ -18,7 +18,8 @@ export const metadata: Metadata = {
  */
 export default function KumoOAuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    // oauth-page: keeps the cookie banner off the buttons (consent-banner.css).
+    <div className="oauth-page flex min-h-dvh flex-col">
       <header className="flex h-16 shrink-0 items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" aria-label="Appbox" className="rounded-md">
           <Icons.sitename className="h-6 w-auto text-kumo-default" />
