@@ -1535,7 +1535,7 @@
       "howOneApp": "Du kan i stället ge en adress till en enda app eller VPS. Då går alla portar på den till den appen, även 80 och 443.",
       "howOutbound": "Nya utgående anslutningar går från den primära adressen: Appboxens för alla dess appar, eller appens egen.",
       "howHost": "Bara dina apparnas portar svarar på adressen. Serverns egna tjänster gör det inte.",
-      "howTiming": "När du tilldelar adressen är den igång inom några sekunder. När du tar bort tilldelningen frigörs den så fort den gamla servern bekräftar det, vanligtvis inom några minuter.",
+      "howTiming": "För alla appar eller en Docker-app är adressen igång inom några sekunder efter att du har tilldelat den. När du tar bort tilldelningen frigörs den så fort den gamla servern bekräftar det, vanligtvis inom några minuter.",
       "howLimits": "5 € per adress och månad, läggs till på din Appboxs tjänst i faktureringen. Än så länge kan bara Appboxar i Amsterdam använda dedikerad IPv4.",
       "loadFailed": "Dina adresser kunde inte laddas. Försök igen om en stund.",
       "empty": "Du har inga dedikerade IPv4-adresser ännu.",

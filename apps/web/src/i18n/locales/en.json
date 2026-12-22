@@ -1559,7 +1559,7 @@
       "howOneApp": "You can give an address to one app or VPS instead. Every port on it then goes to that app, 80 and 443 included.",
       "howOutbound": "New outbound connections leave from the primary address: the Appbox's for all its apps, or the app's own.",
       "howHost": "Only your apps' ports answer on the address. The server's own services don't.",
-      "howTiming": "Assigning brings the address up within seconds. Unassigning frees it once the old server confirms, usually within a few minutes.",
+      "howTiming": "For all apps or a Docker app, the address works within seconds of assigning it. Unassigning frees it once the old server confirms, usually within a few minutes.",
       "howLimits": "€5 per address per month, added to your Appbox's service in billing. Only Appboxes in Amsterdam can use dedicated IPv4 for now.",
       "loadFailed": "Your addresses couldn't be loaded. Try again in a moment.",
       "empty": "You don't have any dedicated IPv4 addresses yet.",
