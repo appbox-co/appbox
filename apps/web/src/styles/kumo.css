@@ -421,3 +421,24 @@
     transition: none;
   }
 }
+
+/*
+ * The cookie banner, as custom-styles.css has it for the older design: what is
+ * behind it is blurred, so its text can be read. The signed-in pages show
+ * neither the banner nor the home page's support chat.
+ */
+#iubenda-cs-banner .iubenda-cs-content {
+  backdrop-filter: blur(10px);
+}
+.iubenda-uspr-btn {
+  display: none !important;
+}
+:root:has(.kumo-app)
+  :is(
+    #iubenda-cs-banner,
+    .woot-widget-holder,
+    .woot--bubble-holder,
+    .woot-widget-bubble
+  ) {
+  display: none !important;
+}
