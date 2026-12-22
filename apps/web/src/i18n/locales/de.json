@@ -1821,7 +1821,8 @@
       "reauthDescription": "Zum Verbinden einer App ist eine aktuelle Anmeldung erforderlich. Gib dein Passwort ein, um fortzufahren.",
       "redirectApp": "Die App <code>{scheme}</code>",
       "returningApp": "Die App {scheme} wird geöffnet",
-      "cancelAndReturnApp": "Abbrechen und die App {scheme} öffnen"
+      "cancelAndReturnApp": "Abbrechen und die App {scheme} öffnen",
+      "allScopes": "Aus allen Berechtigungen auswählen"
     },
     "error": {
       "metaTitle": "Verbindung fehlgeschlagen",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Passwort verbergen",
       "copied": "Kopiert",
       "loading": "Wird geladen",
-      "generatePassword": "Passwort erzeugen"
+      "generatePassword": "Passwort erzeugen",
+      "retry": "Erneut versuchen"
     },
     "shell": {
       "quickSearch": "Schnellsuche",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Gib einen deiner Wiederherstellungscodes ein",
       "passwordResetPasskeys": "Passwort erfolgreich zurückgesetzt! Alle Passkeys deines Kontos wurden entfernt. Füge sie nach der Anmeldung auf der Seite für die Zwei-Faktor-Authentifizierung erneut hinzu.",
       "or": "oder",
-      "signInWithPasskey": "Mit Passkey anmelden"
+      "signInWithPasskey": "Mit Passkey anmelden",
+      "checkFailedTitle": "Deine Anmeldung konnte nicht geprüft werden",
+      "checkFailedDescription": "Du wurdest nicht abgemeldet. Warte eine Minute und versuche es dann erneut."
     },
     "site": {
       "searchPlaceholder": "Apps, Doku und Blogbeiträge suchen",
@@ -2839,6 +2843,29 @@
         "newCodes": "Neue Wiederherstellungscodes",
         "copyAll": "Alle kopieren"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Danke für deine Meldung. Du kannst sie jederzeit auf dieser Seite verfolgen und unten in den Nachrichten Informationen ergänzen.",
+      "introClosed": "Danke für deine Meldung. Sie ist geschlossen, deshalb kannst du keine Nachrichten mehr hinzufügen. Wenn du neue Informationen hast, schreib an <email>abusebox@appbox.co</email>.",
+      "policyLink": "Was eine Missbrauchsmeldung enthalten muss",
+      "resolve": "Lösen und schließen",
+      "resolveTitle": "Diese Meldung als gelöst markieren?",
+      "resolveDescription": "Damit wird der Fall geschlossen. Du kannst ihn von dieser Seite aus nicht wieder öffnen.",
+      "resolveFailed": "Die Meldung konnte nicht geschlossen werden. Bitte versuche es erneut.",
+      "closedTitle": "Meldung geschlossen",
+      "closedDescription": "Danke. Wir haben dir per E-Mail einen neuen Link zu dieser Meldung geschickt, weil der bisherige nicht mehr funktioniert.",
+      "yourReport": "Deine Meldung",
+      "messages": "Nachrichten",
+      "reportId": "Meldungs-ID",
+      "allegedDate": "Angegebenes Datum",
+      "notifier": "Beschwerdeführer",
+      "ip": "IP-Adresse",
+      "port": "Port",
+      "filename": "Dateiname",
+      "noLinkTitle": "Ungültiger oder fehlender Link",
+      "noLinkDescription": "Diese Seite braucht den Link aus der E-Mail zu deiner Missbrauchsmeldung. Öffne sie über die E-Mail, die wir dir geschickt haben.",
+      "notFoundTitle": "Meldung nicht gefunden",
+      "notFoundDescription": "Diese Meldung existiert möglicherweise nicht oder der Link ist abgelaufen."
     },
     "comments": {
       "title": "Kommentare",

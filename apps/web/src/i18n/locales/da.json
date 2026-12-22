@@ -1821,7 +1821,8 @@
       "reauthDescription": "Forbindelse af en app kræver et nyligt login. Indtast din adgangskode for at fortsætte.",
       "redirectApp": "Appen <code>{scheme}</code>",
       "returningApp": "Åbner appen {scheme}",
-      "cancelAndReturnApp": "Annuller, og åbn appen {scheme}"
+      "cancelAndReturnApp": "Annuller, og åbn appen {scheme}",
+      "allScopes": "Vælg blandt alle tilladelser"
     },
     "error": {
       "metaTitle": "Forbindelsen mislykkedes",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Skjul adgangskode",
       "copied": "Kopieret",
       "loading": "Indlæser",
-      "generatePassword": "Generer adgangskode"
+      "generatePassword": "Generer adgangskode",
+      "retry": "Prøv igen"
     },
     "shell": {
       "quickSearch": "Hurtig søgning",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Indtast en af dine gendannelseskoder",
       "passwordResetPasskeys": "Adgangskoden er nulstillet! Alle adgangsnøgler på din konto er fjernet. Tilføj dem igen på siden for tofaktorgodkendelse, når du er logget ind.",
       "or": "eller",
-      "signInWithPasskey": "Log ind med en adgangsnøgle"
+      "signInWithPasskey": "Log ind med en adgangsnøgle",
+      "checkFailedTitle": "Dit login kunne ikke kontrolleres",
+      "checkFailedDescription": "Du er ikke blevet logget ud. Vent et minut, og prøv igen."
     },
     "site": {
       "searchPlaceholder": "Søg efter apps, dokumentation og blogindlæg",
@@ -2839,6 +2843,29 @@
         "newCodes": "Nye gendannelseskoder",
         "copyAll": "Kopiér alle"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Tak for din anmeldelse. Du kan altid følge den på denne side og tilføje oplysninger i beskederne nedenfor.",
+      "introClosed": "Tak for din rapport. Den er lukket, så du kan ikke længere tilføje beskeder. Hvis du har nye oplysninger, så skriv til <email>abusebox@appbox.co</email>.",
+      "policyLink": "Hvad en misbrugsrapport skal indeholde",
+      "resolve": "Løs og luk",
+      "resolveTitle": "Vil du løse denne rapport?",
+      "resolveDescription": "Dette lukker sagen. Du kan ikke genåbne den fra denne side.",
+      "resolveFailed": "Rapporten kunne ikke lukkes. Prøv igen.",
+      "closedTitle": "Rapporten er lukket",
+      "closedDescription": "Tak. Vi har sendt dig et nyt link til denne rapport via e-mail, fordi det, du brugte, ikke længere virker.",
+      "yourReport": "Din rapport",
+      "messages": "Beskeder",
+      "reportId": "Rapport-id",
+      "allegedDate": "Påstået dato",
+      "notifier": "Klager",
+      "ip": "IP-adresse",
+      "port": "Port",
+      "filename": "Filnavn",
+      "noLinkTitle": "Ugyldigt eller manglende link",
+      "noLinkDescription": "Denne side kræver linket fra e-mailen om din misbrugsrapport. Åbn den fra den e-mail, vi sendte dig.",
+      "notFoundTitle": "Rapporten blev ikke fundet",
+      "notFoundDescription": "Rapporten findes måske ikke, eller linket er udløbet."
     },
     "comments": {
       "title": "Kommentarer",

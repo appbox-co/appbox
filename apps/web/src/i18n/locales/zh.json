@@ -1815,7 +1815,8 @@
       "reauthDescription": "连接应用需要近期登录。请输入密码以继续。",
       "redirectApp": "<code>{scheme}</code> 应用",
       "returningApp": "正在打开 {scheme} 应用",
-      "cancelAndReturnApp": "取消并打开 {scheme} 应用"
+      "cancelAndReturnApp": "取消并打开 {scheme} 应用",
+      "allScopes": "从所有权限范围中选择"
     },
     "error": {
       "metaTitle": "连接失败",
@@ -1896,7 +1897,8 @@
       "hidePassword": "隐藏密码",
       "copied": "已复制",
       "loading": "正在加载",
-      "generatePassword": "生成密码"
+      "generatePassword": "生成密码",
+      "retry": "重试"
     },
     "shell": {
       "quickSearch": "快速搜索",
@@ -1942,7 +1944,9 @@
       "enterRecoveryCode": "输入你的一个恢复代码",
       "passwordResetPasskeys": "密码重置成功！你账号上的通行密钥已全部移除；登录后请在双因素认证页面重新添加。",
       "or": "或",
-      "signInWithPasskey": "使用通行密钥登录"
+      "signInWithPasskey": "使用通行密钥登录",
+      "checkFailedTitle": "无法检查你的登录状态",
+      "checkFailedDescription": "你并未退出登录。请等待一分钟后重试。"
     },
     "site": {
       "searchPlaceholder": "搜索应用、文档和博客文章",
@@ -2833,6 +2837,29 @@
         "newCodes": "新的恢复代码",
         "copyAll": "全部复制"
       }
+    },
+    "abuseComplainant": {
+      "intro": "感谢您的举报。您可以随时在此页面查看进展，并在下方消息中补充信息。",
+      "introClosed": "感谢您的报告。该报告已关闭，因此无法再添加消息。如有新信息，请发送邮件至 <email>abusebox@appbox.co</email>。",
+      "policyLink": "滥用报告需要包含的内容",
+      "resolve": "解决并关闭",
+      "resolveTitle": "要将此报告标记为已解决吗？",
+      "resolveDescription": "这会关闭该案件。您无法从此页面重新打开。",
+      "resolveFailed": "无法关闭报告。请重试。",
+      "closedTitle": "报告已关闭",
+      "closedDescription": "谢谢。您使用的链接已失效，我们已通过邮件向您发送此报告的新链接。",
+      "yourReport": "您的报告",
+      "messages": "消息",
+      "reportId": "报告 ID",
+      "allegedDate": "所称日期",
+      "notifier": "投诉方",
+      "ip": "IP 地址",
+      "port": "端口",
+      "filename": "文件名",
+      "noLinkTitle": "链接无效或缺失",
+      "noLinkDescription": "此页面需要滥用报告邮件中的链接。请从我们发送给您的邮件中打开。",
+      "notFoundTitle": "未找到报告",
+      "notFoundDescription": "此报告可能不存在，或者链接已过期。"
     },
     "comments": {
       "title": "评论",

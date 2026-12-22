@@ -1821,7 +1821,8 @@
       "reauthDescription": "Att ansluta en app kräver en nylig inloggning. Ange ditt lösenord för att fortsätta.",
       "redirectApp": "Appen <code>{scheme}</code>",
       "returningApp": "Öppnar appen {scheme}",
-      "cancelAndReturnApp": "Avbryt och öppna appen {scheme}"
+      "cancelAndReturnApp": "Avbryt och öppna appen {scheme}",
+      "allScopes": "Välj bland alla behörigheter"
     },
     "error": {
       "metaTitle": "Anslutningen misslyckades",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Dölj lösenord",
       "copied": "Kopierat",
       "loading": "Läser in",
-      "generatePassword": "Generera lösenord"
+      "generatePassword": "Generera lösenord",
+      "retry": "Försök igen"
     },
     "shell": {
       "quickSearch": "Snabbsök",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Ange en av dina återställningskoder",
       "passwordResetPasskeys": "Lösenordet har återställts! Alla lösennycklar på ditt konto har tagits bort. Lägg till dem igen från sidan för tvåfaktorsautentisering när du har loggat in.",
       "or": "eller",
-      "signInWithPasskey": "Logga in med lösennyckel"
+      "signInWithPasskey": "Logga in med lösennyckel",
+      "checkFailedTitle": "Det gick inte att kontrollera din inloggning",
+      "checkFailedDescription": "Du har inte loggats ut. Vänta en minut och försök igen."
     },
     "site": {
       "searchPlaceholder": "Sök appar, dokumentation och blogginlägg",
@@ -2839,6 +2843,29 @@
         "newCodes": "Nya återställningskoder",
         "copyAll": "Kopiera alla"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Tack för din anmälan. Du kan följa den på den här sidan när som helst och lägga till information i meddelandena nedan.",
+      "introClosed": "Tack för din rapport. Den är stängd, så du kan inte längre lägga till meddelanden. Om du har ny information kan du mejla <email>abusebox@appbox.co</email>.",
+      "policyLink": "Vad en missbruksrapport måste innehålla",
+      "resolve": "Lös och stäng",
+      "resolveTitle": "Vill du lösa den här rapporten?",
+      "resolveDescription": "Då stängs ärendet. Du kan inte öppna det igen från den här sidan.",
+      "resolveFailed": "Rapporten kunde inte stängas. Försök igen.",
+      "closedTitle": "Rapporten är stängd",
+      "closedDescription": "Tack. Vi har mejlat dig en ny länk till den här rapporten, eftersom den du använde inte längre fungerar.",
+      "yourReport": "Din rapport",
+      "messages": "Meddelanden",
+      "reportId": "Rapport-ID",
+      "allegedDate": "Påstått datum",
+      "notifier": "Anmälare",
+      "ip": "IP-adress",
+      "port": "Port",
+      "filename": "Filnamn",
+      "noLinkTitle": "Ogiltig länk eller länk saknas",
+      "noLinkDescription": "Den här sidan behöver länken från mejlet om din missbruksrapport. Öppna den från mejlet vi skickade till dig.",
+      "notFoundTitle": "Rapporten hittades inte",
+      "notFoundDescription": "Rapporten kanske inte finns, eller så har länken gått ut."
     },
     "comments": {
       "title": "Kommentarer",

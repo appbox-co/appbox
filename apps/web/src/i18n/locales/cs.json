@@ -1821,7 +1821,8 @@
       "reauthDescription": "Připojení aplikace vyžaduje nedávné přihlášení. Pokračujte zadáním hesla.",
       "redirectApp": "Aplikace <code>{scheme}</code>",
       "returningApp": "Otevírá se aplikace {scheme}",
-      "cancelAndReturnApp": "Zrušit a otevřít aplikaci {scheme}"
+      "cancelAndReturnApp": "Zrušit a otevřít aplikaci {scheme}",
+      "allScopes": "Vybrat ze všech oprávnění"
     },
     "error": {
       "metaTitle": "Připojení se nezdařilo",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Skrýt heslo",
       "copied": "Zkopírováno",
       "loading": "Načítání",
-      "generatePassword": "Vygenerovat heslo"
+      "generatePassword": "Vygenerovat heslo",
+      "retry": "Zkusit znovu"
     },
     "shell": {
       "quickSearch": "Rychlé hledání",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Zadejte jeden z obnovovacích kódů",
       "passwordResetPasskeys": "Heslo bylo obnoveno. Všechny přístupové klíče na vašem účtu byly odebrány. Po přihlášení je znovu přidejte na stránce dvoufaktorového ověřování.",
       "or": "nebo",
-      "signInWithPasskey": "Přihlásit se přístupovým klíčem"
+      "signInWithPasskey": "Přihlásit se přístupovým klíčem",
+      "checkFailedTitle": "Vaše přihlášení se nepodařilo ověřit",
+      "checkFailedDescription": "Nebyli jste odhlášeni. Počkejte minutu a zkuste to znovu."
     },
     "site": {
       "searchPlaceholder": "Hledat aplikace, dokumentaci a články",
@@ -2839,6 +2843,29 @@
         "newCodes": "Nové obnovovací kódy",
         "copyAll": "Kopírovat vše"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Děkujeme za hlášení. Na této stránce ho můžete kdykoli sledovat a ve zprávách níže doplnit informace.",
+      "introClosed": "Děkujeme za vaše hlášení. Je uzavřené, takže k němu už nelze přidávat zprávy. Máte-li nové informace, napište na <email>abusebox@appbox.co</email>.",
+      "policyLink": "Co musí hlášení zneužití obsahovat",
+      "resolve": "Vyřešit a uzavřít",
+      "resolveTitle": "Vyřešit toto hlášení?",
+      "resolveDescription": "Tím se případ uzavře. Z této stránky ho nelze znovu otevřít.",
+      "resolveFailed": "Hlášení se nepodařilo uzavřít. Zkuste to prosím znovu.",
+      "closedTitle": "Hlášení uzavřeno",
+      "closedDescription": "Děkujeme. Poslali jsme vám e-mailem nový odkaz na toto hlášení, protože ten, který jste použili, už nefunguje.",
+      "yourReport": "Vaše hlášení",
+      "messages": "Zprávy",
+      "reportId": "ID hlášení",
+      "allegedDate": "Uváděné datum",
+      "notifier": "Stěžovatel",
+      "ip": "IP adresa",
+      "port": "Port",
+      "filename": "Název souboru",
+      "noLinkTitle": "Neplatný nebo chybějící odkaz",
+      "noLinkDescription": "Tato stránka potřebuje odkaz z e-mailu k vašemu hlášení zneužití. Otevřete ji z e-mailu, který jsme vám poslali.",
+      "notFoundTitle": "Hlášení nenalezeno",
+      "notFoundDescription": "Toto hlášení možná neexistuje nebo platnost odkazu vypršela."
     },
     "comments": {
       "title": "Komentáře",
