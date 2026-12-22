@@ -15,6 +15,7 @@ import {
 } from "../ui/field-parts"
 import { BaseDomainSelector } from "./base-domain-selector"
 import { DnsVerificationPanel } from "./dns-verification-panel"
+import { HostModeToggle } from "./host-mode-toggle"
 import { SUBDOMAIN_VALIDATION_FAILED } from "./logic"
 
 /* -------------------------------------------------------------------------- */
@@ -27,6 +28,8 @@ export interface DomainSectionState {
   domainType: DomainType
   selectedDomainId: string
   subdomain: string
+  /** Custom domains only: install on the base domain itself (example.com). */
+  rootDomain: boolean
   dnsVerified: boolean
 }
 
@@ -34,6 +37,8 @@ interface DomainSectionProps {
   selectedCyloId: string
   selectedCylo: Cylo | null
   state: DomainSectionState
+  /** Offer the base domain itself as well as a subdomain of it. */
+  allowRootDomain?: boolean
   domainError?: string
   subdomainError?: string
   onChange: (next: Partial<DomainSectionState>) => void
@@ -85,6 +90,39 @@ function DomainTypeToggle({
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Availability                                                               */
+/* -------------------------------------------------------------------------- */
+
+/** The availability check's verdict on a subdomain, or on the domain itself. */
+function AvailabilityIndicator({
+  availabilityState,
+  fullDomain,
+  takenMessage
+}: {
+  availabilityState: AvailabilityState
+  fullDomain: string
+  takenMessage: string
+}) {
+  const t = useTranslations("appstore")
+  if (availabilityState === "idle") return null
+  return (
+    <div
+      className={cn(
+        "text-sm leading-snug",
+        availabilityState === "available" && "text-kumo-success",
+        availabilityState === "taken" && "text-kumo-danger"
+      )}
+    >
+      {availabilityState === "checking" && (
+        <LoadingRow>{t("install.validation.validating")}</LoadingRow>
+      )}
+      {availabilityState === "available" && `✓ ${fullDomain}`}
+      {availabilityState === "taken" && takenMessage}
+    </div>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Subdomain field                                                            */
 /* -------------------------------------------------------------------------- */
 
@@ -124,22 +162,12 @@ function SubdomainField({
         <InputGroup.Suffix>{suffix}</InputGroup.Suffix>
       </InputGroup>
 
-      {/* Availability indicator */}
-      {showAvailability && availabilityState !== "idle" && (
-        <div
-          className={cn(
-            "text-sm leading-snug",
-            availabilityState === "available" && "text-kumo-success",
-            availabilityState === "taken" && "text-kumo-danger"
-          )}
-        >
-          {availabilityState === "checking" && (
-            <LoadingRow>{t("install.validation.validating")}</LoadingRow>
-          )}
-          {availabilityState === "available" && `✓ ${fullDomain}`}
-          {availabilityState === "taken" &&
-            t("install.validation.subdomainInUse")}
-        </div>
+      {showAvailability && (
+        <AvailabilityIndicator
+          availabilityState={availabilityState}
+          fullDomain={fullDomain}
+          takenMessage={t("install.validation.subdomainInUse")}
+        />
       )}
       {subdomainError && <FieldError>{subdomainError}</FieldError>}
     </div>
@@ -269,11 +297,14 @@ function CustomDomainSection({
   selectedCylo,
   selectedDomainId,
   subdomain,
+  rootDomain,
+  allowRootDomain,
   dnsVerified,
   domainError,
   subdomainError,
   onDomainChange,
   onSubdomainChange,
+  onRootDomainChange,
   onSubdomainError,
   onDnsVerified
 }: {
@@ -281,11 +312,14 @@ function CustomDomainSection({
   selectedCylo: Cylo | null
   selectedDomainId: string
   subdomain: string
+  rootDomain: boolean
+  allowRootDomain: boolean
   dnsVerified: boolean
   domainError?: string
   subdomainError?: string
   onDomainChange: (id: string, domain: DomainOption | null) => void
   onSubdomainChange: (value: string) => void
+  onRootDomainChange: (rootDomain: boolean) => void
   onSubdomainError: (err: string | undefined) => void
   onDnsVerified: (verified: boolean) => void
 }) {
@@ -307,14 +341,14 @@ function CustomDomainSection({
     })
   }, [selectedCyloId])
 
-  // Subdomain availability check (debounced)
+  // Subdomain (or root domain) availability check (debounced)
   useEffect(() => {
-    if (!subdomain || !selectedDomainId) {
+    if ((!rootDomain && !subdomain) || !selectedDomainId) {
       queueMicrotask(() => setAvailabilityState("idle"))
       return
     }
     let cancelled = false
-    if (!validInstallSubdomain(subdomain)) {
+    if (!rootDomain && !validInstallSubdomain(subdomain)) {
       queueMicrotask(() => {
         if (cancelled) return
         setAvailabilityState("idle")
@@ -334,7 +368,8 @@ function CustomDomainSection({
       try {
         const available = await validateSubdomain(
           subdomain,
-          Number(selectedDomainId)
+          Number(selectedDomainId),
+          { rootDomain }
         )
         if (cancelled) return
         setAvailabilityState(available ? "available" : "taken")
@@ -353,10 +388,15 @@ function CustomDomainSection({
       cancelled = true
       if (availabilityTimer.current) clearTimeout(availabilityTimer.current)
     }
-  }, [subdomain, selectedDomainId, onSubdomainError, t])
+  }, [subdomain, rootDomain, selectedDomainId, onSubdomainError, t])
 
-  const fullDomain =
-    selectedDomain && subdomain ? `${subdomain}.${selectedDomain.domain}` : ""
+  const fullDomain = !selectedDomain
+    ? ""
+    : rootDomain
+      ? selectedDomain.domain
+      : subdomain
+        ? `${subdomain}.${selectedDomain.domain}`
+        : ""
 
   return (
     <div className="grid gap-4">
@@ -375,8 +415,33 @@ function CustomDomainSection({
         />
       </FieldBlock>
 
+      {/* Subdomain or the base domain itself */}
+      {selectedDomain && allowRootDomain && (
+        <FieldBlock label={t("install.domain.hostMode")}>
+          <HostModeToggle
+            rootDomain={rootDomain}
+            domain={selectedDomain.domain}
+            onChange={onRootDomainChange}
+          />
+        </FieldBlock>
+      )}
+
+      {/* Root domain availability */}
+      {selectedDomain && rootDomain && (
+        <div className="grid gap-2">
+          <AvailabilityIndicator
+            availabilityState={availabilityState}
+            fullDomain={fullDomain}
+            takenMessage={t("install.validation.rootDomainInUse", {
+              domain: selectedDomain.domain
+            })}
+          />
+          {subdomainError && <FieldError>{subdomainError}</FieldError>}
+        </div>
+      )}
+
       {/* Subdomain input */}
-      {selectedDomain && (
+      {selectedDomain && !rootDomain && (
         <SubdomainField
           subdomain={subdomain}
           suffix={`.${selectedDomain.domain}`}
@@ -388,13 +453,14 @@ function CustomDomainSection({
         />
       )}
 
-      {/* DNS verification panel (shown once subdomain + domain are both set and available) */}
+      {/* DNS verification panel (shown once the host and domain are both set and available) */}
       {selectedDomain &&
-        subdomain &&
+        (rootDomain || subdomain) &&
         availabilityState === "available" &&
         selectedCylo && (
           <DnsVerificationPanel
             subdomain={subdomain}
+            rootDomain={rootDomain}
             domainId={Number(selectedDomainId)}
             cyloId={selectedCylo.id}
             fullDomain={fullDomain}
@@ -415,6 +481,7 @@ export function DomainSection({
   selectedCyloId,
   selectedCylo,
   state,
+  allowRootDomain = false,
   domainError,
   subdomainError,
   onChange,
@@ -428,11 +495,21 @@ export function DomainSection({
       domainType: type,
       selectedDomainId: "",
       subdomain: "",
+      rootDomain: false,
       dnsVerified: false
     })
     onDomainError(undefined)
     onSubdomainError(undefined)
   }
+
+  const handleRootDomainChange = useCallback(
+    (rootDomain: boolean) => {
+      if (rootDomain === state.rootDomain) return
+      onChange({ rootDomain, dnsVerified: false })
+      onSubdomainError(undefined)
+    },
+    [state.rootDomain, onChange, onSubdomainError]
+  )
 
   const handleDomainChange = useCallback(
     (_id: string, _domain: DomainOption | null) => {
@@ -484,11 +561,14 @@ export function DomainSection({
           selectedCylo={selectedCylo}
           selectedDomainId={state.selectedDomainId}
           subdomain={state.subdomain}
+          rootDomain={allowRootDomain && state.rootDomain}
+          allowRootDomain={allowRootDomain}
           dnsVerified={state.dnsVerified}
           domainError={domainError}
           subdomainError={subdomainError}
           onDomainChange={handleDomainChange}
           onSubdomainChange={handleSubdomainChange}
+          onRootDomainChange={handleRootDomainChange}
           onSubdomainError={onSubdomainError}
           onDnsVerified={handleDnsVerified}
         />
