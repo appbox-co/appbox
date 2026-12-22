@@ -4,8 +4,13 @@ import { useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
 import { Button, Dialog, Empty, Link, Loader } from "@cloudflare/kumo"
-import { CheckIcon, LinkBreakIcon } from "@phosphor-icons/react"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import {
+  CheckCircleIcon,
+  CheckIcon,
+  LinkBreakIcon,
+  type Icon
+} from "@phosphor-icons/react"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { toast } from "sonner"
 import {
   getAbuseReportWithToken,
@@ -13,7 +18,7 @@ import {
   type AbuseReportDetail
 } from "@/api/account/account"
 import { AbuseTimeline } from "../account/abuse-report-view"
-import { AbuseStatusBadge } from "../account/abuse-status"
+import { AbuseGroupBadge, AbuseStatusBadge } from "../account/abuse-status"
 import { Comments } from "../comments/comments"
 import { kumoRoutes } from "../kumo-routes"
 import { AppRow } from "../site-apps/app-row"
@@ -23,11 +28,19 @@ import { ShortDate } from "../ui/short-date"
 /** Waiting for our customer's answer: the one status the reporter can end. */
 const WAITING_FOR_RESPONSE = 1
 
+/**
+ * Our team is looking into it. Their labels say why the automatic check
+ * failed, which reads as a refusal to the person who sent the report.
+ */
+const UNDER_INVESTIGATION = [5, 6, 9, 10, 11]
+
 /** A screen with nothing but a message, in place of the report. */
 function Message({
+  icon: MessageIcon = LinkBreakIcon,
   title,
   description
 }: {
+  icon?: Icon
   title: string
   description: string
 }) {
@@ -36,7 +49,7 @@ function Message({
       <div className="grid justify-items-center px-6 py-28">
         <Empty
           className="border-0 bg-transparent"
-          icon={<LinkBreakIcon size={40} />}
+          icon={<MessageIcon size={40} />}
           title={title}
           description={description}
         />
@@ -85,27 +98,35 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
   const tAccount = useTranslations("kumo.account")
   const tCommon = useTranslations("kumo.common")
   const token = useSearchParams().get("token") ?? ""
-  const queryClient = useQueryClient()
   const [confirmOpen, setConfirmOpen] = useState(false)
 
-  const queryKey = ["abuseReports", "complainant", reportId, token]
-  const { data: report, isLoading } = useQuery({
-    queryKey,
+  const {
+    data: report,
+    isLoading,
+    error
+  } = useQuery({
+    queryKey: ["abuseReports", "complainant", reportId, token],
     queryFn: () => getAbuseReportWithToken(reportId, token),
     enabled: token.length > 0
   })
   const resolve = useMutation({
     mutationFn: () => resolveAbuseReportWithToken(reportId, token),
-    onSuccess: () => {
-      setConfirmOpen(false)
-      queryClient.invalidateQueries({ queryKey })
-    },
     onError: () => toast.error(t("resolveFailed"))
   })
 
   if (!token) {
     return (
       <Message title={t("noLinkTitle")} description={t("noLinkDescription")} />
+    )
+  }
+  // Closing replaces the link's token, so nothing more can be read with it.
+  if (resolve.isSuccess) {
+    return (
+      <Message
+        icon={CheckCircleIcon}
+        title={t("closedTitle")}
+        description={t("closedDescription")}
+      />
     )
   }
   if (isLoading) {
@@ -117,7 +138,7 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
       </section>
     )
   }
-  if (!report) {
+  if (error || !report) {
     return (
       <Message
         title={t("notFoundTitle")}
@@ -135,10 +156,14 @@ export function AbuseComplainantView({ reportId }: { reportId: string }) {
               <h1 className="text-3xl font-semibold text-balance">
                 {tAccount("abuse.report")}
               </h1>
-              <AbuseStatusBadge
-                status={report.status}
-                statusCode={report.statusCode}
-              />
+              {UNDER_INVESTIGATION.includes(report.statusCode) ? (
+                <AbuseGroupBadge group="open" />
+              ) : (
+                <AbuseStatusBadge
+                  status={report.status}
+                  statusCode={report.statusCode}
+                />
+              )}
             </div>
             <p className="ks-tagline">{t("intro")}</p>
             <Link

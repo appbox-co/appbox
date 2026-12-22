@@ -373,12 +373,15 @@ export function ConsentView() {
     if (!requestId) return
     let cancelled = false
 
-    let scopes: Loadable<ApiKeyScopeCatalog> = { status: "error" }
-    loadConsent(requestId, locale, (data) => {
-      scopes = { status: "ready", data }
-    }).then((next) => {
+    loadConsent(requestId, locale).then((next) => {
       if (cancelled || !next) return
-      setCatalog(scopes)
+      if (next.status === "ready") {
+        setCatalog(
+          next.catalog
+            ? { status: "ready", data: next.catalog }
+            : { status: "error" }
+        )
+      }
       setState(next)
     })
 

@@ -27,7 +27,7 @@ import { QuestionBand } from "../site-apps/question-band"
 import type { AppIcons, CatalogueApp } from "../site-home/catalogue"
 import { HeroScene } from "../site-home/hero-scene"
 import { InstallScene } from "../site-home/install-scene"
-import { AppsWall } from "../site-home/live-parts"
+import { AppsWall, InstallCounter } from "../site-home/live-parts"
 import { Fact, FeatureRow, Heading } from "../site-home/parts"
 import { Plans, type OrderLinks } from "../site-home/plans"
 import { ConnectScene } from "../site-home/small-scenes"
@@ -149,8 +149,13 @@ export function RedditView({
     () => ({
       buildUrl: (billingUrl, cycle) =>
         redditOrderUrl(billingUrl, cycle, landingId, attribution),
-      prepareUrl: (url) =>
-        hasAdvertisingConsent() ? directRedditOrderUrl(url) : url
+      prepareUrl: (url) => {
+        if (!hasAdvertisingConsent()) return url
+        // /reddit/order counts the click but leaves out the click id, which
+        // billing needs: count it there, and go straight to billing.
+        fetch(url, { redirect: "manual", keepalive: true }).catch(() => {})
+        return directRedditOrderUrl(url)
+      }
     }),
     [landingId, attribution]
   )
@@ -191,6 +196,7 @@ export function RedditView({
               {t("cta.secondary")}
             </LinkButton>
           </div>
+          <InstallCounter />
         </div>
         <div className="ks-art ks-hero-art">
           <HeroScene icons={icons} />
