@@ -2650,7 +2650,7 @@
       "readGuide": "阅读指南",
       "howAllTitle": "Appbox 上的全部应用",
       "howAll": "你的应用会在原有端口上通过该地址响应。80 和 443 端口的网址会移到 Appbox 的主地址。分配只需几秒。",
-      "howOne": "该地址的所有端口（包括 80 和 443）只属于这一个应用。Docker 应用几秒内生效，Windows VPS 约五分钟内生效，Linux VPS 在下次重启时生效。",
+      "howOne": "该地址的所有端口（包括 80 和 443）只属于这一个应用。Docker 应用几秒内生效，Windows VPS 约五分钟内生效。Linux VPS 在重启后应用地址变更。变更后请等待五分钟，再从其页面重启。",
       "howOutboundTitle": "出站连接",
       "howOutbound": "新的出站连接从主地址发出：所有应用使用 Appbox 的主地址，或应用使用自己的主地址。",
       "howPriceTitle": "价格和地区",

@@ -2656,7 +2656,7 @@
       "readGuide": "Citește ghidul",
       "howAllTitle": "Toate aplicațiile de pe un Appbox",
       "howAll": "Aplicațiile tale răspund la adresă pe porturile pe care le folosesc deja. Adresele web pe porturile 80 și 443 trec pe adresa principală a Appbox-ului. Alocarea durează câteva secunde.",
-      "howOne": "Adresa aparține doar acelei aplicații, pe toate porturile, inclusiv 80 și 443. O aplicație Docker o primește în câteva secunde, un VPS Windows în aproximativ cinci minute, iar un VPS Linux la următoarea repornire.",
+      "howOne": "Adresa aparține doar acelei aplicații, pe toate porturile, inclusiv 80 și 443. O aplicație Docker o primește în câteva secunde, iar un VPS Windows în aproximativ cinci minute. Un VPS Linux preia modificările de adresă la repornire. După o modificare, așteaptă cinci minute, apoi repornește-l din pagina lui.",
       "howOutboundTitle": "Conexiuni de ieșire",
       "howOutbound": "Noile conexiuni de ieșire pleacă de la adresa principală: cea a Appbox-ului pentru toate aplicațiile sale sau cea proprie a aplicației.",
       "howPriceTitle": "Preț și locație",

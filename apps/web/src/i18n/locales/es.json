@@ -2656,7 +2656,7 @@
       "readGuide": "Leer la guía",
       "howAllTitle": "Todas las apps de un Appbox",
       "howAll": "Tus apps responden en la dirección en los puertos que ya usan. Las direcciones web de los puertos 80 y 443 pasan a la dirección principal del Appbox. La asignación tarda unos segundos.",
-      "howOne": "La dirección pertenece solo a esa app, en todos los puertos, incluidos el 80 y el 443. Una app Docker la recibe en segundos, un VPS Windows en unos cinco minutos y un VPS Linux en su siguiente reinicio.",
+      "howOne": "La dirección pertenece solo a esa app, en todos los puertos, incluidos el 80 y el 443. Una app Docker la recibe en segundos y un VPS Windows en unos cinco minutos. Un VPS Linux aplica los cambios de dirección al reiniciarse. Después de un cambio, espera cinco minutos y reinícialo desde su página.",
       "howOutboundTitle": "Conexiones salientes",
       "howOutbound": "Las nuevas conexiones salientes salen desde la dirección principal: la del Appbox para todas sus apps, o la propia de la app.",
       "howPriceTitle": "Precio y ubicación",

@@ -2656,7 +2656,7 @@
       "readGuide": "Läs guiden",
       "howAllTitle": "Alla appar på en Appbox",
       "howAll": "Dina appar svarar på adressen via de portar de redan använder. Webbadresser på port 80 och 443 flyttar till Appboxens primära adress. Tilldelningen tar några sekunder.",
-      "howOne": "Adressen tillhör bara den appen, på alla portar, även 80 och 443. En Docker-app får den inom några sekunder, en Windows-VPS inom ungefär fem minuter och en Linux-VPS när den startar om nästa gång.",
+      "howOne": "Adressen tillhör bara den appen, på alla portar, även 80 och 443. En Docker-app får den inom några sekunder och en Windows-VPS inom ungefär fem minuter. En Linux-VPS får adressändringar när den startar om. Vänta fem minuter efter en ändring och starta sedan om den från dess sida.",
       "howOutboundTitle": "Utgående anslutningar",
       "howOutbound": "Nya utgående anslutningar går från den primära adressen: Appboxens för alla dess appar, eller appens egen.",
       "howPriceTitle": "Pris och plats",

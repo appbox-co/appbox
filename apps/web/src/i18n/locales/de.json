@@ -2656,7 +2656,7 @@
       "readGuide": "Anleitung lesen",
       "howAllTitle": "Alle Apps einer Appbox",
       "howAll": "Deine Apps antworten auf der Adresse über die Ports, die sie schon nutzen. Webadressen auf den Ports 80 und 443 ziehen auf die primäre Adresse der Appbox um. Das Zuweisen dauert ein paar Sekunden.",
-      "howOne": "Die Adresse gehört allein dieser App, auf allen Ports, auch 80 und 443. Eine Docker-App erhält sie innerhalb von Sekunden, ein Windows-VPS in etwa fünf Minuten und ein Linux-VPS beim nächsten Neustart.",
+      "howOne": "Die Adresse gehört allein dieser App, auf allen Ports, auch 80 und 443. Eine Docker-App erhält sie innerhalb von Sekunden, ein Windows-VPS in etwa fünf Minuten. Ein Linux-VPS übernimmt Adressänderungen beim Neustart. Warte nach einer Änderung fünf Minuten und starte ihn dann auf seiner Seite neu.",
       "howOutboundTitle": "Ausgehende Verbindungen",
       "howOutbound": "Neue ausgehende Verbindungen laufen über die primäre Adresse: die der Appbox für alle ihre Apps oder die eigene der App.",
       "howPriceTitle": "Preis und Standort",
