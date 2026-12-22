@@ -11,18 +11,6 @@ import { STATS_COLORS } from "../ui/stats-chart"
 import { UsageRing } from "../ui/usage-ring"
 
 /**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  storage: "Storage",
-  appSlots: "App slots",
-  bandwidth: "Bandwidth (30 days)",
-  boost: "Boost slots used",
-  boostSlots: (count: number) => `${count} slot${count === 1 ? "" : "s"}`
-} as const
-
-/**
  * Colour of the backups share of storage, in the bar and on the disk chart:
  * Kumo's neutral second series.
  */
@@ -227,17 +215,18 @@ function StripCell({
 }
 
 export function UsageStrip({ figures }: { figures: UsageFigures }) {
+  const t = useTranslations("kumo.appbox")
   const slotsPercent = percentOf(figures.slotsUsed, figures.slotsTotal)
 
   return (
     <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg bg-kumo-hairline shadow-xs ring ring-kumo-line sm:grid-cols-2 lg:grid-cols-4">
       <StripCell
-        label={COPY.storage}
+        label={t("storage")}
         value={formatStorageGB(figures.storageUsed)}
         suffix={`/ ${formatStorageGB(figures.storageTotal)}`}
       >
         <StorageMeter
-          label={COPY.storage}
+          label={t("storage")}
           used={figures.storageUsed}
           total={figures.storageTotal}
           parts={figures.storageParts}
@@ -245,25 +234,25 @@ export function UsageStrip({ figures }: { figures: UsageFigures }) {
         {figures.storageParts && <StorageLegend parts={figures.storageParts} />}
       </StripCell>
       <StripCell
-        label={COPY.bandwidth}
+        label={t("bandwidth")}
         value={formatBytes(figures.uploadUsed + figures.downloadUsed)}
       >
         <Transfer up={figures.uploadUsed} down={figures.downloadUsed} />
       </StripCell>
       <StripCell
-        label={COPY.appSlots}
+        label={t("appSlots")}
         value={String(figures.slotsUsed)}
         suffix={`/ ${figures.slotsTotal}`}
       >
         <Meter
-          label={COPY.appSlots}
+          label={t("appSlots")}
           percent={slotsPercent}
           valueText={`${figures.slotsUsed} / ${figures.slotsTotal}`}
         />
       </StripCell>
       <StripCell
-        label={COPY.boost}
-        value={COPY.boostSlots(figures.boostSlots)}
+        label={t("boostSlotsUsed")}
+        value={t("slotCount", { count: figures.boostSlots })}
       />
     </dl>
   )
@@ -307,6 +296,7 @@ export function UsageRailSection({
   /** A small button beside the title. */
   action?: ReactNode
 }) {
+  const t = useTranslations("kumo.appbox")
   return (
     <section className="grid grid-cols-1 gap-1 border-b border-kumo-line px-5 pt-5 pb-3">
       <div className="flex min-h-7 items-center justify-between gap-3">
@@ -316,7 +306,7 @@ export function UsageRailSection({
       <dl className="grid grid-cols-1 divide-y divide-dashed divide-kumo-line">
         <RailRow
           ring={percentOf(figures.storageUsed, figures.storageTotal)}
-          label={COPY.storage}
+          label={t("storage")}
         >
           <span>
             {formatStorageGB(figures.storageUsed)} /{" "}
@@ -331,18 +321,18 @@ export function UsageRailSection({
         </RailRow>
         <RailRow
           ring={percentOf(figures.slotsUsed, figures.slotsTotal)}
-          label={COPY.appSlots}
+          label={t("appSlots")}
         >
           <span>
             {figures.slotsUsed} / {figures.slotsTotal}
           </span>
         </RailRow>
-        <RailRow label={COPY.bandwidth}>
+        <RailRow label={t("bandwidth")}>
           <span>{formatBytes(figures.uploadUsed + figures.downloadUsed)}</span>
           <Transfer up={figures.uploadUsed} down={figures.downloadUsed} />
         </RailRow>
-        <RailRow label={COPY.boost}>
-          <span>{COPY.boostSlots(figures.boostSlots)}</span>
+        <RailRow label={t("boostSlotsUsed")}>
+          <span>{t("slotCount", { count: figures.boostSlots })}</span>
         </RailRow>
       </dl>
     </section>

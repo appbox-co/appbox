@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState, type ReactNode } from "react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Tabs } from "@cloudflare/kumo"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import { useCyloStats } from "@/api/cylos/hooks/use-cylos"
@@ -17,19 +17,6 @@ import {
   type MetricState
 } from "../ui/stats-metric"
 import { KUMO_BACKUP_COLOR } from "./usage-summary"
-
-/**
- * Prototype-only copy, in English and sentence case. The series names are
- * hard-coded on the current page too; the chart titles are translated.
- */
-const COPY = {
-  title: "Usage over time",
-  used: "Used",
-  totalIo: "Total I/O",
-  userIo: "User I/O",
-  upload: "Upload",
-  download: "Download"
-} as const
 
 /* -------------------------------------------------------------------------- */
 /*  Stat helpers                                                               */
@@ -59,29 +46,31 @@ export const TIME_RANGES = [
   { label: "30d", value: "30d" }
 ]
 
-function makeXAxisFormatter(range: string) {
+function makeXAxisFormatter(range: string, locale: string) {
   return (value: unknown): string => {
     const date = new Date(value as string)
     if (isNaN(date.getTime())) return ""
     if (range === "24h") {
-      return date.toLocaleTimeString("en-US", {
+      return date.toLocaleTimeString(locale, {
         hour: "2-digit",
         minute: "2-digit"
       })
     }
-    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    return date.toLocaleDateString(locale, { month: "short", day: "numeric" })
   }
 }
 
-function formatTooltipLabel(value: unknown): string {
-  const date = new Date(value as string)
-  if (isNaN(date.getTime())) return String(value)
-  return date.toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  })
+function makeTooltipLabelFormatter(locale: string) {
+  return (value: unknown): string => {
+    const date = new Date(value as string)
+    if (isNaN(date.getTime())) return String(value)
+    return date.toLocaleString(locale, {
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    })
+  }
 }
 
 function formatBytesAxis(value: unknown): string {
@@ -135,6 +124,8 @@ export function NetworkMetric({
   state: MetricState
   range: string
 }) {
+  const locale = useLocale()
+  const t = useTranslations("kumo.appbox")
   const up = useMemo(() => computeStats(data, "upload"), [data])
   const down = useMemo(() => computeStats(data, "download"), [data])
 
@@ -146,7 +137,7 @@ export function NetworkMetric({
       series={[
         {
           key: "download",
-          label: COPY.download,
+          label: t("download"),
           color: STATS_COLORS.secondary,
           current: down.current,
           peak: down.peak,
@@ -154,7 +145,7 @@ export function NetworkMetric({
         },
         {
           key: "upload",
-          label: COPY.upload,
+          label: t("upload"),
           color: STATS_COLORS.primary,
           current: up.current,
           peak: up.peak,
@@ -165,10 +156,10 @@ export function NetworkMetric({
       data={data}
       state={state}
       format={formatMbpsTooltip}
-      xAxisFormatter={makeXAxisFormatter(range)}
+      xAxisFormatter={makeXAxisFormatter(range, locale)}
       yAxisFormatter={formatMbps}
       tooltipFormatter={formatMbpsTooltip}
-      tooltipLabelFormatter={formatTooltipLabel}
+      tooltipLabelFormatter={makeTooltipLabelFormatter(locale)}
       yAxisWidth={88}
     />
   )
@@ -187,7 +178,9 @@ export function NetworkMetric({
  * subscribing to its channel are left to the page around it.
  */
 export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
+  const locale = useLocale()
   const t = useTranslations("appboxmanager")
+  const tKumo = useTranslations("kumo.appbox")
   const cyloId = cylo.id
 
   const [statsRange, setStatsRange] = useState("24h")
@@ -261,7 +254,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
       : []),
     {
       key: "used",
-      label: COPY.used,
+      label: tKumo("used"),
       color: STATS_COLORS.primary,
       current: diskStats.current,
       peak: diskStats.peak
@@ -294,16 +287,16 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
         }
       : undefined
 
-  const xAxisFormatter = makeXAxisFormatter(statsRange)
+  const xAxisFormatter = makeXAxisFormatter(statsRange, locale)
 
-  // The current page draws an empty chart once a range arrives with no
+  // The older page draws an empty chart once a range arrives with no
   // points; here that is the same "Not enough data" as on the app page.
   const stateOf = (data: unknown[]): MetricState =>
     !stats ? "loading" : data.length === 0 ? "empty" : "ready"
 
   return (
     <Panel
-      title={COPY.title}
+      title={tKumo("usageOverTime")}
       flush
       action={
         <Tabs
@@ -328,7 +321,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
           xAxisFormatter={xAxisFormatter}
           yAxisFormatter={formatBytesAxis}
           tooltipFormatter={formatBytesTooltip}
-          tooltipLabelFormatter={formatTooltipLabel}
+          tooltipLabelFormatter={makeTooltipLabelFormatter(locale)}
           yAxisWidth={64}
           threshold={capacityLine}
         />
@@ -340,7 +333,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
           series={[
             {
               key: "user_util",
-              label: COPY.userIo,
+              label: tKumo("userIo"),
               color: STATS_COLORS.secondary,
               current: ioUserStats.current,
               peak: ioUserStats.peak,
@@ -348,7 +341,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
             },
             {
               key: "io_util",
-              label: COPY.totalIo,
+              label: tKumo("totalIo"),
               color: STATS_COLORS.primary,
               current: ioTotalStats.current,
               peak: ioTotalStats.peak,
@@ -362,7 +355,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
           xAxisFormatter={xAxisFormatter}
           yAxisFormatter={formatPercent}
           tooltipFormatter={formatPercentTooltip}
-          tooltipLabelFormatter={formatTooltipLabel}
+          tooltipLabelFormatter={makeTooltipLabelFormatter(locale)}
           threshold={ioPeakLine}
         />
 

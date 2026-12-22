@@ -3,8 +3,12 @@ import { notFound } from "next/navigation"
 import { getApps } from "@/api/appbox/apps"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../../_components/kumo-routes"
-import { getDoc } from "../../../_components/site-docs/docs-data"
 import { SiteDocView } from "../../../_components/site-docs/doc-view"
+import { getDoc } from "../../../_components/site-docs/docs-data"
+import { pageMetadata } from "../../../_components/site/page-metadata"
+
+// Rendered on the first visit, then again at most once an hour.
+export const generateStaticParams = () => []
 
 interface KumoDocPageProps {
   params: Promise<{ locale: string; slug: string[] }>
@@ -18,10 +22,12 @@ export async function generateMetadata({
   const { locale, slug } = await params
   const doc = await getDoc(locale, pathOf(slug))
   if (!doc) return {}
-  return {
+  return pageMetadata({
+    locale,
+    path: kumoRoutes.doc(doc.page.path),
     title: `${doc.page.title} · Appbox Docs`,
     description: doc.page.description
-  }
+  })
 }
 
 /** One docs page: its text, its place in the docs and what's next. */

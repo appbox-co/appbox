@@ -23,7 +23,7 @@ interface AppOverride {
 
 type OverridesMap = Record<number, AppOverride> // appId → override
 
-/** The current design's key, so an override set in either design shows in both. */
+/** The older design's key, so an override set in either design shows in both. */
 const OVERRIDES_KEY = "installed-app-dev-panel-overrides"
 const COLLAPSED_KEY = "installed-app-dev-panel-collapsed"
 
