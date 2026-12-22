@@ -37,9 +37,30 @@ import {
   abuseGroup,
   AbuseGroupBadge,
   AbuseStatusBadge,
-  useAbuseStatusText,
+  splitAbuseStatus,
   type AbuseGroup
 } from "./abuse-status"
+
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  title: "Abuse reports",
+  appbox: "Appbox",
+  allStatuses: "All statuses",
+  searchPlaceholder: "Search by subject, ID, Appbox or complainant",
+  clearSearch: "Clear search",
+  sort: "Sort by",
+  customSort: "Custom order",
+  filterTo: (status: string) => `Show only reports ${status.toLowerCase()}`,
+  loadFailed: "Failed to load abuse reports. Please try again.",
+  emptyTitle: "No abuse reports",
+  emptyHint: "Nothing has been reported against your account.",
+  noMatchTitle: "No reports match those filters",
+  noMatchHint: "Try a different search or status.",
+  clearFilters: "Clear filters"
+} as const
 
 export interface AbuseReportsViewProps {
   /** Every abuse report on the account. */
@@ -58,8 +79,6 @@ interface Row {
   /** The reference people quote: the provider's id when there is one. */
   reference: string
   group: AbuseGroup
-  /** The whole status in the page's language, for search. */
-  statusText: string
   /** What happened, from the bracketed part of the status, if any. */
   statusDetail: string | null
 }
@@ -87,19 +106,15 @@ const SORTERS: Record<SortKey, (a: Row, b: Row) => number> = {
 }
 
 /** The sort menu shown on small screens, where there are no column headers. */
-const SORT_PRESETS = [
-  { value: "date:desc", labelKey: "abuse.newestFirst", sort: DEFAULT_SORT },
+const SORT_PRESETS: { value: string; label: string; sort: Sort }[] = [
+  { value: "date:desc", label: "Newest first", sort: DEFAULT_SORT },
   {
     value: "date:asc",
-    labelKey: "abuse.oldestFirst",
+    label: "Oldest first",
     sort: { key: "date", dir: "asc" }
   },
-  {
-    value: "status:asc",
-    labelKey: "abuse.sortStatus",
-    sort: { key: "status", dir: "asc" }
-  }
-] as const satisfies readonly { value: string; labelKey: string; sort: Sort }[]
+  { value: "status:asc", label: "Status", sort: { key: "status", dir: "asc" } }
+]
 
 /* -------------------------------------------------------------------------- */
 /*  Cells                                                                      */
@@ -131,7 +146,7 @@ function Status({ row, className }: { row: Row; className?: string }) {
       {row.statusDetail && (
         <span
           title={row.statusDetail}
-          className="max-w-full truncate first-letter:uppercase text-kumo-subtle"
+          className="max-w-full truncate text-kumo-subtle"
         >
           {row.statusDetail}
         </span>
@@ -205,7 +220,7 @@ function ReportCard({ row }: { row: Row }) {
       value: <span className="font-mono text-[0.9em]">{row.reference}</span>
     },
     {
-      label: "Appbox",
+      label: COPY.appbox,
       value: report.cyloname ? (
         <span className="font-mono text-[0.9em]">{report.cyloname}</span>
       ) : null
@@ -254,31 +269,24 @@ function ReportCard({ row }: { row: Row }) {
  */
 export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
   const t = useTranslations("account")
-  const tKumo = useTranslations("kumo.account")
-  const tCommon = useTranslations("kumo.common")
-  const statusTextOf = useAbuseStatusText()
 
   const [query, setQuery] = useState("")
   const [group, setGroup] = useState<string>(ALL_GROUPS)
 
   const all = reports.status === "ready" ? reports.data : []
-  const rows: Row[] = all.map((report) => {
-    const text = statusTextOf(report.status, report.statusCode)
-    return {
-      report,
-      reference: `#${report.isp_id ?? report.id}`,
-      group: abuseGroup(report.status, report.statusCode),
-      statusText: text.full,
-      statusDetail: text.detail
-    }
-  })
+  const rows: Row[] = all.map((report) => ({
+    report,
+    reference: `#${report.isp_id ?? report.id}`,
+    group: abuseGroup(report.status, report.statusCode),
+    statusDetail: splitAbuseStatus(report.status).detail
+  }))
 
   const needle = query.trim().toLowerCase()
   const matches = rows.filter(
     (row) =>
       (group === ALL_GROUPS || row.group === group) &&
       (!needle ||
-        `${row.reference} ${row.report.subject} ${row.report.cyloname ?? ""} ${row.report.complainant} ${row.statusText}`
+        `${row.reference} ${row.report.subject} ${row.report.cyloname ?? ""} ${row.report.complainant} ${row.report.status}`
           .toLowerCase()
           .includes(needle))
   )
@@ -311,7 +319,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
     value: entry.value,
     count: rows.filter((row) => row.group === entry.value).length,
     badge: <AbuseGroupBadge group={entry.value} />,
-    hint: tKumo(`abuseFilter.${entry.value}`)
+    hint: COPY.filterTo(entry.label)
   })).filter((entry) => entry.count > 0)
 
   return (
@@ -319,7 +327,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
       <header className="grid gap-1.5">
         <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
           <FlagIcon aria-hidden="true" size={24} />
-          {tKumo("abuse.title")}
+          {COPY.title}
         </h1>
         <p className="text-kumo-subtle">{t("abuse.headerDescription")}</p>
       </header>
@@ -348,8 +356,8 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
               </InputGroup.Addon>
               <InputGroup.Input
                 value={query}
-                placeholder={tKumo("abuse.searchPlaceholder")}
-                aria-label={tKumo("abuse.searchPlaceholder")}
+                placeholder={COPY.searchPlaceholder}
+                aria-label={COPY.searchPlaceholder}
                 autoComplete="off"
                 onChange={(event) => {
                   setQuery(event.target.value)
@@ -361,7 +369,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tCommon("clearSearch")}
+                    aria-label={COPY.clearSearch}
                     onClick={() => {
                       setQuery("")
                       firstPage()
@@ -378,27 +386,23 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
               onValueChange={(value) =>
                 filterTo(value ? String(value) : ALL_GROUPS)
               }
-              renderValue={(value) => {
-                const match = ABUSE_GROUPS.find(
-                  (entry) => entry.value === value
-                )
-                return match
-                  ? tKumo(`abuseGroup.${match.value}`)
-                  : tCommon("allStatuses")
-              }}
+              renderValue={(value) =>
+                ABUSE_GROUPS.find((entry) => entry.value === value)?.label ??
+                COPY.allStatuses
+              }
             >
               <Select.Option value={ALL_GROUPS}>
-                {tCommon("allStatuses")}
+                {COPY.allStatuses}
               </Select.Option>
               {ABUSE_GROUPS.map((entry) => (
                 <Select.Option key={entry.value} value={entry.value}>
-                  {tKumo(`abuseGroup.${entry.value}`)}
+                  {entry.label}
                 </Select.Option>
               ))}
             </Select>
 
             <Select
-              aria-label={tCommon("sortBy")}
+              aria-label={COPY.sort}
               className={FILTER_BAR_SELECT}
               value={sortValue}
               onValueChange={(value) => {
@@ -407,16 +411,14 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
                     null
                 )
               }}
-              renderValue={(value) => {
-                const match = SORT_PRESETS.find(
-                  (preset) => preset.value === value
-                )
-                return match ? tKumo(match.labelKey) : tCommon("customOrder")
-              }}
+              renderValue={(value) =>
+                SORT_PRESETS.find((preset) => preset.value === value)?.label ??
+                COPY.customSort
+              }
             >
               {SORT_PRESETS.map((preset) => (
                 <Select.Option key={preset.value} value={preset.value}>
-                  {tKumo(preset.labelKey)}
+                  {preset.label}
                 </Select.Option>
               ))}
             </Select>
@@ -429,7 +431,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
           <Banner
             variant="error"
             icon={<WarningCircleIcon weight="fill" />}
-            title={tKumo("abuse.loadFailed")}
+            title={COPY.loadFailed}
           />
         )}
 
@@ -438,8 +440,8 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
             <Empty
               className={EMPTY_IN_CARD}
               icon={<FlagIcon size={40} />}
-              title={tKumo("abuse.emptyTitle")}
-              description={tKumo("abuse.emptyHint")}
+              title={COPY.emptyTitle}
+              description={COPY.emptyHint}
             />
           </div>
         )}
@@ -449,11 +451,11 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
             <Empty
               className={EMPTY_IN_CARD}
               icon={<FlagIcon size={40} />}
-              title={tKumo("abuse.noMatchTitle")}
-              description={tKumo("abuse.noMatchHint")}
+              title={COPY.noMatchTitle}
+              description={COPY.noMatchHint}
               contents={
                 <Button variant="secondary" onClick={clearFilters}>
-                  {tCommon("clearFilters")}
+                  {COPY.clearFilters}
                 </Button>
               }
             />
@@ -474,7 +476,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
                       onSort={sortBy}
                     />
                     <SortHead
-                      label="Appbox"
+                      label={COPY.appbox}
                       sortKey="appbox"
                       sort={sort}
                       onSort={sortBy}

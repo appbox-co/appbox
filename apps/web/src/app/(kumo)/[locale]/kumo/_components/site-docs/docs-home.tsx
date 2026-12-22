@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { Button, Empty, LinkButton } from "@cloudflare/kumo"
 import {
   ArrowRightIcon,
@@ -32,56 +31,67 @@ import { FilterBar } from "../ui/filter-bar"
 import { LongDate } from "../ui/long-date"
 import type { DocLink, DocSection } from "./docs-data"
 
-/** Tasks people come to the docs for, each answered by one page. `title` is a message key. */
+const COPY = {
+  title: "Docs",
+  tagline: "How to use Appbox, its apps and its API.",
+  search: "Search the docs, such as custom domains",
+  found: (count: number) => `We found ${count} page${count === 1 ? "" : "s"}`,
+  emptyTitle: "No pages match your search",
+  emptyText: "Try other words, or browse the topics.",
+  clearSearch: "Clear search",
+  tasks: "Popular tasks",
+  guides: "App guides",
+  catalogue: "Browse the catalogue",
+  topics: "Docs by topic",
+  recent: "Recently updated",
+  helpTitle: "Can't find what you need?",
+  helpText: "Ask the Appbox team, or start a discussion on GitHub.",
+  contact: "Contact us",
+  discussion: "Start a discussion"
+} as const
+
+/** Tasks people come to the docs for, each answered by one page. */
 const TASKS: { path: string; icon: Icon; title: string }[] = [
-  {
-    path: "platform/custom-domains",
-    icon: GlobeIcon,
-    title: "taskCustomDomains"
-  },
-  { path: "platform/app-boost", icon: LightningIcon, title: "taskAppBoost" },
-  { path: "platform/app-freeze", icon: SnowflakeIcon, title: "taskAppFreeze" },
-  {
-    path: "platform/dedicated-ipv4",
-    icon: NetworkIcon,
-    title: "taskDedicatedIpv4"
-  },
-  { path: "developer-api", icon: CodeIcon, title: "taskApi" },
-  { path: "developer-api/mcp", icon: RobotIcon, title: "taskMcp" }
+  { path: "platform/custom-domains", icon: GlobeIcon, title: "Put an app on your own domain" },
+  { path: "platform/app-boost", icon: LightningIcon, title: "Give an app more memory and CPU" },
+  { path: "platform/app-freeze", icon: SnowflakeIcon, title: "Pause an app and get its slots back" },
+  { path: "platform/dedicated-ipv4", icon: NetworkIcon, title: "Give an Appbox its own IPv4 address" },
+  { path: "developer-api", icon: CodeIcon, title: "Automate your account with the API" },
+  { path: "developer-api/mcp", icon: RobotIcon, title: "Manage Appbox from Claude or ChatGPT" }
 ]
 
-/** Guides to setting up an app, shown with the app's catalogue icon. `title` is a message key. */
+/** Guides to setting up an app, shown with the app's catalogue icon. */
 const GUIDES: { path: string; app: string; title?: string }[] = [
   { path: "apps/nextcloud", app: "Nextcloud" },
   { path: "apps/openclaw-model-provider-setup", app: "OpenClaw" },
   { path: "apps/coolify-deploying-web-apps", app: "Coolify" },
-  { path: "tutorials/mscp", app: "SFTPGo", title: "guideMscp" }
+  { path: "tutorials/mscp", app: "SFTPGo", title: "SFTPGo and mscp" }
 ]
 
 const TOPICS: Record<string, { icon: Icon; text: string }> = {
   platform: {
     icon: SquaresFourIcon,
-    text: "topicPlatform"
+    text: "What every Appbox can do, and how to use it on your apps."
   },
   apps: {
     icon: StorefrontIcon,
-    text: "topicApps"
+    text: "Setting up apps from the catalogue once they're installed."
   },
   tutorials: {
     icon: TerminalWindowIcon,
-    text: "topicTutorials"
+    text: "Longer walkthroughs that use your Appbox with other tools."
   },
   "developer-api": {
     icon: CodeIcon,
-    text: "topicDeveloperApi"
+    text: "Automate your account with API keys: their scopes and every endpoint."
   },
   contributing: {
     icon: UsersThreeIcon,
-    text: "topicContributing"
+    text: "How the docs are written, and how to add a page."
   },
   mdx: {
     icon: FileTextIcon,
-    text: "topicMdx"
+    text: "What a docs page can use: code blocks, components and frontmatter."
   }
 }
 
@@ -134,9 +144,6 @@ export function SiteDocsHome({
   /** App name → icon file, for the app guides. */
   icons: Record<string, string>
 }) {
-  const t = useTranslations("kumo.docs")
-  const tCommon = useTranslations("kumo.common")
-  const tDocs = useTranslations("docs")
   // The catalogue's URL filters; the docs use only the search, `q`.
   const { filters, setFilters } = useAppStoreFilters()
   const { query, changeQuery, clearQuery } = useFilterQuery(filters, setFilters)
@@ -166,14 +173,14 @@ export function SiteDocsHome({
     <div className="ks-docs-main ks-docs-home">
       <header className="ks-docs-home-head">
         <h1 className="ks-h1">
-          {tDocs("docs")}
-          <span>{t("tagline")}</span>
+          {COPY.title}
+          <span>{COPY.tagline}</span>
         </h1>
         <FilterBar>
           <FilterSearchField
             query={query}
             onQueryChange={changeQuery}
-            label={t("search")}
+            label={COPY.search}
           />
         </FilterBar>
       </header>
@@ -183,13 +190,11 @@ export function SiteDocsHome({
           {results.length > 0 ? (
             <>
               <p className="text-kumo-subtle" aria-live="polite">
-                {t("found", { count: results.length })}
+                {COPY.found(results.length)}
               </p>
               <PageRows
                 pages={results}
-                label={(page) => (
-                  <span className="ks-mono">{sectionOf(page)}</span>
-                )}
+                label={(page) => <span className="ks-mono">{sectionOf(page)}</span>}
               />
             </>
           ) : (
@@ -197,11 +202,11 @@ export function SiteDocsHome({
               <Empty
                 className={EMPTY_IN_CARD}
                 icon={<BookOpenIcon size={40} />}
-                title={t("emptyTitle")}
-                description={t("emptyText")}
+                title={COPY.emptyTitle}
+                description={COPY.emptyText}
                 contents={
                   <Button variant="secondary" onClick={clear}>
-                    {tCommon("clearSearch")}
+                    {COPY.clearSearch}
                   </Button>
                 }
               />
@@ -211,23 +216,18 @@ export function SiteDocsHome({
       ) : (
         <>
           <section className="ks-docs-block">
-            <h2 className="ks-docs-h2">{t("tasks")}</h2>
+            <h2 className="ks-docs-h2">{COPY.tasks}</h2>
             <ul className="ks-docs-tasks">
               {TASKS.filter((task) => byPath.has(task.path)).map((task) => {
                 const page = byPath.get(task.path)!
                 return (
                   <li key={task.path}>
-                    <Link
-                      href={kumoRoutes.doc(task.path)}
-                      className="ks-docs-card"
-                    >
+                    <Link href={kumoRoutes.doc(task.path)} className="ks-docs-card">
                       <Badge icon={task.icon} />
                       <span className="grid gap-1">
-                        <span className="font-medium">{t(task.title)}</span>
+                        <span className="font-medium">{task.title}</span>
                         <span className="ks-docs-note">
-                          {[...new Set([page.title, sectionOf(page)])].join(
-                            " · "
-                          )}
+                          {[...new Set([page.title, sectionOf(page)])].join(" · ")}
                         </span>
                       </span>
                     </Link>
@@ -239,19 +239,16 @@ export function SiteDocsHome({
 
           <section className="ks-docs-block">
             <div className="ks-docs-h2-row">
-              <h2 className="ks-docs-h2">{t("guides")}</h2>
+              <h2 className="ks-docs-h2">{COPY.guides}</h2>
               <Link href={kumoRoutes.apps} className="ks-docs-more">
-                {t("catalogue")}
+                {COPY.catalogue}
                 <ArrowRightIcon size={14} aria-hidden="true" />
               </Link>
             </div>
             <ul className="ks-docs-tiles">
               {GUIDES.filter((guide) => byPath.has(guide.path)).map((guide) => (
                 <li key={guide.path}>
-                  <Link
-                    href={kumoRoutes.doc(guide.path)}
-                    className="ks-docs-card"
-                  >
+                  <Link href={kumoRoutes.doc(guide.path)} className="ks-docs-card">
                     <AppIcon
                       icon={icons[guide.app] ?? ""}
                       name={guide.app}
@@ -259,7 +256,7 @@ export function SiteDocsHome({
                     />
                     <span className="grid min-w-0 gap-0.5">
                       <span className="font-medium">
-                        {guide.title ? t(guide.title) : guide.app}
+                        {guide.title ?? guide.app}
                       </span>
                       <span className="ks-docs-note line-clamp-2">
                         {byPath.get(guide.path)!.description}
@@ -272,7 +269,7 @@ export function SiteDocsHome({
           </section>
 
           <section className="ks-docs-block">
-            <h2 className="ks-docs-h2">{t("topics")}</h2>
+            <h2 className="ks-docs-h2">{COPY.topics}</h2>
             <div className="ks-docs-topics">
               {sections.map((section) => (
                 <div key={section.id} className="ks-docs-topic">
@@ -281,14 +278,12 @@ export function SiteDocsHome({
                     <h3 className="ks-docs-topic-title">{section.title}</h3>
                   </div>
                   {TOPICS[section.id] && (
-                    <p className="ks-docs-note">{t(TOPICS[section.id].text)}</p>
+                    <p className="ks-docs-note">{TOPICS[section.id].text}</p>
                   )}
                   <ul className="ks-docs-topic-links">
                     {section.pages.map((page) => (
                       <li key={page.path}>
-                        <Link href={kumoRoutes.doc(page.path)}>
-                          {page.title}
-                        </Link>
+                        <Link href={kumoRoutes.doc(page.path)}>{page.title}</Link>
                       </li>
                     ))}
                   </ul>
@@ -299,7 +294,7 @@ export function SiteDocsHome({
 
           {recent.length > 0 && (
             <section className="ks-docs-block">
-              <h2 className="ks-docs-h2">{t("recent")}</h2>
+              <h2 className="ks-docs-h2">{COPY.recent}</h2>
               <PageRows
                 pages={recent}
                 label={(page) => <LongDate date={page.updated!} />}
@@ -310,8 +305,8 @@ export function SiteDocsHome({
           <section className="ks-docs-block ks-docs-help">
             <Badge icon={LifebuoyIcon} />
             <div className="grid flex-1 gap-1">
-              <h2 className="ks-docs-topic-title">{t("helpTitle")}</h2>
-              <p className="ks-docs-note">{t("helpText")}</p>
+              <h2 className="ks-docs-topic-title">{COPY.helpTitle}</h2>
+              <p className="ks-docs-note">{COPY.helpText}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <LinkButton
@@ -321,7 +316,7 @@ export function SiteDocsHome({
                 size="sm"
                 icon={EnvelopeSimpleIcon}
               >
-                {t("contact")}
+                {COPY.contact}
               </LinkButton>
               <LinkButton
                 href={`${siteConfig.links.github.url}/discussions/new/choose`}
@@ -330,7 +325,7 @@ export function SiteDocsHome({
                 size="sm"
                 icon={ChatCircleTextIcon}
               >
-                {t("discussion")}
+                {COPY.discussion}
               </LinkButton>
             </div>
           </section>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale } from "next-intl"
 import { Badge, Banner, Button, Dialog, Input, Loader } from "@cloudflare/kumo"
 import {
   FingerprintSimpleIcon,
@@ -25,6 +25,43 @@ import {
 } from "../auth/webauthn"
 import { Panel } from "../ui/panel"
 import { RecentAuthDialog } from "./recent-auth-dialog"
+
+/** Prototype-only copy, in English, as on the rest of the two-factor page. */
+const COPY = {
+  title: "Passkeys",
+  intro:
+    "Sign in with your fingerprint, face or device PIN instead of your password. A passkey also skips the two-factor step, because it already proves you hold the device.",
+  add: "Add a passkey",
+  empty: "No passkeys yet.",
+  loadFailed: "Your passkeys could not be loaded.",
+  retry: "Try again",
+  limit: `You have the most passkeys an account can hold (${MAX_PASSKEYS}). Remove one to add another.`,
+  added: "Passkey added",
+  exists: "This device already has a passkey for your account.",
+  unsupported: "This browser cannot create passkeys.",
+  addFailed: "The passkey could not be added.",
+  synced: "Synced",
+  added_on: (date: string) => `Added ${date}`,
+  last_used: (date: string) => `last used ${date}`,
+  never_used: "never used",
+  rename: "Rename",
+  remove: "Remove",
+  nameTitle: "Name your passkey",
+  renameTitle: "Rename passkey",
+  nameHint: "So you can tell it apart from your others later.",
+  nameLabel: "Name",
+  save: "Save",
+  skip: "Skip",
+  cancel: "Cancel",
+  renameFailed: "The passkey could not be renamed.",
+  removeTitle: "Remove passkey?",
+  removeBody: (name: string) =>
+    `You will no longer be able to sign in with “${name}”. Your password still works.`,
+  removed: "Passkey removed",
+  removeFailed: "The passkey could not be removed.",
+  reauth:
+    "Changing your passkeys needs a recent sign-in. Enter your password to continue."
+} as const
 
 type Pending = { kind: "add" } | { kind: "remove"; passkey: Passkey }
 
@@ -76,8 +113,6 @@ function PasskeyRow({
   onRename: () => void
   onRemove: () => void
 }) {
-  const t = useTranslations("kumo.account")
-  const tCommon = useTranslations("kumo.common")
   const shortDate = useShortDate()
   const provider = passkeyProvider(passkey.aaguid)
 
@@ -91,18 +126,16 @@ function PasskeyRow({
         <span className="flex min-w-0 flex-wrap items-center gap-2">
           <span className="truncate font-medium">{passkey.name}</span>
           {passkey.backed_up && (
-            <Badge variant="secondary">{t("passkeys.synced")}</Badge>
+            <Badge variant="secondary">{COPY.synced}</Badge>
           )}
         </span>
         <span className="text-kumo-subtle" suppressHydrationWarning>
           {[
             provider,
-            t("passkeys.addedOn", { date: shortDate(passkey.created_at) }),
+            COPY.added_on(shortDate(passkey.created_at)),
             passkey.last_used_at
-              ? t("passkeys.lastUsed", {
-                  date: shortDate(passkey.last_used_at)
-                })
-              : t("passkeys.neverUsed")
+              ? COPY.last_used(shortDate(passkey.last_used_at))
+              : COPY.never_used
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -110,10 +143,10 @@ function PasskeyRow({
       </div>
       <span className="flex gap-1">
         <Button size="sm" variant="ghost" onClick={onRename}>
-          {tCommon("rename")}
+          {COPY.rename}
         </Button>
         <Button size="sm" variant="ghost" onClick={onRemove}>
-          {t("passkeys.remove")}
+          {COPY.remove}
         </Button>
       </span>
     </li>
@@ -126,9 +159,6 @@ function PasskeyRow({
  * password is asked for and the change is tried again.
  */
 export function PasskeysPanel() {
-  const t = useTranslations("kumo.account")
-  const tCommon = useTranslations("kumo.common")
-  const tKeys = useTranslations("account.apiKeys")
   const passkeysQuery = usePasskeys()
   const addPasskey = useAddPasskey()
   const renamePasskey = useRenamePasskey()
@@ -163,18 +193,18 @@ export function PasskeysPanel() {
 
   const add = async ({ afterReauth = false } = {}) => {
     if (!passkeysSupported()) {
-      toast.error(t("passkeys.unsupported"))
+      toast.error(COPY.unsupported)
       return
     }
     try {
       const passkey = await addPasskey.mutateAsync(createPasskey)
-      toast.success(t("passkeys.added"))
+      toast.success(COPY.added)
       askToName(passkey, true)
     } catch (error) {
       // Closing the browser's prompt is not an error.
       if (error instanceof PasskeyCancelled) return
       if (error instanceof PasskeyAlreadyRegistered) {
-        toast.error(t("passkeys.exists"))
+        toast.error(COPY.exists)
         return
       }
       if (isRecentAuthError(error)) {
@@ -185,9 +215,7 @@ export function PasskeysPanel() {
         return
       }
       toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : t("passkeys.addFailed")
+        error instanceof Error && error.message ? error.message : COPY.addFailed
       )
     }
   }
@@ -196,7 +224,7 @@ export function PasskeysPanel() {
     try {
       await deletePasskey.mutateAsync(passkey.id)
       setRemoveOpen(false)
-      toast.success(t("passkeys.removed"))
+      toast.success(COPY.removed)
     } catch (error) {
       if (isRecentAuthError(error)) {
         if (afterReauth) throw error
@@ -205,7 +233,7 @@ export function PasskeysPanel() {
         setReauthOpen(true)
         return
       }
-      toast.error(t("passkeys.removeFailed"))
+      toast.error(COPY.removeFailed)
     }
   }
 
@@ -221,7 +249,7 @@ export function PasskeysPanel() {
       await renamePasskey.mutateAsync({ id: naming.passkey.id, name: trimmed })
       setNameOpen(false)
     } catch {
-      toast.error(t("passkeys.renameFailed"))
+      toast.error(COPY.renameFailed)
     }
   }
 
@@ -229,7 +257,7 @@ export function PasskeysPanel() {
 
   return (
     <Panel
-      title={t("passkeys.title")}
+      title={COPY.title}
       count={passkeys?.length || undefined}
       flush
       action={
@@ -240,13 +268,13 @@ export function PasskeysPanel() {
           loading={adding}
           disabled={adding || !passkeys || full}
         >
-          {t("passkeys.add")}
+          {COPY.add}
         </Button>
       }
     >
       <div className="grid grid-cols-1 divide-y divide-kumo-hairline">
         <div className="px-5 py-4">
-          <p className="max-w-prose text-kumo-subtle">{t("passkeys.intro")}</p>
+          <p className="max-w-prose text-kumo-subtle">{COPY.intro}</p>
         </div>
 
         {loadFailed && (
@@ -254,22 +282,22 @@ export function PasskeysPanel() {
             <Banner
               variant="error"
               icon={<WarningCircleIcon weight="fill" />}
-              description={t("passkeys.loadFailed")}
+              description={COPY.loadFailed}
             />
             <Button size="sm" onClick={() => void passkeysQuery.refetch()}>
-              {t("passkeys.retry")}
+              {COPY.retry}
             </Button>
           </div>
         )}
 
         {!passkeys && !loadFailed && (
           <div className="flex justify-center px-5 py-6">
-            <Loader aria-label={tCommon("loading")} />
+            <Loader />
           </div>
         )}
 
         {passkeys?.length === 0 && (
-          <p className="px-5 py-4 text-kumo-subtle">{t("passkeys.empty")}</p>
+          <p className="px-5 py-4 text-kumo-subtle">{COPY.empty}</p>
         )}
 
         {passkeys && passkeys.length > 0 && (
@@ -288,11 +316,7 @@ export function PasskeysPanel() {
           </ul>
         )}
 
-        {full && (
-          <p className="px-5 py-4 text-kumo-subtle">
-            {t("passkeys.limit", { count: MAX_PASSKEYS })}
-          </p>
-        )}
+        {full && <p className="px-5 py-4 text-kumo-subtle">{COPY.limit}</p>}
       </div>
 
       <Dialog.Root
@@ -304,18 +328,16 @@ export function PasskeysPanel() {
         <Dialog className="grid grid-cols-1 gap-5 px-6 py-5">
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
-              {naming?.fresh
-                ? t("passkeys.nameTitle")
-                : t("passkeys.renameTitle")}
+              {naming?.fresh ? COPY.nameTitle : COPY.renameTitle}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
-              {t("passkeys.nameHint")}
+              {COPY.nameHint}
             </Dialog.Description>
           </div>
           <form onSubmit={saveName} className="grid grid-cols-1 gap-5">
             <Input
               id="passkey-name"
-              label={tKeys("name")}
+              label={COPY.nameLabel}
               value={name}
               maxLength={64}
               onChange={(event) => setName(event.target.value)}
@@ -328,7 +350,7 @@ export function PasskeysPanel() {
                 onClick={() => setNameOpen(false)}
                 disabled={saving}
               >
-                {naming?.fresh ? t("passkeys.skip") : tCommon("cancel")}
+                {naming?.fresh ? COPY.skip : COPY.cancel}
               </Button>
               <Button
                 type="submit"
@@ -336,7 +358,7 @@ export function PasskeysPanel() {
                 loading={saving}
                 disabled={saving}
               >
-                {tCommon("save")}
+                {COPY.save}
               </Button>
             </div>
           </form>
@@ -353,10 +375,10 @@ export function PasskeysPanel() {
         <Dialog className="grid grid-cols-1 gap-5 px-6 py-5">
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
-              {t("passkeys.removeTitle")}
+              {COPY.removeTitle}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
-              {removing && t("passkeys.removeBody", { name: removing.name })}
+              {removing && COPY.removeBody(removing.name)}
             </Dialog.Description>
           </div>
           <div className="flex justify-end gap-2">
@@ -365,7 +387,7 @@ export function PasskeysPanel() {
               onClick={() => setRemoveOpen(false)}
               disabled={removePending}
             >
-              {tCommon("cancel")}
+              {COPY.cancel}
             </Button>
             <Button
               variant="destructive"
@@ -373,7 +395,7 @@ export function PasskeysPanel() {
               loading={removePending}
               disabled={removePending}
             >
-              {t("passkeys.remove")}
+              {COPY.remove}
             </Button>
           </div>
         </Dialog>
@@ -390,7 +412,7 @@ export function PasskeysPanel() {
             await remove(action.passkey, { afterReauth: true })
           }
         }}
-        description={t("passkeys.reauth")}
+        description={COPY.reauth}
         idPrefix="passkeys-reauth"
       />
     </Panel>

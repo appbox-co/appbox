@@ -57,8 +57,6 @@ type Field = "appbox" | "password" | null
 export function InstallScene({ icons }: { icons: AppIcons }) {
   const t = useTranslations("appstore")
   const tDetail = useTranslations("appboxmanager.appDetail")
-  const tHome = useTranslations("kumo.home")
-  const tCommon = useTranslations("kumo.common")
   const sceneRef = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<"store" | "app">("store")
   const [dialog, setDialog] = useState(false)
@@ -154,7 +152,7 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
                 {t("app.install")}
               </Button>
               <p className="text-center text-kumo-subtle">
-                {tHome("usesSlots", { count: 1 })}
+                Uses 1 app slot on your Appbox.
               </p>
             </div>
           </div>
@@ -248,7 +246,7 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
                 <InputGroup.Button
                   shape="square"
                   icon={EyeIcon}
-                  aria-label={tCommon("showPassword")}
+                  aria-label="Show password"
                 />
               </InputGroup.Addon>
             </InputGroup>

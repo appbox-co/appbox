@@ -22,8 +22,9 @@ await build({
   external: ["next/server", "next/headers", "server-only"]
 })
 
-const { buildRedditOrderBillingUrl, directRedditOrderUrl, redditOrderUrl } =
-  await import(pathToFileURL(outputFile.pathname))
+const { buildRedditOrderBillingUrl } = await import(
+  pathToFileURL(outputFile.pathname)
+)
 
 try {
   const nonConsentedLocation = buildRedditOrderBillingUrl(
@@ -83,31 +84,6 @@ try {
   )
 
   assert.equal(buildRedditOrderBillingUrl(new URLSearchParams("pid=bad")), null)
-
-  // The order link on the page: the plan, the visit and where it came from.
-  const orderUrl = redditOrderUrl(
-    "https://billing.appbox.co/order.php?spage=product&a=add&pid=83&promocode=WELCOME",
-    "annually",
-    "landing-123",
-    { utm_source: "reddit", utm_term: undefined, rdt_cid: "TEST123" }
-  )
-  assert.equal(
-    orderUrl,
-    "/reddit/order?pid=83&billingcycle=annually&landing_id=landing-123&promocode=WELCOME&utm_source=reddit&rdt_cid=TEST123"
-  )
-  // A plan with no product to order keeps its own link.
-  assert.equal(
-    redditOrderUrl("https://billing.appbox.co/order.php", "monthly", "l", {}),
-    "https://billing.appbox.co/order.php"
-  )
-
-  // With consent to advertising cookies: straight to billing, click id and all.
-  assert.equal(
-    directRedditOrderUrl(orderUrl),
-    "https://billing.appbox.co/order.php?spage=product&a=add&pid=83&billingcycle=annually&promocode=WELCOME&utm_source=reddit&rdt_cid=TEST123&landing_id=landing-123&appbox_tracking_consent=1"
-  )
-  // Any other link is left alone.
-  assert.equal(directRedditOrderUrl("/plans"), "/plans")
 } finally {
   await rm(outputDir, { force: true, recursive: true })
 }

@@ -16,6 +16,11 @@ import { ListSkeleton } from "../ui/skeletons"
 import { ScopeSummary } from "./scope-picker"
 import { When } from "./when"
 
+/** Prototype-only copy, in English, until the direction is agreed. */
+const COPY = {
+  revokeApp: (name: string) => `Revoke ${name}`
+}
+
 export interface ConnectedAppsViewProps {
   /** The apps the account has connected (its OAuth grants). */
   grants: Loadable<OAuthGrant[]>
@@ -55,14 +60,13 @@ interface GrantProps {
 
 function RevokeButton({ grant, onRevoke }: GrantProps) {
   const t = useTranslations("account.connectedApps")
-  const tKumo = useTranslations("kumo.account")
   return (
     <Button
       size="sm"
       variant="secondary-destructive"
       icon={TrashIcon}
       className="whitespace-nowrap"
-      aria-label={tKumo("revokeName", { name: grant.client_name })}
+      aria-label={COPY.revokeApp(grant.client_name)}
       onClick={() => onRevoke(grant)}
     >
       {t("revoke")}

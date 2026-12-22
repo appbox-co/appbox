@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef, useState, type CSSProperties } from "react"
-import { useTranslations } from "next-intl"
 import { cn } from "@cloudflare/kumo"
 import { AppIcon } from "../ui/app-icon"
 import type { AppIcons } from "./catalogue"
@@ -33,14 +32,13 @@ const NODES = [
   { name: "MySQL (MariaDB)", label: "MariaDB", x: 310, y: 52 }
 ]
 const TAGS = [
-  { key: "tagDownloads", x: 96, y: 254 },
-  { key: "tagMedia", x: 118, y: 126 },
-  { key: "tagPhotos", x: 300, y: 126 },
-  { key: "tagSharedFiles", x: 290, y: 254 }
-] as const
+  { text: "downloads", x: 96, y: 254 },
+  { text: "media", x: 118, y: 126 },
+  { text: "photos", x: 300, y: 126 },
+  { text: "shared files", x: 290, y: 254 }
+]
 
 export function ConnectScene({ icons }: { icons: AppIcons }) {
-  const t = useTranslations("kumo.home")
   const sceneRef = useRef<HTMLDivElement>(null)
   usePauseOffscreen(sceneRef)
 
@@ -94,19 +92,19 @@ export function ConnectScene({ icons }: { icons: AppIcons }) {
         <span className="ks-ic">
           <span className="ks-logo-box" />
         </span>
-        {t("yourAppboxHub")}
+        Your Appbox
       </div>
       {TAGS.map((tag) => (
         <span
-          key={tag.key}
+          key={tag.text}
           className="ks-wtag"
           style={{ left: tag.x, top: tag.y }}
         >
-          {t(tag.key)}
+          {tag.text}
         </span>
       ))}
       <span className="ks-wtag ks-brand" style={{ left: 230, top: 30 }}>
-        {t("localNetwork")}
+        local network
       </span>
     </Stage>
   )
@@ -116,34 +114,31 @@ export function ConnectScene({ icons }: { icons: AppIcons }) {
 /*  Assistant: OpenClaw answering in a chat app                               */
 /* -------------------------------------------------------------------------- */
 
-/** What a line says: a message key for chat, the command itself for a tool. */
-type Line = ["me" | "bot", ChatKey] | ["tool", string]
-
-type ChatKey =
-  | "chatInvoicesAsk"
-  | "chatInvoicesReply"
-  | "chatDownAsk"
-  | "chatDownReply"
-  | "chatBackupAsk"
-  | "chatBackupReply"
+type Line = ["me" | "tool" | "bot", string]
 
 const CHANNELS = ["Telegram", "WhatsApp", "Discord", "Slack", "Signal"]
 const TALKS: Line[][] = [
   [
-    ["me", "chatInvoicesAsk"],
+    ["me", "Add this week's invoices to Twenty."],
     ["tool", "open documents/invoices"],
     ["tool", "browser · twenty"],
-    ["bot", "chatInvoicesReply"]
+    [
+      "bot",
+      "Done. Three new invoices are in Twenty, linked to their companies."
+    ]
   ],
   [
-    ["me", "chatDownAsk"],
+    ["me", "Is anything down?"],
     ["tool", "check Uptime Kuma"],
-    ["bot", "chatDownReply"]
+    ["bot", "All 9 monitors are up. Plex restarted at 07:40 after an update."]
   ],
   [
-    ["me", "chatBackupAsk"],
+    ["me", "Did last night's backup finish?"],
     ["tool", "read backups/nightly.log"],
-    ["bot", "chatBackupReply"]
+    [
+      "bot",
+      "Yes, it finished at 03:12. 14.2 GB, with Nextcloud and Immich included."
+    ]
   ]
 ]
 
@@ -156,15 +151,10 @@ interface Message {
 }
 
 export function AssistantScene({ icons }: { icons: AppIcons }) {
-  const t = useTranslations("kumo.home")
-  const say = (...[kind, value]: Line) => ({
-    kind,
-    text: kind === "tool" ? value : t(value)
-  })
   const sceneRef = useRef<HTMLDivElement>(null)
   const [channel, setChannel] = useState(0)
   const [messages, setMessages] = useState<Message[]>(() =>
-    TALKS[2].map((line, id) => ({ id, ...say(...line), done: true }))
+    TALKS[2].map(([kind, text], id) => ({ id, kind, text, done: true }))
   )
   useSceneScript(sceneRef, async (sleep) => {
     let nextId = 100
@@ -184,8 +174,7 @@ export function AssistantScene({ icons }: { icons: AppIcons }) {
       await sleep(2400)
       setMessages((list) => list.map((message) => ({ ...message, old: true })))
       setChannel((current) => (current + 1) % CHANNELS.length)
-      for (const line of TALKS[talk]) {
-        const { kind, text } = say(...line)
+      for (const [kind, text] of TALKS[talk]) {
         if (kind === "me") {
           await sleep(500)
           add({ kind, text })
@@ -221,7 +210,7 @@ export function AssistantScene({ icons }: { icons: AppIcons }) {
               OpenClaw
             </b>
             <small className="text-xs text-kumo-subtle">
-              {t("chatBot", { channel: CHANNELS[channel] })}
+              bot · {CHANNELS[channel]}
             </small>
           </div>
         </div>
@@ -330,7 +319,6 @@ function Rack({
 }
 
 export function HardwareScene({ maxSpeed }: { maxSpeed?: string }) {
-  const t = useTranslations("kumo.home")
   const sceneRef = useRef<HTMLDivElement>(null)
   usePauseOffscreen(sceneRef)
 
@@ -369,13 +357,13 @@ export function HardwareScene({ maxSpeed }: { maxSpeed?: string }) {
       </svg>
       <div className="ks-router">
         <span className="ks-led" />
-        {t("routers")}
+        Our routers · peering we choose
       </div>
       <Rack name="ams-17" x={90} sleds={SLEDS[0]} />
       <Rack name="ams-42" x={250} sleds={SLEDS[1]} />
       {maxSpeed && (
         <span className="ks-wtag ks-brand" style={{ left: 262, top: 84 }}>
-          {t("upToSpeed", { speed: maxSpeed })}
+          up to {maxSpeed}
         </span>
       )}
     </Stage>

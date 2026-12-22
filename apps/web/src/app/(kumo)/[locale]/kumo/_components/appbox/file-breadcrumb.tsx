@@ -4,6 +4,11 @@ import { useTranslations } from "next-intl"
 import { CaretRightIcon, HouseIcon } from "@phosphor-icons/react"
 import type { FileAncestor } from "@/api/files/files"
 
+/** Prototype-only copy, in English and sentence case. */
+const COPY = {
+  label: "Folder path"
+}
+
 interface FileBreadcrumbProps {
   ancestors: FileAncestor[]
   currentName: string
@@ -46,12 +51,11 @@ export function FileBreadcrumb({
   onNavigate
 }: FileBreadcrumbProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
-  const tKumo = useTranslations("kumo.appbox")
   const flatAncestors = flattenAncestors(ancestors)
 
   return (
     <nav
-      aria-label={tKumo("folderPath")}
+      aria-label={COPY.label}
       className="flex min-h-7 items-center gap-0.5 overflow-x-auto text-kumo-subtle"
     >
       {flatAncestors.map((ancestor, index) => (

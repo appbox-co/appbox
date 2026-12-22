@@ -1,8 +1,9 @@
 import type { ReactNode } from "react"
-import { getTranslations } from "next-intl/server"
 import { kumoRoutes } from "../../_components/kumo-routes"
 import { policyGroups } from "../../_components/site-policies/policies-data"
 import { SideNav, SideNavMenu } from "../../_components/ui/side-nav"
+
+const LABEL = "Policies"
 
 /**
  * The policies' frame, as the docs': every policy in a column beside the
@@ -15,13 +16,9 @@ export default async function KumoPoliciesLayout({
   children: ReactNode
   params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: "kumo.policies" })
-  const tPolicies = await getTranslations({ locale, namespace: "policies" })
-  const label = tPolicies("title")
-  const sections = policyGroups(locale).map((group) => ({
+  const sections = policyGroups((await params).locale).map((group) => ({
     id: group.title,
-    title: t(group.title),
+    title: group.title,
     pages: group.policies.map(({ slug, title }) => ({
       href: kumoRoutes.policy(slug),
       title
@@ -32,7 +29,7 @@ export default async function KumoPoliciesLayout({
       <aside className="ks-docs-side">
         <div className="ks-docs-side-in">
           <SideNav
-            label={label}
+            label={LABEL}
             overview={kumoRoutes.policies}
             sections={sections}
           />
@@ -40,7 +37,7 @@ export default async function KumoPoliciesLayout({
       </aside>
       <div className="min-w-0">
         <SideNavMenu
-          label={label}
+          label={LABEL}
           overview={kumoRoutes.policies}
           sections={sections}
         />

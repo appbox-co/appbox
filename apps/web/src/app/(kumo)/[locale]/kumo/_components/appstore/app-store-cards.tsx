@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import Image from "next/image"
 import {
   Badge,
@@ -17,6 +16,16 @@ import { APP_ICON_BASE_URL } from "../shared"
 import { AppIcon } from "../ui/app-icon"
 import { HIDDEN_CATEGORY_ID } from "./app-categories"
 import { screenshotUrl } from "./screenshot-data"
+
+const COPY = {
+  slotCount: (count: number) => `${count} app slot${count === 1 ? "" : "s"}`,
+  featured: "Featured",
+  installed: "Installed",
+  installedCount: (count: number) => `Installed ×${count}`,
+  votes: (count: number) => `${count} upvote${count === 1 ? "" : "s"}`,
+  score: (score: number) => `Rating ${score}: upvotes minus downvotes`,
+  docs: "Docs"
+} as const
 
 /** App id → how many copies of it this account has installed. */
 export type InstalledCounts = ReadonlyMap<number, number>
@@ -75,12 +84,10 @@ export function AppLink({ app }: { app: CardApp }) {
 }
 
 export function InstalledBadge({ count }: { count: number }) {
-  const t = useTranslations("appstore")
-  const tKumo = useTranslations("kumo.appstore")
   if (count < 1) return null
   return (
     <Badge variant="success" appearance="dot" className="shrink-0">
-      {count > 1 ? tKumo("installedCount", { count }) : t("app.installed")}
+      {count > 1 ? COPY.installedCount(count) : COPY.installed}
     </Badge>
   )
 }
@@ -96,13 +103,10 @@ export function AppCard({
   app: CardApp
   installed?: number
 }) {
-  const t = useTranslations("kumo.appstore")
   const slots = getEffectiveAppSlots(app)
   const votes = app.upvotes ?? app.score ?? 0
   const votesLabel =
-    app.upvotes === undefined
-      ? t("score", { score: votes })
-      : t("votes", { count: votes })
+    app.upvotes === undefined ? COPY.score(votes) : COPY.votes(votes)
 
   return (
     <LayerCard className="h-full">
@@ -118,7 +122,7 @@ export function AppCard({
           </h3>
           {app.featured === 1 && (
             <Badge variant="blue" className="shrink-0">
-              {t("featured")}
+              {COPY.featured}
             </Badge>
           )}
         </div>
@@ -139,7 +143,7 @@ export function AppCard({
         </p>
 
         <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-          <Badge variant="secondary">{t("slotCount", { count: slots })}</Badge>
+          <Badge variant="secondary">{COPY.slotCount(slots)}</Badge>
           {app.version && <Badge variant="secondary">{app.version}</Badge>}
         </div>
       </LayerCard.Primary>
@@ -161,7 +165,7 @@ export function AppCard({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t("docs")}
+              {COPY.docs}
               <KumoLink.ExternalIcon />
             </KumoLink>
           )}

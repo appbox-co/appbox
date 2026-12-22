@@ -40,7 +40,6 @@ function RestoreStateBadge({ state }: { state: RestoreState }) {
  */
 export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const t = useTranslations("appboxmanager.backups.restore")
-  const tCommon = useTranslations("kumo.common")
   const format = useFormatter()
   const steps = RESTORE_STEPS[restore.mode]
   const active = RUNNING_RESTORE_STATES.includes(restore.state)
@@ -90,7 +89,7 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
                   {passed ? (
                     <CheckIcon size={16} className="text-kumo-success" />
                   ) : current ? (
-                    <Loader size="sm" aria-label={tCommon("loading")} />
+                    <Loader size="sm" />
                   ) : (
                     <span className="size-1.5 rounded-full bg-kumo-line" />
                   )}

@@ -35,7 +35,7 @@ const ABUSE_REPORT_ACTIONS = new Set([
   "abuse_reply_user"
 ])
 
-/** The Kumo page a notification opens, as the older design's notification menu maps them. */
+/** The Kumo page a notification opens, as the current design's notification menu maps them. */
 export function notificationRoute({
   type,
   action,
