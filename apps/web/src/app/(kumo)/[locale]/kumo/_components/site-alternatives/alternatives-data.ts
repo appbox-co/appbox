@@ -93,6 +93,8 @@ export interface AlternativeView {
   slug: string
   name: string
   headline: string
+  /** The authored headline; without one the view writes its own. */
+  customHeadline?: string
   subheadline?: string
   website?: string
   updatedAt: string
@@ -308,6 +310,7 @@ export const getAlternative = cache(
       slug: page.slug,
       name: page.competitor_name,
       headline: hero?.headline || `${page.competitor_name} alternatives`,
+      customHeadline: hero?.headline,
       subheadline: hero?.subheadline || page.summary,
       website:
         hero?.website_url && isSafeExternalUrl(hero.website_url)

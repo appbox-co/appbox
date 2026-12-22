@@ -1,6 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Banner, Button, Checkbox, Select } from "@cloudflare/kumo"
 import { InfoIcon, WarningCircleIcon } from "@phosphor-icons/react"
 import type { CyloSummary } from "@/api/cylos/cylos"
@@ -8,8 +9,13 @@ import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { ActionDialog } from "../ui/actions-dialog"
 import { AppIcon } from "../ui/app-icon"
-import { COPY } from "./copy"
-import { appKind, canHoldAddress, primaryOf, type AddressTarget } from "./logic"
+import {
+  APP_KIND_KEYS,
+  appKind,
+  canHoldAddress,
+  primaryOf,
+  type AddressTarget
+} from "./logic"
 
 /** Appboxes the API refuses to assign to. */
 export const UNAVAILABLE_APPBOX_STATUSES = new Set(["suspended", "migrating"])
@@ -59,6 +65,7 @@ export function AssignDialog({
   error,
   onAssign
 }: AssignDialogProps) {
+  const t = useTranslations("kumo.ipv4")
   const free = all.filter(
     (a) => a.cylo_id === null && !a.removal_pending && !a.suspended
   )
@@ -103,22 +110,22 @@ export function AssignDialog({
   const ready = !!chosenAddress && !!target && !appboxUnavailable
 
   const title = address
-    ? COPY.assignTitle(address.address)
+    ? t("assignTitle", { address: address.address })
     : fixedApp
-      ? COPY.assignToAppTitle(fixedApp.display_name)
-      : COPY.assignAddress
+      ? t("assignToAppTitle", { app: fixedApp.display_name })
+      : t("assignAddress")
 
   return (
     <ActionDialog
       open={open}
       onOpenChange={(next) => !pending && onOpenChange(next)}
       title={title}
-      description={COPY.assignDescription}
+      description={t("assignDescription")}
       error={error}
-      cancelLabel={COPY.cancel}
+      cancelLabel={t("cancel")}
       cancelDisabled={pending}
       onCancel={() => onOpenChange(false)}
-      confirmLabel={COPY.assign}
+      confirmLabel={t("assign")}
       confirmLoading={pending}
       confirmDisabled={!ready || pending}
       onConfirm={() => {
@@ -137,9 +144,9 @@ export function AssignDialog({
         {!address &&
           (free.length > 0 ? (
             <Select
-              label={COPY.addressLabel}
+              label={t("address")}
               className="w-full"
-              placeholder={COPY.chooseAddress}
+              placeholder={t("chooseAddress")}
               value={addressId}
               onValueChange={(value) => value !== null && setAddressId(value)}
               renderValue={(value) => (
@@ -157,21 +164,21 @@ export function AssignDialog({
               ))}
             </Select>
           ) : (
-            <p className="text-kumo-subtle">{COPY.noFreeAddresses}</p>
+            <p className="text-kumo-subtle">{t("noFreeAddresses")}</p>
           ))}
 
         {/* With the Appbox chosen already, its Select (and the reasons it
             gives) is not shown, so a refusal needs saying here. */}
         {(fixedCyloId !== undefined || fixedApp) && appboxUnavailable && (
-          <p className="text-kumo-subtle">{COPY.appboxUnavailableHere}</p>
+          <p className="text-kumo-subtle">{t("appboxUnavailableHere")}</p>
         )}
 
         {fixedCyloId === undefined && !fixedApp && (
           <Select
-            label={COPY.appboxLabel}
+            label={t("appbox")}
             className="w-full"
-            placeholder={COPY.chooseAppbox}
-            description={COPY.amsterdamOnly}
+            placeholder={t("chooseAppbox")}
+            description={t("amsterdamOnly")}
             value={cyloValue}
             onValueChange={(value) => {
               if (value === null) return
@@ -185,9 +192,9 @@ export function AssignDialog({
           >
             {appboxes.map((candidate) => {
               const reason = !candidate.dedicated_ipv4_available
-                ? COPY.appboxOutsideAmsterdam
+                ? t("appboxOutsideAmsterdam")
                 : UNAVAILABLE_APPBOX_STATUSES.has(candidate.status)
-                  ? COPY.appboxUnavailable
+                  ? t("appboxUnavailable")
                   : null
               return (
                 <Select.Option
@@ -210,7 +217,7 @@ export function AssignDialog({
         {!fixedApp && (
           <div className="grid gap-2">
             <span className="text-base font-medium" id={useForId}>
-              {COPY.useFor}
+              {t("useFor")}
             </span>
             <div
               className="flex w-fit gap-1.5"
@@ -228,12 +235,12 @@ export function AssignDialog({
                     setPrimary(false)
                   }}
                 >
-                  {value === "all" ? COPY.useAll : COPY.useOne}
+                  {value === "all" ? t("allApps") : t("oneApp")}
                 </Button>
               ))}
             </div>
             <p className="text-sm text-kumo-subtle">
-              {scope === "all" ? COPY.useAllHint : COPY.useOneHint}
+              {scope === "all" ? t("useAllHint") : t("useOneHint")}
             </p>
           </div>
         )}
@@ -243,9 +250,9 @@ export function AssignDialog({
           cyloId !== null &&
           (appsHere.length > 0 ? (
             <Select
-              label={COPY.appLabel}
+              label={t("app")}
               className="w-full"
-              placeholder={COPY.chooseApp}
+              placeholder={t("chooseApp")}
               value={appValue}
               onValueChange={(value) => {
                 if (value === null) return
@@ -264,7 +271,7 @@ export function AssignDialog({
               ))}
             </Select>
           ) : (
-            <p className="text-kumo-subtle">{COPY.noApps}</p>
+            <p className="text-kumo-subtle">{t("noApps")}</p>
           ))}
 
         {target &&
@@ -272,8 +279,8 @@ export function AssignDialog({
             <Banner
               variant="alert"
               icon={<WarningCircleIcon weight="fill" />}
-              title={COPY.restartTitle}
-              description={COPY.restartDescription(targetName)}
+              title={t("restartTitle")}
+              description={t("restartDescription", { app: targetName })}
             />
           ) : (
             <Banner
@@ -281,10 +288,10 @@ export function AssignDialog({
               icon={<InfoIcon weight="fill" />}
               text={
                 kind === "docker"
-                  ? COPY.timingDocker(targetName)
+                  ? t("timingDocker", { app: targetName })
                   : kind === "windows-vps"
-                    ? COPY.timingWindows(targetName)
-                    : COPY.timingAll
+                    ? t("timingWindows", { app: targetName })
+                    : t("timingAll")
               }
             />
           ))}
@@ -301,20 +308,25 @@ export function AssignDialog({
                   />
                 </span>
                 <span className="grid min-w-0 gap-0.5">
-                  <span id={primaryId}>{COPY.makePrimaryLabel}</span>
+                  <span id={primaryId}>{t("makePrimaryLabel")}</span>
                   <span className="text-sm text-kumo-subtle">
-                    {COPY.makePrimaryHint(targetName, currentPrimary.address)}
+                    {t("makePrimaryHint", {
+                      target: targetName,
+                      current: currentPrimary.address
+                    })}
                   </span>
                 </span>
               </label>
             ) : (
               <p className="text-kumo-subtle">
-                {COPY.firstIsPrimary(targetName)}
+                {t("firstIsPrimary", { target: targetName })}
               </p>
             )}
             {/* Its apps start connecting out from this address. */}
             {!appboxUnavailable && (!currentPrimary || primary) && (
-              <p className="text-kumo-subtle">{COPY.disconnects(targetName)}</p>
+              <p className="text-kumo-subtle">
+                {t("disconnects", { target: targetName })}
+              </p>
             )}
           </div>
         )}
@@ -325,12 +337,13 @@ export function AssignDialog({
 
 /** An app as the app pickers show it: icon, name and kind. */
 export function AppOption({ app }: { app: InstalledApp }) {
+  const t = useTranslations("kumo.ipv4")
   return (
     <span className="flex min-w-0 items-center gap-2">
       <AppIcon icon={app.icon_image} name={app.display_name} />
       <span className="truncate">{app.display_name}</span>
       <span className="shrink-0 text-kumo-subtle">
-        {COPY.kind[appKind(app)]}
+        {t(APP_KIND_KEYS[appKind(app)])}
       </span>
     </span>
   )

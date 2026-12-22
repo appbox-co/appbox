@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { useQueryClient } from "@tanstack/react-query"
 import { checkSubdomainDns } from "@/api/apps/app-store"
 import { useDeleteDomain, useDomains } from "@/api/domains/hooks/use-domains"
@@ -15,10 +16,9 @@ import {
   type DomainInstall
 } from "../../../_components/domains/domains-view"
 
-const TITLE = "Custom domains"
-
 /** The custom domains page, on live account data. */
 export default function KumoDomainsPage() {
+  const t = useTranslations("kumo.domains")
   const { shell, cylosSummary, installedApps } = useAccountShell()
   const domains = useDomains()
   const deleteDomain = useDeleteDomain()
@@ -44,7 +44,7 @@ export default function KumoDomainsPage() {
   )
 
   return (
-    <AppShell width="wide" title={TITLE} {...shell}>
+    <AppShell width="wide" title={t("title")} {...shell}>
       <DomainsView
         domains={toLoadable(domains, (data) => data ?? [])}
         installs={installs}

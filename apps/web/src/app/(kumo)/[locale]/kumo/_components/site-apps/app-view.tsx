@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import { Badge, Button, Link as KumoLink, Table } from "@cloudflare/kumo"
 import {
   BookOpenIcon,
@@ -78,49 +79,6 @@ import { AppRow, TABLE_FRAME } from "./app-row"
 import type { ListedApp } from "./catalogue-data"
 import { QuestionBand } from "./question-band"
 import { host, Separator } from "./trust-row"
-
-const COPY = {
-  apps: "Apps",
-  breadcrumb: "Breadcrumb",
-  rating: (score: number) => `Rating ${score}: upvotes minus downvotes`,
-  alternativeTo: "Alternative to",
-  andMore: (count: number) => ` and ${count} more`,
-  about: (name: string) => `${name} hosting on Appbox`,
-  readMore: "Read more",
-  features: "Features",
-  showFeatures: (count: number) => `Show all ${count} features`,
-  versions: "Versions",
-  whatsNew: "What's new",
-  noNotes: "No release notes for this version.",
-  version: "Version",
-  appSlots: "App slots",
-  memory: "Memory",
-  compareMore: "Compare more:",
-  alternatives: (name: string) => `${name} alternatives`,
-  faq: "Frequently asked questions",
-  settingsQuestion: "What settings do I need to fill in?",
-  settingsIntro:
-    "The install form asks for these once you sign in. You can't install until the required ones are filled in.",
-  setting: "Setting",
-  whatItIs: "What it is",
-  required: "Required",
-  yes: "Yes",
-  optional: "Optional",
-  details: "Details",
-  available: (count: number) => `${count} available`,
-  minimumMemory: "Minimum memory",
-  minimumCpus: "Minimum CPUs",
-  cpu: "CPU",
-  noLimit: "No limit",
-  publisher: "Publisher",
-  ratingLabel: "Rating",
-  added: "Added",
-  updated: "Updated",
-  website: "Website",
-  moreIn: (category: string) => `More in ${category}`,
-  bandHeading: (name: string) => `Run ${name} on Appbox`,
-  seePlans: "See plans"
-} as const
 
 const FEATURES_SHOWN = 6
 
@@ -200,6 +158,7 @@ function Fold({
 function FeatureList({ items }: { items: FeatureItem[] }) {
   const [all, setAll] = useState(false)
   const folds = items.length > FEATURES_SHOWN
+  const t = useTranslations("kumo.appPage")
   return (
     <>
       <ul className="ks-feats">
@@ -226,7 +185,7 @@ function FeatureList({ items }: { items: FeatureItem[] }) {
       </ul>
       {folds && !all && (
         <ShowMore
-          label={COPY.showFeatures(items.length)}
+          label={t("showFeatures", { count: items.length })}
           onClick={() => setAll(true)}
         />
       )}
@@ -235,6 +194,7 @@ function FeatureList({ items }: { items: FeatureItem[] }) {
 }
 
 function ReleaseNotes({ version }: { version: AppVersion }) {
+  const t = useTranslations("kumo.appPage")
   const formatDate = useDayFormat()
   return (
     <div className="grid gap-1.5">
@@ -246,7 +206,7 @@ function ReleaseNotes({ version }: { version: AppVersion }) {
       </div>
       <p className="[overflow-wrap:anywhere]">
         {version.changes || (
-          <span className="text-kumo-subtle">{COPY.noNotes}</span>
+          <span className="text-kumo-subtle">{t("noNotes")}</span>
         )}
       </p>
     </div>
@@ -263,21 +223,23 @@ function VersionsRow({
   current: AppVersion | undefined
   fallbackSlots: number
 }) {
+  const t = useTranslations("kumo.appPage")
+  const tApp = useTranslations("appstore.app")
   const [latest] = versions
   if (!latest) return null
 
   if (versions.length === 1) {
     return (
-      <AppRow id="versions" title={COPY.whatsNew}>
+      <AppRow id="versions" title={t("whatsNew")}>
         <ReleaseNotes version={latest} />
       </AppRow>
     )
   }
 
   return (
-    <AppRow id="versions" title={COPY.versions} count={versions.length}>
+    <AppRow id="versions" title={tApp("versions")} count={versions.length}>
       <div className="grid gap-1.5">
-        <span className="font-medium">{COPY.whatsNew}</span>
+        <span className="font-medium">{t("whatsNew")}</span>
         <ReleaseNotes version={latest} />
       </div>
       <div className={TABLE_FRAME}>
@@ -299,6 +261,7 @@ function ComparisonRow({
   comparison: ComparisonBlock
   alternatives: AlternativeLink[]
 }) {
+  const t = useTranslations("kumo.appPage")
   return (
     <AppRow title={comparison.title ?? ""}>
       <div className={TABLE_FRAME}>
@@ -306,7 +269,7 @@ function ComparisonRow({
           <Table.Header>
             <Table.Row>
               <Table.Head>
-                <span className="sr-only">Feature</span>
+                <span className="sr-only">{t("comparisonFeature")}</span>
               </Table.Head>
               <Table.Head>{comparison.our_name}</Table.Head>
               <Table.Head>{comparison.other_name}</Table.Head>
@@ -325,7 +288,7 @@ function ComparisonRow({
       </div>
       {alternatives.length > 0 && (
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-kumo-subtle">{COPY.compareMore}</span>
+          <span className="text-kumo-subtle">{t("compareMore")}</span>
           {alternatives.map((alternative, index) => (
             <span key={alternative.slug} className="flex items-baseline gap-2">
               {index > 0 && (
@@ -334,7 +297,7 @@ function ComparisonRow({
                 </span>
               )}
               <KumoLink href={kumoRoutes.alternative(alternative.slug)}>
-                {COPY.alternatives(alternative.name)}
+                {t("alternativesLink", { name: alternative.name })}
               </KumoLink>
             </span>
           ))}
@@ -345,14 +308,15 @@ function ComparisonRow({
 }
 
 function SettingsTable({ rows }: { rows: SettingRow[] }) {
+  const t = useTranslations("kumo.appPage")
   return (
     <div className={TABLE_FRAME}>
       <Table>
         <Table.Header>
           <Table.Row>
-            <Table.Head>{COPY.setting}</Table.Head>
-            <Table.Head>{COPY.whatItIs}</Table.Head>
-            <Table.Head>{COPY.required}</Table.Head>
+            <Table.Head>{t("setting")}</Table.Head>
+            <Table.Head>{t("whatItIs")}</Table.Head>
+            <Table.Head>{t("required")}</Table.Head>
           </Table.Row>
         </Table.Header>
         <Table.Body>
@@ -364,9 +328,9 @@ function SettingsTable({ rows }: { rows: SettingRow[] }) {
               <Table.Cell className="text-kumo-subtle">{row.what}</Table.Cell>
               <Table.Cell>
                 {row.required ? (
-                  COPY.yes
+                  t("yes")
                 ) : (
-                  <span className="text-kumo-subtle">{COPY.optional}</span>
+                  <span className="text-kumo-subtle">{t("optional")}</span>
                 )}
               </Table.Cell>
             </Table.Row>
@@ -385,15 +349,16 @@ function FaqBand({
   settings: SettingRow[]
   items: FaqItem[]
 }) {
+  const t = useTranslations("kumo.appPage")
   return (
     <QuestionBand
-      title={COPY.faq}
+      title={t("faq")}
       items={[
         {
-          question: COPY.settingsQuestion,
+          question: t("settingsQuestion"),
           answer: (
             <div className="grid gap-3">
-              <p>{COPY.settingsIntro}</p>
+              <p>{t("settingsIntro")}</p>
               <SettingsTable rows={settings} />
             </div>
           )
@@ -430,6 +395,9 @@ export function SiteAppView({
   icons,
   signedIn
 }: SiteAppViewProps) {
+  const t = useTranslations("kumo.appPage")
+  const tApp = useTranslations("appstore.app")
+  const tNav = useTranslations("site.navigation")
   const router = useRouter()
   const formatDate = useDayFormat()
   const name = app.display_name
@@ -459,8 +427,8 @@ export function SiteAppView({
     <>
       <section className="ks-cell ks-app-top">
         <div className="grid grid-cols-1 gap-8">
-          <nav aria-label={COPY.breadcrumb} className="ks-crumbs">
-            <Link href={kumoRoutes.apps}>{COPY.apps}</Link>
+          <nav aria-label={t("breadcrumb")} className="ks-crumbs">
+            <Link href={kumoRoutes.apps}>{tNav("apps")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span aria-current="page" className="text-kumo-default">
               {name}
@@ -494,24 +462,34 @@ export function SiteAppView({
                 <Separator />
                 <span
                   className="inline-flex items-center gap-1.5 tabular-nums"
-                  title={COPY.rating(score)}
+                  title={t("ratingTitle", { score })}
                 >
                   <ThumbsUpIcon aria-hidden="true" size={14} />
                   {score}
-                  <span className="sr-only">{COPY.rating(score)}</span>
+                  <span className="sr-only">{t("ratingTitle", { score })}</span>
                 </span>
                 {leadAlternative && (
                   <>
                     <Separator />
                     <span>
-                      {COPY.alternativeTo}{" "}
-                      <KumoLink
-                        href={kumoRoutes.alternative(leadAlternative.slug)}
-                      >
-                        {leadAlternative.name}
-                      </KumoLink>
-                      {alternatives.length > 1 &&
-                        COPY.andMore(alternatives.length - 1)}
+                      {t.rich(
+                        alternatives.length > 1
+                          ? "alternativeToMore"
+                          : "alternativeTo",
+                        {
+                          name: leadAlternative.name,
+                          count: alternatives.length - 1,
+                          link: (chunks) => (
+                            <KumoLink
+                              href={kumoRoutes.alternative(
+                                leadAlternative.slug
+                              )}
+                            >
+                              {chunks}
+                            </KumoLink>
+                          )
+                        }
+                      )}
                     </span>
                   </>
                 )}
@@ -539,7 +517,7 @@ export function SiteAppView({
                 signedIn={signedIn}
               />
               <p className="text-center text-kumo-subtle">
-                {requirementsLine(base)}
+                {requirementsLine(base, t)}
               </p>
             </div>
           </div>
@@ -559,11 +537,11 @@ export function SiteAppView({
       <section className="ks-cell ks-app-body">
         <div className="ks-app-main">
           {about.length > 0 && (
-            <AppRow title={COPY.about(name)}>
+            <AppRow title={t("about", { name })}>
               <div className="ks-prose grid grid-cols-1 gap-3">
                 {about.length > 1 ? (
                   <Fold
-                    label={COPY.readMore}
+                    label={t("readMore")}
                     more={<Markdown content={about.slice(1).join("\n\n")} />}
                   >
                     <Markdown content={about[0]} />
@@ -576,7 +554,7 @@ export function SiteAppView({
           )}
 
           {features.length > 0 && (
-            <AppRow title={COPY.features}>
+            <AppRow title={tNav("features")}>
               <FeatureList items={features} />
             </AppRow>
           )}
@@ -599,9 +577,9 @@ export function SiteAppView({
 
         <aside className="ks-app-aside">
           <div className="ks-app-stick">
-            <h2 className="ks-app-row-title">{COPY.details}</h2>
+            <h2 className="ks-app-row-title">{t("details")}</h2>
             <dl className="divide-y divide-kumo-hairline border-y border-kumo-hairline">
-              <DetailRow label={COPY.version} fit>
+              <DetailRow label={tApp("version")} fit>
                 <span className="truncate">
                   <span className="font-mono text-[0.9em]">
                     {current?.version ?? app.version}
@@ -610,39 +588,39 @@ export function SiteAppView({
                     <>
                       <span className="text-kumo-subtle"> · </span>
                       <a href="#versions" className="font-normal">
-                        {COPY.available(versions.length)}
+                        {t("versionsAvailable", { count: versions.length })}
                       </a>
                     </>
                   )}
                 </span>
               </DetailRow>
-              <DetailRow label={COPY.appSlots}>{base.slots}</DetailRow>
-              <DetailRow label={base.memory ? COPY.minimumMemory : COPY.memory}>
-                {base.memory ? gigabytes(base.memory) : COPY.noLimit}
+              <DetailRow label={t("appSlots")}>{base.slots}</DetailRow>
+              <DetailRow label={base.memory ? t("minimumMemory") : t("memory")}>
+                {base.memory ? gigabytes(base.memory) : t("noLimit")}
               </DetailRow>
-              <DetailRow label={base.cpus ? COPY.minimumCpus : COPY.cpu}>
-                {base.cpus || COPY.noLimit}
+              <DetailRow label={base.cpus ? t("minimumCpus") : t("cpu")}>
+                {base.cpus || t("noLimit")}
               </DetailRow>
-              <DetailRow label={COPY.publisher}>{app.publisher}</DetailRow>
-              <DetailRow label={COPY.ratingLabel} fit>
+              <DetailRow label={t("publisher")}>{app.publisher}</DetailRow>
+              <DetailRow label={t("rating")} fit>
                 <span
                   className="inline-flex items-center gap-1.5 tabular-nums"
-                  title={COPY.rating(score)}
+                  title={t("ratingTitle", { score })}
                 >
                   <ThumbsUpIcon aria-hidden="true" size={14} />
                   {score}
                 </span>
               </DetailRow>
-              <DetailRow label={COPY.added}>
+              <DetailRow label={tApp("added")}>
                 {formatDate(app.created_at)}
               </DetailRow>
               {versions[0] && (
-                <DetailRow label={COPY.updated}>
+                <DetailRow label={t("updated")}>
                   {formatDate(versions[0].created_at)}
                 </DetailRow>
               )}
               {website && (
-                <DetailRow label={COPY.website} fit>
+                <DetailRow label={t("website")} fit>
                   <KumoLink
                     href={website}
                     target="_blank"
@@ -659,14 +637,14 @@ export function SiteAppView({
       </section>
 
       <FaqBand
-        settings={settingRows(app, versions.length, current)}
+        settings={settingRows(app, versions.length, current, t)}
         items={faqOf(blocks)}
       />
 
       {related.length > 0 && firstCategory && (
         <section className="ks-cell ks-apps-sec">
           <Section
-            title={COPY.moreIn(firstCategory)}
+            title={t("moreIn", { category: firstCategory })}
             onSeeAll={() =>
               router.push(
                 `${kumoRoutes.apps}?category=${encodeURIComponent(firstCategory)}`
@@ -686,7 +664,7 @@ export function SiteAppView({
 
       <ClosingBand
         icons={icons}
-        heading={cta?.headline || COPY.bandHeading(name)}
+        heading={cta?.headline || t("bandHeading", { name })}
         text={cta?.description || app.short_description}
         actions={
           <>
@@ -698,7 +676,7 @@ export function SiteAppView({
               inBand
             />
             <Link className="ks-btn-clear" href={kumoRoutes.plans}>
-              {COPY.seePlans}
+              {t("seePlans")}
             </Link>
           </>
         }
