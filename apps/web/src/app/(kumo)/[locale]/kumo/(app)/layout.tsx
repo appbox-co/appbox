@@ -5,13 +5,14 @@ import { AuthProvider } from "@/providers/auth-provider"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { WebSocketProvider } from "@/providers/websocket-provider"
 import { kumoRoutes } from "../_components/kumo-routes"
+import { UiUpdateDialog } from "../_components/ui-update-dialog"
 
 interface KumoAppLayoutProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }
 
-/** Authenticated prototype pages: same session and data providers as the dashboard. */
+/** The signed-in pages, with the session and data providers of the older design's. */
 export default async function KumoAppLayout({
   children,
   params
@@ -32,6 +33,7 @@ export default async function KumoAppLayout({
       >
         <WebSocketProvider>
           <WsEventBridge />
+          <UiUpdateDialog />
           {children}
         </WebSocketProvider>
       </AuthProvider>

@@ -3,7 +3,6 @@
 import { use } from "react"
 import { useTranslations } from "next-intl"
 import { useAbuseReport } from "@/api/account/hooks/use-account"
-import { ROUTES } from "@/constants/routes"
 import { useAccountShell } from "../../../_lib/use-account-shell"
 import { AbuseReportView } from "../../../../_components/account/abuse-report-view"
 import { AppShell } from "../../../../_components/app-shell"
@@ -16,7 +15,7 @@ interface KumoAbuseReportPageProps {
   params: Promise<{ id: string; locale: string }>
 }
 
-/** Kumo prototype of one abuse report's page, on live account data. */
+/** One abuse report's page, on live account data. */
 export default function KumoAbuseReportPage({
   params
 }: KumoAbuseReportPageProps) {
@@ -31,7 +30,6 @@ export default function KumoAbuseReportPage({
       width="wide"
       title={report?.subject || FALLBACK_TITLE}
       parents={[{ label: "Abuse reports", href: kumoRoutes.abuseReports }]}
-      currentDesignHref={ROUTES.ABUSE_REPORT_DETAIL(reportId)}
       {...shell}
     >
       <AbuseReportView

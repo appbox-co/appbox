@@ -19,20 +19,19 @@ import {
 } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { WS_EVENTS, WS_SERVER_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
 import type {
   DomainChangedData,
   JobProgressData,
   NotificationCreatedData
 } from "@/lib/websocket/types"
 import { useWebSocket } from "@/providers/websocket-provider"
-import { InstalledAppDevPanel } from "../../_dev/installed-app-dev-panel"
-import { useAccountShell } from "../../_lib/use-account-shell"
-import { AppShell } from "../../../_components/app-shell"
-import type { CrumbSource } from "../../../_components/breadcrumb-flow"
-import { COPY as IPV4_COPY } from "../../../_components/dedicated-ipv4/copy"
-import { InstalledAppView } from "../../../_components/installed/installed-app-view"
-import { kumoRoutes } from "../../../_components/kumo-routes"
+import { InstalledAppDevPanel } from "../../../_dev/installed-app-dev-panel"
+import { useAccountShell } from "../../../_lib/use-account-shell"
+import { AppShell } from "../../../../_components/app-shell"
+import type { CrumbSource } from "../../../../_components/breadcrumb-flow"
+import { COPY as IPV4_COPY } from "../../../../_components/dedicated-ipv4/copy"
+import { InstalledAppView } from "../../../../_components/installed/installed-app-view"
+import { kumoRoutes } from "../../../../_components/kumo-routes"
 
 const COPY = {
   installedApps: "Installed apps",
@@ -94,7 +93,7 @@ interface KumoInstalledAppPageProps {
 }
 
 /**
- * Kumo prototype of one installed app's management page, on live account
+ * One installed app's management page, on live account
  * data. The data and live-update wiring below is the current page's, with
  * links to Kumo's pages.
  */
@@ -327,7 +326,6 @@ export default function KumoInstalledAppPage({
       width="wide"
       title={crumbTitle}
       parents={trailFrom(from, app, catalogueApp, tAppStore("title"))}
-      currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
       {...shell}
     >
       <InstalledAppView

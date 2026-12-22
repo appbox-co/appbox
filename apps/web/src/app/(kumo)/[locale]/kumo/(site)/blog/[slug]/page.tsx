@@ -11,6 +11,7 @@ import {
 } from "../../../_components/site-blog/blog-data"
 import { SitePostView } from "../../../_components/site-blog/post-view"
 import { appIcons } from "../../../_components/site-home/catalogue"
+import { pageMetadata } from "../../../_components/site/page-metadata"
 
 const RELATED_LIMIT = 3
 
@@ -25,19 +26,17 @@ export async function generateMetadata({
   const post = await getPost(locale, slug)
   if (!post) return {}
   const { view } = post
-  return {
+  return pageMetadata({
+    locale,
+    path: kumoRoutes.blogPost(view.slug),
     title: `${view.title} · Appbox Blog`,
     description: view.excerpt,
     keywords: view.topics,
-    openGraph: {
-      type: "article",
-      title: view.title,
-      description: view.excerpt,
-      publishedTime: view.date,
-      url: absoluteUrl(kumoRoutes.blogPost(view.slug)),
-      ...(view.cover && { images: [absoluteUrl(view.cover)] })
-    }
-  }
+    ...(view.cover && {
+      image: { url: absoluteUrl(view.cover), alt: view.title }
+    }),
+    article: { publishedTime: view.date, author: view.author.name }
+  })
 }
 
 /** One post: its text, what it's about, who wrote it and what to read next. */

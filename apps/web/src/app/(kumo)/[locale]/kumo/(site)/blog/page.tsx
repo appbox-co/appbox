@@ -1,9 +1,11 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../_components/kumo-routes"
 import { getPosts, topicsOf } from "../../_components/site-blog/blog-data"
 import { SiteBlogView } from "../../_components/site-blog/blog-view"
+import { pageMetadata } from "../../_components/site/page-metadata"
 
 const COPY = {
   title: "Blog · Appbox",
@@ -11,17 +13,25 @@ const COPY = {
     "Launches, security notices, maintenance windows and guides to running apps on Appbox."
 } as const
 
-export const metadata: Metadata = {
-  title: COPY.title,
-  description: COPY.description
+interface KumoBlogPageProps {
+  params: Promise<{ locale: string }>
+}
+
+export async function generateMetadata({
+  params
+}: KumoBlogPageProps): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale })
+  return pageMetadata({
+    locale,
+    path: kumoRoutes.blog,
+    title: `${t("site.words.blog")} · Appbox`,
+    description: t("blog.meta_description")
+  })
 }
 
 /** Every post, newest first, under the catalogue's search bar. */
-export default async function KumoBlogPage({
-  params
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function KumoBlogPage({ params }: KumoBlogPageProps) {
   const posts = getPosts((await params).locale)
 
   // What search engines read: the blog and its posts, newest first.

@@ -1,5 +1,4 @@
 import { ApiError, apiPost } from "@/api/client"
-import { passkeysEnabled } from "@/config/passkeys"
 import { getSafeAuthRedirect } from "@/lib/auth/safe-redirect"
 import { localiseDestination } from "./localise-destination"
 import { getPasskey, PasskeyCancelled } from "./webauthn"
@@ -36,23 +35,20 @@ interface SignInActions {
     code: string,
     useRecovery: boolean
   ) => Promise<TwoFactorResult>
-  /**
-   * Runs the browser's passkey prompt and signs in with what it returns.
-   * Left out, the button is hidden.
-   */
-  signInWithPasskey?: () => Promise<PasskeyResult>
+  /** Runs the browser's passkey prompt and signs in with what it returns. */
+  signInWithPasskey: () => Promise<PasskeyResult>
   /**
    * Offers passkeys in the email field's autofill list and signs in with one
    * if it is picked there. Settles once that happens or `signal` aborts.
    */
-  passkeyAutofill?: (signal: AbortSignal) => Promise<PasskeyResult>
+  passkeyAutofill: (signal: AbortSignal) => Promise<PasskeyResult>
   /** Goes to the page the person was heading for, now signed in. */
   finish: (destination: string) => void
 }
 
 /**
  * Where to go once signed in: the page asked for in `?redirect=` if it is a
- * safe same-site path, otherwise the prototype's home.
+ * safe same-site path, otherwise the dashboard.
  */
 export function signInDestination(redirect: string | null, home: string) {
   return redirect && getSafeAuthRedirect(redirect) === redirect
@@ -220,10 +216,8 @@ export function signInActions(locale: string): SignInActions {
   return {
     signIn: postLogin,
     verifyTwoFactor: postTwoFactor,
-    ...(passkeysEnabled && {
-      signInWithPasskey: () => passkeySignIn(false),
-      passkeyAutofill: (signal: AbortSignal) => passkeySignIn(true, signal)
-    }),
+    signInWithPasskey: () => passkeySignIn(false),
+    passkeyAutofill: (signal) => passkeySignIn(true, signal),
     finish: (destination) =>
       window.location.replace(localiseDestination(destination, locale))
   }

@@ -20,7 +20,7 @@ export function toLoadable<TData, TItem>(
 
 /**
  * The signed-in user's Appboxes and installed apps (pinned first), plus the
- * matching quick search entries, so every prototype page offers the same ⌘K
+ * matching quick search entries, so every page offers the same ⌘K
  * results. Pages that show VM power controls pass `watchVmControl`.
  */
 export function useAccountApps({

@@ -11,12 +11,10 @@ import {
 import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import {
-  Badge,
   Breadcrumbs,
   Button,
   cn,
   DropdownMenu,
-  LinkButton,
   Sidebar,
   Tooltip,
   useSidebar
@@ -36,12 +34,12 @@ import {
   StorefrontIcon,
   SunIcon,
   UserCircleIcon,
+  WrenchIcon,
   type Icon
 } from "@phosphor-icons/react"
 import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
-import { usePathname } from "@/i18n/routing"
 import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
 import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
@@ -51,6 +49,7 @@ import {
   type SearchGroup
 } from "./quick-search"
 import { BILLING_BASE_URL } from "./shared"
+import { usePublicPathname } from "./use-public-pathname"
 
 interface NavLink {
   label: string
@@ -79,6 +78,8 @@ function isSection(item: NavItem | NavSection): item is NavSection {
 export interface AppShellUser {
   name: string
   email: string
+  /** Shows the way to the admin area. */
+  canOpenAdmin: boolean
 }
 
 const RailContext = createContext<HTMLElement | null>(null)
@@ -122,8 +123,6 @@ interface AppShellProps {
    * the account home) or `wide` (1400px, as on catalogue and list pages).
    */
   width?: "narrow" | "wide"
-  /** The same page in the current design, for the comparison link. */
-  currentDesignHref?: string
   /** Page-specific quick search entries (apps, Appboxes). Pages are added here. */
   search?: SearchGroup[]
   onSignOut?: () => void
@@ -313,6 +312,14 @@ function UserMenu({
         >
           {t("security")}
         </DropdownMenu.LinkItem>
+        {user.canOpenAdmin && (
+          <DropdownMenu.LinkItem
+            href={ROUTES.DASHBOARD_ADMIN}
+            icon={WrenchIcon}
+          >
+            {t("admin")}
+          </DropdownMenu.LinkItem>
+        )}
         <DropdownMenu.Separator />
         <DropdownMenu.Item
           icon={SignOutIcon}
@@ -331,13 +338,12 @@ export function AppShell({
   title,
   parents = [],
   width = "wide",
-  currentDesignHref = ROUTES.DASHBOARD,
   search = [],
   onSignOut,
   children
 }: AppShellProps) {
   const t = useTranslations("dashboard.sidebar")
-  const pathname = usePathname()
+  const pathname = usePublicPathname()
   const dedicatedIpv4 = useDedicatedIpv4Enabled()
   const connectedApps = useConnectedAppsEnabled()
 
@@ -557,17 +563,6 @@ export function AppShell({
               )}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <Badge variant="beta" className="hidden sm:inline-flex">
-                Kumo prototype
-              </Badge>
-              <LinkButton
-                href={currentDesignHref}
-                variant="ghost"
-                size="sm"
-                className="hidden sm:inline-flex"
-              >
-                Current design
-              </LinkButton>
               <ThemeToggle />
               <UserMenu user={user} onSignOut={onSignOut} />
             </div>

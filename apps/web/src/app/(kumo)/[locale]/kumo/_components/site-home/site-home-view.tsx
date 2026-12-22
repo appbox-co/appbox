@@ -15,6 +15,7 @@ import {
 import type { PlansData } from "@/components/ui/plans"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
+import { QuestionBand, type BandQuestion } from "../site-apps/question-band"
 import { ClosingBand } from "../site/closing-band"
 import { BoostScene } from "./boost-scene"
 import type {
@@ -40,6 +41,7 @@ export interface SiteHomeViewProps {
   unmetered: boolean
   boostEnabled: boolean
   affiliateId?: string
+  faq: { title: string; intro: string; items: BandQuestion[] }
 }
 
 /** Two-tone heading: the second line in the quieter text colour. */
@@ -160,7 +162,8 @@ export function SiteHomeView({
   plans,
   unmetered,
   boostEnabled,
-  affiliateId
+  affiliateId,
+  faq
 }: SiteHomeViewProps) {
   const apps = appCount ? `${appCount} apps` : "Apps"
   const ticker = [
@@ -179,7 +182,7 @@ export function SiteHomeView({
       <section className="ks-cell ks-hero">
         <div className="ks-hero-copy">
           <Link
-            href="/blog"
+            href={kumoRoutes.blog}
             className="flex w-fit max-w-full items-center gap-2 rounded-full bg-kumo-base py-1 ps-1 pe-3 text-kumo-default shadow-xs ring ring-kumo-line hover:bg-kumo-tint"
           >
             <Badge variant="blue">New</Badge>
@@ -206,7 +209,7 @@ export function SiteHomeView({
             >
               Browse apps
             </LinkButton>
-            <LinkButton href="#plans" variant="secondary">
+            <LinkButton href="#plans-section" variant="secondary">
               See plans
             </LinkButton>
           </div>
@@ -233,7 +236,7 @@ export function SiteHomeView({
         </Fact>
       </section>
 
-      <section className="ks-cell ks-intro">
+      <section className="ks-cell ks-intro" id="features">
         <Heading
           first="Why Appbox"
           second="Self-hosted apps without the server work."
@@ -276,7 +279,7 @@ export function SiteHomeView({
             text: "Connect over RDP with admin access. Your Appbox data is on the Z: drive."
           }
         ]}
-        more={{ label: "Read the Launch Week posts", href: "/blog" }}
+        more={{ label: "Read the Launch Week posts", href: kumoRoutes.blog }}
         scene={<ServersScene icons={icons} />}
       />
 
@@ -327,7 +330,7 @@ export function SiteHomeView({
         )}
       </section>
 
-      <section className="ks-cell ks-plans" id="plans">
+      <section className="ks-cell ks-plans" id="plans-section">
         <div className="px-6 text-center">
           <Heading
             first="Plans for every size."
@@ -350,6 +353,8 @@ export function SiteHomeView({
         />
       </section>
 
+      <QuestionBand id="faq" {...faq} />
+
       <ClosingBand
         icons={icons}
         heading="Get your Appbox."
@@ -360,7 +365,7 @@ export function SiteHomeView({
         }`}
         actions={
           <>
-            <a className="ks-btn-white" href="#plans">
+            <a className="ks-btn-white" href="#plans-section">
               See plans
             </a>
             <Link className="ks-btn-clear" href={kumoRoutes.apps}>

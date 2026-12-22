@@ -14,7 +14,7 @@ const COLUMNS: FooterColumn[] = [
     title: "Product",
     links: [
       { title: "Apps", href: kumoRoutes.apps },
-      { title: "Plans", href: "/kumo#plans" },
+      { title: "Plans", href: kumoRoutes.plans },
       { title: "VPS", href: `${kumoRoutes.apps}?category=VPS` },
       { title: "OpenClaw", href: kumoRoutes.app("OpenClaw") }
     ]

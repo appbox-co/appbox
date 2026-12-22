@@ -10,8 +10,6 @@ import {
   useRegenerateRecoveryCodes,
   useVerify2FA
 } from "@/api/account/hooks/use-account"
-import { passkeysEnabled } from "@/config/passkeys"
-import { ROUTES } from "@/constants/routes"
 import { useRouter } from "@/i18n/routing"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../_lib/use-account-shell"
@@ -22,7 +20,7 @@ import { kumoRoutes } from "../../../_components/kumo-routes"
 
 const TITLE = "Two-factor authentication"
 
-/** Kumo prototype of the two-factor authentication page, on live account data. */
+/** The two-factor authentication page, on live account data. */
 export default function KumoTwoFactorPage() {
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -46,12 +44,7 @@ export default function KumoTwoFactorPage() {
     user.two_factor_enabled
 
   return (
-    <AppShell
-      width="narrow"
-      title={TITLE}
-      currentDesignHref={ROUTES.TWO_FACTOR_SETUP}
-      {...shell}
-    >
+    <AppShell width="narrow" title={TITLE} {...shell}>
       <TwoFactorView
         enabled={enabled}
         status={twoFactorStatus}
@@ -75,7 +68,7 @@ export default function KumoTwoFactorPage() {
         onRegenerate={(code) => regenerate.mutateAsync({ code })}
         onDisable={(code) => disable2FA.mutateAsync({ code })}
         onDisabled={() => logout()}
-        passkeys={passkeysEnabled && <PasskeysPanel />}
+        passkeys={<PasskeysPanel />}
       />
     </AppShell>
   )

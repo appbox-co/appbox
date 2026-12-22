@@ -5,17 +5,16 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { usePinApp } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { unpinApp } from "@/api/pinned-apps/pinned-apps"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
-import { toLoadable } from "../_lib/use-account-apps"
-import { useAccountShell } from "../_lib/use-account-shell"
-import { useInstanceActions } from "../_lib/use-instance-actions"
-import { AppShell } from "../../_components/app-shell"
-import { AppStatesPanel } from "../../_components/dev/app-states-panel"
-import { InstalledAppsView } from "../../_components/installed/installed-apps-view"
+import { toLoadable } from "../../_lib/use-account-apps"
+import { useAccountShell } from "../../_lib/use-account-shell"
+import { useInstanceActions } from "../../_lib/use-instance-actions"
+import { AppShell } from "../../../_components/app-shell"
+import { AppStatesPanel } from "../../../_components/dev/app-states-panel"
+import { InstalledAppsView } from "../../../_components/installed/installed-apps-view"
 
 const TITLE = "Installed apps"
 
-/** Kumo prototype of the installed apps list, on live account data. */
+/** The installed apps list, on live account data. */
 export default function KumoInstalledAppsPage() {
   const { shell, cylosSummary, installedApps, pinnedOrder } = useAccountShell({
     watchVmControl: true
@@ -51,12 +50,7 @@ export default function KumoInstalledAppsPage() {
   }
 
   return (
-    <AppShell
-      width="wide"
-      title={TITLE}
-      currentDesignHref={ROUTES.INSTALLED_APPS}
-      {...shell}
-    >
+    <AppShell width="wide" title={TITLE} {...shell}>
       <InstalledAppsView
         apps={toLoadable(installedApps, () => apps)}
         cylos={toLoadable(cylosSummary, (data) => data ?? [])}

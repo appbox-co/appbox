@@ -1,7 +1,12 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import { kumoRoutes } from "../../_components/kumo-routes"
 import { policyGroups } from "../../_components/site-policies/policies-data"
 import { SitePoliciesHome } from "../../_components/site-policies/policies-home"
+import { pageMetadata } from "../../_components/site/page-metadata"
+
+// Rendered on the first visit, then kept until the next deploy.
+export const generateStaticParams = () => []
 
 interface KumoPoliciesPageProps {
   params: Promise<{ locale: string }>
@@ -10,14 +15,14 @@ interface KumoPoliciesPageProps {
 export async function generateMetadata({
   params
 }: KumoPoliciesPageProps): Promise<Metadata> {
-  const t = await getTranslations({
-    locale: (await params).locale,
-    namespace: "policies"
-  })
-  return {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "policies" })
+  return pageMetadata({
+    locale,
+    path: kumoRoutes.policies,
     title: `${t("title")} · Appbox`,
     description: t("meta_description")
-  }
+  })
 }
 
 /** The policies overview. */

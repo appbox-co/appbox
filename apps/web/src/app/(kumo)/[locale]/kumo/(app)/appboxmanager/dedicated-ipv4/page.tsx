@@ -3,14 +3,13 @@
 import { useEffect, useMemo } from "react"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import { useMyDedicatedIpv4 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
-import { ROUTES } from "@/constants/routes"
 import { useWebSocket } from "@/providers/websocket-provider"
-import { useAccountShell } from "../_lib/use-account-shell"
-import { AppShell } from "../../_components/app-shell"
-import { COPY } from "../../_components/dedicated-ipv4/copy"
-import { DedicatedIpv4View } from "../../_components/dedicated-ipv4/dedicated-ipv4-view"
-import { useDedicatedIpv4Enabled } from "../../_components/dedicated-ipv4/use-dedicated-ipv4-enabled"
-import { Panel } from "../../_components/ui/panel"
+import { useAccountShell } from "../../_lib/use-account-shell"
+import { AppShell } from "../../../_components/app-shell"
+import { COPY } from "../../../_components/dedicated-ipv4/copy"
+import { DedicatedIpv4View } from "../../../_components/dedicated-ipv4/dedicated-ipv4-view"
+import { useDedicatedIpv4Enabled } from "../../../_components/dedicated-ipv4/use-dedicated-ipv4-enabled"
+import { Panel } from "../../../_components/ui/panel"
 
 /** Kumo's dedicated IPv4 page, on live account data (Launch Week day 4). */
 export default function KumoDedicatedIpv4Page() {
@@ -55,12 +54,7 @@ export default function KumoDedicatedIpv4Page() {
   ])
 
   return (
-    <AppShell
-      width="wide"
-      title={COPY.title}
-      currentDesignHref={ROUTES.DEDICATED_IPV4}
-      {...shell}
-    >
+    <AppShell width="wide" title={COPY.title} {...shell}>
       {enabled ? (
         <DedicatedIpv4View />
       ) : (

@@ -668,7 +668,7 @@ export function HomeView({
 
         <LinkList
           title={COPY.blog}
-          href="/blog"
+          href={kumoRoutes.blog}
           state={blogPosts}
           emptyMessage={tc("empty.noBlogPosts")}
           errorMessage={tc("errors.loadBlogFailed")}
