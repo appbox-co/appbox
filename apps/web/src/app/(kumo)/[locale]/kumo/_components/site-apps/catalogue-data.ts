@@ -28,29 +28,27 @@ export interface ListedApp extends CardApp {
 }
 
 /**
- * At most this many API requests at once. On a cold cache the catalogue
- * reads every app's details and the alternatives pages, and all at once is
- * more than staging's API answers without errors.
+ * At most this many reads at once, over every page the server is rendering.
+ * On a cold cache, such as after a deploy, each page reads every app's
+ * details and the alternatives pages. A dozen pages doing that at the same
+ * time is more than the API can answer.
  */
-const CONCURRENT_REQUESTS = 6
+const CONCURRENT_READS = 6
+let running = 0
+const waiting: (() => void)[] = []
 
-/** `Promise.all` over `items`, with at most CONCURRENT_REQUESTS running. */
-export async function mapLimited<T, R>(
-  items: T[],
-  read: (item: T) => Promise<R>
-) {
-  const results = new Array<R>(items.length)
-  let next = 0
-  const worker = async () => {
-    while (next < items.length) {
-      const index = next++
-      results[index] = await read(items[index])
-    }
+/** Runs `read` when fewer than CONCURRENT_READS others are running. */
+export async function limited<T>(read: () => Promise<T>): Promise<T> {
+  if (running < CONCURRENT_READS) running++
+  else await new Promise<void>((resolve) => waiting.push(resolve))
+  try {
+    return await read()
+  } finally {
+    // The next in line takes this one's place; with none, the place is free.
+    const next = waiting.shift()
+    if (next) next()
+    else running--
   }
-  await Promise.all(
-    Array.from({ length: Math.min(CONCURRENT_REQUESTS, items.length) }, worker)
-  )
-  return results
 }
 
 function toListedApp(
@@ -113,7 +111,7 @@ export const getPublicApp = cache(
  */
 async function listedDetails(name: string) {
   try {
-    return await getPublicApp(name)
+    return await limited(() => getPublicApp(name))
   } catch (error) {
     console.error(`Could not read the public details of ${name}`, error)
     return null
@@ -126,8 +124,8 @@ async function listedDetails(name: string) {
  */
 export const getCatalogue = cache(async (): Promise<ListedApp[]> => {
   const apps = await getApps(true)
-  const details = await mapLimited(apps, (app) =>
-    listedDetails(app.display_name)
+  const details = await Promise.all(
+    apps.map((app) => listedDetails(app.display_name))
   )
   return apps.map((app, index) => toListedApp(app, details[index], index))
 })
