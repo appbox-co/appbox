@@ -21,7 +21,7 @@ export const nextLaunchWeekFlags = {
   // (LaunchWeek::APPBOX_BACKUPS_ENABLED); turn both on together.
   appbox_backups: true,
   day_1: false,
-  day_2: false,
+  day_2: true,
   day_3: false,
   day_4: false,
   day_5: false
