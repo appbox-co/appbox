@@ -1721,7 +1721,7 @@
     "connectedApps": {
       "title": "Tilkoblede apper",
       "description": "Apper du har gitt lov til å administrere Appbox-en din, som Claude, ChatGPT eller Cursor.",
-      "explainer": "Tilkoblede apper handler som deg via utvikler-API-et, begrenset til tillatelsene du har godkjent. Å logge ut av Appbox kobler dem ikke fra; å endre passordet eller tofaktorinnstillingene gjør det.",
+      "explainer": "Tilkoblede apper handler som deg via utvikler-API-et, begrenset til tillatelsene du har godkjent. Hvis du tilbakestiller et glemt passord eller slår tofaktorautentisering av eller på, kobles de fra. Det skjer ikke når du logger ut av Appbox eller endrer passordet i kontoinnstillingene.",
       "notAvailable": "Tilkoblede apper er ikke tilgjengelige ennå.",
       "loadFailed": "Kunne ikke laste tilkoblede apper.",
       "empty": "Ingen tilkoblede apper ennå.",

@@ -1721,7 +1721,7 @@
     "connectedApps": {
       "title": "Povezane aplikacije",
       "description": "Aplikacije kojima ste dopustili upravljanje svojim Appboxom, kao što su Claude, ChatGPT ili Cursor.",
-      "explainer": "Povezane aplikacije djeluju u vaše ime putem API-ja za programere, ograničene na ovlasti koje ste odobrili. Odjava iz Appboxa ne prekida njihovu vezu, ali promjena lozinke ili postavki dvofaktorske autentifikacije prekida.",
+      "explainer": "Povezane aplikacije djeluju u vaše ime putem API-ja za programere, ograničene na ovlasti koje ste odobrili. Njihovu vezu prekida resetiranje zaboravljene lozinke te uključivanje ili isključivanje dvofaktorske autentifikacije. Odjava iz Appboxa ili promjena lozinke u postavkama računa ne prekida je.",
       "notAvailable": "Povezane aplikacije još nisu dostupne.",
       "loadFailed": "Učitavanje povezanih aplikacija nije uspjelo.",
       "empty": "Još nema povezanih aplikacija.",
