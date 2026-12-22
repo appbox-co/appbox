@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 export interface App {
+  id?: number
   display_name: string
   publisher: string
   description: string

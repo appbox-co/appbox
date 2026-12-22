@@ -30,6 +30,7 @@ export interface CustomField extends ConditionalFieldMetadata {
     errorText?: string
     generatePassword?: boolean
     generatedPasswordLength?: number
+    showOnInstalled?: boolean
     [key: string]: unknown
   }
 }
@@ -324,6 +325,35 @@ export async function getAppVersions(appId: number): Promise<AppVersion[]> {
   })
 }
 
+export interface InstallValidationResult {
+  valid: boolean
+  fieldErrors: Record<string, { code: string; message: string }>
+}
+
+export async function validateInstallApp(
+  data: Record<string, unknown>
+): Promise<InstallValidationResult> {
+  const result = await apiPost<InstallValidationResult>(
+    "apps/install/validate",
+    data
+  )
+  if (
+    typeof result?.valid !== "boolean" ||
+    !result.fieldErrors ||
+    typeof result.fieldErrors !== "object" ||
+    Array.isArray(result.fieldErrors) ||
+    result.valid !== (Object.keys(result.fieldErrors).length === 0) ||
+    Object.values(result.fieldErrors).some(
+      (error) =>
+        !error ||
+        typeof error.code !== "string" ||
+        typeof error.message !== "string"
+    )
+  )
+    throw new Error("Invalid installation validation response.")
+  return result
+}
+
 /**
  * Backend: PUT /v1/apps/instances (uses PUT to create, not POST)
  * Custom field values are sent as top-level keys alongside app_id, cylo_id, etc.
@@ -384,8 +414,25 @@ export interface DomainHostOptions {
   rootDomain?: boolean
 }
 
-function domainHostBody(subdomain: string, options?: DomainHostOptions) {
+/** How cylo-api's domain routes name the hostname on a base domain. */
+export type DomainHostBody = { subdomain: string } | { root_domain: true }
+
+export function domainHostBody(
+  subdomain: string,
+  options?: DomainHostOptions
+): DomainHostBody {
   return options?.rootDomain ? { root_domain: true } : { subdomain }
+}
+
+/**
+ * A web app in a container, not a VM. Only these can use the root of a
+ * customer's own domain or answer for redirects; cylo-api's
+ * DomainMutationService::appSupportsRootDomain is the same rule.
+ */
+export function isContainerWebApp(
+  app: Pick<AppStoreItem, "IsWebApp" | "type">
+): boolean {
+  return Number(app.IsWebApp) === 1 && (app.type ?? "").toLowerCase() !== "vm"
 }
 
 /**
@@ -395,11 +442,7 @@ function domainHostBody(subdomain: string, options?: DomainHostOptions) {
 export function supportsRootDomain(
   app: Pick<AppStoreItem, "RequiresDomain" | "IsWebApp" | "type">
 ): boolean {
-  return (
-    Number(app.RequiresDomain) === 1 &&
-    Number(app.IsWebApp) === 1 &&
-    (app.type ?? "").toLowerCase() !== "vm"
-  )
+  return Number(app.RequiresDomain) === 1 && isContainerWebApp(app)
 }
 
 /**
@@ -423,7 +466,10 @@ export interface DnsCheckResult {
   verified: boolean
   expected_ip?: string
   resolved_ip?: string
-  /** Root domains only: what is wrong with the records, when not verified. */
+  /**
+   * Root domains and redirect sources: what is wrong with the records, when
+   * not verified.
+   */
   problem?: string | null
 }
 

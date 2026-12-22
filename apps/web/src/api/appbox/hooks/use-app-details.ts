@@ -12,6 +12,8 @@ export interface AppVersion {
   cpus: number
   created_at: string
   changes: string | null
+  /** 1 for the version installs use unless you pick another. */
+  is_default?: number
   custom_field_preinstall_description?: string | null
   custom_field_postinstall_description?: string | null
 }

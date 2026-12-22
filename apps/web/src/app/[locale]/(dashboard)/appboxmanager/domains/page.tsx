@@ -73,6 +73,12 @@ function isCustomBase(domain: Domain): boolean {
   return domain.type === "domain"
 }
 
+// A hostname the app's server answers with a 301 to redirect_to. It has a
+// parent, so it is also managed: no re-verify or delete here.
+function isRedirect(domain: Domain): boolean {
+  return Boolean(domain.redirect_to)
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Columns                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -102,6 +108,11 @@ function useColumns(
             <span className="font-medium font-mono text-sm">
               {row.original.domain}
             </span>
+            {isRedirect(row.original) && (
+              <span className="font-mono text-sm text-muted-foreground">
+                → {row.original.redirect_to}
+              </span>
+            )}
           </div>
         )
       },
@@ -114,6 +125,16 @@ function useColumns(
             return (
               <Badge variant="outline" className="text-xs">
                 {t("typeBase")}
+              </Badge>
+            )
+          }
+          if (isRedirect(d)) {
+            return (
+              <Badge
+                variant="outline"
+                className="text-xs bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-400"
+              >
+                {t("typeRedirect")}
               </Badge>
             )
           }

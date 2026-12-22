@@ -1,10 +1,14 @@
 // Server-side function to fetch all apps
 import type { App } from "./hooks/use-apps"
 
+// The API the rest of the app uses, so staging reads its own catalogue.
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://api.appbox.co/v1"
+
 export async function getApps(all: boolean = false): Promise<App[]> {
   try {
     const response = await fetch(
-      `https://api.appbox.co/v1/apps/public/all${all ? "" : "/1"}`,
+      `${API_BASE_URL}/apps/public/all${all ? "" : "/1"}`,
       {
         headers: {
           "User-Agent": "Appbox-Web/2.0",

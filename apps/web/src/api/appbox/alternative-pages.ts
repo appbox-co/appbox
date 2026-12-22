@@ -1,8 +1,10 @@
 import type { MarketingContent } from "@/types/marketing-blocks"
 import type { AppDetails } from "./hooks/use-app-details"
 
-const PUBLIC_ALTERNATIVES_ENDPOINT =
-  "https://api.appbox.co/v1/apps/public/alternatives-to"
+// The API the rest of the app uses, so staging reads its own catalogue.
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://api.appbox.co/v1"
+const PUBLIC_ALTERNATIVES_ENDPOINT = `${API_BASE_URL}/apps/public/alternatives-to`
 
 // Matches the alternatives pages' ISR interval, so a regeneration fetches
 // fresh data and the index and sitemap list the same pages as the detail route.
@@ -55,9 +57,7 @@ export interface AppboxPlatformAlternative {
 }
 
 export type AlternativeEntry =
-  | AppboxAlternative
-  | AppboxPlatformAlternative
-  | ExternalAlternative
+  AppboxAlternative | AppboxPlatformAlternative | ExternalAlternative
 
 export interface AlternativePageDetails extends AlternativePageSummary {
   content?: MarketingContent | null
