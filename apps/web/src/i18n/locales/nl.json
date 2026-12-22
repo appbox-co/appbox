@@ -1821,7 +1821,8 @@
       "reauthDescription": "Voor het koppelen van een app is een recente aanmelding nodig. Voer je wachtwoord in om door te gaan.",
       "redirectApp": "De app <code>{scheme}</code>",
       "returningApp": "De app {scheme} openen",
-      "cancelAndReturnApp": "Annuleren en de app {scheme} openen"
+      "cancelAndReturnApp": "Annuleren en de app {scheme} openen",
+      "allScopes": "Kiezen uit alle rechten"
     },
     "error": {
       "metaTitle": "Koppeling mislukt",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Wachtwoord verbergen",
       "copied": "Gekopieerd",
       "loading": "Laden",
-      "generatePassword": "Wachtwoord genereren"
+      "generatePassword": "Wachtwoord genereren",
+      "retry": "Opnieuw proberen"
     },
     "shell": {
       "quickSearch": "Snel zoeken",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Voer een van je herstelcodes in",
       "passwordResetPasskeys": "Je wachtwoord is opnieuw ingesteld! Alle passkeys van je account zijn verwijderd. Voeg ze na het inloggen opnieuw toe op de pagina voor tweefactorauthenticatie.",
       "or": "of",
-      "signInWithPasskey": "Inloggen met een passkey"
+      "signInWithPasskey": "Inloggen met een passkey",
+      "checkFailedTitle": "Je aanmelding kon niet worden gecontroleerd",
+      "checkFailedDescription": "Je bent niet afgemeld. Wacht een minuut en probeer het dan opnieuw."
     },
     "site": {
       "searchPlaceholder": "Zoek apps, documentatie en blogberichten",
@@ -2839,6 +2843,26 @@
         "newCodes": "Nieuwe herstelcodes",
         "copyAll": "Alles kopiëren"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Bedankt voor je melding. Je kunt die op elk moment op deze pagina volgen en informatie toevoegen in de berichten hieronder.",
+      "policyLink": "Wat een abuse-melding moet bevatten",
+      "resolve": "Oplossen en sluiten",
+      "resolveTitle": "Deze melding oplossen?",
+      "resolveDescription": "Hiermee sluit je de zaak. Je kunt die niet opnieuw openen vanaf deze pagina.",
+      "resolveFailed": "De melding kon niet worden gesloten. Probeer het opnieuw.",
+      "yourReport": "Je melding",
+      "messages": "Berichten",
+      "reportId": "Meldings-ID",
+      "allegedDate": "Opgegeven datum",
+      "notifier": "Melder",
+      "ip": "IP-adres",
+      "port": "Poort",
+      "filename": "Bestandsnaam",
+      "noLinkTitle": "Ongeldige of ontbrekende link",
+      "noLinkDescription": "Deze pagina heeft de link uit de e-mail over je abuse-melding nodig. Open de pagina vanuit de e-mail die we je hebben gestuurd.",
+      "notFoundTitle": "Melding niet gevonden",
+      "notFoundDescription": "Deze melding bestaat mogelijk niet, of de link is verlopen."
     },
     "comments": {
       "title": "Reacties",
