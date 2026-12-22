@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Entrante y saliente",
       "roleIn": "Solo entrante",
-      "linuxRestartNote": "Un VPS Linux aplica los cambios de dirección al reiniciarse. Después de un cambio, espera cinco minutos y reinícialo desde su página.",
+      "linuxRestartNote": "Un VPS Linux aplica los cambios de dirección al reiniciarse. Después de un cambio, espera diez minutos y reinícialo desde su página.",
       "unassignedHint": "Es tuya, pero no está en ningún Appbox. Asígnala para usarla.",
       "removingHint": "El servidor anterior aún la está eliminando. Podrás asignarla de nuevo cuando termine, normalmente en unos minutos.",
       "primaryLastHint": "Haz principal otra dirección antes de desasignar esta.",
@@ -1574,8 +1574,10 @@
       "noApps": "Este Appbox no tiene apps que puedan recibir una dirección.",
       "kindDocker": "App Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "Tus apps responden en la dirección en segundos.",
       "timingDocker": "{app} responde en la dirección en segundos.",
+      "windowsTimingNote": "Un VPS Windows añade la dirección en unos diez minutos, sin reiniciarse. El VPS tiene que estar en marcha.",
       "assignFirstIsPrimary": "Será la primera dirección de {target}, así que pasa a ser la principal: las nuevas conexiones salientes de {target} saldrán desde ella.",
       "assignMakePrimary": "Hacerla la dirección principal",
       "assignMakePrimaryHint": "Las nuevas conexiones salientes de {target} saldrán desde esta dirección en lugar de {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} ya está en {target}.",
       "primaryChanged": "{address} ya es la dirección principal.",
       "unassigned": "{address} está desasignada.",
-      "appliedLater": "El servidor aplicará el cambio en cinco minutos.",
+      "appliedLater": "El servidor aplicará el cambio en diez minutos.",
       "actionFailed": "No ha funcionado. Inténtalo de nuevo en un momento."
     }
   },

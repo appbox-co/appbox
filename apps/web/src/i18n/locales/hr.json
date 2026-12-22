@@ -1551,7 +1551,7 @@
       "unknownApp": "Aplikacija {id}",
       "roleInOut": "Dolazni i odlazni",
       "roleIn": "Samo dolazni",
-      "linuxRestartNote": "Linux VPS preuzima promjene adresa pri ponovnom pokretanju. Nakon promjene pričekajte pet minuta, a zatim ga ponovno pokrenite na njegovoj stranici.",
+      "linuxRestartNote": "Linux VPS preuzima promjene adresa pri ponovnom pokretanju. Nakon promjene pričekajte deset minuta, a zatim ga ponovno pokrenite na njegovoj stranici.",
       "unassignedHint": "Vaša je, ali nije ni na jednom Appboxu. Dodijelite je da je počnete koristiti.",
       "removingHint": "Stari je poslužitelj još uklanja. Možete je ponovno dodijeliti kad završi, obično u nekoliko minuta.",
       "primaryLastHint": "Postavite drugu adresu kao primarnu prije nego što uklonite dodjelu ove.",
@@ -1574,8 +1574,10 @@
       "noApps": "Ovaj Appbox nema aplikacija koje mogu primiti adresu.",
       "kindDocker": "Docker aplikacija",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "Vaše aplikacije odgovaraju na toj adresi za nekoliko sekundi.",
       "timingDocker": "Aplikacija {app} odgovara na toj adresi za nekoliko sekundi.",
+      "windowsTimingNote": "Windows VPS dodaje adresu u roku od otprilike deset minuta, bez ponovnog pokretanja. VPS mora biti pokrenut.",
       "assignFirstIsPrimary": "Ovo je prva adresa za {target}, pa postaje primarna: nove odlazne veze za {target} polazit će s nje.",
       "assignMakePrimary": "Postavi kao primarnu adresu",
       "assignMakePrimaryHint": "Nove odlazne veze za {target} polazit će s ove adrese umjesto s {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "Adresa {address} dodijeljena je: {target}.",
       "primaryChanged": "{address} je sada primarna adresa.",
       "unassigned": "Dodjela {address} je uklonjena.",
-      "appliedLater": "Poslužitelj će primijeniti promjenu u roku od pet minuta.",
+      "appliedLater": "Poslužitelj će primijeniti promjenu u roku od deset minuta.",
       "actionFailed": "Nije uspjelo. Pokušajte ponovno za trenutak."
     }
   },

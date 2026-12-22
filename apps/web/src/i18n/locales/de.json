@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Eingehend und ausgehend",
       "roleIn": "Nur eingehend",
-      "linuxRestartNote": "Ein Linux-VPS übernimmt Adressänderungen beim Neustart. Warte nach einer Änderung fünf Minuten und starte ihn dann auf seiner Seite neu.",
+      "linuxRestartNote": "Ein Linux-VPS übernimmt Adressänderungen beim Neustart. Warte nach einer Änderung zehn Minuten und starte ihn dann auf seiner Seite neu.",
       "unassignedHint": "Die Adresse gehört dir, ist aber keiner Appbox zugewiesen. Weise sie zu, um sie zu nutzen.",
       "removingHint": "Der alte Server entfernt sie noch. Du kannst sie erneut zuweisen, sobald das erledigt ist, meist innerhalb weniger Minuten.",
       "primaryLastHint": "Mach zuerst eine andere Adresse zur primären, bevor du die Zuweisung dieser aufhebst.",
@@ -1574,8 +1574,10 @@
       "noApps": "Diese Appbox hat keine Apps, die eine Adresse erhalten können.",
       "kindDocker": "Docker-App",
       "kindLinuxVps": "Linux-VPS",
+      "kindWindowsVps": "Windows-VPS",
       "timingAll": "Deine Apps antworten innerhalb weniger Sekunden auf der Adresse.",
       "timingDocker": "{app} antwortet innerhalb weniger Sekunden auf der Adresse.",
+      "windowsTimingNote": "Ein Windows-VPS fügt die Adresse innerhalb von etwa zehn Minuten hinzu, ohne Neustart. Der VPS muss laufen.",
       "assignFirstIsPrimary": "Dies ist die erste Adresse für {target} und wird daher primär: Neue ausgehende Verbindungen von {target} laufen über sie.",
       "assignMakePrimary": "Als primäre Adresse festlegen",
       "assignMakePrimaryHint": "Neue ausgehende Verbindungen von {target} laufen dann über diese Adresse statt über {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} ist jetzt {target} zugewiesen.",
       "primaryChanged": "{address} ist jetzt die primäre Adresse.",
       "unassigned": "Die Zuweisung von {address} wurde aufgehoben.",
-      "appliedLater": "Der Server übernimmt die Änderung innerhalb von fünf Minuten.",
+      "appliedLater": "Der Server übernimmt die Änderung innerhalb von zehn Minuten.",
       "actionFailed": "Das hat nicht geklappt. Versuch es gleich noch einmal."
     }
   },

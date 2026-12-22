@@ -1551,7 +1551,7 @@
       "unknownApp": "应用 {id}",
       "roleInOut": "入站和出站",
       "roleIn": "仅入站",
-      "linuxRestartNote": "Linux VPS 在重启后应用地址变更。变更后请等待五分钟，再从其页面重启。",
+      "linuxRestartNote": "Linux VPS 在重启后应用地址变更。变更后请等待十分钟，再从其页面重启。",
       "unassignedHint": "这是你的地址，但不在任何 Appbox 上。分配后即可使用。",
       "removingHint": "旧服务器仍在移除它。移除完成后你可以再次分配，通常在几分钟内。",
       "primaryLastHint": "取消分配此地址前，请先将另一个地址设为主地址。",
@@ -1574,8 +1574,10 @@
       "noApps": "此 Appbox 上没有可以分配地址的应用。",
       "kindDocker": "Docker 应用",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "几秒内你的应用就会通过该地址响应。",
       "timingDocker": "几秒内 {app} 就会通过该地址响应。",
+      "windowsTimingNote": "Windows VPS 会在约十分钟内添加该地址，无需重启。VPS 需要处于运行状态。",
       "assignFirstIsPrimary": "这是 {target} 的第一个地址，因此会成为主地址：来自 {target} 的新出站连接将从它发出。",
       "assignMakePrimary": "设为主地址",
       "assignMakePrimaryHint": "来自 {target} 的新出站连接将从此地址发出，不再使用 {current}。",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} 现已分配给 {target}。",
       "primaryChanged": "{address} 现已成为主地址。",
       "unassigned": "{address} 已取消分配。",
-      "appliedLater": "服务器会在五分钟内应用此更改。",
+      "appliedLater": "服务器会在十分钟内应用此更改。",
       "actionFailed": "操作未成功。请稍后再试。"
     }
   },

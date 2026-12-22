@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "In entrata e in uscita",
       "roleIn": "Solo in entrata",
-      "linuxRestartNote": "Un VPS Linux recepisce le modifiche agli indirizzi al riavvio. Dopo una modifica, attendi cinque minuti, poi riavvialo dalla sua pagina.",
+      "linuxRestartNote": "Un VPS Linux recepisce le modifiche agli indirizzi al riavvio. Dopo una modifica, attendi dieci minuti, poi riavvialo dalla sua pagina.",
       "unassignedHint": "È tuo, ma non è su nessun Appbox. Assegnalo per usarlo.",
       "removingHint": "Il vecchio server lo sta ancora rimuovendo. Potrai assegnarlo di nuovo quando avrà finito, di solito in pochi minuti.",
       "primaryLastHint": "Imposta un altro indirizzo come principale prima di rimuovere questo.",
@@ -1574,8 +1574,10 @@
       "noApps": "Questa Appbox non ha app che possano ricevere un indirizzo.",
       "kindDocker": "App Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "Le tue app rispondono sull'indirizzo entro pochi secondi.",
       "timingDocker": "{app} risponde sull'indirizzo entro pochi secondi.",
+      "windowsTimingNote": "Un VPS Windows aggiunge l'indirizzo entro circa dieci minuti, senza riavvio. Il VPS deve essere in esecuzione.",
       "assignFirstIsPrimary": "Sarà il primo indirizzo di {target}, quindi diventa quello principale: le nuove connessioni in uscita di {target} partiranno da lì.",
       "assignMakePrimary": "Imposta come indirizzo principale",
       "assignMakePrimaryHint": "Le nuove connessioni in uscita di {target} partiranno da questo indirizzo invece che da {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} ora è su {target}.",
       "primaryChanged": "{address} ora è l'indirizzo principale.",
       "unassigned": "{address} non è più assegnato.",
-      "appliedLater": "Il server applicherà la modifica entro cinque minuti.",
+      "appliedLater": "Il server applicherà la modifica entro dieci minuti.",
       "actionFailed": "Non ha funzionato. Riprova tra un attimo."
     }
   },

@@ -1551,7 +1551,7 @@
       "unknownApp": "{id} azonosítójú alkalmazás",
       "roleInOut": "Bejövő és kimenő",
       "roleIn": "Csak bejövő",
-      "linuxRestartNote": "A Linux VPS újraindításkor veszi át a címváltozásokat. Változtatás után várj öt percet, majd indítsd újra a saját oldaláról.",
+      "linuxRestartNote": "A Linux VPS újraindításkor veszi át a címváltozásokat. Változtatás után várj tíz percet, majd indítsd újra a saját oldaláról.",
       "unassignedHint": "A tiéd, de nincs egyetlen Appboxon sem. Rendeld hozzá, hogy használhasd.",
       "removingHint": "A régi szerver még távolítja. Újra hozzárendelheted, amint végzett, általában néhány percen belül.",
       "primaryLastHint": "Állíts be egy másik címet elsődlegesnek, mielőtt ennek megszünteted a hozzárendelését.",
@@ -1574,8 +1574,10 @@
       "noApps": "Ezen az Appboxon nincs olyan alkalmazás, amely címet kaphat.",
       "kindDocker": "Docker-alkalmazás",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "Az alkalmazásaid másodperceken belül válaszolnak a címen.",
       "timingDocker": "A(z) {app} másodperceken belül válaszol a címen.",
+      "windowsTimingNote": "A Windows VPS körülbelül tíz percen belül, újraindítás nélkül hozzáadja a címet. A VPS-nek futnia kell.",
       "assignFirstIsPrimary": "Ez lesz az első cím itt: {target}, ezért ez lesz az elsődleges: az új kimenő kapcsolatok erről indulnak.",
       "assignMakePrimary": "Legyen ez az elsődleges cím",
       "assignMakePrimaryHint": "A(z) {target} új kimenő kapcsolatai erről a címről indulnak, nem innen: {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "A(z) {address} cím hozzárendelve: {target}.",
       "primaryChanged": "A(z) {address} mostantól az elsődleges cím.",
       "unassigned": "A(z) {address} hozzárendelése megszűnt.",
-      "appliedLater": "A szerver öt percen belül alkalmazza a módosítást.",
+      "appliedLater": "A szerver tíz percen belül alkalmazza a módosítást.",
       "actionFailed": "Nem sikerült. Próbáld újra egy perc múlva."
     }
   },

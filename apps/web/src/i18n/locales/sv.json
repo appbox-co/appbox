@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Inkommande och utgående",
       "roleIn": "Endast inkommande",
-      "linuxRestartNote": "En Linux-VPS får adressändringar när den startar om. Vänta fem minuter efter en ändring och starta sedan om den från dess sida.",
+      "linuxRestartNote": "En Linux-VPS får adressändringar när den startar om. Vänta tio minuter efter en ändring och starta sedan om den från dess sida.",
       "unassignedHint": "Den är din, men inte på någon Appbox. Tilldela den för att använda den.",
       "removingHint": "Den gamla servern håller fortfarande på att ta bort den. Du kan tilldela den igen när den är klar, vanligtvis inom några minuter.",
       "primaryLastHint": "Gör en annan adress primär innan du tar bort tilldelningen av den här.",
@@ -1574,8 +1574,10 @@
       "noApps": "Den här Appboxen har inga appar som kan få en adress.",
       "kindDocker": "Docker-app",
       "kindLinuxVps": "Linux-VPS",
+      "kindWindowsVps": "Windows-VPS",
       "timingAll": "Dina appar svarar på adressen inom några sekunder.",
       "timingDocker": "{app} svarar på adressen inom några sekunder.",
+      "windowsTimingNote": "En Windows-VPS lägger till adressen inom ungefär tio minuter, utan omstart. VPS:en måste vara igång.",
       "assignFirstIsPrimary": "Det här blir den första adressen för {target}, så den blir primär: nya utgående anslutningar från {target} går från den.",
       "assignMakePrimary": "Gör den till primär adress",
       "assignMakePrimaryHint": "Nya utgående anslutningar från {target} går från den här adressen i stället för {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} finns nu på {target}.",
       "primaryChanged": "{address} är nu den primära adressen.",
       "unassigned": "Tilldelningen av {address} har tagits bort.",
-      "appliedLater": "Servern tillämpar ändringen inom fem minuter.",
+      "appliedLater": "Servern tillämpar ändringen inom tio minuter.",
       "actionFailed": "Det fungerade inte. Försök igen om en stund."
     }
   },

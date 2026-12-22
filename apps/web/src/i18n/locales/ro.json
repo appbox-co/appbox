@@ -1551,7 +1551,7 @@
       "unknownApp": "Aplicația {id}",
       "roleInOut": "Intrare și ieșire",
       "roleIn": "Doar intrare",
-      "linuxRestartNote": "Un VPS Linux preia modificările de adresă la repornire. După o modificare, așteaptă cinci minute, apoi repornește-l din pagina lui.",
+      "linuxRestartNote": "Un VPS Linux preia modificările de adresă la repornire. După o modificare, așteaptă zece minute, apoi repornește-l din pagina lui.",
       "unassignedHint": "Este a ta, dar nu e pe niciun Appbox. Atribuie-o ca să o folosești.",
       "removingHint": "Serverul vechi încă o elimină. O poți atribui din nou după ce termină, de obicei în câteva minute.",
       "primaryLastHint": "Fă altă adresă principală înainte de a anula atribuirea acesteia.",
@@ -1574,8 +1574,10 @@
       "noApps": "Acest Appbox nu are aplicații care pot primi o adresă.",
       "kindDocker": "Aplicație Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "Aplicațiile tale răspund la adresă în câteva secunde.",
       "timingDocker": "{app} răspunde la adresă în câteva secunde.",
+      "windowsTimingNote": "Un VPS Windows adaugă adresa în aproximativ zece minute, fără repornire. VPS-ul trebuie să fie pornit.",
       "assignFirstIsPrimary": "Aceasta va fi prima adresă pentru {target}, așa că devine cea principală: noile conexiuni de ieșire de la {target} vor pleca de la ea.",
       "assignMakePrimary": "Fă-o adresa principală",
       "assignMakePrimaryHint": "Noile conexiuni de ieșire de la {target} vor pleca de la această adresă în loc de {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} este acum pe {target}.",
       "primaryChanged": "{address} este acum adresa principală.",
       "unassigned": "Atribuirea {address} a fost anulată.",
-      "appliedLater": "Serverul va aplica modificarea în cinci minute.",
+      "appliedLater": "Serverul va aplica modificarea în zece minute.",
       "actionFailed": "Nu a mers. Încearcă din nou peste un moment."
     }
   },

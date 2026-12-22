@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Masuk dan keluar",
       "roleIn": "Hanya masuk",
-      "linuxRestartNote": "VPS Linux menerapkan perubahan alamat saat dimulai ulang. Setelah ada perubahan, tunggu lima menit, lalu mulai ulang dari halamannya.",
+      "linuxRestartNote": "VPS Linux menerapkan perubahan alamat saat dimulai ulang. Setelah ada perubahan, tunggu sepuluh menit, lalu mulai ulang dari halamannya.",
       "unassignedHint": "Alamat ini milik Anda, tetapi tidak ada di Appbox mana pun. Tetapkan agar dapat dipakai.",
       "removingHint": "Server lama masih menghapusnya. Anda dapat menetapkannya lagi setelah selesai, biasanya dalam beberapa menit.",
       "primaryLastHint": "Jadikan alamat lain sebagai alamat utama sebelum melepas penetapan alamat ini.",
@@ -1574,8 +1574,10 @@
       "noApps": "Appbox ini tidak punya app yang bisa menerima alamat.",
       "kindDocker": "App Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "App Anda merespons di alamat ini dalam hitungan detik.",
       "timingDocker": "{app} merespons di alamat ini dalam hitungan detik.",
+      "windowsTimingNote": "VPS Windows menambahkan alamat ini dalam sekitar sepuluh menit, tanpa dimulai ulang. VPS harus sedang berjalan.",
       "assignFirstIsPrimary": "Ini akan menjadi alamat pertama untuk {target}, sehingga menjadi alamat utama: koneksi keluar baru dari {target} akan memakainya.",
       "assignMakePrimary": "Jadikan alamat utama",
       "assignMakePrimaryHint": "Koneksi keluar baru dari {target} akan memakai alamat ini, bukan {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} sekarang ada di {target}.",
       "primaryChanged": "{address} sekarang menjadi alamat utama.",
       "unassigned": "Penetapan {address} telah dilepas.",
-      "appliedLater": "Server akan menerapkan perubahan dalam lima menit.",
+      "appliedLater": "Server akan menerapkan perubahan dalam sepuluh menit.",
       "actionFailed": "Tidak berhasil. Coba lagi sebentar lagi."
     }
   },

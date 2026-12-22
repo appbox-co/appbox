@@ -1575,7 +1575,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Inbound and outbound",
       "roleIn": "Inbound only",
-      "linuxRestartNote": "A Linux VPS picks up address changes when it restarts. After a change, wait five minutes, then restart it from its page.",
+      "linuxRestartNote": "A Linux VPS picks up address changes when it restarts. After a change, wait ten minutes, then restart it from its page.",
       "unassignedHint": "You own this address, but it isn't on an Appbox. Assign it to use it.",
       "removingHint": "The old server is still removing it. You can assign it again once it has, usually within a few minutes.",
       "primaryLastHint": "Make another address primary before unassigning this one.",
@@ -1598,8 +1598,10 @@
       "noApps": "This Appbox has no apps that can take an address.",
       "kindDocker": "Docker app",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "Your apps answer on the address within seconds.",
       "timingDocker": "{app} answers on the address within seconds.",
+      "windowsTimingNote": "A Windows VPS adds the address within about ten minutes, without a restart. The VPS has to be running.",
       "assignFirstIsPrimary": "This will be the first address for {target}, so it becomes the primary: new outbound connections from {target} will leave from it.",
       "assignMakePrimary": "Make it the primary address",
       "assignMakePrimaryHint": "New outbound connections from {target} will leave from this address instead of {current}.",
@@ -1613,7 +1615,7 @@
       "assigned": "{address} is now on {target}.",
       "primaryChanged": "{address} is now the primary address.",
       "unassigned": "{address} is unassigned.",
-      "appliedLater": "The server will apply the change within five minutes.",
+      "appliedLater": "The server will apply the change within ten minutes.",
       "actionFailed": "That didn't work. Try again in a moment."
     },
     "backups": {

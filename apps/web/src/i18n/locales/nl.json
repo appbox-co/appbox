@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Inkomend en uitgaand",
       "roleIn": "Alleen inkomend",
-      "linuxRestartNote": "Een Linux-VPS neemt adreswijzigingen over bij een herstart. Wacht na een wijziging vijf minuten en herstart hem dan op zijn pagina.",
+      "linuxRestartNote": "Een Linux-VPS neemt adreswijzigingen over bij een herstart. Wacht na een wijziging tien minuten en herstart hem dan op zijn pagina.",
       "unassignedHint": "Het adres is van jou, maar staat op geen enkele Appbox. Wijs het toe om het te gebruiken.",
       "removingHint": "De oude server is het nog aan het verwijderen. Je kunt het opnieuw toewijzen zodra dat klaar is, meestal binnen een paar minuten.",
       "primaryLastHint": "Maak eerst een ander adres primair voordat je dit adres ontkoppelt.",
@@ -1574,8 +1574,10 @@
       "noApps": "Deze Appbox heeft geen apps die een adres kunnen krijgen.",
       "kindDocker": "Docker-app",
       "kindLinuxVps": "Linux-VPS",
+      "kindWindowsVps": "Windows-VPS",
       "timingAll": "Je apps antwoorden binnen enkele seconden op het adres.",
       "timingDocker": "{app} antwoordt binnen enkele seconden op het adres.",
+      "windowsTimingNote": "Een Windows-VPS voegt het adres binnen ongeveer tien minuten toe, zonder herstart. De VPS moet aan staan.",
       "assignFirstIsPrimary": "Dit wordt het eerste adres voor {target} en dus het primaire: nieuwe uitgaande verbindingen van {target} lopen erover.",
       "assignMakePrimary": "Maak het het primaire adres",
       "assignMakePrimaryHint": "Nieuwe uitgaande verbindingen van {target} lopen dan via dit adres in plaats van {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} staat nu op {target}.",
       "primaryChanged": "{address} is nu het primaire adres.",
       "unassigned": "{address} is ontkoppeld.",
-      "appliedLater": "De server voert de wijziging binnen vijf minuten door.",
+      "appliedLater": "De server voert de wijziging binnen tien minuten door.",
       "actionFailed": "Dat is niet gelukt. Probeer het zo opnieuw."
     }
   },

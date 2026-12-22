@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Inbound ও outbound",
       "roleIn": "শুধু inbound",
-      "linuxRestartNote": "Linux VPS restart হলে address-এর পরিবর্তন কার্যকর হয়। পরিবর্তনের পর পাঁচ মিনিট অপেক্ষা করুন, তারপর VPS-এর পেজ থেকে restart করুন।",
+      "linuxRestartNote": "Linux VPS restart হলে address-এর পরিবর্তন কার্যকর হয়। পরিবর্তনের পর দশ মিনিট অপেক্ষা করুন, তারপর VPS-এর পেজ থেকে restart করুন।",
       "unassignedHint": "এটি আপনার, কিন্তু কোনো Appbox-এ নেই। ব্যবহার করতে assign করুন।",
       "removingHint": "পুরোনো server এখনও এটি সরাচ্ছে। শেষ হলে আপনি আবার assign করতে পারবেন, সাধারণত কয়েক মিনিটের মধ্যে।",
       "primaryLastHint": "এই address unassign করার আগে অন্য একটি address-কে primary করুন।",
@@ -1574,8 +1574,10 @@
       "noApps": "এই Appbox-এ address নিতে পারে এমন কোনো app নেই।",
       "kindDocker": "Docker app",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "আপনার app কয়েক সেকেন্ডের মধ্যে এই address-এ সাড়া দেয়।",
       "timingDocker": "{app} কয়েক সেকেন্ডের মধ্যে এই address-এ সাড়া দেয়।",
+      "windowsTimingNote": "Windows VPS restart ছাড়াই প্রায় দশ মিনিটের মধ্যে address-টি যোগ করে। VPS-টি চালু থাকতে হবে।",
       "assignFirstIsPrimary": "এটি {target}-এর প্রথম address হবে, তাই এটিই primary হবে: {target}-এর নতুন outbound connection এখান থেকে বের হবে।",
       "assignMakePrimary": "এটিকে primary address করুন",
       "assignMakePrimaryHint": "{target}-এর নতুন outbound connection {current}-এর বদলে এই address থেকে বের হবে।",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} এখন {target}-এ আছে।",
       "primaryChanged": "{address} এখন primary address।",
       "unassigned": "{address} unassign করা হয়েছে।",
-      "appliedLater": "Server পাঁচ মিনিটের মধ্যে পরিবর্তনটি প্রয়োগ করবে।",
+      "appliedLater": "Server দশ মিনিটের মধ্যে পরিবর্তনটি প্রয়োগ করবে।",
       "actionFailed": "কাজটি হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।"
     }
   },

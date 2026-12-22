@@ -1551,7 +1551,7 @@
       "unknownApp": "Aplikacija {id}",
       "roleInOut": "Dohodni in odhodni",
       "roleIn": "Samo dohodni",
-      "linuxRestartNote": "Linux VPS spremembe naslovov prevzame ob ponovnem zagonu. Po spremembi počakajte pet minut, nato ga ponovno zaženite na njegovi strani.",
+      "linuxRestartNote": "Linux VPS spremembe naslovov prevzame ob ponovnem zagonu. Po spremembi počakajte deset minut, nato ga ponovno zaženite na njegovi strani.",
       "unassignedHint": "Vaš je, vendar ni na nobenem Appboxu. Dodelite ga, da ga začnete uporabljati.",
       "removingHint": "Stari strežnik ga še odstranjuje. Ponovno ga lahko dodelite, ko konča, običajno v nekaj minutah.",
       "primaryLastHint": "Pred odstranitvijo dodelitve tega naslova nastavite drug naslov za primarnega.",
@@ -1574,8 +1574,10 @@
       "noApps": "Ta Appbox nima aplikacij, ki bi jim lahko dodelili naslov.",
       "kindDocker": "Aplikacija Docker",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "Vaše aplikacije začnejo na naslovu odgovarjati v nekaj sekundah.",
       "timingDocker": "{app} začne na naslovu odgovarjati v nekaj sekundah.",
+      "windowsTimingNote": "Windows VPS doda naslov v približno desetih minutah, brez ponovnega zagona. VPS mora delovati.",
       "assignFirstIsPrimary": "To bo prvi naslov za {target}, zato postane primarni: nove odhodne povezave iz {target} bodo odhajale z njega.",
       "assignMakePrimary": "Nastavi kot primarni naslov",
       "assignMakePrimaryHint": "Nove odhodne povezave iz {target} bodo odhajale s tega naslova namesto z {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} je zdaj na {target}.",
       "primaryChanged": "{address} je zdaj primarni naslov.",
       "unassigned": "Dodelitev {address} je odstranjena.",
-      "appliedLater": "Strežnik bo spremembo uveljavil v petih minutah.",
+      "appliedLater": "Strežnik bo spremembo uveljavil v desetih minutah.",
       "actionFailed": "Ni uspelo. Poskusite znova čez trenutek."
     }
   },

@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Inbound మరియు outbound",
       "roleIn": "Inbound మాత్రమే",
-      "linuxRestartNote": "Linux VPS restart అయినప్పుడు address మార్పులను తీసుకుంటుంది. మార్పు తర్వాత ఐదు నిమిషాలు ఆగి, దాని పేజీ నుండి restart చేయండి.",
+      "linuxRestartNote": "Linux VPS restart అయినప్పుడు address మార్పులను తీసుకుంటుంది. మార్పు తర్వాత పది నిమిషాలు ఆగి, దాని పేజీ నుండి restart చేయండి.",
       "unassignedHint": "ఇది మీదే, కానీ ఏ Appbox లోనూ లేదు. ఉపయోగించడానికి assign చేయండి.",
       "removingHint": "పాత server ఇంకా దీన్ని తొలగిస్తోంది. అది పూర్తయ్యాక మీరు మళ్లీ assign చేయవచ్చు, సాధారణంగా కొన్ని నిమిషాల్లో.",
       "primaryLastHint": "ఈ address ను unassign చేసే ముందు మరో address ను primary చేయండి.",
@@ -1574,8 +1574,10 @@
       "noApps": "ఈ Appbox లో address తీసుకోగల apps ఏవీ లేవు.",
       "kindDocker": "Docker app",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "మీ apps కొన్ని సెకన్లలో ఈ address లో స్పందిస్తాయి.",
       "timingDocker": "{app} కొన్ని సెకన్లలో ఈ address లో స్పందిస్తుంది.",
+      "windowsTimingNote": "Windows VPS restart లేకుండా సుమారు పది నిమిషాల్లో address ను జోడిస్తుంది. VPS నడుస్తూ ఉండాలి.",
       "assignFirstIsPrimary": "ఇది {target} యొక్క మొదటి address అవుతుంది, కాబట్టి ఇదే primary అవుతుంది: {target} యొక్క కొత్త outbound connections దీని నుండి బయటకు వెళ్తాయి.",
       "assignMakePrimary": "దీన్ని primary address చేయండి",
       "assignMakePrimaryHint": "{target} యొక్క కొత్త outbound connections {current} కి బదులుగా ఈ address నుండి బయటకు వెళ్తాయి.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} ఇప్పుడు {target} లో ఉంది.",
       "primaryChanged": "{address} ఇప్పుడు primary address.",
       "unassigned": "{address} unassign చేయబడింది.",
-      "appliedLater": "Server ఐదు నిమిషాల్లో మార్పును అమలు చేస్తుంది.",
+      "appliedLater": "Server పది నిమిషాల్లో మార్పును అమలు చేస్తుంది.",
       "actionFailed": "అది పని చేయలేదు. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి."
     }
   },

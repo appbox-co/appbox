@@ -1551,7 +1551,7 @@
       "unknownApp": "Aplikace {id}",
       "roleInOut": "Příchozí i odchozí",
       "roleIn": "Pouze příchozí",
-      "linuxRestartNote": "Linux VPS převezme změny adres po restartu. Po změně počkejte pět minut a pak ho restartujte na jeho stránce.",
+      "linuxRestartNote": "Linux VPS převezme změny adres po restartu. Po změně počkejte deset minut a pak ho restartujte na jeho stránce.",
       "unassignedHint": "Je vaše, ale není na žádném Appboxu. Přiřaďte ji, abyste ji mohli používat.",
       "removingHint": "Starý server ji ještě odebírá. Znovu ji můžete přiřadit, až skončí, obvykle do několika minut.",
       "primaryLastHint": "Než zrušíte přiřazení této adresy, nastavte jako primární jinou.",
@@ -1574,8 +1574,10 @@
       "noApps": "Tento Appbox nemá žádné aplikace, které by mohly dostat adresu.",
       "kindDocker": "Docker aplikace",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "Vaše aplikace začnou na adrese odpovídat během několika sekund.",
       "timingDocker": "{app} začne na adrese odpovídat během několika sekund.",
+      "windowsTimingNote": "Windows VPS přidá adresu přibližně do deseti minut, bez restartu. VPS musí běžet.",
       "assignFirstIsPrimary": "Bude to první adresa pro {target}, takže se stane primární: nová odchozí spojení z {target} budou odcházet z ní.",
       "assignMakePrimary": "Nastavit jako primární adresu",
       "assignMakePrimaryHint": "Nová odchozí spojení z {target} budou odcházet z této adresy místo z {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} je nyní na {target}.",
       "primaryChanged": "{address} je nyní primární adresa.",
       "unassigned": "Přiřazení {address} bylo zrušeno.",
-      "appliedLater": "Server změnu použije do pěti minut.",
+      "appliedLater": "Server změnu použije do deseti minut.",
       "actionFailed": "Nepovedlo se. Zkuste to za chvíli znovu."
     }
   },

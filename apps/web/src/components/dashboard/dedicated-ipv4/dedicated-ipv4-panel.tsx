@@ -27,7 +27,6 @@ import {
   type DedicatedIpv4Change
 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
-import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 // Shared with the Kumo dashboard on purpose, so both follow the same rules.
 import {
   appKind,
@@ -65,6 +64,12 @@ const ORDER_URL = "https://billing.appbox.co/cart.php?gid=addons"
 
 const DOCS_URL = "/docs/platform/dedicated-ipv4"
 
+const KIND_KEYS = {
+  docker: "kindDocker",
+  "linux-vps": "kindLinuxVps",
+  "windows-vps": "kindWindowsVps"
+} as const
+
 /** Appboxes the API refuses to assign to. */
 const UNAVAILABLE_STATUSES = new Set(["suspended", "migrating"])
 
@@ -73,16 +78,6 @@ interface PendingAction {
   address: DedicatedIpv4Address
   /** Taken when the dialog opens, so the text holds while it closes. */
   currentPrimary?: string
-}
-
-/**
- * Whether the dialog offers an app. A Windows VPS is left out until an
- * address has been checked on a real one. To offer it, drop that condition
- * and add its kind and timing text (Kumo has both), or it reads as a Docker
- * app.
- */
-function isOffered(app: InstalledApp) {
-  return canHoldAddress(app) && appKind(app) !== "windows-vps"
 }
 
 /** The API answers 403 while dedicated IPv4 is closed for this account. */
@@ -127,7 +122,8 @@ function HowItWorks() {
     t("howOutbound"),
     t("howHost"),
     t("howTiming"),
-    t("linuxRestartNote")
+    t("linuxRestartNote"),
+    t("windowsTimingNote")
   ]
   return (
     <div className="rounded-xl border bg-card p-4">
@@ -417,7 +413,7 @@ export function DedicatedIpv4Panel({
 
   const chosenCyloId = targetCyloId ? Number(targetCyloId) : null
   const appsHere = (apps ?? []).filter(
-    (app) => app.cylo_id === chosenCyloId && isOffered(app)
+    (app) => app.cylo_id === chosenCyloId && canHoldAddress(app)
   )
   const chosenApp =
     scope === "one"
@@ -742,9 +738,7 @@ export function DedicatedIpv4Panel({
                             <SelectItem key={app.id} value={String(app.id)}>
                               {app.display_name}{" "}
                               <span className="text-muted-foreground">
-                                {isLinuxVps(app.id)
-                                  ? t("kindLinuxVps")
-                                  : t("kindDocker")}
+                                {t(KIND_KEYS[appKind(app)])}
                               </span>
                             </SelectItem>
                           ))}
@@ -755,9 +749,11 @@ export function DedicatedIpv4Panel({
 
                 {target !== null && !needsRestart && (
                   <p className="text-sm text-muted-foreground">
-                    {chosenApp
-                      ? t("timingDocker", { app: subjectName })
-                      : t("timingAll")}
+                    {!chosenApp
+                      ? t("timingAll")
+                      : appKind(chosenApp) === "windows-vps"
+                        ? t("windowsTimingNote")
+                        : t("timingDocker", { app: subjectName })}
                   </p>
                 )}
 

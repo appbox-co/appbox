@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Entrant et sortant",
       "roleIn": "Entrant uniquement",
-      "linuxRestartNote": "Un VPS Linux prend en compte les changements d'adresse à son redémarrage. Après un changement, attendez cinq minutes, puis redémarrez-le depuis sa page.",
+      "linuxRestartNote": "Un VPS Linux prend en compte les changements d'adresse à son redémarrage. Après un changement, attendez dix minutes, puis redémarrez-le depuis sa page.",
       "unassignedHint": "Elle est à vous, mais sur aucune Appbox. Attribuez-la pour l'utiliser.",
       "removingHint": "L'ancien serveur est encore en train de la retirer. Vous pourrez l'attribuer à nouveau une fois terminé, en général en quelques minutes.",
       "primaryLastHint": "Définissez une autre adresse comme principale avant de retirer celle-ci.",
@@ -1574,8 +1574,10 @@
       "noApps": "Cette Appbox n'a aucune app pouvant recevoir une adresse.",
       "kindDocker": "App Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "Vos apps répondent sur l'adresse en quelques secondes.",
       "timingDocker": "{app} répond sur l'adresse en quelques secondes.",
+      "windowsTimingNote": "Un VPS Windows ajoute l'adresse en environ dix minutes, sans redémarrage. Le VPS doit être en marche.",
       "assignFirstIsPrimary": "Ce sera la première adresse pour {target}, elle devient donc la principale : les nouvelles connexions sortantes pour {target} en partiront.",
       "assignMakePrimary": "En faire l'adresse principale",
       "assignMakePrimaryHint": "Les nouvelles connexions sortantes pour {target} partiront de cette adresse au lieu de {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} est maintenant sur {target}.",
       "primaryChanged": "{address} est maintenant l'adresse principale.",
       "unassigned": "{address} est retirée.",
-      "appliedLater": "Le serveur appliquera la modification dans les cinq minutes.",
+      "appliedLater": "Le serveur appliquera la modification dans les dix minutes.",
       "actionFailed": "Ça n'a pas fonctionné. Réessayez dans un instant."
     }
   },

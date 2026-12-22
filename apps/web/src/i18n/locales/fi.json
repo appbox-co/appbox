@@ -1551,7 +1551,7 @@
       "unknownApp": "Sovellus {id}",
       "roleInOut": "Saapuva ja lähtevä",
       "roleIn": "Vain saapuva",
-      "linuxRestartNote": "Linux-VPS ottaa osoitemuutokset käyttöön, kun se käynnistyy uudelleen. Odota muutoksen jälkeen viisi minuuttia ja käynnistä se sitten uudelleen sen omalta sivulta.",
+      "linuxRestartNote": "Linux-VPS ottaa osoitemuutokset käyttöön, kun se käynnistyy uudelleen. Odota muutoksen jälkeen kymmenen minuuttia ja käynnistä se sitten uudelleen sen omalta sivulta.",
       "unassignedHint": "Se on sinun, mutta ei missään Appboxissa. Liitä se käyttääksesi sitä.",
       "removingHint": "Vanha palvelin poistaa sitä vielä. Voit liittää sen uudelleen, kun se on valmis, yleensä muutamassa minuutissa.",
       "primaryLastHint": "Tee toisesta osoitteesta ensisijainen, ennen kuin irrotat tämän.",
@@ -1574,8 +1574,10 @@
       "noApps": "Tällä Appboxilla ei ole sovelluksia, joille voisi liittää osoitteen.",
       "kindDocker": "Docker-sovellus",
       "kindLinuxVps": "Linux-VPS",
+      "kindWindowsVps": "Windows-VPS",
       "timingAll": "Sovelluksesi vastaavat osoitteessa muutamassa sekunnissa.",
       "timingDocker": "{app} vastaa osoitteessa muutamassa sekunnissa.",
+      "windowsTimingNote": "Windows-VPS lisää osoitteen noin kymmenen minuutin kuluessa ilman uudelleenkäynnistystä. VPS:n on oltava käynnissä.",
       "assignFirstIsPrimary": "Tämä on kohteen {target} ensimmäinen osoite, joten siitä tulee ensisijainen: kohteen uudet lähtevät yhteydet lähtevät siitä.",
       "assignMakePrimary": "Tee ensisijaiseksi osoitteeksi",
       "assignMakePrimaryHint": "Uudet lähtevät yhteydet ({target}) lähtevät tästä osoitteesta eivätkä enää osoitteesta {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} on nyt liitetty: {target}.",
       "primaryChanged": "{address} on nyt ensisijainen osoite.",
       "unassigned": "{address} on irrotettu.",
-      "appliedLater": "Palvelin ottaa muutoksen käyttöön viiden minuutin kuluessa.",
+      "appliedLater": "Palvelin ottaa muutoksen käyttöön kymmenen minuutin kuluessa.",
       "actionFailed": "Se ei onnistunut. Yritä hetken kuluttua uudelleen."
     }
   },

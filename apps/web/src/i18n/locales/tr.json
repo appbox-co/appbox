@@ -1551,7 +1551,7 @@
       "unknownApp": "Uygulama {id}",
       "roleInOut": "Gelen ve giden",
       "roleIn": "Yalnızca gelen",
-      "linuxRestartNote": "Linux VPS, adres değişikliklerini yeniden başlatıldığında alır. Bir değişiklikten sonra beş dakika bekleyin, ardından VPS'i kendi sayfasından yeniden başlatın.",
+      "linuxRestartNote": "Linux VPS, adres değişikliklerini yeniden başlatıldığında alır. Bir değişiklikten sonra on dakika bekleyin, ardından VPS'i kendi sayfasından yeniden başlatın.",
       "unassignedHint": "Size ait, ama hiçbir Appbox'ta değil. Kullanmak için atayın.",
       "removingHint": "Eski sunucu hâlâ kaldırıyor. İşlem bitince yeniden atayabilirsiniz; bu genellikle birkaç dakika sürer.",
       "primaryLastHint": "Bu adresin atamasını kaldırmadan önce başka bir adresi birincil yapın.",
@@ -1574,8 +1574,10 @@
       "noApps": "Bu Appbox'ta adres alabilecek uygulama yok.",
       "kindDocker": "Docker uygulaması",
       "kindLinuxVps": "Linux VPS",
+      "kindWindowsVps": "Windows VPS",
       "timingAll": "Uygulamalarınız saniyeler içinde bu adresten yanıt verir.",
       "timingDocker": "{app} saniyeler içinde bu adresten yanıt verir.",
+      "windowsTimingNote": "Windows VPS adresi yaklaşık on dakika içinde, yeniden başlatılmadan ekler. VPS'in çalışıyor olması gerekir.",
       "assignFirstIsPrimary": "Bu, {target} için ilk adres olacağından birincil olur: {target} kaynaklı yeni giden bağlantılar bu adresten çıkar.",
       "assignMakePrimary": "Birincil adres yap",
       "assignMakePrimaryHint": "{target} kaynaklı yeni giden bağlantılar {current} yerine bu adresten çıkar.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} artık {target} üzerinde.",
       "primaryChanged": "{address} artık birincil adres.",
       "unassigned": "{address} atanmadı.",
-      "appliedLater": "Sunucu değişikliği beş dakika içinde uygular.",
+      "appliedLater": "Sunucu değişikliği on dakika içinde uygular.",
       "actionFailed": "Olmadı. Biraz sonra tekrar deneyin."
     }
   },

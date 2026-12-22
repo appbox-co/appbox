@@ -1551,7 +1551,7 @@
       "unknownApp": "Aplikacja {id}",
       "roleInOut": "Przychodzące i wychodzące",
       "roleIn": "Tylko przychodzące",
-      "linuxRestartNote": "VPS z Linuksem pobiera zmiany adresów po restarcie. Po zmianie odczekaj pięć minut, a potem zrestartuj go na jego stronie.",
+      "linuxRestartNote": "VPS z Linuksem pobiera zmiany adresów po restarcie. Po zmianie odczekaj dziesięć minut, a potem zrestartuj go na jego stronie.",
       "unassignedHint": "Jest Twój, ale nie jest przypisany do żadnego Appboxa. Przypisz go, aby go używać.",
       "removingHint": "Stary serwer wciąż go usuwa. Możesz przypisać go ponownie, gdy skończy, zwykle w ciągu kilku minut.",
       "primaryLastHint": "Ustaw inny adres jako główny, zanim cofniesz przypisanie tego.",
@@ -1574,8 +1574,10 @@
       "noApps": "Ten Appbox nie ma aplikacji, które mogą przyjąć adres.",
       "kindDocker": "Aplikacja Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "Twoje aplikacje odpowiadają pod tym adresem w ciągu kilku sekund.",
       "timingDocker": "{app} odpowiada pod tym adresem w ciągu kilku sekund.",
+      "windowsTimingNote": "VPS z Windows dodaje adres w ciągu około dziesięciu minut, bez restartu. VPS musi być uruchomiony.",
       "assignFirstIsPrimary": "To będzie pierwszy adres dla {target}, więc stanie się głównym: nowe połączenia wychodzące z {target} będą z niego wychodzić.",
       "assignMakePrimary": "Ustaw jako adres główny",
       "assignMakePrimaryHint": "Nowe połączenia wychodzące z {target} będą wychodzić z tego adresu zamiast z {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} jest teraz przypisany do {target}.",
       "primaryChanged": "{address} jest teraz adresem głównym.",
       "unassigned": "Przypisanie {address} zostało cofnięte.",
-      "appliedLater": "Serwer zastosuje zmianę w ciągu pięciu minut.",
+      "appliedLater": "Serwer zastosuje zmianę w ciągu dziesięciu minut.",
       "actionFailed": "To się nie udało. Spróbuj ponownie za chwilę."
     }
   },

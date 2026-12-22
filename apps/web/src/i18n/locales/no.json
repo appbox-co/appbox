@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Inngående og utgående",
       "roleIn": "Bare inngående",
-      "linuxRestartNote": "En Linux-VPS tar i bruk adresseendringer når den starter på nytt. Vent fem minutter etter en endring, og start den så på nytt fra siden dens.",
+      "linuxRestartNote": "En Linux-VPS tar i bruk adresseendringer når den starter på nytt. Vent ti minutter etter en endring, og start den så på nytt fra siden dens.",
       "unassignedHint": "Den er din, men ikke på noen Appbox. Tildel den for å ta den i bruk.",
       "removingHint": "Den gamle serveren holder fortsatt på å fjerne den. Du kan tildele den på nytt når den er ferdig, vanligvis i løpet av noen minutter.",
       "primaryLastHint": "Gjør en annen adresse primær før du fjerner tildelingen av denne.",
@@ -1574,8 +1574,10 @@
       "noApps": "Denne Appboxen har ingen apper som kan få en adresse.",
       "kindDocker": "Docker-app",
       "kindLinuxVps": "Linux-VPS",
+      "kindWindowsVps": "Windows-VPS",
       "timingAll": "Appene dine svarer på adressen innen få sekunder.",
       "timingDocker": "{app} svarer på adressen innen få sekunder.",
+      "windowsTimingNote": "En Windows-VPS legger til adressen innen omtrent ti minutter, uten omstart. VPS-en må være i gang.",
       "assignFirstIsPrimary": "Dette blir den første adressen for {target}, så den blir primær: nye utgående tilkoblinger fra {target} vil gå fra den.",
       "assignMakePrimary": "Gjør den til primæradresse",
       "assignMakePrimaryHint": "Nye utgående tilkoblinger fra {target} vil gå fra denne adressen i stedet for {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} er nå på {target}.",
       "primaryChanged": "{address} er nå primæradressen.",
       "unassigned": "Tildelingen av {address} er fjernet.",
-      "appliedLater": "Serveren bruker endringen i løpet av fem minutter.",
+      "appliedLater": "Serveren bruker endringen i løpet av ti minutter.",
       "actionFailed": "Det fungerte ikke. Prøv igjen om litt."
     }
   },

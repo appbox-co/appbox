@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Entrada e saída",
       "roleIn": "Somente entrada",
-      "linuxRestartNote": "Um VPS Linux aplica mudanças de endereço quando reinicia. Depois de uma mudança, espere cinco minutos e reinicie-o pela página dele.",
+      "linuxRestartNote": "Um VPS Linux aplica mudanças de endereço quando reinicia. Depois de uma mudança, espere dez minutos e reinicie-o pela página dele.",
       "unassignedHint": "É seu, mas não está em nenhum Appbox. Atribua para usá-lo.",
       "removingHint": "O servidor antigo ainda está removendo. Você poderá atribuí-lo de novo quando terminar, geralmente em alguns minutos.",
       "primaryLastHint": "Defina outro endereço como principal antes de remover a atribuição deste.",
@@ -1574,8 +1574,10 @@
       "noApps": "Esta Appbox não tem apps que possam receber um endereço.",
       "kindDocker": "App Docker",
       "kindLinuxVps": "VPS Linux",
+      "kindWindowsVps": "VPS Windows",
       "timingAll": "Seus apps respondem no endereço em segundos.",
       "timingDocker": "{app} responde no endereço em segundos.",
+      "windowsTimingNote": "Um VPS Windows adiciona o endereço em cerca de dez minutos, sem reiniciar. O VPS precisa estar em execução.",
       "assignFirstIsPrimary": "Este será o primeiro endereço de {target}, então ele se torna o principal: as novas conexões de saída de {target} sairão por ele.",
       "assignMakePrimary": "Tornar o endereço principal",
       "assignMakePrimaryHint": "Novas conexões de saída de {target} sairão por este endereço em vez de {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} agora está em {target}.",
       "primaryChanged": "{address} agora é o endereço principal.",
       "unassigned": "A atribuição de {address} foi removida.",
-      "appliedLater": "O servidor aplicará a mudança em até cinco minutos.",
+      "appliedLater": "O servidor aplicará a mudança em até dez minutos.",
       "actionFailed": "Não funcionou. Tente novamente em instantes."
     }
   },

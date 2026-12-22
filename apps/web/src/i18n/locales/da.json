@@ -1551,7 +1551,7 @@
       "unknownApp": "App {id}",
       "roleInOut": "Indgående og udgående",
       "roleIn": "Kun indgående",
-      "linuxRestartNote": "En Linux-VPS opfanger adresseændringer, når den genstarter. Vent fem minutter efter en ændring, og genstart den så fra dens side.",
+      "linuxRestartNote": "En Linux-VPS opfanger adresseændringer, når den genstarter. Vent ti minutter efter en ændring, og genstart den så fra dens side.",
       "unassignedHint": "Den er din, men ikke på nogen Appbox. Tildel den for at bruge den.",
       "removingHint": "Den gamle server er stadig ved at fjerne den. Du kan tildele den igen, når den er færdig, som regel inden for få minutter.",
       "primaryLastHint": "Gør en anden adresse primær, før du fjerner tildelingen af denne.",
@@ -1574,8 +1574,10 @@
       "noApps": "Denne Appbox har ingen apps, der kan få en adresse.",
       "kindDocker": "Docker-app",
       "kindLinuxVps": "Linux-VPS",
+      "kindWindowsVps": "Windows-VPS",
       "timingAll": "Dine apps svarer på adressen inden for få sekunder.",
       "timingDocker": "{app} svarer på adressen inden for få sekunder.",
+      "windowsTimingNote": "En Windows-VPS tilføjer adressen inden for cirka ti minutter uden genstart. VPS'en skal køre.",
       "assignFirstIsPrimary": "Dette bliver den første adresse for {target}, så den bliver den primære: nye udgående forbindelser fra {target} vil gå ud fra den.",
       "assignMakePrimary": "Gør den til den primære adresse",
       "assignMakePrimaryHint": "Nye udgående forbindelser fra {target} vil gå ud fra denne adresse i stedet for {current}.",
@@ -1589,7 +1591,7 @@
       "assigned": "{address} er nu på {target}.",
       "primaryChanged": "{address} er nu den primære adresse.",
       "unassigned": "Tildelingen af {address} er fjernet.",
-      "appliedLater": "Serveren anvender ændringen inden for fem minutter.",
+      "appliedLater": "Serveren anvender ændringen inden for ti minutter.",
       "actionFailed": "Det virkede ikke. Prøv igen om lidt."
     }
   },
