@@ -1,0 +1,40 @@
+/*
+ * The cookie banner and the support chat, in both designs. What is behind the
+ * banner is darkened and blurred, so its text can be read.
+ */
+#iubenda-cs-banner div.iubenda-cs-content {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+}
+#iubenda-cs-banner {
+  will-change: unset !important;
+}
+div.iubenda-uspr-btn {
+  display: none !important;
+}
+
+/*
+ * iubenda lays the unanswered banner over the page, where it covers what is at
+ * the bottom of the screen: Sign in on a phone, for one. It takes up room
+ * below the page instead, so everything can be scrolled clear of it.
+ */
+#iubenda-cs-banner.iubenda-cs-visible {
+  position: sticky !important;
+  inset: auto 0 0 !important;
+  height: auto !important;
+  /* On a short screen it scrolls, and leaves room for the page. */
+  max-height: calc(100dvh - 8rem) !important;
+  overflow-y: auto !important;
+}
+
+/* The dashboard, in either design, shows neither. */
+:root:is(.dashboard-layout, :has(.kumo-app))
+  :is(
+    #iubenda-cs-banner,
+    .iubenda-cs-container,
+    .woot-widget-holder,
+    .woot--bubble-holder,
+    .woot-widget-bubble
+  ) {
+  display: none !important;
+}

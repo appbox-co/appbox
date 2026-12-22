@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import {
   Badge,
   Banner,
@@ -9,8 +9,7 @@ import {
   Dialog,
   Empty,
   Input,
-  Table,
-  Tooltip
+  Table
 } from "@cloudflare/kumo"
 import {
   CheckIcon,
@@ -31,13 +30,12 @@ import type {
   UpdateApiKeyInput
 } from "@/api/account/account"
 import { isRecentAuthError } from "@/api/account/reauth"
-// Pure rules shared with the current design's page.
+// Pure rules shared with the older design's page.
 import {
   getDefaultScopes,
   hasSameScopes
 } from "@/components/account/api-key-scopes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
-import { useRelativeTime } from "../ui/short-date"
 import { ListSkeleton } from "../ui/skeletons"
 import {
   compareText,
@@ -49,21 +47,7 @@ import {
 } from "../ui/sort-head"
 import { RecentAuthDialog } from "./recent-auth-dialog"
 import { ScopePicker, scopesHintId, ScopeSummary } from "./scope-picker"
-
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  title: "API keys",
-  create: "Create API key",
-  editTitle: "Edit API key",
-  revokeTitle: "Revoke API key",
-  confirmRevoke: "Revoke key",
-  secretTitle: "Save your API key",
-  editKey: (name: string) => `Edit ${name}`,
-  revokeKey: (name: string) => `Revoke ${name}`
-} as const
+import { When } from "./when"
 
 export interface ApiKeysViewProps {
   /** Every API key on the account, revoked and expired ones included. */
@@ -83,7 +67,7 @@ export interface ApiKeysViewProps {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Rules, carried over from the current page                                  */
+/*  Rules, carried over from the older page                                  */
 /* -------------------------------------------------------------------------- */
 
 type ApiKeyStatus = "active" | "expired" | "revoked"
@@ -155,38 +139,6 @@ function Prefix({ value }: { value: string }) {
   )
 }
 
-/**
- * A date and time, as the current table shows them; how long ago (or how far
- * ahead) that is shows on hover. "Never" where there is none.
- */
-function When({ value }: { value: string | null }) {
-  const t = useTranslations("account.apiKeys")
-  const locale = useLocale()
-  const relativeTime = useRelativeTime()
-  const date = value ? new Date(value) : null
-  if (!date || Number.isNaN(date.getTime())) {
-    return <span className="text-kumo-subtle">{t("never")}</span>
-  }
-
-  return (
-    <Tooltip
-      content={relativeTime(date)}
-      render={
-        <time
-          dateTime={value ?? undefined}
-          className="whitespace-nowrap text-kumo-subtle tabular-nums"
-          suppressHydrationWarning
-        />
-      }
-    >
-      {new Intl.DateTimeFormat(locale, {
-        dateStyle: "medium",
-        timeStyle: "short"
-      }).format(date)}
-    </Tooltip>
-  )
-}
-
 interface RowActionsProps {
   row: Row
   catalog: ApiKeyScopeCatalog | undefined
@@ -197,6 +149,7 @@ interface RowActionsProps {
 /** Edit and revoke, which only a key that still works can have done to it. */
 function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
   const t = useTranslations("account.apiKeys")
+  const tKumo = useTranslations("kumo.account")
   const disabled = row.status !== "active"
 
   return (
@@ -205,7 +158,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
         size="sm"
         icon={PencilSimpleIcon}
         className="whitespace-nowrap"
-        aria-label={COPY.editKey(row.key.name)}
+        aria-label={tKumo("editName", { name: row.key.name })}
         disabled={disabled}
         onClick={() => onEdit(row.key)}
       >
@@ -216,7 +169,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
         variant="secondary-destructive"
         icon={TrashIcon}
         className="whitespace-nowrap"
-        aria-label={COPY.revokeKey(row.key.name)}
+        aria-label={tKumo("revokeName", { name: row.key.name })}
         disabled={disabled}
         onClick={() => onRevoke(row.key)}
       >
@@ -228,6 +181,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
 
 /** One key as a table row. Columns appear as the table gets room for them. */
 function KeyRow(props: RowActionsProps) {
+  const t = useTranslations("account.apiKeys")
   const { key, status } = props.row
 
   return (
@@ -259,13 +213,13 @@ function KeyRow(props: RowActionsProps) {
         />
       </Table.Cell>
       <Table.Cell className="hidden @min-[76rem]:table-cell">
-        <When value={key.created_at} />
+        <When value={key.created_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[50rem]:table-cell">
-        <When value={key.last_used_at} />
+        <When value={key.last_used_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[60rem]:table-cell">
-        <When value={key.expires_at} />
+        <When value={key.expires_at} never={t("never")} />
       </Table.Cell>
       <Table.Cell>
         <RowActions {...props} />
@@ -291,9 +245,18 @@ function KeyCard(props: RowActionsProps) {
         />
       )
     },
-    { label: t("created"), value: <When value={key.created_at} /> },
-    { label: t("lastUsed"), value: <When value={key.last_used_at} /> },
-    { label: t("expiresAt"), value: <When value={key.expires_at} /> }
+    {
+      label: t("created"),
+      value: <When value={key.created_at} never={t("never")} />
+    },
+    {
+      label: t("lastUsed"),
+      value: <When value={key.last_used_at} never={t("never")} />
+    },
+    {
+      label: t("expiresAt"),
+      value: <When value={key.expires_at} never={t("never")} />
+    }
   ]
 
   return (
@@ -328,7 +291,7 @@ function KeyCard(props: RowActionsProps) {
  * The account's API keys as a table: create one with the scopes it may use
  * (its secret is shown once), edit or revoke one that still works. A change the API refuses for want of
  * a recent sign-in is remembered, the password is asked for again, and the
- * change then runs by itself: the current page's flow, unchanged. Where there
+ * change then runs by itself: the older page's flow, unchanged. Where there
  * is no room for a table each key is a card.
  */
 export function ApiKeysView({
@@ -342,6 +305,7 @@ export function ApiKeysView({
   onRetryScopes
 }: ApiKeysViewProps) {
   const t = useTranslations("account.apiKeys")
+  const tKumo = useTranslations("kumo.account")
 
   const [sort, setSort] = useState<Sort>(null)
 
@@ -488,7 +452,7 @@ export function ApiKeysView({
   async function submitEdit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!editTarget || editBlocked) return
-    // Scopes are only sent when they changed, as on the current page.
+    // Scopes are only sent when they changed, as on the older page.
     const input: UpdateApiKeyInput = {
       name: editName.trim(),
       ...(editScopesChanged ? { scopes: editScopes } : {})
@@ -527,7 +491,7 @@ export function ApiKeysView({
 
   const createButton = (
     <Button variant="primary" icon={PlusIcon} onClick={startCreate}>
-      {COPY.create}
+      {tKumo("apiKeys.create")}
     </Button>
   )
 
@@ -537,7 +501,7 @@ export function ApiKeysView({
         <div className="grid max-w-prose gap-1.5">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
             <KeyIcon aria-hidden="true" size={24} />
-            {COPY.title}
+            {tKumo("apiKeys.title")}
           </h1>
           <p className="text-kumo-subtle">{t("description")}</p>
         </div>
@@ -663,7 +627,7 @@ export function ApiKeysView({
           <form onSubmit={submitCreate} className="grid grid-cols-1 gap-5">
             <div className="grid gap-1.5">
               <Dialog.Title className="text-lg font-semibold">
-                {COPY.create}
+                {tKumo("apiKeys.create")}
               </Dialog.Title>
               <Dialog.Description className="text-kumo-subtle">
                 {t("createDescription")}
@@ -727,7 +691,7 @@ export function ApiKeysView({
                     : undefined
                 }
               >
-                {COPY.create}
+                {tKumo("apiKeys.create")}
               </Button>
             </div>
           </form>
@@ -757,7 +721,7 @@ export function ApiKeysView({
           <div className="grid gap-1.5">
             <Dialog.Title className="flex items-center gap-2 text-lg font-semibold">
               <KeyIcon aria-hidden="true" size={20} />
-              {COPY.secretTitle}
+              {tKumo("apiKeys.secretTitle")}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
               {t("secretDescription")}
@@ -799,7 +763,7 @@ export function ApiKeysView({
           <form onSubmit={submitEdit} className="grid grid-cols-1 gap-5">
             <div className="grid gap-1.5">
               <Dialog.Title className="text-lg font-semibold">
-                {COPY.editTitle}
+                {tKumo("apiKeys.editTitle")}
               </Dialog.Title>
               <Dialog.Description className="text-kumo-subtle">
                 {t("editDescription")}
@@ -865,7 +829,7 @@ export function ApiKeysView({
         <Dialog className="grid grid-cols-1 gap-5 px-6 py-5">
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
-              {COPY.revokeTitle}
+              {tKumo("apiKeys.revokeTitle")}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
               {t("revokeDescription")}
@@ -895,7 +859,7 @@ export function ApiKeysView({
               disabled={revoking}
               loading={revoking}
             >
-              {COPY.confirmRevoke}
+              {tKumo("apiKeys.confirmRevoke")}
             </Button>
           </div>
         </Dialog>

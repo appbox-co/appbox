@@ -12,7 +12,10 @@ import type { CyloDetail } from "@/api/cylos/cylos"
 import { useCyloBandwidth, useCyloDiskQuota } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import { StatCard } from "@/components/dashboard/stat-card"
+import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
+import { backupStorageBreakdown } from "@/lib/backup-storage"
 import { formatBytes, formatStorageGB } from "@/lib/utils"
+import { useAuth } from "@/providers/auth-provider"
 
 interface CyloStatsProps {
   cylo: CyloDetail
@@ -21,6 +24,7 @@ interface CyloStatsProps {
 
 export function CyloStats({ cylo, userId }: CyloStatsProps) {
   const t = useTranslations("appboxmanager")
+  const { isAdmin } = useAuth()
   const { data: quota } = useCyloDiskQuota(cylo.id)
   const { data: bandwidth } = useCyloBandwidth(cylo.id)
   const { data: installedApps } = useInstalledApps(cylo.id, userId)
@@ -32,6 +36,10 @@ export function CyloStats({ cylo, userId }: CyloStatsProps) {
 
   const storagePercent =
     storageTotal > 0 ? Math.round((storageUsed / storageTotal) * 100) : 0
+  // Backups kept on this Appbox, when the host has measured them.
+  const storageParts = isNextLaunchWeekEnabled("appbox_backups", isAdmin)
+    ? backupStorageBreakdown(quota)
+    : null
   const totalBoostSlots =
     installedApps?.reduce((sum, app) => sum + (app.boost_slots ?? 0), 0) ?? 0
 
@@ -41,6 +49,11 @@ export function CyloStats({ cylo, userId }: CyloStatsProps) {
         label={t("cylos.storage")}
         value={`${formatStorageGB(storageUsed)} / ${formatStorageGB(storageTotal)}`}
         icon={<HardDrive className="size-5" />}
+        description={
+          storageParts
+            ? `${t("backups.storage.appsAndFilesValue", { size: formatStorageGB(storageParts.normal) })} | ${t("backups.storage.backupsValue", { size: formatStorageGB(storageParts.backup) })}`
+            : undefined
+        }
         iconColor="blue"
         type="usage"
         progress={storagePercent}

@@ -15,11 +15,6 @@ import { nextSort, SortHead, type SortState } from "../ui/sort-head"
 import { FileActionsMenu, hasFileActions } from "./file-actions-menu"
 import { FileTypeIcon } from "./file-icon"
 
-/** Prototype-only copy, in English and sentence case. */
-const COPY = {
-  actionsColumn: "Actions"
-}
-
 type SortKey = "name" | "size" | "modifiedTime"
 type SortDir = "asc" | "desc"
 
@@ -108,6 +103,8 @@ export function FileList({
   onDownload
 }: FileListProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
+  const tKumo = useTranslations("kumo.appbox")
+  const tCommon = useTranslations("kumo.common")
   const [sort, setSort] = useState<SortState<SortKey>>(DEFAULT_SORT)
 
   const sortKey = sort?.key ?? DEFAULT_SORT.key
@@ -118,9 +115,11 @@ export function FileList({
     setSort((current) => nextSort(current, key))
   }
 
-  function getSortAriaLabel(key: SortKey, label: string) {
-    if (sort?.key !== key) return `Sort by ${label}`
-    return `Sort by ${label}, currently ${sort.dir === "asc" ? "ascending" : "descending"}`
+  function getSortAriaLabel(key: SortKey) {
+    if (sort?.key !== key) return tKumo(`sortColumn.${key}`)
+    return tKumo(
+      `sortColumn.${key}${sort.dir === "asc" ? "Ascending" : "Descending"}`
+    )
   }
 
   function canOpenItem(item: FileItem) {
@@ -154,7 +153,7 @@ export function FileList({
             key={key}
             size="sm"
             variant="ghost"
-            aria-label={getSortAriaLabel(key, label)}
+            aria-label={getSortAriaLabel(key)}
             aria-pressed={sort?.key === key}
             className={sort?.key === key ? "bg-kumo-fill" : undefined}
             onClick={() => handleSort(key)}
@@ -179,7 +178,7 @@ export function FileList({
                 />
               ))}
               <Table.Head>
-                <span className="sr-only">{COPY.actionsColumn}</span>
+                <span className="sr-only">{tCommon("actions")}</span>
               </Table.Head>
             </Table.Row>
           </Table.Header>

@@ -12,6 +12,7 @@ import {
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import { usePinnedApps } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { AppIconStrip } from "@/components/dashboard/app-icon-strip"
+import { BackupStorageMeter } from "@/components/dashboard/backup-storage-meter"
 import { SingleSparkline, Sparkline } from "@/components/dashboard/sparkline"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -201,15 +202,12 @@ export function CyloCard({ cylo, className, detailHref }: CyloCardProps) {
               </span>
             </span>
           </div>
-          <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted">
-            <div
-              className={cn(
-                "h-full rounded-full transition-all duration-700",
-                storageBarColor(storagePct)
-              )}
-              style={{ width: `${storagePct}%` }}
-            />
-          </div>
+          <BackupStorageMeter
+            quota={quota}
+            used={storageUsed}
+            total={storageTotal}
+            barClassName={storageBarColor(storagePct)}
+          />
           <p className="text-right text-[10px] font-medium tabular-nums text-muted-foreground">
             {storagePct}%
           </p>

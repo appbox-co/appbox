@@ -87,7 +87,14 @@ export interface CyloDetail {
 }
 
 export interface CyloStats {
-  disk_history: { timestamp: string; used: number; total: number }[]
+  disk_history: {
+    timestamp: string
+    used: number
+    total: number
+    backup_used?: number
+    apps_files_used?: number
+    backup_temporary?: number
+  }[]
   diskio_history: { timestamp: string; user_util: number; io_util: number }[]
   network_history: { timestamp: string; upload: number; download: number }[]
   /** Each dedicated address the Appbox has now, sorted by address. */
@@ -105,6 +112,9 @@ export interface DedicatedIpv4Traffic {
 }
 
 export interface CyloDiskQuota {
+  backup_used_gb?: number
+  apps_files_used_gb?: number
+  backup_temporary_gb?: number
   used_gb: number
 }
 

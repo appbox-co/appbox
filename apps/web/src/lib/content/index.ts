@@ -99,6 +99,8 @@ const blogSchema = z.object({
 const policySchema = z.object({
   title: z.string(),
   description: z.string(),
+  // When the policy last changed in a way readers should know about.
+  updated: isoDate.optional(),
   toc: z.boolean().default(true)
 })
 
@@ -147,7 +149,10 @@ function readDocument<T extends z.ZodObject>(
 
   if (!data.success) {
     const issues = data.error.issues
-      .map((issue) => `  ${issue.path.join(".") || "frontmatter"}: ${issue.message}`)
+      .map(
+        (issue) =>
+          `  ${issue.path.join(".") || "frontmatter"}: ${issue.message}`
+      )
       .join("\n")
 
     throw new Error(`${sourceFilePath}\n${issues}`)
@@ -247,26 +252,30 @@ export const getAllDocs = defineCollection(
   (doc): Doc | null => (isLaunched(doc.launch) ? { ...doc, type: "Doc" } : null)
 )
 
-export const getAllBlogs = defineCollection("blog", blogSchema, (post): Blog => {
-  const [, locale] = post._raw.sourceFileDir.split("/")
-  const author = blogConfig.authors.find(
-    (author) => author.id === post.author_id
-  )
-  const words = post.body.raw.trim().split(/\s+/).length
+export const getAllBlogs = defineCollection(
+  "blog",
+  blogSchema,
+  (post): Blog => {
+    const [, locale] = post._raw.sourceFileDir.split("/")
+    const author = blogConfig.authors.find(
+      (author) => author.id === post.author_id
+    )
+    const words = post.body.raw.trim().split(/\s+/).length
 
-  return {
-    ...post,
-    type: "Blog",
-    author: author
-      ? {
-          ...author,
-          bio:
-            author.bio?.[locale as keyof typeof author.bio] || author.bio?.en
-        }
-      : { id: post.author_id },
-    readTimeInMinutes: Math.ceil(words / 200)
+    return {
+      ...post,
+      type: "Blog",
+      author: author
+        ? {
+            ...author,
+            bio:
+              author.bio?.[locale as keyof typeof author.bio] || author.bio?.en
+          }
+        : { id: post.author_id },
+      readTimeInMinutes: Math.ceil(words / 200)
+    }
   }
-})
+)
 
 export const getAllPolicies = defineCollection(
   "policies",

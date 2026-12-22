@@ -38,12 +38,19 @@ export const queryKeys = {
     infinite: (limit: number) => ["notifications", "infinite", limit] as const,
     unread: ["notifications", "unread"] as const
   },
+  backups: {
+    byCylo: (cyloId: number) => ["backups", cyloId] as const,
+    files: (cyloId: number, runId: string, path: string) =>
+      ["backups", cyloId, "runs", runId, "files", path] as const,
+    restores: (cyloId: number) => ["backups", cyloId, "restores"] as const
+  },
   dedicatedIpv4: {
     all: ["dedicatedIpv4"] as const,
     mine: ["dedicatedIpv4", "mine"] as const
   },
   domains: {
     all: ["domains"] as const,
+    byUser: (userId: number) => ["domains", "user", userId] as const,
     byCylo: (cyloId: number) => ["domains", "cylo", cyloId] as const,
     byInstance: (instanceId: number) =>
       ["domains", "instance", instanceId] as const,

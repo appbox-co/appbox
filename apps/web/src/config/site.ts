@@ -14,8 +14,8 @@ export const siteConfig = {
     image: absoluteUrl("/og.png"),
 
     size: {
-      width: 3200,
-      height: 2521
+      width: 1200,
+      height: 630
     }
   },
 

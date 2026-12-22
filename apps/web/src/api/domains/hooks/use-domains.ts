@@ -24,11 +24,18 @@ import {
 /*  Queries                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export function useDomains() {
+/**
+ * The signed-in user's domains, or another user's (userId): cylo-api lists
+ * another user's domains for admins only.
+ */
+export function useDomains(userId?: number) {
   const { user } = useAuth()
   return useQuery({
-    queryKey: queryKeys.domains.all,
-    queryFn: () => getDomains(user.id)
+    queryKey:
+      userId === undefined
+        ? queryKeys.domains.all
+        : queryKeys.domains.byUser(userId),
+    queryFn: () => getDomains(userId ?? user.id)
   })
 }
 

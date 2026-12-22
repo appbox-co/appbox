@@ -22,7 +22,7 @@ import {
 } from "../../_components/dev/dev-panel"
 
 /*
- * State, storage and cache patching are the current design's Appbox panel,
+ * State, storage and cache patching are the older design's Appbox panel,
  * kept under the same storage keys, so a state forced in either design shows
  * in both. What the panel looks like is new, and so is what Reset does once
  * the real data is back (see handleReset).
@@ -271,7 +271,7 @@ function AppboxDevPanelInner({ cyloId }: AppboxDevPanelProps) {
     saveFlags(STORAGE_KEY(cyloId), resetFlags)
 
     // Invalidate to re-fetch real data, then take what arrives as the copy
-    // the next override starts from. (The current design's panel drops its
+    // the next override starts from. (The older design's panel drops its
     // copy here and never takes another, so after a reset its switches do
     // nothing until the page is reloaded.)
     const detailKey = queryKeys.cylos.detail(cyloId)

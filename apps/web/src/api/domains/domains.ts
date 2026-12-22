@@ -1,4 +1,4 @@
-import type { DomainHostBody } from "@/api/apps/app-store"
+import type { DomainHostBody, DomainOption } from "@/api/apps/app-store"
 import { apiDelete, apiGet, apiPost, apiPut } from "@/api/client"
 
 /* -------------------------------------------------------------------------- */
@@ -102,6 +102,26 @@ export async function getDomains(userId?: number): Promise<Domain[]> {
     `domains?${params.toString()}`
   )
   return Array.isArray(res) ? res : (res.items ?? [])
+}
+
+/**
+ * Another user's base domains, as the install dialogs list the signed-in
+ * user's (domains/app/install). For an admin working on that user's app;
+ * cylo-api lists another user's domains for admins only.
+ */
+export async function getBaseDomainsOf(
+  userId: number
+): Promise<DomainOption[]> {
+  const domains = await getDomains(userId)
+  return domains
+    .filter((d) => d.type === "domain" && !d.instance_id)
+    .map((d) => ({
+      id: d.id,
+      domain: d.domain,
+      type: "domain",
+      parent: d.parent,
+      parent_domain: d.parent_domain
+    }))
 }
 
 export async function deleteDomain(id: number): Promise<void> {

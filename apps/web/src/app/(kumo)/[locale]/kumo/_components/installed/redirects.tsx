@@ -36,6 +36,14 @@ import { FieldBlock, FieldError } from "../ui/field-parts"
 import { Panel } from "../ui/panel"
 import { LinesSkeleton } from "../ui/skeletons"
 
+/*
+ * The rules here (the limit, the source name, which targets are offered, the
+ * default target and the source check) are taken from the older design's
+ * app/[locale]/(dashboard)/appboxmanager/installedapps/[id]/_components/
+ * redirects-card.tsx. Until the older design is removed, change that file
+ * and this one together.
+ */
+
 // cylo-api refuses an eleventh redirect on one app.
 const MAX_REDIRECTS = 10
 const DNS_LABEL_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
@@ -48,24 +56,24 @@ function errorMessage(error: unknown, fallback: string): string {
 /*  Add a redirect                                                             */
 /* -------------------------------------------------------------------------- */
 
-/**
- * What is allowed is carried over from the current design's dialog
- * unchanged; only what it renders differs.
- */
 function AddRedirectDialog({
   appId,
   cyloId,
+  ownerId,
   open,
   onOpenChange
 }: {
   appId: number
   cyloId: number
+  /** Set when an admin works on another user's app: list that user's domains. */
+  ownerId?: number
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   const { cylos } = useAuth()
-  const { data: domains = [] } = useDomains()
+  const { data: domains = [] } = useDomains(ownerId)
   const { data: appDomains = [] } = useInstanceDomains(appId)
   const addMutation = useAddInstanceRedirect(appId)
 
@@ -175,7 +183,7 @@ function AddRedirectDialog({
       title={t("redirectsAdd")}
       description={t("redirectsAddDescription")}
       error={error}
-      cancelLabel={t("customDomainsCancel")}
+      cancelLabel={tCommon("cancel")}
       cancelDisabled={addMutation.isPending}
       onCancel={() => onOpenChange(false)}
       confirmLabel={t("redirectsAdd")}
@@ -196,6 +204,7 @@ function AddRedirectDialog({
               value={domainId}
               enabled={open}
               disabled={addMutation.isPending}
+              ownerId={ownerId}
               onSelect={handleSelectDomain}
             />
           </div>
@@ -301,16 +310,24 @@ function AddRedirectDialog({
 
 function RedirectsPanel({
   appId,
+  appOwnerId,
   cyloId,
   appState,
   appEnabled
 }: {
   appId: number
+  appOwnerId: number
   cyloId: number
   appState: number
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
+  const { user, isAdmin } = useAuth()
+  // The source and target must be the app owner's (cylo-api checks), so an
+  // admin on another user's app picks from that user's domains.
+  const ownerId =
+    isAdmin && appOwnerId > 0 && appOwnerId !== user.id ? appOwnerId : undefined
   const { data: redirects = [], isLoading } = useInstanceRedirects(appId)
   const deleteMutation = useDeleteInstanceDomain(appId)
 
@@ -425,6 +442,7 @@ function RedirectsPanel({
           key={addKey}
           appId={appId}
           cyloId={cyloId}
+          ownerId={ownerId}
           open={addOpen}
           onOpenChange={setAddOpen}
         />
@@ -447,7 +465,7 @@ function RedirectsPanel({
           </>
         }
         error={deleteError}
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={deleteMutation.isPending}
         cancelAutoFocus
         onCancel={() => setDeleteOpen(false)}
@@ -463,12 +481,15 @@ function RedirectsPanel({
 /** Redirects are offered on web apps that run in a container. */
 export function Redirects({
   appId,
+  appOwnerId,
   catalogueAppId,
   cyloId,
   appState,
   appEnabled
 }: {
   appId: number
+  /** The account that owns the app. */
+  appOwnerId: number
   /** The app's id in the catalogue, which says whether it is a web app. */
   catalogueAppId: number
   cyloId: number
@@ -480,6 +501,7 @@ export function Redirects({
   return (
     <RedirectsPanel
       appId={appId}
+      appOwnerId={appOwnerId}
       cyloId={cyloId}
       appState={appState}
       appEnabled={appEnabled}

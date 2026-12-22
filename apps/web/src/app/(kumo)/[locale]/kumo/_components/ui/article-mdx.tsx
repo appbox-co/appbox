@@ -1,5 +1,5 @@
 /*
- * How a blog post or a docs page renders its MDX on Kumo. The look is in
+ * How a blog post, a docs page or a policy renders its MDX on Kumo. The look is in
  * kumo-site.css (.ks-article); these only change what the elements are.
  */
 import type { ComponentProps, ReactNode } from "react"
@@ -26,7 +26,7 @@ type PreProps = ComponentProps<"pre"> & {
   __pnpmCommand__?: string
 }
 
-/** The content's own components also take a className, for the current design. */
+/** The content's own components also take a className, for the older design. */
 type ContentProps = { children?: ReactNode; className?: string }
 
 /**

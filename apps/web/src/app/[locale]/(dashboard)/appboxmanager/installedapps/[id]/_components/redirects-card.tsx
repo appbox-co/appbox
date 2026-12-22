@@ -44,6 +44,9 @@ import {
 } from "@/components/ui/select"
 import { useAuth } from "@/providers/auth-provider"
 
+// Kumo has a copy of these rules in
+// app/(kumo)/[locale]/kumo/_components/installed/redirects.tsx: change both.
+
 // cylo-api refuses an eleventh redirect on one app.
 const MAX_REDIRECTS = 10
 const DNS_LABEL_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
@@ -59,15 +62,18 @@ function errorMessage(error: unknown, fallback: string): string {
 function AddRedirectForm({
   appId,
   cyloId,
+  ownerId,
   onClose
 }: {
   appId: number
   cyloId: number
+  /** Set when an admin works on another user's app: list that user's domains. */
+  ownerId?: number
   onClose: () => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
   const { cylos } = useAuth()
-  const { data: domains = [] } = useDomains()
+  const { data: domains = [] } = useDomains(ownerId)
   const { data: appDomains = [] } = useInstanceDomains(appId)
   const addMutation = useAddInstanceRedirect(appId)
 
@@ -169,6 +175,7 @@ function AddRedirectForm({
           <BaseDomainSelector
             value={domainId}
             disabled={addMutation.isPending}
+            ownerId={ownerId}
             onSelect={(id, domain) => {
               setDomainId(id)
               setBaseDomain(domain)
@@ -299,16 +306,23 @@ function AddRedirectForm({
 
 export function RedirectsCard({
   appId,
+  appOwnerId,
   cyloId,
   appState,
   appEnabled
 }: {
   appId: number
+  appOwnerId: number
   cyloId: number
   appState: number
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const { user, isAdmin } = useAuth()
+  // The source and target must be the app owner's (cylo-api checks), so an
+  // admin on another user's app picks from that user's domains.
+  const ownerId =
+    isAdmin && appOwnerId > 0 && appOwnerId !== user.id ? appOwnerId : undefined
   const { data: redirects = [], isLoading } = useInstanceRedirects(appId)
   const deleteMutation = useDeleteInstanceDomain(appId)
 
@@ -406,6 +420,7 @@ export function RedirectsCard({
           <AddRedirectForm
             appId={appId}
             cyloId={cyloId}
+            ownerId={ownerId}
             onClose={() => setAddOpen(false)}
           />
         </DialogContent>

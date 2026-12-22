@@ -1,7 +1,5 @@
-/*
- * Where the public site's header and footer lead. Pages that have no Kumo
- * version yet (the policies) open in the current design.
- */
+/* Where the public site's header and footer lead. */
+import type { useTranslations } from "next-intl"
 import {
   AppWindowIcon,
   ArrowsLeftRightIcon,
@@ -43,70 +41,75 @@ export interface SiteMenu {
 
 export const ACCOUNT_LINKS = {
   billing: BILLING_BASE_URL,
-  controlPanel: "/kumo/dashboard"
+  controlPanel: kumoRoutes.home
 } as const
 
-export function siteMenus(appCount: number): SiteMenu[] {
+type SiteCopy = ReturnType<typeof useTranslations<"kumo.site">>
+type SharedCopy = ReturnType<typeof useTranslations<"site">>
+
+export function siteMenus(
+  appCount: number,
+  t: SiteCopy,
+  tSite: SharedCopy
+): SiteMenu[] {
   return [
     {
       key: "products",
-      label: "Products",
+      label: t("menu.products"),
       groups: [
         {
-          title: "Apps",
+          title: tSite("navigation.apps"),
           links: [
             {
               icon: StorefrontIcon,
               title: "App Store",
-              text: appCount
-                ? `Install any of ${appCount} apps`
-                : "Install apps in one click",
+              text: t("menu.appStoreText", { count: appCount }),
               href: kumoRoutes.apps
             },
             {
               icon: LightningIcon,
               title: "App Boost",
-              text: "More CPU and RAM for one app",
+              text: t("menu.appBoostText"),
               href: kumoRoutes.doc("platform/app-boost")
             },
             {
               icon: SnowflakeIcon,
               title: "App Freeze",
-              text: "Pause an app and free its slots",
+              text: t("menu.appFreezeText"),
               href: kumoRoutes.doc("platform/app-freeze")
             }
           ]
         },
         {
-          title: "Servers",
+          title: t("menu.servers"),
           links: [
             {
               icon: LinuxLogoIcon,
               title: "Linux VPS",
-              text: "Six distributions, root access",
+              text: t("menu.linuxVpsText"),
               href: `${kumoRoutes.apps}?category=VPS`
             },
             {
               icon: WindowsLogoIcon,
               title: "Windows VPS",
-              text: "Windows 11 Pro in your browser",
+              text: t("menu.windowsVpsText"),
               href: kumoRoutes.app("Windows 11 Pro VPS")
             }
           ]
         },
         {
-          title: "Developers",
+          title: t("menu.developers"),
           links: [
             {
               icon: GlobeIcon,
-              title: "Custom domains",
-              text: "Your own domain on any app",
+              title: t("menu.customDomains"),
+              text: t("menu.customDomainsText"),
               href: kumoRoutes.doc("platform/custom-domains")
             },
             {
               icon: CodeIcon,
-              title: "Developer API",
-              text: "Manage apps from scripts",
+              title: t("menu.developerApi"),
+              text: t("menu.developerApiText"),
               href: kumoRoutes.doc("developer-api")
             }
           ]
@@ -115,50 +118,50 @@ export function siteMenus(appCount: number): SiteMenu[] {
     },
     {
       key: "resources",
-      label: "Resources",
+      label: tSite("navigation.resources"),
       groups: [
         {
-          title: "Learn",
+          title: t("menu.learn"),
           links: [
             {
               icon: BookOpenIcon,
-              title: "Documentation",
-              text: "Read the docs",
+              title: tSite("navigation.documentation"),
+              text: tSite("navigation.read_docs"),
               href: kumoRoutes.docs
             },
             {
               icon: NewspaperIcon,
-              title: "Blog",
-              text: "Latest articles and news",
+              title: tSite("navigation.blog"),
+              text: tSite("navigation.latest_articles"),
               href: kumoRoutes.blog
             },
             {
               icon: StackIcon,
-              title: "Features",
-              text: "Overview of features",
+              title: tSite("navigation.features"),
+              text: tSite("navigation.overview"),
               href: "/#features"
             },
             {
               icon: ArrowsLeftRightIcon,
-              title: "Alternatives",
-              text: "Apps and what they replace",
+              title: tSite("navigation.alternatives"),
+              text: t("menu.alternativesText"),
               href: kumoRoutes.alternatives
             }
           ]
         },
         {
-          title: "Help",
+          title: t("menu.help"),
           links: [
             {
               icon: QuestionIcon,
-              title: "FAQ",
-              text: "Frequently asked questions",
+              title: tSite("navigation.faq"),
+              text: tSite("navigation.faq_description"),
               href: "/#faq"
             },
             {
               icon: PulseIcon,
-              title: "Service status",
-              text: "Check our service status",
+              title: t("serviceStatus"),
+              text: tSite("navigation.check_status"),
               href: "https://status.appbox.co"
             }
           ]
@@ -169,23 +172,23 @@ export function siteMenus(appCount: number): SiteMenu[] {
 }
 
 /** Plain links beside the two menus. */
-export const SITE_LINKS = [
-  { title: "Apps", href: kumoRoutes.apps },
-  { title: "Pricing", href: "/kumo#plans" }
+export const siteLinks = (tSite: SharedCopy) => [
+  { title: tSite("navigation.apps"), href: kumoRoutes.apps },
+  { title: tSite("navigation.pricing"), href: kumoRoutes.plans }
 ]
 
 /** The phone menu's last group. */
-export const MORE_LINKS: MenuLink[] = [
+export const moreLinks = (t: SiteCopy, tSite: SharedCopy): MenuLink[] => [
   {
     icon: AppWindowIcon,
-    title: "Apps",
-    text: "Browse the full catalogue",
+    title: tSite("navigation.apps"),
+    text: t("menu.moreAppsText"),
     href: kumoRoutes.apps
   },
   {
     icon: HardDrivesIcon,
-    title: "Pricing",
-    text: "Plans and what they include",
-    href: "/kumo#plans"
+    title: tSite("navigation.pricing"),
+    text: t("menu.morePricingText"),
+    href: kumoRoutes.plans
   }
 ]
