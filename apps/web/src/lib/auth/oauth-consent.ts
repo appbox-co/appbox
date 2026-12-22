@@ -6,12 +6,17 @@ import {
 } from "@/api/oauth/oauth"
 import { getPathname } from "@/i18n/routing"
 
-/** Where the approval page is with the request it was opened for. */
-export type ConsentState =
-  | { status: "loading" }
+type LoadedConsent =
   | { status: "expired" }
   | { status: "failed" }
-  | { status: "ready"; request: OAuthConsentRequest }
+  | {
+      status: "ready"
+      request: OAuthConsentRequest
+      catalog: ApiKeyScopeCatalog | null
+    }
+
+/** Where the approval page is with the request it was opened for. */
+export type ConsentState = { status: "loading" } | LoadedConsent
 
 // The server refuses these as redirect URIs; check again before navigating.
 const BLOCKED_REDIRECT_PROTOCOLS = new Set([
@@ -69,14 +74,13 @@ export function sendToLogin(locale: string) {
 }
 
 /**
- * Loads the request and the scope catalog. Returns null when the browser is
- * being sent to sign in.
+ * Loads the request and the scope catalog, which is null if only that failed.
+ * Returns null when the browser is being sent to sign in.
  */
 export async function loadConsent(
   requestId: string,
-  locale: string,
-  onCatalog: (catalog: ApiKeyScopeCatalog) => void
-): Promise<ConsentState | null> {
+  locale: string
+): Promise<LoadedConsent | null> {
   const [request, catalog] = await Promise.allSettled([
     getOAuthConsentRequest(requestId),
     getApiKeyScopes()
@@ -93,6 +97,9 @@ export async function loadConsent(
     return { status: "failed" }
   }
 
-  if (catalog.status === "fulfilled") onCatalog(catalog.value)
-  return { status: "ready", request: request.value }
+  return {
+    status: "ready",
+    request: request.value,
+    catalog: catalog.status === "fulfilled" ? catalog.value : null
+  }
 }

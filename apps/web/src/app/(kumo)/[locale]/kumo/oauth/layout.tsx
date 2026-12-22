@@ -23,8 +23,6 @@ export default function KumoOAuthLayout({ children }: { children: ReactNode }) {
         <Link href="/" aria-label="Appbox" className="rounded-md">
           <Icons.sitename className="h-6 w-auto text-kumo-default" />
         </Link>
-        {/* No language menu: it navigates without the query string, which
-            would lose the request. */}
         <ThemeToggle />
       </header>
       <main className="flex flex-1 justify-center px-4 pt-4 sm:pt-8">

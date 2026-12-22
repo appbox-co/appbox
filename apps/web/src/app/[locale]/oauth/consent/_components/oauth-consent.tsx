@@ -97,12 +97,14 @@ export function OAuthConsent() {
     if (!requestId) return
     let cancelled = false
 
-    loadConsent(requestId, locale, (catalog) => {
-      // Seed the picker's query so it doesn't fetch the catalog itself: a
-      // 401 from React Query would redirect to /login without the request.
-      queryClient.setQueryData(queryKeys.apiKeys.scopeCatalog, catalog)
-    }).then((next) => {
-      if (!cancelled && next) setState(next)
+    loadConsent(requestId, locale).then((next) => {
+      if (cancelled || !next) return
+      if (next.status === "ready" && next.catalog) {
+        // Seed the picker's query so it doesn't fetch the catalog itself: a
+        // 401 from React Query would redirect to /login without the request.
+        queryClient.setQueryData(queryKeys.apiKeys.scopeCatalog, next.catalog)
+      }
+      setState(next)
     })
 
     return () => {
