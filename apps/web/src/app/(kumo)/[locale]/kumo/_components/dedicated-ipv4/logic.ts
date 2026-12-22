@@ -16,8 +16,8 @@ export const APP_KIND_KEYS = {
 } as const satisfies Record<AppKind, string>
 
 /**
- * A Docker app takes an address at once, a Windows VPS within five minutes
- * and a Linux VPS when it restarts after those five minutes. The API keeps a
+ * A Docker app takes an address at once, a Windows VPS within ten minutes
+ * and a Linux VPS when it restarts after those ten minutes. The API keeps a
  * VM's image to itself, so a Windows VPS is told apart by the opt-in only
  * Windows VMs get, or else by its catalogue name.
  */
