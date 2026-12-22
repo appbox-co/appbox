@@ -71,6 +71,7 @@ function AppGrid({
   const t = useTranslations("appstore")
   const tc = useTranslations("common")
   const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
 
   if (apps.status === "loading") {
     return (
@@ -102,7 +103,7 @@ function AppGrid({
           description={t("search.noResultsDescription")}
           contents={
             <Button variant="secondary" onClick={onReset}>
-              {tKumo("clearFilters")}
+              {tCommon("clearFilters")}
             </Button>
           }
         />

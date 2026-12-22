@@ -40,6 +40,7 @@ export async function SiteDocView({
   apps: { id?: number; display_name: string }[]
 }) {
   const t = await getTranslations("kumo.docs")
+  const tCommon = await getTranslations("kumo.common")
   const tDocs = await getTranslations("docs")
   const format = await getFormatter()
   const github = siteConfig.links.github.url
@@ -48,7 +49,7 @@ export async function SiteDocView({
     <div className="ks-doc">
       <article className="ks-docs-main">
         <header className="ks-doc-head">
-          <nav aria-label={t("breadcrumb")} className="ks-crumbs">
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
             <Link href={kumoRoutes.docs}>{tDocs("docs")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span>{section.title}</span>

@@ -52,10 +52,10 @@ export const abuseCodeKey = (statusCode: number) =>
   statusCode === -1 ? "codeNew" : `code${statusCode}`
 
 /**
- * A status in the page's language. The labels are sentences with the outcome
- * in brackets, such as "Closed by user (files deleted)", so the two parts have
- * messages of their own for where only the first fits, such as a badge. A
- * status without a known label is shown as it came.
+ * A status in the page's language: its label, what happened if the status says
+ * so, and the two together, such as "Closed by user (files deleted)". The
+ * detail is worded for the middle of a sentence. A status without a known label
+ * is shown as it came.
  */
 export function useAbuseStatusText() {
   const t = useTranslations("kumo.account")
@@ -64,15 +64,12 @@ export function useAbuseStatusText() {
       return { full: status, label: status, detail: null }
     }
     const key = abuseCodeKey(statusCode)
-    const full = t(`abuseStatus.${key}`)
+    const label = t(`abuseStatus.${key}`)
     if (!t.has(`abuseStatusDetail.${key}`)) {
-      return { full, label: full, detail: null }
+      return { full: label, label, detail: null }
     }
-    return {
-      full,
-      label: t(`abuseStatusShort.${key}`),
-      detail: t(`abuseStatusDetail.${key}`)
-    }
+    const detail = t(`abuseStatusDetail.${key}`)
+    return { full: t("abuseStatusFull", { label, detail }), label, detail }
   }
 }
 

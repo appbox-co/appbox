@@ -45,12 +45,13 @@ export function SitePostView({
   icons: Record<string, string>
 }) {
   const t = useTranslations("kumo.blog")
+  const tCommon = useTranslations("kumo.common")
   const tNav = useTranslations("site.navigation")
   return (
     <>
       <section className="ks-cell ks-blog-top">
         <div className="ks-blog-head">
-          <nav aria-label={t("breadcrumb")} className="ks-crumbs">
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
             <Link href={kumoRoutes.blog}>{tNav("blog")}</Link>
             {topics[0] && (
               <>

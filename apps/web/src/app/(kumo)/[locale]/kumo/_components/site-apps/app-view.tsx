@@ -396,6 +396,7 @@ export function SiteAppView({
   signedIn
 }: SiteAppViewProps) {
   const t = useTranslations("kumo.appPage")
+  const tCommon = useTranslations("kumo.common")
   const tApp = useTranslations("appstore.app")
   const tNav = useTranslations("site.navigation")
   const router = useRouter()
@@ -427,7 +428,7 @@ export function SiteAppView({
     <>
       <section className="ks-cell ks-app-top">
         <div className="grid grid-cols-1 gap-8">
-          <nav aria-label={t("breadcrumb")} className="ks-crumbs">
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
             <Link href={kumoRoutes.apps}>{tNav("apps")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span aria-current="page" className="text-kumo-default">
@@ -577,7 +578,7 @@ export function SiteAppView({
 
         <aside className="ks-app-aside">
           <div className="ks-app-stick">
-            <h2 className="ks-app-row-title">{t("details")}</h2>
+            <h2 className="ks-app-row-title">{tCommon("details")}</h2>
             <dl className="divide-y divide-kumo-hairline border-y border-kumo-hairline">
               <DetailRow label={tApp("version")} fit>
                 <span className="truncate">

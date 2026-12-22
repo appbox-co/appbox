@@ -574,6 +574,7 @@
       "pricing": "किंमत",
       "features": "सुविधा",
       "apps": "अॅप्स",
+      "alternatives": "पर्याय",
       "documentation": "दस्तऐवज",
       "blog": "ब्लॉग",
       "faq": "नेहमी विचारले जाणारे प्रश्न",
@@ -772,7 +773,9 @@
       "2fa_code_error": "Code 6 अंकांचा असणे आवश्यक आहे",
       "2fa_submit": "पडताळा",
       "2fa_back": "Login कडे परत",
-      "error_2fa_invalid": "पडताळणी code अवैध आहे"
+      "error_2fa_invalid": "पडताळणी code अवैध आहे",
+      "app_wall_title": "{count, plural, one {# वन-क्लिक अॅप.} other {# वन-क्लिक अॅप्स.}}",
+      "app_wall_title_no_count": "वन-क्लिक अॅप्स."
     },
     "branding": {
       "tagline": "तुमचा क्लाउड, तुमचे नियम",
@@ -1048,7 +1051,8 @@
         "rootDomainInUse": "{domain} आधीच दुसऱ्या app द्वारे वापरात आहे.",
         "domainIpMismatch": "Domain चा IP server शी match होत नाही.",
         "selectDomain": "कृपया domain निवडा",
-        "validating": "पडताळणी होत आहे..."
+        "validating": "पडताळणी होत आहे...",
+        "fieldError": "{field}: {message}"
       },
       "searchField": {
         "selectAppboxFirst": "आधी Appbox निवडा",
@@ -1480,6 +1484,10 @@
       "customTablesAddFailed": "Row जोडण्यात अयशस्वी.",
       "customTablesEditFailed": "Row अपडेट करण्यात अयशस्वी.",
       "customTablesDeleteFailed": "Row हटवण्यात अयशस्वी.",
+      "customTablesActionSuccess": "क्रिया यशस्वीरित्या पूर्ण झाली.",
+      "customTablesActionFailed": "Row वरील क्रिया चालवता आली नाही.",
+      "customTablesActionDescription": "तुम्हाला नक्की ही क्रिया चालवायची आहे का?",
+      "customTablesConfirmationLabel": "पुष्टी करण्यासाठी {value} टाइप करा.",
       "actionsUnavailable": "हे अॅप निष्क्रिय, ऑफलाइन किंवा संक्रमण अवस्थेत असताना क्रिया उपलब्ध नसतात.",
       "installing": "इंस्टॉल होत आहे",
       "updating": "अपडेट होत आहे",
@@ -1495,7 +1503,18 @@
       "show": "दाखवा",
       "hide": "लपवा",
       "copy": "कॉपी",
-      "customTablesRevealFailed": "Failed to reveal value."
+      "customTablesRevealFailed": "मूल्य दाखवता आले नाही.",
+      "vmControlPending": "VM ची पॉवर विनंती अजून प्रलंबित आहे. पॉवर किंवा संसाधने बदलण्यापूर्वी ती पूर्ण होण्याची वाट पाहा.",
+      "customTablesMutationRowFallback": "Row क्र. {id}",
+      "customTablesFailedHistory": "आधीचे अयशस्वी बदल ({count})",
+      "customTablesFailedHistoryDescription": "हे पूर्वीचे प्रयत्न आहेत, rows ची सध्याची स्थिती नाही.",
+      "customTablesPastMutationFailed": "{action, select, create {ही row तयार करता आली नाही.} update {ही row अपडेट करता आली नाही.} other {हा बदल जतन करता आला नाही.}} प्रयत्न #{id}.",
+      "customTablesAdmissionPending": "हा बदल रांगेत जोडला गेल्याची खात्री आम्हाला करता आली नाही. जतन केलेला बदल पुढे चालू ठेवण्यासाठी \"पुन्हा प्रयत्न करा\" वापरा.",
+      "customTablesRetry": "पुन्हा प्रयत्न करा",
+      "customTablesRetryFailed": "या बदलासाठी पुन्हा प्रयत्न करता आला नाही. कृपया पुन्हा प्रयत्न करा किंवा support शी संपर्क साधा.",
+      "customTablesMutationPending": "{action, select, create {ही row तयार होत आहे. जॉब पूर्ण झाल्यावर ती दिसेल.} update {ही row अपडेट होत आहे. जॉब पूर्ण झाल्यावर नवीन सेटिंग्ज दिसतील.} other {हा बदल जतन होत आहे.}}",
+      "customTablesMutationFailed": "{action, select, create {ही row तयार करता आली नाही.} update {ही row अपडेट करता आली नाही.} other {हा बदल जतन करता आला नाही.}} जॉबचा तपशील तपासा आणि पुन्हा प्रयत्न करा.",
+      "customTablesMutationUnknown": "{action, select, create {ही row तयार करण्याचा निकाल अज्ञात आहे.} update {ही row अपडेट करण्याचा निकाल अज्ञात आहे.} other {हा बदल जतन करण्याचा निकाल अज्ञात आहे.}} पुन्हा प्रयत्न करण्यापूर्वी support शी संपर्क साधा."
     },
     "domains": {
       "title": "सानुकूल डोमेन",
@@ -1862,6 +1881,26 @@
     }
   },
   "kumo": {
+    "common": {
+      "cancel": "रद्द करा",
+      "confirm": "पुष्टी करा",
+      "close": "बंद करा",
+      "save": "जतन करा",
+      "edit": "संपादित करा",
+      "rename": "नाव बदला",
+      "clearFilters": "फिल्टर काढा",
+      "clearSearch": "शोध साफ करा",
+      "sortBy": "क्रम लावा",
+      "customOrder": "कस्टम क्रम",
+      "breadcrumb": "ब्रेडक्रंब",
+      "details": "तपशील",
+      "actions": "कृती",
+      "allStatuses": "सर्व स्थिती",
+      "showPassword": "पासवर्ड दाखवा",
+      "hidePassword": "पासवर्ड लपवा",
+      "copied": "कॉपी झाले",
+      "loading": "लोड होत आहे"
+    },
     "shell": {
       "quickSearch": "झटपट शोध",
       "goTo": "येथे जा",
@@ -1884,7 +1923,6 @@
       "overview": "आढावा",
       "copyLink": "लिंक कॉपी करा",
       "copyMarkdown": "Markdown म्हणून कॉपी करा",
-      "copied": "कॉपी झाले",
       "sortBy": "{column} नुसार क्रम लावा",
       "peak": "कमाल",
       "average": "सरासरी",
@@ -1903,8 +1941,6 @@
       }
     },
     "auth": {
-      "showPassword": "पासवर्ड दाखवा",
-      "hidePassword": "पासवर्ड लपवा",
       "passkeyRefused": "ती पासकी स्वीकारली गेली नाही.",
       "enterRecoveryCode": "तुमचा एखादा रिकव्हरी कोड टाका",
       "passwordResetPasskeys": "पासवर्ड रीसेट झाला! तुमच्या खात्यावरील सर्व पासकी काढल्या आहेत; साइन इन केल्यावर दोन-घटक प्रमाणीकरण पेजवरून त्या पुन्हा जोडा.",
@@ -1956,7 +1992,6 @@
       "installedSoFar": "{count, plural, one {आतापर्यंत <strong>#</strong> अॅप इन्स्टॉल झाले} other {आतापर्यंत <strong>#</strong> अॅप्स इन्स्टॉल झाली}}",
       "installedApps": "इन्स्टॉल केलेली अॅप्स",
       "usesSlots": "{count, plural, one {तुमच्या Appbox वर # अॅप स्लॉट वापरते.} other {तुमच्या Appbox वर # अॅप स्लॉट वापरते.}}",
-      "showPassword": "पासवर्ड दाखवा",
       "thisPc": "हा PC",
       "localDisk": "लोकल डिस्क (C:)",
       "tagDownloads": "डाउनलोड",
@@ -2038,7 +2073,6 @@
       "closingTextUnmetered": "प्लॅन निवडा आणि तुमचे पहिले अॅप इन्स्टॉल करा. ट्रॅफिक अनमीटर्ड आहे आणि सर्व्हर आमचे आहेत."
     },
     "appPage": {
-      "breadcrumb": "ब्रेडक्रंब",
       "ratingTitle": "रेटिंग {score}: अपव्होट वजा डाउनव्होट",
       "alternativeTo": "<link>{name}</link> चा पर्याय",
       "alternativeToMore": "<link>{name}</link> आणि आणखी {count} चा पर्याय",
@@ -2060,7 +2094,6 @@
       "required": "आवश्यक",
       "yes": "होय",
       "optional": "ऐच्छिक",
-      "details": "तपशील",
       "versionsAvailable": "{count} उपलब्ध",
       "minimumMemory": "किमान मेमरी",
       "minimumCpus": "किमान CPU",
@@ -2125,7 +2158,6 @@
       "allAppsHint": "{count, plural, one {कॅटलॉगमधील सर्व काही, A ते Z. # अॅप.} other {कॅटलॉगमधील सर्व काही, A ते Z. # अॅप्स.}}",
       "emptyTitle": "या फिल्टरशी कोणतेही अॅप जुळत नाही",
       "emptyText": "दुसरा शोध करून पाहा, किंवा फिल्टर काढा.",
-      "clearFilters": "फिल्टर काढा",
       "sortName": "A ते Z",
       "sortNewest": "सर्वात नवीन"
     },
@@ -2143,7 +2175,6 @@
       "search": "सेवेनुसार शोधा, जसे Dropbox",
       "platforms": "होस्टिंग प्लॅटफॉर्म",
       "found": "आम्हाला {count, plural, one {# तुलना} other {# तुलना}} सापडल्या",
-      "clearFilters": "फिल्टर काढा",
       "services": "सेवा आणि त्यांची जागा घेणारी अॅप्स",
       "servicesHint": "प्रसिद्ध सेवा, त्यांच्याऐवजी Appbox वर इन्स्टॉल करता येणाऱ्या अॅप्सच्या बाजूला.",
       "hosting": "अॅप्स होस्ट करण्याचे इतर मार्ग",
@@ -2152,7 +2183,6 @@
       "emptyText": "दुसरा शोध करून पाहा, किंवा फिल्टर काढा.",
       "sortName": "A ते Z",
       "sortUpdated": "अलीकडे अपडेट झालेली",
-      "breadcrumb": "ब्रेडक्रंब",
       "optionsCompared": "{count, plural, one {# पर्यायाची तुलना} other {# पर्यायांची तुलना}}",
       "countOnAppbox": "Appbox वर {count}",
       "lineup": "तुलना केलेले पर्याय",
@@ -2178,12 +2208,10 @@
       "topic": "विषय",
       "allTopics": "सर्व विषय",
       "found": "आम्हाला {count, plural, one {# पोस्ट} other {# पोस्ट}} सापडल्या",
-      "clearFilters": "फिल्टर काढा",
       "loadMore": "आणखी लोड करा",
       "emptyTitle": "तुमच्या शोधाशी कोणतीही पोस्ट जुळत नाही",
       "emptyText": "दुसरा शोध करून पाहा, किंवा फिल्टर काढा.",
       "readTime": "{minutes} मिनिटांचे वाचन",
-      "breadcrumb": "ब्रेडक्रंब",
       "topics": "विषय",
       "more": "ब्लॉगमधून आणखी",
       "allPosts": "सर्व पोस्ट",
@@ -2198,7 +2226,6 @@
       "kudosFailed": "सध्या तुमचे कुडोस सेव्ह करता आले नाहीत."
     },
     "docs": {
-      "breadcrumb": "ब्रेडक्रंब",
       "updated": "{date} रोजी अपडेट केले",
       "pager": "मागील आणि पुढील पेज",
       "previous": "मागील",
@@ -2210,7 +2237,6 @@
       "found": "आम्हाला {count, plural, one {# पेज} other {# पेज}} सापडली",
       "emptyTitle": "तुमच्या शोधाशी कोणतेही पेज जुळत नाही",
       "emptyText": "दुसरे शब्द वापरून पाहा, किंवा विषय पाहा.",
-      "clearSearch": "शोध साफ करा",
       "tasks": "लोकप्रिय कामे",
       "guides": "अॅप गाइड",
       "catalogue": "कॅटलॉग पाहा",
@@ -2252,7 +2278,6 @@
       "helpTitle": "एखाद्या धोरणाबद्दल प्रश्न?",
       "helpText": "Appbox टीमला विचारा.",
       "contact": "आमच्याशी संपर्क साधा",
-      "breadcrumb": "ब्रेडक्रंब",
       "updated": "शेवटचे अपडेट {date}",
       "questionsContact": "प्रश्न आहेत? आमच्याशी संपर्क साधा"
     },
@@ -2278,19 +2303,16 @@
     },
     "appstore": {
       "searchPlaceholder": "अॅप्स शोधा",
-      "clearSearch": "शोध साफ करा",
       "category": "श्रेणी",
       "allCategories": "सर्व श्रेणी",
       "appSlots": "अॅप स्लॉट",
       "anySize": "कोणताही साइझ",
       "slotCount": "{count, plural, one {# अॅप स्लॉट} other {# अॅप स्लॉट}}",
-      "sortBy": "क्रम लावा",
       "installedApps": "इन्स्टॉल केलेली अॅप्स",
       "found": "आम्हाला {count, plural, one {# अॅप} other {# अॅप्स}} सापडली",
       "allApps": "सर्व अॅप्स",
       "allAppsHint": "स्टोअरमधील सर्व काही, A ते Z. {count, plural, one {# अॅप} other {# अॅप्स}}.",
       "emptyTitle": "या फिल्टरशी कोणतेही अॅप जुळत नाही",
-      "clearFilters": "फिल्टर काढा",
       "backToStoreFront": "स्टोअरच्या मुख्य पेजवर परत जा",
       "sortPopular": "सर्वाधिक लोकप्रिय",
       "sortUpdated": "अलीकडे अपडेट झालेली",
@@ -2323,7 +2345,6 @@
       "about": "माहिती",
       "noVersions": "कोणतेही व्हर्जन उपलब्ध नाही.",
       "yourInstalls": "तुमची इन्स्टॉल",
-      "details": "तपशील",
       "publisher": "प्रकाशक",
       "updated": "अपडेट",
       "resources": "रिसोर्स",
@@ -2332,7 +2353,6 @@
       "selectAll": "या पेजवरील सर्व इन्स्टॉल निवडा",
       "select": "{name} निवडा",
       "loadInstallsFailed": "या अॅपची तुमची इन्स्टॉल लोड करता आली नाहीत.",
-      "actions": "कृती",
       "screenshotAlt": "{name} चा स्क्रीनशॉट",
       "screenshotPosition": "स्क्रीनशॉट {index} / {total}",
       "screenshotOpen": "स्क्रीनशॉट {index} / {total} पूर्ण आकारात पाहा",
@@ -2341,7 +2361,6 @@
       "viewFullSize": "पूर्ण आकारात पाहा",
       "previousScreenshot": "मागील स्क्रीनशॉट",
       "nextScreenshot": "पुढील स्क्रीनशॉट",
-      "close": "बंद करा",
       "unlimited": "अमर्यादित",
       "default": "डीफॉल्ट",
       "noDescription": "अजून वर्णन नाही.",
@@ -2356,16 +2375,7 @@
       "download30Days": "डाउनलोड, 30 दिवस",
       "apps": "अॅप्स",
       "appsOn": "{name} वरील अॅप्स",
-      "status": {
-        "online": "ऑनलाइन",
-        "offline": "ऑफलाइन",
-        "restarting": "रीस्टार्ट होत आहे",
-        "installing": "इन्स्टॉल होत आहे",
-        "migrating": "माइग्रेट होत आहे",
-        "throttled": "थ्रॉटल केले आहे",
-        "lowQuota": "स्टोरेज कमी",
-        "suspended": "निलंबित"
-      },
+      "lowOnStorage": "स्टोरेज कमी",
       "filterTo": {
         "online": "फक्त ऑनलाइन Appbox दाखवा",
         "offline": "फक्त ऑफलाइन Appbox दाखवा",
@@ -2379,11 +2389,7 @@
       "add": "Appbox जोडा",
       "totals": "एकूण वापर",
       "statusLabel": "स्थिती",
-      "allStatuses": "सर्व स्थिती",
       "searchPlaceholder": "नाव, सर्व्हर किंवा प्लॅनने शोधा",
-      "clearSearch": "शोध साफ करा",
-      "sortBy": "क्रम लावा",
-      "customSort": "कस्टम क्रम",
       "sortName": "नाव, A ते Z",
       "sortFullest": "सर्वाधिक भरलेले आधी",
       "sortBandwidth": "सर्वाधिक बँडविड्थ",
@@ -2398,7 +2404,6 @@
       "emptyHint": "बिलिंग पोर्टलमधून एक ऑर्डर करा, तो येथे दिसेल.",
       "noMatchTitle": "या फिल्टरशी कोणताही Appbox जुळत नाही",
       "noMatchHint": "दुसरा शोध किंवा स्थिती वापरून पाहा.",
-      "clearFilters": "फिल्टर काढा",
       "upload": "अपलोड",
       "download": "डाउनलोड",
       "storageMeter": "{name}: स्टोरेज",
@@ -2411,7 +2416,6 @@
       "totalIo": "एकूण I/O",
       "userIo": "यूजर I/O",
       "usage": "वापर",
-      "details": "तपशील",
       "plan": "प्लॅन",
       "address": "पत्ता",
       "created": "तयार केले",
@@ -2420,7 +2424,6 @@
       "view": "व्ह्यू",
       "loadingFiles": "फाइल लोड होत आहेत",
       "loadFilesFailed": "फोल्डरमधील मजकूर लोड करता आला नाही.",
-      "actions": "कृती",
       "sortColumn": {
         "name": "नावानुसार क्रम लावा",
         "nameAscending": "नावानुसार क्रम लावा, सध्या चढत्या क्रमाने",
@@ -2465,9 +2468,6 @@
       "slots": "{count, plural, one {# अॅप स्लॉट} other {# अॅप स्लॉट}}",
       "searchPlaceholder": "नाव, डोमेन किंवा Appbox ने शोधा",
       "searchPlaceholderOneAppbox": "नाव किंवा डोमेनने शोधा",
-      "clearSearch": "शोध साफ करा",
-      "allStatuses": "सर्व स्थिती",
-      "customSort": "कस्टम क्रम",
       "sortPinnedFirst": "पिन केलेली आधी",
       "sortNameAsc": "नाव, A ते Z",
       "sortNewest": "अलीकडे इन्स्टॉल केलेली आधी",
@@ -2489,11 +2489,9 @@
       "browse": "अॅप स्टोअर पाहा",
       "noMatchTitle": "या फिल्टरशी कोणतेही अॅप जुळत नाही",
       "noMatchHint": "दुसरा शोध, स्थिती किंवा Appbox वापरून पाहा.",
-      "clearFilters": "फिल्टर काढा",
       "loadFailed": "तुमची इन्स्टॉल केलेली अॅप्स लोड करता आली नाहीत.",
       "openApp": "अॅप उघडा",
       "onAppbox": "<appbox>{name}</appbox> वर",
-      "details": "तपशील",
       "upgradePlan": "प्लॅन अपग्रेड करा",
       "run": "चालवा",
       "updateQuestion": "{name} व्हर्जन {from} वरून {to} वर अपडेट करायचे?",
@@ -2505,8 +2503,6 @@
       "unfreezeFailed": "अनफ्रीझ करता आले नाही.",
       "runQuestion": "तुम्हाला नक्की {label} चालवायचे आहे का?",
       "popupsBlocked": "Appbox साठी पॉप-अपला परवानगी द्या.",
-      "showPassword": "पासवर्ड दाखवा",
-      "hidePassword": "पासवर्ड लपवा",
       "generatePassword": "पासवर्ड तयार करा",
       "columns": "कॉलम",
       "hideSecret": "{title} लपवा",
@@ -2526,11 +2522,7 @@
       "allTypes": "सर्व प्रकार",
       "usedBy": "कुठे वापरले",
       "serverIp": "सर्व्हर IP",
-      "actions": "कृती",
       "searchPlaceholder": "डोमेन, अॅप किंवा Appbox ने शोधा",
-      "clearSearch": "शोध साफ करा",
-      "sortBy": "क्रम लावा",
-      "customSort": "कस्टम क्रम",
       "sortDomain": "डोमेन, A ते Z",
       "sortNewest": "नवीन आधी",
       "subdomains": "{count, plural, one {# सबडोमेन} other {# सबडोमेन}}",
@@ -2549,7 +2541,6 @@
       "dismiss": "बंद करा",
       "noMatchTitle": "या फिल्टरशी कोणतेही डोमेन जुळत नाही",
       "noMatchHint": "दुसरा शोध किंवा प्रकार वापरून पाहा.",
-      "clearFilters": "फिल्टर काढा",
       "addTitle": "डोमेन जोडणे",
       "addBody": "डोमेन अॅपमधून जोडले जातात: अॅप इन्स्टॉल करताना कस्टम डोमेन निवडा, किंवा नंतर अॅपच्या स्वतःच्या पेजवरून जोडा.",
       "addAction": "इन्स्टॉल केलेली अॅप्स"
@@ -2573,7 +2564,6 @@
       "usedBy": "कुठे वापरले",
       "traffic": "ट्रॅफिक",
       "status": "स्थिती",
-      "actions": "कृती",
       "allApps": "सर्व अॅप्स",
       "oneAppOn": "{appbox} वरील एक अॅप",
       "unknownApp": "अॅप {id}",
@@ -2593,7 +2583,6 @@
       "assign": "असाइन करा",
       "assignHere": "येथे असाइन करा",
       "assignAddress": "पत्ता असाइन करा",
-      "cancel": "रद्द करा",
       "primaryLocked": "आधी त्याच्या दुसऱ्या पत्त्याला प्राइमरी करा.",
       "kind": {
         "docker": "Docker अॅप",
@@ -2658,7 +2647,6 @@
       "lastPortHint": "फक्त रेंजसाठी. रेंजचे पोर्ट क्रमांक अॅपवरही तेच राहतात.",
       "appPortHint": "तोच पोर्ट वापरण्यासाठी रिकामे ठेवा.",
       "addPort": "पोर्ट जोडा",
-      "close": "बंद करा",
       "portAdded": "{ports} आता {app} कडे जाते.",
       "portRemoved": "{ports} आता फॉरवर्ड होत नाही.",
       "trafficTitle": "कालांतराने ट्रॅफिक",
@@ -2675,7 +2663,6 @@
       "howPrice": "प्रति पत्ता दरमहा €5, बिलिंगमध्ये तुमच्या Appbox च्या सेवेत जोडले जातात. सध्या फक्त अॅम्स्टरडॅममधील Appbox डेडिकेटेड IPv4 वापरू शकतात."
     },
     "account": {
-      "loading": "लोड होत आहे",
       "copyToClipboard": "क्लिपबोर्डवर कॉपी करा",
       "setUp": "सेट अप करा",
       "editName": "{name} संपादित करा",
@@ -2687,17 +2674,12 @@
         "noTimeline": "टाइमलाइनमध्ये अजून नोंद नाही.",
         "unknownStatus": "स्थिती {code}",
         "reportDetails": "तक्रारीचा तपशील",
-        "details": "तपशील",
         "adminResponse": "अॅडमिनचे उत्तर",
         "noDescription": "वर्णन दिलेले नाही.",
         "reportLoadFailedTitle": "ही तक्रार लोड करता आली नाही",
         "reportLoadFailedHint": "ती अस्तित्वात नसेल, किंवा दुसऱ्या खात्याची असेल.",
         "backToList": "गैरवापर तक्रारींकडे परत जा",
-        "allStatuses": "सर्व स्थिती",
         "searchPlaceholder": "विषय, ID, Appbox किंवा तक्रारदाराने शोधा",
-        "clearSearch": "शोध साफ करा",
-        "sortBy": "क्रम लावा",
-        "customSort": "कस्टम क्रम",
         "newestFirst": "नवीन आधी",
         "oldestFirst": "जुन्या आधी",
         "sortStatus": "स्थिती",
@@ -2705,8 +2687,7 @@
         "emptyTitle": "गैरवापराच्या तक्रारी नाहीत",
         "emptyHint": "तुमच्या खात्याविरुद्ध कोणतीही तक्रार आलेली नाही.",
         "noMatchTitle": "या फिल्टरशी कोणतीही तक्रार जुळत नाही",
-        "noMatchHint": "दुसरा शोध किंवा स्थिती वापरून पाहा.",
-        "clearFilters": "फिल्टर काढा"
+        "noMatchHint": "दुसरा शोध किंवा स्थिती वापरून पाहा."
       },
       "abuseGroup": {
         "waiting": "तुमच्या उत्तराची प्रतीक्षा",
@@ -2722,21 +2703,6 @@
       },
       "abuseStatus": {
         "codeNew": "नवीन",
-        "code0": "वापरकर्त्याने बंद केली (फाइल हटवल्या)",
-        "code1": "वापरकर्त्याच्या उत्तराची प्रतीक्षा (फाइल क्वारंटाइन केल्या)",
-        "code2": "आपोआप बंद झाली (फाइल हटवल्या)",
-        "code3": "आपोआप बंद झाली (फाइल सापडल्या नाहीत)",
-        "code4": "आपोआप बंद झाली (Appbox आता अस्तित्वात नाही)",
-        "code5": "आपोआप निराकरण अशक्य (ईमेलमध्ये XML नाही, मॅन्युअल तपास)",
-        "code6": "आपोआप निराकरण अशक्य (XML सापडले पण पार्स करता आले नाही, मॅन्युअल तपास)",
-        "code7": "डेटा शोधत आहे",
-        "code8": "टीम सदस्याने बंद केली (मॅन्युअल तपासानंतर)",
-        "code9": "आपोआप निराकरण अशक्य (xml मध्ये IP, पोर्ट किंवा फाइलचे नाव सापडत नाही, मॅन्युअल तपास)",
-        "code10": "आपोआप निराकरण अशक्य (तक्रारीतील IP आमचा नाही, मॅन्युअल तपास)",
-        "code11": "आपोआप निराकरण अशक्य (तक्रारीतील टाइमस्टॅम्प अवैध आहे, मॅन्युअल तपास)",
-        "code12": "तक्रारदाराने बंद केली"
-      },
-      "abuseStatusShort": {
         "code0": "वापरकर्त्याने बंद केली",
         "code1": "वापरकर्त्याच्या उत्तराची प्रतीक्षा",
         "code2": "आपोआप बंद झाली",
@@ -2744,11 +2710,14 @@
         "code4": "आपोआप बंद झाली",
         "code5": "आपोआप निराकरण अशक्य",
         "code6": "आपोआप निराकरण अशक्य",
+        "code7": "डेटा शोधत आहे",
         "code8": "टीम सदस्याने बंद केली",
         "code9": "आपोआप निराकरण अशक्य",
         "code10": "आपोआप निराकरण अशक्य",
-        "code11": "आपोआप निराकरण अशक्य"
+        "code11": "आपोआप निराकरण अशक्य",
+        "code12": "तक्रारदाराने बंद केली"
       },
+      "abuseStatusFull": "{label} ({detail})",
       "abuseStatusDetail": {
         "code0": "फाइल हटवल्या",
         "code1": "फाइल क्वारंटाइन केल्या",
@@ -2865,8 +2834,7 @@
         "turnedOn": "दोन-घटक प्रमाणीकरण सुरू आहे",
         "signedOut": "तुम्हाला साइन आउट केले आहे. पुढे जाण्यासाठी तुमच्या अॅपमधील कोडने पुन्हा साइन इन करा.",
         "newCodes": "नवीन रिकव्हरी कोड",
-        "copyAll": "सर्व कॉपी करा",
-        "copied": "कॉपी झाले"
+        "copyAll": "सर्व कॉपी करा"
       }
     },
     "comments": {
@@ -2881,7 +2849,6 @@
       "replyPlaceholder": "{name} ला उत्तर द्या...",
       "postReply": "उत्तर पोस्ट करा",
       "charactersRemaining": "{count, plural, one {# अक्षर शिल्लक} other {# अक्षरे शिल्लक}}",
-      "cancel": "रद्द करा",
       "save": "सेव्ह करा",
       "reply": "उत्तर द्या",
       "edit": "संपादित करा",
@@ -2900,8 +2867,7 @@
       "editLabel": "टिप्पणी संपादित करा",
       "deleteTitle": "टिप्पणी हटवायची?",
       "loadFailed": "टिप्पण्या लोड करता आल्या नाहीत. कृपया पुन्हा प्रयत्न करा.",
-      "empty": "अजून टिप्पण्या नाहीत.",
-      "loading": "लोड होत आहे"
+      "empty": "अजून टिप्पण्या नाहीत."
     }
   }
 }

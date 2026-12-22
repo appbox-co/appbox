@@ -568,6 +568,7 @@
       "pricing": "价格",
       "features": "功能",
       "apps": "应用",
+      "alternatives": "替代方案",
       "documentation": "文档",
       "blog": "博客",
       "faq": "FAQ",
@@ -766,7 +767,9 @@
       "2fa_code_error": "代码必须为 6 位数字",
       "2fa_submit": "验证",
       "2fa_back": "返回登录",
-      "error_2fa_invalid": "验证码无效"
+      "error_2fa_invalid": "验证码无效",
+      "app_wall_title": "{count, plural, other {# 个一键应用。}}",
+      "app_wall_title_no_count": "一键应用。"
     },
     "branding": {
       "tagline": "你的云，你的规则",
@@ -1042,7 +1045,8 @@
         "rootDomainInUse": "{domain} 已被其他应用使用。",
         "domainIpMismatch": "域名的 IP 与服务器不匹配。",
         "selectDomain": "请选择一个域名",
-        "validating": "正在验证..."
+        "validating": "正在验证...",
+        "fieldError": "{field}：{message}"
       },
       "searchField": {
         "selectAppboxFirst": "请先选择 Appbox",
@@ -1474,6 +1478,10 @@
       "customTablesAddFailed": "添加行失败。",
       "customTablesEditFailed": "更新行失败。",
       "customTablesDeleteFailed": "删除行失败。",
+      "customTablesActionSuccess": "操作成功完成。",
+      "customTablesActionFailed": "执行行操作失败。",
+      "customTablesActionDescription": "确定要执行此操作吗？",
+      "customTablesConfirmationLabel": "输入 {value} 以确认。",
       "actionsUnavailable": "当此应用处于非活动、离线或过渡状态时，操作不可用。",
       "installing": "正在安装",
       "updating": "正在更新",
@@ -1489,7 +1497,18 @@
       "show": "显示",
       "hide": "隐藏",
       "copy": "复制",
-      "customTablesRevealFailed": "Failed to reveal value."
+      "customTablesRevealFailed": "无法显示该值。",
+      "vmControlPending": "还有一个 VM 电源请求正在处理中。请等它完成后再更改电源状态或资源。",
+      "customTablesMutationRowFallback": "行 #{id}",
+      "customTablesFailedHistory": "之前失败的更改（{count}）",
+      "customTablesFailedHistoryDescription": "这些是过去的尝试记录，并非各行的当前状态。",
+      "customTablesPastMutationFailed": "{action, select, create {创建此行失败。尝试编号 #{id}。} update {更新此行失败。尝试编号 #{id}。} other {保存此更改失败。尝试编号 #{id}。}}",
+      "customTablesAdmissionPending": "无法确认此更改是否已加入队列。请点击“重试”继续处理已保存的更改。",
+      "customTablesRetry": "重试",
+      "customTablesRetryFailed": "无法重试此更改。请再试一次或联系支持。",
+      "customTablesMutationPending": "{action, select, create {正在创建此行。任务完成后将显示该行。} update {正在更新此行。任务完成后将显示新设置。} other {正在保存此更改。}}",
+      "customTablesMutationFailed": "{action, select, create {创建此行失败。请查看任务详情后重试。} update {更新此行失败。请查看任务详情后重试。} other {保存此更改失败。请查看任务详情后重试。}}",
+      "customTablesMutationUnknown": "{action, select, create {无法得知此行是否创建成功。再次尝试前请联系支持。} update {无法得知此行是否更新成功。再次尝试前请联系支持。} other {无法得知此更改是否保存成功。再次尝试前请联系支持。}}"
     },
     "domains": {
       "title": "自定义域名",
@@ -1856,6 +1875,26 @@
     }
   },
   "kumo": {
+    "common": {
+      "cancel": "取消",
+      "confirm": "确认",
+      "close": "关闭",
+      "save": "保存",
+      "edit": "编辑",
+      "rename": "重命名",
+      "clearFilters": "清除筛选",
+      "clearSearch": "清除搜索",
+      "sortBy": "排序方式",
+      "customOrder": "自定义顺序",
+      "breadcrumb": "面包屑导航",
+      "details": "详情",
+      "actions": "操作",
+      "allStatuses": "全部状态",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码",
+      "copied": "已复制",
+      "loading": "正在加载"
+    },
     "shell": {
       "quickSearch": "快速搜索",
       "goTo": "前往",
@@ -1878,7 +1917,6 @@
       "overview": "概览",
       "copyLink": "复制链接",
       "copyMarkdown": "复制为 Markdown",
-      "copied": "已复制",
       "sortBy": "按{column}排序",
       "peak": "峰值",
       "average": "平均值",
@@ -1897,8 +1935,6 @@
       }
     },
     "auth": {
-      "showPassword": "显示密码",
-      "hidePassword": "隐藏密码",
       "passkeyRefused": "该通行密钥未通过验证。",
       "enterRecoveryCode": "输入你的一个恢复代码",
       "passwordResetPasskeys": "密码重置成功！你账号上的通行密钥已全部移除；登录后请在双因素认证页面重新添加。",
@@ -1950,7 +1986,6 @@
       "installedSoFar": "{count, plural, other {目前已安装 <strong>#</strong> 个应用}}",
       "installedApps": "已安装应用",
       "usesSlots": "{count, plural, other {占用你 Appbox 上的 # 个 App Slot。}}",
-      "showPassword": "显示密码",
       "thisPc": "此电脑",
       "localDisk": "本地磁盘 (C:)",
       "tagDownloads": "下载内容",
@@ -2032,7 +2067,6 @@
       "closingTextUnmetered": "选择套餐，安装第一个应用。流量不限量，服务器由我们提供。"
     },
     "appPage": {
-      "breadcrumb": "面包屑导航",
       "ratingTitle": "评分 {score}：赞成票减反对票",
       "alternativeTo": "<link>{name}</link> 的替代方案",
       "alternativeToMore": "<link>{name}</link> 及另外 {count} 款产品的替代方案",
@@ -2054,7 +2088,6 @@
       "required": "必填",
       "yes": "是",
       "optional": "选填",
-      "details": "详情",
       "versionsAvailable": "{count} 个可选",
       "minimumMemory": "最低内存",
       "minimumCpus": "最低 CPU 数",
@@ -2119,7 +2152,6 @@
       "allAppsHint": "{count, plural, other {目录中的全部应用，按 A 到 Z 排列。共 # 款。}}",
       "emptyTitle": "没有应用符合这些筛选条件",
       "emptyText": "换个关键词搜索，或清除筛选条件。",
-      "clearFilters": "清除筛选",
       "sortName": "名称 A 到 Z",
       "sortNewest": "最新"
     },
@@ -2137,7 +2169,6 @@
       "search": "按服务名称搜索，例如 Dropbox",
       "platforms": "托管平台",
       "found": "找到 {count, plural, other {# 项对比}}",
-      "clearFilters": "清除筛选",
       "services": "各项服务及其替代应用",
       "servicesHint": "知名服务与可在 Appbox 上安装的替代应用对比。",
       "hosting": "托管应用的其他方式",
@@ -2146,7 +2177,6 @@
       "emptyText": "换个关键词搜索，或清除筛选条件。",
       "sortName": "名称 A 到 Z",
       "sortUpdated": "最近更新",
-      "breadcrumb": "面包屑导航",
       "optionsCompared": "{count, plural, other {对比 # 个选项}}",
       "countOnAppbox": "{count} 个在 Appbox 上",
       "lineup": "参与对比的选项",
@@ -2172,12 +2202,10 @@
       "topic": "主题",
       "allTopics": "全部主题",
       "found": "找到 {count, plural, other {# 篇文章}}",
-      "clearFilters": "清除筛选",
       "loadMore": "加载更多",
       "emptyTitle": "没有符合搜索条件的文章",
       "emptyText": "换个关键词搜索，或清除筛选条件。",
       "readTime": "阅读约 {minutes} 分钟",
-      "breadcrumb": "面包屑导航",
       "topics": "主题",
       "more": "更多博客文章",
       "allPosts": "全部文章",
@@ -2192,7 +2220,6 @@
       "kudosFailed": "暂时无法保存你的点赞。"
     },
     "docs": {
-      "breadcrumb": "面包屑导航",
       "updated": "更新于 {date}",
       "pager": "上一页和下一页",
       "previous": "上一页",
@@ -2204,7 +2231,6 @@
       "found": "找到 {count, plural, other {# 个页面}}",
       "emptyTitle": "没有符合搜索条件的页面",
       "emptyText": "换些关键词试试，或按主题浏览。",
-      "clearSearch": "清除搜索",
       "tasks": "常见任务",
       "guides": "应用指南",
       "catalogue": "浏览应用目录",
@@ -2246,7 +2272,6 @@
       "helpTitle": "对政策有疑问？",
       "helpText": "咨询 Appbox 团队。",
       "contact": "联系我们",
-      "breadcrumb": "面包屑导航",
       "updated": "最后更新于 {date}",
       "questionsContact": "有疑问？联系我们"
     },
@@ -2272,19 +2297,16 @@
     },
     "appstore": {
       "searchPlaceholder": "搜索应用",
-      "clearSearch": "清除搜索",
       "category": "类别",
       "allCategories": "全部类别",
       "appSlots": "App Slots",
       "anySize": "任意数量",
       "slotCount": "{count, plural, other {# 个 App Slot}}",
-      "sortBy": "排序方式",
       "installedApps": "已安装应用",
       "found": "找到 {count, plural, other {# 款应用}}",
       "allApps": "全部应用",
       "allAppsHint": "商店中的全部应用，按 A 到 Z 排列。{count, plural, other {共 # 款}}。",
       "emptyTitle": "没有应用符合这些筛选条件",
-      "clearFilters": "清除筛选",
       "backToStoreFront": "返回商店首页",
       "sortPopular": "最受欢迎",
       "sortUpdated": "最近更新",
@@ -2317,7 +2339,6 @@
       "about": "简介",
       "noVersions": "没有可用版本。",
       "yourInstalls": "你的安装",
-      "details": "详情",
       "publisher": "发布者",
       "updated": "更新时间",
       "resources": "资源",
@@ -2326,7 +2347,6 @@
       "selectAll": "选择本页的全部安装",
       "select": "选择 {name}",
       "loadInstallsFailed": "无法加载此应用的安装记录。",
-      "actions": "操作",
       "screenshotAlt": "{name} 截图",
       "screenshotPosition": "第 {index} 张截图，共 {total} 张",
       "screenshotOpen": "全尺寸查看第 {index} 张截图，共 {total} 张",
@@ -2335,7 +2355,6 @@
       "viewFullSize": "查看全尺寸",
       "previousScreenshot": "上一张截图",
       "nextScreenshot": "下一张截图",
-      "close": "关闭",
       "unlimited": "无限制",
       "default": "默认",
       "noDescription": "暂无描述。",
@@ -2350,16 +2369,7 @@
       "download30Days": "下载（30 天）",
       "apps": "应用",
       "appsOn": "{name} 上的应用",
-      "status": {
-        "online": "在线",
-        "offline": "离线",
-        "restarting": "正在重启",
-        "installing": "正在安装",
-        "migrating": "正在迁移",
-        "throttled": "已限速",
-        "lowQuota": "存储空间不足",
-        "suspended": "已暂停"
-      },
+      "lowOnStorage": "存储空间不足",
       "filterTo": {
         "online": "仅显示在线的 Appbox",
         "offline": "仅显示离线的 Appbox",
@@ -2373,11 +2383,7 @@
       "add": "添加 Appbox",
       "totals": "总用量",
       "statusLabel": "状态",
-      "allStatuses": "全部状态",
       "searchPlaceholder": "按名称、服务器或套餐搜索",
-      "clearSearch": "清除搜索",
-      "sortBy": "排序方式",
-      "customSort": "自定义顺序",
       "sortName": "名称 A 到 Z",
       "sortFullest": "占用最多优先",
       "sortBandwidth": "带宽用量最多",
@@ -2392,7 +2398,6 @@
       "emptyHint": "在账单门户订购后，它会显示在这里。",
       "noMatchTitle": "没有 Appbox 符合这些筛选条件",
       "noMatchHint": "换个搜索词或状态试试。",
-      "clearFilters": "清除筛选",
       "upload": "上传",
       "download": "下载",
       "storageMeter": "{name}：存储",
@@ -2405,7 +2410,6 @@
       "totalIo": "总 I/O",
       "userIo": "用户 I/O",
       "usage": "用量",
-      "details": "详情",
       "plan": "套餐",
       "address": "地址",
       "created": "创建时间",
@@ -2414,7 +2418,6 @@
       "view": "视图",
       "loadingFiles": "正在加载文件",
       "loadFilesFailed": "加载目录内容失败。",
-      "actions": "操作",
       "sortColumn": {
         "name": "按名称排序",
         "nameAscending": "按名称排序，当前为升序",
@@ -2459,9 +2462,6 @@
       "slots": "{count, plural, other {# 个 App Slot}}",
       "searchPlaceholder": "按名称、域名或 Appbox 搜索",
       "searchPlaceholderOneAppbox": "按名称或域名搜索",
-      "clearSearch": "清除搜索",
-      "allStatuses": "全部状态",
-      "customSort": "自定义顺序",
       "sortPinnedFirst": "固定项优先",
       "sortNameAsc": "名称 A 到 Z",
       "sortNewest": "最近安装",
@@ -2483,11 +2483,9 @@
       "browse": "浏览 App Store",
       "noMatchTitle": "没有应用符合这些筛选条件",
       "noMatchHint": "换个搜索词、状态或 Appbox 试试。",
-      "clearFilters": "清除筛选",
       "loadFailed": "无法加载已安装应用。",
       "openApp": "打开应用",
       "onAppbox": "位于 <appbox>{name}</appbox>",
-      "details": "详情",
       "upgradePlan": "升级套餐",
       "run": "运行",
       "updateQuestion": "将 {name} 从版本 {from} 更新到 {to}？",
@@ -2499,8 +2497,6 @@
       "unfreezeFailed": "解冻失败。",
       "runQuestion": "确定要运行 {label} 吗？",
       "popupsBlocked": "请允许 Appbox 弹出窗口。",
-      "showPassword": "显示密码",
-      "hidePassword": "隐藏密码",
       "generatePassword": "生成密码",
       "columns": "列",
       "hideSecret": "隐藏{title}",
@@ -2520,11 +2516,7 @@
       "allTypes": "全部类型",
       "usedBy": "使用方",
       "serverIp": "服务器 IP",
-      "actions": "操作",
       "searchPlaceholder": "按域名、应用或 Appbox 搜索",
-      "clearSearch": "清除搜索",
-      "sortBy": "排序方式",
-      "customSort": "自定义顺序",
       "sortDomain": "域名 A 到 Z",
       "sortNewest": "最新优先",
       "subdomains": "{count, plural, other {# 个子域名}}",
@@ -2543,7 +2535,6 @@
       "dismiss": "关闭",
       "noMatchTitle": "没有域名符合这些筛选条件",
       "noMatchHint": "换个搜索词或类型试试。",
-      "clearFilters": "清除筛选",
       "addTitle": "添加域名",
       "addBody": "域名要从应用中添加：安装应用时选择自定义域名，或之后在应用页面添加。",
       "addAction": "已安装应用"
@@ -2567,7 +2558,6 @@
       "usedBy": "使用方",
       "traffic": "流量方向",
       "status": "状态",
-      "actions": "操作",
       "allApps": "全部应用",
       "oneAppOn": "{appbox} 上的一个应用",
       "unknownApp": "应用 {id}",
@@ -2587,7 +2577,6 @@
       "assign": "分配",
       "assignHere": "分配到这里",
       "assignAddress": "分配地址",
-      "cancel": "取消",
       "primaryLocked": "请先将它的另一个地址设为主地址。",
       "kind": {
         "docker": "Docker 应用",
@@ -2652,7 +2641,6 @@
       "lastPortHint": "仅用于端口范围。范围内的端口号在应用上保持不变。",
       "appPortHint": "留空则使用相同端口。",
       "addPort": "添加端口",
-      "close": "关闭",
       "portAdded": "{ports} 现已转发到 {app}。",
       "portRemoved": "{ports} 已停止转发。",
       "trafficTitle": "流量趋势",
@@ -2669,7 +2657,6 @@
       "howPrice": "每个地址每月 €5，计入账单中你的 Appbox 服务。目前只有阿姆斯特丹的 Appbox 可以使用专用 IPv4。"
     },
     "account": {
-      "loading": "正在加载",
       "copyToClipboard": "复制到剪贴板",
       "setUp": "设置",
       "editName": "编辑 {name}",
@@ -2681,17 +2668,12 @@
         "noTimeline": "时间线还没有记录。",
         "unknownStatus": "状态 {code}",
         "reportDetails": "报告详情",
-        "details": "详情",
         "adminResponse": "管理员回复",
         "noDescription": "未提供说明。",
         "reportLoadFailedTitle": "无法加载此报告",
         "reportLoadFailedHint": "该报告可能不存在，或属于另一个账号。",
         "backToList": "返回滥用报告",
-        "allStatuses": "全部状态",
         "searchPlaceholder": "按主题、ID、Appbox 或投诉人搜索",
-        "clearSearch": "清除搜索",
-        "sortBy": "排序方式",
-        "customSort": "自定义顺序",
         "newestFirst": "最新优先",
         "oldestFirst": "最早优先",
         "sortStatus": "状态",
@@ -2699,8 +2681,7 @@
         "emptyTitle": "没有滥用报告",
         "emptyHint": "你的账号没有收到任何举报。",
         "noMatchTitle": "没有报告符合这些筛选条件",
-        "noMatchHint": "换个搜索词或状态试试。",
-        "clearFilters": "清除筛选"
+        "noMatchHint": "换个搜索词或状态试试。"
       },
       "abuseGroup": {
         "waiting": "等待你处理",
@@ -2716,21 +2697,6 @@
       },
       "abuseStatus": {
         "codeNew": "新建",
-        "code0": "用户已关闭（文件已删除）",
-        "code1": "等待用户回复（文件已隔离）",
-        "code2": "自动关闭（文件已删除）",
-        "code3": "自动关闭（未找到文件）",
-        "code4": "自动关闭（Appbox 已不存在）",
-        "code5": "无法自动解决（邮件中没有 XML，人工调查）",
-        "code6": "无法自动解决（找到 XML 但解析失败，人工调查）",
-        "code7": "正在查找数据",
-        "code8": "团队成员已关闭（经人工调查）",
-        "code9": "无法自动解决（在 XML 中找不到 IP、端口或文件名，人工调查）",
-        "code10": "无法自动解决（报告中的 IP 不属于我们，人工调查）",
-        "code11": "无法自动解决（报告中的时间戳无效，人工调查）",
-        "code12": "投诉人已关闭"
-      },
-      "abuseStatusShort": {
         "code0": "用户已关闭",
         "code1": "等待用户回复",
         "code2": "自动关闭",
@@ -2738,11 +2704,14 @@
         "code4": "自动关闭",
         "code5": "无法自动解决",
         "code6": "无法自动解决",
+        "code7": "正在查找数据",
         "code8": "团队成员已关闭",
         "code9": "无法自动解决",
         "code10": "无法自动解决",
-        "code11": "无法自动解决"
+        "code11": "无法自动解决",
+        "code12": "投诉人已关闭"
       },
+      "abuseStatusFull": "{label}（{detail}）",
       "abuseStatusDetail": {
         "code0": "文件已删除",
         "code1": "文件已隔离",
@@ -2859,8 +2828,7 @@
         "turnedOn": "双因素认证已启用",
         "signedOut": "你已退出登录。请使用应用中的代码重新登录以继续。",
         "newCodes": "新的恢复代码",
-        "copyAll": "全部复制",
-        "copied": "已复制"
+        "copyAll": "全部复制"
       }
     },
     "comments": {
@@ -2875,7 +2843,6 @@
       "replyPlaceholder": "回复 {name}...",
       "postReply": "发表回复",
       "charactersRemaining": "{count, plural, other {还可输入 # 个字符}}",
-      "cancel": "取消",
       "save": "保存",
       "reply": "回复",
       "edit": "编辑",
@@ -2894,8 +2861,7 @@
       "editLabel": "编辑评论",
       "deleteTitle": "删除评论？",
       "loadFailed": "加载评论失败。请重试。",
-      "empty": "还没有评论。",
-      "loading": "正在加载"
+      "empty": "还没有评论。"
     }
   }
 }

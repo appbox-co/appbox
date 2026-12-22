@@ -574,6 +574,7 @@
       "pricing": "قیمتیں",
       "features": "خصوصیات",
       "apps": "ایپس",
+      "alternatives": "متبادل",
       "documentation": "دستاویزات",
       "blog": "بلاگ",
       "faq": "FAQ",
@@ -772,7 +773,9 @@
       "2fa_code_error": "کوڈ 6 ہندسوں کا ہونا چاہیے",
       "2fa_submit": "تصدیق کریں",
       "2fa_back": "لاگ اِن پر واپس",
-      "error_2fa_invalid": "توثیقی کوڈ غلط ہے"
+      "error_2fa_invalid": "توثیقی کوڈ غلط ہے",
+      "app_wall_title": "{count, plural, one {# ون کلک ایپ۔} other {# ون کلک ایپس۔}}",
+      "app_wall_title_no_count": "ون کلک ایپس۔"
     },
     "branding": {
       "tagline": "آپ کا کلاؤڈ، آپ کے اصول",
@@ -1048,7 +1051,8 @@
         "rootDomainInUse": "{domain} پہلے سے کسی دوسری ایپ کے استعمال میں ہے۔",
         "domainIpMismatch": "ڈومین کی IP سرور سے میل نہیں کھاتی۔",
         "selectDomain": "براہ کرم ڈومین منتخب کریں",
-        "validating": "توثیق ہو رہی ہے..."
+        "validating": "توثیق ہو رہی ہے...",
+        "fieldError": "{field}: {message}"
       },
       "searchField": {
         "selectAppboxFirst": "پہلے Appbox منتخب کریں",
@@ -1480,6 +1484,10 @@
       "customTablesAddFailed": "قطار شامل نہیں ہو سکی۔",
       "customTablesEditFailed": "قطار اپ ڈیٹ نہیں ہو سکی۔",
       "customTablesDeleteFailed": "قطار حذف نہیں ہو سکی۔",
+      "customTablesActionSuccess": "عمل کامیابی سے مکمل ہو گیا۔",
+      "customTablesActionFailed": "قطار پر عمل نہیں چل سکا۔",
+      "customTablesActionDescription": "کیا آپ واقعی یہ عمل چلانا چاہتے ہیں؟",
+      "customTablesConfirmationLabel": "تصدیق کے لیے {value} ٹائپ کریں۔",
       "actionsUnavailable": "جب یہ ایپ غیر فعال، آف لائن، یا عبوری حالت میں ہو تو کارروائیاں دستیاب نہیں ہوتیں۔",
       "installing": "انسٹال ہو رہا ہے",
       "updating": "اپ ڈیٹ ہو رہا ہے",
@@ -1495,7 +1503,18 @@
       "show": "دکھائیں",
       "hide": "چھپائیں",
       "copy": "کاپی",
-      "customTablesRevealFailed": "Failed to reveal value."
+      "customTablesRevealFailed": "قدر ظاہر نہیں ہو سکی۔",
+      "vmControlPending": "VM کی پاور سے متعلق ایک درخواست ابھی زیر التوا ہے۔ پاور یا وسائل تبدیل کرنے سے پہلے اس کے مکمل ہونے کا انتظار کریں۔",
+      "customTablesMutationRowFallback": "قطار #{id}",
+      "customTablesFailedHistory": "پچھلی ناکام تبدیلیاں ({count})",
+      "customTablesFailedHistoryDescription": "یہ ماضی کی کوششیں ہیں، قطاروں کی موجودہ حالت نہیں۔",
+      "customTablesPastMutationFailed": "{action, select, create {یہ قطار نہیں بن سکی۔ کوشش #{id}۔} update {یہ قطار اپ ڈیٹ نہیں ہو سکی۔ کوشش #{id}۔} other {یہ تبدیلی محفوظ نہیں ہو سکی۔ کوشش #{id}۔}}",
+      "customTablesAdmissionPending": "ہم تصدیق نہیں کر سکے کہ یہ تبدیلی کیو (queue) میں شامل ہوئی ہے۔ محفوظ شدہ تبدیلی جاری رکھنے کے لیے دوبارہ کوشش کریں کا بٹن استعمال کریں۔",
+      "customTablesRetry": "دوبارہ کوشش کریں",
+      "customTablesRetryFailed": "اس تبدیلی کی دوبارہ کوشش نہیں ہو سکی۔ براہ کرم پھر کوشش کریں یا سپورٹ سے رابطہ کریں۔",
+      "customTablesMutationPending": "{action, select, create {یہ قطار بن رہی ہے۔ job مکمل ہونے پر یہ نظر آئے گی۔} update {یہ قطار اپ ڈیٹ ہو رہی ہے۔ job مکمل ہونے پر نئی سیٹنگز نظر آئیں گی۔} other {یہ تبدیلی محفوظ ہو رہی ہے۔}}",
+      "customTablesMutationFailed": "{action, select, create {یہ قطار نہیں بن سکی۔ job کی تفصیلات دیکھیں اور دوبارہ کوشش کریں۔} update {یہ قطار اپ ڈیٹ نہیں ہو سکی۔ job کی تفصیلات دیکھیں اور دوبارہ کوشش کریں۔} other {یہ تبدیلی محفوظ نہیں ہو سکی۔ job کی تفصیلات دیکھیں اور دوبارہ کوشش کریں۔}}",
+      "customTablesMutationUnknown": "{action, select, create {معلوم نہیں کہ یہ قطار بنی یا نہیں۔ دوبارہ کوشش کرنے سے پہلے سپورٹ سے رابطہ کریں۔} update {معلوم نہیں کہ یہ قطار اپ ڈیٹ ہوئی یا نہیں۔ دوبارہ کوشش کرنے سے پہلے سپورٹ سے رابطہ کریں۔} other {معلوم نہیں کہ یہ تبدیلی محفوظ ہوئی یا نہیں۔ دوبارہ کوشش کرنے سے پہلے سپورٹ سے رابطہ کریں۔}}"
     },
     "domains": {
       "title": "کسٹم ڈومینز",
@@ -1862,6 +1881,26 @@
     }
   },
   "kumo": {
+    "common": {
+      "cancel": "منسوخ کریں",
+      "confirm": "تصدیق کریں",
+      "close": "بند کریں",
+      "save": "محفوظ کریں",
+      "edit": "ترمیم کریں",
+      "rename": "نام بدلیں",
+      "clearFilters": "فلٹرز صاف کریں",
+      "clearSearch": "تلاش صاف کریں",
+      "sortBy": "ترتیب",
+      "customOrder": "اپنی ترتیب",
+      "breadcrumb": "بریڈ کرمب",
+      "details": "تفصیلات",
+      "actions": "اقدامات",
+      "allStatuses": "تمام صورتیں",
+      "showPassword": "پاس ورڈ دکھائیں",
+      "hidePassword": "پاس ورڈ چھپائیں",
+      "copied": "کاپی ہو گیا",
+      "loading": "لوڈ ہو رہا ہے"
+    },
     "shell": {
       "quickSearch": "فوری تلاش",
       "goTo": "یہاں جائیں",
@@ -1884,7 +1923,6 @@
       "overview": "جائزہ",
       "copyLink": "لنک کاپی کریں",
       "copyMarkdown": "Markdown کے طور پر کاپی کریں",
-      "copied": "کاپی ہو گیا",
       "sortBy": "{column} کے لحاظ سے ترتیب دیں",
       "peak": "زیادہ سے زیادہ",
       "average": "اوسط",
@@ -1903,8 +1941,6 @@
       }
     },
     "auth": {
-      "showPassword": "پاس ورڈ دکھائیں",
-      "hidePassword": "پاس ورڈ چھپائیں",
       "passkeyRefused": "یہ پاس کی قبول نہیں ہوئی۔",
       "enterRecoveryCode": "اپنا کوئی ایک ریکوری کوڈ درج کریں",
       "passwordResetPasskeys": "پاس ورڈ کامیابی سے ری سیٹ ہو گیا! آپ کے اکاؤنٹ کی تمام پاس کیز ہٹا دی گئی ہیں؛ سائن اِن کرنے کے بعد دو مرحلوں والی توثیق کے صفحے سے انہیں دوبارہ شامل کریں۔",
@@ -1956,7 +1992,6 @@
       "installedSoFar": "{count, plural, one {اب تک <strong>#</strong> ایپ انسٹال ہوئی ہے} other {اب تک <strong>#</strong> ایپس انسٹال ہوئی ہیں}}",
       "installedApps": "انسٹال شدہ ایپس",
       "usesSlots": "{count, plural, one {آپ کے Appbox پر # App Slot استعمال کرتی ہے۔} other {آپ کے Appbox پر # App Slots استعمال کرتی ہے۔}}",
-      "showPassword": "پاس ورڈ دکھائیں",
       "thisPc": "یہ PC",
       "localDisk": "لوکل ڈسک (C:)",
       "tagDownloads": "ڈاؤن لوڈز",
@@ -2038,7 +2073,6 @@
       "closingTextUnmetered": "پلان منتخب کریں اور اپنی پہلی ایپ انسٹال کریں۔ ٹریفک لامحدود ہے، اور سرورز ہمارے ہیں۔"
     },
     "appPage": {
-      "breadcrumb": "بریڈ کرمب",
       "ratingTitle": "ریٹنگ {score}: موافق ووٹ منفی مخالف ووٹ",
       "alternativeTo": "<link>{name}</link> کا متبادل",
       "alternativeToMore": "<link>{name}</link> اور مزید {count} کا متبادل",
@@ -2060,7 +2094,6 @@
       "required": "درکار",
       "yes": "ہاں",
       "optional": "اختیاری",
-      "details": "تفصیلات",
       "versionsAvailable": "{count} دستیاب",
       "minimumMemory": "کم از کم میموری",
       "minimumCpus": "کم از کم CPUs",
@@ -2125,7 +2158,6 @@
       "allAppsHint": "{count, plural, one {کیٹلاگ کی ہر چیز، A سے Z تک۔ # ایپ۔} other {کیٹلاگ کی ہر چیز، A سے Z تک۔ # ایپس۔}}",
       "emptyTitle": "ان فلٹرز سے کوئی ایپ نہیں ملی",
       "emptyText": "کوئی اور تلاش آزمائیں، یا فلٹرز صاف کریں۔",
-      "clearFilters": "فلٹرز صاف کریں",
       "sortName": "A سے Z",
       "sortNewest": "تازہ ترین"
     },
@@ -2143,7 +2175,6 @@
       "search": "سروس کے نام سے تلاش کریں، مثلاً Dropbox",
       "platforms": "ہوسٹنگ پلیٹ فارمز",
       "found": "{count, plural, one {# موازنہ ملا} other {# موازنے ملے}}",
-      "clearFilters": "فلٹرز صاف کریں",
       "services": "سروسز اور ان کی متبادل ایپس",
       "servicesHint": "معروف سروسز اور ان کے بدلے Appbox پر انسٹال ہو سکنے والی ایپس۔",
       "hosting": "ایپس ہوسٹ کرنے کے دیگر طریقے",
@@ -2152,7 +2183,6 @@
       "emptyText": "کوئی اور تلاش آزمائیں، یا فلٹرز صاف کریں۔",
       "sortName": "A سے Z",
       "sortUpdated": "حال ہی میں اپ ڈیٹ شدہ",
-      "breadcrumb": "بریڈ کرمب",
       "optionsCompared": "{count, plural, one {# آپشن کا موازنہ} other {# آپشنز کا موازنہ}}",
       "countOnAppbox": "{count} Appbox پر",
       "lineup": "موازنہ کیے گئے آپشنز",
@@ -2178,12 +2208,10 @@
       "topic": "موضوع",
       "allTopics": "تمام موضوعات",
       "found": "{count, plural, one {# پوسٹ ملی} other {# پوسٹس ملیں}}",
-      "clearFilters": "فلٹرز صاف کریں",
       "loadMore": "مزید لوڈ کریں",
       "emptyTitle": "آپ کی تلاش سے کوئی پوسٹ نہیں ملی",
       "emptyText": "کوئی اور تلاش آزمائیں، یا فلٹرز صاف کریں۔",
       "readTime": "{minutes} منٹ کا مطالعہ",
-      "breadcrumb": "بریڈ کرمب",
       "topics": "موضوعات",
       "more": "بلاگ سے مزید",
       "allPosts": "تمام پوسٹس",
@@ -2198,7 +2226,6 @@
       "kudosFailed": "ابھی آپ کی داد محفوظ نہیں ہو سکی۔"
     },
     "docs": {
-      "breadcrumb": "بریڈ کرمب",
       "updated": "اپ ڈیٹ: {date}",
       "pager": "پچھلا اور اگلا صفحہ",
       "previous": "پچھلا",
@@ -2210,7 +2237,6 @@
       "found": "{count, plural, one {# صفحہ ملا} other {# صفحات ملے}}",
       "emptyTitle": "آپ کی تلاش سے کوئی صفحہ نہیں ملا",
       "emptyText": "دوسرے الفاظ آزمائیں، یا موضوعات دیکھیں۔",
-      "clearSearch": "تلاش صاف کریں",
       "tasks": "عام کام",
       "guides": "ایپ گائیڈز",
       "catalogue": "کیٹلاگ دیکھیں",
@@ -2252,7 +2278,6 @@
       "helpTitle": "کسی پالیسی کے بارے میں سوال ہے؟",
       "helpText": "Appbox ٹیم سے پوچھیں۔",
       "contact": "ہم سے رابطہ کریں",
-      "breadcrumb": "بریڈ کرمب",
       "updated": "آخری اپ ڈیٹ: {date}",
       "questionsContact": "سوالات ہیں؟ ہم سے رابطہ کریں"
     },
@@ -2278,19 +2303,16 @@
     },
     "appstore": {
       "searchPlaceholder": "ایپس تلاش کریں",
-      "clearSearch": "تلاش صاف کریں",
       "category": "زمرہ",
       "allCategories": "تمام زمرے",
       "appSlots": "App Slots",
       "anySize": "کوئی بھی تعداد",
       "slotCount": "{count, plural, one {# App Slot} other {# App Slots}}",
-      "sortBy": "ترتیب",
       "installedApps": "انسٹال شدہ ایپس",
       "found": "{count, plural, one {# ایپ ملی} other {# ایپس ملیں}}",
       "allApps": "تمام ایپس",
       "allAppsHint": "اسٹور کی ہر چیز، A سے Z تک۔ {count, plural, one {# ایپ} other {# ایپس}}۔",
       "emptyTitle": "ان فلٹرز سے کوئی ایپ نہیں ملی",
-      "clearFilters": "فلٹرز صاف کریں",
       "backToStoreFront": "اسٹور کے مرکزی صفحے پر واپس جائیں",
       "sortPopular": "سب سے مقبول",
       "sortUpdated": "حال ہی میں اپ ڈیٹ شدہ",
@@ -2323,7 +2345,6 @@
       "about": "تعارف",
       "noVersions": "کوئی ورژن دستیاب نہیں۔",
       "yourInstalls": "آپ کی انسٹالیشنز",
-      "details": "تفصیلات",
       "publisher": "ناشر",
       "updated": "اپ ڈیٹ کی تاریخ",
       "resources": "وسائل",
@@ -2332,7 +2353,6 @@
       "selectAll": "اس صفحے کی تمام انسٹالیشنز منتخب کریں",
       "select": "{name} منتخب کریں",
       "loadInstallsFailed": "اس ایپ کی آپ کی انسٹالیشنز لوڈ نہیں ہو سکیں۔",
-      "actions": "اقدامات",
       "screenshotAlt": "{name} کا اسکرین شاٹ",
       "screenshotPosition": "اسکرین شاٹ {index} از {total}",
       "screenshotOpen": "اسکرین شاٹ {index} از {total} پورے سائز میں دیکھیں",
@@ -2341,7 +2361,6 @@
       "viewFullSize": "پورے سائز میں دیکھیں",
       "previousScreenshot": "پچھلا اسکرین شاٹ",
       "nextScreenshot": "اگلا اسکرین شاٹ",
-      "close": "بند کریں",
       "unlimited": "لامحدود",
       "default": "ڈیفالٹ",
       "noDescription": "ابھی کوئی تفصیل نہیں۔",
@@ -2356,16 +2375,7 @@
       "download30Days": "ڈاؤن لوڈ، 30 دن",
       "apps": "ایپس",
       "appsOn": "{name} پر ایپس",
-      "status": {
-        "online": "آن لائن",
-        "offline": "آف لائن",
-        "restarting": "دوبارہ شروع ہو رہا ہے",
-        "installing": "انسٹال ہو رہا ہے",
-        "migrating": "منتقل ہو رہا ہے",
-        "throttled": "تھروٹل شدہ",
-        "lowQuota": "اسٹوریج کم ہے",
-        "suspended": "معطل"
-      },
+      "lowOnStorage": "اسٹوریج کم ہے",
       "filterTo": {
         "online": "صرف آن لائن Appbox دکھائیں",
         "offline": "صرف آف لائن Appbox دکھائیں",
@@ -2379,11 +2389,7 @@
       "add": "Appbox شامل کریں",
       "totals": "کل استعمال",
       "statusLabel": "صورتحال",
-      "allStatuses": "تمام صورتیں",
       "searchPlaceholder": "نام، سرور یا پلان سے تلاش کریں",
-      "clearSearch": "تلاش صاف کریں",
-      "sortBy": "ترتیب",
-      "customSort": "اپنی ترتیب",
       "sortName": "نام، A سے Z",
       "sortFullest": "سب سے زیادہ بھرے ہوئے پہلے",
       "sortBandwidth": "سب سے زیادہ بینڈوڈتھ",
@@ -2398,7 +2404,6 @@
       "emptyHint": "بلنگ پورٹل سے ایک آرڈر کریں تو وہ یہاں نظر آئے گا۔",
       "noMatchTitle": "ان فلٹرز سے کوئی Appbox نہیں ملا",
       "noMatchHint": "کوئی اور تلاش یا صورتحال آزمائیں۔",
-      "clearFilters": "فلٹرز صاف کریں",
       "upload": "اپ لوڈ",
       "download": "ڈاؤن لوڈ",
       "storageMeter": "{name}: اسٹوریج",
@@ -2411,7 +2416,6 @@
       "totalIo": "کل I/O",
       "userIo": "صارف I/O",
       "usage": "استعمال",
-      "details": "تفصیلات",
       "plan": "پلان",
       "address": "ایڈریس",
       "created": "تخلیق کی تاریخ",
@@ -2420,7 +2424,6 @@
       "view": "منظر",
       "loadingFiles": "فائلیں لوڈ ہو رہی ہیں",
       "loadFilesFailed": "ڈائریکٹری کا مواد لوڈ نہیں ہو سکا۔",
-      "actions": "اقدامات",
       "sortColumn": {
         "name": "نام کے لحاظ سے ترتیب دیں",
         "nameAscending": "نام کے لحاظ سے ترتیب دیں، اس وقت صعودی",
@@ -2465,9 +2468,6 @@
       "slots": "{count, plural, one {# App Slot} other {# App Slots}}",
       "searchPlaceholder": "نام، ڈومین یا Appbox سے تلاش کریں",
       "searchPlaceholderOneAppbox": "نام یا ڈومین سے تلاش کریں",
-      "clearSearch": "تلاش صاف کریں",
-      "allStatuses": "تمام صورتیں",
-      "customSort": "اپنی ترتیب",
       "sortPinnedFirst": "پن شدہ پہلے",
       "sortNameAsc": "نام، A سے Z",
       "sortNewest": "تازہ ترین انسٹال شدہ",
@@ -2489,11 +2489,9 @@
       "browse": "ایپ اسٹور دیکھیں",
       "noMatchTitle": "ان فلٹرز سے کوئی ایپ نہیں ملی",
       "noMatchHint": "کوئی اور تلاش، صورتحال یا Appbox آزمائیں۔",
-      "clearFilters": "فلٹرز صاف کریں",
       "loadFailed": "آپ کی انسٹال شدہ ایپس لوڈ نہیں ہو سکیں۔",
       "openApp": "ایپ کھولیں",
       "onAppbox": "<appbox>{name}</appbox> پر",
-      "details": "تفصیلات",
       "upgradePlan": "پلان اپ گریڈ کریں",
       "run": "چلائیں",
       "updateQuestion": "کیا {name} کو ورژن {from} سے {to} پر اپ ڈیٹ کریں؟",
@@ -2505,8 +2503,6 @@
       "unfreezeFailed": "بحال نہیں ہو سکی۔",
       "runQuestion": "کیا آپ واقعی {label} چلانا چاہتے ہیں؟",
       "popupsBlocked": "Appbox کے لیے پاپ اپس کی اجازت دیں۔",
-      "showPassword": "پاس ورڈ دکھائیں",
-      "hidePassword": "پاس ورڈ چھپائیں",
       "generatePassword": "پاس ورڈ بنائیں",
       "columns": "کالمز",
       "hideSecret": "{title} چھپائیں",
@@ -2526,11 +2522,7 @@
       "allTypes": "تمام اقسام",
       "usedBy": "استعمال کنندہ",
       "serverIp": "سرور IP",
-      "actions": "اقدامات",
       "searchPlaceholder": "ڈومین، ایپ یا Appbox سے تلاش کریں",
-      "clearSearch": "تلاش صاف کریں",
-      "sortBy": "ترتیب",
-      "customSort": "اپنی ترتیب",
       "sortDomain": "ڈومین، A سے Z",
       "sortNewest": "تازہ ترین پہلے",
       "subdomains": "{count, plural, one {# سب ڈومین} other {# سب ڈومینز}}",
@@ -2549,7 +2541,6 @@
       "dismiss": "بند کریں",
       "noMatchTitle": "ان فلٹرز سے کوئی ڈومین نہیں ملا",
       "noMatchHint": "کوئی اور تلاش یا قسم آزمائیں۔",
-      "clearFilters": "فلٹرز صاف کریں",
       "addTitle": "ڈومین شامل کرنا",
       "addBody": "ڈومینز کسی ایپ سے شامل کیے جاتے ہیں: انسٹال کرتے وقت کسٹم ڈومین منتخب کریں، یا بعد میں ایپ کے اپنے صفحے سے شامل کریں۔",
       "addAction": "انسٹال شدہ ایپس"
@@ -2573,7 +2564,6 @@
       "usedBy": "استعمال کنندہ",
       "traffic": "ٹریفک",
       "status": "صورتحال",
-      "actions": "اقدامات",
       "allApps": "تمام ایپس",
       "oneAppOn": "{appbox} پر ایک ایپ",
       "unknownApp": "ایپ {id}",
@@ -2593,7 +2583,6 @@
       "assign": "تفویض کریں",
       "assignHere": "یہاں تفویض کریں",
       "assignAddress": "ایڈریس تفویض کریں",
-      "cancel": "منسوخ کریں",
       "primaryLocked": "پہلے اس کا کوئی اور ایڈریس بنیادی بنائیں۔",
       "kind": {
         "docker": "Docker ایپ",
@@ -2658,7 +2647,6 @@
       "lastPortHint": "صرف رینج کے لیے۔ رینج کے پورٹ نمبر ایپ پر وہی رہتے ہیں۔",
       "appPortHint": "وہی پورٹ استعمال کرنے کے لیے خالی چھوڑ دیں۔",
       "addPort": "پورٹ شامل کریں",
-      "close": "بند کریں",
       "portAdded": "{ports} اب {app} کو جاتا ہے۔",
       "portRemoved": "{ports} اب فارورڈ نہیں ہو رہا۔",
       "trafficTitle": "وقت کے ساتھ ٹریفک",
@@ -2675,7 +2663,6 @@
       "howPrice": "فی ایڈریس €5 ماہانہ، جو بلنگ میں آپ کے Appbox کی سروس میں شامل ہوتا ہے۔ فی الحال صرف ایمسٹرڈیم کے Appbox مخصوص IPv4 استعمال کر سکتے ہیں۔"
     },
     "account": {
-      "loading": "لوڈ ہو رہا ہے",
       "copyToClipboard": "کلپ بورڈ پر کاپی کریں",
       "setUp": "سیٹ اپ کریں",
       "editName": "{name} میں ترمیم کریں",
@@ -2687,17 +2674,12 @@
         "noTimeline": "ٹائم لائن میں ابھی کوئی اندراج نہیں۔",
         "unknownStatus": "صورتحال {code}",
         "reportDetails": "رپورٹ کی تفصیلات",
-        "details": "تفصیلات",
         "adminResponse": "ایڈمن کا جواب",
         "noDescription": "کوئی تفصیل نہیں دی گئی۔",
         "reportLoadFailedTitle": "یہ رپورٹ لوڈ نہیں ہو سکی",
         "reportLoadFailedHint": "شاید یہ موجود نہیں، یا کسی اور اکاؤنٹ کی ہے۔",
         "backToList": "غلط استعمال کی رپورٹس پر واپس جائیں",
-        "allStatuses": "تمام صورتیں",
         "searchPlaceholder": "موضوع، ID، Appbox یا شکایت کنندہ سے تلاش کریں",
-        "clearSearch": "تلاش صاف کریں",
-        "sortBy": "ترتیب",
-        "customSort": "اپنی ترتیب",
         "newestFirst": "تازہ ترین پہلے",
         "oldestFirst": "پرانی پہلے",
         "sortStatus": "صورتحال",
@@ -2705,8 +2687,7 @@
         "emptyTitle": "غلط استعمال کی کوئی رپورٹ نہیں",
         "emptyHint": "آپ کے اکاؤنٹ کے خلاف کچھ رپورٹ نہیں ہوا۔",
         "noMatchTitle": "ان فلٹرز سے کوئی رپورٹ نہیں ملی",
-        "noMatchHint": "کوئی اور تلاش یا صورتحال آزمائیں۔",
-        "clearFilters": "فلٹرز صاف کریں"
+        "noMatchHint": "کوئی اور تلاش یا صورتحال آزمائیں۔"
       },
       "abuseGroup": {
         "waiting": "آپ کے جواب کی منتظر",
@@ -2722,21 +2703,6 @@
       },
       "abuseStatus": {
         "codeNew": "نئی",
-        "code0": "صارف نے بند کی (فائلیں حذف ہو گئیں)",
-        "code1": "صارف کے جواب کا انتظار (فائلیں قرنطینہ میں)",
-        "code2": "خودکار طور پر بند (فائلیں حذف ہو گئیں)",
-        "code3": "خودکار طور پر بند (فائلیں نہیں ملیں)",
-        "code4": "خودکار طور پر بند (Appbox اب موجود نہیں)",
-        "code5": "خودکار طور پر حل ممکن نہیں (ای میل میں XML نہیں، دستی تحقیق)",
-        "code6": "خودکار طور پر حل ممکن نہیں (XML ملا مگر پارس نہ ہو سکا، دستی تحقیق)",
-        "code7": "ڈیٹا تلاش کیا جا رہا ہے",
-        "code8": "ٹیم ممبر نے بند کی (دستی تحقیق کے بعد)",
-        "code9": "خودکار طور پر حل ممکن نہیں (XML میں IP، پورٹ یا فائل کا نام نہیں ملا، دستی تحقیق)",
-        "code10": "خودکار طور پر حل ممکن نہیں (رپورٹ میں درج IP ہمارا نہیں، دستی تحقیق)",
-        "code11": "خودکار طور پر حل ممکن نہیں (رپورٹ کا ٹائم اسٹیمپ غلط ہے، دستی تحقیق)",
-        "code12": "شکایت کنندہ نے بند کی"
-      },
-      "abuseStatusShort": {
         "code0": "صارف نے بند کی",
         "code1": "صارف کے جواب کا انتظار",
         "code2": "خودکار طور پر بند",
@@ -2744,11 +2710,14 @@
         "code4": "خودکار طور پر بند",
         "code5": "خودکار طور پر حل ممکن نہیں",
         "code6": "خودکار طور پر حل ممکن نہیں",
+        "code7": "ڈیٹا تلاش کیا جا رہا ہے",
         "code8": "ٹیم ممبر نے بند کی",
         "code9": "خودکار طور پر حل ممکن نہیں",
         "code10": "خودکار طور پر حل ممکن نہیں",
-        "code11": "خودکار طور پر حل ممکن نہیں"
+        "code11": "خودکار طور پر حل ممکن نہیں",
+        "code12": "شکایت کنندہ نے بند کی"
       },
+      "abuseStatusFull": "{label} ({detail})",
       "abuseStatusDetail": {
         "code0": "فائلیں حذف ہو گئیں",
         "code1": "فائلیں قرنطینہ میں",
@@ -2865,8 +2834,7 @@
         "turnedOn": "دو مرحلوں والی توثیق آن ہے",
         "signedOut": "آپ سائن آؤٹ ہو گئے ہیں۔ جاری رکھنے کے لیے اپنی ایپ کے کوڈ سے دوبارہ سائن اِن کریں۔",
         "newCodes": "نئے ریکوری کوڈز",
-        "copyAll": "سب کاپی کریں",
-        "copied": "کاپی ہو گیا"
+        "copyAll": "سب کاپی کریں"
       }
     },
     "comments": {
@@ -2881,7 +2849,6 @@
       "replyPlaceholder": "{name} کو جواب دیں...",
       "postReply": "جواب پوسٹ کریں",
       "charactersRemaining": "{count, plural, one {# حرف باقی} other {# حروف باقی}}",
-      "cancel": "منسوخ کریں",
       "save": "محفوظ کریں",
       "reply": "جواب دیں",
       "edit": "ترمیم کریں",
@@ -2900,8 +2867,7 @@
       "editLabel": "تبصرے میں ترمیم کریں",
       "deleteTitle": "تبصرہ حذف کریں؟",
       "loadFailed": "تبصرے لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔",
-      "empty": "ابھی کوئی تبصرہ نہیں۔",
-      "loading": "لوڈ ہو رہا ہے"
+      "empty": "ابھی کوئی تبصرہ نہیں۔"
     }
   }
 }

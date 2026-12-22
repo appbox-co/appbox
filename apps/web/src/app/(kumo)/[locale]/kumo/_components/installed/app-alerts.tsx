@@ -107,10 +107,11 @@ function ProgressBanner({
   label: string
   description: string
 }) {
+  const tCommon = useTranslations("kumo.common")
   return (
     <div role="status">
       <Banner
-        icon={<Loader size="sm" />}
+        icon={<Loader size="sm" aria-label={tCommon("loading")} />}
         title={label}
         description={description}
       />
@@ -150,6 +151,7 @@ export function MigrationNotice({
   offlineMessage,
   fallbackMessage
 }: MigrationNoticeProps) {
+  const tCommon = useTranslations("kumo.common")
   const tk = useTranslations("kumo.installed")
   const relativeTime = useRelativeTime()
   const hasProgress =
@@ -198,7 +200,7 @@ export function MigrationNotice({
 
             {!phaseIsDuplicateDescription && (
               <div className="flex items-center gap-2 text-kumo-subtle">
-                <Loader size="sm" />
+                <Loader size="sm" aria-label={tCommon("loading")} />
                 {phase}
               </div>
             )}
@@ -242,7 +244,7 @@ export function MigrationNotice({
           </div>
         ) : (
           <div className="flex items-center gap-2 text-kumo-subtle">
-            <Loader size="sm" />
+            <Loader size="sm" aria-label={tCommon("loading")} />
             {fallbackMessage}
           </div>
         )}

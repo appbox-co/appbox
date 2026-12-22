@@ -54,6 +54,7 @@ export function CustomDomains({
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   const { cylos } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
@@ -419,7 +420,7 @@ export function CustomDomains({
                 onClick={() => setAddOpen(false)}
                 disabled={addMutation.isPending}
               >
-                {t("customDomainsCancel")}
+                {tCommon("cancel")}
               </Button>
               <Button
                 variant="primary"
@@ -438,7 +439,7 @@ export function CustomDomains({
                 <Button
                   variant="ghost"
                   shape="square"
-                  aria-label={t("customDomainsClose")}
+                  aria-label={tCommon("close")}
                   icon={XIcon}
                   className="absolute end-4 top-4"
                 />
@@ -483,7 +484,7 @@ export function CustomDomains({
               onClick={() => setDeleteOpen(false)}
               disabled={deleteMutation.isPending}
             >
-              {t("customDomainsCancel")}
+              {tCommon("cancel")}
             </Button>
             <Button
               variant="destructive"

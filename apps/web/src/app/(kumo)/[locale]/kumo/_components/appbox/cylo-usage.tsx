@@ -49,6 +49,7 @@ export function CyloUsageStrip({ cylo, userId }: CyloUsageProps) {
 /** The same figures, and the Appbox's details, for the shell's right-hand column. */
 export function CyloUsageRail({ cylo, userId }: CyloUsageProps) {
   const t = useTranslations("kumo.appbox")
+  const tCommon = useTranslations("kumo.common")
   const locale = useLocale()
   const figures = useCyloUsage(cylo, userId)
   const created = cylo.created_at ? new Date(cylo.created_at) : null
@@ -59,7 +60,7 @@ export function CyloUsageRail({ cylo, userId }: CyloUsageProps) {
 
       <div className="p-4">
         <section className="rounded-lg bg-kumo-base px-4 pt-3.5 pb-2 shadow-xs ring ring-kumo-line">
-          <h2 className="font-medium">{t("details")}</h2>
+          <h2 className="font-medium">{tCommon("details")}</h2>
           <dl className="mt-1.5 grid grid-cols-1 divide-y divide-kumo-hairline">
             {(
               [

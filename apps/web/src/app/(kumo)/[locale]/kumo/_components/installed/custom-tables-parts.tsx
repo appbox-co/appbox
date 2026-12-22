@@ -132,6 +132,7 @@ export function MutationNotices({
   onRetry: (mutationId: number) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
 
   return (
     <div className="grid grid-cols-1 gap-2" aria-live="polite">
@@ -145,7 +146,7 @@ export function MutationNotices({
               needsAttention ? (
                 <WarningIcon weight="fill" />
               ) : (
-                <Loader size="sm" />
+                <Loader size="sm" aria-label={tCommon("loading")} />
               )
             }
             title={rowLabel(mutation.rowId)}
@@ -313,7 +314,7 @@ export function FormDialog({
   children,
   footer
 }: TableDialogProps) {
-  const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog size="lg">
@@ -349,7 +350,7 @@ export function FormDialog({
               <Button
                 variant="ghost"
                 shape="square"
-                aria-label={t("customDomainsClose")}
+                aria-label={tCommon("close")}
                 icon={XIcon}
                 className="absolute end-4 top-4"
               />

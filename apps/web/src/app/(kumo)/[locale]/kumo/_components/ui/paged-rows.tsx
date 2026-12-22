@@ -134,13 +134,15 @@ export function PageControls({
       }}
     >
       <Pagination.Info className="whitespace-nowrap">
-        {({ pageShowingRange }) =>
-          t.rich("pagination.showing", {
-            range: pageShowingRange,
-            total,
-            num: (chunks) => <span className="tabular-nums">{chunks}</span>
-          })
-        }
+        {({ pageShowingRange }) => (
+          <span aria-live="polite">
+            {t.rich("pagination.showing", {
+              range: pageShowingRange,
+              total,
+              num: (chunks) => <span className="tabular-nums">{chunks}</span>
+            })}
+          </span>
+        )}
       </Pagination.Info>
       {children}
       <Pagination.Controls controls={controls} />

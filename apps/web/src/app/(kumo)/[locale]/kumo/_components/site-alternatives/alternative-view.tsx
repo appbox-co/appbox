@@ -224,6 +224,7 @@ export function SiteAlternativeView({
   icons
 }: SiteAlternativeViewProps) {
   const t = useTranslations("kumo.alternatives")
+  const tCommon = useTranslations("kumo.common")
   const tNav = useTranslations("site.navigation")
   const router = useRouter()
   const formatDay = useDayFormat()
@@ -233,7 +234,7 @@ export function SiteAlternativeView({
     <>
       <section className="ks-cell ks-app-top">
         <div className="grid grid-cols-1 gap-6">
-          <nav aria-label={t("breadcrumb")} className="ks-crumbs">
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
             <Link href={kumoRoutes.alternatives}>{tNav("alternatives")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span aria-current="page" className="text-kumo-default">

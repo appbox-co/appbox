@@ -3,8 +3,8 @@ import { notFound } from "next/navigation"
 import { getApps } from "@/api/appbox/apps"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../../_components/kumo-routes"
-import { getDoc } from "../../../_components/site-docs/docs-data"
 import { SiteDocView } from "../../../_components/site-docs/doc-view"
+import { getDoc } from "../../../_components/site-docs/docs-data"
 
 interface KumoDocPageProps {
   params: Promise<{ locale: string; slug: string[] }>

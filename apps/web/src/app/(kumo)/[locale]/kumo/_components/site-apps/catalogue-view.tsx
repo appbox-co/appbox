@@ -72,6 +72,7 @@ function AppGrid({ apps }: { apps: ListedApp[] }) {
  */
 export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
   const t = useTranslations("kumo.appPage")
+  const tCommon = useTranslations("kumo.common")
   const locale = useLocale()
   const formatDay = useDayFormat()
   const { filters, setFilters, resetFilters } = useAppStoreFilters()
@@ -182,7 +183,7 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
                 description={t("emptyText")}
                 contents={
                   <Button variant="secondary" onClick={reset}>
-                    {t("clearFilters")}
+                    {tCommon("clearFilters")}
                   </Button>
                 }
               />

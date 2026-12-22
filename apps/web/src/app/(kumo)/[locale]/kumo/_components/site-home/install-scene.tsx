@@ -58,6 +58,7 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
   const t = useTranslations("appstore")
   const tDetail = useTranslations("appboxmanager.appDetail")
   const tHome = useTranslations("kumo.home")
+  const tCommon = useTranslations("kumo.common")
   const sceneRef = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<"store" | "app">("store")
   const [dialog, setDialog] = useState(false)
@@ -247,7 +248,7 @@ export function InstallScene({ icons }: { icons: AppIcons }) {
                 <InputGroup.Button
                   shape="square"
                   icon={EyeIcon}
-                  aria-label={tHome("showPassword")}
+                  aria-label={tCommon("showPassword")}
                 />
               </InputGroup.Addon>
             </InputGroup>

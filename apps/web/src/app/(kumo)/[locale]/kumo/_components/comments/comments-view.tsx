@@ -272,6 +272,7 @@ function DraftField({
   onCancel?: () => void
 }) {
   const t = useTranslations("kumo.comments")
+  const tCommon = useTranslations("kumo.common")
   const { maxLength } = useThread()
   const counterId = useId()
   const remaining = maxLength - value.length
@@ -310,7 +311,7 @@ function DraftField({
           {t("charactersRemaining", { count: remaining })}
         </p>
         <div className="flex items-center gap-2">
-          {onCancel && <Button onClick={onCancel}>{t("cancel")}</Button>}
+          {onCancel && <Button onClick={onCancel}>{tCommon("cancel")}</Button>}
           <Button
             variant="primary"
             icon={submitIcon}
@@ -783,6 +784,7 @@ export function CommentsView({
   maxLength = DEFAULT_COMMENT_MAX_LENGTH
 }: CommentsViewProps) {
   const t = useTranslations("kumo.comments")
+  const tCommon = useTranslations("kumo.common")
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   const data = comments.status === "ready" ? comments.data : undefined
@@ -904,7 +906,7 @@ export function CommentsView({
 
           {loadingMore && (
             <div className="flex justify-center py-4">
-              <Loader size="sm" aria-label={t("loading")} />
+              <Loader size="sm" aria-label={tCommon("loading")} />
             </div>
           )}
         </LayerCard.Primary>
@@ -934,7 +936,7 @@ export function CommentsView({
               disabled={deletion.pending}
               onClick={() => setDeleteOpen(false)}
             >
-              {t("cancel")}
+              {tCommon("cancel")}
             </Button>
             <Button
               variant="destructive"

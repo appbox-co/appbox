@@ -574,6 +574,7 @@
       "pricing": "الأسعار",
       "features": "الميزات",
       "apps": "التطبيقات",
+      "alternatives": "البدائل",
       "documentation": "الوثائق",
       "blog": "المدونة",
       "faq": "الأسئلة الشائعة",
@@ -772,7 +773,9 @@
       "2fa_code_error": "يجب أن يتكون الرمز من 6 أرقام",
       "2fa_submit": "تحقق",
       "2fa_back": "العودة إلى تسجيل الدخول",
-      "error_2fa_invalid": "رمز التحقق غير صالح"
+      "error_2fa_invalid": "رمز التحقق غير صالح",
+      "app_wall_title": "{count, plural, zero {# تطبيق يُثبَّت بنقرة واحدة.} one {تطبيق واحد يُثبَّت بنقرة واحدة.} two {تطبيقان يُثبَّتان بنقرة واحدة.} few {# تطبيقات تُثبَّت بنقرة واحدة.} many {# تطبيقًا تُثبَّت بنقرة واحدة.} other {# تطبيق تُثبَّت بنقرة واحدة.}}",
+      "app_wall_title_no_count": "تطبيقات تُثبَّت بنقرة واحدة."
     },
     "branding": {
       "tagline": "سحابتك، قواعدك",
@@ -1048,7 +1051,8 @@
         "rootDomainInUse": "النطاق {domain} مستخدم بالفعل من قِبل تطبيق آخر.",
         "domainIpMismatch": "عنوان IP الخاص بالنطاق لا يطابق الخادم.",
         "selectDomain": "يرجى اختيار نطاق",
-        "validating": "جارٍ التحقق..."
+        "validating": "جارٍ التحقق...",
+        "fieldError": "{field}: {message}"
       },
       "searchField": {
         "selectAppboxFirst": "اختر Appbox أولاً",
@@ -1480,6 +1484,10 @@
       "customTablesAddFailed": "تعذرت إضافة الصف.",
       "customTablesEditFailed": "تعذر تحديث الصف.",
       "customTablesDeleteFailed": "تعذر حذف الصف.",
+      "customTablesActionSuccess": "تم تنفيذ الإجراء بنجاح.",
+      "customTablesActionFailed": "تعذر تنفيذ الإجراء على الصف.",
+      "customTablesActionDescription": "هل أنت متأكد من تنفيذ هذا الإجراء؟",
+      "customTablesConfirmationLabel": "اكتب {value} للتأكيد.",
       "actionsUnavailable": "لا تتوفر الإجراءات أثناء كون هذا التطبيق غير نشط أو غير متصل أو في حالة انتقالية.",
       "installing": "جارٍ التثبيت",
       "updating": "جارٍ التحديث",
@@ -1495,7 +1503,18 @@
       "show": "إظهار",
       "hide": "إخفاء",
       "copy": "نسخ",
-      "customTablesRevealFailed": "Failed to reveal value."
+      "customTablesRevealFailed": "تعذر إظهار القيمة.",
+      "vmControlPending": "لا يزال هناك طلب تشغيل أو إيقاف للـ VM قيد الانتظار. انتظر حتى يكتمل قبل تغيير حالة التشغيل أو الموارد.",
+      "customTablesMutationRowFallback": "الصف رقم {id}",
+      "customTablesFailedHistory": "التغييرات السابقة التي فشلت ({count})",
+      "customTablesFailedHistoryDescription": "هذه محاولات سابقة، وليست الحالة الحالية للصفوف.",
+      "customTablesPastMutationFailed": "{action, select, create {تعذرت إضافة هذا الصف.} update {تعذر تحديث هذا الصف.} other {تعذر حفظ هذا التغيير.}} المحاولة رقم {id}.",
+      "customTablesAdmissionPending": "تعذر علينا التأكد من إضافة هذا التغيير إلى قائمة الانتظار. استخدم «إعادة المحاولة» لمتابعة التغيير المحفوظ.",
+      "customTablesRetry": "إعادة المحاولة",
+      "customTablesRetryFailed": "تعذرت إعادة محاولة هذا التغيير. يرجى المحاولة مرة أخرى أو التواصل مع الدعم.",
+      "customTablesMutationPending": "{action, select, create {جارٍ إنشاء هذا الصف. سيظهر عند اكتمال المهمة.} update {جارٍ تحديث هذا الصف. ستظهر الإعدادات الجديدة عند اكتمال المهمة.} other {جارٍ حفظ هذا التغيير.}}",
+      "customTablesMutationFailed": "{action, select, create {تعذرت إضافة هذا الصف.} update {تعذر تحديث هذا الصف.} other {تعذر حفظ هذا التغيير.}} تحقق من تفاصيل المهمة وحاول مرة أخرى.",
+      "customTablesMutationUnknown": "{action, select, create {نتيجة إنشاء هذا الصف غير معروفة.} update {نتيجة تحديث هذا الصف غير معروفة.} other {نتيجة حفظ هذا التغيير غير معروفة.}} تواصل مع الدعم قبل المحاولة مرة أخرى."
     },
     "domains": {
       "title": "النطاقات المخصصة",
@@ -1862,6 +1881,26 @@
     }
   },
   "kumo": {
+    "common": {
+      "cancel": "إلغاء",
+      "confirm": "تأكيد",
+      "close": "إغلاق",
+      "save": "حفظ",
+      "edit": "تعديل",
+      "rename": "إعادة تسمية",
+      "clearFilters": "مسح عوامل التصفية",
+      "clearSearch": "مسح البحث",
+      "sortBy": "الترتيب حسب",
+      "customOrder": "ترتيب مخصص",
+      "breadcrumb": "مسار التنقل",
+      "details": "التفاصيل",
+      "actions": "الإجراءات",
+      "allStatuses": "كل الحالات",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "copied": "تم النسخ",
+      "loading": "جارٍ التحميل"
+    },
     "shell": {
       "quickSearch": "بحث سريع",
       "goTo": "الانتقال إلى",
@@ -1884,7 +1923,6 @@
       "overview": "نظرة عامة",
       "copyLink": "نسخ الرابط",
       "copyMarkdown": "نسخ بصيغة Markdown",
-      "copied": "تم النسخ",
       "sortBy": "الترتيب حسب {column}",
       "peak": "الذروة",
       "average": "المتوسط",
@@ -1903,8 +1941,6 @@
       }
     },
     "auth": {
-      "showPassword": "إظهار كلمة المرور",
-      "hidePassword": "إخفاء كلمة المرور",
       "passkeyRefused": "لم يُقبل مفتاح المرور هذا.",
       "enterRecoveryCode": "أدخل أحد رموز الاسترداد",
       "passwordResetPasskeys": "تمت إعادة تعيين كلمة المرور بنجاح! أُزيلت كل مفاتيح المرور من حسابك؛ أضفها من جديد من صفحة المصادقة الثنائية بعد تسجيل الدخول.",
@@ -1956,7 +1992,6 @@
       "installedSoFar": "{count, plural, zero {لم يُثبَّت أي تطبيق حتى الآن} one {ثُبِّت <strong>تطبيق واحد</strong> حتى الآن} two {ثُبِّت <strong>تطبيقان</strong> حتى الآن} few {ثُبِّتت <strong>#</strong> تطبيقات حتى الآن} many {ثُبِّت <strong>#</strong> تطبيقًا حتى الآن} other {ثُبِّت <strong>#</strong> تطبيق حتى الآن}}",
       "installedApps": "التطبيقات المثبتة",
       "usesSlots": "{count, plural, zero {لا يشغل أي App Slot على Appbox الخاص بك.} one {يشغل App Slot واحدًا على Appbox الخاص بك.} two {يشغل اثنين من App Slots على Appbox الخاص بك.} few {يشغل # App Slots على Appbox الخاص بك.} many {يشغل # App Slot على Appbox الخاص بك.} other {يشغل # App Slot على Appbox الخاص بك.}}",
-      "showPassword": "إظهار كلمة المرور",
       "thisPc": "هذا الكمبيوتر",
       "localDisk": "قرص محلي (C:)",
       "tagDownloads": "التنزيلات",
@@ -2038,7 +2073,6 @@
       "closingTextUnmetered": "اختر خطة وثبّت تطبيقك الأول. حركة البيانات غير محدودة، والخوادم علينا."
     },
     "appPage": {
-      "breadcrumb": "مسار التنقل",
       "ratingTitle": "التقييم {score}: التصويتات المؤيدة ناقص المعارضة",
       "alternativeTo": "بديل لـ <link>{name}</link>",
       "alternativeToMore": "بديل لـ <link>{name}</link> و{count} غيره",
@@ -2060,7 +2094,6 @@
       "required": "مطلوب",
       "yes": "نعم",
       "optional": "اختياري",
-      "details": "التفاصيل",
       "versionsAvailable": "الإصدارات المتاحة: {count}",
       "minimumMemory": "الحد الأدنى للذاكرة",
       "minimumCpus": "الحد الأدنى للمعالجات",
@@ -2125,7 +2158,6 @@
       "allAppsHint": "{count, plural, zero {كل ما في الدليل من أ إلى ي. # تطبيق.} one {كل ما في الدليل من أ إلى ي. تطبيق واحد.} two {كل ما في الدليل من أ إلى ي. تطبيقان.} few {كل ما في الدليل من أ إلى ي. # تطبيقات.} many {كل ما في الدليل من أ إلى ي. # تطبيقًا.} other {كل ما في الدليل من أ إلى ي. # تطبيق.}}",
       "emptyTitle": "لا توجد تطبيقات تطابق عوامل التصفية هذه",
       "emptyText": "جرّب بحثًا آخر، أو امسح عوامل التصفية.",
-      "clearFilters": "مسح عوامل التصفية",
       "sortName": "من أ إلى ي",
       "sortNewest": "الأحدث"
     },
@@ -2143,7 +2175,6 @@
       "search": "ابحث باسم الخدمة، مثل Dropbox",
       "platforms": "منصات الاستضافة",
       "found": "{count, plural, zero {لم نعثر على أي مقارنة} one {عثرنا على مقارنة واحدة} two {عثرنا على مقارنتين} few {عثرنا على # مقارنات} many {عثرنا على # مقارنة} other {عثرنا على # مقارنة}}",
-      "clearFilters": "مسح عوامل التصفية",
       "services": "الخدمات والتطبيقات التي تحل محلها",
       "servicesHint": "خدمات معروفة إلى جانب التطبيقات التي يمكنك تثبيتها على Appbox بدلًا منها.",
       "hosting": "طرق أخرى لاستضافة التطبيقات",
@@ -2152,7 +2183,6 @@
       "emptyText": "جرّب بحثًا آخر، أو امسح عوامل التصفية.",
       "sortName": "من أ إلى ي",
       "sortUpdated": "المحدَّثة مؤخرًا",
-      "breadcrumb": "مسار التنقل",
       "optionsCompared": "{count, plural, zero {# خيار في المقارنة} one {خيار واحد في المقارنة} two {خياران في المقارنة} few {# خيارات في المقارنة} many {# خيارًا في المقارنة} other {# خيار في المقارنة}}",
       "countOnAppbox": "{count} على Appbox",
       "lineup": "الخيارات المقارَنة",
@@ -2178,12 +2208,10 @@
       "topic": "الموضوع",
       "allTopics": "كل المواضيع",
       "found": "{count, plural, zero {لم نعثر على أي مقال} one {عثرنا على مقال واحد} two {عثرنا على مقالين} few {عثرنا على # مقالات} many {عثرنا على # مقالًا} other {عثرنا على # مقال}}",
-      "clearFilters": "مسح عوامل التصفية",
       "loadMore": "تحميل المزيد",
       "emptyTitle": "لا توجد مقالات تطابق بحثك",
       "emptyText": "جرّب بحثًا آخر، أو امسح عوامل التصفية.",
       "readTime": "قراءة {minutes} د",
-      "breadcrumb": "مسار التنقل",
       "topics": "المواضيع",
       "more": "المزيد من المدونة",
       "allPosts": "كل المقالات",
@@ -2198,7 +2226,6 @@
       "kudosFailed": "تعذر حفظ إعجابك الآن."
     },
     "docs": {
-      "breadcrumb": "مسار التنقل",
       "updated": "آخر تحديث {date}",
       "pager": "الصفحة السابقة والتالية",
       "previous": "السابق",
@@ -2210,7 +2237,6 @@
       "found": "{count, plural, zero {لم نعثر على أي صفحة} one {عثرنا على صفحة واحدة} two {عثرنا على صفحتين} few {عثرنا على # صفحات} many {عثرنا على # صفحة} other {عثرنا على # صفحة}}",
       "emptyTitle": "لا توجد صفحات تطابق بحثك",
       "emptyText": "جرّب كلمات أخرى، أو تصفح المواضيع.",
-      "clearSearch": "مسح البحث",
       "tasks": "مهام شائعة",
       "guides": "أدلة التطبيقات",
       "catalogue": "تصفح دليل التطبيقات",
@@ -2252,7 +2278,6 @@
       "helpTitle": "لديك أسئلة حول إحدى السياسات؟",
       "helpText": "اسأل فريق Appbox.",
       "contact": "اتصل بنا",
-      "breadcrumb": "مسار التنقل",
       "updated": "آخر تحديث {date}",
       "questionsContact": "لديك أسئلة؟ اتصل بنا"
     },
@@ -2278,19 +2303,16 @@
     },
     "appstore": {
       "searchPlaceholder": "ابحث في التطبيقات",
-      "clearSearch": "مسح البحث",
       "category": "الفئة",
       "allCategories": "كل الفئات",
       "appSlots": "App Slots",
       "anySize": "أي عدد",
       "slotCount": "{count, plural, zero {0 App Slots} one {App Slot واحد} two {اثنان من App Slots} few {# App Slots} many {# App Slot} other {# App Slot}}",
-      "sortBy": "الترتيب حسب",
       "installedApps": "التطبيقات المثبتة",
       "found": "{count, plural, zero {لم نعثر على أي تطبيق} one {عثرنا على تطبيق واحد} two {عثرنا على تطبيقين} few {عثرنا على # تطبيقات} many {عثرنا على # تطبيقًا} other {عثرنا على # تطبيق}}",
       "allApps": "كل التطبيقات",
       "allAppsHint": "كل ما في المتجر من أ إلى ي. {count, plural, zero {# تطبيق} one {تطبيق واحد} two {تطبيقان} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}.",
       "emptyTitle": "لا توجد تطبيقات تطابق عوامل التصفية هذه",
-      "clearFilters": "مسح عوامل التصفية",
       "backToStoreFront": "العودة إلى واجهة المتجر",
       "sortPopular": "الأكثر رواجًا",
       "sortUpdated": "المحدَّثة مؤخرًا",
@@ -2323,7 +2345,6 @@
       "about": "نبذة",
       "noVersions": "لا توجد إصدارات متاحة.",
       "yourInstalls": "تثبيتاتك",
-      "details": "التفاصيل",
       "publisher": "الناشر",
       "updated": "آخر تحديث",
       "resources": "الموارد",
@@ -2332,7 +2353,6 @@
       "selectAll": "تحديد كل التثبيتات في هذه الصفحة",
       "select": "تحديد {name}",
       "loadInstallsFailed": "تعذر تحميل تثبيتاتك لهذا التطبيق.",
-      "actions": "الإجراءات",
       "screenshotAlt": "لقطة شاشة {name}",
       "screenshotPosition": "لقطة الشاشة {index} من {total}",
       "screenshotOpen": "عرض لقطة الشاشة {index} من {total} بالحجم الكامل",
@@ -2341,7 +2361,6 @@
       "viewFullSize": "عرض بالحجم الكامل",
       "previousScreenshot": "لقطة الشاشة السابقة",
       "nextScreenshot": "لقطة الشاشة التالية",
-      "close": "إغلاق",
       "unlimited": "غير محدود",
       "default": "افتراضي",
       "noDescription": "لا يوجد وصف بعد.",
@@ -2356,16 +2375,7 @@
       "download30Days": "التنزيل، 30 يومًا",
       "apps": "التطبيقات",
       "appsOn": "التطبيقات على {name}",
-      "status": {
-        "online": "متصل",
-        "offline": "غير متصل",
-        "restarting": "تتم إعادة التشغيل",
-        "installing": "يتم التثبيت",
-        "migrating": "يتم النقل",
-        "throttled": "مقيّد الأداء",
-        "lowQuota": "التخزين على وشك النفاد",
-        "suspended": "معلّق"
-      },
+      "lowOnStorage": "التخزين على وشك النفاد",
       "filterTo": {
         "online": "عرض أجهزة Appbox المتصلة فقط",
         "offline": "عرض أجهزة Appbox غير المتصلة فقط",
@@ -2379,11 +2389,7 @@
       "add": "إضافة Appbox",
       "totals": "إجمالي الاستخدام",
       "statusLabel": "الحالة",
-      "allStatuses": "كل الحالات",
       "searchPlaceholder": "ابحث بالاسم أو الخادم أو الخطة",
-      "clearSearch": "مسح البحث",
-      "sortBy": "الترتيب حسب",
-      "customSort": "ترتيب مخصص",
       "sortName": "الاسم، من أ إلى ي",
       "sortFullest": "الأكثر امتلاءً أولًا",
       "sortBandwidth": "الأكثر استهلاكًا للنطاق الترددي",
@@ -2398,7 +2404,6 @@
       "emptyHint": "اطلب واحدًا من بوابة الفوترة وسيظهر هنا.",
       "noMatchTitle": "لا توجد أجهزة Appbox تطابق عوامل التصفية هذه",
       "noMatchHint": "جرّب بحثًا أو حالة أخرى.",
-      "clearFilters": "مسح عوامل التصفية",
       "upload": "الرفع",
       "download": "التنزيل",
       "storageMeter": "{name}: التخزين",
@@ -2411,7 +2416,6 @@
       "totalIo": "إجمالي الإدخال/الإخراج",
       "userIo": "إدخال/إخراج المستخدم",
       "usage": "الاستخدام",
-      "details": "التفاصيل",
       "plan": "الخطة",
       "address": "العنوان",
       "created": "تاريخ الإنشاء",
@@ -2420,7 +2424,6 @@
       "view": "طريقة العرض",
       "loadingFiles": "جارٍ تحميل الملفات",
       "loadFilesFailed": "تعذر تحميل محتويات الدليل.",
-      "actions": "الإجراءات",
       "sortColumn": {
         "name": "الترتيب حسب الاسم",
         "nameAscending": "الترتيب حسب الاسم، الترتيب الحالي تصاعدي",
@@ -2465,9 +2468,6 @@
       "slots": "{count, plural, zero {0 App Slots} one {App Slot واحد} two {اثنان من App Slots} few {# App Slots} many {# App Slot} other {# App Slot}}",
       "searchPlaceholder": "ابحث بالاسم أو النطاق أو Appbox",
       "searchPlaceholderOneAppbox": "ابحث بالاسم أو النطاق",
-      "clearSearch": "مسح البحث",
-      "allStatuses": "كل الحالات",
-      "customSort": "ترتيب مخصص",
       "sortPinnedFirst": "المثبّتة في الأعلى أولًا",
       "sortNameAsc": "الاسم، من أ إلى ي",
       "sortNewest": "الأحدث تثبيتًا",
@@ -2489,11 +2489,9 @@
       "browse": "تصفح متجر التطبيقات",
       "noMatchTitle": "لا توجد تطبيقات تطابق عوامل التصفية هذه",
       "noMatchHint": "جرّب بحثًا أو حالة أو Appbox آخر.",
-      "clearFilters": "مسح عوامل التصفية",
       "loadFailed": "تعذر تحميل تطبيقاتك المثبتة.",
       "openApp": "فتح التطبيق",
       "onAppbox": "على <appbox>{name}</appbox>",
-      "details": "التفاصيل",
       "upgradePlan": "ترقية الخطة",
       "run": "تشغيل",
       "updateQuestion": "هل تريد تحديث {name} من الإصدار {from} إلى {to}؟",
@@ -2505,8 +2503,6 @@
       "unfreezeFailed": "تعذر إلغاء التجميد.",
       "runQuestion": "هل أنت متأكد من تشغيل {label}؟",
       "popupsBlocked": "اسمح بالنوافذ المنبثقة لموقع Appbox.",
-      "showPassword": "إظهار كلمة المرور",
-      "hidePassword": "إخفاء كلمة المرور",
       "generatePassword": "إنشاء كلمة مرور",
       "columns": "الأعمدة",
       "hideSecret": "إخفاء {title}",
@@ -2526,11 +2522,7 @@
       "allTypes": "كل الأنواع",
       "usedBy": "يستخدمه",
       "serverIp": "IP الخادم",
-      "actions": "الإجراءات",
       "searchPlaceholder": "ابحث بالنطاق أو التطبيق أو Appbox",
-      "clearSearch": "مسح البحث",
-      "sortBy": "الترتيب حسب",
-      "customSort": "ترتيب مخصص",
       "sortDomain": "النطاق، من أ إلى ي",
       "sortNewest": "الأحدث أولًا",
       "subdomains": "{count, plural, zero {# نطاق فرعي} one {نطاق فرعي واحد} two {نطاقان فرعيان} few {# نطاقات فرعية} many {# نطاقًا فرعيًا} other {# نطاق فرعي}}",
@@ -2549,7 +2541,6 @@
       "dismiss": "إغلاق",
       "noMatchTitle": "لا توجد نطاقات تطابق عوامل التصفية هذه",
       "noMatchHint": "جرّب بحثًا أو نوعًا آخر.",
-      "clearFilters": "مسح عوامل التصفية",
       "addTitle": "إضافة نطاق",
       "addBody": "تُضاف النطاقات من التطبيق: اختر نطاقًا مخصصًا عند تثبيته، أو أضف واحدًا لاحقًا من صفحة التطبيق.",
       "addAction": "التطبيقات المثبتة"
@@ -2573,7 +2564,6 @@
       "usedBy": "يستخدمه",
       "traffic": "حركة البيانات",
       "status": "الحالة",
-      "actions": "الإجراءات",
       "allApps": "كل التطبيقات",
       "oneAppOn": "تطبيق واحد على {appbox}",
       "unknownApp": "التطبيق {id}",
@@ -2593,7 +2583,6 @@
       "assign": "تعيين",
       "assignHere": "تعيين هنا",
       "assignAddress": "تعيين عنوان",
-      "cancel": "إلغاء",
       "primaryLocked": "اجعل عنوانًا آخر من عناوينه أساسيًا أولًا.",
       "kind": {
         "docker": "تطبيق Docker",
@@ -2658,7 +2647,6 @@
       "lastPortHint": "للنطاقات فقط. يحتفظ النطاق بأرقام منافذه على التطبيق.",
       "appPortHint": "اتركه فارغًا لاستخدام المنفذ نفسه.",
       "addPort": "إضافة منفذ",
-      "close": "إغلاق",
       "portAdded": "أصبح {ports} موجَّهًا إلى {app}.",
       "portRemoved": "أُلغيت إعادة توجيه {ports}.",
       "trafficTitle": "حركة البيانات بمرور الوقت",
@@ -2675,7 +2663,6 @@
       "howPrice": "€5 لكل عنوان شهريًا، تُضاف إلى خدمة Appbox في الفوترة. لا يمكن استخدام IPv4 المخصص حاليًا إلا على أجهزة Appbox في أمستردام."
     },
     "account": {
-      "loading": "جارٍ التحميل",
       "copyToClipboard": "نسخ إلى الحافظة",
       "setUp": "إعداد",
       "editName": "تعديل {name}",
@@ -2687,17 +2674,12 @@
         "noTimeline": "لا توجد إدخالات في التسلسل الزمني بعد.",
         "unknownStatus": "الحالة {code}",
         "reportDetails": "تفاصيل البلاغ",
-        "details": "التفاصيل",
         "adminResponse": "رد المسؤول",
         "noDescription": "لم يُقدَّم أي وصف.",
         "reportLoadFailedTitle": "تعذر تحميل هذا البلاغ",
         "reportLoadFailedHint": "ربما لا يكون موجودًا، أو يعود إلى حساب آخر.",
         "backToList": "العودة إلى بلاغات إساءة الاستخدام",
-        "allStatuses": "كل الحالات",
         "searchPlaceholder": "ابحث بالموضوع أو المعرّف أو Appbox أو مقدّم الشكوى",
-        "clearSearch": "مسح البحث",
-        "sortBy": "الترتيب حسب",
-        "customSort": "ترتيب مخصص",
         "newestFirst": "الأحدث أولًا",
         "oldestFirst": "الأقدم أولًا",
         "sortStatus": "الحالة",
@@ -2705,8 +2687,7 @@
         "emptyTitle": "لا توجد بلاغات إساءة استخدام",
         "emptyHint": "لم يُبلَّغ عن شيء يخص حسابك.",
         "noMatchTitle": "لا توجد بلاغات تطابق عوامل التصفية هذه",
-        "noMatchHint": "جرّب بحثًا أو حالة أخرى.",
-        "clearFilters": "مسح عوامل التصفية"
+        "noMatchHint": "جرّب بحثًا أو حالة أخرى."
       },
       "abuseGroup": {
         "waiting": "بانتظار ردك",
@@ -2722,21 +2703,6 @@
       },
       "abuseStatus": {
         "codeNew": "جديد",
-        "code0": "أغلقه المستخدم (حُذفت الملفات)",
-        "code1": "بانتظار رد المستخدم (عُزلت الملفات)",
-        "code2": "أُغلق تلقائيًا (حُذفت الملفات)",
-        "code3": "أُغلق تلقائيًا (لم يُعثر على الملفات)",
-        "code4": "أُغلق تلقائيًا (لم يعد الـ Appbox موجودًا)",
-        "code5": "يتعذر حله تلقائيًا (لا يوجد XML في البريد، تحقيق يدوي)",
-        "code6": "يتعذر حله تلقائيًا (وُجد XML لكن تعذر تحليله، تحقيق يدوي)",
-        "code7": "جارٍ البحث عن البيانات",
-        "code8": "أغلقه أحد أعضاء الفريق (بعد تحقيق يدوي)",
-        "code9": "يتعذر حله تلقائيًا (لم يُعثر على IP أو منفذ أو اسم ملف في XML، تحقيق يدوي)",
-        "code10": "يتعذر حله تلقائيًا (عنوان IP الوارد في البلاغ لا يخصنا، تحقيق يدوي)",
-        "code11": "يتعذر حله تلقائيًا (الطابع الزمني في البلاغ غير صالح، تحقيق يدوي)",
-        "code12": "أغلقه مقدّم الشكوى"
-      },
-      "abuseStatusShort": {
         "code0": "أغلقه المستخدم",
         "code1": "بانتظار رد المستخدم",
         "code2": "أُغلق تلقائيًا",
@@ -2744,11 +2710,14 @@
         "code4": "أُغلق تلقائيًا",
         "code5": "يتعذر حله تلقائيًا",
         "code6": "يتعذر حله تلقائيًا",
+        "code7": "جارٍ البحث عن البيانات",
         "code8": "أغلقه أحد أعضاء الفريق",
         "code9": "يتعذر حله تلقائيًا",
         "code10": "يتعذر حله تلقائيًا",
-        "code11": "يتعذر حله تلقائيًا"
+        "code11": "يتعذر حله تلقائيًا",
+        "code12": "أغلقه مقدّم الشكوى"
       },
+      "abuseStatusFull": "{label} ({detail})",
       "abuseStatusDetail": {
         "code0": "حُذفت الملفات",
         "code1": "عُزلت الملفات",
@@ -2865,8 +2834,7 @@
         "turnedOn": "المصادقة الثنائية مفعّلة",
         "signedOut": "تم تسجيل خروجك. سجّل الدخول من جديد برمز من تطبيقك للمتابعة.",
         "newCodes": "رموز استرداد جديدة",
-        "copyAll": "نسخ الكل",
-        "copied": "تم النسخ"
+        "copyAll": "نسخ الكل"
       }
     },
     "comments": {
@@ -2881,7 +2849,6 @@
       "replyPlaceholder": "الرد على {name}...",
       "postReply": "نشر الرد",
       "charactersRemaining": "{count, plural, zero {الأحرف المتبقية: #} one {الأحرف المتبقية: #} two {الأحرف المتبقية: #} few {الأحرف المتبقية: #} many {الأحرف المتبقية: #} other {الأحرف المتبقية: #}}",
-      "cancel": "إلغاء",
       "save": "حفظ",
       "reply": "رد",
       "edit": "تعديل",
@@ -2900,8 +2867,7 @@
       "editLabel": "تعديل التعليق",
       "deleteTitle": "حذف التعليق؟",
       "loadFailed": "تعذر تحميل التعليقات. يرجى المحاولة مرة أخرى.",
-      "empty": "لا توجد تعليقات بعد.",
-      "loading": "جارٍ التحميل"
+      "empty": "لا توجد تعليقات بعد."
     }
   }
 }

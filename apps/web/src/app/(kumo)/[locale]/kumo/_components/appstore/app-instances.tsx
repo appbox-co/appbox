@@ -38,6 +38,7 @@ interface AppInstancesProps {
 export function AppInstances({ instances, onAction }: AppInstancesProps) {
   const t = useTranslations("appboxmanager.installedApps")
   const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
   const locale = useLocale()
 
   const [query, setQuery] = useState("")
@@ -166,7 +167,7 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
                 {t("installedDate")}
               </Table.Head>
               <Table.Head>
-                <span className="sr-only">{tKumo("actions")}</span>
+                <span className="sr-only">{tCommon("actions")}</span>
               </Table.Head>
             </Table.Row>
           </Table.Header>

@@ -473,6 +473,7 @@ export function DomainsView({
 }: DomainsViewProps) {
   const t = useTranslations("appboxmanager.domains")
   const tKumo = useTranslations("kumo.domains")
+  const tCommon = useTranslations("kumo.common")
   const tc = useTranslations("common")
 
   const [query, setQuery] = useState("")
@@ -711,7 +712,7 @@ export function DomainsView({
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tKumo("clearSearch")}
+                    aria-label={tCommon("clearSearch")}
                     onClick={() => {
                       setQuery("")
                       firstPage()
@@ -744,7 +745,7 @@ export function DomainsView({
             </Select>
 
             <Select
-              aria-label={tKumo("sortBy")}
+              aria-label={tCommon("sortBy")}
               className={FILTER_BAR_SELECT}
               value={sortValue}
               onValueChange={(value) => {
@@ -755,7 +756,7 @@ export function DomainsView({
               }}
               renderValue={(value) => {
                 const preset = SORT_PRESETS.find((item) => item.value === value)
-                return preset ? tKumo(preset.labelKey) : tKumo("customSort")
+                return preset ? tKumo(preset.labelKey) : tCommon("customOrder")
               }}
             >
               {SORT_PRESETS.map((preset) => (
@@ -802,7 +803,7 @@ export function DomainsView({
               description={tKumo("noMatchHint")}
               contents={
                 <Button variant="secondary" onClick={clearFilters}>
-                  {tKumo("clearFilters")}
+                  {tCommon("clearFilters")}
                 </Button>
               }
             />
@@ -857,7 +858,7 @@ export function DomainsView({
                       className="hidden @min-[68rem]:table-cell"
                     />
                     <Table.Head>
-                      <span className="sr-only">{tKumo("actions")}</span>
+                      <span className="sr-only">{tCommon("actions")}</span>
                     </Table.Head>
                   </Table.Row>
                 </Table.Header>

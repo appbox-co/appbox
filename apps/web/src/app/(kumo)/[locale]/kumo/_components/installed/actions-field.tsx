@@ -41,6 +41,7 @@ export function ActionFormField({
   onChange: (next: Parameters<typeof toFieldValue>[0]) => void
 }) {
   const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -117,7 +118,9 @@ export function ActionFormField({
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
                 aria-label={
-                  showPassword ? tk("hidePassword") : tk("showPassword")
+                  showPassword
+                    ? tCommon("hidePassword")
+                    : tCommon("showPassword")
                 }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}

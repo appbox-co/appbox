@@ -77,7 +77,7 @@ function PasskeyRow({
   onRemove: () => void
 }) {
   const t = useTranslations("kumo.account")
-  const tKeys = useTranslations("account.apiKeys")
+  const tCommon = useTranslations("kumo.common")
   const shortDate = useShortDate()
   const provider = passkeyProvider(passkey.aaguid)
 
@@ -110,7 +110,7 @@ function PasskeyRow({
       </div>
       <span className="flex gap-1">
         <Button size="sm" variant="ghost" onClick={onRename}>
-          {tKeys("rename")}
+          {tCommon("rename")}
         </Button>
         <Button size="sm" variant="ghost" onClick={onRemove}>
           {t("passkeys.remove")}
@@ -127,6 +127,7 @@ function PasskeyRow({
  */
 export function PasskeysPanel() {
   const t = useTranslations("kumo.account")
+  const tCommon = useTranslations("kumo.common")
   const tKeys = useTranslations("account.apiKeys")
   const passkeysQuery = usePasskeys()
   const addPasskey = useAddPasskey()
@@ -263,7 +264,7 @@ export function PasskeysPanel() {
 
         {!passkeys && !loadFailed && (
           <div className="flex justify-center px-5 py-6">
-            <Loader aria-label={t("loading")} />
+            <Loader aria-label={tCommon("loading")} />
           </div>
         )}
 
@@ -327,7 +328,7 @@ export function PasskeysPanel() {
                 onClick={() => setNameOpen(false)}
                 disabled={saving}
               >
-                {naming?.fresh ? t("passkeys.skip") : tKeys("cancel")}
+                {naming?.fresh ? t("passkeys.skip") : tCommon("cancel")}
               </Button>
               <Button
                 type="submit"
@@ -335,7 +336,7 @@ export function PasskeysPanel() {
                 loading={saving}
                 disabled={saving}
               >
-                {tKeys("save")}
+                {tCommon("save")}
               </Button>
             </div>
           </form>
@@ -364,7 +365,7 @@ export function PasskeysPanel() {
               onClick={() => setRemoveOpen(false)}
               disabled={removePending}
             >
-              {tKeys("cancel")}
+              {tCommon("cancel")}
             </Button>
             <Button
               variant="destructive"
