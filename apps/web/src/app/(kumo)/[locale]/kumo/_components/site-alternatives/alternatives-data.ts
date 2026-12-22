@@ -23,7 +23,6 @@ import type {
 import { kumoHref } from "../kumo-href"
 import { kumoRoutes } from "../kumo-routes"
 import { blocksOfType, ctaOf, heroOf, metaOf } from "../site-apps/app-page"
-import { limited } from "../site-apps/catalogue-data"
 import { isoDate } from "../ui/api-date"
 
 /** An alternatives page that lists an app. */
@@ -131,7 +130,7 @@ const getAllPages = cache(async () => {
   const summaries = await getAlternativePages()
   const pages = await Promise.all(
     summaries.map((summary) =>
-      limited(() => getAlternativePage(summary.slug)).catch((error) => {
+      getAlternativePage(summary.slug).catch((error) => {
         console.error(`Could not read alternatives page ${summary.slug}`, error)
         return null
       })

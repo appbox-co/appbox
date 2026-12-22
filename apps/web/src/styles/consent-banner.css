@@ -14,7 +14,7 @@ div.iubenda-uspr-btn {
 }
 
 /* The dashboard, in either design, shows neither. */
-:root:has(:is(.dashboard-layout, .kumo-app))
+:root:is(.dashboard-layout, :has(.kumo-app))
   :is(
     #iubenda-cs-banner,
     .iubenda-cs-container,

@@ -213,5 +213,8 @@ for (const unsafe of [
 ]) {
   assert.equal(land(unsafe), "/dashboard", `${unsafe} is not followed`)
 }
+for (const signIn of ["/login", "/de/login", "/login?redirect=%2Flogin"]) {
+  assert.equal(land(signIn), "/dashboard", `${signIn} would ask again`)
+}
 
 console.log("Kumo addresses, old links and sign-in destinations: checks passed")
