@@ -480,12 +480,22 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
         title={t("destinations")}
         count={plans.length}
         action={
-          <Button size="sm" icon={PlusIcon} onClick={() => openEditor("new")}>
+          <Button
+            size="sm"
+            icon={PlusIcon}
+            disabled={!destinations.length}
+            onClick={() => openEditor("new")}
+          >
             {t("add")}
           </Button>
         }
         flush
       >
+        {plans.length > 0 && cylos && !destinations.length && (
+          <p className="border-b border-kumo-hairline px-4 py-3 text-kumo-subtle">
+            {t("emptyNoAppbox")}
+          </p>
+        )}
         {plans.length === 0 ? (
           <Empty
             className={EMPTY_IN_CARD}
