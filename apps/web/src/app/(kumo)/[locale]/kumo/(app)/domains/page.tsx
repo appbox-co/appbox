@@ -56,11 +56,18 @@ export default function KumoDomainsPage() {
         installs={installs}
         appboxes={appboxes}
         onDelete={(domain) => deleteDomain.mutateAsync(domain.id)}
-        // The current page's call, unchanged: the full name, its parent's id
-        // and the Appbox it should point at.
-        onCheckDns={(domain) =>
-          checkSubdomainDns(domain.fqdn, domain.parent, domain.cylo_id)
-        }
+        // The current page's call: the subdomain, its parent's id and the
+        // Appbox it should point at. An app on the root of its domain has
+        // fqdn "@" and is checked as the domain itself.
+        onCheckDns={(domain) => {
+          const rootDomain = domain.fqdn === "@"
+          return checkSubdomainDns(
+            rootDomain ? "" : domain.fqdn,
+            domain.parent,
+            domain.cylo_id,
+            { rootDomain }
+          )
+        }}
       />
     </AppShell>
   )
