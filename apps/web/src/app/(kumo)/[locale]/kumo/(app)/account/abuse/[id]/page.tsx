@@ -39,7 +39,7 @@ export default function KumoAbuseReportPage({
               ? { status: "error" }
               : { status: "ready", data: report }
         }
-        // The current page's conversation, unchanged: comments of this type
+        // The older page's conversation, unchanged: comments of this type
         // on the report, with no voting and no replies.
         conversation={
           <Comments

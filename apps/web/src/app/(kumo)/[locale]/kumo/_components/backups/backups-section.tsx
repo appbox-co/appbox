@@ -534,6 +534,7 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
         key={editKey}
         open={editOpen}
         onOpenChange={setEditOpen}
+        cyloId={cyloId}
         plan={editing === "new" ? undefined : editing}
         destinations={destinations}
         pending={createPlan.isPending || updatePlan.isPending}

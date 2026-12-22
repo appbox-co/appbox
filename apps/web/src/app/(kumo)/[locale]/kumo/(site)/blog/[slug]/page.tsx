@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getApps } from "@/api/appbox/apps"
+import { getPathname } from "@/i18n/routing"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 import {
@@ -32,9 +33,13 @@ export async function generateMetadata({
     title: `${view.title} · Appbox Blog`,
     description: view.excerpt,
     keywords: view.topics,
-    ...(view.cover && {
-      image: { url: absoluteUrl(view.cover), alt: view.title }
-    }),
+    image: {
+      // Without a cover, the picture generated from the title.
+      url: absoluteUrl(
+        view.cover || getPathname({ locale, href: `/blog/og/${view.slug}` })
+      ),
+      alt: view.title
+    },
     article: { publishedTime: view.date, author: view.author.name }
   })
 }

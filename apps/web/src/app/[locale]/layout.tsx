@@ -16,6 +16,7 @@ import { PostHogProvider } from "@/providers/posthog-provider"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { ThemeProvider } from "@/providers/theme-provider"
 import "@/styles/custom-styles.css"
+import "@/styles/consent-banner.css"
 
 interface AppLayoutProps {
   children: React.ReactNode
@@ -47,7 +48,9 @@ export default async function RootLayout(props: AppLayoutProps) {
   // Without this, next-intl reads the locale from request headers and every
   // route under [locale] renders dynamically.
   setRequestLocale(locale)
-  const messages = await getMessages()
+  // The Kumo pages have their own root layout. Their text would only make every
+  // page here heavier.
+  const { kumo: _kumo, ...messages } = await getMessages()
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>

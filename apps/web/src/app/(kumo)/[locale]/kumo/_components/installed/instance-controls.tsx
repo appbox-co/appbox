@@ -62,7 +62,7 @@ function describe(app: InstalledApp) {
   }
 }
 
-/** Whether a bulk action applies to this install (same rules as the current design). */
+/** Whether a bulk action applies to this install (same rules as the older design). */
 export function canRunInBulk(action: InstanceAction, app: InstalledApp) {
   if (app.vm_control_pending) return false
   const { stopped, frozen, transitioning } = describe(app)
@@ -74,7 +74,7 @@ export function canRunInBulk(action: InstanceAction, app: InstalledApp) {
   return frozen
 }
 
-/** Row buttons are slightly more permissive than bulk, again matching the current design. */
+/** Row buttons are slightly more permissive than bulk, again matching the older design. */
 function rowDisabled(action: InstanceAction, app: InstalledApp) {
   const { running, stopped, frozen } = describe(app)
   const transitioning =

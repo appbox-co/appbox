@@ -25,7 +25,7 @@ export default function KumoDomainsPage() {
   const queryClient = useQueryClient()
   const { on } = useWebSocket()
 
-  // The current page's wiring, unchanged: reload when a domain changes.
+  // The older page's wiring, unchanged: reload when a domain changes.
   useEffect(() => {
     const unsubscribe = on(WS_EVENTS.DOMAIN_CHANGED, () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.domains.all })
@@ -50,7 +50,7 @@ export default function KumoDomainsPage() {
         installs={installs}
         appboxes={appboxes}
         onDelete={(domain) => deleteDomain.mutateAsync(domain.id)}
-        // The current page's call, unchanged: the full name, its parent's id
+        // The older page's call, unchanged: the full name, its parent's id
         // and the Appbox it should point at.
         onCheckDns={(domain) =>
           checkSubdomainDns(domain.fqdn, domain.parent, domain.cylo_id)

@@ -26,7 +26,7 @@ const BILLED_KEYS = {
 /** The smallest shared plan that runs Windows VPS; dedicated plans all do. */
 const WINDOWS_TIER = 18000
 
-/** The current page's rule, copied from components/ui/plans.tsx. */
+/** The older page's rule, copied from components/ui/plans.tsx. */
 function supportsWindowsVps(plan: Plan, group: Group) {
   const descriptor =
     `${group.slug} ${group.title} ${group.short_title}`.toLowerCase()
@@ -297,7 +297,7 @@ function PlanGroup({
   )
 }
 
-/** Every plan group from the billing feed, in the feed's order, as on the current page. */
+/** Every plan group from the billing feed, in the feed's order, as on the older page. */
 export function Plans({
   plans,
   affiliateId,

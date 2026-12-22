@@ -25,6 +25,7 @@ export async function SitePolicyView({
   sourceFilePath: string
 }) {
   const t = await getTranslations("kumo.policies")
+  const tCommon = await getTranslations("kumo.common")
   const tPolicies = await getTranslations("policies")
   const format = await getFormatter()
 
@@ -32,7 +33,7 @@ export async function SitePolicyView({
     <div className="ks-doc">
       <article className="ks-docs-main">
         <header className="ks-doc-head">
-          <nav aria-label={t("breadcrumb")} className="ks-crumbs">
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
             <Link href={kumoRoutes.policies}>{tPolicies("title")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span>{t(group)}</span>

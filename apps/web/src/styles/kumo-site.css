@@ -119,6 +119,8 @@
 }
 .ks-hero-copy {
   display: grid;
+  /* As wide as the column, however long the longest line of a translation is. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 22px;
   padding: 64px 40px 64px 48px;
@@ -264,7 +266,7 @@
   padding-inline: 24px;
 }
 
-/* Plans: one row per group that scrolls sideways, as on the current page */
+/* Plans: one row per group that scrolls sideways, as on the older page */
 .ks-plans {
   padding: 72px 0 56px;
 }

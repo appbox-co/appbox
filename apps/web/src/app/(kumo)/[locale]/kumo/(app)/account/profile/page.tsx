@@ -26,7 +26,7 @@ export default function KumoProfilePage() {
   const updateProfile = useUpdateProfile(user.id)
   const changePassword = useChangePassword(user.id)
 
-  // As on the current page: the session's own copy stands in until (or
+  // As on the older page: the session's own copy stands in until (or
   // unless) the profile request answers.
   const display = profile.data ?? {
     alias: user.alias,

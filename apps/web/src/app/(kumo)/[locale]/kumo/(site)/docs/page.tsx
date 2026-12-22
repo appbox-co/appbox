@@ -15,7 +15,7 @@ const COPY = {
     "How to use Appbox, its apps and its API: what every Appbox can do, setting up apps, and the developer API."
 } as const
 
-// Rendered on the first visit, then kept until the next deploy.
+// Rendered on the first visit, then again at most once an hour.
 export const generateStaticParams = () => []
 
 interface KumoDocsPageProps {

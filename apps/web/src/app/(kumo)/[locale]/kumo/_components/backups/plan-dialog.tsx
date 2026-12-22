@@ -36,6 +36,7 @@ function timezones(): string[] {
 export function PlanDialog({
   open,
   onOpenChange,
+  cyloId,
   plan,
   destinations,
   pending,
@@ -44,6 +45,8 @@ export function PlanDialog({
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** The Appbox the plan backs up. */
+  cyloId: number
   /** Leave out to add a new destination. */
   plan?: BackupPlan
   /** The owner's other Appboxes that can hold backups. */
@@ -62,7 +65,10 @@ export function PlanDialog({
   const [settings, setSettings] = useState<BackupSettings>(
     () =>
       plan?.settings ??
-      defaultBackupSettings(Intl.DateTimeFormat().resolvedOptions().timeZone)
+      defaultBackupSettings(
+        cyloId,
+        Intl.DateTimeFormat().resolvedOptions().timeZone
+      )
   )
   const zones = useMemo(() => timezones(), [])
   const weekdays = useMemo(
@@ -85,7 +91,7 @@ export function PlanDialog({
     weekly: t("weekly")
   } as const
   // ActionDialog is not a form, so the fields' own limits are checked here,
-  // as the browser checks them in the current design's form.
+  // as the browser checks them in the older design's form.
   const keepValid = (["daily", "weekly", "monthly"] as const).every(
     (period) => {
       const value = settings[`keep_${period}`]

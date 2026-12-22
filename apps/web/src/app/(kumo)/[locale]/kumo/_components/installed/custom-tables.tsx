@@ -103,11 +103,11 @@ function useLastValue<T>(value: T | null): T | null {
 /**
  * One of the app's tables: its rows, searchable, sortable and paged, with the
  * buttons to add, edit and delete a row, reveal a secret, and run the table's
- * own row actions. State, requests and validation are the current design's.
+ * own row actions. State, requests and validation are the older design's.
  */
 function CustomTablePanel({ table }: { table: CustomTableDefinition }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const { tableId, instanceId } = parseTableRef(table.APIRoute)
 
   const { data: rows = [], isLoading } = useCustomTableRows(tableId, instanceId)
@@ -151,7 +151,7 @@ function CustomTablePanel({ table }: { table: CustomTableDefinition }) {
   // takes its value once, and a password field forgets it was shown.
   const [formSession, setFormSession] = useState(0)
 
-  // What the current design keeps in its shared DataTable.
+  // What the older design keeps in its shared DataTable.
   const [query, setQuery] = useState("")
   const [hiddenColumns, setHiddenColumns] = useState<ReadonlySet<string>>(
     new Set()
@@ -336,7 +336,7 @@ function CustomTablePanel({ table }: { table: CustomTableDefinition }) {
         toast.error(t("customTablesMutationUnknown", values))
         return false
       case "admission_pending":
-        // As in the current design: a success after a save, a note after a retry.
+        // As in the older design: a success after a save, a note after a retry.
         if (successKey) toast.success(t("customTablesAdmissionPending"))
         else toast.info(t("customTablesAdmissionPending"))
         return true
@@ -741,7 +741,7 @@ function CustomTablePanel({ table }: { table: CustomTableDefinition }) {
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tk("clearSearch")}
+                    aria-label={tCommon("clearSearch")}
                     onClick={() => {
                       setQuery("")
                       firstPage()

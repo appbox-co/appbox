@@ -3,7 +3,7 @@ export const kumoRoutes = {
   home: "/dashboard",
   appStore: "/appstore",
   appStoreApp: (id: number | string) => `/appstore/app/${id}`,
-  /** The public catalogue, and one app's public page, named as on the current site. */
+  /** The public catalogue, and one app's public page, named as on the older site. */
   apps: "/apps",
   app: (name: string) => `/apps/${encodeURIComponent(name)}`,
   /** The alternatives pages: an index, and one page per service they replace. */

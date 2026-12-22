@@ -5,7 +5,7 @@ import { policyGroups } from "../../_components/site-policies/policies-data"
 import { SitePoliciesHome } from "../../_components/site-policies/policies-home"
 import { pageMetadata } from "../../_components/site/page-metadata"
 
-// Rendered on the first visit, then kept until the next deploy.
+// Rendered on the first visit, then again at most once an hour.
 export const generateStaticParams = () => []
 
 interface KumoPoliciesPageProps {

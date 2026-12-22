@@ -51,6 +51,7 @@ export function SiteAlternativesView({
   pages: ListedAlternative[]
 }) {
   const t = useTranslations("kumo.alternatives")
+  const tCommon = useTranslations("kumo.common")
   const tNav = useTranslations("site.navigation")
   const locale = useLocale()
   const { filters, setFilters, resetFilters } = useAppStoreFilters()
@@ -127,7 +128,7 @@ export function SiteAlternativesView({
                 {t("found", { count: results.length })}
               </p>
               <Button variant="ghost" size="sm" onClick={reset}>
-                {t("clearFilters")}
+                {tCommon("clearFilters")}
               </Button>
             </div>
           )}
@@ -157,7 +158,7 @@ export function SiteAlternativesView({
               description={t("emptyText")}
               contents={
                 <Button variant="secondary" onClick={reset}>
-                  {t("clearFilters")}
+                  {tCommon("clearFilters")}
                 </Button>
               }
             />

@@ -49,6 +49,7 @@ export function SiteBlogView({
   topics: { value: string; label: string; count: number }[]
 }) {
   const t = useTranslations("kumo.blog")
+  const tCommon = useTranslations("kumo.common")
   const tNav = useTranslations("site.navigation")
   const { filters, setFilters, resetFilters } = useAppStoreFilters()
   const { query, changeQuery, clearQuery } = useFilterQuery(filters, setFilters)
@@ -109,7 +110,7 @@ export function SiteBlogView({
                 {t("found", { count: results.length })}
               </p>
               <Button variant="ghost" size="sm" onClick={reset}>
-                {t("clearFilters")}
+                {tCommon("clearFilters")}
               </Button>
             </div>
           )}
@@ -144,7 +145,7 @@ export function SiteBlogView({
               description={t("emptyText")}
               contents={
                 <Button variant="secondary" onClick={reset}>
-                  {t("clearFilters")}
+                  {tCommon("clearFilters")}
                 </Button>
               }
             />

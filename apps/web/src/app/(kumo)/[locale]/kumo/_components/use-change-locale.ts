@@ -6,7 +6,7 @@ export type Locale = (typeof supportedLocales)[number]
 
 /**
  * Switches the page to another language. The choice goes in the cookie the
- * current design's picker uses, and the query string is kept, so ?redirect=
+ * older design's picker uses, and the query string is kept, so ?redirect=
  * on the sign-in pages and ?aff= on the home page survive the switch.
  */
 export function useChangeLocale() {

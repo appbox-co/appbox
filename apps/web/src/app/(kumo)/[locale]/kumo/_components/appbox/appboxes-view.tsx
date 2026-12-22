@@ -47,7 +47,8 @@ import { AppboxCard } from "./appbox-card"
 import {
   APPBOX_STATUS_FILTERS,
   AppboxStatusBadge,
-  AppboxStatusBadges
+  AppboxStatusBadges,
+  useAppboxStatusLabel
 } from "./appbox-status"
 import { Sparkline } from "./sparkline"
 import {
@@ -327,6 +328,8 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
   const t = useTranslations("appboxmanager")
   const tc = useTranslations("common")
   const tKumo = useTranslations("kumo.appbox")
+  const statusLabelOf = useAppboxStatusLabel()
+  const tCommon = useTranslations("kumo.common")
 
   const [query, setQuery] = useState("")
   const [status, setStatus] = useState<string>(ALL_STATUSES)
@@ -482,7 +485,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tKumo("clearSearch")}
+                    aria-label={tCommon("clearSearch")}
                     onClick={() => setQuery("")}
                   />
                 </InputGroup.Addon>
@@ -500,23 +503,21 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                 const filter = APPBOX_STATUS_FILTERS.find(
                   (item) => item.value === value
                 )
-                return filter
-                  ? tKumo(`status.${filter.labelKey}`)
-                  : tKumo("allStatuses")
+                return filter ? statusLabelOf(filter) : tCommon("allStatuses")
               }}
             >
               <Select.Option value={ALL_STATUSES}>
-                {tKumo("allStatuses")}
+                {tCommon("allStatuses")}
               </Select.Option>
               {APPBOX_STATUS_FILTERS.map((filter) => (
                 <Select.Option key={filter.value} value={filter.value}>
-                  {tKumo(`status.${filter.labelKey}`)}
+                  {statusLabelOf(filter)}
                 </Select.Option>
               ))}
             </Select>
 
             <Select
-              aria-label={tKumo("sortBy")}
+              aria-label={tCommon("sortBy")}
               className={FILTER_BAR_SELECT}
               value={sortValue}
               onValueChange={(value) =>
@@ -527,7 +528,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
               }
               renderValue={(value) => {
                 const preset = SORT_PRESETS.find((item) => item.value === value)
-                return preset ? tKumo(preset.labelKey) : tKumo("customSort")
+                return preset ? tKumo(preset.labelKey) : tCommon("customOrder")
               }}
             >
               {SORT_PRESETS.map((preset) => (
@@ -570,7 +571,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
               description={tKumo("noMatchHint")}
               contents={
                 <Button variant="secondary" onClick={clearFilters}>
-                  {tKumo("clearFilters")}
+                  {tCommon("clearFilters")}
                 </Button>
               }
             />

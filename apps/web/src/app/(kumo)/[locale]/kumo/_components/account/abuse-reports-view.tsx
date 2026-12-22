@@ -131,7 +131,7 @@ function Status({ row, className }: { row: Row; className?: string }) {
       {row.statusDetail && (
         <span
           title={row.statusDetail}
-          className="max-w-full truncate text-kumo-subtle"
+          className="max-w-full truncate first-letter:uppercase text-kumo-subtle"
         >
           {row.statusDetail}
         </span>
@@ -255,6 +255,7 @@ function ReportCard({ row }: { row: Row }) {
 export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
   const t = useTranslations("account")
   const tKumo = useTranslations("kumo.account")
+  const tCommon = useTranslations("kumo.common")
   const statusTextOf = useAbuseStatusText()
 
   const [query, setQuery] = useState("")
@@ -360,7 +361,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tKumo("abuse.clearSearch")}
+                    aria-label={tCommon("clearSearch")}
                     onClick={() => {
                       setQuery("")
                       firstPage()
@@ -383,11 +384,11 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
                 )
                 return match
                   ? tKumo(`abuseGroup.${match.value}`)
-                  : tKumo("abuse.allStatuses")
+                  : tCommon("allStatuses")
               }}
             >
               <Select.Option value={ALL_GROUPS}>
-                {tKumo("abuse.allStatuses")}
+                {tCommon("allStatuses")}
               </Select.Option>
               {ABUSE_GROUPS.map((entry) => (
                 <Select.Option key={entry.value} value={entry.value}>
@@ -397,7 +398,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
             </Select>
 
             <Select
-              aria-label={tKumo("abuse.sortBy")}
+              aria-label={tCommon("sortBy")}
               className={FILTER_BAR_SELECT}
               value={sortValue}
               onValueChange={(value) => {
@@ -410,7 +411,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
                 const match = SORT_PRESETS.find(
                   (preset) => preset.value === value
                 )
-                return match ? tKumo(match.labelKey) : tKumo("abuse.customSort")
+                return match ? tKumo(match.labelKey) : tCommon("customOrder")
               }}
             >
               {SORT_PRESETS.map((preset) => (
@@ -452,7 +453,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
               description={tKumo("abuse.noMatchHint")}
               contents={
                 <Button variant="secondary" onClick={clearFilters}>
-                  {tKumo("abuse.clearFilters")}
+                  {tCommon("clearFilters")}
                 </Button>
               }
             />

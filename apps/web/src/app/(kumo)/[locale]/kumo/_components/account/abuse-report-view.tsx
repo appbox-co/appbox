@@ -62,7 +62,7 @@ function Timeline({ entries }: { entries: AbuseTimelineEntry[] }) {
         const label = known
           ? statusText(known, entry.status).full
           : t("abuse.unknownStatus", { code: entry.status })
-        // What each status means for the case, as the current page words it.
+        // What each status means for the case, as the older page words it.
         const message = known
           ? t(`abuseTimeline.${abuseCodeKey(entry.status)}`)
           : ""
@@ -170,6 +170,7 @@ export function AbuseReportView({
 }: AbuseReportViewProps) {
   const t = useTranslations("account")
   const tKumo = useTranslations("kumo.account")
+  const tCommon = useTranslations("kumo.common")
 
   if (reportState.status === "loading") return <ViewSkeleton icon />
 
@@ -192,7 +193,7 @@ export function AbuseReportView({
   }
 
   const report = reportState.data
-  // Oldest first, as the current page orders it.
+  // Oldest first, as the older page orders it.
   const timeline = [...(report.timeline ?? [])].sort(
     (a, b) =>
       new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
@@ -222,7 +223,7 @@ export function AbuseReportView({
       <ShellRail>
         <div className="p-4">
           <section className="rounded-lg bg-kumo-base px-4 pt-3.5 pb-2 shadow-xs ring ring-kumo-line">
-            <h2 className="font-medium">{tKumo("abuse.details")}</h2>
+            <h2 className="font-medium">{tCommon("details")}</h2>
             <div className="mt-1.5">
               <Details report={report} />
             </div>
@@ -239,7 +240,7 @@ export function AbuseReportView({
             RAIL_FALLBACK
           )}
         >
-          <Panel title={tKumo("abuse.details")}>
+          <Panel title={tCommon("details")}>
             <div className="-my-2">
               <Details report={report} />
             </div>

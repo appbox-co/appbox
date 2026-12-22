@@ -15,14 +15,14 @@ import { FieldError, withRequiredMark } from "../ui/field-parts"
 
 /**
  * What a control hands back: a value, or the change event of a plain input.
- * The table decides what to store for each, as the current design does.
+ * The table decides what to store for each, as the older design does.
  */
 export type FieldChange =
   string | number | boolean | { target?: { value?: unknown } } | undefined
 
 /**
  * One field of a table's add or edit form. This is the custom tables' share of
- * the current design's FormFieldRenderer: a table column only ever maps to a
+ * the older design's FormFieldRenderer: a table column only ever maps to a
  * toggle, select, password, number or text field, so its other branches have
  * no counterpart here.
  *
@@ -42,7 +42,7 @@ export function CustomTableField({
   error?: string
   onChange: (next: FieldChange) => void
 }) {
-  const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -58,7 +58,7 @@ export function CustomTableField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the current design: the value seeds the
+          // Uncontrolled, as in the older design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}
@@ -106,7 +106,9 @@ export function CustomTableField({
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
                 aria-label={
-                  showPassword ? tk("hidePassword") : tk("showPassword")
+                  showPassword
+                    ? tCommon("hidePassword")
+                    : tCommon("showPassword")
                 }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
@@ -125,7 +127,7 @@ export function CustomTableField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? tk("generatePassword")}
+              {tCommon("generatePassword")}
             </Button>
           ) : null}
         </div>

@@ -67,7 +67,7 @@ export function FilterSearchField({
   /** The field's placeholder and name. */
   label: string
 }) {
-  const t = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
   return (
     <InputGroup className={FILTER_BAR_INPUT}>
       <InputGroup.Addon>
@@ -88,7 +88,7 @@ export function FilterSearchField({
           <InputGroup.Button
             shape="square"
             icon={XIcon}
-            aria-label={t("clearSearch")}
+            aria-label={tCommon("clearSearch")}
             onClick={() => onQueryChange("", true)}
           />
         </InputGroup.Addon>
@@ -131,6 +131,7 @@ export function AppFilterBar({
   categoryLabels?: { name: string; all: string }
 }) {
   const t = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
   const categoryText = categoryLabels ?? {
     name: t("category"),
     all: t("allCategories")
@@ -200,7 +201,7 @@ export function AppFilterBar({
 
       {sortOptions.length > 0 && (
         <Select
-          aria-label={t("sortBy")}
+          aria-label={tCommon("sortBy")}
           className={cn(FILTER_BAR_SELECT, "@xl:w-40 @4xl:w-52")}
           value={filters.sort ?? defaultSort}
           onValueChange={(value) =>

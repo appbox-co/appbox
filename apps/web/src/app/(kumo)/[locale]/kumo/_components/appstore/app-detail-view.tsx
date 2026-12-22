@@ -124,6 +124,7 @@ export function AppDetailView({
 }: AppDetailViewProps) {
   const t = useTranslations("appstore")
   const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
   const formatDate = useDayFormat()
 
   if (appState.status === "loading") return <DetailSkeleton />
@@ -321,7 +322,7 @@ export function AppDetailView({
           </div>
 
           <div className="order-last grid grid-cols-1 gap-4 lg:order-none">
-            <Panel title={tKumo("details")}>
+            <Panel title={tCommon("details")}>
               <dl className="-my-2 divide-y divide-kumo-hairline">
                 <DetailRow label={t("app.version")}>
                   <span className="font-mono text-[0.9em]">

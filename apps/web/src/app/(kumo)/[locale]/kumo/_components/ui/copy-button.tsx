@@ -14,6 +14,7 @@ const COPIED_MS = 1600
  */
 export function CopyButton({ markdown }: { markdown?: string }) {
   const t = useTranslations("kumo.ui")
+  const tCommon = useTranslations("kumo.common")
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export function CopyButton({ markdown }: { markdown?: string }) {
       }}
     >
       {copied
-        ? t("copied")
+        ? tCommon("copied")
         : markdown === undefined
           ? t("copyLink")
           : t("copyMarkdown")}

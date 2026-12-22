@@ -270,7 +270,7 @@ function InstalledAppRow({
       <Table.CheckCell
         checked={selected}
         onCheckedChange={(checked) => onSelect(Boolean(checked))}
-        aria-label={tAll("appboxmanager.backups.picker.select", {
+        aria-label={tAll("kumo.appstore.select", {
           name: app.display_name
         })}
       />
@@ -358,7 +358,7 @@ function InstalledAppCard({
         <Checkbox
           checked={selected}
           onCheckedChange={(checked) => onSelect(Boolean(checked))}
-          aria-label={tAll("appboxmanager.backups.picker.select", {
+          aria-label={tAll("kumo.appstore.select", {
             name: app.display_name
           })}
         />
@@ -419,7 +419,7 @@ function InstalledAppCard({
 /**
  * Installed apps as a table: dense enough for dozens of apps, with columns
  * that line up for scanning and sorting. Search, filters, selection, pins and
- * the power controls come from the current design. Where there is no room for
+ * the power controls come from the older design. Where there is no room for
  * a table each app becomes a card instead.
  */
 export function InstalledAppsList({
@@ -435,6 +435,7 @@ export function InstalledAppsList({
   const t = useTranslations("appboxmanager.installedApps")
   const tDetail = useTranslations("appboxmanager.appDetail")
   const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const tAll = useTranslations()
   const statusLabel = useStatusLabel()
 
@@ -481,7 +482,7 @@ export function InstalledAppsList({
     }
   )
 
-  // A selection outlives paging and filtering, as in the current design.
+  // A selection outlives paging and filtering, as in the older design.
   const selectedRows = all.filter((app) => selected.has(app.id))
   const unavailable = selectedRows.filter(
     (app) => !INSTANCE_ACTIONS.some((action) => canRunInBulk(action, app))
@@ -564,7 +565,7 @@ export function InstalledAppsList({
               <InputGroup.Button
                 shape="square"
                 icon={XIcon}
-                aria-label={tk("clearSearch")}
+                aria-label={tCommon("clearSearch")}
                 onClick={() => {
                   setQuery("")
                   firstPage()
@@ -584,12 +585,12 @@ export function InstalledAppsList({
           }}
           renderValue={(value) =>
             value === ALL_STATUSES
-              ? tk("allStatuses")
+              ? tCommon("allStatuses")
               : statusLabel(String(value))
           }
         >
           <Select.Option value={ALL_STATUSES}>
-            {tk("allStatuses")}
+            {tCommon("allStatuses")}
           </Select.Option>
           {INSTANCE_STATUSES.map((option) => (
             <Select.Option key={option} value={option}>
@@ -632,7 +633,7 @@ export function InstalledAppsList({
           }}
           renderValue={(value) => {
             const preset = presets.find((entry) => entry.value === value)
-            return preset ? tAll(preset.labelKey) : tk("customSort")
+            return preset ? tAll(preset.labelKey) : tCommon("customOrder")
           }}
         >
           {presets.map((preset) => (
@@ -729,7 +730,7 @@ export function InstalledAppsList({
                 description={tk("noMatchHint")}
                 contents={
                   <Button variant="secondary" onClick={clearFilters}>
-                    {tk("clearFilters")}
+                    {tCommon("clearFilters")}
                   </Button>
                 }
               />

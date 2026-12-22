@@ -93,6 +93,7 @@ export function InstalledAppView({
 }: InstalledAppViewProps) {
   const t = useTranslations("appboxmanager.appDetail")
   const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
   const tAll = useTranslations()
   const locale = useLocale()
   const { isAdmin } = useAuth()
@@ -123,7 +124,7 @@ export function InstalledAppView({
 
   const app = appState.data
 
-  /* ── Derived state, unchanged from the current design ── */
+  /* ── Derived state, unchanged from the older design ── */
   const availableVersions =
     app.available_versions && app.available_versions.length > 0
       ? app.available_versions
@@ -355,7 +356,7 @@ export function InstalledAppView({
           </div>
 
           <aside className="grid grid-cols-1 gap-4 lg:sticky lg:top-0">
-            <Panel title={tk("details")}>
+            <Panel title={tCommon("details")}>
               <dl className="-my-2 divide-y divide-kumo-hairline">
                 <DetailRow label={t("version")}>
                   <Link

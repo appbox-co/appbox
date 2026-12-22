@@ -76,10 +76,10 @@ const needsCode = (error: unknown) =>
 
 /** "Working…" beside a spinner, under a code field. */
 function PendingLine({ children }: { children: ReactNode }) {
-  const t = useTranslations("kumo.account")
+  const tCommon = useTranslations("kumo.common")
   return (
     <p role="status" className="flex items-center gap-2 text-kumo-subtle">
-      <Loader size="sm" aria-label={t("loading")} />
+      <Loader size="sm" aria-label={tCommon("loading")} />
       {children}
     </p>
   )
@@ -100,6 +100,7 @@ function RecoveryCodes({
 }) {
   const t = useTranslations("account")
   const tKumo = useTranslations("kumo.account")
+  const tCommon = useTranslations("kumo.common")
   const [copied, setCopied] = useState(false)
 
   const copyAll = async () => {
@@ -129,7 +130,7 @@ function RecoveryCodes({
           icon={copied ? CheckIcon : CopyIcon}
           onClick={() => void copyAll()}
         >
-          {copied ? tKumo("twoFactor.copied") : tKumo("twoFactor.copyAll")}
+          {copied ? tCommon("copied") : tKumo("twoFactor.copyAll")}
         </Button>
         <Button variant="primary" onClick={onDone}>
           {doneLabel}
@@ -144,7 +145,7 @@ function RecoveryCodes({
 /* -------------------------------------------------------------------------- */
 
 /**
- * The current page's flow, unchanged: try without a code first; the API then
+ * The older page's flow, unchanged: try without a code first; the API then
  * says whether it wants a recent sign-in, a code, or neither. After signing
  * in again the code form shows. `submit` sends the change with a code (empty
  * at first); once it succeeds the form closes and `onDone` runs.
@@ -235,6 +236,7 @@ function RegenerateCodes({
   onCodes: (codes: string[]) => void
 }) {
   const t = useTranslations("account")
+  const tCommon = useTranslations("kumo.common")
   const tKumo = useTranslations("kumo.account")
   const { code, showForm, pending, reset, start, enter, reauthDialog } =
     useCodeConfirmation({
@@ -261,7 +263,7 @@ function RegenerateCodes({
             <PendingLine>{tKumo("twoFactor.regenerating")}</PendingLine>
           )}
           <Button onClick={reset} disabled={pending}>
-            {t("apiKeys.cancel")}
+            {tCommon("cancel")}
           </Button>
         </>
       ) : (
@@ -298,6 +300,7 @@ function DisableTwoFactor({
   onDisabled
 }: Pick<TwoFactorViewProps, "onDisable" | "onDisabled">) {
   const t = useTranslations("account")
+  const tCommon = useTranslations("kumo.common")
   const tKumo = useTranslations("kumo.account")
   const [useRecovery, setUseRecovery] = useState(false)
   const {
@@ -332,7 +335,7 @@ function DisableTwoFactor({
           </p>
           {useRecovery ? (
             // A pasted recovery code is tidied (letters and digits, upper
-            // case) before it is used, as on the current page.
+            // case) before it is used, as on the older page.
             <div
               onPaste={(event) => {
                 const text = event.clipboardData
@@ -368,7 +371,7 @@ function DisableTwoFactor({
           {pending && <PendingLine>{tKumo("twoFactor.disabling")}</PendingLine>}
           <div className="flex flex-wrap items-center gap-2">
             <Button onClick={reset} disabled={pending}>
-              {t("apiKeys.cancel")}
+              {tCommon("cancel")}
             </Button>
             <Button
               variant="ghost"

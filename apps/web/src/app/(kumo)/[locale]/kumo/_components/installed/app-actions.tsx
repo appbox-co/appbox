@@ -68,8 +68,8 @@ export function AppActions({
   startOnlyActionable = false
 }: AppActionsProps) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   const tk = useTranslations("kumo.installed")
-  const tAll = useTranslations()
   const { isAdmin } = useAuth()
   const { data: cylo } = useCylo(app.cylo_id)
   const [uninstallOpen, setUninstallOpen] = useState(false)
@@ -390,10 +390,10 @@ export function AppActions({
             ? (updateMutation.error?.message ?? tk("updateFailed"))
             : undefined
         }
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={updateMutation.isPending}
         onCancel={() => setUpdateConfirmOpen(false)}
-        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
+        confirmLabel={tCommon("confirm")}
         confirmLoading={updateMutation.isPending}
         confirmDisabled={
           isVmControlPending || updateMutation.isPending || !updateVersionId
@@ -425,10 +425,10 @@ export function AppActions({
             ? (freezeMutation.error?.message ?? tk("freezeFailed"))
             : undefined
         }
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={freezeMutation.isPending}
         onCancel={() => setFreezeConfirmOpen(false)}
-        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
+        confirmLabel={tCommon("confirm")}
         confirmLoading={freezeMutation.isPending}
         confirmDisabled={isVmControlPending || freezeMutation.isPending}
         onConfirm={() => {
@@ -450,10 +450,10 @@ export function AppActions({
             ? (unfreezeMutation.error?.message ?? tk("unfreezeFailed"))
             : undefined
         }
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={unfreezeMutation.isPending}
         onCancel={() => setUnfreezeConfirmOpen(false)}
-        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
+        confirmLabel={tCommon("confirm")}
         confirmLoading={unfreezeMutation.isPending}
         confirmDisabled={isVmControlPending || unfreezeMutation.isPending}
         onConfirm={() => {
@@ -471,7 +471,7 @@ export function AppActions({
         onOpenChange={setUninstallOpen}
         title={tk("namedAction.uninstall", { name: app.display_name })}
         description={t("confirmUninstall")}
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={uninstallMutation.isPending}
         onCancel={() => setUninstallOpen(false)}
         destructive
@@ -505,13 +505,13 @@ export function AppActions({
             ? switchVersionMutation.error?.message || tk("switchFailed")
             : undefined
         }
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={switchVersionMutation.isPending}
         onCancel={() => {
           setSwitchConfirmOpen(false)
           setSelectedSwitchVersionId("")
         }}
-        confirmLabel={tAll("appboxmanager.fileExplorer.confirm")}
+        confirmLabel={tCommon("confirm")}
         confirmLoading={switchVersionMutation.isPending}
         confirmDisabled={
           isVmControlPending ||
@@ -554,6 +554,7 @@ function CustomButtonItem({
   onConfirm: (payload?: Record<string, unknown>) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   const tk = useTranslations("kumo.installed")
   const [open, setOpen] = useState(false)
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({})
@@ -674,7 +675,7 @@ function CustomButtonItem({
         description={
           button.dialogText ?? tk("runQuestion", { label: button.label })
         }
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         onCancel={() => setOpen(false)}
         confirmLabel={tk("run")}
         onConfirm={handleConfirm}

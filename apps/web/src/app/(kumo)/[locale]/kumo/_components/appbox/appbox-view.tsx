@@ -99,7 +99,7 @@ export function AppboxView({
   }
 
   const cylo = cyloState.data
-  // Apps on a restarting or migrating Appbox show as that, as in the current design.
+  // Apps on a restarting or migrating Appbox show as that, as in the older design.
   const appsWithEffectiveStatus: Loadable<InstalledApp[]> =
     apps.status === "ready"
       ? {

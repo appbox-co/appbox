@@ -154,6 +154,7 @@ export function BuyAddressLink({
  */
 export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const t = useTranslations("kumo.ipv4")
+  const tCommon = useTranslations("kumo.common")
   const { data: addresses, isLoading, error } = useMyDedicatedIpv4()
   const { data: cylos } = useCylosSummary()
   const { data: installed } = useInstalledApps()
@@ -522,7 +523,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         title={actionText.title}
         description={actionText.description}
         error={actionOpen ? dialogError : undefined}
-        cancelLabel={t("cancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={busy}
         onCancel={() => setActionOpen(false)}
         confirmLabel={actionText.confirm}

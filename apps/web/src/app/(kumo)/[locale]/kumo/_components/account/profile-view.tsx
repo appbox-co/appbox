@@ -57,7 +57,7 @@ function DisplayName({
 }) {
   const t = useTranslations("account")
   const tc = useTranslations("common")
-  const tKeys = useTranslations("account.apiKeys")
+  const tCommon = useTranslations("kumo.common")
   const tKumo = useTranslations("kumo.account")
   const [editing, setEditing] = useState(false)
   const [value, setValue] = useState("")
@@ -94,7 +94,7 @@ function DisplayName({
             setEditing(true)
           }}
         >
-          {tKeys("edit")}
+          {tCommon("edit")}
         </Button>
       </>
     )
@@ -120,10 +120,10 @@ function DisplayName({
         disabled={saving}
         onClick={() => void save()}
       >
-        {tKeys("save")}
+        {tCommon("save")}
       </Button>
       <Button variant="ghost" disabled={saving} onClick={cancel}>
-        {tKeys("cancel")}
+        {tCommon("cancel")}
       </Button>
     </>
   )
@@ -175,7 +175,6 @@ function PasswordForm({
       toast.success(t("password.successSigningOut"))
       reset()
     } catch {
-      // The current form's own message, which has no translation string.
       toast.error(tKumo("profile.passwordFailed"))
     }
   }

@@ -5,7 +5,7 @@ import { getPasskey, PasskeyCancelled } from "./webauthn"
 
 /*
  * What the sign-in pages send, kept apart from what they render. The requests
- * are the current design's sign-in pages', unchanged.
+ * are the older design's sign-in pages', unchanged.
  */
 
 export type SignInResult =
@@ -209,7 +209,7 @@ async function passkeySignIn(
 
 /**
  * Signing in sets the session cookie in a route handler, so the page after it
- * is a full load, as in the current design: the client router would otherwise
+ * is a full load, as in the older design: the client router would otherwise
  * reuse the signed-out state.
  */
 export function signInActions(locale: string): SignInActions {

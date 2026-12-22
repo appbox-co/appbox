@@ -104,6 +104,7 @@ export function FileList({
 }: FileListProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
   const tKumo = useTranslations("kumo.appbox")
+  const tCommon = useTranslations("kumo.common")
   const [sort, setSort] = useState<SortState<SortKey>>(DEFAULT_SORT)
 
   const sortKey = sort?.key ?? DEFAULT_SORT.key
@@ -177,7 +178,7 @@ export function FileList({
                 />
               ))}
               <Table.Head>
-                <span className="sr-only">{tKumo("actions")}</span>
+                <span className="sr-only">{tCommon("actions")}</span>
               </Table.Head>
             </Table.Row>
           </Table.Header>

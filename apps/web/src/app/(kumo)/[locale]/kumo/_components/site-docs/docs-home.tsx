@@ -135,6 +135,7 @@ export function SiteDocsHome({
   icons: Record<string, string>
 }) {
   const t = useTranslations("kumo.docs")
+  const tCommon = useTranslations("kumo.common")
   const tDocs = useTranslations("docs")
   // The catalogue's URL filters; the docs use only the search, `q`.
   const { filters, setFilters } = useAppStoreFilters()
@@ -200,7 +201,7 @@ export function SiteDocsHome({
                 description={t("emptyText")}
                 contents={
                   <Button variant="secondary" onClick={clear}>
-                    {t("clearSearch")}
+                    {tCommon("clearSearch")}
                   </Button>
                 }
               />

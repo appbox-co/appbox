@@ -19,7 +19,7 @@ async function fetchInstallCount(): Promise<number | null> {
   }
 }
 
-/** The live install total, polled like the current page's counter; hidden when it can't be read. */
+/** The live install total, polled like the older page's counter; hidden when it can't be read. */
 export function InstallCounter() {
   const t = useTranslations("kumo.home")
   const [count, setCount] = useState<number | null>(null)

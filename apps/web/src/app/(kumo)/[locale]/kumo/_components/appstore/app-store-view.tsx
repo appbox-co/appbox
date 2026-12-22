@@ -31,7 +31,7 @@ const SORT_OPTIONS = [
   { value: "slots_desc", labelKey: "sortSlotsDesc" }
 ] as const
 
-/** Slot sizes the catalogue uses, matching the current App Store filter. */
+/** Slot sizes the catalogue uses, matching the older App Store filter. */
 const SLOT_OPTIONS = ["1", "2", "3", "5", "10", "12"]
 
 const NOT_INSTALLED: InstalledCounts = new Map()
@@ -71,6 +71,7 @@ function AppGrid({
   const t = useTranslations("appstore")
   const tc = useTranslations("common")
   const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
 
   if (apps.status === "loading") {
     return (
@@ -102,7 +103,7 @@ function AppGrid({
           description={t("search.noResultsDescription")}
           contents={
             <Button variant="secondary" onClick={onReset}>
-              {tKumo("clearFilters")}
+              {tCommon("clearFilters")}
             </Button>
           }
         />

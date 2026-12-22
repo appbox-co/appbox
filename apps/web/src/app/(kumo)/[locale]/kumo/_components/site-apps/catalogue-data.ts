@@ -1,6 +1,6 @@
 /*
  * Data for the public catalogue and app pages, read on the server from the
- * public API (no sign-in). Every request is cached by fetch, as on the current
+ * public API (no sign-in). Every request is cached by fetch, as on the older
  * marketing pages, so these calls cost little after the first.
  */
 import { cache } from "react"
@@ -34,15 +34,26 @@ export interface ListedApp extends CardApp {
  * time is more than the API can answer.
  */
 const CONCURRENT_READS = 6
+/** A read that takes longer gives up its place, so a stuck API can't hold every page. */
+const READ_TIMEOUT_MS = 5_000
 let running = 0
 const waiting: (() => void)[] = []
+
+function timeout() {
+  return new Promise<never>((_, reject) => {
+    setTimeout(
+      () => reject(new Error(`No answer in ${READ_TIMEOUT_MS / 1000} s`)),
+      READ_TIMEOUT_MS
+    )
+  })
+}
 
 /** Runs `read` when fewer than CONCURRENT_READS others are running. */
 export async function limited<T>(read: () => Promise<T>): Promise<T> {
   if (running < CONCURRENT_READS) running++
   else await new Promise<void>((resolve) => waiting.push(resolve))
   try {
-    return await read()
+    return await Promise.race([read(), timeout()])
   } finally {
     // The next in line takes this one's place; with none, the place is free.
     const next = waiting.shift()
