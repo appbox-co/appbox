@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode
 } from "react"
+import { useTranslations } from "next-intl"
 import { CommandPalette } from "@cloudflare/kumo"
 import { HardDrivesIcon } from "@phosphor-icons/react"
 import type { CyloSummary } from "@/api/cylos/cylos"
@@ -32,16 +33,6 @@ export interface SearchGroup {
   items: SearchItem[]
 }
 
-const COPY = {
-  placeholder: "Search apps, Appboxes and pages",
-  empty: "Nothing matches that search",
-  apps: "Apps",
-  appboxes: "Appboxes",
-  navigate: "to navigate",
-  select: "to open",
-  newTab: "in a new tab"
-} as const
-
 /** Rows per group before the user types, and once they have. */
 const IDLE_LIMIT = 6
 const MATCH_LIMIT = 12
@@ -56,7 +47,8 @@ export function useQuickSearch() {
 /** Search entries for every installed app (pinned first) and every Appbox. */
 export function buildSearchGroups(
   cylos: CyloSummary[],
-  appsByCylo: ReadonlyMap<number, StripApp[]>
+  appsByCylo: ReadonlyMap<number, StripApp[]>,
+  labels: { apps: string; appboxes: string }
 ): SearchGroup[] {
   const apps = cylos.flatMap((cylo) =>
     (appsByCylo.get(cylo.id) ?? []).map((app) => ({ app, cylo }))
@@ -67,7 +59,7 @@ export function buildSearchGroups(
   return [
     {
       id: "apps",
-      label: COPY.apps,
+      label: labels.apps,
       items: apps.map(({ app, cylo }) => ({
         id: `app-${app.id}`,
         title: app.name,
@@ -78,7 +70,7 @@ export function buildSearchGroups(
     },
     {
       id: "appboxes",
-      label: COPY.appboxes,
+      label: labels.appboxes,
       items: cylos.map((cylo) => ({
         id: `cylo-${cylo.id}`,
         title: cylo.name,
@@ -130,9 +122,10 @@ interface QuickSearchProviderProps {
  */
 export function QuickSearchProvider({
   groups,
-  placeholder = COPY.placeholder,
+  placeholder,
   children
 }: QuickSearchProviderProps) {
+  const t = useTranslations("kumo.shell")
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -177,7 +170,7 @@ export function QuickSearchProvider({
         onSelect={(item, { newTab }) => go(item, newTab)}
       >
         <CommandPalette.Input
-          placeholder={placeholder}
+          placeholder={placeholder ?? t("searchPlaceholder")}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="none"
@@ -216,20 +209,20 @@ export function QuickSearchProvider({
               </CommandPalette.Group>
             )}
           </CommandPalette.Results>
-          <CommandPalette.Empty>{COPY.empty}</CommandPalette.Empty>
+          <CommandPalette.Empty>{t("searchEmpty")}</CommandPalette.Empty>
         </CommandPalette.List>
         <CommandPalette.Footer>
           <span className="flex items-center gap-2">
             <Key>↑↓</Key>
-            {COPY.navigate}
+            {t("toNavigate")}
           </span>
           <span className="flex items-center gap-2">
             <Key>↵</Key>
-            {COPY.select}
+            {t("toOpen")}
           </span>
           <span className="flex items-center gap-2">
             <Key>⌘↵</Key>
-            {COPY.newTab}
+            {t("inNewTab")}
           </span>
         </CommandPalette.Footer>
       </CommandPalette.Root>

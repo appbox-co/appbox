@@ -1,11 +1,10 @@
 "use client"
 
 import type { KeyboardEventHandler, ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { Button, Dialog } from "@cloudflare/kumo"
 import { XIcon } from "@phosphor-icons/react"
-
-const COPY = { close: "Close" } as const
 
 /**
  * A screenshot at full size: as wide as the screen allows while the whole
@@ -33,6 +32,8 @@ export function ScreenshotDialog({
   controls?: ReactNode
   onKeyDown?: KeyboardEventHandler<HTMLDivElement>
 }) {
+  const tCommon = useTranslations("kumo.common")
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog
@@ -50,7 +51,7 @@ export function ScreenshotDialog({
                   variant="ghost"
                   shape="square"
                   icon={XIcon}
-                  aria-label={COPY.close}
+                  aria-label={tCommon("close")}
                 />
               }
             />

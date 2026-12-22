@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { Banner, Empty, InputGroup, Pagination, Table } from "@cloudflare/kumo"
+import { Banner, Empty, InputGroup, Table } from "@cloudflare/kumo"
 import {
   MagnifyingGlassIcon,
   PackageIcon,
@@ -21,17 +21,12 @@ import {
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, type Loadable } from "../shared"
 import { AppIcon } from "../ui/app-icon"
+import { PageControls } from "../ui/paged-rows"
 import { LinesSkeleton } from "../ui/skeletons"
 
 export type { InstanceAction }
 
 const PAGE_SIZE = 5
-
-const COPY = {
-  selectAll: "Select all installs on this page",
-  select: (name: string) => `Select ${name}`,
-  loadFailed: "Could not load your installs of this app."
-} as const
 
 interface AppInstancesProps {
   instances: Loadable<InstalledApp[]>
@@ -42,6 +37,8 @@ interface AppInstancesProps {
 /** The signed-in user's installs of one app, with per-row and bulk power controls. */
 export function AppInstances({ instances, onAction }: AppInstancesProps) {
   const t = useTranslations("appboxmanager.installedApps")
+  const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
   const locale = useLocale()
 
   const [query, setQuery] = useState("")
@@ -59,7 +56,7 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
         <Banner
           variant="error"
           icon={<WarningCircleIcon weight="fill" />}
-          title={COPY.loadFailed}
+          title={tKumo("loadInstallsFailed")}
         />
       </div>
     )
@@ -153,7 +150,7 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
                     Boolean(checked)
                   )
                 }
-                aria-label={COPY.selectAll}
+                aria-label={tKumo("selectAll")}
               />
               <Table.Head>{t("name")}</Table.Head>
               <Table.Head className="hidden lg:table-cell">
@@ -170,7 +167,7 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
                 {t("installedDate")}
               </Table.Head>
               <Table.Head>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{tCommon("actions")}</span>
               </Table.Head>
             </Table.Row>
           </Table.Header>
@@ -186,7 +183,7 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
                     onCheckedChange={(checked) =>
                       toggle([app.id], Boolean(checked))
                     }
-                    aria-label={COPY.select(app.display_name)}
+                    aria-label={tKumo("select", { name: app.display_name })}
                   />
                   <Table.Cell>
                     <span className="flex items-center gap-2.5">
@@ -243,11 +240,11 @@ export function AppInstances({ instances, onAction }: AppInstancesProps) {
 
       {matches.length > PAGE_SIZE && (
         <div className="border-t border-kumo-hairline p-3">
-          <Pagination
+          <PageControls
             page={currentPage}
             setPage={setPage}
             perPage={PAGE_SIZE}
-            totalCount={matches.length}
+            total={matches.length}
             controls="simple"
           />
         </div>

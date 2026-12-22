@@ -2,7 +2,7 @@
  * One docs page on Kumo. A server component, so the MDX renders on the
  * server; "On this page" and the copy button are small client components.
  */
-import { getFormatter } from "next-intl/server"
+import { getFormatter, getTranslations } from "next-intl/server"
 import {
   CaretRightIcon,
   ChatCircleTextIcon,
@@ -16,17 +16,6 @@ import { articleMdxComponents } from "../ui/article-mdx"
 import { CopyButton } from "../ui/copy-button"
 import { OnThisPage, type PageSection } from "../ui/on-this-page"
 import type { DocLink } from "./docs-data"
-
-const COPY = {
-  docs: "Docs",
-  breadcrumb: "Breadcrumb",
-  updated: (date: string) => `Updated ${date}`,
-  pager: "Previous and next page",
-  previous: "Previous",
-  next: "Next",
-  edit: "Edit this page",
-  discussion: "Start a discussion"
-} as const
 
 export async function SiteDocView({
   page,
@@ -50,6 +39,9 @@ export async function SiteDocView({
   /** The catalogue, for links in the page to apps in the App Store. */
   apps: { id?: number; display_name: string }[]
 }) {
+  const t = await getTranslations("kumo.docs")
+  const tCommon = await getTranslations("kumo.common")
+  const tDocs = await getTranslations("docs")
   const format = await getFormatter()
   const github = siteConfig.links.github.url
 
@@ -57,8 +49,8 @@ export async function SiteDocView({
     <div className="ks-doc">
       <article className="ks-docs-main">
         <header className="ks-doc-head">
-          <nav aria-label={COPY.breadcrumb} className="ks-crumbs">
-            <Link href={kumoRoutes.docs}>{COPY.docs}</Link>
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
+            <Link href={kumoRoutes.docs}>{tDocs("docs")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span>{section.title}</span>
           </nav>
@@ -68,14 +60,14 @@ export async function SiteDocView({
             {page.updated && (
               <>
                 <time dateTime={page.updated}>
-                  {COPY.updated(
-                    format.dateTime(new Date(page.updated), {
+                  {t("updated", {
+                    date: format.dateTime(new Date(page.updated), {
                       year: "numeric",
                       month: "short",
                       day: "numeric",
                       timeZone: "UTC"
                     })
-                  )}
+                  })}
                 </time>
                 <span className="ks-sep" aria-hidden="true" />
               </>
@@ -93,16 +85,16 @@ export async function SiteDocView({
         </div>
 
         {(previous || next) && (
-          <nav aria-label={COPY.pager} className="ks-doc-pager">
+          <nav aria-label={t("pager")} className="ks-doc-pager">
             {previous && (
               <Link href={kumoRoutes.doc(previous.path)}>
-                <span>{COPY.previous}</span>
+                <span>{t("previous")}</span>
                 <strong>{previous.title}</strong>
               </Link>
             )}
             {next && (
               <Link href={kumoRoutes.doc(next.path)} className="ks-doc-next">
-                <span>{COPY.next}</span>
+                <span>{t("next")}</span>
                 <strong>{next.title}</strong>
               </Link>
             )}
@@ -120,7 +112,7 @@ export async function SiteDocView({
               rel="noopener noreferrer"
             >
               <PencilSimpleIcon size={14} aria-hidden="true" />
-              {COPY.edit}
+              {t("edit")}
             </a>
             <a
               href={`${github}/discussions/new/choose`}
@@ -128,7 +120,7 @@ export async function SiteDocView({
               rel="noopener noreferrer"
             >
               <ChatCircleTextIcon size={14} aria-hidden="true" />
-              {COPY.discussion}
+              {t("discussion")}
             </a>
           </div>
         </div>
