@@ -9,7 +9,6 @@ import {
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
-import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../../_lib/use-account-shell"
 import { useInstanceActions } from "../../../_lib/use-instance-actions"
@@ -67,7 +66,6 @@ function KumoAppDetail({ appId }: { appId: number }) {
       width="wide"
       title={app?.display_name ?? t("title")}
       parents={[{ label: t("title"), href: kumoRoutes.appStore }]}
-      currentDesignHref={ROUTES.APP_STORE_APP(appId)}
       {...shell}
     >
       <AppDetailView

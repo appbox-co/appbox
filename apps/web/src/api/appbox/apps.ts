@@ -1,5 +1,6 @@
 // Server-side function to fetch all apps
 import type { App } from "./hooks/use-apps"
+import { publicRead } from "./public-read"
 
 // The API the rest of the app uses, so staging reads its own catalogue.
 const API_BASE_URL =
@@ -7,7 +8,7 @@ const API_BASE_URL =
 
 export async function getApps(all: boolean = false): Promise<App[]> {
   try {
-    const response = await fetch(
+    const response = await publicRead(
       `${API_BASE_URL}/apps/public/all${all ? "" : "/1"}`,
       {
         headers: {

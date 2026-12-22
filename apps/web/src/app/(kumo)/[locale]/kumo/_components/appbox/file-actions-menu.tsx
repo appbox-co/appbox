@@ -37,6 +37,7 @@ export function FileActionsMenu({
   onDownload
 }: FileActionsMenuProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
+  const tKumo = useTranslations("kumo.appbox")
 
   return (
     <DropdownMenu>
@@ -47,7 +48,7 @@ export function FileActionsMenu({
             size="sm"
             shape="square"
             icon={DotsThreeIcon}
-            aria-label={`${item.name} actions`}
+            aria-label={tKumo("itemActions", { name: item.name })}
           />
         }
       />

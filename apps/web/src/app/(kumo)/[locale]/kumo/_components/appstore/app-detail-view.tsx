@@ -38,40 +38,6 @@ import { Markdown } from "./markdown"
 import { extractScreenshots } from "./screenshot-data"
 import { VersionsTable } from "./versions-table"
 
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  notFoundTitle: "App not found",
-  notFoundHint: "The requested app could not be found.",
-  backToStore: "Back to the App Store",
-  featured: "Featured",
-  install: "Install",
-  usesSlots: (count: number) =>
-    `Uses ${count} app slot${count === 1 ? "" : "s"} on your Appbox.`,
-  minimumPlan: (plan: string) => `Available from the ${plan} plan`,
-  minimumPlanHint:
-    "None of your Appboxes are on a plan that includes this app.",
-  rate: "Rate this app",
-  upvote: (count: number) => `Upvote. ${count} votes`,
-  downvote: (count: number) => `Downvote. ${count} votes`,
-  about: "About",
-  versions: "Versions",
-  noVersions: "No versions available.",
-  yourInstalls: "Your installs",
-  details: "Details",
-  version: "Version",
-  appSlots: "App slots",
-  publisher: "Publisher",
-  added: "Added",
-  updated: "Updated",
-  resources: "Resources",
-  developer: "Developer site",
-  documentation: "Documentation",
-  support: "Help and support"
-} as const
-
 export interface AppDetailViewProps {
   app: Loadable<AppStoreItem>
   versions: Loadable<AppVersion[]>
@@ -98,6 +64,8 @@ function Versions({
   versions: Loadable<AppVersion[]>
   fallbackSlots: number
 }) {
+  const t = useTranslations("kumo.appstore")
+
   if (versions.status === "loading") {
     return (
       <div className="grid gap-3 p-4">
@@ -107,7 +75,7 @@ function Versions({
     )
   }
   if (versions.status === "error" || versions.data.length === 0) {
-    return <p className="px-5 py-4 text-kumo-subtle">{COPY.noVersions}</p>
+    return <p className="px-5 py-4 text-kumo-subtle">{t("noVersions")}</p>
   }
   return (
     <VersionsTable versions={versions.data} fallbackSlots={fallbackSlots} />
@@ -155,6 +123,8 @@ export function AppDetailView({
   comments
 }: AppDetailViewProps) {
   const t = useTranslations("appstore")
+  const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
   const formatDate = useDayFormat()
 
   if (appState.status === "loading") return <DetailSkeleton />
@@ -165,11 +135,11 @@ export function AppDetailView({
         <Empty
           className={EMPTY_IN_CARD}
           icon={<PackageIcon size={40} />}
-          title={COPY.notFoundTitle}
-          description={COPY.notFoundHint}
+          title={tKumo("notFoundTitle")}
+          description={tKumo("notFoundHint")}
           contents={
             <LinkButton href={kumoRoutes.appStore} variant="secondary">
-              {COPY.backToStore}
+              {tKumo("backToAppStore")}
             </LinkButton>
           }
         />
@@ -190,9 +160,9 @@ export function AppDetailView({
   const disabled = app.enabled === 0
   const links = (
     [
-      [COPY.developer, app.devsite],
-      [COPY.documentation, app.documentation_url],
-      [COPY.support, app.helpsite]
+      [tKumo("developerSite"), app.devsite],
+      [tKumo("documentation"), app.documentation_url],
+      [t("app.helpSupport"), app.helpsite]
     ] as const
   ).flatMap(([label, href]) => (href ? [{ label, href }] : []))
 
@@ -215,7 +185,7 @@ export function AppDetailView({
                 </Badge>
               ))}
               {app.featured === 1 && (
-                <Badge variant="blue">{COPY.featured}</Badge>
+                <Badge variant="blue">{tKumo("featured")}</Badge>
               )}
               <InstalledBadge count={installedCount} />
             </div>
@@ -237,12 +207,12 @@ export function AppDetailView({
             appName={app.display_name}
           />
 
-          <Panel title={COPY.about}>
+          <Panel title={tKumo("about")}>
             <Markdown content={app.description} />
           </Panel>
 
           <Panel
-            title={COPY.versions}
+            title={t("app.versions")}
             count={
               versions.status === "ready" ? versions.data.length : undefined
             }
@@ -252,7 +222,7 @@ export function AppDetailView({
           </Panel>
 
           <Panel
-            title={COPY.yourInstalls}
+            title={tKumo("yourInstalls")}
             count={instances.status === "ready" ? installedCount : undefined}
             flush
           >
@@ -276,10 +246,10 @@ export function AppDetailView({
               disabled={disabled}
               onClick={onInstall}
             >
-              {disabled ? t("app.disabled") : COPY.install}
+              {disabled ? t("app.disabled") : t("app.install")}
             </Button>
             <p className="text-center text-kumo-subtle">
-              {COPY.usesSlots(slots)}
+              {tKumo("usesSlots", { count: slots })}
             </p>
 
             {minimumPlan && (
@@ -292,9 +262,11 @@ export function AppDetailView({
                   </span>
                   <div className="grid gap-0.5">
                     <p className="font-medium">
-                      {COPY.minimumPlan(minimumPlan.name)}
+                      {tKumo("minimumPlan", { plan: minimumPlan.name })}
                     </p>
-                    <p className="text-kumo-subtle">{COPY.minimumPlanHint}</p>
+                    <p className="text-kumo-subtle">
+                      {tKumo("minimumPlanHint")}
+                    </p>
                   </div>
                 </div>
                 {minimumPlan.upgradeUrl && (
@@ -313,11 +285,11 @@ export function AppDetailView({
             )}
 
             <div className="flex items-center justify-between gap-3 border-t border-kumo-hairline pt-3">
-              <span className="text-kumo-subtle">{COPY.rate}</span>
+              <span className="text-kumo-subtle">{tKumo("rate")}</span>
               <span className="flex items-center gap-1.5">
                 <Button
                   size="sm"
-                  aria-label={COPY.upvote(app.upvotes)}
+                  aria-label={tKumo("upvoteLabel", { count: app.upvotes })}
                   aria-pressed={upvoted}
                   disabled={votePending}
                   icon={
@@ -332,7 +304,7 @@ export function AppDetailView({
                 </Button>
                 <Button
                   size="sm"
-                  aria-label={COPY.downvote(app.downvotes)}
+                  aria-label={tKumo("downvoteLabel", { count: app.downvotes })}
                   aria-pressed={downvoted}
                   disabled={votePending}
                   icon={
@@ -350,26 +322,28 @@ export function AppDetailView({
           </div>
 
           <div className="order-last grid grid-cols-1 gap-4 lg:order-none">
-            <Panel title={COPY.details}>
+            <Panel title={tCommon("details")}>
               <dl className="-my-2 divide-y divide-kumo-hairline">
-                <DetailRow label={COPY.version}>
+                <DetailRow label={t("app.version")}>
                   <span className="font-mono text-[0.9em]">
                     {app.version || "—"}
                   </span>
                 </DetailRow>
-                <DetailRow label={COPY.appSlots}>{slots}</DetailRow>
-                <DetailRow label={COPY.publisher}>{app.publisher}</DetailRow>
-                <DetailRow label={COPY.added}>
+                <DetailRow label={tKumo("appSlots")}>{slots}</DetailRow>
+                <DetailRow label={tKumo("publisher")}>
+                  {app.publisher}
+                </DetailRow>
+                <DetailRow label={t("app.added")}>
                   {formatDate(app.created_at)}
                 </DetailRow>
-                <DetailRow label={COPY.updated}>
+                <DetailRow label={tKumo("updated")}>
                   {formatDate(app.updated_at)}
                 </DetailRow>
               </dl>
             </Panel>
 
             {links.length > 0 && (
-              <Panel title={COPY.resources}>
+              <Panel title={tKumo("resources")}>
                 <ul className="grid list-none gap-2">
                   {links.map((link) => (
                     <li key={link.label}>

@@ -2,6 +2,7 @@
  * What the public app page shows, worked out from the app's public details.
  * A plain module: the page reads it on the server, the slider in the browser.
  */
+import type { useTranslations } from "next-intl"
 import type { AppDetails, AppVersion } from "@/api/appbox/hooks/use-app-details"
 import { parseMarketingBlocks } from "@/lib/marketing/marketing-content"
 import type {
@@ -14,6 +15,8 @@ import type {
   MetaBlock
 } from "@/types/marketing-blocks"
 import { apiDate } from "../ui/api-date"
+
+type Translate = ReturnType<typeof useTranslations<"kumo.appPage">>
 
 /** The resources a version starts with, before any boost. 0 means no limit. */
 export interface BaseResources {
@@ -93,26 +96,22 @@ export function baseResources(
   }
 }
 
-export function slotCount(count: number) {
-  return `${count} app slot${count === 1 ? "" : "s"}`
-}
-
 export function gigabytes(value: number) {
   return `${Number.isInteger(value) ? value : value.toFixed(1)} GB`
 }
 
 /** The line under Install: "1 app slot · minimum 4 GB memory · no CPU limit". */
-export function requirementsLine(base: BaseResources) {
-  const { memory, cpus } = base
-  const minimum =
+export function requirementsLine(base: BaseResources, t: Translate) {
+  const { memory, cpus, slots } = base
+  const key =
     memory && cpus
-      ? `minimum ${gigabytes(memory)} memory, ${cpus} CPUs`
+      ? "requirementsBoth"
       : memory
-        ? `minimum ${gigabytes(memory)} memory · no CPU limit`
+        ? "requirementsMemory"
         : cpus
-          ? `minimum ${cpus} CPUs · no memory limit`
-          : "no memory or CPU limit"
-  return `${slotCount(base.slots)} · ${minimum}`
+          ? "requirementsCpus"
+          : "requirementsNone"
+  return t(key, { slots, memory: gigabytes(memory), cpus })
 }
 
 /**
@@ -135,13 +134,14 @@ export interface SettingRow {
   required: boolean
 }
 
+/** The message that says what each field type asks for. */
 const FIELD_KINDS: Record<string, string> = {
-  password: "A password you choose",
-  email: "An email address",
-  number: "A number",
-  selector: "A choice from a list",
-  switch: "On or off",
-  date: "A date"
+  password: "fieldPassword",
+  email: "fieldEmail",
+  number: "fieldNumber",
+  selector: "fieldSelector",
+  switch: "fieldSwitch",
+  date: "fieldDate"
 }
 
 /** Field types the install form draws but nobody fills in. */
@@ -150,28 +150,34 @@ const UNFILLED = new Set(["hidden", "spacer", "staticText", "externalURL"])
 export function settingRows(
   app: AppDetails,
   versionCount: number,
-  current: AppVersion | undefined
+  current: AppVersion | undefined,
+  t: Translate
 ): SettingRow[] {
   const rows: SettingRow[] = [
-    { name: "Appbox", what: "The Appbox to install it on", required: true }
+    { name: "Appbox", what: t("settingAppbox"), required: true }
   ]
   if (versionCount > 1 && current) {
     rows.push({
-      name: "Version",
-      what: `One of ${versionCount}. ${current.version} unless you pick another.`,
+      name: t("settingVersion"),
+      what: t("settingVersionWhat", {
+        count: versionCount,
+        version: current.version
+      }),
       required: true
     })
   }
   rows.push({
-    name: "Subdomain",
-    what: `The start of its address, such as ${app.subdomain || app.display_name.toLowerCase().replace(/[^a-z0-9]+/g, "")}.mybox.appboxes.co`,
+    name: t("settingSubdomain"),
+    what: t("settingSubdomainWhat", {
+      address: `${app.subdomain || app.display_name.toLowerCase().replace(/[^a-z0-9]+/g, "")}.mybox.appboxes.co`
+    }),
     required: true
   })
   for (const field of Object.values(app.customFields ?? {})) {
     if (UNFILLED.has(field.type)) continue
     rows.push({
       name: field.label,
-      what: FIELD_KINDS[field.type] ?? "Text",
+      what: t(FIELD_KINDS[field.type] ?? "fieldText"),
       required: (field.validate ?? []).some(
         (rule) =>
           rule === "required" ||
