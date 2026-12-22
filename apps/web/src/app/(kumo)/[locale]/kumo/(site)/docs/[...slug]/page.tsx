@@ -7,7 +7,7 @@ import { SiteDocView } from "../../../_components/site-docs/doc-view"
 import { getDoc } from "../../../_components/site-docs/docs-data"
 import { pageMetadata } from "../../../_components/site/page-metadata"
 
-// Rendered on the first visit, then kept until the next deploy.
+// Rendered on the first visit, then again at most once an hour.
 export const generateStaticParams = () => []
 
 interface KumoDocPageProps {

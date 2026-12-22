@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site"
 import { getPathname } from "@/i18n/routing"
+import type { LocaleOptions } from "@/lib/opendocs/types/i18n"
+import { getObjectValueByLocale } from "@/lib/opendocs/utils/locale"
 import { absoluteUrl } from "@/lib/utils"
 
 interface PageMetadata {
@@ -8,6 +10,7 @@ interface PageMetadata {
   /** The page's public path, from kumoRoutes. */
   path: string
   title: string
+  /** Left out, the site's own description is used. */
   description?: string
   keywords?: string[]
   /** What a shared link shows, when it isn't the site's own picture. */
@@ -21,7 +24,10 @@ export function pageMetadata({
   locale,
   path,
   title,
-  description,
+  description = getObjectValueByLocale(
+    siteConfig.description,
+    locale as LocaleOptions
+  ),
   keywords,
   image,
   article

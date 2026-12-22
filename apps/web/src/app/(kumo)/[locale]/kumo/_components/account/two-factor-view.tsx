@@ -144,7 +144,7 @@ function RecoveryCodes({
 /* -------------------------------------------------------------------------- */
 
 /**
- * The current page's flow, unchanged: try without a code first; the API then
+ * The older page's flow, unchanged: try without a code first; the API then
  * says whether it wants a recent sign-in, a code, or neither. After signing
  * in again the code form shows. `submit` sends the change with a code (empty
  * at first); once it succeeds the form closes and `onDone` runs.
@@ -332,7 +332,7 @@ function DisableTwoFactor({
           </p>
           {useRecovery ? (
             // A pasted recovery code is tidied (letters and digits, upper
-            // case) before it is used, as on the current page.
+            // case) before it is used, as on the older page.
             <div
               onPaste={(event) => {
                 const text = event.clipboardData

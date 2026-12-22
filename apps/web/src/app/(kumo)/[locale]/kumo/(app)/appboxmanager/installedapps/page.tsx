@@ -25,7 +25,7 @@ export default function KumoInstalledAppsPage() {
   const unpinMutation = useMutation({ mutationFn: unpinApp })
 
   // Apps on an Appbox that is being migrated show as migrating, as in the
-  // current design.
+  // older design.
   const migrating = new Set(
     (cylosSummary.data ?? [])
       .filter((cylo) => cylo.is_migrating)

@@ -19,7 +19,7 @@ export default function KumoApiKeysPage() {
   const apiKeys = useApiKeys()
   const scopes = useApiKeyScopes()
 
-  // Every write is followed by a fresh list, as on the current page. The view
+  // Every write is followed by a fresh list, as on the older page. The view
   // is not kept waiting for it.
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: queryKeys.apiKeys.all })

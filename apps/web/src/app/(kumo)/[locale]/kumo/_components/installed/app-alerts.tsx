@@ -15,7 +15,7 @@ import type { JobProgressData } from "@/lib/websocket/types"
 import { useRelativeTime } from "../ui/short-date"
 
 /* -------------------------------------------------------------------------- */
-/*  State logic, unchanged from the current design                             */
+/*  State logic, unchanged from the older design                             */
 /* -------------------------------------------------------------------------- */
 
 interface StateConfig {
@@ -265,7 +265,7 @@ interface AppAlertsProps {
 /**
  * What is going on with the app or its Appbox right now: suspended, being
  * migrated, short of space, or in the middle of an install, update or removal.
- * Same states and wording as the current design, as plain notices in place of
+ * Same states and wording as the older design, as plain notices in place of
  * its animated scenes.
  */
 export function AppAlerts({

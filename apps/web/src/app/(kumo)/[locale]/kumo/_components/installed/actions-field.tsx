@@ -22,7 +22,7 @@ import { FieldError, withRequiredMark } from "../ui/field-parts"
 
 /**
  * One field of a custom button's form: the custom buttons' share of the
- * current design's FormFieldRenderer. It covers the types a button field can
+ * older design's FormFieldRenderer. It covers the types a button field can
  * map to (select, toggle, textarea, password, number, email and text).
  *
  * The install dialog's own field renderer is not reused because it treats
@@ -56,7 +56,7 @@ export function ActionFormField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the current design: the value seeds the
+          // Uncontrolled, as in the older design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}

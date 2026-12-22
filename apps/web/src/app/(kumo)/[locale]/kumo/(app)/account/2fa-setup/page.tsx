@@ -35,7 +35,7 @@ export default function KumoTwoFactorPage() {
   const regenerate = useRegenerateRecoveryCodes()
   const disable2FA = useDisable2FA()
 
-  // As on the current page: the session's own flag is checked fresh on every
+  // As on the older page: the session's own flag is checked fresh on every
   // page load, so it is safe to show at once; the status request overrides it
   // when it answers, and adds the detail.
   const enabled =
@@ -49,7 +49,7 @@ export default function KumoTwoFactorPage() {
         enabled={enabled}
         status={twoFactorStatus}
         onStartSetup={() => generate2FA.mutateAsync()}
-        // The current page's steps, unchanged: turning two-factor on ends the
+        // The older page's steps, unchanged: turning two-factor on ends the
         // session on the server, so this page stops asking it for anything
         // and clears its own copy before the recovery codes are shown.
         onVerify={async (code) => {

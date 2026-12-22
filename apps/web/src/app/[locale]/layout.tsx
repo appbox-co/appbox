@@ -16,6 +16,7 @@ import { PostHogProvider } from "@/providers/posthog-provider"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { ThemeProvider } from "@/providers/theme-provider"
 import "@/styles/custom-styles.css"
+import "@/styles/consent-banner.css"
 
 interface AppLayoutProps {
   children: React.ReactNode

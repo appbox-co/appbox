@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware"
 import { NextRequest, NextResponse } from "next/server"
 import { routing } from "@/i18n/routing-config"
+import { REQUESTED_PATH_HEADER } from "@/lib/auth/requested-path"
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -50,10 +51,10 @@ function getLocaleFromPath(pathname: string): string | null {
  * The pages served from app/(kumo)/[locale]/kumo, by their public path. The
  * rest are still the older design's, in app/[locale]: the admin area, the App
  * Store search page, the OAuth pages, the abuse complainant's page, the Reddit
- * landing page and the feeds.
+ * landing page, the feeds and the blog posts' generated share images.
  */
 const KUMO_PAGES =
-  /^\/(?:$|(?:login|dashboard|appstore)$|(?:forgot|apps|alternativesto|blog|docs|policies)(?:\/|$)|(?:appstore\/app|appboxmanager|account)\/)/
+  /^\/(?:$|(?:login|dashboard|appstore)$|(?:forgot|apps|alternativesto|blog(?!\/og\/)|docs|policies)(?:\/|$)|(?:appstore\/app|appboxmanager|account)\/)/
 
 /**
  * next-intl's response, pointed at the Kumo page for this path. It keeps the
@@ -88,6 +89,13 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(url)
     }
   }
+
+  // The API can still refuse the token. The page then sends the person to sign
+  // in, and needs to know where they were going.
+  request.headers.set(
+    REQUESTED_PATH_HEADER,
+    `${pathname}${request.nextUrl.search}`
+  )
 
   // Run the intl middleware for all requests
   const response = intlMiddleware(request)

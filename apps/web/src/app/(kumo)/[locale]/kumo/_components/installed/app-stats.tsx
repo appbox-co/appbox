@@ -78,7 +78,7 @@ function figuresOf(data: Point[], key: string) {
 
 /** How one kind of measurement is written: in full, and on the y axis. */
 interface Unit {
-  /** The whole value, as the current page writes it: "12.3%", "1.20 MB/s". */
+  /** The whole value, as the older page writes it: "12.3%", "1.20 MB/s". */
   format: (v: number) => string
   axis: (v: unknown) => string
 }
@@ -176,7 +176,7 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
 
   const isLoading = !stats
 
-  // "Not enough data" takes priority over loading, as on the current page.
+  // "Not enough data" takes priority over loading, as on the older page.
   const stateOf = (data: Point[]): MetricState =>
     transitional || (!isLoading && data.length === 0)
       ? "empty"

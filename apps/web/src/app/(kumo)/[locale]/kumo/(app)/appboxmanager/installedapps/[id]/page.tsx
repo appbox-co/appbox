@@ -100,7 +100,7 @@ interface KumoInstalledAppPageProps {
 
 /**
  * One installed app's management page, on live account
- * data. The data and live-update wiring below is the current page's, with
+ * data. The data and live-update wiring below is the older page's, with
  * links to Kumo's pages.
  */
 export default function KumoInstalledAppPage({

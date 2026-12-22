@@ -419,7 +419,7 @@ function InstalledAppCard({
 /**
  * Installed apps as a table: dense enough for dozens of apps, with columns
  * that line up for scanning and sorting. Search, filters, selection, pins and
- * the power controls come from the current design. Where there is no room for
+ * the power controls come from the older design. Where there is no room for
  * a table each app becomes a card instead.
  */
 export function InstalledAppsList({
@@ -481,7 +481,7 @@ export function InstalledAppsList({
     }
   )
 
-  // A selection outlives paging and filtering, as in the current design.
+  // A selection outlives paging and filtering, as in the older design.
   const selectedRows = all.filter((app) => selected.has(app.id))
   const unavailable = selectedRows.filter(
     (app) => !INSTANCE_ACTIONS.some((action) => canRunInBulk(action, app))

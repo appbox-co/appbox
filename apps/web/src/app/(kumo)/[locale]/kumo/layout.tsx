@@ -12,6 +12,7 @@ import { routing } from "@/i18n/routing-config"
 import { fontSans } from "@/lib/fonts"
 import type { LocaleOptions } from "@/lib/opendocs/types/i18n"
 import { PostHogProvider } from "@/providers/posthog-provider"
+import "@/styles/consent-banner.css"
 import "@/styles/kumo.css"
 import { KumoProviders } from "./_components/kumo-providers"
 

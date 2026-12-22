@@ -123,7 +123,7 @@ export function InstalledAppView({
 
   const app = appState.data
 
-  /* ── Derived state, unchanged from the current design ── */
+  /* ── Derived state, unchanged from the older design ── */
   const availableVersions =
     app.available_versions && app.available_versions.length > 0
       ? app.available_versions

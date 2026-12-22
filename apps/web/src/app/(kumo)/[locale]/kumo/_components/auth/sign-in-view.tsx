@@ -25,7 +25,7 @@ export const PASSWORD_RESET_PARAM = "reset"
 
 /**
  * Email and password, then a two-factor code if the account has one. The
- * steps and what is sent are the current design's login page, unchanged;
+ * steps and what is sent are the older design's login page, unchanged;
  * errors show in the page instead of in toasts.
  */
 export function SignInView() {
@@ -195,7 +195,7 @@ export function SignInView() {
           .slice(0, CODE_LENGTH.recovery)
       : value
     setCode(next)
-    // A complete code is sent straight away, as in the current design.
+    // A complete code is sent straight away, as in the older design.
     if (next.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
       void submitCode(next)
     }

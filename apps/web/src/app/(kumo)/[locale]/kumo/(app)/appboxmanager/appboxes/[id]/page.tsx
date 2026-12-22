@@ -46,7 +46,7 @@ export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
   const pinMutation = usePinApp()
   const unpinMutation = useMutation({ mutationFn: unpinApp })
 
-  /* ---- Live updates: the current page's wiring, unchanged ---- */
+  /* ---- Live updates: the older page's wiring, unchanged ---- */
   const { connectToServer, disconnectFromServer, subscribe, unsubscribe } =
     useWebSocket()
 

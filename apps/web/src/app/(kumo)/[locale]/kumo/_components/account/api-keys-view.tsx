@@ -30,7 +30,7 @@ import type {
   UpdateApiKeyInput
 } from "@/api/account/account"
 import { isRecentAuthError } from "@/api/account/reauth"
-// Pure rules shared with the current design's page.
+// Pure rules shared with the older design's page.
 import {
   getDefaultScopes,
   hasSameScopes
@@ -67,7 +67,7 @@ export interface ApiKeysViewProps {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Rules, carried over from the current page                                  */
+/*  Rules, carried over from the older page                                  */
 /* -------------------------------------------------------------------------- */
 
 type ApiKeyStatus = "active" | "expired" | "revoked"
@@ -291,7 +291,7 @@ function KeyCard(props: RowActionsProps) {
  * The account's API keys as a table: create one with the scopes it may use
  * (its secret is shown once), edit or revoke one that still works. A change the API refuses for want of
  * a recent sign-in is remembered, the password is asked for again, and the
- * change then runs by itself: the current page's flow, unchanged. Where there
+ * change then runs by itself: the older page's flow, unchanged. Where there
  * is no room for a table each key is a card.
  */
 export function ApiKeysView({
@@ -452,7 +452,7 @@ export function ApiKeysView({
   async function submitEdit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!editTarget || editBlocked) return
-    // Scopes are only sent when they changed, as on the current page.
+    // Scopes are only sent when they changed, as on the older page.
     const input: UpdateApiKeyInput = {
       name: editName.trim(),
       ...(editScopesChanged ? { scopes: editScopes } : {})

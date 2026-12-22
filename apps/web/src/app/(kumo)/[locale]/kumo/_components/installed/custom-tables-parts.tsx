@@ -261,7 +261,7 @@ export function ColumnsMenu({
 /* -------------------------------------------------------------------------- */
 
 /**
- * Enter presses the dialog's main button, as the current design's dialogs do.
+ * Enter presses the dialog's main button, as the older design's dialogs do.
  * Kumo's Dialog takes no key handler, so each layout below puts this on a
  * wrapper. The button is the enabled one marked `data-dialog-submit`.
  */

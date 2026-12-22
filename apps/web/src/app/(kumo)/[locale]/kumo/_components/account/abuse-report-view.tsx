@@ -62,7 +62,7 @@ function Timeline({ entries }: { entries: AbuseTimelineEntry[] }) {
         const label = known
           ? statusText(known, entry.status).full
           : t("abuse.unknownStatus", { code: entry.status })
-        // What each status means for the case, as the current page words it.
+        // What each status means for the case, as the older page words it.
         const message = known
           ? t(`abuseTimeline.${abuseCodeKey(entry.status)}`)
           : ""
@@ -192,7 +192,7 @@ export function AbuseReportView({
   }
 
   const report = reportState.data
-  // Oldest first, as the current page orders it.
+  // Oldest first, as the older page orders it.
   const timeline = [...(report.timeline ?? [])].sort(
     (a, b) =>
       new Date(a.created_at).getTime() - new Date(b.created_at).getTime()

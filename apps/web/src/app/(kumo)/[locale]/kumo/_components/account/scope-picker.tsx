@@ -18,7 +18,7 @@ import {
   WarningIcon
 } from "@phosphor-icons/react"
 import type { ApiKeyScopeCatalog } from "@/api/account/account"
-// Pure rules shared with the current design's page.
+// Pure rules shared with the older design's page.
 import {
   findMatchingPreset,
   groupScopes,
@@ -79,7 +79,7 @@ interface ScopePickerProps {
 
 /**
  * What an API key may do: a preset to start from, then each scope by group,
- * as on the current page. Choosing scopes by hand makes the preset "Custom".
+ * as on the older page. Choosing scopes by hand makes the preset "Custom".
  */
 export function ScopePicker({
   idPrefix,

@@ -24,7 +24,7 @@ export default function KumoAppboxesPage() {
     sendToServer
   } = useWebSocket()
 
-  // The current page's wiring, unchanged: connect to every server, subscribe
+  // The older page's wiring, unchanged: connect to every server, subscribe
   // to each Appbox's channel and ask for the 30 day range, so the storage,
   // bandwidth and history shown are pushed for all of them.
   useEffect(() => {

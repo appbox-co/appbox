@@ -258,28 +258,6 @@ html:not([data-touch-device='true'])
   animation-delay: 300ms; /* Start fading after a slight delay */
 }
 
-#iubenda-cs-banner div.iubenda-cs-content {
-  background-color: rgba( 0, 0, 0, 0.6 ) !important;
-  backdrop-filter: blur(10px);
-}
-
-#iubenda-cs-banner {
-  will-change: unset !important;
-}
-
-div.iubenda-uspr-btn {
-  display: none !important;
-}
-
-/* Hide marketing-only widgets when inside the dashboard */
-.dashboard-layout #iubenda-cs-banner,
-.dashboard-layout .iubenda-cs-container,
-.dashboard-layout .woot-widget-holder,
-.dashboard-layout .woot--bubble-holder,
-.dashboard-layout .woot-widget-bubble {
-  display: none !important;
-}
-
 /* Opacity mask for right-side fade on horizontally scrollable containers */
 .mask-fade-right {
   -webkit-mask-image: linear-gradient(to right, black calc(100% - 64px), transparent 100%);
