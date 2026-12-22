@@ -257,7 +257,10 @@ function DomainName({ row, className }: { row: Row; className?: string }) {
       {row.domain.redirect_to && (
         <span
           title={row.domain.redirect_to}
-          className="block max-w-full truncate font-mono text-[0.9em] text-kumo-subtle"
+          className={cn(
+            "block max-w-full truncate font-mono text-[0.9em] text-kumo-subtle",
+            className
+          )}
         >
           → {row.domain.redirect_to}
         </span>
