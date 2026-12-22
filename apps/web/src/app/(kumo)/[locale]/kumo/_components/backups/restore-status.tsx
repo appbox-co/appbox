@@ -44,11 +44,14 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const steps = RESTORE_STEPS[restore.mode]
   const active = RUNNING_RESTORE_STATES.includes(restore.state)
   const reached = steps.indexOf(restore.state)
-  // The host reports the size once, when the download starts.
-  const total =
+  // The host reports the size when the download starts, then how much it has
+  // downloaded about every 10 seconds.
+  const downloading =
     active && restore.progress?.phase === "downloading"
-      ? restore.progress.bytes_total
+      ? restore.progress
       : undefined
+  const total = downloading?.bytes_total
+  const done = downloading?.bytes_done ?? 0
   // e.g. "storage/Restored/2026-12-20 03.00"
   const folder = restore.result?.folder
   const path = (chunks: ReactNode) => (
@@ -107,7 +110,12 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
 
       {typeof total === "number" && total > 0 && (
         <p className="text-kumo-subtle tabular-nums">
-          {t("downloading", { total: formatBytes(total) })}
+          {done > 0
+            ? t("downloaded", {
+                done: formatBytes(done),
+                total: formatBytes(total)
+              })
+            : t("downloading", { total: formatBytes(total) })}
         </p>
       )}
 
