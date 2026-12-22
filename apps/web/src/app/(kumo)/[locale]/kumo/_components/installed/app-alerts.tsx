@@ -296,7 +296,8 @@ export function AppAlerts({
     const totalBytes = Number(progress?.pre_migration_space_used ?? 0)
     const transferredBytes = Number(progress?.total_sent ?? 0)
     const transferPercent = Number(progress?.transferred_percent ?? 0)
-    const transferComplete = progress?.phase === 5 && transferPercent >= 100
+    const transferComplete =
+      progress?.phase === 5 && transferPercent >= 100 && !cylo.is_copying_live
     const migrationStatusText = transferComplete
       ? cyloT("migrationPhase6")
       : progress

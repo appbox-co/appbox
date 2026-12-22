@@ -12,6 +12,7 @@ import {
 import { ArrowClockwiseIcon, HardDrivesIcon } from "@phosphor-icons/react"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { RAIL_FALLBACK, ShellBar, ShellRail } from "../app-shell"
 import { BackupsSection } from "../backups/backups-section"
 import { useBackupsEnabled } from "../backups/use-backups-enabled"
@@ -104,15 +105,11 @@ export function AppboxView({
     apps.status === "ready"
       ? {
           status: "ready",
-          data: apps.data.map((app) => ({
-            ...app,
-            status:
-              cylo.status === "restarting"
-                ? "restarting"
-                : cylo.is_migrating
-                  ? "migrating"
-                  : app.status
-          }))
+          data: apps.data.map((app) =>
+            cylo.status === "restarting"
+              ? { ...app, status: "restarting" }
+              : withMigrationStatus(app, cylo)
+          )
         }
       : apps
 

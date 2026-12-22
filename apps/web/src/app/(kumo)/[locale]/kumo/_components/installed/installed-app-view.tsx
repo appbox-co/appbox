@@ -17,6 +17,7 @@ import {
 import type { AppVersion } from "@/api/apps/app-store"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import {
   isLaunchWeekEnabled,
   isNextLaunchWeekEnabled
@@ -135,7 +136,8 @@ export function InstalledAppView({
             created_at: v.created_at
           }))
           .filter((v) => v.id > 0 && v.version.length > 0)
-  const effectiveStatus = cylo?.is_migrating ? "migrating" : app.status
+  const effectiveApp = withMigrationStatus(app, cylo)
+  const effectiveStatus = effectiveApp.status
   const isAppOperational = app.enabled && app.state === 1
   const isStartRecoverable =
     cylo?.status !== "suspended" &&
@@ -148,8 +150,7 @@ export function InstalledAppView({
     effectiveStatus !== "offline" &&
     isAppOperational
   const appForActions = {
-    ...app,
-    status: effectiveStatus,
+    ...effectiveApp,
     available_versions: availableVersions
   }
   const planUpgradeUrl = cylo?.whmcs_serviceid
@@ -416,6 +417,7 @@ export function InstalledAppView({
                     !app.enabled ||
                     app.state !== 1 ||
                     cylo?.status === "suspended" ||
+                    cylo?.is_migrating ||
                     TRANSITIONAL_STATUSES.has(effectiveStatus) ||
                     effectiveStatus === "offline"
                   }
