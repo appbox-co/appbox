@@ -623,7 +623,7 @@ export function InstalledAppsList({
         )}
 
         <Select
-          aria-label={tAll("appboxmanager.cylos.sortBy")}
+          aria-label={tCommon("sortBy")}
           className={FILTER_BAR_SELECT}
           value={sortValue}
           onValueChange={(value) => {
