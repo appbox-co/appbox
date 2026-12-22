@@ -40,7 +40,7 @@ export interface SiteMenu {
 
 export const ACCOUNT_LINKS = {
   billing: BILLING_BASE_URL,
-  controlPanel: "/kumo/dashboard"
+  controlPanel: kumoRoutes.home
 } as const
 
 export function siteMenus(appCount: number): SiteMenu[] {
@@ -168,7 +168,7 @@ export function siteMenus(appCount: number): SiteMenu[] {
 /** Plain links beside the two menus. */
 export const SITE_LINKS = [
   { title: "Apps", href: kumoRoutes.apps },
-  { title: "Pricing", href: "/kumo#plans" }
+  { title: "Pricing", href: kumoRoutes.plans }
 ]
 
 /** The phone menu's last group. */
@@ -183,6 +183,6 @@ export const MORE_LINKS: MenuLink[] = [
     icon: HardDrivesIcon,
     title: "Pricing",
     text: "Plans and what they include",
-    href: "/kumo#plans"
+    href: kumoRoutes.plans
   }
 ]

@@ -1,7 +1,8 @@
 "use client"
 
 import { useSearchParams } from "next/navigation"
-import { usePathname, useRouter } from "@/i18n/routing"
+import { useRouter } from "@/i18n/routing"
+import { usePublicPathname } from "../use-public-pathname"
 
 /** Order results come back in until the user picks one. */
 export const DEFAULT_SORT = "popular"
@@ -22,7 +23,7 @@ export interface AppStoreFilters {
  */
 export function useAppStoreFilters() {
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = usePublicPathname()
   const params = useSearchParams()
 
   const filters: AppStoreFilters = {

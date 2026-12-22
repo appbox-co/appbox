@@ -27,6 +27,18 @@ const nextConfig = {
       }
     ]
   },
+  async redirects() {
+    // The Kumo pages' addresses before launch, when only admins could open them.
+    return [
+      { source: "/kumo", destination: "/", permanent: false },
+      { source: "/kumo/:path+", destination: "/:path+", permanent: false },
+      {
+        source: "/:locale([a-z]{2})/kumo/:path*",
+        destination: "/:locale/:path*",
+        permanent: false
+      }
+    ]
+  },
   async rewrites() {
     return [
       // Email links use /abusecomplainant/:id?token= — serve en route without changing URL (avoids redirect loop with localePrefix as-needed)

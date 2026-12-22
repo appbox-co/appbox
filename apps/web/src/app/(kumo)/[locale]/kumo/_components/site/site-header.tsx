@@ -24,6 +24,7 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Icons } from "@/components/shared/icons"
 import { Link, localeNames, supportedLocales } from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
+import { kumoRoutes } from "../kumo-routes"
 import { useQuickSearch } from "../quick-search"
 import { useChangeLocale, type Locale } from "../use-change-locale"
 import {
@@ -266,7 +267,7 @@ export function SiteHeader({ appCount }: { appCount: number }) {
 
   return (
     <header className="ks-head">
-      <Link href="/kumo" aria-label={COPY.home}>
+      <Link href="/" aria-label={COPY.home}>
         <Icons.sitename className="h-6 w-auto text-kumo-default" />
       </Link>
       <MainNav appCount={appCount} />
@@ -290,7 +291,7 @@ export function SiteHeader({ appCount }: { appCount: number }) {
         >
           {COPY.controlPanel}
         </LinkButton>
-        <LinkButton href="/kumo#plans" variant="primary">
+        <LinkButton href={kumoRoutes.plans} variant="primary">
           {COPY.getAppbox}
         </LinkButton>
         <Button

@@ -6,19 +6,18 @@ import { checkSubdomainDns } from "@/api/apps/app-store"
 import { useDeleteDomain, useDomains } from "@/api/domains/hooks/use-domains"
 import { WS_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
 import { useWebSocket } from "@/providers/websocket-provider"
-import { toLoadable } from "../_lib/use-account-apps"
-import { useAccountShell } from "../_lib/use-account-shell"
-import { AppShell } from "../../_components/app-shell"
+import { toLoadable } from "../../_lib/use-account-apps"
+import { useAccountShell } from "../../_lib/use-account-shell"
+import { AppShell } from "../../../_components/app-shell"
 import {
   DomainsView,
   type DomainInstall
-} from "../../_components/domains/domains-view"
+} from "../../../_components/domains/domains-view"
 
 const TITLE = "Custom domains"
 
-/** Kumo prototype of the custom domains page, on live account data. */
+/** The custom domains page, on live account data. */
 export default function KumoDomainsPage() {
   const { shell, cylosSummary, installedApps } = useAccountShell()
   const domains = useDomains()
@@ -45,12 +44,7 @@ export default function KumoDomainsPage() {
   )
 
   return (
-    <AppShell
-      width="wide"
-      title={TITLE}
-      currentDesignHref={ROUTES.DOMAINS}
-      {...shell}
-    >
+    <AppShell width="wide" title={TITLE} {...shell}>
       <DomainsView
         domains={toLoadable(domains, (data) => data ?? [])}
         installs={installs}

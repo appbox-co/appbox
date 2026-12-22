@@ -14,7 +14,7 @@ import { z } from "zod"
 import { kumoRoutes } from "../kumo-routes"
 import { CODE_LENGTH, CodeInput } from "../ui/code-input"
 import { signInActions, signInDestination } from "./auth-actions"
-import { AuthHeading, PLANS_HREF } from "./auth-frame"
+import { AuthHeading } from "./auth-frame"
 import { PasswordInput } from "./password-input"
 import { passkeyAutofillAvailable } from "./webauthn"
 
@@ -67,7 +67,7 @@ export function SignInView() {
   const { passkeyAutofill, finish } = actions
 
   useEffect(() => {
-    if (!passkeyAutofill || twoFactorToken) return
+    if (twoFactorToken) return
     const controller = new AbortController()
     autofillRef.current = controller
 
@@ -126,7 +126,7 @@ export function SignInView() {
   }
 
   async function submitPasskey() {
-    if (!actions.signInWithPasskey || busyRef.current) return
+    if (busyRef.current) return
     busyRef.current = true
     setPending("passkey")
     setError("")
@@ -300,9 +300,7 @@ export function SignInView() {
           description={
             // A reset removes the account's passkeys (the API does it, and
             // the password changed email says so too).
-            actions.signInWithPasskey
-              ? `${tReset("success")} Any passkeys on your account were removed; add them again from the two-factor page once you are signed in.`
-              : tReset("success")
+            `${tReset("success")} Any passkeys on your account were removed; add them again from the two-factor page once you are signed in.`
           }
         />
       )}
@@ -314,7 +312,7 @@ export function SignInView() {
           description={
             <span className="grid justify-items-start gap-1">
               <span>{t("appbox_required_description")}</span>
-              <Link href={PLANS_HREF}>{t("appbox_required_link")}</Link>
+              <Link href={kumoRoutes.plans}>{t("appbox_required_link")}</Link>
             </span>
           }
         />
@@ -334,7 +332,7 @@ export function SignInView() {
           error={fieldErrors.email}
           aria-invalid={fieldErrors.email ? true : undefined}
           // "webauthn" lets the browser list passkeys under this field.
-          autoComplete={passkeyAutofill ? "username webauthn" : "email"}
+          autoComplete="username webauthn"
           autoFocus
         />
         <div className="grid gap-2">
@@ -371,32 +369,28 @@ export function SignInView() {
             {t("submit")}
           </Button>
 
-          {actions.signInWithPasskey && (
-            <>
-              <div className="flex items-center gap-3 text-kumo-subtle">
-                <span className="h-px flex-1 bg-kumo-line" />
-                or
-                <span className="h-px flex-1 bg-kumo-line" />
-              </div>
-              <Button
-                type="button"
-                variant="secondary"
-                icon={<FingerprintSimpleIcon />}
-                className="w-full justify-center"
-                disabled={isPending}
-                loading={pending === "passkey"}
-                onClick={() => void submitPasskey()}
-              >
-                Sign in with a passkey
-              </Button>
-            </>
-          )}
+          <div className="flex items-center gap-3 text-kumo-subtle">
+            <span className="h-px flex-1 bg-kumo-line" />
+            or
+            <span className="h-px flex-1 bg-kumo-line" />
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            icon={<FingerprintSimpleIcon />}
+            className="w-full justify-center"
+            disabled={isPending}
+            loading={pending === "passkey"}
+            onClick={() => void submitPasskey()}
+          >
+            Sign in with a passkey
+          </Button>
         </div>
       </form>
 
       <p className="text-kumo-subtle text-pretty">
         {t("external_signup")}{" "}
-        <Link href={PLANS_HREF}>{t("external_signup_link")}</Link>
+        <Link href={kumoRoutes.plans}>{t("external_signup_link")}</Link>
       </p>
     </div>
   )

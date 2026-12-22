@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Badge, cn, LayerCard, LinkButton, Tabs } from "@cloudflare/kumo"
 import { CaretRightIcon } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
+import { trackBeginCheckout } from "@/lib/posthog"
 import { BILLING_BASE_URL } from "../shared"
 import { spaced } from "./catalogue"
 
@@ -164,6 +165,22 @@ function PlanCard({
             variant="primary"
             className="mt-auto w-full justify-center"
             external
+            // Counted here with the plan's details, so the listener that
+            // counts every other billing link leaves this one alone.
+            data-appbox-checkout-tracked="manual"
+            onClick={(event) => {
+              event.currentTarget.href = trackBeginCheckout(
+                orderUrl,
+                "plan_card_click",
+                {
+                  billing_product_id: plan.product_id,
+                  billing_cycle: cycle,
+                  plan_title: plan.title,
+                  plan_short_title: plan.short_title,
+                  plan_group: group.title
+                }
+              )
+            }}
           >
             Order now
           </LinkButton>

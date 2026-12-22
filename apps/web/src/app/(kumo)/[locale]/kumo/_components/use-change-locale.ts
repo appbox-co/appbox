@@ -1,6 +1,5 @@
 "use client"
 
-import { useSearchParams } from "next/navigation"
 import { supportedLocales, usePathname, useRouter } from "@/i18n/routing"
 
 export type Locale = (typeof supportedLocales)[number]
@@ -13,11 +12,10 @@ export type Locale = (typeof supportedLocales)[number]
 export function useChangeLocale() {
   const router = useRouter()
   const pathname = usePathname()
-  const search = useSearchParams().toString()
 
   return (next: Locale) => {
     document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=31536000; samesite=lax`
-    router.replace(search ? `${pathname}?${search}` : pathname, {
+    router.replace(`${pathname}${window.location.search}`, {
       locale: next
     })
   }

@@ -6,7 +6,6 @@ import {
   useProfile,
   useUpdateProfile
 } from "@/api/account/hooks/use-account"
-import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import {
@@ -18,7 +17,7 @@ import type { Loadable } from "../../../_components/shared"
 
 const TITLE = "Profile"
 
-/** Kumo prototype of the profile page, on live account data. */
+/** The profile page, on live account data. */
 export default function KumoProfilePage() {
   const { user, logout } = useAuth()
   const { shell } = useAccountShell()
@@ -49,12 +48,7 @@ export default function KumoProfilePage() {
         }
 
   return (
-    <AppShell
-      width="narrow"
-      title={TITLE}
-      currentDesignHref={ROUTES.PROFILE}
-      {...shell}
-    >
+    <AppShell width="narrow" title={TITLE} {...shell}>
       <ProfileView
         profile={summary}
         twoFactorEnabled={

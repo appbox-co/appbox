@@ -5,7 +5,6 @@ import { createApiKey, revokeApiKey, updateApiKey } from "@/api/account/account"
 import { useApiKeys, useApiKeyScopes } from "@/api/account/hooks/use-account"
 import { isRecentAuthError } from "@/api/account/reauth"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
 import { toLoadable } from "../../_lib/use-account-apps"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import { ApiKeysView } from "../../../_components/account/api-keys-view"
@@ -13,7 +12,7 @@ import { AppShell } from "../../../_components/app-shell"
 
 const TITLE = "API keys"
 
-/** Kumo prototype of the API keys page, on live account data. */
+/** The API keys page, on live account data. */
 export default function KumoApiKeysPage() {
   const { shell } = useAccountShell()
   const queryClient = useQueryClient()
@@ -27,12 +26,7 @@ export default function KumoApiKeysPage() {
   }
 
   return (
-    <AppShell
-      width="wide"
-      title={TITLE}
-      currentDesignHref={ROUTES.API_KEYS}
-      {...shell}
-    >
+    <AppShell width="wide" title={TITLE} {...shell}>
       <ApiKeysView
         keys={toLoadable(apiKeys, (data) => data ?? [])}
         recentAuthRequired={isRecentAuthError(apiKeys.error)}
