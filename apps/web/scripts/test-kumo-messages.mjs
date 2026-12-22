@@ -54,16 +54,18 @@ function shape(message) {
 }
 
 /**
- * The messages a file uses: every text in it that names one in a namespace the
- * file opens, whether it is passed to the translator or kept in a list first.
- * For a name with a variable part, such as `status.${key}`, that is all of them.
+ * The messages the pages use: every text in them that names one in a namespace
+ * the pages open, whether it is passed to the translator, kept in a list first
+ * or used in a file that is handed the translator. For a name with a variable
+ * part, such as `status.${key}`, that is all of them.
  */
 function namesIn(source, known) {
-  const namespaces = source.matchAll(
+  const openings = source.matchAll(
     /(?:getTranslations|useTranslations)\(\s*(?:\{[^}]*?namespace:\s*)?(?:"([^"]*)")?/g
   )
+  const namespaces = new Set(Array.from(openings, ([, name]) => name))
   const texts = [...source.matchAll(/["`]([\w.-]+)(\$\{)?/g)]
-  return [...namespaces].flatMap(([, namespace]) =>
+  return [...namespaces].flatMap((namespace) =>
     texts.flatMap(([, text, variable]) => {
       const name = namespace ? `${namespace}.${text}` : text
       if (!variable) return known.has(name) ? [name] : []
@@ -81,7 +83,7 @@ const sources = await Promise.all(
 )
 const needed = new Set([
   ...[...english.keys()].filter((name) => name.startsWith("kumo.")),
-  ...sources.flatMap((source) => namesIn(source, english))
+  ...namesIn(sources.join("\n"), english)
 ])
 for (const name of needed) {
   if (ENGLISH_ONLY.some((prefix) => name.startsWith(prefix)))

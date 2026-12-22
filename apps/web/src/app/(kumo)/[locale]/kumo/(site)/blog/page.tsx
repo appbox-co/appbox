@@ -8,7 +8,6 @@ import { SiteBlogView } from "../../_components/site-blog/blog-view"
 import { pageMetadata } from "../../_components/site/page-metadata"
 
 const COPY = {
-  title: "Blog · Appbox",
   description:
     "Launches, security notices, maintenance windows and guides to running apps on Appbox."
 } as const

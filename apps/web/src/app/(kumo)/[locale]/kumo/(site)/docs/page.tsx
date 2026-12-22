@@ -10,7 +10,6 @@ import { appIcons } from "../../_components/site-home/catalogue"
 import { pageMetadata } from "../../_components/site/page-metadata"
 
 const COPY = {
-  title: "Docs · Appbox",
   description:
     "How to use Appbox, its apps and its API: what every Appbox can do, setting up apps, and the developer API."
 } as const

@@ -27,41 +27,6 @@ export interface ListedApp extends CardApp {
   cover: ScreenshotImage | null
 }
 
-/**
- * At most this many reads at once, over every page the server is rendering.
- * On a cold cache, such as after a deploy, each page reads every app's
- * details and the alternatives pages. A dozen pages doing that at the same
- * time is more than the API can answer.
- */
-const CONCURRENT_READS = 6
-/** A read that takes longer gives up its place, so a stuck API can't hold every page. */
-const READ_TIMEOUT_MS = 5_000
-let running = 0
-const waiting: (() => void)[] = []
-
-function timeout() {
-  return new Promise<never>((_, reject) => {
-    setTimeout(
-      () => reject(new Error(`No answer in ${READ_TIMEOUT_MS / 1000} s`)),
-      READ_TIMEOUT_MS
-    )
-  })
-}
-
-/** Runs `read` when fewer than CONCURRENT_READS others are running. */
-export async function limited<T>(read: () => Promise<T>): Promise<T> {
-  if (running < CONCURRENT_READS) running++
-  else await new Promise<void>((resolve) => waiting.push(resolve))
-  try {
-    return await Promise.race([read(), timeout()])
-  } finally {
-    // The next in line takes this one's place; with none, the place is free.
-    const next = waiting.shift()
-    if (next) next()
-    else running--
-  }
-}
-
 function toListedApp(
   app: App,
   details: AppDetails | null,
@@ -122,7 +87,7 @@ export const getPublicApp = cache(
  */
 async function listedDetails(name: string) {
   try {
-    return await limited(() => getPublicApp(name))
+    return await getPublicApp(name)
   } catch (error) {
     console.error(`Could not read the public details of ${name}`, error)
     return null

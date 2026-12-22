@@ -46,12 +46,17 @@ interface SignInActions {
   finish: (destination: string) => void
 }
 
+/** The sign-in page itself, with or without a language in front. */
+const SIGN_IN_PAGE = /^\/(?:[\w-]+\/)?login(?:[/?#]|$)/
+
 /**
  * Where to go once signed in: the page asked for in `?redirect=` if it is a
- * safe same-site path, otherwise the dashboard.
+ * safe same-site path other than the sign-in page, otherwise the dashboard.
  */
 export function signInDestination(redirect: string | null, home: string) {
-  return redirect && getSafeAuthRedirect(redirect) === redirect
+  return redirect &&
+    getSafeAuthRedirect(redirect) === redirect &&
+    !SIGN_IN_PAGE.test(redirect)
     ? redirect
     : home
 }

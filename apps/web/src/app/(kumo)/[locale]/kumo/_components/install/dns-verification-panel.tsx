@@ -26,15 +26,17 @@ function DnsProviderGuide({
   fullDomain,
   ip,
   rootDomain = false,
-  host: explicitHost
+  host: explicitHost,
+  verifyLabel
 }: {
   fullDomain: string
   ip: string
+  /** What the button under the guide says. */
+  verifyLabel: string
   rootDomain?: boolean
   host?: string
 }) {
   const t = useTranslations("kumo.install.dns")
-  const tStore = useTranslations("appstore")
   const [open, setOpen] = useState(false)
   const [providerId, setProviderId] = useState<string | null>(null)
   const provider = DNS_PROVIDERS.find(({ id }) => id === providerId)
@@ -53,7 +55,7 @@ function DnsProviderGuide({
     ? t(`steps.${provider.id}`, {
         host,
         ip,
-        button: tStore("install.domain.verifyDns")
+        button: verifyLabel
       }).split("\n")
     : []
 
@@ -224,6 +226,11 @@ export function DnsVerificationPanel({
     setTimeout(() => setCopied(null), 2000)
   }
 
+  const verifyLabel =
+    result && !result.verified
+      ? t("install.domain.retryVerify")
+      : t("install.domain.verifyDns")
+
   if (dnsVerified) {
     // Kumo's Banner has no success variant, so this borrows its layout.
     return (
@@ -282,7 +289,7 @@ export function DnsVerificationPanel({
             </>
           ) : (
             <span className="text-sm text-kumo-subtle">
-              {tKumo("loadIp", { button: t("install.domain.verifyDns") })}
+              {tKumo("loadIp", { button: verifyLabel })}
             </span>
           )}
         </span>
@@ -294,6 +301,7 @@ export function DnsVerificationPanel({
           ip={result.expected_ip}
           rootDomain={rootDomain}
           host={host}
+          verifyLabel={verifyLabel}
         />
       )}
 
@@ -319,11 +327,7 @@ export function DnsVerificationPanel({
         disabled={checking || !hostReady}
         loading={checking}
       >
-        {checking
-          ? t("install.domain.verifying")
-          : result && !result.verified
-            ? t("install.domain.retryVerify")
-            : t("install.domain.verifyDns")}
+        {checking ? t("install.domain.verifying") : verifyLabel}
       </Button>
     </div>
   )
