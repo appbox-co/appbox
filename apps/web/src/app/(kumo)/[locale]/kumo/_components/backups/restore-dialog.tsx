@@ -174,13 +174,16 @@ export function RestoreDialog({
     setStep(to)
   }
 
+  // Left to right in every language, or a final "/" moves to the front in Arabic.
   const path = (chunks: ReactNode) => (
-    <span className="font-mono text-[0.9em] break-all">{chunks}</span>
+    <span dir="ltr" className="font-mono text-[0.9em] break-all">
+      {chunks}
+    </span>
   )
 
   /** The footer: Cancel or Back on the left of the step's own action. */
   const footer = (back: Step | null, action: ReactNode) => (
-    <div className="flex justify-end gap-2">
+    <div className="flex flex-wrap justify-end gap-2">
       {back ? (
         <Button
           icon={ArrowLeftIcon}
@@ -393,7 +396,7 @@ export function RestoreDialog({
               />
               <AppList
                 title={t("full.goneTitle")}
-                hint={t("full.goneHint", { folder: `${folder}apps/` })}
+                hint={t("full.goneHint", { folder: `${folder}apps` })}
                 apps={gone.map(pointApp)}
                 empty={t("full.goneEmpty")}
               />
@@ -427,12 +430,19 @@ export function RestoreDialog({
                 }
               />
               <Input
-                label={t.rich("confirm.typeName", {
-                  name: cyloName,
-                  strong: (chunks) => (
-                    <span className="font-mono font-semibold">{chunks}</span>
-                  )
-                })}
+                // One element, so the label wraps as a sentence, not in columns.
+                label={
+                  <span>
+                    {t.rich("confirm.typeName", {
+                      name: cyloName,
+                      strong: (chunks) => (
+                        <span className="font-mono font-semibold">
+                          {chunks}
+                        </span>
+                      )
+                    })}
+                  </span>
+                }
                 value={typed}
                 onValueChange={setTyped}
                 autoComplete="off"

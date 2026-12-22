@@ -1596,6 +1596,244 @@
       "unassigned": "{address} on irrotettu.",
       "appliedLater": "Palvelin ottaa muutoksen käyttöön viiden minuutin kuluessa.",
       "actionFailed": "Se ei onnistunut. Yritä hetken kuluttua uudelleen."
+    },
+    "backups": {
+      "title": "Varmuuskopiot",
+      "description": "Varmuuskopioi tämä Appbox toiseen Appboxiisi aikataulun mukaan ja palauta tiedostoja, yksittäinen sovellus tai koko Appbox mistä tahansa palautuspisteestä.",
+      "add": "Lisää tallennuskohde",
+      "loading": "Ladataan varmuuskopioita…",
+      "loadFailed": "Varmuuskopioita ei voitu ladata. Yritä hetken kuluttua uudelleen.",
+      "anotherAppbox": "toinen Appbox",
+      "paused": "Tauolla",
+      "expired": "Poistettu säilytyssääntöjen mukaan",
+      "showMore": "Näytä {count} lisää",
+      "destinations": "Tallennuskohteet",
+      "emptyTitle": "Ei vielä varmuuskopioita",
+      "emptyBody": "Lisää tallennuskohde ja valitse, mikä Appboxeistasi säilyttää varmuuskopiot ja kuinka usein niitä otetaan.",
+      "emptyNoAppbox": "Varmuuskopiot tallennetaan toiseen tililläsi olevaan Appboxiin. Ennen kuin voit lisätä tallennuskohteen, tarvitset toisen Appboxin, joka on verkossa ja jonka tallennustila ei ole vähissä.",
+      "points": "Palautuspisteet",
+      "pointsHint": "Jokainen valmistunut varmuuskopio on palautuspiste, josta voit palauttaa.",
+      "pointsEmpty": "Palautuspisteet näkyvät täällä, kun varmuuskopio on valmistunut.",
+      "restoreButton": "Palauta",
+      "history": "Historia",
+      "historyEmpty": "Varmuuskopioinnit näkyvät täällä, kun ne alkavat.",
+      "removeTitle": "Poistetaanko tämä aikataulu?",
+      "removeBody": "Aikataulun {name} varmuuskopioita ei enää oteta. Sen jo luomista palautuspisteistä voi edelleen palauttaa, kunnes säilytyssäännöt poistavat ne.",
+      "schedule": {
+        "hourly": "Joka tunti klo xx:{minute}",
+        "daily": "Joka päivä klo {time}",
+        "weekly": "Joka {day} klo {time}"
+      },
+      "plan": {
+        "to": "Tallennuskohde: <appbox>{name}</appbox>",
+        "keeps": "säilytetään päivittäisiä {daily}, viikoittaisia {weekly}, kuukausittaisia {monthly}",
+        "last": "Viimeisin varmuuskopio: {time}",
+        "run": "Varmuuskopioi nyt",
+        "pause": "Tauota",
+        "resume": "Jatka",
+        "edit": "Muokkaa",
+        "remove": "Poista"
+      },
+      "runState": {
+        "queued": "Jonossa",
+        "capturing": "Luetaan tiedostoja",
+        "uploading": "Lähetetään",
+        "verifying": "Varmennetaan",
+        "complete": "Suoritettu",
+        "failed": "Epäonnistui",
+        "skipped": "Ohitettu",
+        "unknown": "Odottaa tarkistusta"
+      },
+      "col": {
+        "started": "Alkoi",
+        "destination": "Tallennuskohde",
+        "status": "Tila",
+        "finished": "Päättyi"
+      },
+      "toast": {
+        "added": "Tallennuskohde lisätty",
+        "preparing": "Tallennuskohteena olevaa Appboxia valmistellaan. Varmuuskopiointi alkaa, kun se on valmis.",
+        "saved": "Varmuuskopiointiasetukset tallennettu",
+        "started": "Varmuuskopiointi alkoi. Se näkyy Historia-osiossa.",
+        "skipped": "Varmuuskopiointi tai palautus on jo käynnissä, joten juuri pyytämäsi varmuuskopiointi ohitettiin.",
+        "paused": "Varmuuskopiointi on tauolla",
+        "resumed": "Varmuuskopiointi jatkuu",
+        "removed": "Aikataulu poistettu. Sen palautuspisteet säilytetään.",
+        "failed": "Toiminto ei onnistunut. Yritä hetken kuluttua uudelleen."
+      },
+      "storage": {
+        "label": "Tallennustila",
+        "totalUsed": "Käytössä yhteensä",
+        "appsAndFiles": "Sovellukset ja tiedostot",
+        "backups": "Varmuuskopiot",
+        "appsAndFilesValue": "Sovellukset ja tiedostot {size}",
+        "backupsValue": "Varmuuskopiot {size}",
+        "temporaryValue": "Tästä {size} on väliaikaista tilaa käynnissä olevaa varmuuskopiointia varten",
+        "totalValue": "{used} / {total} käytössä",
+        "breakdownValue": "Sovellukset ja tiedostot {files}, varmuuskopiot {backups}. {used} / {total} käytössä."
+      },
+      "form": {
+        "addTitle": "Lisää varmuuskopioiden tallennuskohde",
+        "editTitle": "Varmuuskopiointiasetukset",
+        "description": "Aikataulun tauottaminen tai poistaminen ei poista jo otettuja varmuuskopioita.",
+        "name": "Nimi",
+        "namePlaceholder": "Joka yö toiseen Appboxiini",
+        "destination": "Appbox, johon varmuuskopioidaan",
+        "destinationPlaceholder": "Valitse Appbox",
+        "destinationHint": "Varmuuskopiot käyttävät kyseisen Appboxin tallennustilaa. Ne eivät käytä sovellusslottia.",
+        "schedule": "Aikataulu",
+        "frequency": "Kuinka usein",
+        "hourly": "Joka tunti",
+        "daily": "Joka päivä",
+        "weekly": "Joka viikko",
+        "day": "Päivä",
+        "time": "Kellonaika",
+        "minute": "Minuutteja yli tasatunnin",
+        "timezone": "Aikavyöhyke",
+        "scheduleHint": "Sovellukset pysyvät käynnissä varmuuskopioinnin aikana. Tiedostot luetaan yksi kerrallaan, joten varmuuskopioinnin aikana muuttunut tiedosto voi tallentua hieman eri hetkeltä kuin muut. Jos valittu kellonaika jää väliin kesäaikaan siirryttäessä, sen päivän varmuuskopiointi ohitetaan.",
+        "keep": "Säilytettävät palautuspisteet",
+        "keep_daily": "Päivittäiset",
+        "keep_weekly": "Viikoittaiset",
+        "keep_monthly": "Kuukausittaiset",
+        "keepHint": "Vanhemmat palautuspisteet poistetaan, kun ne eivät enää mahdu näihin määriin.",
+        "keepHintHourly": "Myös kaikki viimeisten 24 tunnin palautuspisteet säilytetään. Vanhemmat poistetaan, kun ne eivät enää mahdu näihin määriin.",
+        "cancel": "Peruuta",
+        "save": "Tallenna",
+        "add": "Lisää tallennuskohde"
+      },
+      "picker": {
+        "location": "Kansio palautuspisteessä",
+        "top": "Kaikki kansiot",
+        "home": "Koti",
+        "appFolder": "{app} ({domain})",
+        "select": "Valitse {name}",
+        "unselect": "Poista {name} valinnasta",
+        "reading": "Luetaan tätä kansiota varmuuskopiosta. Tämä voi kestää muutaman sekunnin.",
+        "loadFailed": "Tätä kansiota ei voitu lukea varmuuskopiosta.",
+        "empty": "Tämä kansio on tyhjä.",
+        "truncated": "Tästä kansiosta näytetään vain ensimmäiset 2 000 kohdetta. Jos haluat palauttaa kohteen, joka ei näy luettelossa, valitse koko kansio.",
+        "selectedCount": "{count, plural, =0 {Mitään ei ole valittu} one {# kohde valittu} other {# kohdetta valittu}}",
+        "clear": "Tyhjennä valinta"
+      },
+      "restore": {
+        "dialogTitle": "Palauta",
+        "dialogDescription": "Varmuuskopiosta, joka on otettu {time}. Tallennuskohde: {destination}.",
+        "chooseLabel": "Mitä palautetaan",
+        "mode": {
+          "files": {
+            "title": "Tiedostot ja kansiot",
+            "description": "Kopioi tiedostoja takaisin uuteen kansioon tallennustilaasi. Appboxissa ei ylikirjoiteta mitään, eikä yhtään sovellusta pysäytetä."
+          },
+          "app": {
+            "title": "Yksi sovellus",
+            "description": "Palauta yksi sovellus ennalleen. Sovellus on pysäytettynä sen aikaa, kun sen tiedot korvataan. Tämä toimii myös virtuaalikoneille."
+          },
+          "full": {
+            "title": "Koko Appbox",
+            "description": "Palauta kotikansiosi ja varmuuskopiossa olevat sovellukset ennalleen. Kaikki sovellukset pysäytetään palautuksen ajaksi, ja ne käynnistetään uudelleen vain, jos ne olivat käynnissä. Varmuuskopion jälkeen poistettuja sovelluksia ei asenneta uudelleen."
+          }
+        },
+        "blocked": "Tässä Appboxissa on käynnissä varmuuskopiointi tai palautus. Kun se on päättynyt, voit aloittaa palautuksen.",
+        "cancel": "Peruuta",
+        "next": "Seuraava",
+        "back": "Takaisin",
+        "close": "Sulje",
+        "startFailed": "Palautusta ei voitu aloittaa. Yritä hetken kuluttua uudelleen.",
+        "starting": "Aloitetaan palautusta…",
+        "filesWhere": "Palautetut tiedostot tallennetaan kansioon <path>{folder}</path>. Jos kansio on jo olemassa, sen nimeen lisätään numero. Tiedostot sijoitetaan siinä samoihin alikansioihin, joissa ne olivat kotikansiossa, esimerkiksi <path>{folder}storage/Movies</path>.",
+        "restoreFiles": "{count, plural, =0 {Palauta} one {Palauta # kohde} other {Palauta # kohdetta}}",
+        "appLabel": "Valitse palautettava sovellus",
+        "noApps": "Mitään tämän varmuuskopion sovelluksista ei ole nyt asennettuna. Jos haluat sovelluksen tiedostot takaisin, palauta ne valinnalla ”Tiedostot ja kansiot”.",
+        "goneHint": "Ei enää asennettuna: {apps}. Jos haluat niiden tiedostot takaisin, käytä valintaa ”Tiedostot ja kansiot”.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Palautetaan",
+          "restoredHint": "Kotikansiosi ja nämä sovellukset sellaisina kuin ne olivat varmuuskopiossa:",
+          "restoredEmpty": "Mitään tämän varmuuskopion sovelluksista ei ole nyt asennettuna. Vain kotikansiosi palautetaan.",
+          "addedTitle": "Asennettu tämän varmuuskopion jälkeen",
+          "addedHint": "Niiden tietoihin ei kosketa. Ne pysäytetään palautuksen ajaksi ja käynnistetään uudelleen vain, jos ne olivat käynnissä.",
+          "addedEmpty": "Ei yhtään.",
+          "goneTitle": "Tiedostot kopioidaan tallennustilaan",
+          "goneHint": "Poistettu tämän varmuuskopion jälkeen. Niitä ei asenneta uudelleen, mutta niiden tiedostot kopioidaan kansioon {folder}.",
+          "goneEmpty": "Ei yhtään."
+        },
+        "confirm": {
+          "title": "Tarkista ennen palautusta",
+          "appStops": "{app} on pysäytettynä sen aikaa, kun sen tiedot korvataan.",
+          "fullStops": "Kaikki tämän Appboxin sovellukset pysäytetään palautuksen ajaksi. Näiden sovellusten tiedot korvataan: {apps}.",
+          "noApps": "ei yhtään",
+          "appReplaced": "Sen tiedot korvataan kopiolla, joka on otettu {time}. Sen jälkeen tehdyt muutokset menetetään.",
+          "fullReplaced": "Kotikansiosi, tallennustila mukaan lukien, ja palautettavien sovellusten tiedot korvataan kopioilla, jotka on otettu {time}. Sen jälkeen lisätyt tai muutetut tiedostot menetetään.",
+          "notKept": "Korvattavia tietoja ei säilytetä. Et voi kumota tätä palautusta.",
+          "restart": "Ennen palautusta käynnissä olleet sovellukset käynnistetään uudelleen, kun palautus päättyy.",
+          "typeName": "Vahvista kirjoittamalla Appboxin nimi, <strong>{name}</strong>",
+          "restoreApp": "Palauta {app}",
+          "restoreFull": "Palauta koko Appbox",
+          "appRestart": "Jos sovellus oli käynnissä ennen palautusta, se käynnistetään uudelleen, kun palautus päättyy.",
+          "fullAddedStop": "Nämä sovellukset säilyttävät tietonsa, mutta nekin pysäytetään ja käynnistetään uudelleen vain, jos ne olivat käynnissä: {apps}."
+        },
+        "title": {
+          "files": "Tiedostojen palautus",
+          "app": "Sovelluksen palautus",
+          "full": "Koko Appboxin palautus"
+        },
+        "from": "varmuuskopiosta {time}",
+        "state": {
+          "staging": "Ladataan",
+          "ready": "Valmiina",
+          "restoring": "Palautetaan",
+          "checking": "Tarkistetaan",
+          "complete": "Suoritettu",
+          "failed": "Epäonnistui",
+          "unknown": "Odottaa tarkistusta"
+        },
+        "step": {
+          "files": {
+            "staging": "Tiedostot ladataan varmuuskopiosta",
+            "complete": "Ne kopioidaan tallennustilaasi"
+          },
+          "app": {
+            "staging": "Tiedot ladataan varmuuskopiosta",
+            "ready": "Palautus valmistellaan",
+            "restoring": "Sovellus pysäytetään ja sen tiedot korvataan",
+            "checking": "Sovellus käynnistetään, jos se oli käynnissä, ja tarkistetaan",
+            "complete": "Valmis"
+          },
+          "full": {
+            "staging": "Tiedot ladataan varmuuskopiosta",
+            "ready": "Palautus valmistellaan",
+            "restoring": "Sovellukset pysäytetään ja niiden tiedot korvataan",
+            "checking": "Käynnissä olleet sovellukset käynnistetään ja tarkistetaan",
+            "complete": "Valmis"
+          }
+        },
+        "activeHint": "Voit sulkea tämän sivun. Palautus jatkuu, ja voit seurata sitä Varmuuskopiot-välilehdeltä.",
+        "done": {
+          "files": "Tiedostosi on palautettu.",
+          "app": "Sovellus on palautettu. Korvatut tiedot on poistettu.",
+          "full": "Appboxisi on palautettu. Korvatut tiedot on poistettu."
+        },
+        "restoredTo": "Ne ovat kansiossa <path>{folder}</path>.",
+        "rolledBack": "Sovelluksesi ja tietosi ovat samassa tilassa kuin ennen palautusta.",
+        "unknown": "Emme pystyneet seuraamaan tätä palautusta loppuun asti, joten emme tiedä, valmistuiko se. Olemme ilmoittaneet asiasta tiimillemme, joka tarkistaa Appboxisi. Uudet varmuuskopioinnit ja palautukset odottavat siihen asti.",
+        "errors": {
+          "insufficient_space": "Tässä Appboxissa ei ole tarpeeksi vapaata tilaa varmuuskopion lataamiseen. Vapauta tilaa ja yritä sitten uudelleen.",
+          "dispatch_failed": "Palautusta ei voitu aloittaa. Appboxiisi ei tehty muutoksia. Yritä uudelleen.",
+          "restore_health_check_failed": "Palautetut sovellukset eivät käynnistyneet kunnolla, joten palautus kumottiin.",
+          "other": "Jokin meni vikaan (virhekoodi {code})."
+        },
+        "tooMany": "Voit palauttaa enintään {max} kohdetta kerralla. Valitse kansio, jossa ne ovat, tai palauta ne useassa erässä.",
+        "appsUnreadable": "Tämän varmuuskopion sovellusluetteloa ei voitu lukea, joten siitä voi palauttaa vain tiedostoja ja kansioita.",
+        "downloading": "Ladataan {total} varmuuskopiosta.",
+        "downloaded": "Ladattu {done} / {total}.",
+        "loadingApps": "Luetaan tämän varmuuskopion sovelluksia…",
+        "restoredToFull": "Varmuuskopion jälkeen poistettujen sovellusten tiedostot ovat kansiossa <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Ohitettiin, koska toinen varmuuskopiointi tai palautus oli käynnissä.",
+        "dispatch_uncertain": "Emme voineet vahvistaa, että varmuuskopiointi alkoi. Tiimimme tarkistaa sen, ennen kuin se suoritetaan uudelleen.",
+        "other": "Virhekoodi {code}."
+      }
     }
   },
   "account": {

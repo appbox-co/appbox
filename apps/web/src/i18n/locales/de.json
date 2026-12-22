@@ -1596,6 +1596,244 @@
       "unassigned": "Die Zuweisung von {address} wurde aufgehoben.",
       "appliedLater": "Der Server übernimmt die Änderung innerhalb von fünf Minuten.",
       "actionFailed": "Das hat nicht geklappt. Versuch es gleich noch einmal."
+    },
+    "backups": {
+      "title": "Backups",
+      "description": "Erstelle nach Zeitplan Backups dieser Appbox auf einer anderen deiner Appboxes und stelle Dateien, eine App oder die ganze Appbox aus einem beliebigen Wiederherstellungspunkt wieder her.",
+      "add": "Ziel hinzufügen",
+      "loading": "Backups werden geladen…",
+      "loadFailed": "Backups konnten nicht geladen werden. Versuche es gleich noch einmal.",
+      "anotherAppbox": "eine andere Appbox",
+      "paused": "Pausiert",
+      "expired": "Nach Aufbewahrungsregeln entfernt",
+      "showMore": "{count} weitere anzeigen",
+      "destinations": "Ziele",
+      "emptyTitle": "Noch keine Backups",
+      "emptyBody": "Füge ein Ziel hinzu und lege damit fest, auf welcher deiner Appboxes die Backups gespeichert werden und wie oft sie laufen.",
+      "emptyNoAppbox": "Backups werden auf einer anderen Appbox in deinem Konto gespeichert. Du brauchst eine zweite Appbox, die online ist und genug freien Speicher hat, bevor du ein Ziel hinzufügen kannst.",
+      "points": "Wiederherstellungspunkte",
+      "pointsHint": "Jedes abgeschlossene Backup ist ein Wiederherstellungspunkt, aus dem du wiederherstellen kannst.",
+      "pointsEmpty": "Wiederherstellungspunkte erscheinen hier, sobald ein Backup abgeschlossen ist.",
+      "restoreButton": "Wiederherstellen",
+      "history": "Verlauf",
+      "historyEmpty": "Backups erscheinen hier, sobald sie starten.",
+      "removeTitle": "Diesen Zeitplan entfernen?",
+      "removeBody": "Für {name} laufen keine weiteren Backups mehr. Aus den bereits erstellten Wiederherstellungspunkten kannst du weiterhin wiederherstellen, bis sie nach den Aufbewahrungsregeln entfernt werden.",
+      "schedule": {
+        "hourly": "Jede Stunde zur Minute {minute}",
+        "daily": "Jeden Tag um {time} Uhr",
+        "weekly": "Jeden {day} um {time} Uhr"
+      },
+      "plan": {
+        "to": "Ziel: <appbox>{name}</appbox>",
+        "keeps": "Aufbewahrung: {daily} täglich, {weekly} wöchentlich, {monthly} monatlich",
+        "last": "Letztes Backup: {time}",
+        "run": "Backup jetzt starten",
+        "pause": "Pausieren",
+        "resume": "Fortsetzen",
+        "edit": "Bearbeiten",
+        "remove": "Entfernen"
+      },
+      "runState": {
+        "queued": "In der Warteschlange",
+        "capturing": "Dateien werden gelesen",
+        "uploading": "Wird hochgeladen",
+        "verifying": "Wird verifiziert",
+        "complete": "Abgeschlossen",
+        "failed": "Fehlgeschlagen",
+        "skipped": "Übersprungen",
+        "unknown": "Von uns zu prüfen"
+      },
+      "col": {
+        "started": "Gestartet",
+        "destination": "Ziel",
+        "status": "Status",
+        "finished": "Beendet"
+      },
+      "toast": {
+        "added": "Ziel hinzugefügt",
+        "preparing": "Die Ziel-Appbox wird eingerichtet. Backups starten, sobald sie bereit ist.",
+        "saved": "Backup-Einstellungen gespeichert",
+        "started": "Backup gestartet. Es erscheint im Verlauf.",
+        "skipped": "Es läuft bereits ein Backup oder eine Wiederherstellung. Das Backup, das du starten wolltest, wurde deshalb übersprungen.",
+        "paused": "Backups pausiert",
+        "resumed": "Backups werden fortgesetzt",
+        "removed": "Zeitplan entfernt. Seine Wiederherstellungspunkte bleiben erhalten.",
+        "failed": "Das hat nicht geklappt. Versuche es gleich noch einmal."
+      },
+      "storage": {
+        "label": "Speicher",
+        "totalUsed": "Insgesamt belegt",
+        "appsAndFiles": "Apps und Dateien",
+        "backups": "Backups",
+        "appsAndFilesValue": "Apps und Dateien {size}",
+        "backupsValue": "Backups {size}",
+        "temporaryValue": "{size} davon temporär für ein laufendes Backup",
+        "totalValue": "{used} von {total} belegt",
+        "breakdownValue": "Apps und Dateien {files}, Backups {backups}. {used} von {total} belegt."
+      },
+      "form": {
+        "addTitle": "Backup-Ziel hinzufügen",
+        "editTitle": "Backup-Einstellungen",
+        "description": "Wenn du einen Zeitplan pausierst oder entfernst, werden bereits erstellte Backups nicht gelöscht.",
+        "name": "Name",
+        "namePlaceholder": "Jede Nacht auf meine zweite Appbox",
+        "destination": "Appbox, auf der die Backups gespeichert werden",
+        "destinationPlaceholder": "Appbox wählen",
+        "destinationHint": "Backups belegen Speicher auf der gewählten Appbox. Sie belegen keinen App-Slot.",
+        "schedule": "Zeitplan",
+        "frequency": "Wie oft",
+        "hourly": "Jede Stunde",
+        "daily": "Jeden Tag",
+        "weekly": "Jede Woche",
+        "day": "Tag",
+        "time": "Uhrzeit",
+        "minute": "Minute nach der vollen Stunde",
+        "timezone": "Zeitzone",
+        "scheduleHint": "Apps laufen während eines Backups weiter. Die Dateien werden nacheinander gelesen. Eine Datei, die während des Backups geändert wird, kann deshalb von einem etwas anderen Zeitpunkt stammen als die übrigen. Wenn die gewählte Uhrzeit durch die Zeitumstellung entfällt, wird das Backup an diesem Tag übersprungen.",
+        "keep": "Aufzubewahrende Wiederherstellungspunkte",
+        "keep_daily": "Täglich",
+        "keep_weekly": "Wöchentlich",
+        "keep_monthly": "Monatlich",
+        "keepHint": "Ältere Wiederherstellungspunkte werden gelöscht, sobald sie über diese Anzahl hinausgehen.",
+        "keepHintHourly": "Alle Wiederherstellungspunkte der letzten 24 Stunden werden ebenfalls aufbewahrt. Ältere werden gelöscht, sobald sie über diese Anzahl hinausgehen.",
+        "cancel": "Abbrechen",
+        "save": "Speichern",
+        "add": "Ziel hinzufügen"
+      },
+      "picker": {
+        "location": "Ordner im Wiederherstellungspunkt",
+        "top": "Alle Ordner",
+        "home": "Home",
+        "appFolder": "{app} ({domain})",
+        "select": "{name} auswählen",
+        "unselect": "{name} aus der Auswahl entfernen",
+        "reading": "Dieser Ordner wird aus dem Backup gelesen. Das kann ein paar Sekunden dauern.",
+        "loadFailed": "Dieser Ordner konnte nicht aus dem Backup gelesen werden.",
+        "empty": "Dieser Ordner ist leer.",
+        "truncated": "Nur die ersten 2.000 Elemente in diesem Ordner werden aufgelistet. Um ein Element wiederherzustellen, das nicht angezeigt wird, wähle den ganzen Ordner aus.",
+        "selectedCount": "{count, plural, =0 {Nichts ausgewählt} one {# Element ausgewählt} other {# Elemente ausgewählt}}",
+        "clear": "Auswahl aufheben"
+      },
+      "restore": {
+        "dialogTitle": "Wiederherstellen",
+        "dialogDescription": "Aus dem Backup vom {time}. Gespeichert auf: {destination}.",
+        "chooseLabel": "Was wiederhergestellt werden soll",
+        "mode": {
+          "files": {
+            "title": "Dateien und Ordner",
+            "description": "Dateien in einen neuen Ordner in deinem Speicher zurückkopieren. Auf der Appbox wird nichts überschrieben und keine App gestoppt."
+          },
+          "app": {
+            "title": "Eine App",
+            "description": "Eine App so wiederherstellen, wie sie war. Die App wird gestoppt, während ihre Daten ersetzt werden. Das funktioniert auch bei virtuellen Maschinen."
+          },
+          "full": {
+            "title": "Ganze Appbox",
+            "description": "Deinen Home-Ordner und die Apps aus dem Backup so wiederherstellen, wie sie waren. Alle Apps werden während der Wiederherstellung gestoppt und nur dann wieder gestartet, wenn sie vorher liefen. Apps, die seit dem Backup entfernt wurden, werden nicht wieder installiert."
+          }
+        },
+        "blocked": "Auf dieser Appbox läuft gerade ein Backup oder eine Wiederherstellung. Sobald der Vorgang beendet ist, kannst du eine Wiederherstellung starten.",
+        "cancel": "Abbrechen",
+        "next": "Weiter",
+        "back": "Zurück",
+        "close": "Schließen",
+        "startFailed": "Die Wiederherstellung konnte nicht gestartet werden. Versuche es gleich noch einmal.",
+        "starting": "Wiederherstellung wird gestartet…",
+        "filesWhere": "Wiederhergestellte Dateien werden in <path>{folder}</path> abgelegt, mit derselben Ordnerstruktur wie unter Home, zum Beispiel <path>{folder}storage/Movies</path>. Wenn <path>{folder}</path> bereits existiert, wird an den Ordnernamen eine Zahl angehängt.",
+        "restoreFiles": "{count, plural, =0 {Wiederherstellen} one {# Element wiederherstellen} other {# Elemente wiederherstellen}}",
+        "appLabel": "Wähle die App, die wiederhergestellt werden soll",
+        "noApps": "Keine der Apps in diesem Backup ist derzeit installiert. Um die Dateien einer App zurückzuholen, stelle sie über „Dateien und Ordner“ wieder her.",
+        "goneHint": "Nicht mehr installiert: {apps}. Um ihre Dateien zurückzuholen, nutze „Dateien und Ordner“.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Wird wiederhergestellt",
+          "restoredHint": "Dein Home-Ordner und diese Apps, so wie sie im Backup waren:",
+          "restoredEmpty": "Keine App aus diesem Backup ist derzeit installiert. Nur dein Home-Ordner wird wiederhergestellt.",
+          "addedTitle": "Seit diesem Backup installiert",
+          "addedHint": "Ihre Daten bleiben unverändert. Sie werden während der Wiederherstellung gestoppt und nur dann wieder gestartet, wenn sie vorher liefen.",
+          "addedEmpty": "Keine.",
+          "goneTitle": "Dateien, die in den Speicher kopiert werden",
+          "goneHint": "Seit diesem Backup entfernt. Diese Apps werden nicht wieder installiert. Ihre Dateien werden nach {folder} kopiert.",
+          "goneEmpty": "Keine."
+        },
+        "confirm": {
+          "title": "Vor dem Wiederherstellen prüfen",
+          "appStops": "{app} wird gestoppt, während die Daten der App ersetzt werden.",
+          "fullStops": "Alle Apps auf dieser Appbox werden während der Wiederherstellung gestoppt. Die Daten dieser Apps werden ersetzt: {apps}.",
+          "noApps": "keine",
+          "appReplaced": "Die Daten der App werden durch die Kopie vom {time} ersetzt. Änderungen, die seitdem vorgenommen wurden, gehen verloren.",
+          "fullReplaced": "Dein Home-Ordner, einschließlich des Speichers, und die Daten der Apps, die wiederhergestellt werden, werden durch die Kopien vom {time} ersetzt. Dateien, die seitdem hinzugefügt oder geändert wurden, gehen verloren.",
+          "notKept": "Die Daten, die ersetzt werden, werden nicht aufbewahrt. Du kannst diese Wiederherstellung nicht rückgängig machen.",
+          "restart": "Apps, die vor der Wiederherstellung liefen, werden wieder gestartet, sobald sie abgeschlossen ist.",
+          "typeName": "Gib zur Bestätigung den Namen der Appbox ein: <strong>{name}</strong>",
+          "restoreApp": "{app} wiederherstellen",
+          "restoreFull": "Ganze Appbox wiederherstellen",
+          "appRestart": "Wenn die App vor der Wiederherstellung lief, wird sie wieder gestartet, sobald die Wiederherstellung abgeschlossen ist.",
+          "fullAddedStop": "Diese Apps behalten ihre Daten, werden aber ebenfalls gestoppt und nur dann wieder gestartet, wenn sie vorher liefen: {apps}."
+        },
+        "title": {
+          "files": "Wiederherstellung von Dateien",
+          "app": "Wiederherstellung einer App",
+          "full": "Wiederherstellung der ganzen Appbox"
+        },
+        "from": "aus dem Backup vom {time}",
+        "state": {
+          "staging": "Wird heruntergeladen",
+          "ready": "Bereit",
+          "restoring": "Wird wiederhergestellt",
+          "checking": "Wird geprüft",
+          "complete": "Abgeschlossen",
+          "failed": "Fehlgeschlagen",
+          "unknown": "Von uns zu prüfen"
+        },
+        "step": {
+          "files": {
+            "staging": "Dateien aus dem Backup herunterladen",
+            "complete": "Dateien in deinen Speicher kopieren"
+          },
+          "app": {
+            "staging": "Daten aus dem Backup herunterladen",
+            "ready": "Wiederherstellung vorbereiten",
+            "restoring": "App stoppen und ihre Daten ersetzen",
+            "checking": "App starten, falls sie vorher lief, und prüfen",
+            "complete": "Fertig"
+          },
+          "full": {
+            "staging": "Daten aus dem Backup herunterladen",
+            "ready": "Wiederherstellung vorbereiten",
+            "restoring": "Apps stoppen und ihre Daten ersetzen",
+            "checking": "Apps starten, die vorher liefen, und prüfen",
+            "complete": "Fertig"
+          }
+        },
+        "activeHint": "Du kannst diese Seite schließen. Die Wiederherstellung läuft weiter, und du kannst im Tab „Backups“ nachsehen, wie weit sie ist.",
+        "done": {
+          "files": "Deine Dateien sind wiederhergestellt.",
+          "app": "Die App ist wiederhergestellt. Die ersetzten Daten wurden gelöscht.",
+          "full": "Deine Appbox ist wiederhergestellt. Die ersetzten Daten wurden gelöscht."
+        },
+        "restoredTo": "Sie liegen in <path>{folder}</path>.",
+        "rolledBack": "Deine Apps und Daten sind so, wie sie vor der Wiederherstellung waren.",
+        "unknown": "Wir konnten diese Wiederherstellung nicht mehr verfolgen, während sie lief, und können deshalb nicht sagen, ob sie abgeschlossen wurde. Unser Team ist informiert und wird deine Appbox prüfen. Bis dahin sind neue Backups und Wiederherstellungen ausgesetzt.",
+        "errors": {
+          "insufficient_space": "Auf dieser Appbox ist nicht genug Speicherplatz frei, um das Backup herunterzuladen. Gib etwas Speicherplatz frei und versuche es dann noch einmal.",
+          "dispatch_failed": "Die Wiederherstellung konnte nicht gestartet werden. Auf deiner Appbox wurde nichts geändert. Versuche es noch einmal.",
+          "restore_health_check_failed": "Die wiederhergestellten Apps sind nicht richtig gestartet, deshalb wurde die Wiederherstellung rückgängig gemacht.",
+          "other": "Etwas ist schiefgelaufen (Fehlercode {code})."
+        },
+        "tooMany": "Du kannst bis zu {max} Elemente auf einmal wiederherstellen. Wähle einen Ordner aus, der sie enthält, oder stelle sie in mehreren Durchgängen wieder her.",
+        "appsUnreadable": "Die Liste der Apps in diesem Backup konnte nicht gelesen werden. Deshalb lassen sich daraus nur Dateien und Ordner wiederherstellen.",
+        "downloading": "Download von {total} aus dem Backup läuft.",
+        "downloaded": "{done} von {total} heruntergeladen.",
+        "loadingApps": "Apps in diesem Backup werden gelesen…",
+        "restoredToFull": "Die Dateien von Apps, die seit dem Backup entfernt wurden, liegen in <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Übersprungen, weil ein anderes Backup oder eine andere Wiederherstellung lief.",
+        "dispatch_uncertain": "Wir konnten nicht bestätigen, dass das Backup gestartet ist. Unser Team prüft es, bevor es wieder läuft.",
+        "other": "Fehlercode {code}."
+      }
     }
   },
   "account": {

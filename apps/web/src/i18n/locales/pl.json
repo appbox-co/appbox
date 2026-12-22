@@ -1596,6 +1596,244 @@
       "unassigned": "Przypisanie {address} zostało cofnięte.",
       "appliedLater": "Serwer zastosuje zmianę w ciągu pięciu minut.",
       "actionFailed": "To się nie udało. Spróbuj ponownie za chwilę."
+    },
+    "backups": {
+      "title": "Kopie zapasowe",
+      "description": "Twórz według harmonogramu kopie zapasowe tego Appboxa na innym ze swoich Appboxów i przywracaj pliki, aplikację lub cały Appbox z dowolnego punktu przywracania.",
+      "add": "Dodaj miejsce docelowe",
+      "loading": "Wczytywanie kopii zapasowych…",
+      "loadFailed": "Nie udało się wczytać kopii zapasowych. Spróbuj ponownie za chwilę.",
+      "anotherAppbox": "inny Appbox",
+      "paused": "Wstrzymano",
+      "expired": "Usunięto zgodnie z zasadami przechowywania",
+      "showMore": "Pokaż jeszcze {count}",
+      "destinations": "Miejsca docelowe",
+      "emptyTitle": "Nie ma jeszcze kopii zapasowych",
+      "emptyBody": "Dodaj miejsce docelowe, aby wybrać, na którym z Twoich Appboxów będą przechowywane kopie zapasowe i jak często będą tworzone.",
+      "emptyNoAppbox": "Kopie zapasowe trafiają na inny Appbox na Twoim koncie. Zanim dodasz miejsce docelowe, potrzebujesz drugiego Appboxa, który jest online i na którym nie kończy się miejsce.",
+      "points": "Punkty przywracania",
+      "pointsHint": "Każda ukończona kopia zapasowa to punkt przywracania, z którego możesz przywrócić dane.",
+      "pointsEmpty": "Punkty przywracania pojawią się tutaj po ukończeniu kopii zapasowej.",
+      "restoreButton": "Przywróć",
+      "history": "Historia",
+      "historyEmpty": "Kopie zapasowe pojawiają się tutaj, gdy zaczyna się ich tworzenie.",
+      "removeTitle": "Usunąć ten harmonogram?",
+      "removeBody": "Harmonogram „{name}” nie utworzy już żadnych kopii zapasowych. Punkty przywracania, które już utworzył, pozostaną dostępne do przywracania, dopóki nie zostaną usunięte zgodnie z zasadami przechowywania.",
+      "schedule": {
+        "hourly": "Co godzinę, {minute} min po pełnej godzinie",
+        "daily": "Codziennie o {time}",
+        "weekly": "Co tydzień: {day}, {time}"
+      },
+      "plan": {
+        "to": "Miejsce docelowe: <appbox>{name}</appbox>",
+        "keeps": "zachowuje dzienne: {daily}, tygodniowe: {weekly}, miesięczne: {monthly}",
+        "last": "Ostatnia kopia zapasowa: {time}",
+        "run": "Utwórz kopię zapasową teraz",
+        "pause": "Wstrzymaj",
+        "resume": "Wznów",
+        "edit": "Edytuj",
+        "remove": "Usuń"
+      },
+      "runState": {
+        "queued": "W kolejce",
+        "capturing": "Odczytywanie plików",
+        "uploading": "Przesyłanie",
+        "verifying": "Weryfikowanie",
+        "complete": "Ukończono",
+        "failed": "Niepowodzenie",
+        "skipped": "Pominięto",
+        "unknown": "Czeka na sprawdzenie"
+      },
+      "col": {
+        "started": "Rozpoczęcie",
+        "destination": "Miejsce docelowe",
+        "status": "Status",
+        "finished": "Zakończenie"
+      },
+      "toast": {
+        "added": "Dodano miejsce docelowe",
+        "preparing": "Docelowy Appbox jest konfigurowany. Kopie zapasowe zaczną być tworzone, gdy będzie gotowy.",
+        "saved": "Zapisano ustawienia kopii zapasowych",
+        "started": "Rozpoczęto tworzenie kopii zapasowej. Widać ją w sekcji Historia.",
+        "skipped": "Trwa już tworzenie innej kopii zapasowej lub przywracanie, więc ta kopia została pominięta.",
+        "paused": "Wstrzymano tworzenie kopii zapasowych",
+        "resumed": "Wznowiono tworzenie kopii zapasowych",
+        "removed": "Usunięto harmonogram. Jego punkty przywracania zostają zachowane.",
+        "failed": "To się nie udało. Spróbuj ponownie za chwilę."
+      },
+      "storage": {
+        "label": "Pamięć masowa",
+        "totalUsed": "Łącznie zajęte",
+        "appsAndFiles": "Aplikacje i pliki",
+        "backups": "Kopie zapasowe",
+        "appsAndFilesValue": "Aplikacje i pliki {size}",
+        "backupsValue": "Kopie zapasowe {size}",
+        "temporaryValue": "Z tego {size} tymczasowo, na tworzoną właśnie kopię zapasową",
+        "totalValue": "Zajęte: {used} z {total}",
+        "breakdownValue": "Aplikacje i pliki {files}, kopie zapasowe {backups}. Zajęte: {used} z {total}."
+      },
+      "form": {
+        "addTitle": "Dodaj miejsce docelowe kopii zapasowych",
+        "editTitle": "Ustawienia kopii zapasowych",
+        "description": "Wstrzymanie lub usunięcie harmonogramu nie usuwa utworzonych już kopii zapasowych.",
+        "name": "Nazwa",
+        "namePlaceholder": "Co noc na mój drugi Appbox",
+        "destination": "Appbox, na którym mają być zapisywane kopie zapasowe",
+        "destinationPlaceholder": "Wybierz Appbox",
+        "destinationHint": "Kopie zapasowe zajmują miejsce w pamięci masowej docelowego Appboxa. Nie zajmują slotu aplikacji.",
+        "schedule": "Harmonogram",
+        "frequency": "Jak często",
+        "hourly": "Co godzinę",
+        "daily": "Codziennie",
+        "weekly": "Co tydzień",
+        "day": "Dzień",
+        "time": "Godzina",
+        "minute": "Minuty po pełnej godzinie",
+        "timezone": "Strefa czasowa",
+        "scheduleHint": "Aplikacje działają dalej podczas tworzenia kopii zapasowej. Pliki są odczytywane jeden po drugim, więc plik zmieniony w tym czasie może zostać zapisany w stanie z nieco innego momentu niż pozostałe. Jeśli przy zmianie czasu na letni wybrana godzina zostanie przeskoczona, kopia zapasowa z tego dnia zostanie pominięta.",
+        "keep": "Ile punktów przywracania zachować",
+        "keep_daily": "Dzienne",
+        "keep_weekly": "Tygodniowe",
+        "keep_monthly": "Miesięczne",
+        "keepHint": "Starsze punkty przywracania są usuwane, gdy przestają mieścić się w tych limitach.",
+        "keepHintHourly": "Zachowywane są też wszystkie punkty przywracania z ostatnich 24 godzin. Starsze są usuwane, gdy przestają mieścić się w tych limitach.",
+        "cancel": "Anuluj",
+        "save": "Zapisz",
+        "add": "Dodaj miejsce docelowe"
+      },
+      "picker": {
+        "location": "Folder w punkcie przywracania",
+        "top": "Wszystkie foldery",
+        "home": "Folder domowy",
+        "appFolder": "{app} ({domain})",
+        "select": "Zaznacz {name}",
+        "unselect": "Usuń {name} z zaznaczenia",
+        "reading": "Odczytywanie tego folderu z kopii zapasowej. Może to potrwać kilka sekund.",
+        "loadFailed": "Nie udało się odczytać tego folderu z kopii zapasowej.",
+        "empty": "Ten folder jest pusty.",
+        "truncated": "Widać tylko pierwsze 2 000 elementów z tego folderu. Aby przywrócić element, którego nie widać, zaznacz cały folder.",
+        "selectedCount": "{count, plural, =0 {Nic nie zaznaczono} one {Zaznaczono # element} few {Zaznaczono # elementy} many {Zaznaczono # elementów} other {Zaznaczono # elementu}}",
+        "clear": "Wyczyść zaznaczenie"
+      },
+      "restore": {
+        "dialogTitle": "Przywracanie",
+        "dialogDescription": "Z kopii zapasowej utworzonej {time}, przechowywanej na Appboxie {destination}.",
+        "chooseLabel": "Co przywrócić",
+        "mode": {
+          "files": {
+            "title": "Pliki i foldery",
+            "description": "Skopiuj pliki z powrotem do nowego folderu w swojej pamięci masowej. Nic na Appboxie nie zostanie nadpisane i żadna aplikacja nie zostanie zatrzymana."
+          },
+          "app": {
+            "title": "Jedną aplikację",
+            "description": "Przywróć jedną aplikację do stanu z kopii zapasowej. Aplikacja zostanie zatrzymana na czas zastępowania jej danych. Działa to też w przypadku maszyn wirtualnych."
+          },
+          "full": {
+            "title": "Cały Appbox",
+            "description": "Przywróć swój folder domowy i aplikacje z kopii zapasowej do stanu, w jakim były. Na czas przywracania wszystkie aplikacje zostaną zatrzymane, a ponownie uruchomią się tylko te, które działały. Aplikacje usunięte po utworzeniu kopii zapasowej nie zostaną ponownie zainstalowane."
+          }
+        },
+        "blocked": "Na tym Appboxie trwa tworzenie kopii zapasowej lub przywracanie. Gdy się zakończy, możesz rozpocząć przywracanie.",
+        "cancel": "Anuluj",
+        "next": "Dalej",
+        "back": "Wstecz",
+        "close": "Zamknij",
+        "startFailed": "Nie udało się rozpocząć przywracania. Spróbuj ponownie za chwilę.",
+        "starting": "Rozpoczynanie przywracania…",
+        "filesWhere": "Przywrócone pliki trafią do <path>{folder}</path>, do tych samych folderów, w których były w folderze domowym, na przykład <path>{folder}storage/Movies</path>. Jeśli folder <path>{folder}</path> już istnieje, do jego nazwy zostanie dodany numer.",
+        "restoreFiles": "{count, plural, =0 {Przywróć} one {Przywróć # element} few {Przywróć # elementy} many {Przywróć # elementów} other {Przywróć # elementu}}",
+        "appLabel": "Wybierz aplikację do przywrócenia",
+        "noApps": "Żadna z aplikacji z tej kopii zapasowej nie jest teraz zainstalowana. Aby odzyskać pliki aplikacji, przywróć je za pomocą opcji „Pliki i foldery”.",
+        "goneHint": "Nie są już zainstalowane: {apps}. Aby odzyskać ich pliki, użyj opcji „Pliki i foldery”.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Zostaną przywrócone",
+          "restoredHint": "Twój folder domowy i te aplikacje, w stanie z kopii zapasowej:",
+          "restoredEmpty": "Żadna aplikacja z tej kopii zapasowej nie jest teraz zainstalowana. Przywrócony zostanie tylko Twój folder domowy.",
+          "addedTitle": "Zainstalowane po utworzeniu tej kopii zapasowej",
+          "addedHint": "Ich dane pozostaną nienaruszone. Aplikacje zostaną zatrzymane na czas przywracania i uruchomią się ponownie tylko wtedy, gdy wcześniej działały.",
+          "addedEmpty": "Brak.",
+          "goneTitle": "Pliki kopiowane do pamięci masowej",
+          "goneHint": "Usunięte po utworzeniu tej kopii zapasowej. Nie zostaną ponownie zainstalowane, a ich pliki zostaną skopiowane do {folder}.",
+          "goneEmpty": "Brak."
+        },
+        "confirm": {
+          "title": "Sprawdź przed przywróceniem",
+          "appStops": "Aplikacja {app} zostanie zatrzymana na czas zastępowania jej danych.",
+          "fullStops": "Wszystkie aplikacje na tym Appboxie zostaną zatrzymane na czas przywracania. Aplikacje, których dane zostaną zastąpione: {apps}.",
+          "noApps": "brak",
+          "appReplaced": "Dane aplikacji zostaną zastąpione kopią z {time}. Zmiany wprowadzone od tego czasu zostaną utracone.",
+          "fullReplaced": "Twój folder domowy, łącznie z folderem pamięci masowej, oraz dane przywracanych aplikacji zostaną zastąpione kopiami z {time}. Pliki dodane lub zmienione od tego czasu zostaną utracone.",
+          "notKept": "Zastępowane dane nie zostaną zachowane. Tego przywrócenia nie można cofnąć.",
+          "restart": "Aplikacje, które działały przed przywracaniem, zostaną ponownie uruchomione po jego zakończeniu.",
+          "typeName": "Wpisz nazwę Appboxa, <strong>{name}</strong>, aby potwierdzić",
+          "restoreApp": "Przywróć {app}",
+          "restoreFull": "Przywróć cały Appbox",
+          "appRestart": "Jeśli aplikacja działała przed przywracaniem, uruchomi się ponownie po jego zakończeniu.",
+          "fullAddedStop": "Te aplikacje zachowają swoje dane, ale też zostaną zatrzymane i uruchomią się ponownie tylko wtedy, gdy wcześniej działały: {apps}."
+        },
+        "title": {
+          "files": "Przywracanie plików",
+          "app": "Przywracanie aplikacji",
+          "full": "Przywracanie całego Appboxa"
+        },
+        "from": "z kopii zapasowej z {time}",
+        "state": {
+          "staging": "Pobieranie",
+          "ready": "Przygotowano",
+          "restoring": "Przywracanie",
+          "checking": "Sprawdzanie",
+          "complete": "Ukończono",
+          "failed": "Niepowodzenie",
+          "unknown": "Czeka na sprawdzenie"
+        },
+        "step": {
+          "files": {
+            "staging": "Pobranie plików z kopii zapasowej",
+            "complete": "Skopiowanie ich do Twojej pamięci masowej"
+          },
+          "app": {
+            "staging": "Pobranie danych z kopii zapasowej",
+            "ready": "Przygotowanie przywracania",
+            "restoring": "Zatrzymanie aplikacji i zastąpienie jej danych",
+            "checking": "Uruchomienie aplikacji, jeśli działała, i sprawdzenie jej",
+            "complete": "Gotowe"
+          },
+          "full": {
+            "staging": "Pobranie danych z kopii zapasowej",
+            "ready": "Przygotowanie przywracania",
+            "restoring": "Zatrzymanie aplikacji i zastąpienie ich danych",
+            "checking": "Uruchomienie aplikacji, które działały, i sprawdzenie ich",
+            "complete": "Gotowe"
+          }
+        },
+        "activeHint": "Możesz zamknąć tę stronę. Przywracanie będzie trwać dalej, a jego postęp możesz sprawdzić na karcie „Kopie zapasowe”.",
+        "done": {
+          "files": "Twoje pliki zostały przywrócone.",
+          "app": "Aplikacja została przywrócona. Zastąpione dane zostały usunięte.",
+          "full": "Twój Appbox został przywrócony. Zastąpione dane zostały usunięte."
+        },
+        "restoredTo": "Są w folderze <path>{folder}</path>.",
+        "rolledBack": "Twoje aplikacje i dane są w takim stanie jak przed przywracaniem.",
+        "unknown": "W trakcie tego przywracania straciliśmy informacje o jego przebiegu, więc nie możemy stwierdzić, czy się zakończyło. Powiadomiliśmy nasz zespół, który sprawdzi Twój Appbox. Do tego czasu nowe kopie zapasowe i przywracania są wstrzymane.",
+        "errors": {
+          "insufficient_space": "Na tym Appboxie nie ma wystarczająco dużo wolnego miejsca, aby pobrać kopię zapasową. Zwolnij miejsce, a potem spróbuj ponownie.",
+          "dispatch_failed": "Nie udało się rozpocząć przywracania. Na Twoim Appboxie nic się nie zmieniło. Spróbuj ponownie.",
+          "restore_health_check_failed": "Przywrócone aplikacje nie uruchomiły się prawidłowo, więc przywracanie zostało cofnięte.",
+          "other": "Coś poszło nie tak (kod błędu {code})."
+        },
+        "tooMany": "Jednocześnie możesz przywrócić maksymalnie {max} elementów. Zaznacz folder, który je zawiera, albo przywróć je partiami.",
+        "appsUnreadable": "Nie udało się odczytać listy aplikacji z tej kopii zapasowej, więc można z niej przywrócić tylko pliki i foldery.",
+        "downloading": "Pobieranie {total} z kopii zapasowej.",
+        "downloaded": "Pobrano {done} z {total}.",
+        "loadingApps": "Odczytywanie aplikacji z tej kopii zapasowej…",
+        "restoredToFull": "Pliki aplikacji usuniętych po utworzeniu kopii zapasowej są w folderze <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Pominięto, ponieważ trwało tworzenie innej kopii zapasowej lub przywracanie.",
+        "dispatch_uncertain": "Nie udało nam się potwierdzić, że tworzenie kopii zapasowej się rozpoczęło. Nasz zespół to sprawdzi, zanim jej tworzenie zostanie uruchomione ponownie.",
+        "other": "Kod błędu {code}."
+      }
     }
   },
   "account": {

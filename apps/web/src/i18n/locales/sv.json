@@ -1596,6 +1596,244 @@
       "unassigned": "Tilldelningen av {address} har tagits bort.",
       "appliedLater": "Servern tillämpar ändringen inom fem minuter.",
       "actionFailed": "Det fungerade inte. Försök igen om en stund."
+    },
+    "backups": {
+      "title": "Säkerhetskopior",
+      "description": "Säkerhetskopiera denna Appbox till en annan av dina Appboxar enligt ett schema och återställ filer, en app eller hela din Appbox från valfri återställningspunkt.",
+      "add": "Lägg till en destination",
+      "loading": "Läser in säkerhetskopior…",
+      "loadFailed": "Säkerhetskopiorna kunde inte läsas in. Försök igen om en stund.",
+      "anotherAppbox": "en annan Appbox",
+      "paused": "Pausat",
+      "expired": "Borttagen enligt bevarandereglerna",
+      "showMore": "Visa {count} till",
+      "destinations": "Destinationer",
+      "emptyTitle": "Inga säkerhetskopior än",
+      "emptyBody": "Lägg till en destination för att välja vilken av dina Appboxar som ska spara säkerhetskopiorna och hur ofta de ska göras.",
+      "emptyNoAppbox": "Säkerhetskopior sparas på en annan Appbox på ditt konto. Du behöver en andra Appbox som är online och inte har ont om lagring innan du kan lägga till en destination.",
+      "points": "Återställningspunkter",
+      "pointsHint": "Varje färdig säkerhetskopia är en återställningspunkt som du kan återställa från.",
+      "pointsEmpty": "Återställningspunkter visas här när en säkerhetskopia är klar.",
+      "restoreButton": "Återställ",
+      "history": "Historik",
+      "historyEmpty": "Säkerhetskopior visas här när de startar.",
+      "removeTitle": "Ta bort det här schemat?",
+      "removeBody": "Inga fler säkerhetskopior görs för {name}. Du kan fortfarande återställa från de återställningspunkter som redan har skapats, tills de tas bort enligt bevarandereglerna.",
+      "schedule": {
+        "hourly": "Varje timme vid minut {minute}",
+        "daily": "Varje dag kl. {time}",
+        "weekly": "Varje {day} kl. {time}"
+      },
+      "plan": {
+        "to": "Till <appbox>{name}</appbox>",
+        "keeps": "behåller {daily} (dagligen), {weekly} (veckovis), {monthly} (månadsvis)",
+        "last": "Senaste säkerhetskopia: {time}",
+        "run": "Säkerhetskopiera nu",
+        "pause": "Pausa",
+        "resume": "Återuppta",
+        "edit": "Redigera",
+        "remove": "Ta bort"
+      },
+      "runState": {
+        "queued": "I kö",
+        "capturing": "Läser filer",
+        "uploading": "Laddar upp",
+        "verifying": "Verifierar",
+        "complete": "Slutförd",
+        "failed": "Misslyckades",
+        "skipped": "Överhoppad",
+        "unknown": "Ska kontrolleras av oss"
+      },
+      "col": {
+        "started": "Startade",
+        "destination": "Destination",
+        "status": "Status",
+        "finished": "Avslutades"
+      },
+      "toast": {
+        "added": "Destinationen har lagts till",
+        "preparing": "Den Appbox du valde som destination görs i ordning. Säkerhetskopieringen startar när den är redo.",
+        "saved": "Inställningarna för säkerhetskopiering har sparats",
+        "started": "Säkerhetskopieringen har startat. Den visas under ”Historik”.",
+        "skipped": "En säkerhetskopiering eller återställning körs redan, så säkerhetskopieringen som du ville starta hoppades över.",
+        "paused": "Säkerhetskopieringen har pausats",
+        "resumed": "Säkerhetskopieringen har återupptagits",
+        "removed": "Schemat har tagits bort. Dess återställningspunkter behålls.",
+        "failed": "Det gick inte. Försök igen om en stund."
+      },
+      "storage": {
+        "label": "Lagring",
+        "totalUsed": "Totalt använt",
+        "appsAndFiles": "Appar och filer",
+        "backups": "Säkerhetskopior",
+        "appsAndFilesValue": "Appar och filer {size}",
+        "backupsValue": "Säkerhetskopior {size}",
+        "temporaryValue": "{size} av det är tillfälligt, för en pågående säkerhetskopiering",
+        "totalValue": "{used} av {total} använda",
+        "breakdownValue": "Appar och filer {files}, säkerhetskopior {backups}. {used} av {total} använda."
+      },
+      "form": {
+        "addTitle": "Lägg till en destination för säkerhetskopior",
+        "editTitle": "Inställningar för säkerhetskopiering",
+        "description": "Säkerhetskopior som redan har gjorts tas inte bort när du pausar eller tar bort ett schema.",
+        "name": "Namn",
+        "namePlaceholder": "Varje natt till min andra Appbox",
+        "destination": "Appbox att säkerhetskopiera till",
+        "destinationPlaceholder": "Välj en Appbox",
+        "destinationHint": "Säkerhetskopiorna använder lagring på den Appbox du väljer. De använder ingen appplats.",
+        "schedule": "Schema",
+        "frequency": "Hur ofta",
+        "hourly": "Varje timme",
+        "daily": "Varje dag",
+        "weekly": "Varje vecka",
+        "day": "Dag",
+        "time": "Tid",
+        "minute": "Minut efter hel timme",
+        "timezone": "Tidszon",
+        "scheduleHint": "Apparna fortsätter att köras under en säkerhetskopiering. Filerna läses en i taget, så en fil som ändras under säkerhetskopieringen kan vara från en något annan tidpunkt än de andra. Om den valda tiden försvinner när klockan ställs om till eller från sommartid hoppas den dagens säkerhetskopiering över.",
+        "keep": "Återställningspunkter att behålla",
+        "keep_daily": "Dagligen",
+        "keep_weekly": "Veckovis",
+        "keep_monthly": "Månadsvis",
+        "keepHint": "Äldre återställningspunkter tas bort när de hamnar utanför dessa antal.",
+        "keepHintHourly": "Alla återställningspunkter från de senaste 24 timmarna behålls också. Äldre tas bort när de hamnar utanför dessa antal.",
+        "cancel": "Avbryt",
+        "save": "Spara",
+        "add": "Lägg till destination"
+      },
+      "picker": {
+        "location": "Mapp i återställningspunkten",
+        "top": "Alla mappar",
+        "home": "Hem",
+        "appFolder": "{app} ({domain})",
+        "select": "Markera {name}",
+        "unselect": "Ta bort {name} från markeringen",
+        "reading": "Läser den här mappen från säkerhetskopian. Det kan ta några sekunder.",
+        "loadFailed": "Den här mappen kunde inte läsas från säkerhetskopian.",
+        "empty": "Den här mappen är tom.",
+        "truncated": "Bara de första 2 000 objekten i den här mappen visas. Markera hela mappen om du vill återställa ett objekt som inte visas.",
+        "selectedCount": "{count, plural, =0 {Inget markerat} one {# objekt markerat} other {# objekt markerade}}",
+        "clear": "Rensa markering"
+      },
+      "restore": {
+        "dialogTitle": "Återställ",
+        "dialogDescription": "Från säkerhetskopian som togs {time} och sparas på {destination}.",
+        "chooseLabel": "Vad som ska återställas",
+        "mode": {
+          "files": {
+            "title": "Filer och mappar",
+            "description": "Kopiera tillbaka filer till en ny mapp i din lagring. Inget på din Appbox skrivs över och inga appar stoppas."
+          },
+          "app": {
+            "title": "En app",
+            "description": "Återställ en app så som den var. Appen stoppas medan dess data ersätts. Det fungerar även för virtuella maskiner."
+          },
+          "full": {
+            "title": "Hela din Appbox",
+            "description": "Återställ din hemmapp och apparna från säkerhetskopian så som de var. Alla appar stoppas under återställningen och startas igen bara om de var igång. Appar som har tagits bort sedan säkerhetskopian gjordes installeras inte igen."
+          }
+        },
+        "blocked": "En säkerhetskopiering eller återställning körs på denna Appbox. Du kan starta en återställning när den är klar.",
+        "cancel": "Avbryt",
+        "next": "Nästa",
+        "back": "Tillbaka",
+        "close": "Stäng",
+        "startFailed": "Återställningen kunde inte starta. Försök igen om en stund.",
+        "starting": "Startar återställningen…",
+        "filesWhere": "Återställda filer hamnar i <path>{folder}</path>, med samma mappstruktur som under Hem, till exempel <path>{folder}storage/Movies</path>. Om <path>{folder}</path> redan finns läggs ett nummer till i mappens namn.",
+        "restoreFiles": "{count, plural, =0 {Återställ} one {Återställ # objekt} other {Återställ # objekt}}",
+        "appLabel": "Välj den app som ska återställas",
+        "noApps": "Ingen av apparna i den här säkerhetskopian är installerad nu. Om du vill få tillbaka en apps filer återställer du dem med ”Filer och mappar”.",
+        "goneHint": "Inte längre installerade: {apps}. Använd ”Filer och mappar” för att få tillbaka deras filer.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Återställs",
+          "restoredHint": "Din hemmapp och de här apparna, så som de var i säkerhetskopian:",
+          "restoredEmpty": "Inga appar från den här säkerhetskopian är installerade nu. Bara din hemmapp återställs.",
+          "addedTitle": "Installerade sedan den här säkerhetskopian gjordes",
+          "addedHint": "Deras data rörs inte. De stoppas under återställningen och startas igen bara om de var igång.",
+          "addedEmpty": "Inga.",
+          "goneTitle": "Filer som kopieras till din lagring",
+          "goneHint": "Borttagna sedan den här säkerhetskopian gjordes. De här apparna installeras inte igen. Deras filer kopieras till {folder}.",
+          "goneEmpty": "Inga."
+        },
+        "confirm": {
+          "title": "Kontrollera innan du återställer",
+          "appStops": "{app} stoppas medan appens data ersätts.",
+          "fullStops": "Alla appar på denna Appbox stoppas under återställningen. De här apparna får sina data ersatta: {apps}.",
+          "noApps": "inga",
+          "appReplaced": "Appens data ersätts med kopian från {time}. Ändringar som har gjorts sedan dess går förlorade.",
+          "fullReplaced": "Kopiorna från {time} ersätter din hemmapp, inklusive din lagring, och data för de appar som återställs. Filer som har lagts till eller ändrats sedan dess går förlorade.",
+          "notKept": "De data som ersätts sparas inte. Du kan inte ångra den här återställningen.",
+          "restart": "Appar som var igång före återställningen startas igen när den är klar.",
+          "typeName": "Skriv namnet på denna Appbox, <strong>{name}</strong>, för att bekräfta",
+          "restoreApp": "Återställ {app}",
+          "restoreFull": "Återställ hela din Appbox",
+          "appRestart": "Om appen var igång före återställningen startas den igen när återställningen är klar.",
+          "fullAddedStop": "De här apparna behåller sina data, men de stoppas också och startas igen bara om de var igång: {apps}."
+        },
+        "title": {
+          "files": "Återställning av filer",
+          "app": "Återställning av app",
+          "full": "Återställning av hela din Appbox"
+        },
+        "from": "från säkerhetskopian som togs {time}",
+        "state": {
+          "staging": "Laddar ner",
+          "ready": "Redo",
+          "restoring": "Återställer",
+          "checking": "Kontrollerar",
+          "complete": "Slutförd",
+          "failed": "Misslyckades",
+          "unknown": "Ska kontrolleras av oss"
+        },
+        "step": {
+          "files": {
+            "staging": "Ladda ner filerna från säkerhetskopian",
+            "complete": "Kopiera dem till din lagring"
+          },
+          "app": {
+            "staging": "Ladda ner data från säkerhetskopian",
+            "ready": "Förbered återställningen",
+            "restoring": "Stoppa appen och ersätt dess data",
+            "checking": "Starta appen om den var igång och kontrollera den",
+            "complete": "Klart"
+          },
+          "full": {
+            "staging": "Ladda ner data från säkerhetskopian",
+            "ready": "Förbered återställningen",
+            "restoring": "Stoppa apparna och ersätt deras data",
+            "checking": "Starta de appar som var igång och kontrollera dem",
+            "complete": "Klart"
+          }
+        },
+        "activeHint": "Du kan stänga den här sidan. Återställningen fortsätter och du kan följa den på fliken ”Säkerhetskopior”.",
+        "done": {
+          "files": "Dina filer har återställts.",
+          "app": "Appen har återställts. De data som ersattes har tagits bort.",
+          "full": "Din Appbox har återställts. De data som ersattes har tagits bort."
+        },
+        "restoredTo": "De finns i <path>{folder}</path>.",
+        "rolledBack": "Dina appar och data är som de var före återställningen.",
+        "unknown": "Vi kunde inte längre följa den här återställningen medan den kördes, så vi vet inte om den blev klar. Vi har meddelat vårt team, och de kommer att kontrollera din Appbox. Till dess är nya säkerhetskopieringar och återställningar pausade.",
+        "errors": {
+          "insufficient_space": "Det finns inte tillräckligt med ledigt utrymme på denna Appbox för att ladda ner säkerhetskopian. Frigör utrymme och försök sedan igen.",
+          "dispatch_failed": "Återställningen kunde inte starta. Inget på din Appbox har ändrats. Försök igen.",
+          "restore_health_check_failed": "De återställda apparna startade inte som de skulle, så återställningen har ångrats.",
+          "other": "Något gick fel (felkod {code})."
+        },
+        "tooMany": "Du kan återställa upp till {max} objekt åt gången. Markera en mapp som innehåller dem eller återställ dem i omgångar.",
+        "appsUnreadable": "Listan över appar i den här säkerhetskopian kunde inte läsas, så bara filer och mappar kan återställas från den.",
+        "downloading": "Laddar ner {total} från säkerhetskopian.",
+        "downloaded": "{done} av {total} har laddats ner.",
+        "loadingApps": "Läser apparna i den här säkerhetskopian…",
+        "restoredToFull": "Filer från appar som har tagits bort sedan säkerhetskopian gjordes finns i <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Överhoppad eftersom en annan säkerhetskopiering eller återställning kördes.",
+        "dispatch_uncertain": "Vi kunde inte bekräfta att säkerhetskopieringen startade. Vårt team kontrollerar den innan den körs igen.",
+        "other": "Felkod {code}."
+      }
     }
   },
   "account": {

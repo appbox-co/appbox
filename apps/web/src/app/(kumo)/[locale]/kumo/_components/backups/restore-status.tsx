@@ -55,8 +55,11 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const done = downloading?.bytes_done ?? 0
   // e.g. "storage/Restored/2026-12-20 03.00"
   const folder = restore.result?.folder
+  // Left to right in every language, or a final "/" moves to the front in Arabic.
   const path = (chunks: ReactNode) => (
-    <span className="font-mono text-[0.9em] break-all">{chunks}</span>
+    <span dir="ltr" className="font-mono text-[0.9em] break-all">
+      {chunks}
+    </span>
   )
 
   return (

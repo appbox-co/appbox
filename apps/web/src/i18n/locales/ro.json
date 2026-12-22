@@ -1596,6 +1596,244 @@
       "unassigned": "Atribuirea {address} a fost anulată.",
       "appliedLater": "Serverul va aplica modificarea în cinci minute.",
       "actionFailed": "Nu a mers. Încearcă din nou peste un moment."
+    },
+    "backups": {
+      "title": "Backupuri",
+      "description": "Fă backup programat acestui Appbox pe un alt Appbox al tău și restaurează fișiere, o aplicație sau întregul Appbox din orice punct de restaurare.",
+      "add": "Adaugă o destinație",
+      "loading": "Se încarcă backupurile…",
+      "loadFailed": "Backupurile nu au putut fi încărcate. Încearcă din nou peste puțin timp.",
+      "anotherAppbox": "alt Appbox",
+      "paused": "În pauză",
+      "expired": "Eliminat conform regulilor de păstrare",
+      "showMore": "Arată încă {count}",
+      "destinations": "Destinații",
+      "emptyTitle": "Nu există încă backupuri",
+      "emptyBody": "Adaugă o destinație ca să alegi pe care dintre Appbox-urile tale se păstrează backupurile și cât de des se fac.",
+      "emptyNoAppbox": "Backupurile se salvează pe un alt Appbox din contul tău. Ca să poți adăuga o destinație, ai nevoie de un al doilea Appbox care să fie online și să nu aibă stocarea aproape plină.",
+      "points": "Puncte de restaurare",
+      "pointsHint": "Fiecare backup finalizat este un punct de restaurare din care poți restaura date.",
+      "pointsEmpty": "Punctele de restaurare apar aici după ce se finalizează un backup.",
+      "restoreButton": "Restaurează",
+      "history": "Istoric",
+      "historyEmpty": "Backupurile apar aici când încep.",
+      "removeTitle": "Elimini această programare?",
+      "removeBody": "Programarea „{name}” nu va mai face backupuri. Punctele de restaurare pe care le-a creat deja rămân disponibile pentru restaurare până când sunt eliminate conform regulilor de păstrare.",
+      "schedule": {
+        "hourly": "În fiecare oră, la minutul {minute}",
+        "daily": "În fiecare zi la {time}",
+        "weekly": "În fiecare {day} la {time}"
+      },
+      "plan": {
+        "to": "Către <appbox>{name}</appbox>",
+        "keeps": "păstrează zilnice: {daily}, săptămânale: {weekly}, lunare: {monthly}",
+        "last": "Ultimul backup: {time}",
+        "run": "Fă backup acum",
+        "pause": "Pune pe pauză",
+        "resume": "Reia",
+        "edit": "Editează",
+        "remove": "Elimină"
+      },
+      "runState": {
+        "queued": "În așteptare",
+        "capturing": "Se citesc fișierele",
+        "uploading": "Se transferă",
+        "verifying": "Se verifică",
+        "complete": "Finalizat",
+        "failed": "Eșuat",
+        "skipped": "Omis",
+        "unknown": "Necesită analiză"
+      },
+      "col": {
+        "started": "Începere",
+        "destination": "Destinație",
+        "status": "Stare",
+        "finished": "Finalizare"
+      },
+      "toast": {
+        "added": "Destinația a fost adăugată",
+        "preparing": "Appbox-ul de destinație este în curs de configurare. Backupurile încep când este gata.",
+        "saved": "Setările de backup au fost salvate",
+        "started": "Backupul a început. Apare în Istoric.",
+        "skipped": "Un alt backup sau o restaurare este deja în curs, așa că acest backup a fost omis.",
+        "paused": "Backupurile au fost puse pe pauză",
+        "resumed": "Backupurile au fost reluate",
+        "removed": "Programarea a fost eliminată. Punctele ei de restaurare se păstrează.",
+        "failed": "Nu a funcționat. Încearcă din nou peste puțin timp."
+      },
+      "storage": {
+        "label": "Stocare",
+        "totalUsed": "Total folosit",
+        "appsAndFiles": "Aplicații și fișiere",
+        "backups": "Backupuri",
+        "appsAndFilesValue": "Aplicații și fișiere {size}",
+        "backupsValue": "Backupuri {size}",
+        "temporaryValue": "Din care {size} temporar, pentru un backup în curs",
+        "totalValue": "{used} din {total} folosite",
+        "breakdownValue": "Aplicații și fișiere {files}, backupuri {backups}. {used} din {total} folosite."
+      },
+      "form": {
+        "addTitle": "Adaugă o destinație de backup",
+        "editTitle": "Setări de backup",
+        "description": "Dacă pui pe pauză sau elimini o programare, backupurile deja făcute nu se șterg.",
+        "name": "Nume",
+        "namePlaceholder": "În fiecare noapte pe al doilea Appbox",
+        "destination": "Appbox-ul pe care se face backupul",
+        "destinationPlaceholder": "Alege un Appbox",
+        "destinationHint": "Backupurile folosesc spațiu de stocare pe acel Appbox. Nu ocupă un slot de aplicații.",
+        "schedule": "Programare",
+        "frequency": "Cât de des",
+        "hourly": "În fiecare oră",
+        "daily": "În fiecare zi",
+        "weekly": "În fiecare săptămână",
+        "day": "Ziua",
+        "time": "Ora",
+        "minute": "Minute după ora fixă",
+        "timezone": "Fus orar",
+        "scheduleHint": "Aplicațiile continuă să ruleze în timpul unui backup. Fișierele sunt citite unul după altul, așa că un fișier modificat în timpul backupului poate fi salvat așa cum era într-un moment puțin diferit față de celelalte. Dacă ora aleasă este sărită la trecerea la ora de vară, backupul din ziua respectivă este omis.",
+        "keep": "Puncte de restaurare de păstrat",
+        "keep_daily": "Zilnice",
+        "keep_weekly": "Săptămânale",
+        "keep_monthly": "Lunare",
+        "keepHint": "Punctele de restaurare mai vechi sunt șterse când nu se mai încadrează în aceste limite.",
+        "keepHintHourly": "Se păstrează și toate punctele de restaurare din ultimele 24 de ore. Punctele mai vechi sunt șterse când nu se mai încadrează în aceste limite.",
+        "cancel": "Anulează",
+        "save": "Salvează",
+        "add": "Adaugă destinația"
+      },
+      "picker": {
+        "location": "Folderul din punctul de restaurare",
+        "top": "Toate folderele",
+        "home": "Folderul personal",
+        "appFolder": "{app} ({domain})",
+        "select": "Selectează {name}",
+        "unselect": "Elimină {name} din selecție",
+        "reading": "Se citește acest folder din backup. Poate dura câteva secunde.",
+        "loadFailed": "Acest folder nu a putut fi citit din backup.",
+        "empty": "Acest folder este gol.",
+        "truncated": "Sunt afișate doar primele 2.000 de elemente din acest folder. Ca să restaurezi unul care nu apare, selectează întregul folder.",
+        "selectedCount": "{count, plural, =0 {Nimic selectat} one {# element selectat} few {# elemente selectate} other {# de elemente selectate}}",
+        "clear": "Golește selecția"
+      },
+      "restore": {
+        "dialogTitle": "Restaurare",
+        "dialogDescription": "Din backupul făcut la {time}, păstrat pe {destination}.",
+        "chooseLabel": "Ce restaurezi",
+        "mode": {
+          "files": {
+            "title": "Fișiere și foldere",
+            "description": "Copiază fișierele înapoi, într-un folder nou din spațiul tău de stocare. Nimic de pe Appbox nu este suprascris și nicio aplicație nu se oprește."
+          },
+          "app": {
+            "title": "O aplicație",
+            "description": "Readu o aplicație la starea din backup. Aplicația se oprește cât timp îi sunt înlocuite datele. Funcționează și pentru mașini virtuale."
+          },
+          "full": {
+            "title": "Întregul Appbox",
+            "description": "Readu folderul personal și aplicațiile din backup la starea în care erau. Toate aplicațiile se opresc în timpul restaurării și pornesc din nou doar dacă rulau. Aplicațiile eliminate după backup nu sunt instalate din nou."
+          }
+        },
+        "blocked": "Pe acest Appbox este în curs un backup sau o restaurare. Poți începe o restaurare după ce se termină.",
+        "cancel": "Anulează",
+        "next": "Înainte",
+        "back": "Înapoi",
+        "close": "Închide",
+        "startFailed": "Restaurarea nu a putut începe. Încearcă din nou peste puțin timp.",
+        "starting": "Se pornește restaurarea…",
+        "filesWhere": "Fișierele restaurate ajung în <path>{folder}</path>, în aceleași foldere în care se aflau în folderul personal, de exemplu <path>{folder}storage/Movies</path>. Dacă <path>{folder}</path> există deja, la numele lui se adaugă un număr.",
+        "restoreFiles": "{count, plural, =0 {Restaurează} one {Restaurează # element} few {Restaurează # elemente} other {Restaurează # de elemente}}",
+        "appLabel": "Alege aplicația de restaurat",
+        "noApps": "Niciuna dintre aplicațiile din acest backup nu este instalată acum. Ca să recuperezi fișierele unei aplicații, restaurează-le cu „Fișiere și foldere”.",
+        "goneHint": "Nu mai sunt instalate: {apps}. Ca să le recuperezi fișierele, folosește „Fișiere și foldere”.",
+        "vm": "VM",
+        "full": {
+          "restoredTitle": "Ce se restaurează",
+          "restoredHint": "Folderul tău personal și aceste aplicații, așa cum erau în backup:",
+          "restoredEmpty": "Nicio aplicație din acest backup nu este instalată acum. Se restaurează doar folderul tău personal.",
+          "addedTitle": "Instalate după acest backup",
+          "addedHint": "Datele lor nu sunt modificate. Se opresc în timpul restaurării și pornesc din nou doar dacă rulau.",
+          "addedEmpty": "Niciuna.",
+          "goneTitle": "Fișiere copiate în spațiul de stocare",
+          "goneHint": "Eliminate după acest backup. Nu sunt instalate din nou; fișierele lor sunt copiate în {folder}.",
+          "goneEmpty": "Niciuna."
+        },
+        "confirm": {
+          "title": "Verifică înainte să restaurezi",
+          "appStops": "{app} se oprește cât timp îi sunt înlocuite datele.",
+          "fullStops": "Toate aplicațiile de pe acest Appbox se opresc în timpul restaurării. Se înlocuiesc datele acestor aplicații: {apps}.",
+          "noApps": "niciuna",
+          "appReplaced": "Datele aplicației sunt înlocuite cu copia din {time}. Modificările făcute de atunci se pierd.",
+          "fullReplaced": "Folderul tău personal, inclusiv folderul de stocare din el, și datele aplicațiilor care se restaurează sunt înlocuite cu copiile din {time}. Fișierele adăugate sau modificate de atunci se pierd.",
+          "notKept": "Datele înlocuite nu se păstrează. Nu poți reveni la starea dinaintea acestei restaurări.",
+          "restart": "Aplicațiile care rulau înainte de restaurare sunt pornite din nou când aceasta se termină.",
+          "typeName": "Scrie numele Appbox-ului, <strong>{name}</strong>, pentru a confirma",
+          "restoreApp": "Restaurează {app}",
+          "restoreFull": "Restaurează întregul Appbox",
+          "appRestart": "Dacă aplicația rula înainte de restaurare, pornește din nou când restaurarea se termină.",
+          "fullAddedStop": "Aceste aplicații își păstrează datele, dar se opresc și ele și pornesc din nou doar dacă rulau: {apps}."
+        },
+        "title": {
+          "files": "Restaurarea fișierelor",
+          "app": "Restaurarea aplicației",
+          "full": "Restaurarea întregului Appbox"
+        },
+        "from": "din backupul făcut la {time}",
+        "state": {
+          "staging": "Se descarcă",
+          "ready": "Pregătit",
+          "restoring": "Se restaurează",
+          "checking": "Se verifică",
+          "complete": "Finalizat",
+          "failed": "Eșuat",
+          "unknown": "Necesită analiză"
+        },
+        "step": {
+          "files": {
+            "staging": "Descărcarea fișierelor din backup",
+            "complete": "Copierea lor în spațiul tău de stocare"
+          },
+          "app": {
+            "staging": "Descărcarea datelor din backup",
+            "ready": "Pregătirea restaurării",
+            "restoring": "Oprirea aplicației și înlocuirea datelor ei",
+            "checking": "Pornirea aplicației, dacă rula, și verificarea ei",
+            "complete": "Gata"
+          },
+          "full": {
+            "staging": "Descărcarea datelor din backup",
+            "ready": "Pregătirea restaurării",
+            "restoring": "Oprirea aplicațiilor și înlocuirea datelor lor",
+            "checking": "Pornirea aplicațiilor care rulau și verificarea lor",
+            "complete": "Gata"
+          }
+        },
+        "activeHint": "Poți închide această pagină. Restaurarea continuă și îi poți urmări progresul din fila „Backupuri”.",
+        "done": {
+          "files": "Fișierele tale au fost restaurate.",
+          "app": "Aplicația a fost restaurată. Datele înlocuite au fost șterse.",
+          "full": "Appbox-ul tău a fost restaurat. Datele înlocuite au fost șterse."
+        },
+        "restoredTo": "Sunt în <path>{folder}</path>.",
+        "rolledBack": "Aplicațiile și datele tale sunt așa cum erau înainte de restaurare.",
+        "unknown": "Am pierdut urma acestei restaurări în timp ce rula, așa că nu putem spune dacă s-a terminat. Am anunțat echipa noastră, care îți va verifica Appbox-ul. Până atunci, backupurile și restaurările noi sunt suspendate.",
+        "errors": {
+          "insufficient_space": "Nu există suficient spațiu liber pe acest Appbox pentru a descărca backupul. Eliberează spațiu, apoi încearcă din nou.",
+          "dispatch_failed": "Restaurarea nu a putut începe. Nu s-a modificat nimic pe Appbox-ul tău. Încearcă din nou.",
+          "restore_health_check_failed": "Aplicațiile restaurate nu au pornit corect, așa că s-a revenit la starea dinaintea restaurării.",
+          "other": "Ceva nu a mers bine (cod de eroare {code})."
+        },
+        "tooMany": "Poți restaura cel mult {max} de elemente o dată. Selectează un folder care le conține sau restaurează-le în tranșe.",
+        "appsUnreadable": "Lista aplicațiilor din acest backup nu a putut fi citită, așa că din el se pot restaura doar fișiere și foldere.",
+        "downloading": "Se descarcă {total} din backup.",
+        "downloaded": "Descărcat: {done} din {total}.",
+        "loadingApps": "Se citesc aplicațiile din acest backup…",
+        "restoredToFull": "Fișierele aplicațiilor eliminate după backup sunt în <path>{folder}</path>."
+      },
+      "runErrors": {
+        "overlapping_operation": "Omis pentru că era în curs alt backup sau altă restaurare.",
+        "dispatch_uncertain": "Nu am putut confirma că backupul a început. Echipa noastră îl va verifica înainte să ruleze din nou.",
+        "other": "Cod de eroare {code}."
+      }
     }
   },
   "account": {
