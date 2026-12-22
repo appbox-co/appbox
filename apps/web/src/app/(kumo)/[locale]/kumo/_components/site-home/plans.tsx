@@ -39,7 +39,10 @@ function supportsWindowsVps(plan: Plan, group: Group) {
 export interface OrderLinks {
   /** The link shown on the card, from the plan's link to billing. */
   buildUrl: (billingUrl: string, cycle: Cycle) => string
-  /** The link followed on a click, which may depend on cookie consent. */
+  /**
+   * Called once on each click, for the link to follow. It may depend on cookie
+   * consent, and may record the order.
+   */
   prepareUrl: (url: string) => string
 }
 
