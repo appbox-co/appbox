@@ -8,6 +8,7 @@ import {
   useAppVersions,
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
+import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { ROUTES } from "@/constants/routes"
@@ -28,6 +29,7 @@ function KumoAppDetail({ appId }: { appId: number }) {
   const searchParams = useSearchParams()
   const { cylos } = useAuth()
   const { shell, cylosSummary } = useAccountShell()
+  useFollowMigrations(cylosSummary.data)
 
   const appQuery = useAppDetail(appId)
   const versionsQuery = useAppVersions(appId)

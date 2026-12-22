@@ -31,6 +31,7 @@ import {
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
+import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import {
   useFreezeApp,
   useInstalledApps,
@@ -380,6 +381,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
   const { data: installedApps, isLoading: installedAppsLoading } =
     useInstalledApps()
   const { data: cylosSummary } = useCylosSummary()
+  useFollowMigrations(cylosSummary)
   const startMutation = useStartApp()
   const stopMutation = useStopApp()
   const restartMutation = useRestartApp()
