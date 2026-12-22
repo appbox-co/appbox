@@ -14,7 +14,7 @@ const emailSchema = z.string().email()
 
 /**
  * Asks for an email address and sends a reset link to it. What is sent is the
- * older design's forgot password page, unchanged.
+ * current design's forgot password page, unchanged.
  */
 export function ForgotPasswordView() {
   const t = useTranslations("auth.forgot")

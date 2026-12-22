@@ -3,6 +3,7 @@
 import { Suspense } from "react"
 import { useAppCategories, useSearchApps } from "@/api/apps/hooks/use-app-store"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import { ROUTES } from "@/constants/routes"
 import { toLoadable } from "../_lib/use-account-apps"
 import { useAccountShell } from "../_lib/use-account-shell"
 import { useFeaturedCovers } from "../_lib/use-featured-covers"
@@ -36,7 +37,7 @@ function KumoAppStore() {
   }
 
   return (
-    <AppShell width="wide" {...shell}>
+    <AppShell width="wide" currentDesignHref={ROUTES.APP_STORE} {...shell}>
       <AppStoreView
         catalogue={toLoadable(catalogue, (data) => data?.data ?? [])}
         results={toLoadable(search, (data) => data?.data ?? [])}

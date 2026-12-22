@@ -54,7 +54,6 @@ export function CustomDomains({
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tCommon = useTranslations("kumo.common")
   const { cylos } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
@@ -252,7 +251,7 @@ export function CustomDomains({
 
   /**
    * Enter saves from anywhere in the add dialog except a button or link,
-   * which keep their own activation: the rule the older dialogs follow.
+   * which keep their own activation: the rule the current dialogs follow.
    */
   const handleAddDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.defaultPrevented) return
@@ -420,7 +419,7 @@ export function CustomDomains({
                 onClick={() => setAddOpen(false)}
                 disabled={addMutation.isPending}
               >
-                {tCommon("cancel")}
+                {t("customDomainsCancel")}
               </Button>
               <Button
                 variant="primary"
@@ -439,7 +438,7 @@ export function CustomDomains({
                 <Button
                   variant="ghost"
                   shape="square"
-                  aria-label={tCommon("close")}
+                  aria-label={t("customDomainsClose")}
                   icon={XIcon}
                   className="absolute end-4 top-4"
                 />
@@ -484,7 +483,7 @@ export function CustomDomains({
               onClick={() => setDeleteOpen(false)}
               disabled={deleteMutation.isPending}
             >
-              {tCommon("cancel")}
+              {t("customDomainsCancel")}
             </Button>
             <Button
               variant="destructive"

@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl"
 import { cn } from "@cloudflare/kumo"
 import { InstanceStatusBadge } from "../installed/instance-controls"
 import { AppIcon } from "../ui/app-icon"
@@ -16,7 +15,6 @@ export function AppPageHeader({
   status: string
   className?: string
 }) {
-  const t = useTranslations("kumo.home")
   return (
     <div className={cn("flex items-center gap-4", className)}>
       <AppIcon icon={icon} name={name} className="ks-appicon" />
@@ -29,12 +27,7 @@ export function AppPageHeader({
           <span className="font-mono text-[0.9em]">{sampleDomain(name)}</span>
           <span aria-hidden="true">·</span>
           <span>
-            {t.rich("onAppbox", {
-              name: "ada",
-              strong: (chunks) => (
-                <span className="font-medium text-kumo-default">{chunks}</span>
-              )
-            })}
+            on <span className="font-medium text-kumo-default">ada</span>
           </span>
         </p>
       </div>

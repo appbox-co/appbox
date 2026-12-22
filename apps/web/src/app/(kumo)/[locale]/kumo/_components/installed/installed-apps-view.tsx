@@ -15,8 +15,23 @@ import { ALL_STATUSES, InstalledAppsList } from "./installed-apps-list"
 import {
   INSTANCE_STATUSES,
   InstanceStatusBadge,
+  statusLabel,
   type InstanceAction
 } from "./instance-controls"
+
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  title: "Installed apps",
+  install: "Install an app",
+  status: "Status",
+  slotsTitle: "App slots",
+  addAppbox: "Add Appbox",
+  filterTo: (status: string) => `Show only ${status.toLowerCase()} apps`,
+  slotsUsed: (used: number, total: number) => `${used} of ${total} used`
+} as const
 
 export interface InstalledAppsViewProps {
   /** Every install on the account. */
@@ -37,24 +52,22 @@ export interface InstalledAppsViewProps {
 
 /** How full each Appbox is, since free slots decide what can be installed next. */
 function SlotsSummary({ cylos }: { cylos: Loadable<CyloSummary[]> }) {
-  const tk = useTranslations("kumo.installed")
-
   if (cylos.status === "error") return null
   if (cylos.status === "ready" && cylos.data.length === 0) return null
 
   return (
     <section className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-lg bg-kumo-base px-5 py-4 shadow-xs ring ring-kumo-line">
-      <h2 className="font-medium text-kumo-subtle">{tk("slotsTitle")}</h2>
+      <h2 className="font-medium text-kumo-subtle">{COPY.slotsTitle}</h2>
       {cylos.status === "loading" ? (
         <SkeletonLine className="h-2.5 w-64 max-w-full rounded-full" />
       ) : (
         <ul className="grid min-w-0 flex-1 list-none grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-x-8 gap-y-3">
           {cylos.data.map((cylo) => {
             const percent = percentOf(cylo.app_slots_used, cylo.app_slots_total)
-            const usage = tk("slotsUsed", {
-              used: cylo.app_slots_used,
-              total: cylo.app_slots_total
-            })
+            const usage = COPY.slotsUsed(
+              cylo.app_slots_used,
+              cylo.app_slots_total
+            )
             return (
               <li key={cylo.id} className="grid min-w-0 gap-1.5">
                 <div className="flex items-baseline justify-between gap-3">
@@ -67,7 +80,7 @@ function SlotsSummary({ cylos }: { cylos: Loadable<CyloSummary[]> }) {
                 </div>
                 <div
                   role="meter"
-                  aria-label={tk("slotsMeter", { name: cylo.name })}
+                  aria-label={`${cylo.name}: ${COPY.slotsTitle.toLowerCase()}`}
                   aria-valuemin={0}
                   aria-valuemax={cylo.app_slots_total}
                   aria-valuenow={cylo.app_slots_used}
@@ -94,18 +107,15 @@ function SlotsSummary({ cylos }: { cylos: Loadable<CyloSummary[]> }) {
 
 /** App slot usage per Appbox, laid out like the usage block on Cloudflare's list pages. */
 function RailSlots({ cylos }: { cylos: Loadable<CyloSummary[]> }) {
-  const tk = useTranslations("kumo.installed")
-  const tAll = useTranslations()
-
   if (cylos.status === "error") return null
   if (cylos.status === "ready" && cylos.data.length === 0) return null
 
   return (
     <section className="grid grid-cols-1 gap-2 border-b border-kumo-line px-5 pt-5 pb-3">
       <div className="flex min-h-7 items-center justify-between gap-3">
-        <h2 className="font-semibold">{tk("slotsTitle")}</h2>
+        <h2 className="font-semibold">{COPY.slotsTitle}</h2>
         <LinkButton href="/" size="sm" variant="secondary">
-          {tAll("dashboard.sidebar.add_appbox")}
+          {COPY.addAppbox}
         </LinkButton>
       </div>
       {cylos.status === "loading" ? (
@@ -125,10 +135,10 @@ function RailSlots({ cylos }: { cylos: Loadable<CyloSummary[]> }) {
               </span>
               <span
                 className="shrink-0 tabular-nums"
-                title={tk("slotsUsed", {
-                  used: cylo.app_slots_used,
-                  total: cylo.app_slots_total
-                })}
+                title={COPY.slotsUsed(
+                  cylo.app_slots_used,
+                  cylo.app_slots_total
+                )}
               >
                 {cylo.app_slots_used} / {cylo.app_slots_total}
               </span>
@@ -150,18 +160,16 @@ function RailStatus({
   status: string
   onChange: (status: string) => void
 }) {
-  const t = useTranslations("appboxmanager.installedApps")
-  const tk = useTranslations("kumo.installed")
   const entries = INSTANCE_STATUSES.map((value) => ({
     value,
     count: apps.filter((app) => app.status === value).length,
     badge: <InstanceStatusBadge status={value} />,
-    hint: tk(`filterHint.${value}`)
+    hint: COPY.filterTo(statusLabel(value))
   })).filter((entry) => entry.count > 0)
 
   return (
     <RailStatusCard
-      title={t("status")}
+      title={COPY.status}
       entries={entries}
       active={status}
       onSelect={(value) => onChange(status === value ? ALL_STATUSES : value)}
@@ -185,7 +193,6 @@ export function InstalledAppsView({
   onTogglePin
 }: InstalledAppsViewProps) {
   const t = useTranslations("appboxmanager.installedApps")
-  const tk = useTranslations("kumo.installed")
   const [status, setStatus] = useState<string>(ALL_STATUSES)
 
   const all = apps.status === "ready" ? apps.data : []
@@ -196,7 +203,7 @@ export function InstalledAppsView({
         <div className="grid gap-1.5">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
             <PackageIcon aria-hidden="true" size={24} />
-            {tk("title")}
+            {COPY.title}
           </h1>
           <p className="text-kumo-subtle">{t("description")}</p>
         </div>
@@ -205,7 +212,7 @@ export function InstalledAppsView({
           variant="primary"
           icon={PlusIcon}
         >
-          {tk("install")}
+          {COPY.install}
         </LinkButton>
       </header>
 

@@ -19,15 +19,12 @@ const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppLink(
   if (EXTERNAL_HREF.test(target)) {
     return <a ref={ref} href={target} {...rest} />
   }
-  // A new tab gains nothing from a prefetch, and an order link counts one as a
-  // click.
-  const prefetch = rest.target === "_blank" ? false : undefined
-  return <Link ref={ref} href={target} prefetch={prefetch} {...rest} />
+  return <Link ref={ref} href={target} {...rest} />
 })
 
 /**
  * The shared data hooks report failures and confirmations through sonner
- * toasts, so the pages need a place to show them, drawn with Kumo tokens.
+ * toasts, so the prototype needs a place to show them, drawn with Kumo tokens.
  */
 function Toasts() {
   const { resolvedTheme } = useTheme()

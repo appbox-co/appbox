@@ -18,7 +18,7 @@ import {
  *
  * Kumo's own `Chart` needs the `echarts` package, which this app does not
  * have, so the charts are drawn with recharts and take Kumo's tokens directly.
- * The second series is a neutral, as in the older design: it is told apart
+ * The second series is a neutral, as in the current design: it is told apart
  * from the brand blue by lightness and saturation rather than by hue, and each
  * series is also named in the figures beside the chart and in the tooltip.
  */

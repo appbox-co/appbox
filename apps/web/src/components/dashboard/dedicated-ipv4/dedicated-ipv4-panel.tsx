@@ -26,6 +26,17 @@ import {
   type DedicatedIpv4Address,
   type DedicatedIpv4Change
 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
+import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+// Shared with the Kumo dashboard on purpose, so both follow the same rules.
+import {
+  appKind,
+  canHoldAddress,
+  isPrimaryLocked,
+  primaryOf,
+  sortAddresses,
+  type AddressTarget
+} from "@/app/(kumo)/[locale]/kumo/_components/dedicated-ipv4/logic"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -61,8 +72,17 @@ interface PendingAction {
   kind: "assign" | "primary" | "unassign"
   address: DedicatedIpv4Address
   /** Taken when the dialog opens, so the text holds while it closes. */
-  appbox: string
   currentPrimary?: string
+}
+
+/**
+ * Whether the dialog offers an app. A Windows VPS is left out until an
+ * address has been checked on a real one. To offer it, drop that condition
+ * and add its kind and timing text (Kumo has both), or it reads as a Docker
+ * app.
+ */
+function isOffered(app: InstalledApp) {
+  return canHoldAddress(app) && appKind(app) !== "windows-vps"
 }
 
 /** The API answers 403 while dedicated IPv4 is closed for this account. */
@@ -102,10 +122,12 @@ function HowItWorks() {
   // The guide is only built once day 4 is on, even for admins.
   const guideLive = isNextLaunchWeekEnabled("day_4")
   const points = [
-    t("howInbound"),
+    t("useAllHint"),
+    t("howOneApp"),
     t("howOutbound"),
     t("howHost"),
-    t("howTiming")
+    t("howTiming"),
+    t("linuxRestartNote")
   ]
   return (
     <div className="rounded-xl border bg-card p-4">
@@ -165,29 +187,30 @@ function CopyAddress({ address }: { address: string }) {
 function AddressRow({
   address,
   appboxName,
-  hasSiblings,
+  appName,
+  linuxVps,
+  primaryLocked,
   showAppbox,
   busy,
   onAction
 }: {
   address: DedicatedIpv4Address
   appboxName: string
-  /** Other addresses share its primary: on the same Appbox, or the same app. */
-  hasSiblings: boolean
+  /** The one app it belongs to; undefined when it serves all apps. */
+  appName?: string
+  /** It belongs to a Linux VPS, which needs a restart to pick it up. */
+  linuxVps: boolean
+  /** The API refuses to unassign a primary while others share it. */
+  primaryLocked: boolean
   showAppbox: boolean
   busy: boolean
-  onAction: (
-    kind: PendingAction["kind"],
-    address: DedicatedIpv4Address
-  ) => void
+  onAction: (kind: PendingAction["kind"], address: DedicatedIpv4Address) => void
 }) {
   const t = useTranslations("appboxmanager.dedicatedIpv4")
   const detailId = useId()
   const lockedId = useId()
   const assigned = address.cylo_id !== null
   const role = address.is_primary ? t("roleInOut") : t("roleIn")
-  // The API refuses to unassign a primary while others share it.
-  const primaryLocked = assigned && address.is_primary && hasSiblings
 
   const status = assigned
     ? {
@@ -205,29 +228,40 @@ function AddressRow({
 
   let detail: React.ReactNode
   if (!assigned) {
-    detail = address.removal_pending
-      ? t("removingHint")
-      : t("unassignedHint")
-  } else if (showAppbox) {
+    detail = address.removal_pending ? t("removingHint") : t("unassignedHint")
+  } else {
     detail = (
       <>
-        {t.rich("assignedTo", {
-          name: appboxName,
-          appbox: (chunks) => (
-            <Link
-              href={ROUTES.APPBOX_DETAIL(address.cylo_id!)}
-              className="font-medium text-foreground hover:underline"
-            >
-              <span data-anonymize-single>{chunks}</span>
-            </Link>
-          )
-        })}
+        {showAppbox && (
+          <>
+            {t.rich("assignedTo", {
+              name: appboxName,
+              appbox: (chunks) => (
+                <Link
+                  href={ROUTES.APPBOX_DETAIL(address.cylo_id!)}
+                  className="font-medium text-foreground hover:underline"
+                >
+                  <span data-anonymize-single>{chunks}</span>
+                </Link>
+              )
+            })}
+            {" · "}
+          </>
+        )}
+        {address.instance_id !== null ? (
+          <Link
+            href={ROUTES.INSTALLED_APP_DETAIL(address.instance_id)}
+            className="font-medium text-foreground hover:underline"
+          >
+            {appName}
+          </Link>
+        ) : (
+          t("allApps")
+        )}
         {" · "}
         {role}
       </>
     )
-  } else {
-    detail = role
   }
 
   return (
@@ -262,6 +296,11 @@ function AddressRow({
           <div id={detailId} className="text-xs text-muted-foreground">
             {detail}
           </div>
+          {linuxVps && (
+            <div className="text-xs text-muted-foreground">
+              {t("linuxRestartNote")}
+            </div>
+          )}
           {primaryLocked && (
             <div id={lockedId} className="text-xs text-muted-foreground">
               {t("primaryLastHint")}
@@ -323,8 +362,11 @@ export function DedicatedIpv4Panel({
 }) {
   const t = useTranslations("appboxmanager.dedicatedIpv4")
   const selectId = useId()
+  const useForId = useId()
+  const appSelectId = useId()
   const { data: addresses, isLoading, error } = useMyDedicatedIpv4()
   const { data: cylos } = useCylosSummary()
+  const { data: apps } = useInstalledApps(cyloId)
 
   const assignMutation = useAssignDedicatedIpv4()
   const primaryMutation = useMakeDedicatedIpv4Primary()
@@ -338,6 +380,8 @@ export function DedicatedIpv4Panel({
   const [action, setAction] = useState<PendingAction | null>(null)
   const [open, setOpen] = useState(false)
   const [targetCyloId, setTargetCyloId] = useState("")
+  const [scope, setScope] = useState<"all" | "one">("all")
+  const [targetAppId, setTargetAppId] = useState("")
   const [makePrimary, setMakePrimary] = useState(false)
 
   const cylosById = useMemo(
@@ -346,52 +390,70 @@ export function DedicatedIpv4Panel({
   )
   const appboxName = (id: number) => cylosById.get(id)?.name ?? `#${id}`
 
+  const appsById = useMemo(
+    () => new Map((apps ?? []).map((app) => [app.id, app])),
+    [apps]
+  )
+  const appName = (id: number) =>
+    appsById.get(id)?.display_name || t("unknownApp", { id })
+  const isLinuxVps = (instanceId: number | null) => {
+    const app = instanceId !== null ? appsById.get(instanceId) : undefined
+    return !!app && appKind(app) === "linux-vps"
+  }
+
   const all = useMemo(() => addresses ?? [], [addresses])
-  // An Appbox's addresses for all its apps share one primary, and the
-  // addresses of one app on it (assigned in Kumo or the API) share another,
-  // as in Kumo's primaryOf and isPrimaryLocked.
-  const groupOf = (address: DedicatedIpv4Address) =>
-    all.filter(
-      (a) =>
-        a.cylo_id === address.cylo_id && a.instance_id === address.instance_id
-    )
-  // Assigning here always serves all of the Appbox's apps.
-  const allAppsOn = (id: number) =>
-    all.some((a) => a.cylo_id === id && a.instance_id === null)
-  const lastOnAppbox = (address: DedicatedIpv4Address) =>
-    all.filter((a) => a.cylo_id === address.cylo_id).length === 1
+  // On an Appbox's page, only its own addresses and the free ones.
+  const shown = useMemo(
+    () =>
+      sortAddresses(
+        cyloId
+          ? all.filter((a) => a.cylo_id === cyloId || a.cylo_id === null)
+          : all
+      ),
+    [all, cyloId]
+  )
 
-  // Assigned addresses first, grouped by Appbox, its all-apps addresses
-  // before its apps' own, with each group's primary on top, then the free
-  // ones. On an Appbox's page, only its own and the free ones.
-  const shown = useMemo(() => {
-    const list = cyloId
-      ? all.filter((a) => a.cylo_id === cyloId || a.cylo_id === null)
-      : all
-    const group = (x: DedicatedIpv4Address) =>
-      x.cylo_id === null ? Number.MAX_SAFE_INTEGER : x.cylo_id
-    return [...list].sort(
-      (a, b) =>
-        group(a) - group(b) ||
-        (a.instance_id ?? 0) - (b.instance_id ?? 0) ||
-        Number(b.is_primary) - Number(a.is_primary) ||
-        a.id - b.id
-    )
-  }, [all, cyloId])
+  /* ---- The assign dialog's choice ---- */
 
-  const target = targetCyloId ? Number(targetCyloId) : null
-  const targetUnavailable =
-    target !== null &&
-    UNAVAILABLE_STATUSES.has(cylosById.get(target)?.status ?? "")
+  const chosenCyloId = targetCyloId ? Number(targetCyloId) : null
+  const appsHere = (apps ?? []).filter(
+    (app) => app.cylo_id === chosenCyloId && isOffered(app)
+  )
+  const chosenApp =
+    scope === "one"
+      ? appsHere.find((app) => String(app.id) === targetAppId)
+      : undefined
+  // null until the choice is complete, and on an Appbox that can't take one.
+  const target: AddressTarget | null =
+    chosenCyloId === null ||
+    UNAVAILABLE_STATUSES.has(cylosById.get(chosenCyloId)?.status ?? "") ||
+    (scope === "one" && !chosenApp)
+      ? null
+      : { cylo_id: chosenCyloId, instance_id: chosenApp?.id ?? null }
+  const targetPrimary = target ? primaryOf(all, target) : undefined
+
+  /* ---- The open dialog ---- */
+
+  // What the address serves, or would serve: all of an Appbox's apps, or one.
+  const subject = action?.kind === "assign" ? target : action?.address
+  const subjectName = !subject
+    ? ""
+    : subject.instance_id !== null
+      ? appName(subject.instance_id)
+      : subject.cylo_id !== null
+        ? appboxName(subject.cylo_id)
+        : ""
+  // A Linux VPS takes a new address, or drops one, when it restarts.
+  const needsRestart =
+    action?.kind !== "primary" && isLinuxVps(subject?.instance_id ?? null)
   // The address the apps connect out from changes, and the server cuts the
   // connections they have open: a new primary, or a primary leaving.
-  const disconnects = (pending: PendingAction) =>
-    pending.kind === "primary" ||
-    (pending.kind === "unassign" && pending.address.is_primary) ||
-    (pending.kind === "assign" &&
+  const disconnects =
+    action?.kind === "primary" ||
+    (action?.kind === "unassign" && action.address.is_primary) ||
+    (action?.kind === "assign" &&
       target !== null &&
-      !targetUnavailable &&
-      (!allAppsOn(target) || makePrimary))
+      (!targetPrimary || makePrimary))
 
   const openAction = (
     kind: PendingAction["kind"],
@@ -400,11 +462,18 @@ export function DedicatedIpv4Panel({
     setAction({
       kind,
       address,
-      appbox: address.cylo_id !== null ? appboxName(address.cylo_id) : "",
-      currentPrimary: groupOf(address).find((a) => a.is_primary)?.address
+      currentPrimary:
+        address.cylo_id !== null
+          ? primaryOf(all, {
+              cylo_id: address.cylo_id,
+              instance_id: address.instance_id
+            })?.address
+          : undefined
     })
     setMakePrimary(false)
     setTargetCyloId(cyloId ? String(cyloId) : "")
+    setScope("all")
+    setTargetAppId("")
     setOpen(true)
   }
 
@@ -413,10 +482,12 @@ export function DedicatedIpv4Panel({
   }
 
   const onDone = (message: string) => (result: DedicatedIpv4Change) => {
-    toast.success(
-      message,
-      result?.applied === false ? { description: t("appliedLater") } : {}
-    )
+    const description = needsRestart
+      ? t("linuxRestartNote")
+      : result?.applied === false
+        ? t("appliedLater")
+        : undefined
+    toast.success(message, description ? { description } : {})
     setOpen(false)
   }
 
@@ -428,13 +499,16 @@ export function DedicatedIpv4Panel({
     if (!action) return
     const { id, address } = action.address
     if (action.kind === "assign") {
-      if (target === null || targetUnavailable) return
+      if (target === null) return
       assignMutation.mutate(
-        { id, cyloId: target, primary: makePrimary },
         {
-          onSuccess: onDone(
-            t("assigned", { address, appbox: appboxName(target) })
-          ),
+          id,
+          cyloId: target.cylo_id,
+          instanceId: target.instance_id ?? undefined,
+          primary: makePrimary
+        },
+        {
+          onSuccess: onDone(t("assigned", { address, target: subjectName })),
           onError
         }
       )
@@ -461,30 +535,32 @@ export function DedicatedIpv4Panel({
     )
   }
 
-  const dialogText = action && {
-    assign: {
-      title: t("assignTitle", { address: action.address.address }),
-      description: t("assignDescription"),
-      confirm: t("assign")
-    },
-    primary: {
-      title: t("primaryTitle"),
-      description: t("primaryDescription", {
-        appbox: action.appbox,
-        address: action.address.address,
-        current: action.currentPrimary ?? ""
-      }),
-      confirm: t("makePrimary")
-    },
-    unassign: {
-      title: t("unassignTitle", { address: action.address.address }),
-      description: t("unassignDescription", {
-        appbox: action.appbox,
-        address: action.address.address
-      }),
-      confirm: t("unassign")
-    }
-  }[action.kind]
+  const dialogText =
+    action &&
+    {
+      assign: {
+        title: t("assignTitle", { address: action.address.address }),
+        description: t("assignDescription"),
+        confirm: t("assign")
+      },
+      primary: {
+        title: t("primaryTitle"),
+        description: t("primaryDescription", {
+          target: subjectName,
+          address: action.address.address,
+          current: action.currentPrimary ?? ""
+        }),
+        confirm: t("makePrimary")
+      },
+      unassign: {
+        title: t("unassignTitle", { address: action.address.address }),
+        description: t("unassignDescription", {
+          target: subjectName,
+          address: action.address.address
+        }),
+        confirm: t("unassign")
+      }
+    }[action.kind]
 
   return (
     <div className="space-y-4">
@@ -534,7 +610,13 @@ export function DedicatedIpv4Panel({
               appboxName={
                 address.cylo_id !== null ? appboxName(address.cylo_id) : ""
               }
-              hasSiblings={groupOf(address).length > 1}
+              appName={
+                address.instance_id !== null
+                  ? appName(address.instance_id)
+                  : undefined
+              }
+              linuxVps={isLinuxVps(address.instance_id)}
+              primaryLocked={isPrimaryLocked(address, all)}
               showAppbox={!cyloId}
               busy={busy}
               onAction={openAction}
@@ -545,7 +627,7 @@ export function DedicatedIpv4Panel({
 
       <Dialog open={open} onOpenChange={(next) => !next && closeDialog()}>
         {action && dialogText && (
-          <DialogContent>
+          <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{dialogText.title}</DialogTitle>
               <DialogDescription>{dialogText.description}</DialogDescription>
@@ -557,14 +639,20 @@ export function DedicatedIpv4Panel({
                   {!cyloId && (
                     <>
                       <Label htmlFor={selectId}>{t("appbox")}</Label>
+                      {/* Enter picks from a list here; without the attribute it
+                          would also press the dialog's button. */}
                       <Select
                         value={targetCyloId}
-                        onValueChange={setTargetCyloId}
+                        onValueChange={(value) => {
+                          setTargetCyloId(value)
+                          setTargetAppId("")
+                          setMakePrimary(false)
+                        }}
                       >
                         <SelectTrigger id={selectId}>
                           <SelectValue placeholder={t("chooseAppbox")} />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent data-disable-enter-submit="true">
                           {(cylos ?? []).map((c) => (
                             <SelectItem
                               key={c.id}
@@ -588,9 +676,93 @@ export function DedicatedIpv4Panel({
                   </p>
                 </div>
 
+                <div className="space-y-1.5">
+                  <p id={useForId} className="text-sm font-medium">
+                    {t("useFor")}
+                  </p>
+                  <div
+                    role="group"
+                    aria-labelledby={useForId}
+                    className="flex gap-2"
+                  >
+                    {(["all", "one"] as const).map((value) => (
+                      <Button
+                        key={value}
+                        type="button"
+                        size="sm"
+                        variant={scope === value ? "default" : "outline"}
+                        aria-pressed={scope === value}
+                        onClick={() => {
+                          setScope(value)
+                          setMakePrimary(false)
+                        }}
+                      >
+                        {value === "all" ? t("allApps") : t("oneApp")}
+                      </Button>
+                    ))}
+                  </div>
+                  {scope === "all" ? (
+                    <p className="text-xs text-muted-foreground">
+                      {t("useAllHint")}
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-xs text-muted-foreground">
+                        {t("useOneHint")}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {t("useOneDomain")}
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                {scope === "one" &&
+                  chosenCyloId !== null &&
+                  (apps && appsHere.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      {t("noApps")}
+                    </p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <Label htmlFor={appSelectId}>{t("app")}</Label>
+                      <Select
+                        value={targetAppId}
+                        onValueChange={(value) => {
+                          setTargetAppId(value)
+                          setMakePrimary(false)
+                        }}
+                        disabled={!apps}
+                      >
+                        <SelectTrigger id={appSelectId}>
+                          <SelectValue placeholder={t("chooseApp")} />
+                        </SelectTrigger>
+                        <SelectContent data-disable-enter-submit="true">
+                          {appsHere.map((app) => (
+                            <SelectItem key={app.id} value={String(app.id)}>
+                              {app.display_name}{" "}
+                              <span className="text-muted-foreground">
+                                {isLinuxVps(app.id)
+                                  ? t("kindLinuxVps")
+                                  : t("kindDocker")}
+                              </span>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  ))}
+
+                {target !== null && !needsRestart && (
+                  <p className="text-sm text-muted-foreground">
+                    {chosenApp
+                      ? t("timingDocker", { app: subjectName })
+                      : t("timingAll")}
+                  </p>
+                )}
+
                 {target !== null &&
-                  !targetUnavailable &&
-                  (allAppsOn(target) ? (
+                  (targetPrimary ? (
                     <label className="flex items-start gap-2 text-sm">
                       <input
                         type="checkbox"
@@ -601,27 +773,41 @@ export function DedicatedIpv4Panel({
                       <span>
                         {t("assignMakePrimary")}
                         <span className="block text-xs text-muted-foreground">
-                          {t("assignMakePrimaryHint")}
+                          {t("assignMakePrimaryHint", {
+                            target: subjectName,
+                            current: targetPrimary.address
+                          })}
                         </span>
                       </span>
                     </label>
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      {t("assignFirstIsPrimary")}
+                      {t("assignFirstIsPrimary", { target: subjectName })}
                     </p>
                   ))}
               </>
             )}
 
-            {action.kind === "unassign" && lastOnAppbox(action.address) && (
+            {/* Only a primary with no others beside it can be unassigned, so
+                a primary here is the last address of its app or Appbox. */}
+            {action.kind === "unassign" && action.address.is_primary && (
               <p className="text-sm text-muted-foreground">
-                {t("unassignPrimaryNote")}
+                {action.address.instance_id !== null
+                  ? t("unassignLastApp", { app: subjectName })
+                  : t("unassignPrimaryNote")}
               </p>
             )}
 
-            {disconnects(action) && (
+            {disconnects && (
               <p className="text-sm text-muted-foreground">
-                {t("disconnectWarning")}
+                {t("disconnectWarning", { target: subjectName })}
+              </p>
+            )}
+
+            {needsRestart && (
+              <p className="flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                {t("linuxRestartNote")}
               </p>
             )}
 
@@ -632,11 +818,7 @@ export function DedicatedIpv4Panel({
               <Button
                 variant={action.kind === "unassign" ? "destructive" : "default"}
                 onClick={confirm}
-                disabled={
-                  busy ||
-                  (action.kind === "assign" &&
-                    (target === null || targetUnavailable))
-                }
+                disabled={busy || (action.kind === "assign" && target === null)}
               >
                 {busy && <Loader2 className="mr-1.5 size-4 animate-spin" />}
                 {dialogText.confirm}

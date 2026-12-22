@@ -43,8 +43,39 @@ import { ShortDate } from "../ui/short-date"
 import { ListSkeleton } from "../ui/skeletons"
 import { compareText, SortHead, timeOf, type SortState } from "../ui/sort-head"
 
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  title: "Custom domains",
+  type: "Type",
+  allTypes: "All types",
+  usedBy: "Used by",
+  serverIp: "Server IP",
+  actions: "Actions",
+  searchPlaceholder: "Search by domain, app or Appbox",
+  clearSearch: "Clear search",
+  sort: "Sort by",
+  customSort: "Custom order",
+  subdomains: (count: number) => `${count} subdomain${count === 1 ? "" : "s"}`,
+  unused: "Not in use",
+  open: (domain: string) => `Open ${domain}`,
+  filterTo: (type: string) => `Show only ${type.toLowerCase()} domains`,
+  delete: "Delete domain",
+  deleteFailed: "The domain could not be deleted. Try again.",
+  dismiss: "Dismiss",
+  noMatchTitle: "No domains match those filters",
+  noMatchHint: "Try a different search or type.",
+  clearFilters: "Clear filters",
+  addTitle: "Adding a domain",
+  addBody:
+    "Domains are added from an app: choose a custom domain when installing it, or add one later from the app's own page.",
+  addAction: "Installed apps"
+} as const
+
 /* -------------------------------------------------------------------------- */
-/*  Rules, carried over from the older page                                  */
+/*  Rules, carried over from the current page                                  */
 /* -------------------------------------------------------------------------- */
 
 /**
@@ -169,15 +200,15 @@ const SORTERS: Record<SortKey, (a: Row, b: Row) => number> = {
 }
 
 /** The sort menu shown on small screens, where there are no column headers. */
-const SORT_PRESETS = [
-  { value: "domain:asc", labelKey: "sortDomain", sort: DEFAULT_SORT },
+const SORT_PRESETS: { value: string; label: string; sort: Sort }[] = [
+  { value: "domain:asc", label: "Domain, A to Z", sort: DEFAULT_SORT },
   {
     value: "created:desc",
-    labelKey: "sortNewest",
+    label: "Newest first",
     sort: { key: "created", dir: "desc" }
   },
-  { value: "type:asc", labelKey: "type", sort: { key: "type", dir: "asc" } }
-] as const satisfies readonly { sort: Sort; [key: string]: unknown }[]
+  { value: "type:asc", label: "Type", sort: { key: "type", dir: "asc" } }
+]
 
 /* -------------------------------------------------------------------------- */
 /*  Cells                                                                      */
@@ -194,7 +225,6 @@ function KindBadge({ kind }: { kind: DomainKind }) {
  * on opens that app's address.
  */
 function DomainName({ row, className }: { row: Row; className?: string }) {
-  const tKumo = useTranslations("kumo.domains")
   const { domain } = row.domain
   if (row.kind === "base") {
     return (
@@ -216,7 +246,7 @@ function DomainName({ row, className }: { row: Row; className?: string }) {
         href={`https://${domain}`}
         target="_blank"
         rel="noopener noreferrer"
-        title={tKumo("open", { domain })}
+        title={COPY.open(domain)}
         className={cn(
           "block max-w-full truncate font-mono text-[0.9em] text-kumo-default no-underline hover:underline",
           className
@@ -241,13 +271,10 @@ function DomainName({ row, className }: { row: Row; className?: string }) {
 
 /** What the domain is for: the app it serves, or the subdomains under it. */
 function UsedBy({ row }: { row: Row }) {
-  const tKumo = useTranslations("kumo.domains")
   if (row.kind === "base") {
     return (
       <span className="whitespace-nowrap text-kumo-subtle">
-        {row.children > 0
-          ? tKumo("subdomains", { count: row.children })
-          : tKumo("unused")}
+        {row.children > 0 ? COPY.subdomains(row.children) : COPY.unused}
       </span>
     )
   }
@@ -306,7 +333,6 @@ interface RowActionsProps {
  */
 function RowActions({ row, checking, onCheckDns, onDelete }: RowActionsProps) {
   const t = useTranslations("appboxmanager.domains")
-  const tKumo = useTranslations("kumo.domains")
   const { domain } = row
   const checkable = row.checkable
 
@@ -320,7 +346,7 @@ function RowActions({ row, checking, onCheckDns, onDelete }: RowActionsProps) {
               size="sm"
               shape="square"
               icon={ArrowsClockwiseIcon}
-              aria-label={tKumo("reverifyDnsNamed", { domain: domain.domain })}
+              aria-label={`${t("reverifyDns")}: ${domain.domain}`}
               loading={checking}
               disabled={checking}
               onClick={() => onCheckDns(checkable)}
@@ -331,14 +357,14 @@ function RowActions({ row, checking, onCheckDns, onDelete }: RowActionsProps) {
 
       {row.canDelete ? (
         <Tooltip
-          content={tKumo("delete")}
+          content={COPY.delete}
           render={
             <Button
               size="sm"
               shape="square"
               variant="secondary-destructive"
               icon={TrashIcon}
-              aria-label={tKumo("deleteNamed", { domain: domain.domain })}
+              aria-label={`${COPY.delete}: ${domain.domain}`}
               onClick={() => onDelete(domain)}
             />
           }
@@ -359,9 +385,7 @@ function RowActions({ row, checking, onCheckDns, onDelete }: RowActionsProps) {
             shape="square"
             variant="secondary-destructive"
             icon={TrashIcon}
-            aria-label={tKumo("deleteNamedBlocked", {
-              domain: domain.domain
-            })}
+            aria-label={`${COPY.delete}: ${domain.domain}. ${t("deleteBlockedHasChildren")}`}
             className="pointer-events-none"
             disabled
           />
@@ -375,7 +399,6 @@ function RowActions({ row, checking, onCheckDns, onDelete }: RowActionsProps) {
 
 /** One domain as a table row. Columns appear as the table gets room for them. */
 function DomainRow(props: RowActionsProps) {
-  const tKumo = useTranslations("kumo.domains")
   const { row, nested } = props
 
   return (
@@ -398,8 +421,8 @@ function DomainRow(props: RowActionsProps) {
               <span className="truncate text-kumo-subtle @min-[42rem]:hidden">
                 {row.kind === "base"
                   ? row.children > 0
-                    ? tKumo("subdomains", { count: row.children })
-                    : tKumo("unused")
+                    ? COPY.subdomains(row.children)
+                    : COPY.unused
                   : row.appName}
               </span>
             )}
@@ -431,13 +454,12 @@ function DomainRow(props: RowActionsProps) {
 /** One domain as a card, where there is no room for a table. */
 function DomainCard(props: RowActionsProps) {
   const t = useTranslations("appboxmanager.domains")
-  const tKumo = useTranslations("kumo.domains")
   const { row } = props
   const facts = [
-    { label: tKumo("usedBy"), value: <UsedBy row={row} /> },
+    { label: COPY.usedBy, value: <UsedBy row={row} /> },
     { label: t("cylo"), value: row.appbox ? <AppboxLink row={row} /> : null },
     {
-      label: tKumo("serverIp"),
+      label: COPY.serverIp,
       value: row.domain.ip_address ? (
         <span className="font-mono text-[0.9em]">{row.domain.ip_address}</span>
       ) : null
@@ -493,8 +515,6 @@ export function DomainsView({
   onCheckDns
 }: DomainsViewProps) {
   const t = useTranslations("appboxmanager.domains")
-  const tKumo = useTranslations("kumo.domains")
-  const tCommon = useTranslations("kumo.common")
   const tc = useTranslations("common")
 
   const [query, setQuery] = useState("")
@@ -543,7 +563,7 @@ export function DomainsView({
       appName: domainKind === "base" ? null : (install?.name ?? domain.app),
       appIcon: install?.icon ?? "",
       appbox: domain.cylo_id ? (appboxes.get(domain.cylo_id) ?? null) : null,
-      // The older page's rule for who gets the button, limited to the
+      // The current page's rule for who gets the button, limited to the
       // domains the check can actually run for.
       checkable: domainKind === "custom" && isCheckable(domain) ? domain : null,
       // An app's address or redirect is removed from the app's own page.
@@ -592,7 +612,7 @@ export function DomainsView({
     value: entry.value,
     count: rows.filter((row) => row.kind === entry.value).length,
     badge: <KindBadge kind={entry.value} />,
-    hint: tKumo(`filterTo.${entry.value}`)
+    hint: COPY.filterTo(t(entry.labelKey))
   })).filter((entry) => entry.count > 0)
 
   const askDelete = (domain: Domain) => {
@@ -643,7 +663,7 @@ export function DomainsView({
       <header className="grid gap-1.5">
         <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
           <GlobeIcon aria-hidden="true" size={24} />
-          {tKumo("title")}
+          {COPY.title}
         </h1>
         <p className="text-kumo-subtle">{t("pageDescription")}</p>
       </header>
@@ -653,21 +673,21 @@ export function DomainsView({
         <ShellRail>
           <section className="grid grid-cols-1 gap-2 border-b border-kumo-line px-5 pt-5 pb-5">
             <h2 className="flex min-h-7 items-center font-semibold">
-              {tKumo("addTitle")}
+              {COPY.addTitle}
             </h2>
-            <p className="text-kumo-subtle">{tKumo("addBody")}</p>
+            <p className="text-kumo-subtle">{COPY.addBody}</p>
             <div className="mt-1 flex">
               <LinkButton
                 href={kumoRoutes.installedApps}
                 size="sm"
                 variant="secondary"
               >
-                {tKumo("addAction")}
+                {COPY.addAction}
               </LinkButton>
             </div>
           </section>
           <RailStatusCard
-            title={tKumo("type")}
+            title={COPY.type}
             entries={kindCounts}
             active={kind}
             onSelect={(value) => filterTo(kind === value ? ALL_KINDS : value)}
@@ -705,7 +725,7 @@ export function DomainsView({
                 shape="square"
                 variant="ghost"
                 icon={XIcon}
-                aria-label={tKumo("dismiss")}
+                aria-label={COPY.dismiss}
                 onClick={() => setChecked(null)}
               />
             }
@@ -722,8 +742,8 @@ export function DomainsView({
               </InputGroup.Addon>
               <InputGroup.Input
                 value={query}
-                placeholder={tKumo("searchPlaceholder")}
-                aria-label={tKumo("searchPlaceholder")}
+                placeholder={COPY.searchPlaceholder}
+                aria-label={COPY.searchPlaceholder}
                 autoComplete="off"
                 onChange={(event) => {
                   setQuery(event.target.value)
@@ -735,7 +755,7 @@ export function DomainsView({
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tCommon("clearSearch")}
+                    aria-label={COPY.clearSearch}
                     onClick={() => {
                       setQuery("")
                       firstPage()
@@ -746,7 +766,7 @@ export function DomainsView({
             </InputGroup>
 
             <Select
-              aria-label={tKumo("type")}
+              aria-label={COPY.type}
               className={cn(FILTER_BAR_SELECT, "@xl:w-40")}
               value={kind}
               onValueChange={(value) =>
@@ -754,12 +774,10 @@ export function DomainsView({
               }
               renderValue={(value) => {
                 const entry = KINDS.find((item) => item.value === value)
-                return entry ? t(entry.labelKey) : tKumo("allTypes")
+                return entry ? t(entry.labelKey) : COPY.allTypes
               }}
             >
-              <Select.Option value={ALL_KINDS}>
-                {tKumo("allTypes")}
-              </Select.Option>
+              <Select.Option value={ALL_KINDS}>{COPY.allTypes}</Select.Option>
               {KINDS.map((entry) => (
                 <Select.Option key={entry.value} value={entry.value}>
                   {t(entry.labelKey)}
@@ -768,7 +786,7 @@ export function DomainsView({
             </Select>
 
             <Select
-              aria-label={tCommon("sortBy")}
+              aria-label={COPY.sort}
               className={FILTER_BAR_SELECT}
               value={sortValue}
               onValueChange={(value) => {
@@ -777,14 +795,14 @@ export function DomainsView({
                     null
                 )
               }}
-              renderValue={(value) => {
-                const preset = SORT_PRESETS.find((item) => item.value === value)
-                return preset ? tKumo(preset.labelKey) : tCommon("customOrder")
-              }}
+              renderValue={(value) =>
+                SORT_PRESETS.find((preset) => preset.value === value)?.label ??
+                COPY.customSort
+              }
             >
               {SORT_PRESETS.map((preset) => (
                 <Select.Option key={preset.value} value={preset.value}>
-                  {tKumo(preset.labelKey)}
+                  {preset.label}
                 </Select.Option>
               ))}
             </Select>
@@ -822,11 +840,11 @@ export function DomainsView({
             <Empty
               className={EMPTY_IN_CARD}
               icon={<GlobeIcon size={40} />}
-              title={tKumo("noMatchTitle")}
-              description={tKumo("noMatchHint")}
+              title={COPY.noMatchTitle}
+              description={COPY.noMatchHint}
               contents={
                 <Button variant="secondary" onClick={clearFilters}>
-                  {tCommon("clearFilters")}
+                  {COPY.clearFilters}
                 </Button>
               }
             />
@@ -847,13 +865,13 @@ export function DomainsView({
                       onSort={sortBy}
                     />
                     <SortHead
-                      label={tKumo("type")}
+                      label={COPY.type}
                       sortKey="type"
                       sort={sort}
                       onSort={sortBy}
                     />
                     <SortHead
-                      label={tKumo("usedBy")}
+                      label={COPY.usedBy}
                       sortKey="app"
                       sort={sort}
                       onSort={sortBy}
@@ -867,7 +885,7 @@ export function DomainsView({
                       className="hidden @min-[62rem]:table-cell"
                     />
                     <SortHead
-                      label={tKumo("serverIp")}
+                      label={COPY.serverIp}
                       sortKey="ip"
                       sort={sort}
                       onSort={sortBy}
@@ -881,7 +899,7 @@ export function DomainsView({
                       className="hidden @min-[68rem]:table-cell"
                     />
                     <Table.Head>
-                      <span className="sr-only">{tCommon("actions")}</span>
+                      <span className="sr-only">{COPY.actions}</span>
                     </Table.Head>
                   </Table.Row>
                 </Table.Header>
@@ -920,7 +938,7 @@ export function DomainsView({
         <Dialog className="grid grid-cols-1 gap-5 px-6 py-5">
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
-              {tKumo("delete")}
+              {COPY.delete}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
               {t("confirmDelete")}
@@ -935,7 +953,7 @@ export function DomainsView({
             <Banner
               variant="error"
               icon={<WarningCircleIcon weight="fill" />}
-              description={tKumo("deleteFailed")}
+              description={COPY.deleteFailed}
             />
           )}
           <div className="flex justify-end gap-2">
@@ -952,7 +970,7 @@ export function DomainsView({
               disabled={deleting}
               loading={deleting}
             >
-              {tKumo("delete")}
+              {COPY.delete}
             </Button>
           </div>
         </Dialog>

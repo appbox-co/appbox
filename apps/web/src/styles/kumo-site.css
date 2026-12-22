@@ -1,7 +1,7 @@
 /*
  * Kumo public site: the home page and the header and footer that later public
  * pages will share. Loaded by the (site) layout inside the Kumo root layout,
- * so Kumo's tokens and the Appbox theme (kumo.css) are in scope.
+ * so Kumo's tokens and the Appbox theme (kumo-prototype.css) are in scope.
  *
  * Layout after cloudflare.com: a framed column with dashed side rails, cells
  * divided by hairlines with corner marks, and flat pieces of the real Kumo
@@ -119,8 +119,6 @@
 }
 .ks-hero-copy {
   display: grid;
-  /* As wide as the column, however long the longest line of a translation is. */
-  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 22px;
   padding: 64px 40px 64px 48px;
@@ -143,13 +141,6 @@
 }
 .ks-fact + .ks-fact {
   border-inline-start: 1px solid var(--color-kumo-hairline);
-}
-/* Six facts: two rows of three, each row with its own dividers */
-.ks-facts-six .ks-fact:nth-child(3n + 1) {
-  border-inline-start: 0;
-}
-.ks-facts-six .ks-fact:nth-child(n + 4) {
-  border-top: 1px solid var(--color-kumo-hairline);
 }
 .ks-fact h3,
 .ks-tile h3 {
@@ -221,9 +212,6 @@
   padding: 72px 0 64px;
   text-align: center;
 }
-.ks-apps > .ks-sub {
-  padding-inline: 24px;
-}
 .ks-wall {
   display: grid;
   gap: 12px;
@@ -276,7 +264,7 @@
   padding-inline: 24px;
 }
 
-/* Plans: one row per group that scrolls sideways, as on the older page */
+/* Plans: one row per group that scrolls sideways, as on the current page */
 .ks-plans {
   padding: 72px 0 56px;
 }
@@ -342,14 +330,8 @@
   }
 }
 .ks-plan {
-  display: flex;
   flex: none;
-  flex-direction: column;
   width: 236px;
-}
-/* As tall as the tallest card, so every order button is at the bottom */
-.ks-plan > :last-child {
-  flex: 1;
 }
 .ks-plan.ks-popular {
   box-shadow: 0 0 0 1.5px var(--color-kumo-brand);
@@ -1572,24 +1554,6 @@
   padding-bottom: 24px;
   color: var(--text-color-kumo-subtle);
 }
-/* The home page's answers are HTML from the locale files */
-.ks-faq-html :is(p, ul, ol) + :is(p, ul, ol),
-.ks-faq-html li + li {
-  margin-top: 8px;
-}
-.ks-faq-html :is(ul, ol) {
-  padding-inline-start: 20px;
-}
-.ks-faq-html ul {
-  list-style: disc;
-}
-.ks-faq-html ol {
-  list-style: decimal;
-}
-.ks-faq-html a {
-  color: var(--text-color-kumo-link);
-  text-decoration: underline;
-}
 @media (prefers-reduced-motion: reduce) {
   .ks-q-icon {
     transition: none;
@@ -2342,8 +2306,7 @@ button.ks-btn-white {
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;
-  box-shadow: 0 0 0 2px
-    color-mix(in oklab, var(--color-kumo-brand) 55%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-kumo-brand) 55%, transparent);
 }
 .ks-kudos[data-pop] .ks-kudos-circle {
   animation: ks-kudos-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -2646,8 +2609,7 @@ button.ks-btn-white {
   padding: 0 6px;
   border-radius: 4px;
   box-shadow: inset 0 0 0 1px var(--color-kumo-line);
-  font: 11px/18px
-    var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font: 11px/18px var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 .ks-docs-nav {
   display: grid;

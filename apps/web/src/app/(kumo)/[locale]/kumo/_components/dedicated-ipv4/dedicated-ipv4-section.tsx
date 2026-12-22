@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState, type ReactNode } from "react"
-import { useTranslations } from "next-intl"
 import {
   Banner,
   Button,
@@ -41,6 +40,7 @@ import { LinesSkeleton } from "../ui/skeletons"
 import { AddressTable, type AddressAction } from "./address-table"
 import { AddressTraffic } from "./address-traffic"
 import { AssignDialog, type AssignRequest } from "./assign-dialog"
+import { COPY } from "./copy"
 import { CustomPortsDialog } from "./custom-ports-dialog"
 import { appKind, forwardPorts, primaryOf, sortAddresses } from "./logic"
 
@@ -70,10 +70,10 @@ function isClosed(error: unknown) {
 }
 
 /** The API's own message for a refusal (4xx), else the generic one. */
-function failureMessage(error: unknown, generic: string) {
+function failureMessage(error: unknown) {
   if (error instanceof ApiError && error.status >= 400 && error.status < 500)
-    return error.message || generic
-  return generic
+    return error.message || COPY.actionFailed
+  return COPY.actionFailed
 }
 
 /**
@@ -89,7 +89,6 @@ export function BuyAddressLink({
   size?: "sm" | "base"
   cyloId?: number
 }) {
-  const t = useTranslations("kumo.ipv4")
   const { error } = useMyDedicatedIpv4()
   const { data: cylos } = useCylosSummary()
   if (isClosed(error)) return null
@@ -103,7 +102,7 @@ export function BuyAddressLink({
       variant={variant}
       icon={ShoppingCartIcon}
     >
-      {t("buy")}
+      {COPY.buy}
       <ArrowSquareOutIcon aria-hidden="true" size={12} />
     </LinkButton>
   )
@@ -124,14 +123,14 @@ export function BuyAddressLink({
       <DropdownMenu.Trigger
         render={
           <Button size={size} variant={variant} icon={ShoppingCartIcon}>
-            {t("buy")}
+            {COPY.buy}
             <CaretDownIcon aria-hidden="true" size={12} />
           </Button>
         }
       />
       <DropdownMenu.Content>
         <DropdownMenu.Group>
-          <DropdownMenu.Label>{t("buyFor")}</DropdownMenu.Label>
+          <DropdownMenu.Label>{COPY.buyFor}</DropdownMenu.Label>
           {appboxes.map((appbox) => (
             <DropdownMenu.LinkItem
               key={appbox.id}
@@ -153,8 +152,6 @@ export function BuyAddressLink({
  * assign, promote and unassign them.
  */
 export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
-  const t = useTranslations("kumo.ipv4")
-  const tCommon = useTranslations("kumo.common")
   const { data: addresses, isLoading, error } = useMyDedicatedIpv4()
   const { data: cylos } = useCylosSummary()
   const { data: installed } = useInstalledApps()
@@ -210,7 +207,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   )
 
   const appName = (id: number) =>
-    apps.get(id)?.display_name || t("unknownApp", { id })
+    apps.get(id)?.display_name || COPY.unknownApp(id)
 
   /** What an assigned address serves, by name: its app, or its Appbox. */
   const targetName = (address: {
@@ -250,13 +247,12 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const done =
     (message: string, close: () => void, description?: string) =>
     (result: { applied?: boolean }) => {
-      const later = result?.applied === false ? t("appliedLater") : undefined
+      const later = result?.applied === false ? COPY.appliedLater : undefined
       const detail = description ?? later
       toast.success(message, detail ? { description: detail } : {})
       close()
     }
-  const failed = (err: unknown) =>
-    setDialogError(failureMessage(err, t("actionFailed")))
+  const failed = (err: unknown) => setDialogError(failureMessage(err))
 
   const assign = (request: AssignRequest) => {
     const address = all.find((a) => a.id === request.id)?.address ?? ""
@@ -270,9 +266,11 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         : undefined
     assignMutation.mutate(request, {
       onSuccess: done(
-        t("assigned", { address, target: targetName(target) }),
+        COPY.assigned(address, targetName(target)),
         () => setAssignOpen(false),
-        app && appKind(app) === "linux-vps" ? t("linuxRestartNote") : undefined
+        app && appKind(app) === "linux-vps"
+          ? COPY.restartToUse(app.display_name)
+          : undefined
       ),
       onError: failed
     })
@@ -284,12 +282,12 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
     const close = () => setActionOpen(false)
     if (action.kind === "primary") {
       primaryMutation.mutate(id, {
-        onSuccess: done(t("primaryChanged", { address }), close),
+        onSuccess: done(COPY.primaryChanged(address), close),
         onError: failed
       })
     } else {
       unassignMutation.mutate(id, {
-        onSuccess: done(t("unassignedToast", { address }), close),
+        onSuccess: done(COPY.unassignedToast(address), close),
         onError: failed
       })
     }
@@ -304,10 +302,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       { id: portsAddress.id, forward: request },
       {
         onSuccess: done(
-          t("portAdded", {
-            ports,
-            app: appName(request.instance_id)
-          }),
+          COPY.portAdded(ports, appName(request.instance_id)),
           () => {
             setDialogError(undefined)
             reset()
@@ -323,9 +318,8 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
     removePortMutation.mutate(
       { id: portsAddress.id, forwardId: forward.id },
       {
-        onSuccess: done(
-          t("portRemoved", { ports: forwardPorts(forward) }),
-          () => setDialogError(undefined)
+        onSuccess: done(COPY.portRemoved(forwardPorts(forward)), () =>
+          setDialogError(undefined)
         ),
         onError: failed
       }
@@ -338,8 +332,8 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
     // An app's page has room for it only once the feature is open.
     if (scope.kind === "app") return null
     return (
-      <Panel title={t("title")}>
-        <p className="text-kumo-subtle">{t("notAvailable")}</p>
+      <Panel title={COPY.title}>
+        <p className="text-kumo-subtle">{COPY.notAvailable}</p>
       </Panel>
     )
   }
@@ -359,60 +353,46 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
             })?.address
           : undefined
       actionText = {
-        title: t("primaryTitle"),
+        title: COPY.primaryTitle,
         description: (
           <>
             <p>
-              {t("primaryDescription", {
-                target: name,
-                address: subject.address,
-                current: current ?? ""
-              })}
+              {COPY.primaryDescription(name, subject.address, current ?? "")}
             </p>
-            <p>{t("disconnects", { target: name })}</p>
+            <p>{COPY.disconnects(name)}</p>
           </>
         ),
-        confirm: t("makePrimary")
+        confirm: COPY.makePrimary
       }
     } else {
-      const app =
-        subject.instance_id !== null ? apps.get(subject.instance_id) : undefined
       // Only a primary with nothing else beside it can be unassigned, so a
       // primary here is its target's last address.
       const last = subject.is_primary
         ? subject.instance_id !== null
-          ? t("unassignLastApp", { app: name })
-          : t("unassignLastAppbox")
+          ? COPY.unassignLastApp(name)
+          : COPY.unassignLastAppbox
         : null
       actionText = {
-        title: t("unassignTitle", { address: subject.address }),
+        title: COPY.unassignTitle(subject.address),
         description: (
           <>
-            <p>
-              {t("unassignDescription", {
-                target: name,
-                address: subject.address
-              })}
-            </p>
+            <p>{COPY.unassignDescription(name, subject.address)}</p>
             {last && (
               <>
                 <p>{last}</p>
-                <p>{t("disconnects", { target: name })}</p>
+                <p>{COPY.disconnects(name)}</p>
               </>
-            )}
-            {app && appKind(app) === "linux-vps" && (
-              <p>{t("linuxRestartNote")}</p>
             )}
           </>
         ),
-        confirm: t("unassign")
+        confirm: COPY.unassign
       }
     }
   }
 
   /* ---- The panel ---- */
 
-  const title = scope.kind === "account" ? t("yourAddresses") : t("title")
+  const title = scope.kind === "account" ? COPY.yourAddresses : COPY.title
   const panelAction =
     scope.kind === "appbox" ? (
       <BuyAddressLink size="sm" cyloId={scope.cyloId} />
@@ -422,16 +402,16 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         disabled={busy || !addresses}
         onClick={() => openAssign()}
       >
-        {t("assignAddress")}
+        {COPY.assignAddress}
       </Button>
     ) : undefined
 
   const empty =
     scope.kind === "app"
-      ? { title: t("emptyApp"), description: t("emptyAppDescription") }
+      ? { title: COPY.emptyApp, description: COPY.emptyAppDescription }
       : scope.kind === "appbox" && all.length > 0
-        ? { title: t("emptyHere"), description: t("emptyDescription") }
-        : { title: t("empty"), description: t("emptyDescription") }
+        ? { title: COPY.emptyHere, description: COPY.emptyDescription }
+        : { title: COPY.empty, description: COPY.emptyDescription }
 
   return (
     <>
@@ -443,7 +423,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       >
         {scope.kind === "appbox" && (
           <p className="border-b border-kumo-hairline px-4 py-3 text-kumo-subtle">
-            {t("appboxDescription")}
+            {COPY.appboxDescription}
           </p>
         )}
         {scope.kind === "app" && appKind(scope.app) === "linux-vps" && (
@@ -452,7 +432,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
               size="sm"
               variant="alert"
               icon={<WarningCircleIcon weight="fill" />}
-              text={t("linuxRestartNote")}
+              text={COPY.linuxRestartNote}
             />
           </div>
         )}
@@ -465,7 +445,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
               role="alert"
               variant="error"
               icon={<WarningCircleIcon weight="fill" />}
-              text={t("loadFailed")}
+              text={COPY.loadFailed}
             />
           </div>
         ) : shown.length === 0 ? (
@@ -526,7 +506,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         title={actionText.title}
         description={actionText.description}
         error={actionOpen ? dialogError : undefined}
-        cancelLabel={tCommon("cancel")}
+        cancelLabel={COPY.cancel}
         cancelDisabled={busy}
         onCancel={() => setActionOpen(false)}
         confirmLabel={actionText.confirm}

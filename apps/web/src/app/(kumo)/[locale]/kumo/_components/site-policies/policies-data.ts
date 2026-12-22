@@ -17,7 +17,6 @@ export interface PolicyLink {
 }
 
 export interface PolicyGroup {
-  /** A message key in `kumo.policies`. */
   title: string
   policies: PolicyLink[]
 }
@@ -25,7 +24,7 @@ export interface PolicyGroup {
 /** The policies by topic, in the order a reader needs them. */
 const GROUPS = [
   {
-    title: "groupUsing",
+    title: "Using Appbox",
     slugs: [
       "terms-of-service",
       "service-level-agreement",
@@ -34,7 +33,7 @@ const GROUPS = [
     ]
   },
   {
-    title: "groupPrivacy",
+    title: "Privacy and data",
     slugs: [
       "global-privacy-practices",
       "data-handling-policy",
@@ -43,7 +42,7 @@ const GROUPS = [
     ]
   },
   {
-    title: "groupSecurity",
+    title: "Security and abuse",
     slugs: [
       "incident-response-and-security-policy",
       "password-policy",
@@ -54,7 +53,7 @@ const GROUPS = [
 ]
 
 /** A policy added to the content but not to a group above still shows. */
-const MORE = "groupMore"
+const MORE = "More policies"
 
 /** "en/refund-policy" is in "en", named "refund-policy". */
 function split(policy: Policy) {

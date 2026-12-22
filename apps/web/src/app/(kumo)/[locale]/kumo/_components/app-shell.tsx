@@ -11,10 +11,12 @@ import {
 import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import {
+  Badge,
   Breadcrumbs,
   Button,
   cn,
   DropdownMenu,
+  LinkButton,
   Sidebar,
   Tooltip,
   useSidebar
@@ -34,12 +36,12 @@ import {
   StorefrontIcon,
   SunIcon,
   UserCircleIcon,
-  WrenchIcon,
   type Icon
 } from "@phosphor-icons/react"
 import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
+import { usePathname } from "@/i18n/routing"
 import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
 import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
@@ -49,7 +51,6 @@ import {
   type SearchGroup
 } from "./quick-search"
 import { BILLING_BASE_URL } from "./shared"
-import { usePublicPathname } from "./use-public-pathname"
 
 interface NavLink {
   label: string
@@ -78,8 +79,6 @@ function isSection(item: NavItem | NavSection): item is NavSection {
 export interface AppShellUser {
   name: string
   email: string
-  /** Shows the way to the admin area. */
-  canOpenAdmin: boolean
 }
 
 const RailContext = createContext<HTMLElement | null>(null)
@@ -123,11 +122,18 @@ interface AppShellProps {
    * the account home) or `wide` (1400px, as on catalogue and list pages).
    */
   width?: "narrow" | "wide"
+  /** The same page in the current design, for the comparison link. */
+  currentDesignHref?: string
   /** Page-specific quick search entries (apps, Appboxes). Pages are added here. */
   search?: SearchGroup[]
   onSignOut?: () => void
   children: React.ReactNode
 }
+
+const COPY = {
+  quickSearch: "Quick search",
+  goTo: "Go to"
+} as const
 
 const SIDEBAR_KEY = "kumo-sidebar-open"
 const SIDEBAR_EVENT = "kumo-sidebar-change"
@@ -215,7 +221,6 @@ function Brand() {
 
 /** Sidebar entry point to the ⌘K palette: a field when open, an icon when collapsed. */
 function SidebarSearch() {
-  const t = useTranslations("kumo.shell")
   const openSearch = useQuickSearch()
   const { state } = useSidebar()
 
@@ -224,7 +229,7 @@ function SidebarSearch() {
     return (
       <Sidebar.Menu>
         <Sidebar.MenuButton icon={MagnifyingGlassIcon} onClick={openSearch}>
-          {t("quickSearch")}
+          {COPY.quickSearch}
         </Sidebar.MenuButton>
       </Sidebar.Menu>
     )
@@ -237,7 +242,7 @@ function SidebarSearch() {
       className="kumo-search-surface flex h-8.5 w-full cursor-pointer items-center gap-2 rounded-lg bg-kumo-base px-2.5 text-left text-kumo-placeholder ring ring-kumo-line outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand"
     >
       <MagnifyingGlassIcon size={16} className="shrink-0 text-kumo-subtle" />
-      <span className="min-w-0 flex-1 truncate">{t("quickSearch")}</span>
+      <span className="min-w-0 flex-1 truncate">{COPY.quickSearch}</span>
       <kbd aria-hidden="true" className="font-sans text-xs text-kumo-subtle">
         ⌘K
       </kbd>
@@ -245,21 +250,10 @@ function SidebarSearch() {
   )
 }
 
-/** Kumo's sidebar toggle, with its accessible name translated. */
-function SidebarToggle() {
-  const t = useTranslations("kumo.shell")
-  const { open } = useSidebar()
-  return (
-    <Sidebar.Trigger
-      aria-label={open ? t("collapseSidebar") : t("expandSidebar")}
-    />
-  )
-}
-
 /** The sidebar is an off-canvas sheet on small screens, so it needs a top bar toggle. */
 function MobileSidebarTrigger() {
   const { isMobile } = useSidebar()
-  return isMobile ? <SidebarToggle /> : null
+  return isMobile ? <Sidebar.Trigger /> : null
 }
 
 export function ThemeToggle() {
@@ -319,14 +313,6 @@ function UserMenu({
         >
           {t("security")}
         </DropdownMenu.LinkItem>
-        {user.canOpenAdmin && (
-          <DropdownMenu.LinkItem
-            href={ROUTES.DASHBOARD_ADMIN}
-            icon={WrenchIcon}
-          >
-            {t("admin")}
-          </DropdownMenu.LinkItem>
-        )}
         <DropdownMenu.Separator />
         <DropdownMenu.Item
           icon={SignOutIcon}
@@ -345,13 +331,13 @@ export function AppShell({
   title,
   parents = [],
   width = "wide",
+  currentDesignHref = ROUTES.DASHBOARD,
   search = [],
   onSignOut,
   children
 }: AppShellProps) {
   const t = useTranslations("dashboard.sidebar")
-  const tShell = useTranslations("kumo.shell")
-  const pathname = usePublicPathname()
+  const pathname = usePathname()
   const dedicatedIpv4 = useDedicatedIpv4Enabled()
   const connectedApps = useConnectedAppsEnabled()
 
@@ -367,7 +353,7 @@ export function AppShell({
       ]
     },
     {
-      label: tShell("manage"),
+      label: "Manage",
       items: [
         {
           label: t("appboxes"),
@@ -398,7 +384,7 @@ export function AppShell({
       ]
     },
     {
-      label: tShell("help"),
+      label: "Help",
       items: [
         {
           label: t("service_status"),
@@ -429,7 +415,7 @@ export function AppShell({
     ...search,
     {
       id: "pages",
-      label: tShell("goTo"),
+      label: COPY.goTo,
       items: groups.flatMap((group) =>
         group.items.flatMap((item) =>
           isSection(item)
@@ -477,9 +463,7 @@ export function AppShell({
         peekable
         className="h-svh overflow-clip [--sidebar-bg:var(--color-kumo-canvas)]"
       >
-        {/* Only the small-screen sheet is named; Kumo's own name for it is
-            English. */}
-        <Sidebar aria-label={isMobile ? tShell("navigation") : undefined}>
+        <Sidebar>
           <Sidebar.Header>
             <Brand />
           </Sidebar.Header>
@@ -546,11 +530,11 @@ export function AppShell({
             ))}
           </Sidebar.Content>
           <Sidebar.Footer>
-            <SidebarToggle />
+            <Sidebar.Trigger />
           </Sidebar.Footer>
         </Sidebar>
 
-        <div className="kumo-app flex h-svh min-w-0 flex-1 flex-col">
+        <div className="flex h-svh min-w-0 flex-1 flex-col">
           <header className="flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line px-3">
             <MobileSidebarTrigger />
             <div className="min-w-0 flex-1">
@@ -573,6 +557,17 @@ export function AppShell({
               )}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
+              <Badge variant="beta" className="hidden sm:inline-flex">
+                Kumo prototype
+              </Badge>
+              <LinkButton
+                href={currentDesignHref}
+                variant="ghost"
+                size="sm"
+                className="hidden sm:inline-flex"
+              >
+                Current design
+              </LinkButton>
               <ThemeToggle />
               <UserMenu user={user} onSignOut={onSignOut} />
             </div>

@@ -21,7 +21,7 @@ import {
   type Icon
 } from "@phosphor-icons/react"
 
-/** Internal category the older App Store also hides from filters and cards. */
+/** Internal category the current App Store also hides from filters and cards. */
 export const HIDDEN_CATEGORY_ID = 16
 
 /**

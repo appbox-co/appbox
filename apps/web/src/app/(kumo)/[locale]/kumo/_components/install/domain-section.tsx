@@ -16,6 +16,7 @@ import {
 import { BaseDomainSelector } from "./base-domain-selector"
 import { DnsVerificationPanel } from "./dns-verification-panel"
 import { HostModeToggle } from "./host-mode-toggle"
+import { SUBDOMAIN_VALIDATION_FAILED } from "./logic"
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                      */
@@ -195,9 +196,6 @@ function AppboxDomainSection({
   onSubdomainError: (err: string | undefined) => void
 }) {
   const t = useTranslations("appstore")
-  const checkFailed = useTranslations("appboxmanager.appDetail")(
-    "customDomainsSubdomainValidateFailed"
-  )
   const [availabilityState, setAvailabilityState] =
     useState<AvailabilityState>("idle")
   const availabilityTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -259,7 +257,9 @@ function AppboxDomainSection({
         if (cancelled) return
         setAvailabilityState("idle")
         onSubdomainError(
-          error instanceof Error && error.message ? error.message : checkFailed
+          error instanceof Error && error.message
+            ? error.message
+            : SUBDOMAIN_VALIDATION_FAILED
         )
       }
     }, 500)
@@ -267,7 +267,7 @@ function AppboxDomainSection({
       cancelled = true
       if (availabilityTimer.current) clearTimeout(availabilityTimer.current)
     }
-  }, [subdomain, domainId, onSubdomainError, t, checkFailed])
+  }, [subdomain, domainId, onSubdomainError, t])
 
   if (!selectedCyloId) {
     return <Notice>{t("install.domain.selectAppboxFirst")}</Notice>
@@ -324,9 +324,6 @@ function CustomDomainSection({
   onDnsVerified: (verified: boolean) => void
 }) {
   const t = useTranslations("appstore")
-  const checkFailed = useTranslations("appboxmanager.appDetail")(
-    "customDomainsSubdomainValidateFailed"
-  )
   const [selectedDomain, setSelectedDomain] = useState<DomainOption | null>(
     null
   )
@@ -381,7 +378,9 @@ function CustomDomainSection({
         if (cancelled) return
         setAvailabilityState("idle")
         onSubdomainError(
-          error instanceof Error && error.message ? error.message : checkFailed
+          error instanceof Error && error.message
+            ? error.message
+            : SUBDOMAIN_VALIDATION_FAILED
         )
       }
     }, 500)
@@ -389,14 +388,7 @@ function CustomDomainSection({
       cancelled = true
       if (availabilityTimer.current) clearTimeout(availabilityTimer.current)
     }
-  }, [
-    subdomain,
-    rootDomain,
-    selectedDomainId,
-    onSubdomainError,
-    t,
-    checkFailed
-  ])
+  }, [subdomain, rootDomain, selectedDomainId, onSubdomainError, t])
 
   const fullDomain = !selectedDomain
     ? ""

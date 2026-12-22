@@ -1,11 +1,11 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { useMyDedicatedIpv4 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
 import { useInstalledAppVncInfo } from "@/api/installed-apps/hooks/use-installed-apps"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import type { PortAssignment } from "@/api/installed-apps/port-assignments"
 import { PortAssignments } from "../installed/port-assignments"
+import { COPY } from "./copy"
 import { canForward, customPortsOf, dedicatedEndpoints } from "./logic"
 
 /**
@@ -16,7 +16,6 @@ import { canForward, customPortsOf, dedicatedEndpoints } from "./logic"
  */
 export function AppPortsWithDedicatedIpv4({ app }: { app: InstalledApp }) {
   const { data: addresses = [] } = useMyDedicatedIpv4()
-  const t = useTranslations("kumo.ipv4")
   const vm = app.app_type === "vm"
   const shared = addresses.some(
     (a) => a.cylo_id === app.cylo_id && canForward(a)
@@ -40,7 +39,7 @@ export function AppPortsWithDedicatedIpv4({ app }: { app: InstalledApp }) {
       serverName={app.server_name}
       instanceId={app.id}
       endpoints={{
-        label: t("title"),
+        label: COPY.title,
         of: endpointsOf,
         extraRows: customPortsOf(app, addresses)
       }}
