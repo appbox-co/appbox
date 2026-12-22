@@ -1833,6 +1833,7 @@
         "overlapping_operation": "Ignorado porque havia outro backup ou outra restauração em andamento.",
         "dispatch_uncertain": "Não conseguimos confirmar se o backup começou. Nossa equipe vai verificá-lo antes que ele seja executado novamente.",
         "destination_full": "A Appbox de destino estava com pouco espaço em disco, então os apps dela foram parados e ela não pôde receber este backup. Libere espaço nela e execute o backup novamente. Você poderá restaurar a partir dela quando os apps dela estiverem em execução.",
+        "destination_space_limit": "Paramos este backup porque a Appbox de destino estava ficando sem espaço em disco. Seus backups anteriores nela estão seguros. Libere na Appbox de destino espaço suficiente para os novos dados mais 8 GiB e execute o backup novamente.",
         "other": "Código de erro {code}."
       }
     }
