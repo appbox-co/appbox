@@ -2660,7 +2660,7 @@
       "readGuide": "Lue opas",
       "howAllTitle": "Kaikki Appboxin sovellukset",
       "howAll": "Sovelluksesi vastaavat osoitteessa niillä porteilla, joita ne jo käyttävät. Porttien 80 ja 443 verkko-osoitteet siirtyvät Appboxin ensisijaiseen osoitteeseen. Liittäminen kestää muutaman sekunnin.",
-      "howOne": "Osoite kuuluu vain kyseiselle sovellukselle kaikilla porteilla, myös 80 ja 443. Docker-sovellus saa sen muutamassa sekunnissa, Windows-VPS noin viidessä minuutissa ja Linux-VPS seuraavan uudelleenkäynnistyksen yhteydessä.",
+      "howOne": "Osoite kuuluu vain kyseiselle sovellukselle kaikilla porteilla, myös 80 ja 443. Docker-sovellus saa sen muutamassa sekunnissa ja Windows-VPS noin viidessä minuutissa. Linux-VPS ottaa osoitemuutokset käyttöön, kun se käynnistyy uudelleen. Odota muutoksen jälkeen viisi minuuttia ja käynnistä se sitten uudelleen sen omalta sivulta.",
       "howOutboundTitle": "Lähtevät yhteydet",
       "howOutbound": "Uudet lähtevät yhteydet lähtevät ensisijaisesta osoitteesta: joko Appboxin osoitteesta kaikkien sen sovellusten osalta tai sovelluksen omasta.",
       "howPriceTitle": "Hinta ja sijainti",

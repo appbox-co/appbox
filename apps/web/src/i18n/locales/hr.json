@@ -2660,7 +2660,7 @@
       "readGuide": "Pročitaj vodič",
       "howAllTitle": "Sve aplikacije na Appboxu",
       "howAll": "Vaše aplikacije odgovaraju na adresi na portovima koje već koriste. Web-adrese na portovima 80 i 443 prelaze na primarnu adresu Appboxa. Dodjela traje nekoliko sekundi.",
-      "howOne": "Adresa pripada samo toj aplikaciji, na svim portovima, uključujući 80 i 443. Docker aplikacija dobiva je za nekoliko sekundi, Windows VPS za otprilike pet minuta, a Linux VPS pri sljedećem ponovnom pokretanju.",
+      "howOne": "Adresa pripada samo toj aplikaciji, na svim portovima, uključujući 80 i 443. Docker aplikacija dobiva je za nekoliko sekundi, a Windows VPS za otprilike pet minuta. Linux VPS preuzima promjene adresa pri ponovnom pokretanju. Nakon promjene pričekajte pet minuta, a zatim ga ponovno pokrenite na njegovoj stranici.",
       "howOutboundTitle": "Odlazne veze",
       "howOutbound": "Nove odlazne veze polaze s primarne adrese: adrese Appboxa za sve njegove aplikacije ili vlastite adrese aplikacije.",
       "howPriceTitle": "Cijena i lokacija",

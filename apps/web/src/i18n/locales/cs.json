@@ -2660,7 +2660,7 @@
       "readGuide": "Přečíst návod",
       "howAllTitle": "Všechny aplikace na Appboxu",
       "howAll": "Vaše aplikace odpovídají na adrese na portech, které už používají. Webové adresy na portech 80 a 443 přejdou na primární adresu Appboxu. Přiřazení trvá několik sekund.",
-      "howOne": "Adresa patří jen této aplikaci, na všech portech včetně 80 a 443. Docker aplikace ji dostane během několika sekund, Windows VPS přibližně do pěti minut a Linux VPS při příštím restartu.",
+      "howOne": "Adresa patří jen této aplikaci, na všech portech včetně 80 a 443. Docker aplikace ji dostane během několika sekund a Windows VPS přibližně do pěti minut. Linux VPS převezme změny adres po restartu. Po změně počkejte pět minut a pak ho restartujte na jeho stránce.",
       "howOutboundTitle": "Odchozí spojení",
       "howOutbound": "Nová odchozí spojení odcházejí z primární adresy: z adresy Appboxu pro všechny jeho aplikace, nebo z vlastní adresy aplikace.",
       "howPriceTitle": "Cena a umístění",
