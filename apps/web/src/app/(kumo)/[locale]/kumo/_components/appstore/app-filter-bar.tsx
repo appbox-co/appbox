@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { cn, InputGroup, Select } from "@cloudflare/kumo"
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react"
 import {
@@ -9,17 +10,6 @@ import {
   FilterBar
 } from "../ui/filter-bar"
 import type { AppStoreFilters } from "./use-app-store-filters"
-
-const COPY = {
-  searchPlaceholder: "Search apps",
-  clearSearch: "Clear search",
-  category: "Category",
-  allCategories: "All categories",
-  slots: "App slots",
-  anySlots: "Any size",
-  slotCount: (count: number) => `${count} app slot${count === 1 ? "" : "s"}`,
-  sort: "Sort by"
-} as const
 
 /** Sentinel for "no filter": Kumo's Select needs a value for every option. */
 const ALL = "all"
@@ -77,6 +67,7 @@ export function FilterSearchField({
   /** The field's placeholder and name. */
   label: string
 }) {
+  const t = useTranslations("kumo.appstore")
   return (
     <InputGroup className={FILTER_BAR_INPUT}>
       <InputGroup.Addon>
@@ -97,7 +88,7 @@ export function FilterSearchField({
           <InputGroup.Button
             shape="square"
             icon={XIcon}
-            aria-label={COPY.clearSearch}
+            aria-label={t("clearSearch")}
             onClick={() => onQueryChange("", true)}
           />
         </InputGroup.Addon>
@@ -121,8 +112,8 @@ export function AppFilterBar({
   slotOptions,
   sortOptions,
   defaultSort,
-  searchLabel = COPY.searchPlaceholder,
-  categoryLabels = { name: COPY.category, all: COPY.allCategories }
+  searchLabel,
+  categoryLabels
 }: {
   query: string
   onQueryChange: (value: string, immediately?: boolean) => void
@@ -139,16 +130,22 @@ export function AppFilterBar({
   /** The category select's name, and its option for every category. */
   categoryLabels?: { name: string; all: string }
 }) {
+  const t = useTranslations("kumo.appstore")
+  const categoryText = categoryLabels ?? {
+    name: t("category"),
+    all: t("allCategories")
+  }
+
   return (
     <FilterBar>
       <FilterSearchField
         query={query}
         onQueryChange={onQueryChange}
-        label={searchLabel}
+        label={searchLabel ?? t("searchPlaceholder")}
       />
 
       <Select
-        aria-label={categoryLabels.name}
+        aria-label={categoryText.name}
         className={cn(FILTER_BAR_SELECT, "@xl:w-36 @4xl:w-44")}
         value={filters.category ?? ALL}
         onValueChange={(value) =>
@@ -158,10 +155,10 @@ export function AppFilterBar({
         }
         renderValue={(value) =>
           categories.find((category) => category.value === value)?.label ??
-          categoryLabels.all
+          categoryText.all
         }
       >
-        <Select.Option value={ALL}>{categoryLabels.all}</Select.Option>
+        <Select.Option value={ALL}>{categoryText.all}</Select.Option>
         {categories.map((category) => (
           <Select.Option key={category.value} value={category.value}>
             <span className="flex w-full items-center justify-between gap-4">
@@ -178,7 +175,7 @@ export function AppFilterBar({
 
       {slotOptions.length > 0 && (
         <Select
-          aria-label={COPY.slots}
+          aria-label={t("appSlots")}
           className={cn(FILTER_BAR_SELECT, "@xl:w-32 @4xl:w-36")}
           value={filters.slots ?? ALL}
           onValueChange={(value) =>
@@ -187,13 +184,15 @@ export function AppFilterBar({
             })
           }
           renderValue={(value) =>
-            value === ALL ? COPY.anySlots : COPY.slotCount(Number(value))
+            value === ALL
+              ? t("anySize")
+              : t("slotCount", { count: Number(value) })
           }
         >
-          <Select.Option value={ALL}>{COPY.anySlots}</Select.Option>
+          <Select.Option value={ALL}>{t("anySize")}</Select.Option>
           {slotOptions.map((count) => (
             <Select.Option key={count} value={count}>
-              {COPY.slotCount(Number(count))}
+              {t("slotCount", { count: Number(count) })}
             </Select.Option>
           ))}
         </Select>
@@ -201,7 +200,7 @@ export function AppFilterBar({
 
       {sortOptions.length > 0 && (
         <Select
-          aria-label={COPY.sort}
+          aria-label={t("sortBy")}
           className={cn(FILTER_BAR_SELECT, "@xl:w-40 @4xl:w-52")}
           value={filters.sort ?? defaultSort}
           onValueChange={(value) =>

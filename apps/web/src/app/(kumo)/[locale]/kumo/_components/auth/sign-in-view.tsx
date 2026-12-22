@@ -20,8 +20,6 @@ import { passkeyAutofillAvailable } from "./webauthn"
 
 const emailSchema = z.string().email()
 
-const PASSKEY_REFUSED = "That passkey was not accepted."
-
 /** The reset password page sends people here with this, once it has worked. */
 export const PASSWORD_RESET_PARAM = "reset"
 
@@ -35,7 +33,7 @@ export function SignInView() {
   const actions = useMemo(() => signInActions(locale), [locale])
   const t = useTranslations("auth.login")
   const tCodes = useTranslations("account.apiKeys")
-  const tReset = useTranslations("auth.reset")
+  const tKumo = useTranslations("kumo.auth")
   const params = useSearchParams()
 
   const destination = signInDestination(params.get("redirect"), kumoRoutes.home)
@@ -80,7 +78,7 @@ export function SignInView() {
         if (result.kind === "signed-in") {
           finish(destination)
         } else if (result.kind === "error") {
-          setError(result.message || PASSKEY_REFUSED)
+          setError(result.message || tKumo("passkeyRefused"))
           setAutofillRun((run) => run + 1)
         }
       } catch {
@@ -89,7 +87,15 @@ export function SignInView() {
     })()
 
     return () => controller.abort()
-  }, [passkeyAutofill, finish, twoFactorToken, destination, autofillRun, t])
+  }, [
+    passkeyAutofill,
+    finish,
+    twoFactorToken,
+    destination,
+    autofillRun,
+    t,
+    tKumo
+  ])
 
   async function submitPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -137,7 +143,7 @@ export function SignInView() {
       const result = await actions.signInWithPasskey()
       if (result.kind === "cancelled") return
       if (result.kind === "error") {
-        setError(result.message || PASSKEY_REFUSED)
+        setError(result.message || tKumo("passkeyRefused"))
         return
       }
       signedIn = true
@@ -222,9 +228,7 @@ export function SignInView() {
         <AuthHeading
           title={t("2fa_title")}
           description={
-            useRecovery
-              ? "Enter one of your recovery codes"
-              : t("2fa_description")
+            useRecovery ? tKumo("enterRecoveryCode") : t("2fa_description")
           }
         />
 
@@ -300,7 +304,7 @@ export function SignInView() {
           description={
             // A reset removes the account's passkeys (the API does it, and
             // the password changed email says so too).
-            `${tReset("success")} Any passkeys on your account were removed; add them again from the two-factor page once you are signed in.`
+            tKumo("passwordResetPasskeys")
           }
         />
       )}
@@ -371,7 +375,7 @@ export function SignInView() {
 
           <div className="flex items-center gap-3 text-kumo-subtle">
             <span className="h-px flex-1 bg-kumo-line" />
-            or
+            {tKumo("or")}
             <span className="h-px flex-1 bg-kumo-line" />
           </div>
           <Button
@@ -383,7 +387,7 @@ export function SignInView() {
             loading={pending === "passkey"}
             onClick={() => void submitPasskey()}
           >
-            Sign in with a passkey
+            {tKumo("signInWithPasskey")}
           </Button>
         </div>
       </form>

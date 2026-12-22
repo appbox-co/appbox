@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import {
   Button,
   Input,
@@ -39,6 +40,7 @@ export function ActionFormField({
   error?: string
   onChange: (next: Parameters<typeof toFieldValue>[0]) => void
 }) {
+  const tk = useTranslations("kumo.installed")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -114,7 +116,9 @@ export function ActionFormField({
               <InputGroup.Button
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showPassword ? tk("hidePassword") : tk("showPassword")
+                }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
               />
@@ -131,7 +135,7 @@ export function ActionFormField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? "Generate password"}
+              {config.generatePasswordLabel ?? tk("generatePassword")}
             </Button>
           ) : null}
         </div>

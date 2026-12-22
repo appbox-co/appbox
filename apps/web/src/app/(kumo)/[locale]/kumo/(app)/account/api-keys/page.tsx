@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useQueryClient } from "@tanstack/react-query"
 import { createApiKey, revokeApiKey, updateApiKey } from "@/api/account/account"
 import { useApiKeys, useApiKeyScopes } from "@/api/account/hooks/use-account"
@@ -10,10 +11,9 @@ import { useAccountShell } from "../../_lib/use-account-shell"
 import { ApiKeysView } from "../../../_components/account/api-keys-view"
 import { AppShell } from "../../../_components/app-shell"
 
-const TITLE = "API keys"
-
 /** The API keys page, on live account data. */
 export default function KumoApiKeysPage() {
+  const t = useTranslations("kumo.account")
   const { shell } = useAccountShell()
   const queryClient = useQueryClient()
   const apiKeys = useApiKeys()
@@ -26,7 +26,7 @@ export default function KumoApiKeysPage() {
   }
 
   return (
-    <AppShell width="wide" title={TITLE} {...shell}>
+    <AppShell width="wide" title={t("apiKeys.title")} {...shell}>
       <ApiKeysView
         keys={toLoadable(apiKeys, (data) => data ?? [])}
         recentAuthRequired={isRecentAuthError(apiKeys.error)}

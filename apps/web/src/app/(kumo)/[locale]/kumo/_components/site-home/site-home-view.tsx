@@ -1,6 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import { Badge, Link as KumoLink, LinkButton } from "@cloudflare/kumo"
 import {
   AppWindowIcon,
@@ -44,22 +45,18 @@ export interface SiteHomeViewProps {
   faq: { title: string; intro: string; items: BandQuestion[] }
 }
 
-/** Two-tone heading: the second line in the quieter text colour. */
+/** The second line of a two-tone heading, in the quieter text colour. */
+const quiet = (chunks: ReactNode) => <span>{chunks}</span>
+
+/** Two-tone heading: one message, its second line marked with `quiet`. */
 function Heading({
-  first,
-  second,
+  children,
   as: Tag = "h2"
 }: {
-  first: string
-  second: string
+  children: ReactNode
   as?: "h1" | "h2"
 }) {
-  return (
-    <Tag className={Tag === "h1" ? "ks-h1" : "ks-h2"}>
-      {first}
-      <span>{second}</span>
-    </Tag>
-  )
+  return <Tag className={Tag === "h1" ? "ks-h1" : "ks-h2"}>{children}</Tag>
 }
 
 function FeatureIcon({ icon: IconComponent }: { icon: Icon }) {
@@ -89,8 +86,7 @@ function Fact({
 function FeatureRow({
   id,
   icon,
-  first,
-  second,
+  heading,
   text,
   more,
   points,
@@ -99,8 +95,7 @@ function FeatureRow({
 }: {
   id?: string
   icon: Icon
-  first: string
-  second: string
+  heading: ReactNode
   text: string
   more: { label: string; href: string }
   points?: { title: string; text: string }[]
@@ -111,7 +106,7 @@ function FeatureRow({
     <section id={id} className={`ks-cell ks-row${flip ? " ks-flip" : ""}`}>
       <div className="ks-copy">
         <FeatureIcon icon={icon} />
-        <Heading first={first} second={second} />
+        <Heading>{heading}</Heading>
         <p className="ks-p text-kumo-subtle">{text}</p>
         {points && (
           <dl className="ks-points">
@@ -165,16 +160,14 @@ export function SiteHomeView({
   affiliateId,
   faq
 }: SiteHomeViewProps) {
-  const apps = appCount ? `${appCount} apps` : "Apps"
+  const t = useTranslations("kumo.home")
   const ticker = [
-    { icon: AppWindowIcon, text: `${appCount || "Dozens of"} one-click apps` },
-    ...(boostEnabled
-      ? [{ icon: LightningIcon, text: "App Boost on every plan" }]
-      : []),
-    ...(unmetered ? [{ icon: GlobeIcon, text: "Unmetered traffic" }] : []),
-    { icon: HardDrivesIcon, text: "Hardware we own" },
-    { icon: TerminalWindowIcon, text: "Linux and Windows VPS" },
-    { icon: GlobeIcon, text: "Your own domain on any app" }
+    { icon: AppWindowIcon, text: t("tickerApps", { count: appCount }) },
+    ...(boostEnabled ? [{ icon: LightningIcon, text: t("tickerBoost") }] : []),
+    ...(unmetered ? [{ icon: GlobeIcon, text: t("tickerUnmetered") }] : []),
+    { icon: HardDrivesIcon, text: t("hardwareTitle") },
+    { icon: TerminalWindowIcon, text: t("tickerVps") },
+    { icon: GlobeIcon, text: t("tickerDomain") }
   ]
 
   return (
@@ -185,21 +178,13 @@ export function SiteHomeView({
             href={kumoRoutes.blog}
             className="flex w-fit max-w-full items-center gap-2 rounded-full bg-kumo-base py-1 ps-1 pe-3 text-kumo-default shadow-xs ring ring-kumo-line hover:bg-kumo-tint"
           >
-            <Badge variant="blue">New</Badge>
-            <span className="truncate">Launch week: read all the posts</span>
+            <Badge variant="blue">{t("newBadge")}</Badge>
+            <span className="truncate">{t("launchWeek")}</span>
             <ArrowRightIcon size={14} aria-hidden="true" />
           </Link>
-          <Heading
-            as="h1"
-            first="Deploy apps in seconds"
-            second="on your own Appbox"
-          />
+          <Heading as="h1">{t.rich("heroHeading", { quiet })}</Heading>
           <p className="ks-lead text-kumo-subtle">
-            {appCount
-              ? `Pick one of ${appCount} apps and an address, then click install.`
-              : "Pick an app and an address, then click install."}{" "}
-            Each app gets its own web address and shares your Appbox&apos;s
-            storage.
+            {t("heroLead", { count: appCount })}
           </p>
           <div className="flex flex-wrap gap-2">
             <LinkButton
@@ -207,10 +192,10 @@ export function SiteHomeView({
               variant="primary"
               icon={AppWindowIcon}
             >
-              Browse apps
+              {t("browseApps")}
             </LinkButton>
             <LinkButton href="#plans-section" variant="secondary">
-              See plans
+              {t("seePlans")}
             </LinkButton>
           </div>
           <InstallCounter />
@@ -221,43 +206,46 @@ export function SiteHomeView({
       </section>
 
       <section className="ks-cell ks-facts">
-        <Fact icon={AppWindowIcon} title={`${apps}, one click`}>
-          Every app installs from the same short form and gets its own web
-          address.
+        <Fact
+          icon={AppWindowIcon}
+          title={t("appsFactTitle", { count: appCount })}
+        >
+          {t("appsFactText")}
         </Fact>
-        <Fact icon={HardDrivesIcon} title="Your own Appbox">
+        <Fact icon={HardDrivesIcon} title={t("ownAppboxTitle")}>
           {facts
-            ? `Plans run from ${facts.minStorage} to ${facts.maxStorage} of storage and from ${facts.minSlots} to ${facts.maxSlots} app slots.`
-            : "Plans for a few apps up to hundreds, with storage to match."}
+            ? t("plansRange", {
+                minStorage: facts.minStorage,
+                maxStorage: facts.maxStorage,
+                minSlots: facts.minSlots,
+                maxSlots: facts.maxSlots
+              })
+            : t("plansRangeUnknown")}
         </Fact>
-        <Fact icon={GlobeIcon} title="Hardware we own">
-          We run our own servers and network.
-          {facts && ` Each Appbox connects at up to ${facts.maxSpeed}.`}
+        <Fact icon={GlobeIcon} title={t("hardwareTitle")}>
+          {facts
+            ? t("hardwareTextSpeed", { speed: facts.maxSpeed })
+            : t("hardwareText")}
         </Fact>
       </section>
 
       <section className="ks-cell ks-intro" id="features">
-        <Heading
-          first="Why Appbox"
-          second="Self-hosted apps without the server work."
-        />
+        <Heading>{t.rich("whyHeading", { quiet })}</Heading>
       </section>
 
       <FeatureRow
         icon={RocketIcon}
-        first="Simple as a click."
-        second="Zero configuration."
-        text="Open-source apps are often complex to install. On Appbox you choose where the app runs, its address and a password, then click install. Appbox sets up the rest."
-        more={{ label: "Browse the App Store", href: kumoRoutes.apps }}
+        heading={t.rich("installHeading", { quiet })}
+        text={t("installText")}
+        more={{ label: t("installLink"), href: kumoRoutes.apps }}
         scene={<InstallScene icons={icons} />}
       />
       <FeatureRow
         icon={LightningIcon}
-        first="App Boost."
-        second="More power for one app."
-        text="Give one app more CPU and RAM from your spare app slots. You don't need to change plans, and Docker apps pick up the new resources without a restart."
+        heading={t.rich("boostHeading", { quiet })}
+        text={t("boostText")}
         more={{
-          label: "Read about App Boost",
+          label: t("boostLink"),
           href: kumoRoutes.doc("platform/app-boost")
         }}
         flip
@@ -266,50 +254,43 @@ export function SiteHomeView({
       <FeatureRow
         id="servers"
         icon={TerminalWindowIcon}
-        first="Virtual private servers."
-        second="Linux and Windows."
-        text="Each VPS is a full KVM virtual machine with root access and a console in the dashboard, so you can't get locked out. Run Docker, snaps, flatpaks or any Windows software you need."
+        heading={t.rich("serversHeading", { quiet })}
+        text={t("serversText")}
         points={[
           {
-            title: "Six Linux distros",
-            text: "Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux and AlmaLinux."
+            title: t("distrosTitle"),
+            text: t("distrosText")
           },
           {
             title: "Windows 11 Pro",
-            text: "Connect over RDP with admin access. Your Appbox data is on the Z: drive."
+            text: t("windowsText")
           }
         ]}
-        more={{ label: "Read the Launch Week posts", href: kumoRoutes.blog }}
+        more={{ label: t("serversLink"), href: kumoRoutes.blog }}
         scene={<ServersScene icons={icons} />}
       />
 
       <section className="ks-cell ks-bento">
         <Tile
-          title="Connected apps"
-          text="Apps share storage and talk over a private local bridge, so a download lands where your media server can see it."
+          title={t("connectedTitle")}
+          text={t("connectedText")}
           scene={<ConnectScene icons={icons} />}
         />
         <Tile
-          title="Your AI assistant"
-          text="OpenClaw runs on your Appbox and answers in the chat apps you already use, with your files and databases to hand."
+          title={t("assistantTitle")}
+          text={t("assistantText")}
           scene={<AssistantScene icons={icons} />}
         />
         <Tile
-          title="Sovereign cloud"
-          text="Custom Open Compute hardware and a network we run, so no one else's cloud sits under your apps."
+          title={t("sovereignTitle")}
+          text={t("sovereignText")}
           scene={<HardwareScene maxSpeed={facts?.maxSpeed} />}
         />
       </section>
 
       <section className="ks-cell ks-apps" id="apps">
-        <Heading
-          first={`${apps}, ready to deploy.`}
-          second="Each one installs the same way."
-        />
-        <p className="ks-sub text-kumo-subtle">
-          Media servers, databases, dev tools, chat and file sync, plus Linux
-          and Windows virtual machines.
-        </p>
+        <Heading>{t.rich("appsHeading", { count: appCount, quiet })}</Heading>
+        <p className="ks-sub text-kumo-subtle">{t("appsText")}</p>
         <AppsWall apps={wall} />
         {categories.length > 0 && (
           <div className="ks-cats">
@@ -332,17 +313,13 @@ export function SiteHomeView({
 
       <section className="ks-cell ks-plans" id="plans-section">
         <div className="px-6 text-center">
-          <Heading
-            first="Plans for every size."
-            second={
-              unmetered
-                ? "Unmetered traffic on all of them."
-                : "Pick the storage and app slots you need."
-            }
-          />
+          <Heading>
+            {t.rich(unmetered ? "plansHeadingUnmetered" : "plansHeading", {
+              quiet
+            })}
+          </Heading>
           <p className="ks-sub text-kumo-subtle">
-            {boostEnabled && "Every plan includes App Boost. "}Prices are per
-            month in euros.
+            {boostEnabled ? t("pricesNoteBoost") : t("pricesNote")}
           </p>
         </div>
         <Plans
@@ -357,19 +334,15 @@ export function SiteHomeView({
 
       <ClosingBand
         icons={icons}
-        heading="Get your Appbox."
-        text={`Pick a plan and install your first app.${
-          unmetered
-            ? " Traffic is unmetered, and the servers are ours."
-            : " The servers are ours."
-        }`}
+        heading={t("closingHeading")}
+        text={unmetered ? t("closingTextUnmetered") : t("closingText")}
         actions={
           <>
             <a className="ks-btn-white" href="#plans-section">
-              See plans
+              {t("seePlans")}
             </a>
             <Link className="ks-btn-clear" href={kumoRoutes.apps}>
-              Browse apps
+              {t("browseApps")}
             </Link>
           </>
         }

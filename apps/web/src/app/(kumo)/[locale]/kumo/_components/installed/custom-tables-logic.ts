@@ -96,8 +96,7 @@ export function mapColumnToFormConfig(
     generatedPasswordLength:
       typeof column.inputField?.params?.generatedPasswordLength === "number"
         ? column.inputField.params.generatedPasswordLength
-        : undefined,
-    generatePasswordLabel: "Generate password"
+        : undefined
   }
 
   if (type === "switch") return { ...base, type: "toggle" }

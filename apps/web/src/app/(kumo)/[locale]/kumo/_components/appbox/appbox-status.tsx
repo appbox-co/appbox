@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { Badge, cn } from "@cloudflare/kumo"
 import type { CyloSummary } from "@/api/cylos/cylos"
 
@@ -6,8 +7,16 @@ type Tone = "success" | "warning" | "error" | "neutral"
 
 export interface AppboxStatusFilter {
   value: string
-  /** Prototype-only copy, in English and sentence case. */
-  label: string
+  /** Names it under `status` and `filterTo` in `kumo.appbox`. */
+  labelKey:
+    | "online"
+    | "offline"
+    | "restarting"
+    | "installing"
+    | "migrating"
+    | "throttled"
+    | "lowQuota"
+    | "suspended"
   tone: Tone
   /** A state the Appbox is in, shown as a dot; otherwise a warning beside it. */
   state: boolean
@@ -15,12 +24,11 @@ export interface AppboxStatusFilter {
 }
 
 const state = (
-  value: string,
-  label: string,
+  value: AppboxStatusFilter["labelKey"],
   tone: Tone
 ): AppboxStatusFilter => ({
   value,
-  label,
+  labelKey: value,
   tone,
   state: true,
   test: (cylo) => cylo.status === value
@@ -28,39 +36,40 @@ const state = (
 
 /** The states and warnings an Appbox can be in, and be filtered by. */
 export const APPBOX_STATUS_FILTERS: AppboxStatusFilter[] = [
-  state("online", "Online", "success"),
-  state("offline", "Offline", "neutral"),
-  state("restarting", "Restarting", "warning"),
-  state("installing", "Installing", "warning"),
+  state("online", "success"),
+  state("offline", "neutral"),
+  state("restarting", "warning"),
+  state("installing", "warning"),
   {
-    ...state("migrating", "Migrating", "warning"),
+    ...state("migrating", "warning"),
     test: (cylo) => cylo.is_migrating || cylo.status === "migrating"
   },
   {
     value: "throttled",
-    label: "Throttled",
+    labelKey: "throttled",
     tone: "warning",
     state: false,
     test: (cylo) => cylo.is_throttled
   },
   {
     value: "low-quota",
-    label: "Low on storage",
+    labelKey: "lowQuota",
     tone: "error",
     state: false,
     test: (cylo) => cylo.is_low_quota
   },
-  state("suspended", "Suspended", "error")
+  state("suspended", "error")
 ]
 
 export function AppboxStatusBadge({ filter }: { filter: AppboxStatusFilter }) {
+  const t = useTranslations("kumo.appbox")
   return (
     <Badge
       variant={filter.tone}
       appearance={filter.state ? "dot" : undefined}
       className="shrink-0"
     >
-      {filter.label}
+      {t(`status.${filter.labelKey}`)}
     </Badge>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Tabs } from "@cloudflare/kumo"
 import { useCyloStats } from "@/api/cylos/hooks/use-cylos"
 import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
@@ -9,7 +10,6 @@ import { useWebSocket } from "@/providers/websocket-provider"
 import { NetworkMetric, TIME_RANGES } from "../appbox/cylo-charts"
 import { Panel } from "../ui/panel"
 import { MetricGroup } from "../ui/stats-metric"
-import { COPY } from "./copy"
 
 /**
  * The addresses on one Appbox. Their numbers come with the Appbox's stats,
@@ -28,6 +28,7 @@ function AppboxTraffic({
 }) {
   const { data: stats } = useCyloStats(cyloId, range)
   const { sendToServer } = useWebSocket()
+  const t = useTranslations("kumo.ipv4")
 
   useEffect(() => {
     if (serverName) {
@@ -49,10 +50,10 @@ function AppboxTraffic({
         title={address.address}
         detail={
           traffic &&
-          COPY.trafficTotals(
-            formatBytes(traffic.upload_total_bytes),
-            formatBytes(traffic.download_total_bytes)
-          )
+          t("trafficTotals", {
+            up: formatBytes(traffic.upload_total_bytes),
+            down: formatBytes(traffic.download_total_bytes)
+          })
         }
         data={data}
         state={!stats ? "loading" : data.length === 0 ? "empty" : "ready"}
@@ -76,6 +77,7 @@ export function AddressTraffic({
   /** Appbox id → the name of the server it is on. */
   servers: ReadonlyMap<number, string>
 }) {
+  const t = useTranslations("kumo.ipv4")
   const [range, setRange] = useState("24h")
 
   const byAppbox = new Map<number, DedicatedIpv4Address[]>()
@@ -89,7 +91,7 @@ export function AddressTraffic({
 
   return (
     <Panel
-      title={COPY.trafficTitle}
+      title={t("trafficTitle")}
       flush
       action={
         <Tabs
@@ -101,7 +103,7 @@ export function AddressTraffic({
       }
     >
       <p className="border-b border-kumo-hairline px-4 py-3 text-kumo-subtle">
-        {COPY.trafficDescription}
+        {t("trafficDescription")}
       </p>
       <MetricGroup layout="row">
         {[...byAppbox].map(([cyloId, list]) => (

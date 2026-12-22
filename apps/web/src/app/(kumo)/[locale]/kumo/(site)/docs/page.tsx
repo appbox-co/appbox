@@ -36,8 +36,12 @@ export async function generateMetadata({
 }
 
 /** The docs overview. */
-export default async function KumoDocsPage({ params }: KumoDocsPageProps) {
-  const sections = docSections((await params).locale)
+export default async function KumoDocsPage({
+  params
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const sections = await docSections((await params).locale)
 
   // What search engines read: the docs and their pages, in reading order.
   const structuredData = {

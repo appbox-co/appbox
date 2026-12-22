@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { Button, Input, InputGroup, Select, Switch } from "@cloudflare/kumo"
 import {
   ArrowsClockwiseIcon,
@@ -11,13 +12,6 @@ import { generateSecurePassword } from "@/lib/dynamic-form"
 import type { FormFieldConfig } from "@/types/dashboard"
 import { isSwitchChecked } from "../install/logic"
 import { FieldError, withRequiredMark } from "../ui/field-parts"
-
-/** Text that stays in English, as it does in the current design's form fields. */
-const COPY = {
-  showPassword: "Show password",
-  hidePassword: "Hide password",
-  generatePassword: "Generate password"
-} as const
 
 /**
  * What a control hands back: a value, or the change event of a plain input.
@@ -48,6 +42,7 @@ export function CustomTableField({
   error?: string
   onChange: (next: FieldChange) => void
 }) {
+  const tk = useTranslations("kumo.installed")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -111,7 +106,7 @@ export function CustomTableField({
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
                 aria-label={
-                  showPassword ? COPY.hidePassword : COPY.showPassword
+                  showPassword ? tk("hidePassword") : tk("showPassword")
                 }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
@@ -130,7 +125,7 @@ export function CustomTableField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? COPY.generatePassword}
+              {config.generatePasswordLabel ?? tk("generatePassword")}
             </Button>
           ) : null}
         </div>

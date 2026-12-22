@@ -150,6 +150,7 @@ export function MigrationNotice({
   offlineMessage,
   fallbackMessage
 }: MigrationNoticeProps) {
+  const tk = useTranslations("kumo.installed")
   const relativeTime = useRelativeTime()
   const hasProgress =
     typeof progress === "number" && typeof live === "boolean" && !!phase
@@ -191,7 +192,7 @@ export function MigrationNotice({
                 appearance="dot"
                 className="ms-auto"
               >
-                {live ? "live" : "offline"}
+                {live ? tk("liveBadge") : tk("offlineBadge")}
               </Badge>
             </div>
 
@@ -208,7 +209,7 @@ export function MigrationNotice({
                   {shouldShowEta(eta) && (
                     <>
                       <ClockIcon aria-hidden="true" size={14} />
-                      ETA {relativeTime(eta!)}
+                      {tk("eta", { time: relativeTime(eta!) })}
                     </>
                   )}
                 </span>

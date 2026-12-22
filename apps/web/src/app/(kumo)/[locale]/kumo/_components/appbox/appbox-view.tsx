@@ -15,7 +15,6 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { RAIL_FALLBACK, ShellBar, ShellRail } from "../app-shell"
 import { BackupsSection } from "../backups/backups-section"
 import { useBackupsEnabled } from "../backups/use-backups-enabled"
-import { COPY as IPV4_COPY } from "../dedicated-ipv4/copy"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { InstalledAppsList } from "../installed/installed-apps-list"
@@ -32,15 +31,6 @@ import { CyloAlerts } from "./cylo-alerts"
 import { CyloCharts } from "./cylo-charts"
 import { CyloUsageRail, CyloUsageStrip } from "./cylo-usage"
 import { FileExplorer } from "./file-explorer"
-
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  installedApps: "Installed apps",
-  installApp: "Install an app"
-} as const
 
 export interface AppboxViewProps {
   cylo: Loadable<CyloDetail>
@@ -73,6 +63,8 @@ export function AppboxView({
   onRestart
 }: AppboxViewProps) {
   const t = useTranslations("appboxmanager")
+  const tAppbox = useTranslations("kumo.appbox")
+  const tIpv4 = useTranslations("kumo.ipv4")
   const [activeTab, setActiveTab] = useTabParam(DEFAULT_TAB)
   const [restartOpen, setRestartOpen] = useState(false)
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
@@ -131,7 +123,7 @@ export function AppboxView({
       ? [{ value: "backups", label: t("backups.title") }]
       : []),
     ...(dedicatedIpv4
-      ? [{ value: "dedicated-ipv4", label: IPV4_COPY.title }]
+      ? [{ value: "dedicated-ipv4", label: tIpv4("title") }]
       : [])
   ]
   const tab = tabs.some((entry) => entry.value === activeTab)
@@ -233,8 +225,12 @@ export function AppboxView({
 
           <section className="grid grid-cols-1 gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold">{COPY.installedApps}</h2>
-              <KumoLink href={kumoRoutes.appStore}>{COPY.installApp}</KumoLink>
+              <h2 className="text-lg font-semibold">
+                {tAppbox("installedApps")}
+              </h2>
+              <KumoLink href={kumoRoutes.appStore}>
+                {tAppbox("installApp")}
+              </KumoLink>
             </div>
             <InstalledAppsList
               apps={appsWithEffectiveStatus}

@@ -85,13 +85,34 @@ function rowDisabled(action: InstanceAction, app: InstalledApp) {
   return transitioning
 }
 
-export function statusLabel(status: string) {
-  const value = String(status ?? "inactive").toLowerCase()
-  return value.charAt(0).toUpperCase() + value.slice(1)
+/** Message keys of the known statuses, of installs and of Appboxes. */
+const STATUS_KEYS: Record<string, string> = {
+  online: "common.status.online",
+  offline: "common.status.offline",
+  inactive: "kumo.installed.statusInactive",
+  restarting: "common.status.restarting",
+  frozen: "common.status.frozen",
+  migrating: "common.status.migrating",
+  installing: "common.status.installing",
+  updating: "appboxmanager.appDetail.updating",
+  deleting: "kumo.installed.statusDeleting",
+  suspended: "common.status.suspended"
+}
+
+/** A status as shown to the customer. An unknown one is shown as the API sends it. */
+export function useStatusLabel() {
+  const t = useTranslations()
+  return (status: string) => {
+    const value = String(status ?? "inactive").toLowerCase()
+    return Object.hasOwn(STATUS_KEYS, value)
+      ? t(STATUS_KEYS[value])
+      : value.charAt(0).toUpperCase() + value.slice(1)
+  }
 }
 
 export function InstanceStatusBadge({ status }: { status: string }) {
   const value = String(status ?? "inactive").toLowerCase()
+  const statusLabel = useStatusLabel()
   const label = statusLabel(value)
 
   if (value === "frozen") return <Badge variant="info">{label}</Badge>
@@ -171,6 +192,7 @@ export function InstanceRowActions({
   onRun: (action: InstanceAction) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tk = useTranslations("kumo.installed")
   const actions: InstanceAction[] = [
     "start",
     "stop",
@@ -189,7 +211,9 @@ export function InstanceRowActions({
               size="sm"
               shape="square"
               icon={ACTION_ICONS[action]}
-              aria-label={`${t(action)} ${app.display_name}`}
+              aria-label={tk(`namedAction.${action}`, {
+                name: app.display_name
+              })}
               loading={busy === action}
               disabled={busy !== undefined || rowDisabled(action, app)}
               onClick={() => onRun(action)}

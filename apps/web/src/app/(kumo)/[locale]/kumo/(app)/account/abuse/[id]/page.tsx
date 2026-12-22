@@ -9,8 +9,6 @@ import { AppShell } from "../../../../_components/app-shell"
 import { Comments } from "../../../../_components/comments/comments"
 import { kumoRoutes } from "../../../../_components/kumo-routes"
 
-const FALLBACK_TITLE = "Abuse report"
-
 interface KumoAbuseReportPageProps {
   params: Promise<{ id: string; locale: string }>
 }
@@ -22,14 +20,15 @@ export default function KumoAbuseReportPage({
   const { id } = use(params)
   const reportId = Number(id)
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
   const { shell } = useAccountShell()
   const { data: report, isLoading, error } = useAbuseReport(reportId)
 
   return (
     <AppShell
       width="wide"
-      title={report?.subject || FALLBACK_TITLE}
-      parents={[{ label: "Abuse reports", href: kumoRoutes.abuseReports }]}
+      title={report?.subject || tKumo("abuse.report")}
+      parents={[{ label: tKumo("abuse.title"), href: kumoRoutes.abuseReports }]}
       {...shell}
     >
       <AbuseReportView
