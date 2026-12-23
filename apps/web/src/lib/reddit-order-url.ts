@@ -1,7 +1,6 @@
 import {
   collectRedditAttributionFromSearchParams,
-  sanitizeAttributionValue,
-  type RedditCampaignAttribution
+  sanitizeAttributionValue
 } from "@/lib/reddit-campaign-attribution"
 
 const BILLING_URL = "https://billing.appbox.co/order.php"
@@ -18,16 +17,6 @@ const UTM_PARAMS = [
   "utm_content",
   "utm_term"
 ] as const
-
-/** What an order link carries on to billing when it goes there directly. */
-const DIRECT_BILLING_PARAMS = [
-  "pid",
-  "billingcycle",
-  "promocode",
-  ...UTM_PARAMS,
-  "rdt_cid",
-  "landing_id"
-]
 
 function sanitizeProductId(value: string | null) {
   const sanitizedValue = sanitizeAttributionValue(value)
@@ -98,50 +87,4 @@ export function buildRedditOrderBillingUrl(searchParams: URLSearchParams) {
     productId,
     billingCycle
   }
-}
-
-/**
- * The Reddit page's own order link for a plan: /reddit/order counts the click
- * against the visit, then goes on to billing.
- */
-export function redditOrderUrl(
-  planBillingUrl: string,
-  billingCycle: string,
-  landingId: string,
-  attribution: RedditCampaignAttribution
-) {
-  const { searchParams } = new URL(planBillingUrl)
-  const productId = searchParams.get("pid")
-  if (!productId) return planBillingUrl
-
-  const orderParams = new URLSearchParams({
-    pid: productId,
-    billingcycle: billingCycle,
-    landing_id: landingId
-  })
-  const promoCode = searchParams.get("promocode")
-  if (promoCode) orderParams.set("promocode", promoCode)
-  Object.entries(attribution).forEach(([key, value]) => {
-    if (value) orderParams.set(key, value)
-  })
-  return `/reddit/order?${orderParams.toString()}`
-}
-
-/**
- * For a visitor who agreed to advertising cookies: straight to billing with
- * the click id, which /reddit/order leaves out.
- */
-export function directRedditOrderUrl(orderUrl: string) {
-  const { pathname, searchParams } = new URL(orderUrl, BILLING_URL)
-  if (pathname !== "/reddit/order" || !searchParams.get("pid")) return orderUrl
-
-  const billingUrl = new URL(BILLING_URL)
-  billingUrl.searchParams.set("spage", "product")
-  billingUrl.searchParams.set("a", "add")
-  DIRECT_BILLING_PARAMS.forEach((param) => {
-    const value = searchParams.get(param)
-    if (value) billingUrl.searchParams.set(param, value)
-  })
-  billingUrl.searchParams.set("appbox_tracking_consent", "1")
-  return billingUrl.toString()
 }

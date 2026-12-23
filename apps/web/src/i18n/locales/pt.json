@@ -1821,8 +1821,7 @@
       "reauthDescription": "Conectar um app exige um login recente. Digite sua senha para continuar.",
       "redirectApp": "O app <code>{scheme}</code>",
       "returningApp": "Abrindo o app {scheme}",
-      "cancelAndReturnApp": "Cancelar e abrir o app {scheme}",
-      "allScopes": "Escolher entre todas as permissões"
+      "cancelAndReturnApp": "Cancelar e abrir o app {scheme}"
     },
     "error": {
       "metaTitle": "Falha na conexão",
@@ -1903,8 +1902,7 @@
       "hidePassword": "Ocultar senha",
       "copied": "Copiado",
       "loading": "Carregando",
-      "generatePassword": "Gerar senha",
-      "retry": "Tentar novamente"
+      "generatePassword": "Gerar senha"
     },
     "shell": {
       "quickSearch": "Busca rápida",
@@ -1950,9 +1948,7 @@
       "enterRecoveryCode": "Digite um dos seus códigos de recuperação",
       "passwordResetPasskeys": "Senha redefinida com sucesso! As chaves de acesso da sua conta foram removidas; adicione-as novamente na página de autenticação de dois fatores depois de entrar.",
       "or": "ou",
-      "signInWithPasskey": "Entrar com uma chave de acesso",
-      "checkFailedTitle": "Não foi possível verificar seu login",
-      "checkFailedDescription": "Você não foi desconectado. Aguarde um minuto e tente novamente."
+      "signInWithPasskey": "Entrar com uma chave de acesso"
     },
     "site": {
       "searchPlaceholder": "Pesquisar apps, documentação e artigos",
@@ -2596,7 +2592,7 @@
         "linuxVps": "VPS Linux",
         "windowsVps": "VPS Windows"
       },
-      "linuxRestartNote": "Um VPS Linux aplica mudanças de endereço quando reinicia.",
+      "linuxRestartNote": "Um VPS Linux aplica mudanças de endereço quando reinicia. Depois de uma mudança, espere dez minutos e reinicie-o pela página dele.",
       "assignTitle": "Atribuir {address}",
       "assignToAppTitle": "Atribuir um endereço a {app}",
       "assignDescription": "O endereço continua seu em qualquer opção, e você pode movê-lo depois.",
@@ -2610,16 +2606,14 @@
       "amsterdamOnly": "Somente Appboxes em Amsterdã podem usar IPv4 dedicado.",
       "useFor": "Usar para",
       "oneApp": "Um app",
-      "useAllHint": "Seus apps respondem no endereço pelas portas que já usam. Os endereços web nas portas 80 e 443 continuam no proxy compartilhado.",
+      "useAllHint": "Seus apps respondem no endereço pelas portas que já usam. Os endereços web nas portas 80 e 443 passam para o endereço principal da Appbox.",
       "useOneHint": "Todas as portas do endereço vão para o app, incluindo 80 e 443.",
       "app": "App",
       "chooseApp": "Escolha um app",
       "noApps": "Esta Appbox não tem apps que possam receber um endereço.",
       "timingAll": "Seus apps respondem no endereço em segundos.",
       "timingDocker": "{app} responde no endereço em segundos.",
-      "timingWindows": "{app} adiciona o endereço em cerca de cinco minutos, sem reiniciar.",
-      "restartTitle": "Passa a valer quando o VPS reiniciar",
-      "restartDescription": "{app} aplica o endereço na próxima vez que iniciar. Depois de atribuir o endereço, reinicie o app pela página dele.",
+      "timingWindows": "{app} adiciona o endereço em cerca de dez minutos, sem reiniciar. O VPS precisa estar em execução.",
       "makePrimaryLabel": "Tornar o endereço principal",
       "makePrimaryHint": "Novas conexões de saída de {target} sairão por este endereço em vez de {current}.",
       "firstIsPrimary": "Este será o primeiro endereço de {target}, então ele se torna o principal: as novas conexões de saída de {target} sairão por ele.",
@@ -2631,10 +2625,9 @@
       "unassignLastApp": "Este é o último endereço de {app}, então as conexões de saída dele deixarão de sair por esse endereço.",
       "disconnects": "Conexões abertas de {target} com a internet, como sessões de IRC ou downloads, serão encerradas. Ao reconectar, elas usarão o novo endereço.",
       "assigned": "{address} agora está em {target}.",
-      "restartToUse": "Reinicie {app} para começar a usar o endereço.",
       "primaryChanged": "{address} agora é o endereço principal.",
       "unassignedToast": "A atribuição de {address} foi removida.",
-      "appliedLater": "O servidor aplicará a mudança em até cinco minutos.",
+      "appliedLater": "O servidor aplicará a mudança em até dez minutos.",
       "actionFailed": "Não deu certo. Tente novamente em instantes.",
       "customPorts": "Portas personalizadas",
       "customPortsCount": "Portas personalizadas ({count})",
@@ -2662,8 +2655,8 @@
       "howTitle": "Como funciona",
       "readGuide": "Ler o guia",
       "howAllTitle": "Todos os apps de uma Appbox",
-      "howAll": "Seus apps respondem no endereço pelas portas que já usam. Os endereços web nas portas 80 e 443 continuam no proxy compartilhado. A atribuição leva alguns segundos.",
-      "howOne": "O endereço pertence só a esse app, em todas as portas, incluindo 80 e 443. Um app Docker o recebe em segundos, um VPS Windows em cerca de cinco minutos e um VPS Linux na próxima reinicialização.",
+      "howAll": "Seus apps respondem no endereço pelas portas que já usam. Os endereços web nas portas 80 e 443 passam para o endereço principal da Appbox. A atribuição leva alguns segundos.",
+      "howOne": "O endereço pertence só a esse app, em todas as portas, incluindo 80 e 443. Um app Docker o recebe em segundos e um VPS Windows em cerca de dez minutos. Um VPS Linux aplica mudanças de endereço quando reinicia. Depois de uma mudança, espere dez minutos e reinicie-o pela página dele.",
       "howOutboundTitle": "Conexões de saída",
       "howOutbound": "Novas conexões de saída saem pelo endereço principal: o da Appbox para todos os apps dela, ou o do próprio app.",
       "howPriceTitle": "Preço e localização",
@@ -2843,29 +2836,6 @@
         "newCodes": "Novos códigos de recuperação",
         "copyAll": "Copiar tudo"
       }
-    },
-    "abuseComplainant": {
-      "intro": "Obrigado pelo seu relatório. Você pode acompanhá-lo nesta página a qualquer momento e adicionar informações nas mensagens abaixo.",
-      "introClosed": "Obrigado pelo seu relatório. Ele está fechado, portanto você não pode mais adicionar mensagens. Se tiver novas informações, escreva para <email>abusebox@appbox.co</email>.",
-      "policyLink": "O que um relatório de abuso precisa incluir",
-      "resolve": "Resolver e fechar",
-      "resolveTitle": "Resolver este relatório?",
-      "resolveDescription": "Isso encerra o caso. Você não pode reabri-lo a partir desta página.",
-      "resolveFailed": "Não foi possível fechar o relatório. Tente novamente.",
-      "closedTitle": "Relatório fechado",
-      "closedDescription": "Obrigado. Enviamos por e-mail um novo link para este relatório, porque o que você usou não funciona mais.",
-      "yourReport": "Seu relatório",
-      "messages": "Mensagens",
-      "reportId": "ID do relatório",
-      "allegedDate": "Data alegada",
-      "notifier": "Denunciante",
-      "ip": "Endereço IP",
-      "port": "Porta",
-      "filename": "Nome do arquivo",
-      "noLinkTitle": "Link inválido ou ausente",
-      "noLinkDescription": "Esta página precisa do link do e-mail do seu relatório de abuso. Abra-a pelo e-mail que enviamos.",
-      "notFoundTitle": "Relatório não encontrado",
-      "notFoundDescription": "Este relatório pode não existir ou o link expirou."
     },
     "comments": {
       "title": "Comentários",

@@ -47,13 +47,6 @@ export function abuseGroup(status: string, statusCode: number): AbuseGroup {
 const toneOf = (group: AbuseGroup): Tone =>
   ABUSE_GROUPS.find((entry) => entry.value === group)?.tone ?? "neutral"
 
-/**
- * Our team is looking into it. These labels say why the automatic check
- * failed, which reads as a refusal to the person who sent the report, so
- * their page says "In progress" instead.
- */
-export const UNDER_INVESTIGATION = [5, 6, 9, 10, 11]
-
 /** The message key for a status code. */
 export const abuseCodeKey = (statusCode: number) =>
   statusCode === -1 ? "codeNew" : `code${statusCode}`

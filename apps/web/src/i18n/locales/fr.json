@@ -1821,8 +1821,7 @@
       "reauthDescription": "Pour connecter une app, une connexion récente à votre compte est nécessaire. Saisissez votre mot de passe pour continuer.",
       "redirectApp": "L'app <code>{scheme}</code>",
       "returningApp": "Ouverture de l'app {scheme}",
-      "cancelAndReturnApp": "Annuler et ouvrir l'app {scheme}",
-      "allScopes": "Choisir parmi toutes les autorisations"
+      "cancelAndReturnApp": "Annuler et ouvrir l'app {scheme}"
     },
     "error": {
       "metaTitle": "Échec de la connexion",
@@ -1903,8 +1902,7 @@
       "hidePassword": "Masquer le mot de passe",
       "copied": "Copié",
       "loading": "Chargement",
-      "generatePassword": "Générer un mot de passe",
-      "retry": "Réessayer"
+      "generatePassword": "Générer un mot de passe"
     },
     "shell": {
       "quickSearch": "Recherche rapide",
@@ -1950,9 +1948,7 @@
       "enterRecoveryCode": "Saisissez l'un de vos codes de récupération",
       "passwordResetPasskeys": "Mot de passe réinitialisé avec succès ! Les clés d'accès de votre compte ont été supprimées ; ajoutez-les de nouveau depuis la page d'authentification à deux facteurs une fois connecté.",
       "or": "ou",
-      "signInWithPasskey": "Se connecter avec une clé d'accès",
-      "checkFailedTitle": "Impossible de vérifier votre connexion",
-      "checkFailedDescription": "Vous n'avez pas été déconnecté. Attendez une minute, puis réessayez."
+      "signInWithPasskey": "Se connecter avec une clé d'accès"
     },
     "site": {
       "searchPlaceholder": "Rechercher des apps, de la documentation et des articles",
@@ -2596,7 +2592,7 @@
         "linuxVps": "VPS Linux",
         "windowsVps": "VPS Windows"
       },
-      "linuxRestartNote": "Un VPS Linux prend en compte les changements d'adresse à son redémarrage.",
+      "linuxRestartNote": "Un VPS Linux prend en compte les changements d'adresse à son redémarrage. Après un changement, attendez dix minutes, puis redémarrez-le depuis sa page.",
       "assignTitle": "Attribuer {address}",
       "assignToAppTitle": "Attribuer une adresse à {app}",
       "assignDescription": "L'adresse reste à vous quel que soit votre choix, et vous pourrez la déplacer plus tard.",
@@ -2610,16 +2606,14 @@
       "amsterdamOnly": "Seules les Appboxes à Amsterdam peuvent utiliser l'IPv4 dédiée.",
       "useFor": "L'utiliser pour",
       "oneApp": "Une app",
-      "useAllHint": "Vos apps répondent sur l'adresse, via les ports qu'elles utilisent déjà. Les adresses web sur les ports 80 et 443 restent sur le proxy partagé.",
+      "useAllHint": "Vos apps répondent sur l'adresse, via les ports qu'elles utilisent déjà. Les adresses web sur les ports 80 et 443 passent sur l'adresse principale de l'Appbox.",
       "useOneHint": "Tous les ports de l'adresse vont à l'app, 80 et 443 compris.",
       "app": "App",
       "chooseApp": "Choisir une app",
       "noApps": "Cette Appbox n'a aucune app pouvant recevoir une adresse.",
       "timingAll": "Vos apps répondent sur l'adresse en quelques secondes.",
       "timingDocker": "{app} répond sur l'adresse en quelques secondes.",
-      "timingWindows": "{app} ajoute l'adresse en environ cinq minutes, sans redémarrage.",
-      "restartTitle": "Prend effet au redémarrage du VPS",
-      "restartDescription": "{app} prendra en compte l'adresse à son prochain démarrage. Redémarrez l'app depuis sa page après avoir attribué l'adresse.",
+      "timingWindows": "{app} ajoute l'adresse en environ dix minutes, sans redémarrage. Le VPS doit être en marche.",
       "makePrimaryLabel": "En faire l'adresse principale",
       "makePrimaryHint": "Les nouvelles connexions sortantes pour {target} partiront de cette adresse au lieu de {current}.",
       "firstIsPrimary": "Ce sera la première adresse pour {target}, elle devient donc la principale : les nouvelles connexions sortantes pour {target} en partiront.",
@@ -2631,10 +2625,9 @@
       "unassignLastApp": "C'est la dernière adresse pour {app} : ses connexions sortantes n'en partiront plus.",
       "disconnects": "Les connexions ouvertes pour {target} vers Internet, comme les sessions IRC ou les téléchargements, seront coupées. À la reconnexion, elles utiliseront la nouvelle adresse.",
       "assigned": "{address} est maintenant sur {target}.",
-      "restartToUse": "Redémarrez {app} pour commencer à l'utiliser.",
       "primaryChanged": "{address} est maintenant l'adresse principale.",
       "unassignedToast": "{address} est retirée.",
-      "appliedLater": "Le serveur appliquera la modification dans les cinq minutes.",
+      "appliedLater": "Le serveur appliquera la modification dans les dix minutes.",
       "actionFailed": "Ça n'a pas fonctionné. Réessayez dans un instant.",
       "customPorts": "Ports personnalisés",
       "customPortsCount": "Ports personnalisés ({count})",
@@ -2662,8 +2655,8 @@
       "howTitle": "Fonctionnement",
       "readGuide": "Lire le guide",
       "howAllTitle": "Toutes les apps d'une Appbox",
-      "howAll": "Vos apps répondent sur l'adresse, via les ports qu'elles utilisent déjà. Les adresses web sur les ports 80 et 443 restent sur le proxy partagé. L'attribution prend quelques secondes.",
-      "howOne": "L'adresse appartient à cette seule app, sur tous les ports, 80 et 443 compris. Une app Docker la reçoit en quelques secondes, un VPS Windows en environ cinq minutes et un VPS Linux à son prochain redémarrage.",
+      "howAll": "Vos apps répondent sur l'adresse, via les ports qu'elles utilisent déjà. Les adresses web sur les ports 80 et 443 passent sur l'adresse principale de l'Appbox. L'attribution prend quelques secondes.",
+      "howOne": "L'adresse appartient à cette seule app, sur tous les ports, 80 et 443 compris. Une app Docker la reçoit en quelques secondes et un VPS Windows en environ dix minutes. Un VPS Linux prend en compte les changements d'adresse à son redémarrage. Après un changement, attendez dix minutes, puis redémarrez-le depuis sa page.",
       "howOutboundTitle": "Connexions sortantes",
       "howOutbound": "Les nouvelles connexions sortantes partent de l'adresse principale : celle de l'Appbox pour toutes ses apps, ou celle de l'app elle-même.",
       "howPriceTitle": "Prix et emplacement",
@@ -2843,29 +2836,6 @@
         "newCodes": "Nouveaux codes de récupération",
         "copyAll": "Tout copier"
       }
-    },
-    "abuseComplainant": {
-      "intro": "Merci pour votre signalement. Vous pouvez le suivre sur cette page à tout moment et ajouter des informations dans les messages ci-dessous.",
-      "introClosed": "Merci pour votre signalement. Il est fermé, vous ne pouvez donc plus y ajouter de messages. Si vous avez de nouvelles informations, écrivez à <email>abusebox@appbox.co</email>.",
-      "policyLink": "Ce qu'un signalement d'abus doit contenir",
-      "resolve": "Résoudre et fermer",
-      "resolveTitle": "Résoudre ce signalement ?",
-      "resolveDescription": "Cela ferme le dossier. Vous ne pourrez pas le rouvrir depuis cette page.",
-      "resolveFailed": "Impossible de fermer le signalement. Veuillez réessayer.",
-      "closedTitle": "Signalement fermé",
-      "closedDescription": "Merci. Nous vous avons envoyé par e-mail un nouveau lien vers ce signalement, car celui que vous avez utilisé ne fonctionne plus.",
-      "yourReport": "Votre signalement",
-      "messages": "Messages",
-      "reportId": "ID du signalement",
-      "allegedDate": "Date alléguée",
-      "notifier": "Plaignant",
-      "ip": "Adresse IP",
-      "port": "Port",
-      "filename": "Nom du fichier",
-      "noLinkTitle": "Lien non valide ou manquant",
-      "noLinkDescription": "Cette page a besoin du lien reçu dans l'e-mail concernant votre signalement d'abus. Ouvrez-la depuis l'e-mail que nous vous avons envoyé.",
-      "notFoundTitle": "Signalement introuvable",
-      "notFoundDescription": "Ce signalement n'existe peut-être pas, ou le lien a expiré."
     },
     "comments": {
       "title": "Commentaires",

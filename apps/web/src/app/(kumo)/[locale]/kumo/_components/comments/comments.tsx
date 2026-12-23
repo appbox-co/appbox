@@ -45,8 +45,6 @@ interface CommentsProps {
   title?: string
   enableVoting?: boolean
   enableReplies?: boolean
-  /** Reads and writes without an account: an abuse complainant's, say. */
-  authToken?: string
 }
 
 /**
@@ -60,8 +58,7 @@ export function Comments({
   relId = 0,
   title,
   enableVoting,
-  enableReplies,
-  authToken
+  enableReplies
 }: CommentsProps) {
   const auth = useOptionalAuth()
   const ws = useOptionalWebSocket()
@@ -75,7 +72,7 @@ export function Comments({
   const typeRelId = byType ? relId : 0
 
   const queryApp = useComments(id, sortOrder)
-  const queryByType = useCommentsByType(type, typeRelId, authToken, sortOrder)
+  const queryByType = useCommentsByType(type, typeRelId, undefined, sortOrder)
   const {
     data,
     isLoading,
@@ -86,13 +83,13 @@ export function Comments({
   } = byType ? queryByType : queryApp
 
   const createByApp = useCreateComment(id, sortOrder)
-  const createByType = useCreateCommentByType(type, typeRelId, authToken)
+  const createByType = useCreateCommentByType(type, typeRelId)
   const updateByApp = useUpdateComment(id)
-  const updateByType = useUpdateCommentByType(type, typeRelId, authToken)
+  const updateByType = useUpdateCommentByType(type, typeRelId)
   const deleteByApp = useDeleteComment(id)
-  const deleteByType = useDeleteCommentByType(type, typeRelId, authToken)
+  const deleteByType = useDeleteCommentByType(type, typeRelId)
   const voteByApp = useVoteComment(id)
-  const voteByType = useVoteCommentByType(type, typeRelId, authToken)
+  const voteByType = useVoteCommentByType(type, typeRelId)
 
   const updateComment = byType ? updateByType : updateByApp
   const deleteComment = byType ? deleteByType : deleteByApp

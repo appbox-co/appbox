@@ -1821,8 +1821,7 @@
       "reauthDescription": "Připojení aplikace vyžaduje nedávné přihlášení. Pokračujte zadáním hesla.",
       "redirectApp": "Aplikace <code>{scheme}</code>",
       "returningApp": "Otevírá se aplikace {scheme}",
-      "cancelAndReturnApp": "Zrušit a otevřít aplikaci {scheme}",
-      "allScopes": "Vybrat ze všech oprávnění"
+      "cancelAndReturnApp": "Zrušit a otevřít aplikaci {scheme}"
     },
     "error": {
       "metaTitle": "Připojení se nezdařilo",
@@ -1903,8 +1902,7 @@
       "hidePassword": "Skrýt heslo",
       "copied": "Zkopírováno",
       "loading": "Načítání",
-      "generatePassword": "Vygenerovat heslo",
-      "retry": "Zkusit znovu"
+      "generatePassword": "Vygenerovat heslo"
     },
     "shell": {
       "quickSearch": "Rychlé hledání",
@@ -1950,9 +1948,7 @@
       "enterRecoveryCode": "Zadejte jeden z obnovovacích kódů",
       "passwordResetPasskeys": "Heslo bylo obnoveno. Všechny přístupové klíče na vašem účtu byly odebrány. Po přihlášení je znovu přidejte na stránce dvoufaktorového ověřování.",
       "or": "nebo",
-      "signInWithPasskey": "Přihlásit se přístupovým klíčem",
-      "checkFailedTitle": "Vaše přihlášení se nepodařilo ověřit",
-      "checkFailedDescription": "Nebyli jste odhlášeni. Počkejte minutu a zkuste to znovu."
+      "signInWithPasskey": "Přihlásit se přístupovým klíčem"
     },
     "site": {
       "searchPlaceholder": "Hledat aplikace, dokumentaci a články",
@@ -2596,7 +2592,7 @@
         "linuxVps": "Linux VPS",
         "windowsVps": "Windows VPS"
       },
-      "linuxRestartNote": "Linux VPS převezme změny adres po restartu.",
+      "linuxRestartNote": "Linux VPS převezme změny adres po restartu. Po změně počkejte deset minut a pak ho restartujte na jeho stránce.",
       "assignTitle": "Přiřadit {address}",
       "assignToAppTitle": "Přiřadit adresu aplikaci {app}",
       "assignDescription": "Ať zvolíte cokoli, adresa zůstane vaše a později ji můžete přesunout.",
@@ -2610,16 +2606,14 @@
       "amsterdamOnly": "Vyhrazenou IPv4 mohou používat jen Appboxy v Amsterdamu.",
       "useFor": "Použít pro",
       "oneApp": "Jednu aplikaci",
-      "useAllHint": "Vaše aplikace odpovídají na této adrese na portech, které už používají. Webové adresy na portech 80 a 443 zůstávají na sdílené proxy.",
+      "useAllHint": "Vaše aplikace odpovídají na této adrese na portech, které už používají. Webové adresy na portech 80 a 443 přejdou na primární adresu Appboxu.",
       "useOneHint": "Všechny porty adresy směřují do aplikace, včetně 80 a 443.",
       "app": "Aplikace",
       "chooseApp": "Vyberte aplikaci",
       "noApps": "Tento Appbox nemá žádné aplikace, které by mohly dostat adresu.",
       "timingAll": "Vaše aplikace začnou na adrese odpovídat během několika sekund.",
       "timingDocker": "{app} začne na adrese odpovídat během několika sekund.",
-      "timingWindows": "{app} přidá adresu přibližně do pěti minut, bez restartu.",
-      "restartTitle": "Projeví se po restartu VPS",
-      "restartDescription": "{app} převezme adresu při příštím spuštění. Po přiřazení adresy proveďte restart na stránce aplikace.",
+      "timingWindows": "{app} přidá adresu přibližně do deseti minut, bez restartu. VPS musí běžet.",
       "makePrimaryLabel": "Nastavit jako primární adresu",
       "makePrimaryHint": "Nová odchozí spojení z {target} budou odcházet z této adresy místo z {current}.",
       "firstIsPrimary": "Bude to první adresa pro {target}, takže se stane primární: nová odchozí spojení z {target} budou odcházet z ní.",
@@ -2631,10 +2625,9 @@
       "unassignLastApp": "Toto je poslední adresa pro {app}, takže odchozí spojení této aplikace z ní přestanou odcházet.",
       "disconnects": "Otevřená spojení z {target} do internetu, například relace IRC nebo stahování, budou přerušena. Po opětovném připojení použijí novou adresu.",
       "assigned": "{address} je nyní na {target}.",
-      "restartToUse": "Restartujte {app}, abyste ji mohli začít používat.",
       "primaryChanged": "{address} je nyní primární adresa.",
       "unassignedToast": "Přiřazení {address} bylo zrušeno.",
-      "appliedLater": "Server změnu použije do pěti minut.",
+      "appliedLater": "Server změnu použije do deseti minut.",
       "actionFailed": "Nepovedlo se. Zkuste to za chvíli znovu.",
       "customPorts": "Vlastní porty",
       "customPortsCount": "Vlastní porty ({count})",
@@ -2662,8 +2655,8 @@
       "howTitle": "Jak to funguje",
       "readGuide": "Přečíst návod",
       "howAllTitle": "Všechny aplikace na Appboxu",
-      "howAll": "Vaše aplikace odpovídají na adrese na portech, které už používají. Webové adresy na portech 80 a 443 zůstávají na sdílené proxy. Přiřazení trvá několik sekund.",
-      "howOne": "Adresa patří jen této aplikaci, na všech portech včetně 80 a 443. Docker aplikace ji dostane během několika sekund, Windows VPS přibližně do pěti minut a Linux VPS při příštím restartu.",
+      "howAll": "Vaše aplikace odpovídají na adrese na portech, které už používají. Webové adresy na portech 80 a 443 přejdou na primární adresu Appboxu. Přiřazení trvá několik sekund.",
+      "howOne": "Adresa patří jen této aplikaci, na všech portech včetně 80 a 443. Docker aplikace ji dostane během několika sekund a Windows VPS přibližně do deseti minut. Linux VPS převezme změny adres po restartu. Po změně počkejte deset minut a pak ho restartujte na jeho stránce.",
       "howOutboundTitle": "Odchozí spojení",
       "howOutbound": "Nová odchozí spojení odcházejí z primární adresy: z adresy Appboxu pro všechny jeho aplikace, nebo z vlastní adresy aplikace.",
       "howPriceTitle": "Cena a umístění",
@@ -2843,29 +2836,6 @@
         "newCodes": "Nové obnovovací kódy",
         "copyAll": "Kopírovat vše"
       }
-    },
-    "abuseComplainant": {
-      "intro": "Děkujeme za hlášení. Na této stránce ho můžete kdykoli sledovat a ve zprávách níže doplnit informace.",
-      "introClosed": "Děkujeme za vaše hlášení. Je uzavřené, takže k němu už nelze přidávat zprávy. Máte-li nové informace, napište na <email>abusebox@appbox.co</email>.",
-      "policyLink": "Co musí hlášení zneužití obsahovat",
-      "resolve": "Vyřešit a uzavřít",
-      "resolveTitle": "Vyřešit toto hlášení?",
-      "resolveDescription": "Tím se případ uzavře. Z této stránky ho nelze znovu otevřít.",
-      "resolveFailed": "Hlášení se nepodařilo uzavřít. Zkuste to prosím znovu.",
-      "closedTitle": "Hlášení uzavřeno",
-      "closedDescription": "Děkujeme. Poslali jsme vám e-mailem nový odkaz na toto hlášení, protože ten, který jste použili, už nefunguje.",
-      "yourReport": "Vaše hlášení",
-      "messages": "Zprávy",
-      "reportId": "ID hlášení",
-      "allegedDate": "Uváděné datum",
-      "notifier": "Stěžovatel",
-      "ip": "IP adresa",
-      "port": "Port",
-      "filename": "Název souboru",
-      "noLinkTitle": "Neplatný nebo chybějící odkaz",
-      "noLinkDescription": "Tato stránka potřebuje odkaz z e-mailu k vašemu hlášení zneužití. Otevřete ji z e-mailu, který jsme vám poslali.",
-      "notFoundTitle": "Hlášení nenalezeno",
-      "notFoundDescription": "Toto hlášení možná neexistuje nebo platnost odkazu vypršela."
     },
     "comments": {
       "title": "Komentáře",
