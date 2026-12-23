@@ -166,12 +166,14 @@ export function CustomDomainsCard({
   appId,
   cyloId,
   appState,
-  appEnabled
+  appEnabled,
+  isVmApp
 }: {
   appId: number
   cyloId: number
   appState: number
   appEnabled: boolean
+  isVmApp: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
   const { cylos } = useAuth()
@@ -217,10 +219,12 @@ export function CustomDomainsCard({
   const userParentDomain = currentCylo?.domain?.toLowerCase() ?? ""
   const selectedParentDomain = selectedDomain?.domain?.toLowerCase() ?? ""
   const addWillRestartVm =
+    isVmApp &&
     Boolean(userParentDomain && selectedParentDomain) &&
     selectedParentDomain !== userParentDomain
   const deleteDomainValue = deleteTarget?.domain.toLowerCase() ?? ""
   const deleteWillRestartVm =
+    isVmApp &&
     Boolean(userParentDomain && deleteDomainValue) &&
     !(
       deleteDomainValue === userParentDomain ||
@@ -391,19 +395,25 @@ export function CustomDomainsCard({
       {
         id: "config",
         header: t("customDomainsConfig"),
-        cell: ({ row }) => (
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-8"
-            onClick={() => {
-              void handleOpenConfig(row.original.domain)
-            }}
-            disabled={configMutation.isPending}
-          >
-            {t("customDomainsViewConfig")}
-          </Button>
-        )
+        cell: ({ row }) => {
+          const isPrimary =
+            row.original.is_initial === 1 || row.original.is_initial === true
+          // Only a VM needs its own web server config for the primary domain.
+          if (isPrimary && !isVmApp) return null
+          return (
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-8"
+              onClick={() => {
+                void handleOpenConfig(row.original.domain)
+              }}
+              disabled={configMutation.isPending}
+            >
+              {t("customDomainsViewConfig")}
+            </Button>
+          )
+        }
       },
       {
         id: "actions",
@@ -433,7 +443,7 @@ export function CustomDomainsCard({
         }
       }
     ],
-    [t, configMutation.isPending, canManageDomains, handleOpenConfig]
+    [t, configMutation.isPending, canManageDomains, handleOpenConfig, isVmApp]
   )
 
   return (

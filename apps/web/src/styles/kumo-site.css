@@ -144,13 +144,6 @@
 .ks-fact + .ks-fact {
   border-inline-start: 1px solid var(--color-kumo-hairline);
 }
-/* Six facts: two rows of three, each row with its own dividers */
-.ks-facts-six .ks-fact:nth-child(3n + 1) {
-  border-inline-start: 0;
-}
-.ks-facts-six .ks-fact:nth-child(n + 4) {
-  border-top: 1px solid var(--color-kumo-hairline);
-}
 .ks-fact h3,
 .ks-tile h3 {
   margin-top: 6px;
@@ -220,9 +213,6 @@
 .ks-apps {
   padding: 72px 0 64px;
   text-align: center;
-}
-.ks-apps > .ks-sub {
-  padding-inline: 24px;
 }
 .ks-wall {
   display: grid;
@@ -342,14 +332,8 @@
   }
 }
 .ks-plan {
-  display: flex;
   flex: none;
-  flex-direction: column;
   width: 236px;
-}
-/* As tall as the tallest card, so every order button is at the bottom */
-.ks-plan > :last-child {
-  flex: 1;
 }
 .ks-plan.ks-popular {
   box-shadow: 0 0 0 1.5px var(--color-kumo-brand);

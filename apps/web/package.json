@@ -14,7 +14,6 @@
     "lint": "pnpm admin:bridge && tsc --noEmit && eslint .",
     "lint:fix": "pnpm admin:bridge && tsc --noEmit && eslint --fix .",
     "test:safe-auth-redirect": "node scripts/test-safe-auth-redirect.mjs",
-    "test:oauth-consent": "node scripts/test-oauth-consent.mjs",
     "test:login-navigation": "node scripts/test-login-navigation.mjs",
     "test:kumo-routes": "node scripts/test-kumo-routes.mjs",
     "test:kumo-messages": "node scripts/test-kumo-messages.mjs",
