@@ -1535,7 +1535,7 @@
       "howOneApp": "Poți da o adresă și unei singure aplicații sau unui singur VPS. Atunci toate porturile ei duc la acea aplicație, inclusiv 80 și 443.",
       "howOutbound": "Noile conexiuni de ieșire pleacă de la adresa principală: cea a Appbox-ului pentru toate aplicațiile sale sau cea proprie a aplicației.",
       "howHost": "Pe adresă răspund doar porturile aplicațiilor tale. Serviciile proprii ale serverului nu.",
-      "howTiming": "La atribuire, adresa devine activă în câteva secunde. La anulare, se eliberează după ce serverul vechi confirmă, de obicei în câteva minute.",
+      "howTiming": "Pentru toate aplicațiile sau pentru o aplicație Docker, adresa devine activă în câteva secunde de la atribuire. La anulare, se eliberează după ce serverul vechi confirmă, de obicei în câteva minute.",
       "howLimits": "5 € pe adresă pe lună, adăugat la serviciul Appbox-ului tău în facturare. Deocamdată doar Appbox-urile din Amsterdam pot folosi IPv4 dedicat.",
       "loadFailed": "Adresele tale nu au putut fi încărcate. Încearcă din nou peste un moment.",
       "empty": "Nu ai încă nicio adresă IPv4 dedicată.",
@@ -1591,7 +1591,7 @@
       "assigned": "{address} este acum pe {target}.",
       "primaryChanged": "{address} este acum adresa principală.",
       "unassigned": "Atribuirea {address} a fost anulată.",
-      "appliedLater": "Serverul va aplica modificarea în zece minute.",
+      "appliedLater": "Serverul va aplica modificarea în cel mult zece minute.",
       "actionFailed": "Nu a mers. Încearcă din nou peste un moment."
     }
   },

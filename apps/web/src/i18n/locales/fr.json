@@ -1535,7 +1535,7 @@
       "howOneApp": "Vous pouvez aussi donner une adresse à une seule app ou à un seul VPS. Tous ses ports vont alors à cette app, 80 et 443 compris.",
       "howOutbound": "Les nouvelles connexions sortantes partent de l'adresse principale : celle de l'Appbox pour toutes ses apps, ou celle de l'app elle-même.",
       "howHost": "Seuls les ports de vos apps répondent sur l'adresse. Pas les services du serveur lui-même.",
-      "howTiming": "L'attribution active l'adresse en quelques secondes. Le retrait la libère une fois que l'ancien serveur l'a confirmé, en général en quelques minutes.",
+      "howTiming": "Pour toutes les apps ou une app Docker, l'adresse est active quelques secondes après l'attribution. Le retrait la libère une fois que l'ancien serveur l'a confirmé, en général en quelques minutes.",
       "howLimits": "5 € par adresse et par mois, ajoutés au service de votre Appbox dans la facturation. Seules les Appbox à Amsterdam peuvent utiliser l'IPv4 dédiée pour le moment.",
       "loadFailed": "Vos adresses n'ont pas pu être chargées. Réessayez dans un instant.",
       "empty": "Vous n'avez pas encore d'adresse IPv4 dédiée.",
