@@ -442,14 +442,28 @@ export function DedicatedIpv4Panel({
   // A Linux VPS takes a new address, or drops one, when it restarts.
   const needsRestart =
     action?.kind !== "primary" && isLinuxVps(subject?.instance_id ?? null)
-  // The address the apps connect out from changes, and the server cuts the
-  // connections they have open: a new primary, or a primary leaving.
-  const disconnects =
+  // Another address takes over as primary, or the primary leaves.
+  const replacesPrimary =
     action?.kind === "primary" ||
-    (action?.kind === "unassign" && action.address.is_primary) ||
-    (action?.kind === "assign" &&
-      target !== null &&
-      (!targetPrimary || makePrimary))
+    (action?.kind === "assign" && !!targetPrimary && makePrimary)
+  const removesPrimary =
+    action?.kind === "unassign" && action.address.is_primary
+  const firstAddress =
+    action?.kind === "assign" && target !== null && !targetPrimary
+  // The address the apps connect out from changes, and the server cuts the
+  // connections they have open.
+  const disconnects = replacesPrimary || removesPrimary || firstAddress
+  // An Appbox's web addresses follow its all-apps primary, and are down until
+  // DNS catches up. Not said for a first address: the server's shared address
+  // keeps serving them meanwhile.
+  const webMove =
+    subject?.instance_id !== null
+      ? null
+      : replacesPrimary
+        ? "primaryWebMove"
+        : removesPrimary
+          ? "unassignWebMove"
+          : null
 
   const openAction = (
     kind: PendingAction["kind"],
@@ -786,7 +800,7 @@ export function DedicatedIpv4Panel({
 
             {/* Only a primary with no others beside it can be unassigned, so
                 a primary here is the last address of its app or Appbox. */}
-            {action.kind === "unassign" && action.address.is_primary && (
+            {removesPrimary && (
               <p className="text-sm text-muted-foreground">
                 {action.address.instance_id !== null
                   ? t("unassignLastApp", { app: subjectName })
@@ -798,6 +812,10 @@ export function DedicatedIpv4Panel({
               <p className="text-sm text-muted-foreground">
                 {t("disconnectWarning", { target: subjectName })}
               </p>
+            )}
+
+            {webMove && (
+              <p className="text-sm text-muted-foreground">{t(webMove)}</p>
             )}
 
             {needsRestart && (
