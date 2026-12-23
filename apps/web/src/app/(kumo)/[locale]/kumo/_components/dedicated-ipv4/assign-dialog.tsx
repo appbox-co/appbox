@@ -280,7 +280,8 @@ export function AssignDialog({
             <Banner
               variant="alert"
               icon={<WarningCircleIcon weight="fill" />}
-              text={t("linuxRestartNote")}
+              title={t("restartTitle")}
+              description={t("restartDescription", { app: targetName })}
             />
           ) : (
             <Banner
@@ -328,14 +329,6 @@ export function AssignDialog({
                 {t("disconnects", { target: targetName })}
               </p>
             )}
-            {/* Not said for a first address: the server's shared address keeps
-                serving the web addresses while DNS updates. */}
-            {!appboxUnavailable &&
-              currentPrimary &&
-              primary &&
-              target.instance_id === null && (
-                <p className="text-kumo-subtle">{t("primaryWebMove")}</p>
-              )}
           </div>
         )}
       </div>

@@ -8,9 +8,7 @@ import {
   useAppVersions,
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
-import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
-import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../../_lib/use-account-shell"
 import { useInstanceActions } from "../../../_lib/use-instance-actions"
@@ -27,8 +25,7 @@ function KumoAppDetail({ appId }: { appId: number }) {
   const t = useTranslations("appstore")
   const searchParams = useSearchParams()
   const { cylos } = useAuth()
-  const { shell, cylosSummary } = useAccountShell()
-  useFollowMigrations(cylosSummary.data)
+  const { shell } = useAccountShell()
 
   const appQuery = useAppDetail(appId)
   const versionsQuery = useAppVersions(appId)
@@ -87,16 +84,9 @@ function KumoAppDetail({ appId }: { appId: number }) {
               ? { status: "error" }
               : {
                   status: "ready",
-                  data: (installedApps.data ?? [])
-                    .filter((instance) => instance.app_id === appId)
-                    .map((instance) =>
-                      withMigrationStatus(
-                        instance,
-                        cylosSummary.data?.find(
-                          (cylo) => cylo.id === instance.cylo_id
-                        )
-                      )
-                    )
+                  data: (installedApps.data ?? []).filter(
+                    (instance) => instance.app_id === appId
+                  )
                 }
         }
         minimumPlan={minimumPlan}

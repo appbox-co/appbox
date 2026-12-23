@@ -15,7 +15,6 @@ import {
   Star
 } from "lucide-react"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
-import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import {
   useFreezeApp,
   useInstalledApps,
@@ -485,7 +484,6 @@ export default function InstalledAppsPage() {
   // Load all apps (limit=999 applied in the API function)
   const { data: apps, isLoading } = useInstalledApps()
   const { data: cylos } = useCylosSummary()
-  useFollowMigrations(cylos)
   const appsWithEffectiveStatus = useMemo(() => {
     const cylosById = new Map((cylos ?? []).map((c) => [c.id, c]))
     return (apps ?? []).map((app) =>

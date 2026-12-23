@@ -30,8 +30,6 @@ import {
   useAppVersions,
   useVoteApp
 } from "@/api/apps/hooks/use-app-store"
-import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
-import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import {
   useFreezeApp,
   useInstalledApps,
@@ -41,7 +39,6 @@ import {
   useUnfreezeApp,
   type InstalledApp
 } from "@/api/installed-apps/hooks/use-installed-apps"
-import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { Comments } from "@/components/dashboard/comments"
 import { DataTable } from "@/components/dashboard/data-table/data-table"
 import {
@@ -124,18 +121,6 @@ function useVersionColumns(appSlotsFallback: number): ColumnDef<AppVersion>[] {
   ]
 }
 
-/** Whether an app is in a state in which it can't be controlled. */
-function isBusy(app: InstalledApp) {
-  return (
-    app.status === "restarting" ||
-    app.status === "installing" ||
-    app.status === "failed" ||
-    app.status === "updating" ||
-    app.status === "deleting" ||
-    app.status === "migrating"
-  )
-}
-
 function InstalledInstanceRowActions({ app }: { app: InstalledApp }) {
   const startMutation = useStartApp()
   const stopMutation = useStopApp()
@@ -146,7 +131,12 @@ function InstalledInstanceRowActions({ app }: { app: InstalledApp }) {
   const isRunning = app.status === "online"
   const isStopped = app.status === "offline" || app.status === "inactive"
   const isFrozen = app.status === "frozen"
-  const isTransitioning = isBusy(app)
+  const isTransitioning =
+    app.status === "restarting" ||
+    app.status === "installing" ||
+    app.status === "failed" ||
+    app.status === "updating" ||
+    app.status === "deleting"
 
   const handleAction = (e: React.MouseEvent, fn: () => void) => {
     e.stopPropagation()
@@ -209,7 +199,6 @@ function InstalledInstanceRowActions({ app }: { app: InstalledApp }) {
         className="size-7"
         disabled={
           isTransitioning ||
-          app.power_only ||
           freezeMutation.isPending ||
           unfreezeMutation.isPending
         }
@@ -380,8 +369,6 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
   const { data: versions, isLoading: versionsLoading } = useAppVersions(appId)
   const { data: installedApps, isLoading: installedAppsLoading } =
     useInstalledApps()
-  const { data: cylosSummary } = useCylosSummary()
-  useFollowMigrations(cylosSummary)
   const startMutation = useStartApp()
   const stopMutation = useStopApp()
   const restartMutation = useRestartApp()
@@ -567,14 +554,9 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
   const versionRows =
     nestedVersions.length > 0 ? nestedVersions : (versions ?? [])
   const showVersionsLoading = nestedVersions.length === 0 && versionsLoading
-  const appInstances = (installedApps ?? [])
-    .filter((instance) => instance.app_id === app.id)
-    .map((instance) =>
-      withMigrationStatus(
-        instance,
-        cylosSummary?.find((cylo) => cylo.id === instance.cylo_id)
-      )
-    )
+  const appInstances = (installedApps ?? []).filter(
+    (instance) => instance.app_id === app.id
+  )
 
   const handleInstalledRowClick = (
     row: InstalledApp,
@@ -599,7 +581,12 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
           installedApp.status === "offline" ||
           installedApp.status === "inactive"
         const isFrozen = installedApp.status === "frozen"
-        const isTransitioning = isBusy(installedApp)
+        const isTransitioning =
+          installedApp.status === "restarting" ||
+          installedApp.status === "installing" ||
+          installedApp.status === "failed" ||
+          installedApp.status === "updating" ||
+          installedApp.status === "deleting"
 
         if (action === "start")
           return !isTransitioning && !isFrozen && isStopped
@@ -609,7 +596,6 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
           )
         if (action === "restart")
           return !isTransitioning && !isFrozen && !isStopped
-        if (installedApp.power_only) return false
         if (action === "freeze") return !isTransitioning && !isFrozen
         return isFrozen
       })
@@ -888,7 +874,12 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                               installedApp.status === "offline" ||
                               installedApp.status === "inactive"
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning = isBusy(installedApp)
+                            const isTransitioning =
+                              installedApp.status === "restarting" ||
+                              installedApp.status === "installing" ||
+                              installedApp.status === "failed" ||
+                              installedApp.status === "updating" ||
+                              installedApp.status === "deleting"
                             return !isTransitioning && !isFrozen && isStopped
                           })
                         }
@@ -911,7 +902,12 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                           bulkAction !== null ||
                           !selectedRows.some((installedApp) => {
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning = isBusy(installedApp)
+                            const isTransitioning =
+                              installedApp.status === "restarting" ||
+                              installedApp.status === "installing" ||
+                              installedApp.status === "failed" ||
+                              installedApp.status === "updating" ||
+                              installedApp.status === "deleting"
                             return (
                               !isTransitioning &&
                               !isFrozen &&
@@ -941,7 +937,12 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                               installedApp.status === "offline" ||
                               installedApp.status === "inactive"
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning = isBusy(installedApp)
+                            const isTransitioning =
+                              installedApp.status === "restarting" ||
+                              installedApp.status === "installing" ||
+                              installedApp.status === "failed" ||
+                              installedApp.status === "updating" ||
+                              installedApp.status === "deleting"
                             return !isTransitioning && !isFrozen && !isStopped
                           })
                         }
@@ -964,12 +965,13 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                           bulkAction !== null ||
                           !selectedRows.some((installedApp) => {
                             const isFrozen = installedApp.status === "frozen"
-                            const isTransitioning = isBusy(installedApp)
-                            return (
-                              !isTransitioning &&
-                              !isFrozen &&
-                              !installedApp.power_only
-                            )
+                            const isTransitioning =
+                              installedApp.status === "restarting" ||
+                              installedApp.status === "installing" ||
+                              installedApp.status === "failed" ||
+                              installedApp.status === "updating" ||
+                              installedApp.status === "deleting"
+                            return !isTransitioning && !isFrozen
                           })
                         }
                         onClick={() =>
@@ -990,9 +992,7 @@ export default function AppDetailPage({ params }: AppDetailPageProps) {
                         disabled={
                           bulkAction !== null ||
                           !selectedRows.some(
-                            (installedApp) =>
-                              installedApp.status === "frozen" &&
-                              !installedApp.power_only
+                            (installedApp) => installedApp.status === "frozen"
                           )
                         }
                         onClick={() =>
