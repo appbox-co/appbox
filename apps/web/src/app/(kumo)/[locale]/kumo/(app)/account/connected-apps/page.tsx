@@ -6,7 +6,6 @@ import {
   useOAuthGrants,
   useRevokeOAuthGrant
 } from "@/api/oauth/hooks/use-oauth"
-import { ROUTES } from "@/constants/routes"
 import { toLoadable } from "../../_lib/use-account-apps"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import { ConnectedAppsView } from "../../../_components/account/connected-apps-view"
@@ -36,12 +35,7 @@ export default function KumoConnectedAppsPage() {
   const enabled = useConnectedAppsEnabled()
 
   return (
-    <AppShell
-      width="wide"
-      title={t("title")}
-      currentDesignHref={ROUTES.CONNECTED_APPS}
-      {...shell}
-    >
+    <AppShell width="wide" title={t("title")} {...shell}>
       {enabled ? (
         <ConnectedApps />
       ) : (
