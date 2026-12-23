@@ -1,6 +1,5 @@
 "use client"
 
-import { ADMIN_MODULE_AVAILABLE } from "@/lib/admin/availability"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountApps } from "./use-account-apps"
 
@@ -20,12 +19,7 @@ export function useAccountShell(
     ...account,
     userName,
     shell: {
-      user: {
-        name: userName,
-        email: user.email,
-        // As in the older design's header, which also leads there.
-        canOpenAdmin: user.roles === "admin" && ADMIN_MODULE_AVAILABLE
-      },
+      user: { name: userName, email: user.email },
       search: account.searchGroups,
       onSignOut: () => void logout()
     }

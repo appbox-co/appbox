@@ -4,7 +4,7 @@ import { getServerSession } from "@/lib/auth/session"
 export async function requireAdminSession(locale: string) {
   const session = await getServerSession()
 
-  if (!session || session === "unchecked") {
+  if (!session) {
     redirect(`/${locale}/login`)
   }
 

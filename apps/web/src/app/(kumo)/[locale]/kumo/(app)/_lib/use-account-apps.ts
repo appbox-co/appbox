@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { useQueries, type UseQueryResult } from "@tanstack/react-query"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
@@ -21,14 +20,12 @@ export function toLoadable<TData, TItem>(
 
 /**
  * The signed-in user's Appboxes and installed apps (pinned first), plus the
- * matching quick search entries, so every page offers the same ⌘K
+ * matching quick search entries, so every prototype page offers the same ⌘K
  * results. Pages that show VM power controls pass `watchVmControl`.
  */
 export function useAccountApps({
   watchVmControl = false
 }: { watchVmControl?: boolean } = {}) {
-  const t = useTranslations("kumo.shell")
-  const tSidebar = useTranslations("dashboard.sidebar")
   const cylosSummary = useCylosSummary()
   const installedApps = useInstalledApps(undefined, undefined, {
     watchVmControl
@@ -72,9 +69,6 @@ export function useAccountApps({
     installedApps,
     pinnedOrder,
     apps,
-    searchGroups: buildSearchGroups(cylos, appsByCylo, {
-      apps: t("apps"),
-      appboxes: tSidebar("appboxes")
-    })
+    searchGroups: buildSearchGroups(cylos, appsByCylo)
   }
 }

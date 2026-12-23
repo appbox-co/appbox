@@ -46,13 +46,9 @@ export interface SessionData {
   token: string
 }
 
-/**
- * "unchecked" means the API couldn't say who is signed in, because it refused
- * the question (429) or didn't answer. Null means nobody is.
- */
-export type SessionCheck = SessionData | "unchecked" | null
-
-export async function validateSession(token: string): Promise<SessionCheck> {
+export async function validateSession(
+  token: string
+): Promise<SessionData | null> {
   try {
     const userData = await fetchTokenUser(token)
     if (!userData) {
@@ -122,14 +118,13 @@ export async function validateSession(token: string): Promise<SessionCheck> {
       cylos,
       token
     }
-  } catch (error) {
-    console.error("The session couldn't be checked:", error)
-    return "unchecked"
+  } catch {
+    return null
   }
 }
 
 /** The signed-in session, asked of the API once per request however many layouts read it. */
-export const getServerSession = cache(async (): Promise<SessionCheck> => {
+export const getServerSession = cache(async (): Promise<SessionData | null> => {
   const cookieStore = await cookies()
   const token = cookieStore.get("authorization_token")?.value
 

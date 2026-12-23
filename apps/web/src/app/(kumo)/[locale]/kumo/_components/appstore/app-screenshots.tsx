@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { Button, cn } from "@cloudflare/kumo"
 import {
@@ -12,6 +11,20 @@ import {
 import type { ScreenshotImage } from "@/types/marketing-blocks"
 import { screenshotUrl } from "./screenshot-data"
 import { ScreenshotDialog } from "./screenshot-dialog"
+
+const COPY = {
+  heading: "Screenshots",
+  screenshot: "Screenshot",
+  position: (index: number, total: number) => `Screenshot ${index} of ${total}`,
+  open: (index: number, total: number) =>
+    `View screenshot ${index} of ${total} full size`,
+  show: (index: number, total: number) =>
+    `Show screenshot ${index} of ${total}`,
+  counter: (index: number, total: number) => `${index} of ${total}`,
+  expand: "View full size",
+  previous: "Previous screenshot",
+  next: "Next screenshot"
+} as const
 
 interface AppScreenshotsProps {
   images: ScreenshotImage[]
@@ -35,8 +48,6 @@ export function AppScreenshots({
   appName,
   layout = "stage"
 }: AppScreenshotsProps) {
-  const t = useTranslations("appstore")
-  const tKumo = useTranslations("kumo.appstore")
   const gallery = layout === "gallery"
   const stageRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLUListElement>(null)
@@ -59,7 +70,7 @@ export function AppScreenshots({
   if (count === 0) return null
 
   const altFor = (image: ScreenshotImage) =>
-    image.alt || tKumo("screenshotAlt", { name: appName })
+    image.alt || `${appName} ${COPY.screenshot.toLowerCase()}`
 
   /** Wraps at both ends. Only single steps animate; longer jumps land at once. */
   const go = (target: number, instant = false) => {
@@ -101,11 +112,9 @@ export function AppScreenshots({
 
   return (
     <section className={gallery ? "kumo-gallery" : "grid grid-cols-1 gap-3"}>
-      <h2 className="sr-only">{t("app.screenshots")}</h2>
+      <h2 className="sr-only">{COPY.heading}</h2>
       <p className="sr-only" aria-live="polite">
-        {count > 1
-          ? tKumo("screenshotPosition", { index: active + 1, total: count })
-          : ""}
+        {count > 1 ? COPY.position(active + 1, count) : ""}
       </p>
 
       <div className="relative">
@@ -125,10 +134,7 @@ export function AppScreenshots({
               // Mouse and touch only: the thumbnails and the expand button are
               // the keyboard route, so the stage adds no extra tab stops.
               tabIndex={-1}
-              aria-label={tKumo("screenshotOpen", {
-                index: position + 1,
-                total: count
-              })}
+              aria-label={COPY.open(position + 1, count)}
               // In the gallery a neighbour comes to the middle first.
               onClick={() =>
                 gallery && position !== active ? go(position) : setOpen(true)
@@ -163,7 +169,7 @@ export function AppScreenshots({
           size="sm"
           shape="square"
           icon={ArrowsOutSimpleIcon}
-          aria-label={tKumo("viewFullSize")}
+          aria-label={COPY.expand}
           onClick={() => setOpen(true)}
           className={
             gallery
@@ -178,7 +184,7 @@ export function AppScreenshots({
             <Button
               shape="square"
               icon={<CaretLeftIcon className="rtl:rotate-180" />}
-              aria-label={tKumo("previousScreenshot")}
+              aria-label={COPY.previous}
               onClick={() => go(active - 1)}
               className={
                 gallery
@@ -189,7 +195,7 @@ export function AppScreenshots({
             <Button
               shape="square"
               icon={<CaretRightIcon className="rtl:rotate-180" />}
-              aria-label={tKumo("nextScreenshot")}
+              aria-label={COPY.next}
               onClick={() => go(active + 1)}
               className={
                 gallery
@@ -220,10 +226,7 @@ export function AppScreenshots({
               <li key={`${image.src}-${position}`} className="shrink-0">
                 <button
                   type="button"
-                  aria-label={tKumo("screenshotShow", {
-                    index: position + 1,
-                    total: count
-                  })}
+                  aria-label={COPY.show(position + 1, count)}
                   aria-current={selected ? "true" : undefined}
                   onClick={() => go(position)}
                   className={cn(
@@ -258,10 +261,7 @@ export function AppScreenshots({
             {count > 1 && (
               <span className="font-normal text-kumo-subtle">
                 {" · "}
-                {tKumo("screenshotCounter", {
-                  index: active + 1,
-                  total: count
-                })}
+                {COPY.counter(active + 1, count)}
               </span>
             )}
           </>
@@ -279,13 +279,13 @@ export function AppScreenshots({
               <Button
                 shape="square"
                 icon={<CaretLeftIcon className="rtl:rotate-180" />}
-                aria-label={tKumo("previousScreenshot")}
+                aria-label={COPY.previous}
                 onClick={() => go(active - 1, true)}
               />
               <Button
                 shape="square"
                 icon={<CaretRightIcon className="rtl:rotate-180" />}
-                aria-label={tKumo("nextScreenshot")}
+                aria-label={COPY.next}
                 onClick={() => go(active + 1, true)}
               />
             </div>

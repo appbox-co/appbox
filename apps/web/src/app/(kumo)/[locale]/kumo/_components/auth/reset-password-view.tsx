@@ -11,12 +11,12 @@ import { AuthHeading } from "./auth-frame"
 import { PasswordInput } from "./password-input"
 import { PASSWORD_RESET_PARAM } from "./sign-in-view"
 
-/** Same rule as the older design's reset page. */
+/** Same rule as the current design's reset page. */
 const MIN_PASSWORD_LENGTH = 8
 
 /**
  * Sets a new password from the link in the reset email. What is sent is the
- * older design's reset page, unchanged; once it works, the sign-in page says
+ * current design's reset page, unchanged; once it works, the sign-in page says
  * so in place of a toast.
  */
 export function ResetPasswordView({

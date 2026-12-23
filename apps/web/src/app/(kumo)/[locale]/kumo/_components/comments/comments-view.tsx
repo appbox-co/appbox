@@ -9,7 +9,6 @@ import {
   useRef,
   useState
 } from "react"
-import { useTranslations } from "next-intl"
 import {
   Badge,
   Banner,
@@ -119,11 +118,20 @@ export const DEFAULT_COMMENT_MAX_LENGTH = 500
 /** Replies nested this deep start folded behind a "more replies" control. */
 const COLLAPSE_REPLIES_AT_DEPTH = 2
 
-const SORT_OPTIONS = [
-  { value: "rating", labelKey: "sortTop" },
-  { value: "newest", labelKey: "sortNewest" },
-  { value: "oldest", labelKey: "sortOldest" }
-] as const satisfies readonly { value: CommentSortOrder; labelKey: string }[]
+const SORT_OPTIONS: { value: CommentSortOrder; label: string }[] = [
+  { value: "rating", label: "Top" },
+  { value: "newest", label: "New" },
+  { value: "oldest", label: "Old" }
+]
+
+/**
+ * Copy that only exists in this design. The source confirmed a delete inline
+ * ("Delete? Yes / No") and had no label on its edit field.
+ */
+const COPY = {
+  deleteTitle: "Delete comment?",
+  editLabel: "Edit comment"
+} as const
 
 function sortComments(comments: Comment[], order: CommentSortOrder): Comment[] {
   const sorted = [...comments].sort((a, b) => {
@@ -157,17 +165,16 @@ function buildAliasUserMap(comments: Comment[]): Map<string, number[]> {
 }
 
 // Returns the display name for a commenter:
-//   - No alias → `anonymous` ("Anonymous" in the page's language)
+//   - No alias → "Anonymous"
 //   - Unique alias → alias as-is
 //   - Duplicate alias (different user_ids) → "alias #1", "alias #2", …
 function resolveDisplayAlias(
   alias: string | null,
   userId: number,
-  aliasMap: Map<string, number[]>,
-  anonymous: string
+  aliasMap: Map<string, number[]>
 ): string {
   const key = alias || ""
-  const displayName = alias || anonymous
+  const displayName = alias || "Anonymous"
   const ids = aliasMap.get(key) ?? []
   if (ids.length <= 1) return displayName
   const rank = ids.indexOf(userId) + 1
@@ -184,6 +191,10 @@ function ratingTone(rating: number): string {
   if (rating > 0) return "text-kumo-success"
   if (rating < 0) return "text-kumo-danger"
   return "text-kumo-subtle"
+}
+
+function replies(count: number) {
+  return count === 1 ? "reply" : "replies"
 }
 
 /**
@@ -271,8 +282,6 @@ function DraftField({
   /** Adds a Cancel button. */
   onCancel?: () => void
 }) {
-  const t = useTranslations("kumo.comments")
-  const tCommon = useTranslations("kumo.common")
   const { maxLength } = useThread()
   const counterId = useId()
   const remaining = maxLength - value.length
@@ -308,10 +317,10 @@ function DraftField({
             remainingTone(remaining, maxLength)
           )}
         >
-          {t("charactersRemaining", { count: remaining })}
+          {remaining.toLocaleString()} characters remaining
         </p>
         <div className="flex items-center gap-2">
-          {onCancel && <Button onClick={onCancel}>{tCommon("cancel")}</Button>}
+          {onCancel && <Button onClick={onCancel}>Cancel</Button>}
           <Button
             variant="primary"
             icon={submitIcon}
@@ -330,15 +339,14 @@ function DraftField({
 function CommentForm({
   parentId,
   onCancel,
-  placeholder,
-  submitLabel
+  placeholder = "Write a comment...",
+  submitLabel = "Post comment"
 }: {
   parentId?: number
   onCancel?: () => void
   placeholder?: string
   submitLabel?: string
 }) {
-  const t = useTranslations("kumo.comments")
   const { maxLength, onPost } = useThread()
   const [text, setText] = useState("")
   const post = useAction(onPost)
@@ -353,8 +361,8 @@ function CommentForm({
     <DraftField
       value={text}
       onChange={setText}
-      placeholder={placeholder ?? t("writePlaceholder")}
-      submitLabel={submitLabel ?? t("postComment")}
+      placeholder={placeholder}
+      submitLabel={submitLabel}
       submitIcon={PaperPlaneRightIcon}
       submitting={post.pending}
       submitDisabled={!text.trim()}
@@ -376,8 +384,7 @@ function UserAvatar({
   alias: string | null
   isAdmin: boolean
 }) {
-  const t = useTranslations("kumo.comments")
-  const initials = (alias || t("anonymous"))
+  const initials = (alias || "Anonymous")
     .split(" ")
     .map((w) => w[0])
     .join("")
@@ -430,7 +437,6 @@ function CommentItem({
   comment: Comment
   depth?: number
 }) {
-  const t = useTranslations("kumo.comments")
   const {
     currentUserId,
     canModerate,
@@ -460,14 +466,13 @@ function CommentItem({
   const displayAlias = resolveDisplayAlias(
     comment.alias,
     comment.user_id,
-    aliasMap,
-    t("anonymous")
+    aliasMap
   )
 
   const upvoted = comment.uservote === 1
   const downvoted = comment.uservote === 0
-  const upvoteLabel = upvoted ? t("removeUpvote") : t("upvote")
-  const downvoteLabel = downvoted ? t("removeDownvote") : t("downvote")
+  const upvoteLabel = upvoted ? "Remove upvote" : "Upvote comment"
+  const downvoteLabel = downvoted ? "Remove downvote" : "Downvote comment"
 
   const toggleCollapse = () => {
     if (!isCollapsed) {
@@ -506,7 +511,7 @@ function CommentItem({
             type="button"
             className={cn("cursor-pointer rounded-full", focusRing)}
             onClick={toggleCollapse}
-            aria-label={isCollapsed ? t("expand") : t("collapse")}
+            aria-label={isCollapsed ? "Expand comment" : "Collapse comment"}
             aria-expanded={!isCollapsed}
           >
             <UserAvatar alias={comment.alias} isAdmin={!!comment.is_admin} />
@@ -514,7 +519,7 @@ function CommentItem({
           {!isCollapsed && hasChildren && (
             <button
               type="button"
-              aria-label={t("collapseThread")}
+              aria-label="Collapse comment thread"
               className="group mt-1 flex w-8 flex-1 cursor-pointer outline-none"
               onClick={toggleCollapse}
             >
@@ -537,7 +542,7 @@ function CommentItem({
             </button>
             {!!comment.is_admin && (
               <Badge variant="info" icon={ShieldIcon}>
-                {t("adminBadge")}
+                Admin
               </Badge>
             )}
             <span className="text-sm text-kumo-subtle tabular-nums">
@@ -545,7 +550,7 @@ function CommentItem({
             </span>
             {isCollapsed && hasChildren && (
               <span className="text-sm text-kumo-subtle">
-                {t("replyCount", { count: replyCount })}
+                {`${replyCount} ${replies(replyCount)}`}
               </span>
             )}
           </div>
@@ -556,8 +561,8 @@ function CommentItem({
                 <DraftField
                   value={editText}
                   onChange={setEditText}
-                  label={t("editLabel")}
-                  submitLabel={t("save")}
+                  label={COPY.editLabel}
+                  submitLabel="Save"
                   submitting={save.pending}
                   submitDisabled={false}
                   onSubmit={saveEdit}
@@ -640,7 +645,7 @@ function CommentItem({
                     icon={ArrowBendUpLeftIcon}
                     onClick={() => setIsReplying(!isReplying)}
                   >
-                    {t("reply")}
+                    Reply
                   </Button>
                 )}
                 {canModify && (
@@ -652,7 +657,7 @@ function CommentItem({
                           size="sm"
                           shape="square"
                           icon={DotsThreeVerticalIcon}
-                          aria-label={t("actions")}
+                          aria-label="Comment actions"
                         />
                       }
                     />
@@ -665,7 +670,7 @@ function CommentItem({
                             setIsEditing(true)
                           }}
                         >
-                          {t("edit")}
+                          Edit
                         </DropdownMenu.Item>
                       )}
                       <DropdownMenu.Item
@@ -673,7 +678,7 @@ function CommentItem({
                         variant="danger"
                         onClick={() => onRequestDelete(comment)}
                       >
-                        {t("delete")}
+                        Delete
                       </DropdownMenu.Item>
                     </DropdownMenu.Content>
                   </DropdownMenu>
@@ -686,8 +691,8 @@ function CommentItem({
               <CommentForm
                 parentId={comment.id}
                 onCancel={() => setIsReplying(false)}
-                placeholder={t("replyPlaceholder", { name: displayAlias })}
-                submitLabel={t("postReply")}
+                placeholder={`Reply to ${displayAlias}...`}
+                submitLabel="Post reply"
               />
             </div>
           )}
@@ -715,7 +720,7 @@ function CommentItem({
                   icon={PlusIcon}
                   onClick={() => setShowDeepReplies(true)}
                 >
-                  {t("moreReplies", { count: replyCount })}
+                  {`${replyCount} more ${replies(replyCount)}`}
                 </Button>
               </div>
             </div>
@@ -751,13 +756,12 @@ function ThreadSkeleton() {
 }
 
 function LoadError() {
-  const t = useTranslations("kumo.comments")
   return (
     <div className="p-3">
       <Banner
         variant="error"
         icon={<WarningCircleIcon weight="fill" />}
-        title={t("loadFailed")}
+        title="Failed to load comments. Please try again."
       />
     </div>
   )
@@ -778,13 +782,11 @@ export function CommentsView({
   onVote,
   loadingMore = false,
   onLoadMore,
-  title,
+  title = "Comments",
   enableVoting = true,
   enableReplies = true,
   maxLength = DEFAULT_COMMENT_MAX_LENGTH
 }: CommentsViewProps) {
-  const t = useTranslations("kumo.comments")
-  const tCommon = useTranslations("kumo.common")
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   const data = comments.status === "ready" ? comments.data : undefined
@@ -843,7 +845,7 @@ export function CommentsView({
       <LayerCard>
         <LayerCard.Secondary className="justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <h2 className="truncate">{title ?? t("title")}</h2>
+            <h2 className="truncate">{title}</h2>
             {total != null && total > 0 && (
               <span className="rounded-full bg-kumo-fill px-1.5 text-xs/5 font-normal text-kumo-default tabular-nums">
                 {total}
@@ -852,7 +854,7 @@ export function CommentsView({
           </div>
           {items.length > 1 && (
             <Select
-              aria-label={t("sort")}
+              aria-label="Sort comments"
               size="sm"
               // Pulled in so the header stays as tall as its text-only siblings.
               className="-my-1 w-20 shrink-0"
@@ -860,14 +862,13 @@ export function CommentsView({
               onValueChange={(value) => {
                 if (value) onSortChange(value)
               }}
-              renderValue={(value) => {
-                const option = SORT_OPTIONS.find((item) => item.value === value)
-                return option && t(option.labelKey)
-              }}
+              renderValue={(value) =>
+                SORT_OPTIONS.find((option) => option.value === value)?.label
+              }
             >
               {SORT_OPTIONS.map((option) => (
                 <Select.Option key={option.value} value={option.value}>
-                  {t(option.labelKey)}
+                  {option.label}
                 </Select.Option>
               ))}
             </Select>
@@ -890,7 +891,7 @@ export function CommentsView({
               className={EMPTY_IN_CARD}
               size="sm"
               icon={<ChatsCircleIcon size={32} />}
-              title={t("empty")}
+              title="No comments yet."
             />
           )}
 
@@ -906,7 +907,7 @@ export function CommentsView({
 
           {loadingMore && (
             <div className="flex justify-center py-4">
-              <Loader size="sm" aria-label={tCommon("loading")} />
+              <Loader size="sm" />
             </div>
           )}
         </LayerCard.Primary>
@@ -925,7 +926,7 @@ export function CommentsView({
         <Dialog className="grid gap-5 px-6 py-5">
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
-              {t("deleteTitle")}
+              {COPY.deleteTitle}
             </Dialog.Title>
             <Dialog.Description className="line-clamp-3 wrap-break-word whitespace-pre-wrap text-kumo-subtle">
               {deleteTarget?.comment}
@@ -936,7 +937,7 @@ export function CommentsView({
               disabled={deletion.pending}
               onClick={() => setDeleteOpen(false)}
             >
-              {tCommon("cancel")}
+              Cancel
             </Button>
             <Button
               variant="destructive"
@@ -946,7 +947,7 @@ export function CommentsView({
                 deletion.run([deleteTarget.id], () => setDeleteOpen(false))
               }}
             >
-              {t("delete")}
+              Delete
             </Button>
           </div>
         </Dialog>
