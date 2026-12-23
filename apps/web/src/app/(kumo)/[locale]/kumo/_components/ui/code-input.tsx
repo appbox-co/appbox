@@ -45,7 +45,7 @@ interface CodeInputProps {
 }
 
 /**
- * One box per character, split into two groups, as the older design enters
+ * One box per character, split into two groups, as the current design enters
  * codes. Authenticator codes take digits; recovery codes take letters as well.
  */
 export function CodeInput({

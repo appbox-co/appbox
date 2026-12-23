@@ -1,12 +1,12 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import {
   use2FAStatus,
   useChangePassword,
   useProfile,
   useUpdateProfile
 } from "@/api/account/hooks/use-account"
+import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import {
@@ -16,9 +16,10 @@ import {
 import { AppShell } from "../../../_components/app-shell"
 import type { Loadable } from "../../../_components/shared"
 
-/** The profile page, on live account data. */
+const TITLE = "Profile"
+
+/** Kumo prototype of the profile page, on live account data. */
 export default function KumoProfilePage() {
-  const t = useTranslations("account.profile")
   const { user, logout } = useAuth()
   const { shell } = useAccountShell()
   const profile = useProfile(user.id)
@@ -26,7 +27,7 @@ export default function KumoProfilePage() {
   const updateProfile = useUpdateProfile(user.id)
   const changePassword = useChangePassword(user.id)
 
-  // As on the older page: the session's own copy stands in until (or
+  // As on the current page: the session's own copy stands in until (or
   // unless) the profile request answers.
   const display = profile.data ?? {
     alias: user.alias,
@@ -48,7 +49,12 @@ export default function KumoProfilePage() {
         }
 
   return (
-    <AppShell width="narrow" title={t("title")} {...shell}>
+    <AppShell
+      width="narrow"
+      title={TITLE}
+      currentDesignHref={ROUTES.PROFILE}
+      {...shell}
+    >
       <ProfileView
         profile={summary}
         twoFactorEnabled={

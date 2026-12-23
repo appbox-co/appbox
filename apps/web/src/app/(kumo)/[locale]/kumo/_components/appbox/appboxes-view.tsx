@@ -47,8 +47,7 @@ import { AppboxCard } from "./appbox-card"
 import {
   APPBOX_STATUS_FILTERS,
   AppboxStatusBadge,
-  AppboxStatusBadges,
-  useAppboxStatusLabel
+  AppboxStatusBadges
 } from "./appbox-status"
 import { Sparkline } from "./sparkline"
 import {
@@ -58,6 +57,39 @@ import {
   type UsageFigures
 } from "./usage-summary"
 import { useAppboxesUsage, type ServiceUsage } from "./use-appboxes-usage"
+
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  title: "Appboxes",
+  add: "Add Appbox",
+  totals: "Total usage",
+  status: "Status",
+  allStatuses: "All statuses",
+  searchPlaceholder: "Search by name, server or plan",
+  clearSearch: "Clear search",
+  sort: "Sort by",
+  customSort: "Custom order",
+  server: "Server",
+  storage: "Storage",
+  appSlots: "App slots",
+  bandwidth: "Bandwidth (30 days)",
+  diskIo: "Disk I/O",
+  apps: "Apps",
+  noApps: "None yet",
+  appsOn: (name: string) => `Apps on ${name}`,
+  boost: (count: number) => `${count} boost slot${count === 1 ? "" : "s"}`,
+  now: (percent: number) => `${percent}% now`,
+  peak: (percent: number) => `${percent}% peak`,
+  filterTo: (status: string) => `Show only ${status.toLowerCase()} Appboxes`,
+  emptyTitle: "No Appboxes yet",
+  emptyHint: "Order one from the billing portal and it appears here.",
+  noMatchTitle: "No Appboxes match those filters",
+  noMatchHint: "Try a different search or status.",
+  clearFilters: "Clear filters"
+} as const
 
 export interface AppboxesViewProps {
   /** Every Appbox on the account. */
@@ -112,24 +144,20 @@ const SORTERS: Record<SortKey, (a: Row, b: Row) => number> = {
 }
 
 /** The sort menu shown on small screens, where there are no column headers. */
-const SORT_PRESETS = [
-  { value: "name:asc", labelKey: "sortName", sort: DEFAULT_SORT },
+const SORT_PRESETS: { value: string; label: string; sort: Sort }[] = [
+  { value: "name:asc", label: "Name, A to Z", sort: DEFAULT_SORT },
   {
     value: "storage:desc",
-    labelKey: "sortFullest",
+    label: "Fullest first",
     sort: { key: "storage", dir: "desc" }
   },
   {
     value: "bandwidth:desc",
-    labelKey: "sortBandwidth",
+    label: "Most bandwidth",
     sort: { key: "bandwidth", dir: "desc" }
   },
-  {
-    value: "server:asc",
-    labelKey: "server",
-    sort: { key: "server", dir: "asc" }
-  }
-] as const satisfies readonly { sort: Sort; [key: string]: unknown }[]
+  { value: "server:asc", label: "Server", sort: { key: "server", dir: "asc" } }
+]
 
 /**
  * Every app on the Appbox as one-click shortcuts, in the slider the home page
@@ -137,16 +165,15 @@ const SORT_PRESETS = [
  * once the table has room to spare.
  */
 function AppShortcuts({ row }: { row: Row }) {
-  const t = useTranslations("kumo.appbox")
   if (row.apps.length === 0) {
-    return <span className="text-kumo-subtle">{t("noApps")}</span>
+    return <span className="text-kumo-subtle">{COPY.noApps}</span>
   }
 
   return (
     <div className="flex w-44 @min-[75rem]:w-52">
       <AppStrip
         apps={row.apps}
-        label={t("appsOn", { name: row.cylo.name })}
+        label={COPY.appsOn(row.cylo.name)}
         from="appboxes"
       />
     </div>
@@ -165,7 +192,6 @@ function SeriesKey({ className }: { className: string }) {
 
 /** 30 days of traffic: its shape, and the totals sent and received. */
 function Bandwidth({ row }: { row: Row }) {
-  const t = useTranslations("kumo.appbox")
   // No range: the latest history pushed, which the page asks to be 30 days.
   const { data: stats } = useCyloStats(row.cylo.id)
   const history = stats?.network_history ?? []
@@ -188,13 +214,13 @@ function Bandwidth({ row }: { row: Row }) {
         <span className="flex items-center gap-1.5">
           <SeriesKey className="bg-kumo-brand" />
           <ArrowUpIcon aria-hidden="true" size={12} />
-          <span className="sr-only">{t("upload")}</span>
+          <span className="sr-only">Upload</span>
           {formatBytes(row.upload, 1)}
         </span>
         <span className="flex items-center gap-1.5">
           <SeriesKey className="bg-current" />
           <ArrowDownIcon aria-hidden="true" size={12} />
-          <span className="sr-only">{t("download")}</span>
+          <span className="sr-only">Download</span>
           {formatBytes(row.download, 1)}
         </span>
       </span>
@@ -204,7 +230,6 @@ function Bandwidth({ row }: { row: Row }) {
 
 /** How busy the Appbox's disks have been, as a share of their capacity. */
 function DiskIo({ row }: { row: Row }) {
-  const t = useTranslations("kumo.appbox")
   const { data: stats } = useCyloStats(row.cylo.id)
   const util = (stats?.diskio_history ?? []).map((point) => point.io_util)
   const last = util[util.length - 1]
@@ -216,9 +241,9 @@ function DiskIo({ row }: { row: Row }) {
         <span className="text-kumo-subtle">—</span>
       ) : (
         <span className="grid gap-0.5 whitespace-nowrap tabular-nums">
-          <span>{t("now", { percent: Math.round(last) })}</span>
+          <span>{COPY.now(Math.round(last))}</span>
           <span className="text-kumo-subtle">
-            {t("peak", { percent: Math.round(Math.max(...util)) })}
+            {COPY.peak(Math.round(Math.max(...util)))}
           </span>
         </span>
       )}
@@ -231,7 +256,6 @@ function DiskIo({ row }: { row: Row }) {
  * until the server has its own column it sits under the name.
  */
 function AppboxRow({ row }: { row: Row }) {
-  const tKumo = useTranslations("kumo.appbox")
   const { cylo } = row
 
   return (
@@ -280,7 +304,7 @@ function AppboxRow({ row }: { row: Row }) {
             </span>
           </div>
           <StorageMeter
-            label={tKumo("storageMeter", { name: cylo.name })}
+            label={`${cylo.name}: ${COPY.storage.toLowerCase()}`}
             used={row.storageUsed}
             total={cylo.storage_total}
             parts={row.usage.storageParts}
@@ -295,7 +319,7 @@ function AppboxRow({ row }: { row: Row }) {
           </span>
           {row.boost > 0 && (
             <span className="ps-6 text-kumo-subtle">
-              {tKumo("boostCount", { count: row.boost })}
+              {COPY.boost(row.boost)}
             </span>
           )}
         </span>
@@ -327,9 +351,6 @@ function AppboxRow({ row }: { row: Row }) {
 export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
   const t = useTranslations("appboxmanager")
   const tc = useTranslations("common")
-  const tKumo = useTranslations("kumo.appbox")
-  const statusLabelOf = useAppboxStatusLabel()
-  const tCommon = useTranslations("kumo.common")
 
   const [query, setQuery] = useState("")
   const [status, setStatus] = useState<string>(ALL_STATUSES)
@@ -405,7 +426,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
     value: filter.value,
     count: all.filter(filter.test).length,
     badge: <AppboxStatusBadge filter={filter} />,
-    hint: tKumo(`filterTo.${filter.labelKey}`)
+    hint: COPY.filterTo(filter.label)
   })).filter((entry) => entry.count > 0)
 
   const addButton = (size?: "sm") => (
@@ -417,7 +438,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
       size={size}
       icon={size ? undefined : PlusIcon}
     >
-      {tKumo("add")}
+      {COPY.add}
     </LinkButton>
   )
 
@@ -427,7 +448,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
         <div className="grid gap-1.5">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
             <HardDrivesIcon aria-hidden="true" size={24} />
-            {tKumo("title")}
+            {COPY.title}
           </h1>
           <p className="text-kumo-subtle">{t("cylos.description")}</p>
         </div>
@@ -438,9 +459,9 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
         <>
           {/* With room to spare, the totals live in the shell's right-hand column. */}
           <ShellRail>
-            <UsageRailSection title={tKumo("totals")} figures={totals} />
+            <UsageRailSection title={COPY.totals} figures={totals} />
             <RailStatusCard
-              title={tKumo("statusLabel")}
+              title={COPY.status}
               entries={statusCounts}
               active={status}
               onSelect={(value) =>
@@ -457,7 +478,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
               RAIL_FALLBACK
             )}
           >
-            <h2 className="font-medium text-kumo-subtle">{tKumo("totals")}</h2>
+            <h2 className="font-medium text-kumo-subtle">{COPY.totals}</h2>
             <UsageStrip figures={totals} />
           </section>
         </>
@@ -475,8 +496,8 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
               </InputGroup.Addon>
               <InputGroup.Input
                 value={query}
-                placeholder={tKumo("searchPlaceholder")}
-                aria-label={tKumo("searchPlaceholder")}
+                placeholder={COPY.searchPlaceholder}
+                aria-label={COPY.searchPlaceholder}
                 autoComplete="off"
                 onChange={(event) => setQuery(event.target.value)}
               />
@@ -485,7 +506,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                   <InputGroup.Button
                     shape="square"
                     icon={XIcon}
-                    aria-label={tCommon("clearSearch")}
+                    aria-label={COPY.clearSearch}
                     onClick={() => setQuery("")}
                   />
                 </InputGroup.Addon>
@@ -493,31 +514,29 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
             </InputGroup>
 
             <Select
-              aria-label={tKumo("statusLabel")}
+              aria-label={COPY.status}
               className={cn(FILTER_BAR_SELECT, "@xl:w-44")}
               value={status}
               onValueChange={(value) =>
                 setStatus(value ? String(value) : ALL_STATUSES)
               }
-              renderValue={(value) => {
-                const filter = APPBOX_STATUS_FILTERS.find(
-                  (item) => item.value === value
-                )
-                return filter ? statusLabelOf(filter) : tCommon("allStatuses")
-              }}
+              renderValue={(value) =>
+                APPBOX_STATUS_FILTERS.find((filter) => filter.value === value)
+                  ?.label ?? COPY.allStatuses
+              }
             >
               <Select.Option value={ALL_STATUSES}>
-                {tCommon("allStatuses")}
+                {COPY.allStatuses}
               </Select.Option>
               {APPBOX_STATUS_FILTERS.map((filter) => (
                 <Select.Option key={filter.value} value={filter.value}>
-                  {statusLabelOf(filter)}
+                  {filter.label}
                 </Select.Option>
               ))}
             </Select>
 
             <Select
-              aria-label={tCommon("sortBy")}
+              aria-label={COPY.sort}
               className={FILTER_BAR_SELECT}
               value={sortValue}
               onValueChange={(value) =>
@@ -526,14 +545,14 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                     null
                 )
               }
-              renderValue={(value) => {
-                const preset = SORT_PRESETS.find((item) => item.value === value)
-                return preset ? tKumo(preset.labelKey) : tCommon("customOrder")
-              }}
+              renderValue={(value) =>
+                SORT_PRESETS.find((preset) => preset.value === value)?.label ??
+                COPY.customSort
+              }
             >
               {SORT_PRESETS.map((preset) => (
                 <Select.Option key={preset.value} value={preset.value}>
-                  {tKumo(preset.labelKey)}
+                  {preset.label}
                 </Select.Option>
               ))}
             </Select>
@@ -555,8 +574,8 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
             <Empty
               className={EMPTY_IN_CARD}
               icon={<HardDrivesIcon size={40} />}
-              title={tKumo("emptyTitle")}
-              description={tKumo("emptyHint")}
+              title={COPY.emptyTitle}
+              description={COPY.emptyHint}
               contents={addButton()}
             />
           </div>
@@ -567,11 +586,11 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
             <Empty
               className={EMPTY_IN_CARD}
               icon={<HardDrivesIcon size={40} />}
-              title={tKumo("noMatchTitle")}
-              description={tKumo("noMatchHint")}
+              title={COPY.noMatchTitle}
+              description={COPY.noMatchHint}
               contents={
                 <Button variant="secondary" onClick={clearFilters}>
-                  {tCommon("clearFilters")}
+                  {COPY.clearFilters}
                 </Button>
               }
             />
@@ -591,43 +610,43 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                       onSort={sortBy}
                     />
                     <SortHead
-                      label={tKumo("server")}
+                      label={COPY.server}
                       sortKey="server"
                       sort={sort}
                       onSort={sortBy}
                       className="hidden @min-[72rem]:table-cell"
                     />
                     <SortHead
-                      label={tKumo("statusLabel")}
+                      label={COPY.status}
                       sortKey="status"
                       sort={sort}
                       onSort={sortBy}
                     />
                     <SortHead
-                      label={tKumo("storage")}
+                      label={COPY.storage}
                       sortKey="storage"
                       sort={sort}
                       onSort={sortBy}
                     />
                     <SortHead
-                      label={tKumo("appSlots")}
+                      label={COPY.appSlots}
                       sortKey="slots"
                       sort={sort}
                       onSort={sortBy}
                       className="hidden @2xl:table-cell"
                     />
                     <SortHead
-                      label={tKumo("bandwidth")}
+                      label={COPY.bandwidth}
                       sortKey="bandwidth"
                       sort={sort}
                       onSort={sortBy}
                       className="hidden @min-[66rem]:table-cell"
                     />
                     <Table.Head className="hidden whitespace-nowrap @min-[86rem]:table-cell">
-                      {tKumo("diskIo")}
+                      {COPY.diskIo}
                     </Table.Head>
                     <Table.Head className="hidden @min-[54rem]:table-cell">
-                      {tKumo("apps")}
+                      {COPY.apps}
                     </Table.Head>
                   </Table.Row>
                 </Table.Header>

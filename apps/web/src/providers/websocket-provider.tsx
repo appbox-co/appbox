@@ -90,6 +90,9 @@ export function WebSocketProvider({
       onConnect: () => {
         setIsConnected(true)
         setIsHealthy(true)
+        // Pages can subscribe before the connection is open, and a new
+        // connection has none of the old one's subscriptions.
+        channelSubsRef.current.forEach((ch) => client.subscribe(ch))
       },
       onDisconnect: () => {
         setIsConnected(false)

@@ -99,7 +99,7 @@ interface CyloAlertsProps {
 /**
  * What is wrong with the Appbox right now, if anything: suspended, offline,
  * throttled, short of space, or being migrated. Same conditions and wording
- * as the older design. Renders nothing when there is nothing to say.
+ * as the current design. Renders nothing when there is nothing to say.
  */
 export function CyloAlerts({ cylo, onSwitchToFileExplorer }: CyloAlertsProps) {
   const t = useTranslations("appboxmanager.cyloDetail")

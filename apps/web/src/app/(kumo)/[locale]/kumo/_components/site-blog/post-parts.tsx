@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { cn } from "@cloudflare/kumo"
 import { ClockIcon } from "@phosphor-icons/react"
@@ -8,6 +7,10 @@ import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
 import { LongDate } from "../ui/long-date"
 import type { ListedPost } from "./blog-data"
+
+const COPY = {
+  readTime: (minutes: number) => `${minutes} min read`
+} as const
 
 /** Who wrote the post and how long it takes to read. */
 export function PostByline({
@@ -18,7 +21,6 @@ export function PostByline({
   /** More after the read time, such as a button. */
   children?: React.ReactNode
 }) {
-  const t = useTranslations("kumo.blog")
   return (
     <div className="ks-blog-by">
       <span className="flex items-center gap-2 text-kumo-default">
@@ -36,7 +38,7 @@ export function PostByline({
       <span className="ks-sep" aria-hidden="true" />
       <span className="flex items-center gap-1.5">
         <ClockIcon size={14} aria-hidden="true" />
-        {t("readTime", { minutes: post.readTime })}
+        {COPY.readTime(post.readTime)}
       </span>
       {children}
     </div>
@@ -89,10 +91,7 @@ export function PostRows({
         <li key={post.slug} className="ks-blog-row">
           <LongDate date={post.date} />
           <h3 className="ks-blog-row-title">
-            <Link
-              href={kumoRoutes.blogPost(post.slug)}
-              className="ks-blog-link"
-            >
+            <Link href={kumoRoutes.blogPost(post.slug)} className="ks-blog-link">
               {post.title}
             </Link>
           </h3>

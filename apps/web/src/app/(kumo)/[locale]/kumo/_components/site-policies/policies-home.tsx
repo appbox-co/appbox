@@ -1,12 +1,17 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { LinkButton } from "@cloudflare/kumo"
 import { EnvelopeSimpleIcon, LifebuoyIcon } from "@phosphor-icons/react"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
 import { LongDate } from "../ui/long-date"
 import type { PolicyGroup } from "./policies-data"
+
+const COPY = {
+  helpTitle: "Questions about a policy?",
+  helpText: "Ask the Appbox team.",
+  contact: "Contact us"
+} as const
 
 /**
  * The policies overview: each topic's policies as rows, with when each last
@@ -21,7 +26,6 @@ export function SitePoliciesHome({
   description: string
   groups: PolicyGroup[]
 }) {
-  const t = useTranslations("kumo.policies")
   return (
     <div className="ks-docs-main ks-docs-home">
       <header className="ks-docs-home-head">
@@ -31,7 +35,7 @@ export function SitePoliciesHome({
 
       {groups.map((group) => (
         <section key={group.title} className="ks-docs-block">
-          <h2 className="ks-docs-h2">{t(group.title)}</h2>
+          <h2 className="ks-docs-h2">{group.title}</h2>
           <ul className="ks-docs-rows">
             {group.policies.map((policy) => (
               <li key={policy.slug}>
@@ -57,8 +61,8 @@ export function SitePoliciesHome({
           <LifebuoyIcon size={16} aria-hidden="true" />
         </span>
         <div className="grid flex-1 gap-1">
-          <h2 className="ks-docs-topic-title">{t("helpTitle")}</h2>
-          <p className="ks-docs-note">{t("helpText")}</p>
+          <h2 className="ks-docs-topic-title">{COPY.helpTitle}</h2>
+          <p className="ks-docs-note">{COPY.helpText}</p>
         </div>
         <LinkButton
           href="https://billing.appbox.co/contact.php"
@@ -67,7 +71,7 @@ export function SitePoliciesHome({
           size="sm"
           icon={EnvelopeSimpleIcon}
         >
-          {t("contact")}
+          {COPY.contact}
         </LinkButton>
       </section>
     </div>

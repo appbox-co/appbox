@@ -1,11 +1,21 @@
 "use client"
 
 import { useState } from "react"
-import { useTranslations } from "next-intl"
 import { Button, Dialog, LinkButton } from "@cloudflare/kumo"
 import { DownloadSimpleIcon } from "@phosphor-icons/react"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
+import { slotCount } from "./app-page"
+
+const COPY = {
+  install: "Install",
+  installApp: (name: string) => `Install ${name}`,
+  uses: (slots: number) => `Uses ${slotCount(slots)}.`,
+  body: (name: string) =>
+    `Sign in and the install form opens with ${name} already chosen. New to Appbox? Pick a plan first, then install ${name} from the App Store.`,
+  plans: "See plans",
+  signIn: "Sign in to install"
+} as const
 
 /**
  * Install on the public app page. Signed in, it opens the App Store's app
@@ -26,11 +36,9 @@ export function InstallButton({
   /** In the closing band: the band's white button, naming the app. */
   inBand?: boolean
 }) {
-  const t = useTranslations("kumo.appPage")
-  const tApp = useTranslations("appstore.app")
   const [open, setOpen] = useState(false)
   const target = `${kumoRoutes.appStoreApp(appId)}?install=1`
-  const label = inBand ? t("installApp", { name: appName }) : tApp("install")
+  const label = inBand ? COPY.installApp(appName) : COPY.install
 
   if (signedIn) {
     return inBand ? (
@@ -77,22 +85,22 @@ export function InstallButton({
           <div className="grid grid-cols-1 gap-5 px-6 py-5">
             <div className="grid grid-cols-1 gap-1.5">
               <Dialog.Title className="text-lg font-semibold">
-                {t("installApp", { name: appName })}
+                {COPY.installApp(appName)}
               </Dialog.Title>
               <Dialog.Description className="text-kumo-subtle">
-                {t("installUses", { slots })}
+                {COPY.uses(slots)}
               </Dialog.Description>
             </div>
-            <p>{t("installBody", { name: appName })}</p>
+            <p>{COPY.body(appName)}</p>
             <div className="flex flex-wrap justify-end gap-2">
               <LinkButton href={kumoRoutes.plans} variant="secondary">
-                {t("seePlans")}
+                {COPY.plans}
               </LinkButton>
               <LinkButton
                 href={`${kumoRoutes.signIn}?redirect=${encodeURIComponent(target)}`}
                 variant="primary"
               >
-                {t("signInToInstall")}
+                {COPY.signIn}
               </LinkButton>
             </div>
           </div>

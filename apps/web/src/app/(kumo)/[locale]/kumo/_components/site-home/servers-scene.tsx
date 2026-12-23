@@ -70,14 +70,13 @@ const login = (system: LinuxSystem) =>
   `${system.tty}\n\n${system.host} login: root\nPassword:\n`
 
 function Screen({ system, typed }: { system: System; typed: string }) {
-  const t = useTranslations("kumo.home")
   if ("windows" in system) {
     return (
       <div className="ks-desk">
         <div className="ks-desk-win">
-          <b>{t("thisPc")}</b>
+          <b>This PC</b>
           <div className="ks-desk-drive">
-            <span>{t("localDisk")}</span>
+            <span>Local Disk (C:)</span>
             <span>64 GB</span>
           </div>
           <div className="ks-desk-drive">

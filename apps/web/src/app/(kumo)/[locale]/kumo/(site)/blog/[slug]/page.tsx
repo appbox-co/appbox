@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getApps } from "@/api/appbox/apps"
-import { getPathname } from "@/i18n/routing"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 import {
@@ -12,7 +11,6 @@ import {
 } from "../../../_components/site-blog/blog-data"
 import { SitePostView } from "../../../_components/site-blog/post-view"
 import { appIcons } from "../../../_components/site-home/catalogue"
-import { pageMetadata } from "../../../_components/site/page-metadata"
 
 const RELATED_LIMIT = 3
 
@@ -27,21 +25,19 @@ export async function generateMetadata({
   const post = await getPost(locale, slug)
   if (!post) return {}
   const { view } = post
-  return pageMetadata({
-    locale,
-    path: kumoRoutes.blogPost(view.slug),
+  return {
     title: `${view.title} · Appbox Blog`,
     description: view.excerpt,
     keywords: view.topics,
-    image: {
-      // Without a cover, the picture generated from the title.
-      url: absoluteUrl(
-        view.cover || getPathname({ locale, href: `/blog/og/${view.slug}` })
-      ),
-      alt: view.title
-    },
-    article: { publishedTime: view.date, author: view.author.name }
-  })
+    openGraph: {
+      type: "article",
+      title: view.title,
+      description: view.excerpt,
+      publishedTime: view.date,
+      url: absoluteUrl(kumoRoutes.blogPost(view.slug)),
+      ...(view.cover && { images: [absoluteUrl(view.cover)] })
+    }
+  }
 }
 
 /** One post: its text, what it's about, who wrote it and what to read next. */

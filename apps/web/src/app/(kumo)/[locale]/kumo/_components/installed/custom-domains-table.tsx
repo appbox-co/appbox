@@ -23,6 +23,14 @@ import { ShortDate } from "../ui/short-date"
 import { LinesSkeleton } from "../ui/skeletons"
 import { compareText, SortHead, timeOf, type Comparator } from "../ui/sort-head"
 
+/**
+ * Prototype-only copy, in English and sentence case, for controls the current
+ * design has no translation string for.
+ */
+const COPY = {
+  clearSearch: "Clear search"
+} as const
+
 /** The primary domain is the one the app was installed with. */
 function isPrimaryDomain(domain: InstanceDomain) {
   return domain.is_initial === 1 || domain.is_initial === true
@@ -75,7 +83,6 @@ export function CustomDomainsTable({
   onDelete
 }: CustomDomainsTableProps) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tCommon = useTranslations("kumo.common")
 
   const [query, setQuery] = useState("")
 
@@ -118,7 +125,7 @@ export function CustomDomainsTable({
               <InputGroup.Button
                 shape="square"
                 icon={XIcon}
-                aria-label={tCommon("clearSearch")}
+                aria-label={COPY.clearSearch}
                 onClick={clearSearch}
               />
             </InputGroup.Addon>
@@ -137,7 +144,7 @@ export function CustomDomainsTable({
           contents={
             needle ? (
               <Button variant="secondary" onClick={clearSearch}>
-                {tCommon("clearSearch")}
+                {COPY.clearSearch}
               </Button>
             ) : undefined
           }

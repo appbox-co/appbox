@@ -38,9 +38,9 @@ import { LinesSkeleton } from "../ui/skeletons"
 
 /*
  * The rules here (the limit, the source name, which targets are offered, the
- * default target and the source check) are taken from the older design's
+ * default target and the source check) are taken from the current design's
  * app/[locale]/(dashboard)/appboxmanager/installedapps/[id]/_components/
- * redirects-card.tsx. Until the older design is removed, change that file
+ * redirects-card.tsx. Until the current design is removed, change that file
  * and this one together.
  */
 
@@ -71,7 +71,6 @@ function AddRedirectDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tCommon = useTranslations("kumo.common")
   const { cylos } = useAuth()
   const { data: domains = [] } = useDomains(ownerId)
   const { data: appDomains = [] } = useInstanceDomains(appId)
@@ -183,7 +182,7 @@ function AddRedirectDialog({
       title={t("redirectsAdd")}
       description={t("redirectsAddDescription")}
       error={error}
-      cancelLabel={tCommon("cancel")}
+      cancelLabel={t("customDomainsCancel")}
       cancelDisabled={addMutation.isPending}
       onCancel={() => onOpenChange(false)}
       confirmLabel={t("redirectsAdd")}
@@ -322,7 +321,6 @@ function RedirectsPanel({
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tCommon = useTranslations("kumo.common")
   const { user, isAdmin } = useAuth()
   // The source and target must be the app owner's (cylo-api checks), so an
   // admin on another user's app picks from that user's domains.
@@ -465,7 +463,7 @@ function RedirectsPanel({
           </>
         }
         error={deleteError}
-        cancelLabel={tCommon("cancel")}
+        cancelLabel={t("customDomainsCancel")}
         cancelDisabled={deleteMutation.isPending}
         cancelAutoFocus
         onCancel={() => setDeleteOpen(false)}

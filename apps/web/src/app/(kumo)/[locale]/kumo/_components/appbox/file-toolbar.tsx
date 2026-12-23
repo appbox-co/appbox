@@ -11,6 +11,11 @@ import {
   type Icon
 } from "@phosphor-icons/react"
 
+/** Prototype-only copy, in English and sentence case. */
+const COPY = {
+  view: "View"
+}
+
 export type FileViewMode = "list" | "grid"
 
 interface FileToolbarProps {
@@ -65,7 +70,6 @@ export function FileToolbar({
   canWrite
 }: FileToolbarProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
-  const tKumo = useTranslations("kumo.appbox")
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   return (
@@ -100,7 +104,7 @@ export function FileToolbar({
         </>
       )}
 
-      <ButtonGroup aria-label={tKumo("view")}>
+      <ButtonGroup aria-label={COPY.view}>
         <ViewButton
           label={t("listView")}
           icon={ListBulletsIcon}

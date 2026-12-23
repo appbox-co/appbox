@@ -1,11 +1,12 @@
 import { ApiError, apiPost } from "@/api/client"
+import { passkeysEnabled } from "@/config/passkeys"
 import { getSafeAuthRedirect } from "@/lib/auth/safe-redirect"
 import { localiseDestination } from "./localise-destination"
 import { getPasskey, PasskeyCancelled } from "./webauthn"
 
 /*
  * What the sign-in pages send, kept apart from what they render. The requests
- * are the older design's sign-in pages', unchanged.
+ * are the current design's sign-in pages', unchanged.
  */
 
 export type SignInResult =
@@ -35,28 +36,26 @@ interface SignInActions {
     code: string,
     useRecovery: boolean
   ) => Promise<TwoFactorResult>
-  /** Runs the browser's passkey prompt and signs in with what it returns. */
-  signInWithPasskey: () => Promise<PasskeyResult>
+  /**
+   * Runs the browser's passkey prompt and signs in with what it returns.
+   * Left out, the button is hidden.
+   */
+  signInWithPasskey?: () => Promise<PasskeyResult>
   /**
    * Offers passkeys in the email field's autofill list and signs in with one
    * if it is picked there. Settles once that happens or `signal` aborts.
    */
-  passkeyAutofill: (signal: AbortSignal) => Promise<PasskeyResult>
+  passkeyAutofill?: (signal: AbortSignal) => Promise<PasskeyResult>
   /** Goes to the page the person was heading for, now signed in. */
   finish: (destination: string) => void
 }
 
-/** The sign-in page itself, with or without a language in front. */
-const SIGN_IN_PAGE = /^\/(?:[\w-]+\/)?login(?:[/?#]|$)/
-
 /**
  * Where to go once signed in: the page asked for in `?redirect=` if it is a
- * safe same-site path other than the sign-in page, otherwise the dashboard.
+ * safe same-site path, otherwise the prototype's home.
  */
 export function signInDestination(redirect: string | null, home: string) {
-  return redirect &&
-    getSafeAuthRedirect(redirect) === redirect &&
-    !SIGN_IN_PAGE.test(redirect)
+  return redirect && getSafeAuthRedirect(redirect) === redirect
     ? redirect
     : home
 }
@@ -214,15 +213,17 @@ async function passkeySignIn(
 
 /**
  * Signing in sets the session cookie in a route handler, so the page after it
- * is a full load, as in the older design: the client router would otherwise
+ * is a full load, as in the current design: the client router would otherwise
  * reuse the signed-out state.
  */
 export function signInActions(locale: string): SignInActions {
   return {
     signIn: postLogin,
     verifyTwoFactor: postTwoFactor,
-    signInWithPasskey: () => passkeySignIn(false),
-    passkeyAutofill: (signal) => passkeySignIn(true, signal),
+    ...(passkeysEnabled && {
+      signInWithPasskey: () => passkeySignIn(false),
+      passkeyAutofill: (signal: AbortSignal) => passkeySignIn(true, signal)
+    }),
     finish: (destination) =>
       window.location.replace(localiseDestination(destination, locale))
   }

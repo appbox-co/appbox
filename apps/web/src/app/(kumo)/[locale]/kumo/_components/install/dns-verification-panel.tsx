@@ -16,7 +16,7 @@ import {
   XCircleIcon
 } from "@phosphor-icons/react"
 import { checkSubdomainDns, type DnsCheckResult } from "@/api/apps/app-store"
-import { DNS_PROVIDERS } from "./logic"
+import { DNS_PROVIDERS, type DnsProvider } from "./logic"
 
 /* -------------------------------------------------------------------------- */
 /*  Provider guide                                                             */
@@ -26,22 +26,17 @@ function DnsProviderGuide({
   fullDomain,
   ip,
   rootDomain = false,
-  host: explicitHost,
-  verifyLabel
+  host: explicitHost
 }: {
   fullDomain: string
   ip: string
-  /** What the button under the guide says. */
-  verifyLabel: string
   rootDomain?: boolean
   host?: string
 }) {
-  const t = useTranslations("kumo.install.dns")
   const [open, setOpen] = useState(false)
-  const [providerId, setProviderId] = useState<string | null>(null)
-  const provider = DNS_PROVIDERS.find(({ id }) => id === providerId)
-  const nameOf = (id: string) =>
-    DNS_PROVIDERS.find((entry) => entry.id === id)?.name ?? t("otherProvider")
+  const [selectedProvider, setSelectedProvider] = useState<DnsProvider | null>(
+    null
+  )
 
   const host =
     explicitHost ??
@@ -51,34 +46,33 @@ function DnsProviderGuide({
         ? fullDomain.split(".").slice(0, -2).join(".")
         : "@")
 
-  const steps = provider
-    ? t(`steps.${provider.id}`, {
-        host,
-        ip,
-        button: verifyLabel
-      }).split("\n")
-    : []
+  const steps = selectedProvider ? selectedProvider.steps(host, ip) : []
 
   return (
     <Collapsible.Root open={open} onOpenChange={setOpen}>
-      <Collapsible.DefaultTrigger>{t("help")}</Collapsible.DefaultTrigger>
+      <Collapsible.DefaultTrigger>
+        Need help adding this record?
+      </Collapsible.DefaultTrigger>
       <Collapsible.DefaultPanel>
         <Select
-          aria-label={t("provider")}
+          aria-label="Select your DNS provider..."
           className="w-full"
-          placeholder={t("provider")}
-          value={providerId}
-          onValueChange={setProviderId}
-          renderValue={nameOf}
+          placeholder="Select your DNS provider..."
+          value={selectedProvider?.id ?? null}
+          onValueChange={(id) => {
+            const provider = DNS_PROVIDERS.find((p) => p.id === id)
+            if (provider) setSelectedProvider(provider)
+          }}
+          renderValue={(id) => DNS_PROVIDERS.find((p) => p.id === id)?.name}
         >
-          {DNS_PROVIDERS.map(({ id }) => (
-            <Select.Option key={id} value={id}>
-              {nameOf(id)}
+          {DNS_PROVIDERS.map((provider) => (
+            <Select.Option key={provider.id} value={provider.id}>
+              {provider.name}
             </Select.Option>
           ))}
         </Select>
 
-        {provider && (
+        {selectedProvider && (
           <div className="grid gap-2">
             <ol className="grid list-none gap-1.5">
               {steps.map((step, i) => (
@@ -90,14 +84,14 @@ function DnsProviderGuide({
                 </li>
               ))}
             </ol>
-            {provider.url && (
+            {selectedProvider.url && (
               <div className="text-sm">
                 <KumoLink
-                  href={provider.url}
+                  href={selectedProvider.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("open", { name: provider.name })}
+                  Open {selectedProvider.name}
                   <KumoLink.ExternalIcon />
                 </KumoLink>
               </div>
@@ -173,7 +167,6 @@ export function DnsVerificationPanel({
   check
 }: DnsVerificationPanelProps) {
   const t = useTranslations("appstore")
-  const tKumo = useTranslations("kumo.install.dns")
   const [checking, setChecking] = useState(false)
   const [result, setResult] = useState<DnsCheckResult | null>(
     serverIp ? { verified: false, expected_ip: serverIp } : null
@@ -226,11 +219,6 @@ export function DnsVerificationPanel({
     setTimeout(() => setCopied(null), 2000)
   }
 
-  const verifyLabel =
-    result && !result.verified
-      ? t("install.domain.retryVerify")
-      : t("install.domain.verifyDns")
-
   if (dnsVerified) {
     // Kumo's Banner has no success variant, so this borrows its layout.
     return (
@@ -260,9 +248,9 @@ export function DnsVerificationPanel({
       </div>
 
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg bg-kumo-base px-3 py-2.5 ring ring-kumo-hairline">
-        <span className="text-sm text-kumo-subtle">{tKumo("type")}</span>
-        <span className="text-sm text-kumo-subtle">{tKumo("host")}</span>
-        <span className="text-sm text-kumo-subtle">{tKumo("value")}</span>
+        <span className="text-sm text-kumo-subtle">Type</span>
+        <span className="text-sm text-kumo-subtle">Host / Name</span>
+        <span className="text-sm text-kumo-subtle">Value (IP)</span>
 
         <span>
           <Badge variant="neutral">A</Badge>
@@ -270,7 +258,7 @@ export function DnsVerificationPanel({
         <span className="flex min-w-0 items-center gap-1">
           <span className="truncate font-mono text-[0.9em]">{fullDomain}</span>
           <CopyButton
-            label={tKumo("copyHost")}
+            label="Copy host name"
             copied={copied === "domain"}
             onClick={() => handleCopy(fullDomain)}
           />
@@ -289,7 +277,7 @@ export function DnsVerificationPanel({
             </>
           ) : (
             <span className="text-sm text-kumo-subtle">
-              {tKumo("loadIp", { button: verifyLabel })}
+              click Verify to load IP
             </span>
           )}
         </span>
@@ -301,7 +289,6 @@ export function DnsVerificationPanel({
           ip={result.expected_ip}
           rootDomain={rootDomain}
           host={host}
-          verifyLabel={verifyLabel}
         />
       )}
 
@@ -327,7 +314,11 @@ export function DnsVerificationPanel({
         disabled={checking || !hostReady}
         loading={checking}
       >
-        {checking ? t("install.domain.verifying") : verifyLabel}
+        {checking
+          ? t("install.domain.verifying")
+          : result && !result.verified
+            ? t("install.domain.retryVerify")
+            : t("install.domain.verifyDns")}
       </Button>
     </div>
   )

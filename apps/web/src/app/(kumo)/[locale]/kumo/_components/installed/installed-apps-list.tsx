@@ -45,10 +45,46 @@ import {
   InstanceBulkActions,
   InstanceRowActions,
   InstanceStatusBadge,
+  statusLabel,
   useInstanceRunner,
-  useStatusLabel,
   type InstanceAction
 } from "./instance-controls"
+
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  searchPlaceholder: "Search by name, domain or Appbox",
+  searchPlaceholderOneAppbox: "Search by name or domain",
+  clearSearch: "Clear search",
+  status: "Status",
+  allStatuses: "All statuses",
+  appbox: "Appbox",
+  allAppboxes: "All Appboxes",
+  sort: "Sort by",
+  customSort: "Custom order",
+  pinnedColumn: "Pinned",
+  actionsColumn: "Actions",
+  selectPage: "Select every app on this page",
+  select: (name: string) => `Select ${name}`,
+  count: (count: number) => `${count} app${count === 1 ? "" : "s"}`,
+  countOf: (shown: number, total: number) => `${shown} of ${total} apps`,
+  clearSelection: "Clear selection",
+  noDomain: "No domain",
+  open: (domain: string) => `Open ${domain} in a new tab`,
+  slots: (count: number) => `${count} app slot${count === 1 ? "" : "s"}`,
+  installed: (date: string) => `Installed ${date}`,
+  pin: "Pin to the top",
+  unpin: "Unpin",
+  emptyTitle: "No apps installed yet",
+  emptyHint: "Apps you install from the App Store appear here.",
+  browse: "Browse the App Store",
+  noMatchTitle: "No apps match those filters",
+  noMatchHint: "Try a different search, status or Appbox.",
+  clearFilters: "Clear filters",
+  loadFailed: "Could not load your installed apps."
+} as const
 
 /** The status filter's "no filter" value. */
 export const ALL_STATUSES = "all"
@@ -85,37 +121,25 @@ const SORTERS: Record<SortKey, Sorter> = {
 }
 
 /** The sort menu shown on small screens, where there are no column headers. */
-const SORT_PRESETS: { value: string; labelKey: string; sort: Sort }[] = [
-  {
-    value: "pinned",
-    labelKey: "kumo.installed.sortPinnedFirst",
-    sort: null
-  },
+const SORT_PRESETS: { value: string; label: string; sort: Sort }[] = [
+  { value: "pinned", label: "Pinned first", sort: null },
   {
     value: "name:asc",
-    labelKey: "kumo.installed.sortNameAsc",
+    label: "Name, A to Z",
     sort: { key: "name", dir: "asc" }
   },
   {
     value: "installed:desc",
-    labelKey: "kumo.installed.sortNewest",
+    label: "Newest installed",
     sort: { key: "installed", dir: "desc" }
   },
   {
     value: "installed:asc",
-    labelKey: "kumo.installed.sortOldest",
+    label: "Oldest installed",
     sort: { key: "installed", dir: "asc" }
   },
-  {
-    value: "status:asc",
-    labelKey: "appboxmanager.installedApps.status",
-    sort: { key: "status", dir: "asc" }
-  },
-  {
-    value: "appbox:asc",
-    labelKey: "appboxmanager.installedApps.cylo",
-    sort: { key: "appbox", dir: "asc" }
-  }
+  { value: "status:asc", label: "Status", sort: { key: "status", dir: "asc" } },
+  { value: "appbox:asc", label: "Appbox", sort: { key: "appbox", dir: "asc" } }
 ]
 
 export interface InstalledAppsListProps {
@@ -177,13 +201,9 @@ function DomainLink({
   domain: string
   className?: string
 }) {
-  const tk = useTranslations("kumo.installed")
-
   if (!domain) {
     return (
-      <span className={cn("text-kumo-subtle", className)}>
-        {tk("noDomain")}
-      </span>
+      <span className={cn("text-kumo-subtle", className)}>{COPY.noDomain}</span>
     )
   }
   return (
@@ -191,7 +211,7 @@ function DomainLink({
       href={`https://${domain}`}
       target="_blank"
       rel="noopener noreferrer"
-      title={tk("openDomain", { domain })}
+      title={COPY.open(domain)}
       className={cn(
         "block max-w-full truncate font-mono text-[0.9em] text-kumo-subtle no-underline hover:text-kumo-default hover:underline",
         className
@@ -208,8 +228,7 @@ function PinButton({
   pinBusy,
   onTogglePin
 }: Pick<RowProps, "app" | "pinned" | "pinBusy" | "onTogglePin">) {
-  const tk = useTranslations("kumo.installed")
-  const label = pinned ? tk("unpin") : tk("pin")
+  const label = pinned ? COPY.unpin : COPY.pin
   return (
     <Tooltip
       content={label}
@@ -218,9 +237,7 @@ function PinButton({
           size="sm"
           shape="square"
           variant="ghost"
-          aria-label={tk(pinned ? "unpinNamed" : "pinNamed", {
-            name: app.display_name
-          })}
+          aria-label={`${label}: ${app.display_name}`}
           aria-pressed={pinned}
           loading={pinBusy}
           icon={
@@ -262,7 +279,6 @@ function InstalledAppRow({
   onTogglePin,
   from
 }: RowProps) {
-  const tAll = useTranslations()
   const formatDate = useInstalledDate()
 
   return (
@@ -270,9 +286,7 @@ function InstalledAppRow({
       <Table.CheckCell
         checked={selected}
         onCheckedChange={(checked) => onSelect(Boolean(checked))}
-        aria-label={tAll("kumo.appstore.select", {
-          name: app.display_name
-        })}
+        aria-label={COPY.select(app.display_name)}
       />
       <Table.Cell className="px-0!">
         <PinButton
@@ -343,8 +357,6 @@ function InstalledAppCard({
   onTogglePin,
   from
 }: RowProps) {
-  const tk = useTranslations("kumo.installed")
-  const tAll = useTranslations()
   const formatDate = useInstalledDate()
 
   return (
@@ -358,9 +370,7 @@ function InstalledAppCard({
         <Checkbox
           checked={selected}
           onCheckedChange={(checked) => onSelect(Boolean(checked))}
-          aria-label={tAll("kumo.appstore.select", {
-            name: app.display_name
-          })}
+          aria-label={COPY.select(app.display_name)}
         />
         <AppIcon
           icon={app.icon_image}
@@ -402,10 +412,10 @@ function InstalledAppCard({
           {app.version && (
             <span className="font-mono text-[0.9em]">{app.version}</span>
           )}
-          <span>{tk("slots", { count: app.app_slots })}</span>
+          <span>{COPY.slots(app.app_slots)}</span>
         </span>
         <time dateTime={app.install_date} suppressHydrationWarning>
-          {tk("installedOn", { date: formatDate(app.install_date) })}
+          {COPY.installed(formatDate(app.install_date))}
         </time>
       </LayerCard.Secondary>
     </LayerCard>
@@ -419,7 +429,7 @@ function InstalledAppCard({
 /**
  * Installed apps as a table: dense enough for dozens of apps, with columns
  * that line up for scanning and sorting. Search, filters, selection, pins and
- * the power controls come from the older design. Where there is no room for
+ * the power controls come from the current design. Where there is no room for
  * a table each app becomes a card instead.
  */
 export function InstalledAppsList({
@@ -433,11 +443,6 @@ export function InstalledAppsList({
   from
 }: InstalledAppsListProps) {
   const t = useTranslations("appboxmanager.installedApps")
-  const tDetail = useTranslations("appboxmanager.appDetail")
-  const tk = useTranslations("kumo.installed")
-  const tCommon = useTranslations("kumo.common")
-  const tAll = useTranslations()
-  const statusLabel = useStatusLabel()
 
   const [query, setQuery] = useState("")
   const [ownStatus, setOwnStatus] = useState<string>(ALL_STATUSES)
@@ -454,8 +459,8 @@ export function InstalledAppsList({
   const all = apps.status === "ready" ? apps.data : []
   const showAppbox = appboxes !== undefined
   const searchPlaceholder = showAppbox
-    ? tk("searchPlaceholder")
-    : tk("searchPlaceholderOneAppbox")
+    ? COPY.searchPlaceholder
+    : COPY.searchPlaceholderOneAppbox
   const presets = showAppbox
     ? SORT_PRESETS
     : SORT_PRESETS.filter((preset) => preset.sort?.key !== "appbox")
@@ -482,7 +487,7 @@ export function InstalledAppsList({
     }
   )
 
-  // A selection outlives paging and filtering, as in the older design.
+  // A selection outlives paging and filtering, as in the current design.
   const selectedRows = all.filter((app) => selected.has(app.id))
   const unavailable = selectedRows.filter(
     (app) => !INSTANCE_ACTIONS.some((action) => canRunInBulk(action, app))
@@ -565,7 +570,7 @@ export function InstalledAppsList({
               <InputGroup.Button
                 shape="square"
                 icon={XIcon}
-                aria-label={tCommon("clearSearch")}
+                aria-label={COPY.clearSearch}
                 onClick={() => {
                   setQuery("")
                   firstPage()
@@ -576,7 +581,7 @@ export function InstalledAppsList({
         </InputGroup>
 
         <Select
-          aria-label={t("status")}
+          aria-label={COPY.status}
           className={cn(FILTER_BAR_SELECT, "@xl:w-40")}
           value={status}
           onValueChange={(value) => {
@@ -585,13 +590,11 @@ export function InstalledAppsList({
           }}
           renderValue={(value) =>
             value === ALL_STATUSES
-              ? tCommon("allStatuses")
+              ? COPY.allStatuses
               : statusLabel(String(value))
           }
         >
-          <Select.Option value={ALL_STATUSES}>
-            {tCommon("allStatuses")}
-          </Select.Option>
+          <Select.Option value={ALL_STATUSES}>{COPY.allStatuses}</Select.Option>
           {INSTANCE_STATUSES.map((option) => (
             <Select.Option key={option} value={option}>
               {statusLabel(option)}
@@ -601,7 +604,7 @@ export function InstalledAppsList({
 
         {appboxes && appboxes.length > 1 && (
           <Select
-            aria-label={t("cylo")}
+            aria-label={COPY.appbox}
             className={cn(FILTER_BAR_SELECT, "@xl:w-44")}
             value={cylo}
             onValueChange={(value) => {
@@ -610,10 +613,12 @@ export function InstalledAppsList({
             }}
             renderValue={(value) =>
               appboxes.find((entry) => String(entry.id) === value)?.name ??
-              t("allCylos")
+              COPY.allAppboxes
             }
           >
-            <Select.Option value={ALL_STATUSES}>{t("allCylos")}</Select.Option>
+            <Select.Option value={ALL_STATUSES}>
+              {COPY.allAppboxes}
+            </Select.Option>
             {appboxes.map((entry) => (
               <Select.Option key={entry.id} value={String(entry.id)}>
                 {entry.name}
@@ -623,7 +628,7 @@ export function InstalledAppsList({
         )}
 
         <Select
-          aria-label={tCommon("sortBy")}
+          aria-label={COPY.sort}
           className={FILTER_BAR_SELECT}
           value={sortValue}
           onValueChange={(value) => {
@@ -631,14 +636,14 @@ export function InstalledAppsList({
               presets.find((preset) => preset.value === value)?.sort ?? null
             )
           }}
-          renderValue={(value) => {
-            const preset = presets.find((entry) => entry.value === value)
-            return preset ? tAll(preset.labelKey) : tCommon("customOrder")
-          }}
+          renderValue={(value) =>
+            presets.find((preset) => preset.value === value)?.label ??
+            COPY.customSort
+          }
         >
           {presets.map((preset) => (
             <Select.Option key={preset.value} value={preset.value}>
-              {tAll(preset.labelKey)}
+              {preset.label}
             </Select.Option>
           ))}
         </Select>
@@ -650,7 +655,7 @@ export function InstalledAppsList({
         <Banner
           variant="error"
           icon={<WarningCircleIcon weight="fill" />}
-          title={tk("loadFailed")}
+          title={COPY.loadFailed}
         />
       )}
 
@@ -659,11 +664,11 @@ export function InstalledAppsList({
           <Empty
             className={EMPTY_IN_CARD}
             icon={<PackageIcon size={40} />}
-            title={tk("emptyTitle")}
-            description={tk("emptyHint")}
+            title={COPY.emptyTitle}
+            description={COPY.emptyHint}
             contents={
               <LinkButton href={kumoRoutes.appStore} variant="primary">
-                {tk("browse")}
+                {COPY.browse}
               </LinkButton>
             }
           />
@@ -685,7 +690,7 @@ export function InstalledAppsList({
                 indeterminate={someOnPage && !allOnPage}
                 disabled={rows.length === 0}
                 onCheckedChange={(checked) => togglePage(Boolean(checked))}
-                aria-label={tk("selectPage")}
+                aria-label={COPY.selectPage}
               />
             </span>
             {selectedRows.length > 0 ? (
@@ -709,14 +714,14 @@ export function InstalledAppsList({
                   variant="ghost"
                   onClick={() => setSelected(new Set())}
                 >
-                  {tk("clearSelection")}
+                  {COPY.clearSelection}
                 </Button>
               </>
             ) : (
               <span className="text-kumo-subtle" aria-live="polite">
                 {filtered
-                  ? tk("countOf", { shown: total, total: all.length })
-                  : tk("count", { count: all.length })}
+                  ? COPY.countOf(total, all.length)
+                  : COPY.count(all.length)}
               </span>
             )}
           </div>
@@ -726,11 +731,11 @@ export function InstalledAppsList({
               <Empty
                 className={EMPTY_IN_CARD}
                 icon={<PackageIcon size={40} />}
-                title={tk("noMatchTitle")}
-                description={tk("noMatchHint")}
+                title={COPY.noMatchTitle}
+                description={COPY.noMatchHint}
                 contents={
                   <Button variant="secondary" onClick={clearFilters}>
-                    {tCommon("clearFilters")}
+                    {COPY.clearFilters}
                   </Button>
                 }
               />
@@ -747,10 +752,10 @@ export function InstalledAppsList({
                         onCheckedChange={(checked) =>
                           togglePage(Boolean(checked))
                         }
-                        aria-label={tk("selectPage")}
+                        aria-label={COPY.selectPage}
                       />
                       <Table.Head className="px-0!">
-                        <span className="sr-only">{tk("pinnedColumn")}</span>
+                        <span className="sr-only">{COPY.pinnedColumn}</span>
                       </Table.Head>
                       <SortHead
                         label={t("name")}
@@ -802,7 +807,7 @@ export function InstalledAppsList({
                         className="hidden @min-[62rem]:table-cell"
                       />
                       <Table.Head>
-                        <span className="sr-only">{tDetail("actions")}</span>
+                        <span className="sr-only">{COPY.actionsColumn}</span>
                       </Table.Head>
                     </Table.Row>
                   </Table.Header>

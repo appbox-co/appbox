@@ -24,7 +24,7 @@ const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppLink(
 
 /**
  * The shared data hooks report failures and confirmations through sonner
- * toasts, so the pages need a place to show them, drawn with Kumo tokens.
+ * toasts, so the prototype needs a place to show them, drawn with Kumo tokens.
  */
 function Toasts() {
   const { resolvedTheme } = useTheme()
