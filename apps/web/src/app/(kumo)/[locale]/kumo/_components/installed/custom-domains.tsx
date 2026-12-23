@@ -207,11 +207,12 @@ export function CustomDomains({
       )
       if (!dnsCheck.verified) {
         setSubdomainError(
-          dnsCheck.expected_ip
-            ? t("customDomainsDnsNotVerifiedExpected", {
-                ip: dnsCheck.expected_ip
-              })
-            : t("customDomainsDnsNotVerified")
+          dnsCheck.problem ||
+            (dnsCheck.expected_ip
+              ? t("customDomainsDnsNotVerifiedExpected", {
+                  ip: dnsCheck.expected_ip
+                })
+              : t("customDomainsDnsNotVerified"))
         )
         return
       }
@@ -238,8 +239,12 @@ export function CustomDomains({
         })
         setConfigOpen(true)
       }
-    } catch {
-      toast.error(t("customDomainsAddFailed"))
+    } catch (error) {
+      toast.error(
+        error instanceof Error && error.message
+          ? error.message
+          : t("customDomainsAddFailed")
+      )
     }
   }
 
