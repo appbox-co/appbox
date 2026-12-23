@@ -1,7 +1,8 @@
 "use client"
 
 import { useSearchParams } from "next/navigation"
-import { usePathname, useRouter } from "@/i18n/routing"
+import { useRouter } from "@/i18n/routing"
+import { usePublicPathname } from "../use-public-pathname"
 
 /** Order results come back in until the user picks one. */
 export const DEFAULT_SORT = "popular"
@@ -18,16 +19,17 @@ export interface AppStoreFilters {
 
 /**
  * App Store filters, kept in the URL so a filtered view can be linked to and
- * survives a reload. Uses the same parameter names as the current App Store.
+ * survives a reload. Uses the same parameter names as the older App Store.
  */
 export function useAppStoreFilters() {
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = usePublicPathname()
   const params = useSearchParams()
 
   const filters: AppStoreFilters = {
-    q: params.get("q") ?? "",
-    category: params.get("category") ?? undefined,
+    // Links to the older design's catalogue and blog say `search` and `tag`.
+    q: params.get("q") ?? params.get("search") ?? "",
+    category: params.get("category") ?? params.get("tag") ?? undefined,
     sort: params.get("sort") ?? undefined,
     slots: params.get("slots") ?? undefined
   }

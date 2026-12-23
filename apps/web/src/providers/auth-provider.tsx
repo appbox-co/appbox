@@ -31,16 +31,9 @@ interface AuthProviderProps {
   children: ReactNode
   user: User
   cylos: Cylo[]
-  /** Where signing out lands. The Kumo prototype passes its own sign-in page. */
-  signInPath?: string
 }
 
-export function AuthProvider({
-  children,
-  user,
-  cylos,
-  signInPath = "/login"
-}: AuthProviderProps) {
+export function AuthProvider({ children, user, cylos }: AuthProviderProps) {
   const router = useRouter()
 
   const logout = useCallback(async () => {
@@ -67,8 +60,8 @@ export function AuthProvider({
       toast.error("Couldn't log you out. Check your connection and try again.")
       return
     }
-    router.replace(signInPath)
-  }, [router, signInPath])
+    router.replace("/login")
+  }, [router])
 
   const value: AuthContextValue = {
     user,
