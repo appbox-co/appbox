@@ -1,7 +1,9 @@
 "use client"
 
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { usePinApp } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { unpinApp } from "@/api/pinned-apps/pinned-apps"
 import { queryKeys } from "@/constants/query-keys"
@@ -20,20 +22,17 @@ export default function KumoInstalledAppsPage() {
   const { shell, cylosSummary, installedApps, pinnedOrder } = useAccountShell({
     watchVmControl: true
   })
+  useFollowMigrations(cylosSummary.data)
   const runAction = useInstanceActions()
   const queryClient = useQueryClient()
   const pinMutation = usePinApp()
   const unpinMutation = useMutation({ mutationFn: unpinApp })
 
-  // Apps on an Appbox that is being migrated show as migrating, as in the
-  // current design.
-  const migrating = new Set(
-    (cylosSummary.data ?? [])
-      .filter((cylo) => cylo.is_migrating)
-      .map((cylo) => cylo.id)
+  const cylosById = new Map(
+    (cylosSummary.data ?? []).map((cylo) => [cylo.id, cylo])
   )
   const apps = (installedApps.data ?? []).map((app) =>
-    migrating.has(app.cylo_id) ? { ...app, status: "migrating" } : app
+    withMigrationStatus(app, cylosById.get(app.cylo_id))
   )
 
   const togglePin = async (app: InstalledApp, pin: boolean) => {
