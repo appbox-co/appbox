@@ -46,15 +46,16 @@ export function CustomDomains({
   appId,
   cyloId,
   appState,
-  appEnabled
+  appEnabled,
+  isVmApp
 }: {
   appId: number
   cyloId: number
   appState: number
   appEnabled: boolean
+  isVmApp: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tCommon = useTranslations("kumo.common")
   const { cylos } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
@@ -101,10 +102,12 @@ export function CustomDomains({
   const userParentDomain = currentCylo?.domain?.toLowerCase() ?? ""
   const selectedParentDomain = selectedDomain?.domain?.toLowerCase() ?? ""
   const addWillRestartVm =
+    isVmApp &&
     Boolean(userParentDomain && selectedParentDomain) &&
     selectedParentDomain !== userParentDomain
   const deleteDomainValue = deleteTarget?.domain.toLowerCase() ?? ""
   const deleteWillRestartVm =
+    isVmApp &&
     Boolean(userParentDomain && deleteDomainValue) &&
     !(
       deleteDomainValue === userParentDomain ||
@@ -204,11 +207,12 @@ export function CustomDomains({
       )
       if (!dnsCheck.verified) {
         setSubdomainError(
-          dnsCheck.expected_ip
-            ? t("customDomainsDnsNotVerifiedExpected", {
-                ip: dnsCheck.expected_ip
-              })
-            : t("customDomainsDnsNotVerified")
+          dnsCheck.problem ||
+            (dnsCheck.expected_ip
+              ? t("customDomainsDnsNotVerifiedExpected", {
+                  ip: dnsCheck.expected_ip
+                })
+              : t("customDomainsDnsNotVerified"))
         )
         return
       }
@@ -235,8 +239,12 @@ export function CustomDomains({
         })
         setConfigOpen(true)
       }
-    } catch {
-      toast.error(t("customDomainsAddFailed"))
+    } catch (error) {
+      toast.error(
+        error instanceof Error && error.message
+          ? error.message
+          : t("customDomainsAddFailed")
+      )
     }
   }
 
@@ -252,7 +260,7 @@ export function CustomDomains({
 
   /**
    * Enter saves from anywhere in the add dialog except a button or link,
-   * which keep their own activation: the rule the older dialogs follow.
+   * which keep their own activation: the rule the current dialogs follow.
    */
   const handleAddDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.defaultPrevented) return
@@ -299,6 +307,7 @@ export function CustomDomains({
         <CustomDomainsTable
           domains={domains}
           isLoading={isLoading}
+          isVmApp={isVmApp}
           canManage={canManageDomains}
           configPending={configMutation.isPending}
           configDomain={configMutation.variables}
@@ -420,7 +429,7 @@ export function CustomDomains({
                 onClick={() => setAddOpen(false)}
                 disabled={addMutation.isPending}
               >
-                {tCommon("cancel")}
+                {t("customDomainsCancel")}
               </Button>
               <Button
                 variant="primary"
@@ -439,7 +448,7 @@ export function CustomDomains({
                 <Button
                   variant="ghost"
                   shape="square"
-                  aria-label={tCommon("close")}
+                  aria-label={t("customDomainsClose")}
                   icon={XIcon}
                   className="absolute end-4 top-4"
                 />
@@ -484,7 +493,7 @@ export function CustomDomains({
               onClick={() => setDeleteOpen(false)}
               disabled={deleteMutation.isPending}
             >
-              {tCommon("cancel")}
+              {t("customDomainsCancel")}
             </Button>
             <Button
               variant="destructive"

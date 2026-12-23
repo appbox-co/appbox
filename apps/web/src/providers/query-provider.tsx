@@ -10,7 +10,6 @@ import {
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { ApiError } from "@/api/client"
 import { routing } from "@/i18n/routing"
-import { returnTo } from "@/lib/auth/requested-path"
 
 function readCookie(name: string) {
   return document.cookie
@@ -33,12 +32,6 @@ function getLocaleAwarePath(path: string) {
   }
 
   return `/${locale}${path}`
-}
-
-/** The sign-in page, which returns to the page this is called on. */
-function signInPath() {
-  const { pathname, search } = window.location
-  return `${getLocaleAwarePath("/login")}${returnTo(`${pathname}${search}`)}`
 }
 
 function isAuthSessionError(error: unknown) {
@@ -86,7 +79,7 @@ export function TanstackQueryProvider({
     // Redirect after 2+ consecutive auth failures within a short window
     if (authFailCount.current >= 2 && !redirectTimer.current) {
       redirectTimer.current = setTimeout(() => {
-        window.location.assign(signInPath())
+        window.location.assign(getLocaleAwarePath("/login"))
       }, 500)
     }
   }, [])
@@ -95,7 +88,7 @@ export function TanstackQueryProvider({
     authFailCount.current = 2
     if (!redirectTimer.current) {
       redirectTimer.current = setTimeout(() => {
-        window.location.assign(signInPath())
+        window.location.assign(getLocaleAwarePath("/login"))
       }, 0)
     }
   }, [])

@@ -15,10 +15,7 @@ export interface SiteSearchData {
   posts: { title: string; date: string; href: string }[]
 }
 
-export async function siteSearchData(
-  locale: string,
-  apps: App[]
-): Promise<SiteSearchData> {
+export function siteSearchData(locale: string, apps: App[]): SiteSearchData {
   // Content slugs start with their language: "en/platform/app-boost".
   const inLocale = (slug: string) => slug.split("/")[0] === locale
   const withoutLocale = (slug: string) => slug.split("/").slice(1)
@@ -28,7 +25,7 @@ export async function siteSearchData(
       .sort((a, b) => a.display_name.localeCompare(b.display_name))
       .map(catalogueApp),
     // The pages the docs' sidebar lists, so the two agree
-    docs: (await docSections(locale)).flatMap((section) =>
+    docs: docSections(locale).flatMap((section) =>
       section.pages.map((page) => ({
         title: page.title,
         section: section.title,

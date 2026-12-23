@@ -14,18 +14,20 @@ import { z } from "zod"
 import { kumoRoutes } from "../kumo-routes"
 import { CODE_LENGTH, CodeInput } from "../ui/code-input"
 import { signInActions, signInDestination } from "./auth-actions"
-import { AuthHeading } from "./auth-frame"
+import { AuthHeading, PLANS_HREF } from "./auth-frame"
 import { PasswordInput } from "./password-input"
 import { passkeyAutofillAvailable } from "./webauthn"
 
 const emailSchema = z.string().email()
+
+const PASSKEY_REFUSED = "That passkey was not accepted."
 
 /** The reset password page sends people here with this, once it has worked. */
 export const PASSWORD_RESET_PARAM = "reset"
 
 /**
  * Email and password, then a two-factor code if the account has one. The
- * steps and what is sent are the older design's login page, unchanged;
+ * steps and what is sent are the current design's login page, unchanged;
  * errors show in the page instead of in toasts.
  */
 export function SignInView() {
@@ -33,7 +35,7 @@ export function SignInView() {
   const actions = useMemo(() => signInActions(locale), [locale])
   const t = useTranslations("auth.login")
   const tCodes = useTranslations("account.apiKeys")
-  const tKumo = useTranslations("kumo.auth")
+  const tReset = useTranslations("auth.reset")
   const params = useSearchParams()
 
   const destination = signInDestination(params.get("redirect"), kumoRoutes.home)
@@ -65,7 +67,7 @@ export function SignInView() {
   const { passkeyAutofill, finish } = actions
 
   useEffect(() => {
-    if (twoFactorToken) return
+    if (!passkeyAutofill || twoFactorToken) return
     const controller = new AbortController()
     autofillRef.current = controller
 
@@ -78,7 +80,7 @@ export function SignInView() {
         if (result.kind === "signed-in") {
           finish(destination)
         } else if (result.kind === "error") {
-          setError(result.message || tKumo("passkeyRefused"))
+          setError(result.message || PASSKEY_REFUSED)
           setAutofillRun((run) => run + 1)
         }
       } catch {
@@ -87,15 +89,7 @@ export function SignInView() {
     })()
 
     return () => controller.abort()
-  }, [
-    passkeyAutofill,
-    finish,
-    twoFactorToken,
-    destination,
-    autofillRun,
-    t,
-    tKumo
-  ])
+  }, [passkeyAutofill, finish, twoFactorToken, destination, autofillRun, t])
 
   async function submitPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -132,7 +126,7 @@ export function SignInView() {
   }
 
   async function submitPasskey() {
-    if (busyRef.current) return
+    if (!actions.signInWithPasskey || busyRef.current) return
     busyRef.current = true
     setPending("passkey")
     setError("")
@@ -143,7 +137,7 @@ export function SignInView() {
       const result = await actions.signInWithPasskey()
       if (result.kind === "cancelled") return
       if (result.kind === "error") {
-        setError(result.message || tKumo("passkeyRefused"))
+        setError(result.message || PASSKEY_REFUSED)
         return
       }
       signedIn = true
@@ -195,7 +189,7 @@ export function SignInView() {
           .slice(0, CODE_LENGTH.recovery)
       : value
     setCode(next)
-    // A complete code is sent straight away, as in the older design.
+    // A complete code is sent straight away, as in the current design.
     if (next.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
       void submitCode(next)
     }
@@ -228,7 +222,9 @@ export function SignInView() {
         <AuthHeading
           title={t("2fa_title")}
           description={
-            useRecovery ? tKumo("enterRecoveryCode") : t("2fa_description")
+            useRecovery
+              ? "Enter one of your recovery codes"
+              : t("2fa_description")
           }
         />
 
@@ -304,7 +300,9 @@ export function SignInView() {
           description={
             // A reset removes the account's passkeys (the API does it, and
             // the password changed email says so too).
-            tKumo("passwordResetPasskeys")
+            actions.signInWithPasskey
+              ? `${tReset("success")} Any passkeys on your account were removed; add them again from the two-factor page once you are signed in.`
+              : tReset("success")
           }
         />
       )}
@@ -316,7 +314,7 @@ export function SignInView() {
           description={
             <span className="grid justify-items-start gap-1">
               <span>{t("appbox_required_description")}</span>
-              <Link href={kumoRoutes.plans}>{t("appbox_required_link")}</Link>
+              <Link href={PLANS_HREF}>{t("appbox_required_link")}</Link>
             </span>
           }
         />
@@ -336,7 +334,7 @@ export function SignInView() {
           error={fieldErrors.email}
           aria-invalid={fieldErrors.email ? true : undefined}
           // "webauthn" lets the browser list passkeys under this field.
-          autoComplete="username webauthn"
+          autoComplete={passkeyAutofill ? "username webauthn" : "email"}
           autoFocus
         />
         <div className="grid gap-2">
@@ -373,28 +371,32 @@ export function SignInView() {
             {t("submit")}
           </Button>
 
-          <div className="flex items-center gap-3 text-kumo-subtle">
-            <span className="h-px flex-1 bg-kumo-line" />
-            {tKumo("or")}
-            <span className="h-px flex-1 bg-kumo-line" />
-          </div>
-          <Button
-            type="button"
-            variant="secondary"
-            icon={<FingerprintSimpleIcon />}
-            className="w-full justify-center"
-            disabled={isPending}
-            loading={pending === "passkey"}
-            onClick={() => void submitPasskey()}
-          >
-            {tKumo("signInWithPasskey")}
-          </Button>
+          {actions.signInWithPasskey && (
+            <>
+              <div className="flex items-center gap-3 text-kumo-subtle">
+                <span className="h-px flex-1 bg-kumo-line" />
+                or
+                <span className="h-px flex-1 bg-kumo-line" />
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                icon={<FingerprintSimpleIcon />}
+                className="w-full justify-center"
+                disabled={isPending}
+                loading={pending === "passkey"}
+                onClick={() => void submitPasskey()}
+              >
+                Sign in with a passkey
+              </Button>
+            </>
+          )}
         </div>
       </form>
 
       <p className="text-kumo-subtle text-pretty">
         {t("external_signup")}{" "}
-        <Link href={kumoRoutes.plans}>{t("external_signup_link")}</Link>
+        <Link href={PLANS_HREF}>{t("external_signup_link")}</Link>
       </p>
     </div>
   )

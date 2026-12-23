@@ -91,7 +91,7 @@ export function PlanDialog({
     weekly: t("weekly")
   } as const
   // ActionDialog is not a form, so the fields' own limits are checked here,
-  // as the browser checks them in the older design's form.
+  // as the browser checks them in the current design's form.
   const keepValid = (["daily", "weekly", "monthly"] as const).every(
     (period) => {
       const value = settings[`keep_${period}`]

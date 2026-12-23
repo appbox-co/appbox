@@ -12,19 +12,16 @@ export interface BandQuestion {
  * to a cross.
  */
 export function QuestionBand({
-  id,
   title,
   intro,
   items
 }: {
-  /** For links to the band, such as /#faq. */
-  id?: string
   title: string
   intro?: string
   items: BandQuestion[]
 }) {
   return (
-    <section id={id} className="ks-cell ks-faq-band">
+    <section className="ks-cell ks-faq-band">
       <h2 className="ks-h2">{title}</h2>
       {intro && <p className="ks-faq-intro">{intro}</p>}
       <div className="ks-qs">

@@ -25,7 +25,7 @@ import {
 import { InstanceStatusBadge } from "../../_components/installed/instance-controls"
 
 /*
- * State, storage and cache patching are the older design's installed app
+ * State, storage and cache patching are the current design's installed app
  * panel, kept under the same storage keys, so a state forced in either design
  * shows in both. What the panel looks like is new, and so is what Reset does
  * once the real data is back (see handleReset).
@@ -237,7 +237,7 @@ function PanelInner({ appId, onJobChange }: InstalledAppDevPanelProps) {
     onJobChange(undefined)
 
     // Re-fetch real data, then take what arrives as the copy the next
-    // override starts from. (The older design's panel drops its copy here
+    // override starts from. (The current design's panel drops its copy here
     // and never takes another, so after a reset its switches do nothing until
     // the page is reloaded.)
     const detailKey = queryKeys.installedApps.detail(appId)

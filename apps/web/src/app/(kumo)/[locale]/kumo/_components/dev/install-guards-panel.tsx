@@ -26,7 +26,7 @@ import {
 /* -------------------------------------------------------------------------- */
 
 /**
- * The same flags, stored under the same key, as the older design's panel:
+ * The same flags, stored under the same key, as the current design's panel:
  * the install dialog reads them from there, so a guard set in either design
  * shows in both.
  */
@@ -161,7 +161,7 @@ function withGuards(original: AppStoreItem, f: DevFlags): AppStoreItem {
     }
     // The install dialog counts the chosen version's own slots ahead of the
     // app's, so the versions the app carries need the same number. (The
-    // older design's panel leaves them alone, which is why its two "no
+    // current design's panel leaves them alone, which is why its two "no
     // slots" guards for every Appbox no longer block anything.)
     if (patched.versions) {
       patched.versions = patched.versions.map((version) => ({

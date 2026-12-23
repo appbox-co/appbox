@@ -1,6 +1,4 @@
-import { useTranslations } from "next-intl"
 import { Badge } from "@cloudflare/kumo"
-import { ABUSE_STATUS_LABELS } from "@/api/account/account"
 
 /** Kumo's dot badges only come in success, warning, error and neutral. */
 type Tone = "success" | "warning" | "error" | "neutral"
@@ -8,16 +6,20 @@ type Tone = "success" | "warning" | "error" | "neutral"
 /** Where a report stands, in four broad groups: one per badge tone. */
 export type AbuseGroup = "waiting" | "open" | "resolved" | "closed"
 
-/** The groups, in the order they need attention. */
-export const ABUSE_GROUPS: { value: AbuseGroup; tone: Tone }[] = [
-  { value: "waiting", tone: "error" },
-  { value: "open", tone: "warning" },
-  { value: "resolved", tone: "success" },
-  { value: "closed", tone: "neutral" }
-]
+/**
+ * The groups, in the order they need attention. Prototype-only copy, in
+ * English and sentence case.
+ */
+export const ABUSE_GROUPS: { value: AbuseGroup; label: string; tone: Tone }[] =
+  [
+    { value: "waiting", label: "Waiting on you", tone: "error" },
+    { value: "open", label: "In progress", tone: "warning" },
+    { value: "resolved", label: "Resolved", tone: "success" },
+    { value: "closed", label: "Closed", tone: "neutral" }
+  ]
 
 /**
- * Each backend status code's group: the tone the older design's badge gives
+ * Each backend status code's group: the tone the current design's badge gives
  * it (error, pending, success, neutral), unchanged.
  */
 const GROUP_BY_CODE: Record<number, AbuseGroup> = {
@@ -47,29 +49,21 @@ export function abuseGroup(status: string, statusCode: number): AbuseGroup {
 const toneOf = (group: AbuseGroup): Tone =>
   ABUSE_GROUPS.find((entry) => entry.value === group)?.tone ?? "neutral"
 
-/** The message key for a status code. */
-export const abuseCodeKey = (statusCode: number) =>
-  statusCode === -1 ? "codeNew" : `code${statusCode}`
-
 /**
- * A status in the page's language: its label, what happened if the status says
- * so, and the two together, such as "Closed by user (files deleted)". The
- * detail is worded for the middle of a sentence. A status without a known label
- * is shown as it came.
+ * The status labels are sentences with the outcome in brackets, such as
+ * "Closed by user (files deleted)". This separates the two so the first part
+ * fits a badge; the wording itself is untouched.
  */
-export function useAbuseStatusText() {
-  const t = useTranslations("kumo.account")
-  return (status: string, statusCode: number) => {
-    if (ABUSE_STATUS_LABELS[statusCode] !== status) {
-      return { full: status, label: status, detail: null }
-    }
-    const key = abuseCodeKey(statusCode)
-    const label = t(`abuseStatus.${key}`)
-    if (!t.has(`abuseStatusDetail.${key}`)) {
-      return { full: label, label, detail: null }
-    }
-    const detail = t(`abuseStatusDetail.${key}`)
-    return { full: t("abuseStatusFull", { label, detail }), label, detail }
+export function splitAbuseStatus(status: string): {
+  label: string
+  detail: string | null
+} {
+  const match = status.match(/^(.*?)\s*\((.*)\)\s*$/)
+  if (!match || !match[1]) return { label: status, detail: null }
+  const detail = match[2]
+  return {
+    label: match[1],
+    detail: detail.charAt(0).toUpperCase() + detail.slice(1)
   }
 }
 
@@ -81,17 +75,15 @@ export function AbuseStatusBadge({
   status: string
   statusCode: number
 }) {
-  const text = useAbuseStatusText()(status, statusCode)
-
   return (
     // The full sentence stays available on hover.
-    <span title={text.full} className="inline-flex max-w-full">
+    <span title={status} className="inline-flex max-w-full">
       <Badge
         variant={toneOf(abuseGroup(status, statusCode))}
         appearance="dot"
         className="shrink-0"
       >
-        {text.label}
+        {splitAbuseStatus(status).label}
       </Badge>
     </span>
   )
@@ -99,10 +91,10 @@ export function AbuseStatusBadge({
 
 /** One of the four groups as a badge, for filters and counts. */
 export function AbuseGroupBadge({ group }: { group: AbuseGroup }) {
-  const t = useTranslations("kumo.account")
+  const entry = ABUSE_GROUPS.find((item) => item.value === group)
   return (
-    <Badge variant={toneOf(group)} appearance="dot">
-      {t(`abuseGroup.${group}`)}
+    <Badge variant={entry?.tone ?? "neutral"} appearance="dot">
+      {entry?.label ?? group}
     </Badge>
   )
 }

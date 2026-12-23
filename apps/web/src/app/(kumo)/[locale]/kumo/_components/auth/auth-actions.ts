@@ -1,21 +1,19 @@
+import {
+  postPassword,
+  postTwoFactor,
+  type SignInResult,
+  type TwoFactorResult
+} from "@/api/account/sign-in"
 import { ApiError, apiPost } from "@/api/client"
+import { passkeysEnabled } from "@/config/passkeys"
 import { getSafeAuthRedirect } from "@/lib/auth/safe-redirect"
 import { localiseDestination } from "./localise-destination"
 import { getPasskey, PasskeyCancelled } from "./webauthn"
 
 /*
  * What the sign-in pages send, kept apart from what they render. The requests
- * are the older design's sign-in pages', unchanged.
+ * are the current design's sign-in pages', unchanged.
  */
-
-export type SignInResult =
-  | { kind: "signed-in" }
-  | { kind: "two-factor"; token: string }
-  | { kind: "error"; message?: string }
-
-export type TwoFactorResult =
-  | { kind: "signed-in"; recoveryCodesExhausted: boolean }
-  | { kind: "error"; message?: string }
 
 /**
  * A passkey proves both who you are and that you hold the device, so it skips
@@ -35,28 +33,26 @@ interface SignInActions {
     code: string,
     useRecovery: boolean
   ) => Promise<TwoFactorResult>
-  /** Runs the browser's passkey prompt and signs in with what it returns. */
-  signInWithPasskey: () => Promise<PasskeyResult>
+  /**
+   * Runs the browser's passkey prompt and signs in with what it returns.
+   * Left out, the button is hidden.
+   */
+  signInWithPasskey?: () => Promise<PasskeyResult>
   /**
    * Offers passkeys in the email field's autofill list and signs in with one
    * if it is picked there. Settles once that happens or `signal` aborts.
    */
-  passkeyAutofill: (signal: AbortSignal) => Promise<PasskeyResult>
+  passkeyAutofill?: (signal: AbortSignal) => Promise<PasskeyResult>
   /** Goes to the page the person was heading for, now signed in. */
   finish: (destination: string) => void
 }
 
-/** The sign-in page itself, with or without a language in front. */
-const SIGN_IN_PAGE = /^\/(?:[\w-]+\/)?login(?:[/?#]|$)/
-
 /**
  * Where to go once signed in: the page asked for in `?redirect=` if it is a
- * safe same-site path other than the sign-in page, otherwise the dashboard.
+ * safe same-site path, otherwise the prototype's home.
  */
 export function signInDestination(redirect: string | null, home: string) {
-  return redirect &&
-    getSafeAuthRedirect(redirect) === redirect &&
-    !SIGN_IN_PAGE.test(redirect)
+  return redirect && getSafeAuthRedirect(redirect) === redirect
     ? redirect
     : home
 }
@@ -68,14 +64,6 @@ export function signInDestination(redirect: string | null, home: string) {
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "https://api.appbox.co/v1"
 
-function extractErrorMessage(data: unknown): string | undefined {
-  if (!data || typeof data !== "object") return undefined
-  const obj = data as Record<string, unknown>
-  if (typeof obj.error === "string" && obj.error) return obj.error
-  if (typeof obj.message === "string" && obj.message) return obj.message
-  return undefined
-}
-
 /** The API's error shape for the password reset endpoints. */
 function extractApiError(data: {
   error?: string | { message?: string }
@@ -86,47 +74,6 @@ function extractApiError(data: {
     data.message ||
     undefined
   )
-}
-
-async function postLogin(
-  email: string,
-  password: string
-): Promise<SignInResult> {
-  const res = await fetch("/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password })
-  })
-  const data = await res.json()
-
-  if (!res.ok) return { kind: "error", message: extractErrorMessage(data) }
-  if (data.two_factor_required) {
-    return { kind: "two-factor", token: data.two_factor_token || "" }
-  }
-  return { kind: "signed-in" }
-}
-
-async function postTwoFactor(
-  token: string,
-  code: string,
-  useRecovery: boolean
-): Promise<TwoFactorResult> {
-  const res = await fetch("/api/auth/2fa", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      two_factor_token: token,
-      code,
-      use_recovery: useRecovery
-    })
-  })
-  const data = await res.json()
-
-  if (!res.ok) return { kind: "error", message: extractErrorMessage(data) }
-  return {
-    kind: "signed-in",
-    recoveryCodesExhausted: Boolean(data.recovery_codes_exhausted)
-  }
 }
 
 /** Sends the reset link to `email`. */
@@ -168,10 +115,8 @@ interface PasskeyChallenge {
 }
 
 /**
- * Passkey sign-in goes straight to the API, not through a route handler as
- * the password does: the API limits passkey sign-ins per IP address, and
- * behind a route handler every visitor would share the web server's. The
- * API's answer sets the same session cookie itself.
+ * Passkey sign-in goes straight to the API, as the password does (see
+ * @/api/account/sign-in).
  */
 async function passkeySignIn(
   conditional: boolean,
@@ -213,16 +158,18 @@ async function passkeySignIn(
 }
 
 /**
- * Signing in sets the session cookie in a route handler, so the page after it
- * is a full load, as in the older design: the client router would otherwise
- * reuse the signed-out state.
+ * The API sets the session cookie, so the page after signing in is a full
+ * load, as in the current design: the client router would otherwise reuse the
+ * signed-out state.
  */
 export function signInActions(locale: string): SignInActions {
   return {
-    signIn: postLogin,
+    signIn: postPassword,
     verifyTwoFactor: postTwoFactor,
-    signInWithPasskey: () => passkeySignIn(false),
-    passkeyAutofill: (signal) => passkeySignIn(true, signal),
+    ...(passkeysEnabled && {
+      signInWithPasskey: () => passkeySignIn(false),
+      passkeyAutofill: (signal: AbortSignal) => passkeySignIn(true, signal)
+    }),
     finish: (destination) =>
       window.location.replace(localiseDestination(destination, locale))
   }

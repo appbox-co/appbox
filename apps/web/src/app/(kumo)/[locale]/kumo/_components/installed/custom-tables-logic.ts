@@ -1,10 +1,10 @@
 /**
  * Pure helpers for an installed app's custom data tables.
  *
- * Everything down to "Listing" is copied unchanged from the older design
+ * Everything down to "Listing" is copied unchanged from the current design
  * (installedapps/[id]/_components/custom-tables-card.tsx) so both behave the
  * same: change the original and this file together. The listing helpers stand
- * in for what the older design gets from its shared DataTable.
+ * in for what the current design gets from its shared DataTable.
  *
  * Nothing in here renders.
  */
@@ -96,7 +96,8 @@ export function mapColumnToFormConfig(
     generatedPasswordLength:
       typeof column.inputField?.params?.generatedPasswordLength === "number"
         ? column.inputField.params.generatedPasswordLength
-        : undefined
+        : undefined,
+    generatePasswordLabel: "Generate password"
   }
 
   if (type === "switch") return { ...base, type: "toggle" }
