@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { useFormatter } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import { HeartIcon } from "@phosphor-icons/react"
 import {
   useBlogKudos,
@@ -11,14 +11,6 @@ import {
   getOrCreateBrowserToken,
   HOVER_CHARGE_MS
 } from "@/components/blog/kudos-button"
-
-const COPY = {
-  kudos: "Kudos",
-  sent: "Kudo sent",
-  send: (count: number) => `Send kudos to this post. Current kudos: ${count}.`,
-  sentLabel: (count: number) => `Kudos sent. This post has ${count} kudos.`,
-  failed: "Could not save your kudos right now."
-} as const
 
 /** How long the pop plays once kudos are sent. */
 const POP_MS = 900
@@ -30,6 +22,7 @@ const POP_MS = 900
  * post's kudos are the same in both designs.
  */
 export function KudosButton({ slug }: { slug: string }) {
+  const t = useTranslations("kumo.blog")
   const format = useFormatter()
   const [token, setToken] = useState<string>()
   const { data, isLoading } = useBlogKudos(slug, token)
@@ -74,7 +67,7 @@ export function KudosButton({ slug }: { slug: string }) {
       },
       onError: (failure) => {
         setProgress(0)
-        setError(failure instanceof Error ? failure.message : COPY.failed)
+        setError(failure instanceof Error ? failure.message : t("kudosFailed"))
       }
     })
   }
@@ -109,7 +102,9 @@ export function KudosButton({ slug }: { slug: string }) {
         data-state={sent ? "sent" : charging ? "charging" : undefined}
         data-pop={popping || undefined}
         aria-pressed={sent}
-        aria-label={sent ? COPY.sentLabel(count) : COPY.send(count)}
+        aria-label={
+          sent ? t("kudosSentLabel", { count }) : t("kudosSend", { count })
+        }
         disabled={!ready}
         style={{ "--kudos": sent ? 1 : progress } as CSSProperties}
         onPointerEnter={(event) => {
@@ -148,7 +143,7 @@ export function KudosButton({ slug }: { slug: string }) {
         </span>
         <span className="ks-kudos-text" aria-hidden="true">
           <span className="ks-kudos-count">{format.number(count)}</span>
-          <span className="ks-mono">{sent ? COPY.sent : COPY.kudos}</span>
+          <span className="ks-mono">{sent ? t("kudoSent") : t("kudos")}</span>
         </span>
       </button>
       {error && (

@@ -1,6 +1,6 @@
 /**
  * Pure helpers for an installed app's actions, copied verbatim from the
- * current design so both pages behave the same:
+ * older design so both pages behave the same:
  *
  * - appboxmanager/installedapps/[id]/_components/app-actions.tsx
  *
@@ -75,8 +75,7 @@ export function mapButtonFieldToConfig(
     generatedPasswordLength:
       typeof field.params?.generatedPasswordLength === "number"
         ? field.params.generatedPasswordLength
-        : undefined,
-    generatePasswordLabel: "Generate password"
+        : undefined
   }
 
   if (field.type === "selector") {
