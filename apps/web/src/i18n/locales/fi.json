@@ -1821,7 +1821,8 @@
       "reauthDescription": "Sovelluksen yhdistäminen vaatii tuoreen kirjautumisen. Jatka antamalla salasanasi.",
       "redirectApp": "Sovellus <code>{scheme}</code>",
       "returningApp": "Avataan sovellus {scheme}",
-      "cancelAndReturnApp": "Peruuta ja avaa sovellus {scheme}"
+      "cancelAndReturnApp": "Peruuta ja avaa sovellus {scheme}",
+      "allScopes": "Valitse kaikista käyttöoikeuksista"
     },
     "error": {
       "metaTitle": "Yhdistäminen epäonnistui",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Piilota salasana",
       "copied": "Kopioitu",
       "loading": "Ladataan",
-      "generatePassword": "Luo salasana"
+      "generatePassword": "Luo salasana",
+      "retry": "Yritä uudelleen"
     },
     "shell": {
       "quickSearch": "Pikahaku",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Anna jokin palautuskoodeistasi",
       "passwordResetPasskeys": "Salasana nollattu onnistuneesti! Tilisi pääsyavaimet poistettiin. Lisää ne uudelleen kaksivaiheisen tunnistautumisen sivulla, kun olet kirjautunut sisään.",
       "or": "tai",
-      "signInWithPasskey": "Kirjaudu pääsyavaimella"
+      "signInWithPasskey": "Kirjaudu pääsyavaimella",
+      "checkFailedTitle": "Kirjautumistasi ei voitu tarkistaa",
+      "checkFailedDescription": "Sinua ei ole kirjattu ulos. Odota hetki ja yritä sitten uudelleen."
     },
     "site": {
       "searchPlaceholder": "Hae sovelluksia, ohjeita ja blogikirjoituksia",
@@ -2592,7 +2596,7 @@
         "linuxVps": "Linux-VPS",
         "windowsVps": "Windows-VPS"
       },
-      "linuxRestartNote": "Linux-VPS ottaa osoitemuutokset käyttöön, kun se käynnistyy uudelleen. Odota muutoksen jälkeen kymmenen minuuttia ja käynnistä se sitten uudelleen sen omalta sivulta.",
+      "linuxRestartNote": "Linux-VPS ottaa osoitemuutokset käyttöön, kun se käynnistyy uudelleen.",
       "assignTitle": "Liitä {address}",
       "assignToAppTitle": "Liitä osoite: {app}",
       "assignDescription": "Osoite pysyy sinun, valitsitpa kumman tahansa, ja voit siirtää sen myöhemmin.",
@@ -2606,14 +2610,16 @@
       "amsterdamOnly": "Vain Amsterdamissa olevat Appboxit voivat käyttää omaa IPv4-osoitetta.",
       "useFor": "Käyttökohde",
       "oneApp": "Yksi sovellus",
-      "useAllHint": "Sovelluksesi vastaavat osoitteessa niillä porteilla, joita ne jo käyttävät. Porttien 80 ja 443 verkko-osoitteet siirtyvät Appboxin ensisijaiseen osoitteeseen.",
+      "useAllHint": "Sovelluksesi vastaavat osoitteessa niillä porteilla, joita ne jo käyttävät. Porttien 80 ja 443 verkko-osoitteet pysyvät jaetulla välityspalvelimella.",
       "useOneHint": "Osoitteen kaikki portit ohjautuvat sovellukselle, myös 80 ja 443.",
       "app": "Sovellus",
       "chooseApp": "Valitse sovellus",
       "noApps": "Tällä Appboxilla ei ole sovelluksia, joille voisi liittää osoitteen.",
       "timingAll": "Sovelluksesi vastaavat osoitteessa muutamassa sekunnissa.",
       "timingDocker": "{app} vastaa osoitteessa muutamassa sekunnissa.",
-      "timingWindows": "{app} lisää osoitteen noin kymmenen minuutin kuluessa ilman uudelleenkäynnistystä. VPS:n on oltava käynnissä.",
+      "timingWindows": "{app} lisää osoitteen noin viiden minuutin kuluessa ilman uudelleenkäynnistystä.",
+      "restartTitle": "Tulee voimaan, kun VPS käynnistyy uudelleen",
+      "restartDescription": "{app} ottaa osoitteen käyttöön seuraavan käynnistyksen yhteydessä. Käynnistä se uudelleen sen omalta sivulta, kun olet liittänyt osoitteen.",
       "makePrimaryLabel": "Tee siitä ensisijainen osoite",
       "makePrimaryHint": "Uudet lähtevät yhteydet ({target}) lähtevät tästä osoitteesta eivätkä enää osoitteesta {current}.",
       "firstIsPrimary": "Tämä on kohteen {target} ensimmäinen osoite, joten siitä tulee ensisijainen: kohteen uudet lähtevät yhteydet lähtevät siitä.",
@@ -2625,9 +2631,10 @@
       "unassignLastApp": "Tämä on sovelluksen {app} viimeinen osoite, joten sen lähtevät yhteydet eivät enää lähde siitä.",
       "disconnects": "Avoimet yhteydet internetiin ({target}), kuten IRC-istunnot tai lataukset, katkaistaan. Kun ne yhdistyvät uudelleen, ne käyttävät uutta osoitetta.",
       "assigned": "{address} on nyt liitetty: {target}.",
+      "restartToUse": "Käynnistä {app} uudelleen ottaaksesi sen käyttöön.",
       "primaryChanged": "{address} on nyt ensisijainen osoite.",
       "unassignedToast": "{address} on irrotettu.",
-      "appliedLater": "Palvelin tekee muutoksen kymmenen minuutin kuluessa.",
+      "appliedLater": "Palvelin tekee muutoksen viiden minuutin kuluessa.",
       "actionFailed": "Toiminto ei onnistunut. Yritä hetken kuluttua uudelleen.",
       "customPorts": "Omat portit",
       "customPortsCount": "Omat portit ({count})",
@@ -2655,8 +2662,8 @@
       "howTitle": "Näin se toimii",
       "readGuide": "Lue opas",
       "howAllTitle": "Kaikki Appboxin sovellukset",
-      "howAll": "Sovelluksesi vastaavat osoitteessa niillä porteilla, joita ne jo käyttävät. Porttien 80 ja 443 verkko-osoitteet siirtyvät Appboxin ensisijaiseen osoitteeseen. Liittäminen kestää muutaman sekunnin.",
-      "howOne": "Osoite kuuluu vain kyseiselle sovellukselle kaikilla porteilla, myös 80 ja 443. Docker-sovellus saa sen muutamassa sekunnissa ja Windows-VPS noin kymmenessä minuutissa. Linux-VPS ottaa osoitemuutokset käyttöön, kun se käynnistyy uudelleen. Odota muutoksen jälkeen kymmenen minuuttia ja käynnistä se sitten uudelleen sen omalta sivulta.",
+      "howAll": "Sovelluksesi vastaavat osoitteessa niillä porteilla, joita ne jo käyttävät. Porttien 80 ja 443 verkko-osoitteet pysyvät jaetulla välityspalvelimella. Liittäminen kestää muutaman sekunnin.",
+      "howOne": "Osoite kuuluu vain kyseiselle sovellukselle kaikilla porteilla, myös 80 ja 443. Docker-sovellus saa sen muutamassa sekunnissa, Windows-VPS noin viidessä minuutissa ja Linux-VPS seuraavan uudelleenkäynnistyksen yhteydessä.",
       "howOutboundTitle": "Lähtevät yhteydet",
       "howOutbound": "Uudet lähtevät yhteydet lähtevät ensisijaisesta osoitteesta: joko Appboxin osoitteesta kaikkien sen sovellusten osalta tai sovelluksen omasta.",
       "howPriceTitle": "Hinta ja sijainti",
@@ -2836,6 +2843,29 @@
         "newCodes": "Uudet palautuskoodit",
         "copyAll": "Kopioi kaikki"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Kiitos ilmoituksestasi. Voit seurata sitä tällä sivulla milloin tahansa ja lisätä tietoja alla oleviin viesteihin.",
+      "introClosed": "Kiitos ilmoituksestasi. Se on suljettu, joten siihen ei voi enää lisätä viestejä. Jos sinulla on uutta tietoa, lähetä sähköpostia osoitteeseen <email>abusebox@appbox.co</email>.",
+      "policyLink": "Mitä väärinkäyttöilmoituksessa on oltava",
+      "resolve": "Ratkaise ja sulje",
+      "resolveTitle": "Ratkaistaanko tämä ilmoitus?",
+      "resolveDescription": "Tämä sulkee tapauksen. Et voi avata sitä uudelleen tältä sivulta.",
+      "resolveFailed": "Ilmoitusta ei voitu sulkea. Yritä uudelleen.",
+      "closedTitle": "Ilmoitus suljettu",
+      "closedDescription": "Kiitos. Lähetimme sinulle sähköpostitse uuden linkin tähän ilmoitukseen, koska käyttämäsi linkki ei enää toimi.",
+      "yourReport": "Ilmoituksesi",
+      "messages": "Viestit",
+      "reportId": "Ilmoituksen tunnus",
+      "allegedDate": "Väitetty päivämäärä",
+      "notifier": "Ilmoittaja",
+      "ip": "IP-osoite",
+      "port": "Portti",
+      "filename": "Tiedostonimi",
+      "noLinkTitle": "Virheellinen tai puuttuva linkki",
+      "noLinkDescription": "Tämä sivu tarvitsee linkin väärinkäyttöilmoituksesi sähköpostista. Avaa sivu lähettämästämme sähköpostista.",
+      "notFoundTitle": "Ilmoitusta ei löytynyt",
+      "notFoundDescription": "Ilmoitusta ei ehkä ole olemassa, tai linkki on vanhentunut."
     },
     "comments": {
       "title": "Kommentit",

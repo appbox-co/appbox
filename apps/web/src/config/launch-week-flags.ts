@@ -23,7 +23,7 @@ export const nextLaunchWeekFlags = {
   day_1: false,
   day_2: false,
   day_3: false,
-  day_4: true,
+  day_4: false,
   day_5: false
 } as const
 

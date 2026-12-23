@@ -31,7 +31,7 @@ const CUSTOM_PRESET = "custom"
 /** The id of the line that says a key needs a scope, for aria-describedby. */
 export const scopesHintId = (idPrefix: string) => `${idPrefix}-scopes-hint`
 
-function HigherRisk() {
+export function HigherRisk() {
   const t = useTranslations("account.apiKeys")
   return (
     <Badge variant="warning" className="shrink-0">
@@ -51,7 +51,13 @@ function useGroupLabel() {
 }
 
 /** A warning line, with its icon held to the first line of text. */
-function Warning({ id, children }: { id?: string; children: string }) {
+export function ScopeWarning({
+  id,
+  children
+}: {
+  id?: string
+  children: string
+}) {
   return (
     <p id={id} className="flex items-start gap-2 text-kumo-warning">
       <span className="flex h-lh items-center">
@@ -60,6 +66,38 @@ function Warning({ id, children }: { id?: string; children: string }) {
       {children}
     </p>
   )
+}
+
+/** What the choice of scopes is for, and how many are chosen. */
+export function ScopesHeading({
+  count,
+  help
+}: {
+  count: number
+  help: string
+}) {
+  const t = useTranslations("account.apiKeys")
+  return (
+    <div className="grid gap-1">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="font-medium">{t("scopes")}</span>
+        <span className="text-kumo-subtle tabular-nums" aria-live="polite">
+          {t.rich("selectedCount", {
+            count,
+            n: (chunks) => <>{chunks}</>
+          })}
+        </span>
+      </div>
+      <p className="text-kumo-subtle">{help}</p>
+    </div>
+  )
+}
+
+/** The picker's text, where it isn't an API key being given the scopes. */
+export interface ScopeMessages {
+  help: string
+  required: string
+  higherRisk: string
 }
 
 interface ScopePickerProps {
@@ -75,6 +113,9 @@ interface ScopePickerProps {
    * cleared down to nothing) rather than that the key cannot call the API.
    */
   requireOne?: boolean
+  messages?: ScopeMessages
+  /** Starts with the scope list open, whichever preset matches. */
+  defaultOpen?: boolean
 }
 
 /**
@@ -88,7 +129,9 @@ export function ScopePicker({
   value,
   onChange,
   disabled = false,
-  requireOne = true
+  requireOne = true,
+  messages,
+  defaultOpen = false
 }: ScopePickerProps) {
   const t = useTranslations("account.apiKeys")
   const tKumo = useTranslations("kumo.account")
@@ -112,7 +155,7 @@ export function ScopePicker({
   // opened it stays open, so a box ticked into matching a preset does not
   // fold the list away under the pointer.
   const [open, setOpen] = useState<boolean | null>(null)
-  const listOpen = open ?? presetValue === CUSTOM_PRESET
+  const listOpen = open ?? (defaultOpen || presetValue === CUSTOM_PRESET)
 
   /** Replaces one group's part of the choice, keeping the others in order. */
   function changeGroup(groupScopes: string[], next: string[]) {
@@ -123,18 +166,10 @@ export function ScopePicker({
 
   return (
     <div className="grid grid-cols-1 gap-3">
-      <div className="grid gap-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="font-medium">{t("scopes")}</span>
-          <span className="text-kumo-subtle tabular-nums" aria-live="polite">
-            {t.rich("selectedCount", {
-              count: value.length,
-              n: (chunks) => <>{chunks}</>
-            })}
-          </span>
-        </div>
-        <p className="text-kumo-subtle">{t("scopesHelp")}</p>
-      </div>
+      <ScopesHeading
+        count={value.length}
+        help={messages?.help ?? t("scopesHelp")}
+      />
 
       {catalog.status === "loading" && (
         <div
@@ -195,7 +230,11 @@ export function ScopePicker({
             )}
           </Select>
 
-          {higherRisk && <Warning>{t("higherRiskNotice")}</Warning>}
+          {higherRisk && (
+            <ScopeWarning>
+              {messages?.higherRisk ?? t("higherRiskNotice")}
+            </ScopeWarning>
+          )}
 
           <Collapsible.Root open={listOpen} onOpenChange={setOpen}>
             <Collapsible.DefaultTrigger>
@@ -244,9 +283,11 @@ export function ScopePicker({
       )}
 
       {data && value.length === 0 && (
-        <Warning id={scopesHintId(idPrefix)}>
-          {requireOne ? t("scopesRequired") : tKumo("scopes.noneWarning")}
-        </Warning>
+        <ScopeWarning id={scopesHintId(idPrefix)}>
+          {requireOne
+            ? (messages?.required ?? t("scopesRequired"))
+            : tKumo("scopes.noneWarning")}
+        </ScopeWarning>
       )}
     </div>
   )

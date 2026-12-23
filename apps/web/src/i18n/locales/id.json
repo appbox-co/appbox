@@ -1821,7 +1821,8 @@
       "reauthDescription": "Menghubungkan aplikasi memerlukan sign-in terbaru. Masukkan password Anda untuk melanjutkan.",
       "redirectApp": "Aplikasi <code>{scheme}</code>",
       "returningApp": "Membuka aplikasi {scheme}",
-      "cancelAndReturnApp": "Batal dan buka aplikasi {scheme}"
+      "cancelAndReturnApp": "Batal dan buka aplikasi {scheme}",
+      "allScopes": "Pilih dari semua izin"
     },
     "error": {
       "metaTitle": "Koneksi Gagal",
@@ -1902,7 +1903,8 @@
       "hidePassword": "Sembunyikan password",
       "copied": "Disalin",
       "loading": "Memuat",
-      "generatePassword": "Buat password"
+      "generatePassword": "Buat password",
+      "retry": "Coba lagi"
     },
     "shell": {
       "quickSearch": "Pencarian cepat",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "Masukkan salah satu kode pemulihan Anda",
       "passwordResetPasskeys": "Password berhasil direset! Semua passkey di akun Anda telah dihapus; tambahkan lagi dari halaman autentikasi dua faktor setelah Anda masuk.",
       "or": "atau",
-      "signInWithPasskey": "Masuk dengan passkey"
+      "signInWithPasskey": "Masuk dengan passkey",
+      "checkFailedTitle": "Status masuk Anda tidak dapat diperiksa",
+      "checkFailedDescription": "Anda tidak dikeluarkan dari akun. Tunggu sebentar, lalu coba lagi."
     },
     "site": {
       "searchPlaceholder": "Cari aplikasi, dokumentasi, dan artikel blog",
@@ -2592,7 +2596,7 @@
         "linuxVps": "VPS Linux",
         "windowsVps": "VPS Windows"
       },
-      "linuxRestartNote": "VPS Linux menerapkan perubahan alamat saat dimulai ulang. Setelah ada perubahan, tunggu sepuluh menit, lalu mulai ulang dari halamannya.",
+      "linuxRestartNote": "VPS Linux menerapkan perubahan alamat saat dimulai ulang.",
       "assignTitle": "Tetapkan {address}",
       "assignToAppTitle": "Tetapkan alamat ke {app}",
       "assignDescription": "Apa pun pilihan Anda, alamat tetap milik Anda, dan bisa dipindahkan nanti.",
@@ -2606,14 +2610,16 @@
       "amsterdamOnly": "Hanya Appbox di Amsterdam yang bisa memakai IPv4 dedicated.",
       "useFor": "Gunakan untuk",
       "oneApp": "Satu aplikasi",
-      "useAllHint": "Aplikasi Anda merespons di alamat ini pada port yang sudah dipakainya. Alamat web di port 80 dan 443 pindah ke alamat utama Appbox.",
+      "useAllHint": "Aplikasi Anda merespons di alamat ini pada port yang sudah dipakainya. Alamat web di port 80 dan 443 tetap melalui proxy bersama.",
       "useOneHint": "Semua port pada alamat ini diteruskan ke aplikasi, termasuk 80 dan 443.",
       "app": "Aplikasi",
       "chooseApp": "Pilih aplikasi",
       "noApps": "Appbox ini tidak punya aplikasi yang bisa menerima alamat.",
       "timingAll": "Aplikasi Anda merespons di alamat ini dalam hitungan detik.",
       "timingDocker": "{app} merespons di alamat ini dalam hitungan detik.",
-      "timingWindows": "{app} menambahkan alamat ini dalam sekitar sepuluh menit, tanpa dimulai ulang. VPS harus sedang berjalan.",
+      "timingWindows": "{app} menambahkan alamat ini dalam sekitar lima menit, tanpa dimulai ulang.",
+      "restartTitle": "Berlaku saat VPS dimulai ulang",
+      "restartDescription": "{app} menerapkan alamat ini saat berikutnya dijalankan. Mulai ulang dari halamannya setelah Anda menetapkan alamat.",
       "makePrimaryLabel": "Jadikan alamat utama",
       "makePrimaryHint": "Koneksi keluar baru dari {target} akan memakai alamat ini, bukan {current}.",
       "firstIsPrimary": "Ini akan menjadi alamat pertama untuk {target}, sehingga menjadi alamat utama: koneksi keluar baru dari {target} akan memakainya.",
@@ -2625,9 +2631,10 @@
       "unassignLastApp": "Ini alamat terakhir {app}, jadi koneksi keluarnya tidak akan lagi memakai alamat ini.",
       "disconnects": "Koneksi terbuka dari {target} ke internet, seperti sesi IRC atau unduhan, akan terputus. Saat tersambung lagi, koneksi tersebut memakai alamat baru.",
       "assigned": "{address} sekarang ada di {target}.",
+      "restartToUse": "Mulai ulang {app} untuk mulai memakainya.",
       "primaryChanged": "{address} sekarang menjadi alamat utama.",
       "unassignedToast": "Penetapan {address} sudah dilepas.",
-      "appliedLater": "Server akan menerapkan perubahan ini dalam sepuluh menit.",
+      "appliedLater": "Server akan menerapkan perubahan ini dalam lima menit.",
       "actionFailed": "Tidak berhasil. Coba lagi sebentar lagi.",
       "customPorts": "Port custom",
       "customPortsCount": "Port custom ({count})",
@@ -2655,8 +2662,8 @@
       "howTitle": "Cara kerjanya",
       "readGuide": "Baca panduan",
       "howAllTitle": "Semua aplikasi di Appbox",
-      "howAll": "Aplikasi Anda merespons di alamat ini pada port yang sudah dipakainya. Alamat web di port 80 dan 443 pindah ke alamat utama Appbox. Penetapan hanya butuh beberapa detik.",
-      "howOne": "Alamat ini hanya milik aplikasi tersebut, di semua port, termasuk 80 dan 443. Aplikasi Docker mendapatkannya dalam hitungan detik dan VPS Windows dalam sekitar sepuluh menit. VPS Linux menerapkan perubahan alamat saat dimulai ulang. Setelah ada perubahan, tunggu sepuluh menit, lalu mulai ulang dari halamannya.",
+      "howAll": "Aplikasi Anda merespons di alamat ini pada port yang sudah dipakainya. Alamat web di port 80 dan 443 tetap melalui proxy bersama. Penetapan hanya butuh beberapa detik.",
+      "howOne": "Alamat ini hanya milik aplikasi tersebut, di semua port, termasuk 80 dan 443. Aplikasi Docker mendapatkannya dalam hitungan detik, VPS Windows dalam sekitar lima menit, dan VPS Linux saat berikutnya dimulai ulang.",
       "howOutboundTitle": "Koneksi keluar",
       "howOutbound": "Koneksi keluar baru memakai alamat utama: milik Appbox untuk semua aplikasinya, atau milik aplikasi itu sendiri.",
       "howPriceTitle": "Harga dan lokasi",
@@ -2836,6 +2843,29 @@
         "newCodes": "Kode pemulihan baru",
         "copyAll": "Salin semua"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Terima kasih atas laporan Anda. Anda dapat memantaunya di halaman ini kapan saja dan menambahkan informasi pada pesan di bawah.",
+      "introClosed": "Terima kasih atas laporan Anda. Laporan ini sudah ditutup, jadi Anda tidak bisa lagi menambahkan pesan. Jika ada informasi baru, kirim email ke <email>abusebox@appbox.co</email>.",
+      "policyLink": "Hal yang harus ada dalam laporan penyalahgunaan",
+      "resolve": "Selesaikan dan tutup",
+      "resolveTitle": "Selesaikan laporan ini?",
+      "resolveDescription": "Tindakan ini menutup kasus. Anda tidak dapat membukanya kembali dari halaman ini.",
+      "resolveFailed": "Laporan tidak dapat ditutup. Silakan coba lagi.",
+      "closedTitle": "Laporan ditutup",
+      "closedDescription": "Terima kasih. Kami telah mengirim tautan baru ke laporan ini melalui email, karena tautan yang Anda gunakan tidak berlaku lagi.",
+      "yourReport": "Laporan Anda",
+      "messages": "Pesan",
+      "reportId": "ID laporan",
+      "allegedDate": "Tanggal dugaan kejadian",
+      "notifier": "Pelapor",
+      "ip": "Alamat IP",
+      "port": "Port",
+      "filename": "Nama file",
+      "noLinkTitle": "Tautan tidak valid atau tidak ada",
+      "noLinkDescription": "Halaman ini memerlukan tautan dari email laporan penyalahgunaan Anda. Buka dari email yang kami kirimkan.",
+      "notFoundTitle": "Laporan tidak ditemukan",
+      "notFoundDescription": "Laporan ini mungkin tidak ada, atau tautannya sudah kedaluwarsa."
     },
     "comments": {
       "title": "Komentar",
