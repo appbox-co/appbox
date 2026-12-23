@@ -1,7 +1,7 @@
 ---
 title: Coolify VPS
 description: Install Coolify on its own virtual server on Appbox, sign in, and keep it updated and backed up.
-updated: 2026-12-22
+updated: 2026-12-23
 launch: day_4
 ---
 
@@ -30,6 +30,13 @@ The app's page shows **installing** until Coolify is ready, then **online**.
 3. Sign in with the email and password you entered when you installed it.
 4. On the **Welcome to Coolify** page, select **Skip setup**. Coolify is already connected to the VPS it runs on, which it calls **localhost**.
 
+<img
+  src="/docs-images/coolify-vps/configuration.webp"
+  alt="Configuration card on Coolify VPS's app page, showing the administrator email, the hidden password, the SSH username, host and port, and the Web UI link coolify.mybox.appboxes.co"
+  width="860"
+  height="230"
+/>
+
 If you forget the password, select the eye button next to **Administrator and SSH password** under **Configuration**. It shows the password from the install, so it won't match if you've since changed it in Coolify.
 
 ## Deploy an app
@@ -37,6 +44,11 @@ If you forget the password, select the eye button next to **Administrator and SS
 Follow [Coolify web app deployment](/docs/apps/coolify-deploying-web-apps). It takes you from an empty project to an app with its own HTTPS address, on your Appbox domain or a domain you own.
 
 Add each app's hostname to the VPS in Appbox before you use it in Coolify. Appbox needs to know which hostnames belong to your VPS.
+
+Two of the hostnames that Coolify adds by itself don't work on Appbox. You can delete both from the app's **Domains** page:
+
+- A new app starts with a generated `sslip.io` name. It points to the server's shared address, which doesn't know your app.
+- When you add a hostname, Coolify also adds a `www` version of it. Keep that one only if you've added it in Appbox too.
 
 ## Connect over SSH
 
@@ -67,6 +79,13 @@ To choose the time yourself:
 
 1. In Coolify, open **Settings > Updates**.
 2. Set **Automatic updates** to **Disabled**.
+
+<img
+  src="/docs-images/coolify-vps/updates.webp"
+  alt="Updates settings in Coolify, with Automatic updates set to Enabled and an update frequency next to it"
+  width="860"
+  height="323"
+/>
 
 Coolify then tells you when there's a new version, and you start the update from its dashboard.
 
