@@ -370,6 +370,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
               })}
             </p>
             <p>{t("disconnects", { target: name })}</p>
+            {subject.instance_id === null && <p>{t("primaryWebMove")}</p>}
           </>
         ),
         confirm: t("makePrimary")
@@ -398,6 +399,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
               <>
                 <p>{last}</p>
                 <p>{t("disconnects", { target: name })}</p>
+                {subject.instance_id === null && <p>{t("unassignWebMove")}</p>}
               </>
             )}
             {app && appKind(app) === "linux-vps" && (
