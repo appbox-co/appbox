@@ -130,7 +130,7 @@ export function ActionDialog({
             />
           )}
 
-          <div ref={footerRef} className="flex flex-wrap justify-end gap-2">
+          <div ref={footerRef} className="flex justify-end gap-2">
             <Button
               autoFocus={cancelAutoFocus}
               disabled={cancelDisabled}

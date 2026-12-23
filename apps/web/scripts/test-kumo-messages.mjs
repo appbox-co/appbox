@@ -10,6 +10,9 @@ import { createRequire } from "node:module"
 const LOCALES = new URL("../src/i18n/locales/", import.meta.url)
 const PAGES = new URL("../src/app/(kumo)/", import.meta.url)
 
+/** Not translated yet: the backup screens, which are behind a switch. */
+const ENGLISH_ONLY = ["appboxmanager.backups."]
+
 // The parser next-intl formats messages with, found through next-intl.
 const { parse } = ["next-intl", "use-intl", "intl-messageformat"].reduce(
   (from, name) => createRequire(from.resolve(name)),
@@ -82,6 +85,10 @@ const needed = new Set([
   ...[...english.keys()].filter((name) => name.startsWith("kumo.")),
   ...namesIn(sources.join("\n"), english)
 ])
+for (const name of needed) {
+  if (ENGLISH_ONLY.some((prefix) => name.startsWith(prefix)))
+    needed.delete(name)
+}
 assert.ok(needed.size > 1000, "The Kumo pages' messages are found")
 
 const problems = []

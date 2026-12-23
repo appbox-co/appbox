@@ -28,7 +28,7 @@ import {
   restoredFolder
 } from "@/lib/backup-format"
 import { LoadingRow } from "../ui/field-parts"
-import { path, RestoreStatus } from "./restore-status"
+import { RestoreStatus } from "./restore-status"
 import { SnapshotFilePicker } from "./snapshot-file-picker"
 
 type Step = "choose" | RestoreMode | "confirm" | "started"
@@ -174,9 +174,13 @@ export function RestoreDialog({
     setStep(to)
   }
 
+  const path = (chunks: ReactNode) => (
+    <span className="font-mono text-[0.9em] break-all">{chunks}</span>
+  )
+
   /** The footer: Cancel or Back on the left of the step's own action. */
   const footer = (back: Step | null, action: ReactNode) => (
-    <div className="flex flex-wrap justify-end gap-2">
+    <div className="flex justify-end gap-2">
       {back ? (
         <Button
           icon={ArrowLeftIcon}
@@ -389,8 +393,7 @@ export function RestoreDialog({
               />
               <AppList
                 title={t("full.goneTitle")}
-                // Plain text, so no final "/": it would move to the front in Arabic.
-                hint={t("full.goneHint", { folder: `${folder}apps` })}
+                hint={t("full.goneHint", { folder: `${folder}apps/` })}
                 apps={gone.map(pointApp)}
                 empty={t("full.goneEmpty")}
               />
@@ -424,19 +427,12 @@ export function RestoreDialog({
                 }
               />
               <Input
-                // One element, so the label wraps as a sentence, not in columns.
-                label={
-                  <span>
-                    {t.rich("confirm.typeName", {
-                      name: cyloName,
-                      strong: (chunks) => (
-                        <span className="font-mono font-semibold">
-                          {chunks}
-                        </span>
-                      )
-                    })}
-                  </span>
-                }
+                label={t.rich("confirm.typeName", {
+                  name: cyloName,
+                  strong: (chunks) => (
+                    <span className="font-mono font-semibold">{chunks}</span>
+                  )
+                })}
                 value={typed}
                 onValueChange={setTyped}
                 autoComplete="off"

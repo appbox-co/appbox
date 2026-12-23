@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import { usePinApp } from "@/api/pinned-apps/hooks/use-pinned-apps"
@@ -20,6 +21,7 @@ export default function KumoInstalledAppsPage() {
   const { shell, cylosSummary, installedApps, pinnedOrder } = useAccountShell({
     watchVmControl: true
   })
+  useFollowMigrations(cylosSummary.data)
   const runAction = useInstanceActions()
   const queryClient = useQueryClient()
   const pinMutation = usePinApp()
