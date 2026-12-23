@@ -74,9 +74,7 @@ export function restoreStateClass(state: RestoreState) {
 /** Backup run error codes that have their own message under `runErrors`. */
 export const RUN_ERROR_CODES = [
   "overlapping_operation",
-  "dispatch_uncertain",
-  "destination_full",
-  "destination_space_limit"
+  "dispatch_uncertain"
 ] as const
 
 /** Restore error codes that have their own message under `restore.errors`. */

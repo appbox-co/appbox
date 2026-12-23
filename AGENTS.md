@@ -36,24 +36,12 @@
   sleeps or retries to quiet a failing check.
 - Never test against production hosts or data.
 
-## A bug that got past the checks is reported back
-
-- When you find a bug in code that is already merged or deployed, whatever
-  you were working on, add an item to the private "Verification feedback"
-  project (`appbox-co`, project 8). Do it without asking, and as well as
-  fixing or reporting the bug.
-- The item says how to catch that kind of bug before production: what broke,
-  why the tests, the staging journeys and the review missed it, and the check
-  that would have caught it. The `verify` skill has the command.
-- No customer names, ticket text or secrets in the item. A ticket number is
-  enough.
-
 ## A change is reviewed before rollout
 
 - Before a change is merged or rolled out, run the `review-before-rollout`
-  skill. Two separate agents review the diff: the latest Claude Opus at
-  extra-high effort and the latest Claude Sonnet. Start each fresh and give
-  it the diff and what the change is for, not your conclusions.
+  skill. Two separate agents review the diff: Claude Opus 5.5 at extra-high
+  effort and Claude Sonnet 5.5. Start each fresh and give it the diff and
+  what the change is for, not your conclusions.
 - They check that the code is not overly complex, does not reach beyond what
   was asked, and is maintainable.
 - Fix what they find, or say in the pull request body why a finding was left.

@@ -18,21 +18,13 @@ import {
   WarningIcon
 } from "@phosphor-icons/react"
 import type { ApiKeyScopeCatalog } from "@/api/account/account"
-// Pure rules shared with the current design's page.
+// Pure rules shared with the older design's page.
 import {
   findMatchingPreset,
   groupScopes,
   includesHighRiskScope
 } from "@/components/account/api-key-scopes"
 import type { Loadable } from "../shared"
-
-/** Prototype-only copy, in sentence case (a Kumo rule). */
-const COPY = {
-  custom: "Custom",
-  chooseScopes: "Choose scopes one by one",
-  customDescription: "Your own choice of scopes.",
-  noScopesWarning: "This key has no scopes, so it cannot call the API."
-} as const
 
 const CUSTOM_PRESET = "custom"
 
@@ -87,7 +79,7 @@ interface ScopePickerProps {
 
 /**
  * What an API key may do: a preset to start from, then each scope by group,
- * as on the current page. Choosing scopes by hand makes the preset "Custom".
+ * as on the older page. Choosing scopes by hand makes the preset "Custom".
  */
 export function ScopePicker({
   idPrefix,
@@ -99,6 +91,7 @@ export function ScopePicker({
   requireOne = true
 }: ScopePickerProps) {
   const t = useTranslations("account.apiKeys")
+  const tKumo = useTranslations("kumo.account")
   const groupLabel = useGroupLabel()
   const data = catalog.status === "ready" ? catalog.data : undefined
   const presets = data?.presets ?? []
@@ -109,7 +102,7 @@ export function ScopePicker({
   const presetDescription = matched
     ? matched.description
     : value.length > 0
-      ? COPY.customDescription
+      ? tKumo("scopes.customDescription")
       : undefined
   const higherRisk =
     matched?.high_risk === true ||
@@ -182,7 +175,7 @@ export function ScopePicker({
             }}
             renderValue={(id) =>
               id === CUSTOM_PRESET
-                ? COPY.custom
+                ? t("presetCustom")
                 : presets.find((item) => item.id === id)?.label
             }
             disabled={disabled || presets.length === 0}
@@ -197,7 +190,7 @@ export function ScopePicker({
             ))}
             {presetValue === CUSTOM_PRESET && (
               <Select.Option value={CUSTOM_PRESET} disabled>
-                {COPY.custom}
+                {t("presetCustom")}
               </Select.Option>
             )}
           </Select>
@@ -206,7 +199,7 @@ export function ScopePicker({
 
           <Collapsible.Root open={listOpen} onOpenChange={setOpen}>
             <Collapsible.DefaultTrigger>
-              {COPY.chooseScopes}
+              {tKumo("scopes.choose")}
             </Collapsible.DefaultTrigger>
             <Collapsible.DefaultPanel>
               <div className="grid grid-cols-1 gap-5">
@@ -252,7 +245,7 @@ export function ScopePicker({
 
       {data && value.length === 0 && (
         <Warning id={scopesHintId(idPrefix)}>
-          {requireOne ? t("scopesRequired") : COPY.noScopesWarning}
+          {requireOne ? t("scopesRequired") : tKumo("scopes.noneWarning")}
         </Warning>
       )}
     </div>
@@ -276,6 +269,7 @@ export function ScopeSummary({
   muted = false
 }: ScopeSummaryProps) {
   const t = useTranslations("account.apiKeys")
+  const tKumo = useTranslations("kumo.account")
 
   if (scopes.length === 0) {
     return muted ? (
@@ -285,7 +279,7 @@ export function ScopeSummary({
     ) : (
       <span
         className="inline-flex items-center gap-1.5 whitespace-nowrap text-kumo-warning"
-        title={COPY.noScopesWarning}
+        title={tKumo("scopes.noneWarning")}
       >
         <WarningIcon aria-hidden="true" weight="fill" />
         {t("noScopes")}
