@@ -26,7 +26,7 @@ type PreProps = ComponentProps<"pre"> & {
   __pnpmCommand__?: string
 }
 
-/** The content's own components also take a className, for the older design. */
+/** The content's own components also take a className, for the current design. */
 type ContentProps = { children?: ReactNode; className?: string }
 
 /**

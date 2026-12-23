@@ -62,7 +62,6 @@ export function AppConsole({
   appEnabled
 }: AppConsoleProps) {
   const t = useTranslations("appboxmanager.appDetail")
-  const tCommon = useTranslations("kumo.common")
   const [viewerStatus, setViewerStatus] = useState<ViewerStatus>("idle")
   const [viewerError, setViewerError] = useState<string | null>(null)
   const [retryToken, setRetryToken] = useState(0)
@@ -352,7 +351,7 @@ export function AppConsole({
   } else if (isLoading) {
     body = (
       <div className="flex min-h-80 items-center justify-center gap-2 text-kumo-subtle">
-        <Loader size="sm" aria-label={tCommon("loading")} />
+        <Loader size="sm" />
         <span>{t("consoleLoading")}</span>
       </div>
     )
@@ -421,7 +420,7 @@ export function AppConsole({
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/55 text-white">
               <div className="flex items-center gap-2">
                 {viewerStatus === "connecting" ? (
-                  <Loader size="sm" aria-label={tCommon("loading")} />
+                  <Loader size="sm" />
                 ) : (
                   <WarningCircleIcon aria-hidden size={16} />
                 )}

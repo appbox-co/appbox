@@ -275,9 +275,7 @@ for (const status of ["online", "offline", "inactive", "frozen"]) {
   )
   calls.length = 0
   for (const button of controls.filter(
-    (node) =>
-      label(node) === "kumo.common.confirm" ||
-      label(node) === "uninstall"
+    (node) => label(node) === "Confirm" || label(node) === "uninstall"
   ))
     button.props.onClick?.()
   assert.equal(

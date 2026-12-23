@@ -40,6 +40,37 @@ import { AppIcon } from "../ui/app-icon"
 import { type StripApp } from "../ui/app-strip"
 import { notificationIcon } from "./notifications"
 
+/**
+ * Prototype-only copy, in English and sentence case (a Kumo rule the existing
+ * translation strings do not follow) until the direction is agreed.
+ */
+const COPY = {
+  greeting: (name: string) => `Welcome back, ${name}`,
+  search: "Search apps, Appboxes and pages",
+  announcement: "New",
+  appboxes: "Appboxes",
+  apps: "Apps",
+  recents: "Recent activity",
+  noApps: "No apps installed yet.",
+  recommended: "Recommended",
+  twoFactorTitle: "Two-factor authentication is off",
+  twoFactorMeta: "Account security",
+  twoFactorAction: "Enable 2FA",
+  lowQuotaTitle: (name: string) => `${name} is low on storage`,
+  lowQuotaMeta: (used: string, total: string) =>
+    `Storage · ${used} of ${total} used`,
+  throttledTitle: (name: string) => `${name} is being throttled`,
+  throttledMeta: "Network",
+  suspendedTitle: (name: string) => `${name} is suspended`,
+  suspendedMeta: "Billing",
+  viewAppbox: "View Appbox",
+  yourAppboxes: "Your Appboxes",
+  addAppbox: "Add Appbox",
+  newestApps: "New in the App Store",
+  recentlyUpdated: "Recently updated",
+  blog: "From the blog"
+} as const
+
 export interface HomeViewProps {
   userName: string
   showTwoFactorPrompt: boolean
@@ -67,7 +98,6 @@ function Key({ children }: { children: ReactNode }) {
 
 /** Looks like a search field, opens the ⌘K palette. */
 function SearchBox() {
-  const t = useTranslations("kumo.shell")
   const openSearch = useQuickSearch()
 
   return (
@@ -78,9 +108,7 @@ function SearchBox() {
         className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-xl bg-kumo-base px-3 text-left text-kumo-placeholder shadow-xs ring ring-kumo-line outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand"
       >
         <MagnifyingGlassIcon size={16} className="shrink-0 text-kumo-subtle" />
-        <span className="min-w-0 flex-1 truncate">
-          {t("searchPlaceholder")}
-        </span>
+        <span className="min-w-0 flex-1 truncate">{COPY.search}</span>
         <span aria-hidden="true" className="flex shrink-0 items-center gap-1">
           <Key>⌘</Key>
           <Key>K</Key>
@@ -255,15 +283,13 @@ interface Recommendation {
 /** Things that need the user's attention, derived from account and Appbox state. */
 function buildRecommendations(
   showTwoFactorPrompt: boolean,
-  cylos: CyloSummary[],
-  t: ReturnType<typeof useTranslations>,
-  enableTwoFactorLabel: string
+  cylos: CyloSummary[]
 ): Recommendation[] {
   const items: Recommendation[] = []
 
   for (const cylo of cylos) {
     const appbox = {
-      action: t("viewAppbox"),
+      action: COPY.viewAppbox,
       href: kumoRoutes.appbox(cylo.id)
     }
     if (cylo.status === "suspended") {
@@ -271,8 +297,8 @@ function buildRecommendations(
         id: `suspended-${cylo.id}`,
         tone: "danger",
         icon: WarningCircleIcon,
-        title: t("suspendedTitle", { name: cylo.name }),
-        meta: t("billing"),
+        title: COPY.suspendedTitle(cylo.name),
+        meta: COPY.suspendedMeta,
         ...appbox
       })
     }
@@ -281,11 +307,11 @@ function buildRecommendations(
         id: `quota-${cylo.id}`,
         tone: "danger",
         icon: WarningCircleIcon,
-        title: t("lowQuotaTitle", { name: cylo.name }),
-        meta: t("lowQuotaMeta", {
-          used: formatStorageGB(cylo.storage_used),
-          total: formatStorageGB(cylo.storage_total)
-        }),
+        title: COPY.lowQuotaTitle(cylo.name),
+        meta: COPY.lowQuotaMeta(
+          formatStorageGB(cylo.storage_used),
+          formatStorageGB(cylo.storage_total)
+        ),
         ...appbox
       })
     }
@@ -294,8 +320,8 @@ function buildRecommendations(
         id: `throttled-${cylo.id}`,
         tone: "warning",
         icon: WarningIcon,
-        title: t("throttledTitle", { name: cylo.name }),
-        meta: t("network"),
+        title: COPY.throttledTitle(cylo.name),
+        meta: COPY.throttledMeta,
         ...appbox
       })
     }
@@ -306,9 +332,9 @@ function buildRecommendations(
       id: "two-factor",
       tone: "warning",
       icon: ShieldWarningIcon,
-      title: t("twoFactorTitle"),
-      meta: t("accountSecurity"),
-      action: enableTwoFactorLabel,
+      title: COPY.twoFactorTitle,
+      meta: COPY.twoFactorMeta,
+      action: COPY.twoFactorAction,
       href: kumoRoutes.twoFactor
     })
   }
@@ -317,13 +343,12 @@ function buildRecommendations(
 }
 
 function Recommended({ items }: { items: Recommendation[] }) {
-  const t = useTranslations("kumo.dashboard")
   if (items.length === 0) return null
 
   return (
     <section className="grid grid-cols-1 gap-3">
       <h2 className="flex items-center gap-2 text-base font-semibold">
-        {t("recommended")}
+        {COPY.recommended}
         <CountChip count={items.length} />
       </h2>
       <ul className="grid grid-cols-1 gap-2">
@@ -405,15 +430,13 @@ function Appboxes({
   apps: ReadonlyMap<number, StripApp[]>
 }) {
   const tc = useTranslations("common")
-  const tManager = useTranslations("appboxmanager.cylos")
-  const tSidebar = useTranslations("dashboard.sidebar")
 
   return (
     <section className="grid grid-cols-1 gap-3">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-base font-semibold">{tManager("title")}</h2>
+        <h2 className="text-base font-semibold">{COPY.yourAppboxes}</h2>
         <LinkButton href="/" variant="secondary" size="sm" icon={PlusIcon}>
-          {tSidebar("add_appbox")}
+          {COPY.addAppbox}
         </LinkButton>
       </div>
 
@@ -472,8 +495,6 @@ export function HomeView({
   const t = useTranslations("dashboard")
   const tn = useTranslations("dashboard.notifications")
   const tc = useTranslations("common")
-  const tKumo = useTranslations("kumo.dashboard")
-  const tSidebar = useTranslations("dashboard.sidebar")
 
   const cylos = services.status === "ready" ? services.data : []
   const appsByCylo = apps.status === "ready" ? apps.data : NO_APPS
@@ -509,7 +530,7 @@ export function HomeView({
             href={`/blog/${latestPost.slug}`}
             className="flex max-w-full items-center gap-2 rounded-full bg-kumo-base py-1 ps-1 pe-3 text-kumo-default no-underline shadow-xs ring ring-kumo-line outline-none hover:bg-kumo-tint focus-visible:ring-2 focus-visible:ring-kumo-brand"
           >
-            <Badge variant="blue">{tKumo("new")}</Badge>
+            <Badge variant="blue">{COPY.announcement}</Badge>
             <span className="truncate">{latestPost.title}</span>
             <ArrowRightIcon
               aria-hidden="true"
@@ -519,14 +540,14 @@ export function HomeView({
           </Link>
         )}
         <h1 className="text-center text-3xl font-semibold">
-          {tKumo("greeting", { name: userName })}
+          {COPY.greeting(userName)}
         </h1>
         <SearchBox />
       </header>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
         <LinkList
-          title={tSidebar("appboxes")}
+          title={COPY.appboxes}
           count={services.status === "ready" ? cylos.length : undefined}
           href={kumoRoutes.appboxes}
           state={services}
@@ -549,11 +570,11 @@ export function HomeView({
         </LinkList>
 
         <LinkList
-          title={tKumo("apps")}
+          title={COPY.apps}
           count={allApps.status === "ready" ? allApps.data.length : undefined}
           href={kumoRoutes.installedApps}
           state={allApps}
-          emptyMessage={tKumo("noApps")}
+          emptyMessage={COPY.noApps}
           errorMessage={tc("errors.loadAppsFailed")}
         >
           {({ app, cylo }) => (
@@ -569,7 +590,7 @@ export function HomeView({
         </LinkList>
 
         <LinkList
-          title={tKumo("recentActivity")}
+          title={COPY.recents}
           state={notifications}
           emptyMessage={t("notifications.empty")}
           errorMessage={tc("errors.loadNotificationsFailed")}
@@ -603,21 +624,14 @@ export function HomeView({
       </div>
 
       {services.status === "ready" && (
-        <Recommended
-          items={buildRecommendations(
-            showTwoFactorPrompt,
-            cylos,
-            tKumo,
-            t("twoFactor.enable")
-          )}
-        />
+        <Recommended items={buildRecommendations(showTwoFactorPrompt, cylos)} />
       )}
 
       <Appboxes services={services} apps={appsByCylo} />
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
         <LinkList
-          title={tKumo("newestApps")}
+          title={COPY.newestApps}
           href={`${kumoRoutes.appStore}?sort=newest`}
           state={newestApps}
           emptyMessage={tc("empty.noApps")}
@@ -635,7 +649,7 @@ export function HomeView({
         </LinkList>
 
         <LinkList
-          title={tKumo("recentlyUpdated")}
+          title={COPY.recentlyUpdated}
           href={`${kumoRoutes.appStore}?sort=updated`}
           state={recentlyUpdated}
           emptyMessage={tc("empty.noRecentlyUpdated")}
@@ -653,8 +667,8 @@ export function HomeView({
         </LinkList>
 
         <LinkList
-          title={tKumo("fromBlog")}
-          href={kumoRoutes.blog}
+          title={COPY.blog}
+          href="/blog"
           state={blogPosts}
           emptyMessage={tc("empty.noBlogPosts")}
           errorMessage={tc("errors.loadBlogFailed")}

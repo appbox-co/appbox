@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { useTranslations } from "next-intl"
 import {
   Button,
   Input,
@@ -22,7 +21,7 @@ import { FieldError, withRequiredMark } from "../ui/field-parts"
 
 /**
  * One field of a custom button's form: the custom buttons' share of the
- * older design's FormFieldRenderer. It covers the types a button field can
+ * current design's FormFieldRenderer. It covers the types a button field can
  * map to (select, toggle, textarea, password, number, email and text).
  *
  * The install dialog's own field renderer is not reused because it treats
@@ -40,7 +39,6 @@ export function ActionFormField({
   error?: string
   onChange: (next: Parameters<typeof toFieldValue>[0]) => void
 }) {
-  const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -56,7 +54,7 @@ export function ActionFormField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the older design: the value seeds the
+          // Uncontrolled, as in the current design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}
@@ -116,11 +114,7 @@ export function ActionFormField({
               <InputGroup.Button
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
-                aria-label={
-                  showPassword
-                    ? tCommon("hidePassword")
-                    : tCommon("showPassword")
-                }
+                aria-label={showPassword ? "Hide password" : "Show password"}
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
               />
@@ -137,7 +131,7 @@ export function ActionFormField({
                 setShowPassword(true)
               }}
             >
-              {tCommon("generatePassword")}
+              {config.generatePasswordLabel ?? "Generate password"}
             </Button>
           ) : null}
         </div>

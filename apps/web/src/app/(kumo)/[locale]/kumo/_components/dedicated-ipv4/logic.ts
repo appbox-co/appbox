@@ -8,13 +8,6 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 /** How an app picks up an address of its own, which decides when it works. */
 export type AppKind = "docker" | "linux-vps" | "windows-vps"
 
-/** The message that names each kind of app, under `kumo.ipv4`. */
-export const APP_KIND_KEYS = {
-  docker: "kind.docker",
-  "linux-vps": "kind.linuxVps",
-  "windows-vps": "kind.windowsVps"
-} as const satisfies Record<AppKind, string>
-
 /**
  * A Docker app takes an address at once, a Windows VPS within ten minutes
  * and a Linux VPS when it restarts after those ten minutes. The API keeps a

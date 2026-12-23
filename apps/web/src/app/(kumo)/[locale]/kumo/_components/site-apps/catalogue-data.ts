@@ -1,6 +1,6 @@
 /*
  * Data for the public catalogue and app pages, read on the server from the
- * public API (no sign-in). Every request is cached by fetch, as on the older
+ * public API (no sign-in). Every request is cached by fetch, as on the current
  * marketing pages, so these calls cost little after the first.
  */
 import { cache } from "react"
@@ -25,6 +25,32 @@ export interface ListedApp extends CardApp {
   updated_version: string
   /** Its first screenshot, for the featured cards. */
   cover: ScreenshotImage | null
+}
+
+/**
+ * At most this many API requests at once. On a cold cache the catalogue
+ * reads every app's details and the alternatives pages, and all at once is
+ * more than staging's API answers without errors.
+ */
+const CONCURRENT_REQUESTS = 6
+
+/** `Promise.all` over `items`, with at most CONCURRENT_REQUESTS running. */
+export async function mapLimited<T, R>(
+  items: T[],
+  read: (item: T) => Promise<R>
+) {
+  const results = new Array<R>(items.length)
+  let next = 0
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++
+      results[index] = await read(items[index])
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENT_REQUESTS, items.length) }, worker)
+  )
+  return results
 }
 
 function toListedApp(
@@ -100,8 +126,8 @@ async function listedDetails(name: string) {
  */
 export const getCatalogue = cache(async (): Promise<ListedApp[]> => {
   const apps = await getApps(true)
-  const details = await Promise.all(
-    apps.map((app) => listedDetails(app.display_name))
+  const details = await mapLimited(apps, (app) =>
+    listedDetails(app.display_name)
   )
   return apps.map((app, index) => toListedApp(app, details[index], index))
 })

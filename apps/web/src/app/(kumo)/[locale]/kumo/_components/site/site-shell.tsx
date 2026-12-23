@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, type ReactNode } from "react"
-import { useLocale, useTranslations } from "next-intl"
 import { BookOpenIcon, NewspaperIcon } from "@phosphor-icons/react"
 import { kumoRoutes } from "../kumo-routes"
 import { QuickSearchProvider, type SearchGroup } from "../quick-search"
@@ -9,8 +8,8 @@ import { AppIcon } from "../ui/app-icon"
 import { SiteHeader } from "./site-header"
 import type { SiteSearchData } from "./site-search"
 
-const formatDate = (iso: string, locale: string) =>
-  new Date(iso).toLocaleDateString(locale === "en" ? "en-GB" : locale, {
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -30,14 +29,11 @@ export function SiteShell({
   footer: ReactNode
   children: ReactNode
 }) {
-  const t = useTranslations("kumo.site")
-  const tSite = useTranslations("site")
-  const locale = useLocale()
   const groups = useMemo<SearchGroup[]>(
     () => [
       {
         id: "apps",
-        label: tSite("navigation.apps"),
+        label: "Apps",
         items: search.apps.map((app) => ({
           id: `app-${app.name}`,
           title: app.name,
@@ -48,7 +44,7 @@ export function SiteShell({
       },
       {
         id: "docs",
-        label: tSite("words.docs"),
+        label: "Docs",
         items: search.docs.map((doc) => ({
           id: `doc-${doc.href}`,
           title: doc.title,
@@ -59,21 +55,24 @@ export function SiteShell({
       },
       {
         id: "blog",
-        label: tSite("navigation.blog"),
+        label: "Blog",
         items: search.posts.map((post) => ({
           id: `post-${post.href}`,
           title: post.title,
-          context: formatDate(post.date, locale),
+          context: formatDate(post.date),
           href: post.href,
           icon: <NewspaperIcon size={16} />
         }))
       }
     ],
-    [search, tSite, locale]
+    [search]
   )
 
   return (
-    <QuickSearchProvider groups={groups} placeholder={t("searchPlaceholder")}>
+    <QuickSearchProvider
+      groups={groups}
+      placeholder="Search apps, docs and blog posts"
+    >
       <div className="ks-page">
         <div className="ks-frame">
           <SiteHeader appCount={search.apps.length} />

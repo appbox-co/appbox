@@ -9,7 +9,9 @@ function KumoResetPassword() {
   const { token } = useParams<{ token: string }>()
 
   return (
-    <AuthFrame>
+    <AuthFrame
+      currentDesignHref={`/forgot/verify/${encodeURIComponent(token)}`}
+    >
       <ResetPasswordView token={token} />
     </AuthFrame>
   )

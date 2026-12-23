@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale } from "next-intl"
 import { cn } from "@cloudflare/kumo"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import { useCyloBandwidth, useCyloDiskQuota } from "@/api/cylos/hooks/use-cylos"
@@ -12,10 +12,19 @@ import {
   type UsageFigures
 } from "./usage-summary"
 
+const COPY = {
+  usage: "Usage",
+  details: "Details",
+  plan: "Plan",
+  server: "Server",
+  address: "Address",
+  created: "Created"
+} as const
+
 /**
  * The Appbox's usage figures. Storage and bandwidth prefer the live values
  * pushed over the socket and fall back to the ones in the Appbox record, as
- * the older design does.
+ * the current design does.
  */
 function useCyloUsage(cylo: CyloDetail, userId?: number): UsageFigures {
   const { data: quota } = useCyloDiskQuota(cylo.id)
@@ -48,27 +57,25 @@ export function CyloUsageStrip({ cylo, userId }: CyloUsageProps) {
 
 /** The same figures, and the Appbox's details, for the shell's right-hand column. */
 export function CyloUsageRail({ cylo, userId }: CyloUsageProps) {
-  const t = useTranslations("kumo.appbox")
-  const tCommon = useTranslations("kumo.common")
   const locale = useLocale()
   const figures = useCyloUsage(cylo, userId)
   const created = cylo.created_at ? new Date(cylo.created_at) : null
 
   return (
     <>
-      <UsageRailSection title={t("usage")} figures={figures} />
+      <UsageRailSection title={COPY.usage} figures={figures} />
 
       <div className="p-4">
         <section className="rounded-lg bg-kumo-base px-4 pt-3.5 pb-2 shadow-xs ring ring-kumo-line">
-          <h2 className="font-medium">{tCommon("details")}</h2>
+          <h2 className="font-medium">{COPY.details}</h2>
           <dl className="mt-1.5 grid grid-cols-1 divide-y divide-kumo-hairline">
             {(
               [
-                [t("plan"), cylo.package_name, false],
-                [t("server"), cylo.server_name, true],
-                [t("address"), cylo.server_host, true],
+                [COPY.plan, cylo.package_name, false],
+                [COPY.server, cylo.server_name, true],
+                [COPY.address, cylo.server_host, true],
                 [
-                  t("created"),
+                  COPY.created,
                   created && !Number.isNaN(created.getTime())
                     ? created.toLocaleDateString(locale, {
                         month: "short",

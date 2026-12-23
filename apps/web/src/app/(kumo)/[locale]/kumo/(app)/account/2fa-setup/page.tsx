@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { useTranslations } from "next-intl"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   use2FAStatus,
@@ -11,6 +10,8 @@ import {
   useRegenerateRecoveryCodes,
   useVerify2FA
 } from "@/api/account/hooks/use-account"
+import { passkeysEnabled } from "@/config/passkeys"
+import { ROUTES } from "@/constants/routes"
 import { useRouter } from "@/i18n/routing"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../_lib/use-account-shell"
@@ -19,9 +20,10 @@ import { TwoFactorView } from "../../../_components/account/two-factor-view"
 import { AppShell } from "../../../_components/app-shell"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
-/** The two-factor authentication page, on live account data. */
+const TITLE = "Two-factor authentication"
+
+/** Kumo prototype of the two-factor authentication page, on live account data. */
 export default function KumoTwoFactorPage() {
-  const t = useTranslations("kumo.account")
   const router = useRouter()
   const queryClient = useQueryClient()
   const { user, logout } = useAuth()
@@ -35,7 +37,7 @@ export default function KumoTwoFactorPage() {
   const regenerate = useRegenerateRecoveryCodes()
   const disable2FA = useDisable2FA()
 
-  // As on the older page: the session's own flag is checked fresh on every
+  // As on the current page: the session's own flag is checked fresh on every
   // page load, so it is safe to show at once; the status request overrides it
   // when it answers, and adds the detail.
   const enabled =
@@ -44,12 +46,17 @@ export default function KumoTwoFactorPage() {
     user.two_factor_enabled
 
   return (
-    <AppShell width="narrow" title={t("twoFactor.title")} {...shell}>
+    <AppShell
+      width="narrow"
+      title={TITLE}
+      currentDesignHref={ROUTES.TWO_FACTOR_SETUP}
+      {...shell}
+    >
       <TwoFactorView
         enabled={enabled}
         status={twoFactorStatus}
         onStartSetup={() => generate2FA.mutateAsync()}
-        // The older page's steps, unchanged: turning two-factor on ends the
+        // The current page's steps, unchanged: turning two-factor on ends the
         // session on the server, so this page stops asking it for anything
         // and clears its own copy before the recovery codes are shown.
         onVerify={async (code) => {
@@ -68,7 +75,7 @@ export default function KumoTwoFactorPage() {
         onRegenerate={(code) => regenerate.mutateAsync({ code })}
         onDisable={(code) => disable2FA.mutateAsync({ code })}
         onDisabled={() => logout()}
-        passkeys={<PasskeysPanel />}
+        passkeys={passkeysEnabled && <PasskeysPanel />}
       />
     </AppShell>
   )
