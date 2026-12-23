@@ -1,5 +1,4 @@
 import { ApiError, apiPost } from "@/api/client"
-import { clearLocalSession } from "@/lib/auth/clear-local-session"
 import { getSafeAuthRedirect } from "@/lib/auth/safe-redirect"
 import { localiseDestination } from "./localise-destination"
 import { getPasskey, PasskeyCancelled } from "./webauthn"
@@ -169,25 +168,6 @@ interface PasskeyChallenge {
 }
 
 /**
- * Sends a passkey request, which carries this browser's session cookie if it
- * still has one. The API refuses the request when that session has ended,
- * for example because the person signed out on another device, so the cookie
- * is removed and the request sent once more.
- */
-async function passkeyPost<T>(endpoint: string, body: unknown): Promise<T> {
-  try {
-    return await apiPost<T>(endpoint, body)
-  } catch (error) {
-    const sessionRefused =
-      error instanceof ApiError &&
-      error.message.toLowerCase().includes("malformed auth token")
-    if (!sessionRefused) throw error
-    await clearLocalSession()
-    return apiPost<T>(endpoint, body)
-  }
-}
-
-/**
  * Passkey sign-in goes straight to the API, not through a route handler as
  * the password does: the API limits passkey sign-ins per IP address, and
  * behind a route handler every visitor would share the web server's. The
@@ -199,7 +179,7 @@ async function passkeySignIn(
 ): Promise<PasskeyResult> {
   let challenge: PasskeyChallenge
   try {
-    challenge = await passkeyPost<PasskeyChallenge>(
+    challenge = await apiPost<PasskeyChallenge>(
       "users/authenticate/passkey/options",
       {}
     )
@@ -218,7 +198,7 @@ async function passkeySignIn(
       conditional,
       signal
     })
-    await passkeyPost("users/authenticate/passkey", {
+    await apiPost("users/authenticate/passkey", {
       challenge_token: challenge.challenge_token,
       credential
     })

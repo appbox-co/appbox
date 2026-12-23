@@ -1821,7 +1821,8 @@
       "reauthDescription": "アプリを接続するには、最近のサインインが必要です。続行するにはパスワードを入力してください。",
       "redirectApp": "<code>{scheme}</code> アプリ",
       "returningApp": "{scheme} アプリを開いています",
-      "cancelAndReturnApp": "キャンセルして {scheme} アプリを開く"
+      "cancelAndReturnApp": "キャンセルして {scheme} アプリを開く",
+      "allScopes": "すべてのスコープから選択"
     },
     "error": {
       "metaTitle": "接続に失敗しました",
@@ -1902,7 +1903,8 @@
       "hidePassword": "パスワードを非表示",
       "copied": "コピーしました",
       "loading": "読み込み中",
-      "generatePassword": "パスワードを生成"
+      "generatePassword": "パスワードを生成",
+      "retry": "再試行"
     },
     "shell": {
       "quickSearch": "クイック検索",
@@ -1948,7 +1950,9 @@
       "enterRecoveryCode": "復旧コードを 1 つ入力してください",
       "passwordResetPasskeys": "パスワードをリセットしました。アカウントのパスキーはすべて削除されています。サインイン後、二要素認証のページから追加し直してください。",
       "or": "または",
-      "signInWithPasskey": "パスキーでサインイン"
+      "signInWithPasskey": "パスキーでサインイン",
+      "checkFailedTitle": "ログイン状態を確認できませんでした",
+      "checkFailedDescription": "ログアウトはされていません。1分ほど待ってから、もう一度お試しください。"
     },
     "site": {
       "searchPlaceholder": "アプリ、ドキュメント、ブログ記事を検索",
@@ -2592,7 +2596,7 @@
         "linuxVps": "Linux VPS",
         "windowsVps": "Windows VPS"
       },
-      "linuxRestartNote": "Linux VPS では、再起動時にアドレスの変更が反映されます。変更後は 10 分待ってから、VPS のページで再起動してください。",
+      "linuxRestartNote": "Linux VPS では、再起動時にアドレスの変更が反映されます。",
       "assignTitle": "{address} の割り当て",
       "assignToAppTitle": "{app} にアドレスを割り当てる",
       "assignDescription": "どちらを選んでもアドレスはお客様のもので、後から移すこともできます。",
@@ -2606,14 +2610,16 @@
       "amsterdamOnly": "専用 IPv4 を利用できるのは、アムステルダムの Appbox のみです。",
       "useFor": "用途",
       "oneApp": "1 つのアプリ",
-      "useAllHint": "各アプリは、今使っているポートのままこのアドレスで応答します。ポート 80 と 443 の Web アドレスは、Appbox のプライマリアドレスに移ります。",
+      "useAllHint": "各アプリは、今使っているポートのままこのアドレスで応答します。ポート 80 と 443 の Web アドレスは、引き続き共有プロキシを経由します。",
       "useOneHint": "80 と 443 を含め、アドレスのすべてのポートがこのアプリにつながります。",
       "app": "アプリ",
       "chooseApp": "アプリを選択",
       "noApps": "この Appbox には、アドレスを割り当てられるアプリがありません。",
       "timingAll": "数秒でアプリがこのアドレスで応答します。",
       "timingDocker": "数秒で {app} がこのアドレスで応答します。",
-      "timingWindows": "約 10 分以内に、再起動なしで {app} にアドレスが追加されます。VPS が起動している必要があります。",
+      "timingWindows": "約 5 分以内に、再起動なしで {app} にアドレスが追加されます。",
+      "restartTitle": "VPS の再起動後に有効になります",
+      "restartDescription": "{app} は次回起動時にアドレスを取得します。割り当てた後、アプリのページから再起動してください。",
       "makePrimaryLabel": "プライマリアドレスにする",
       "makePrimaryHint": "{target} からの新しい送信接続は、{current} ではなくこのアドレスから発信されます。",
       "firstIsPrimary": "{target} の最初のアドレスになるため、プライマリになります。{target} からの新しい送信接続はこのアドレスから発信されます。",
@@ -2625,9 +2631,10 @@
       "unassignLastApp": "これは {app} の最後のアドレスです。このアプリの送信接続は、このアドレスから発信されなくなります。",
       "disconnects": "IRC セッションやダウンロードなど、{target} からインターネットへの接続中の通信は切断されます。再接続すると新しいアドレスが使われます。",
       "assigned": "{address} を {target} に割り当てました。",
+      "restartToUse": "使い始めるには {app} を再起動してください。",
       "primaryChanged": "{address} がプライマリアドレスになりました。",
       "unassignedToast": "{address} の割り当てを解除しました。",
-      "appliedLater": "変更は 10 分以内にサーバーに適用されます。",
+      "appliedLater": "変更は 5 分以内にサーバーに適用されます。",
       "actionFailed": "処理に失敗しました。しばらくしてからもう一度お試しください。",
       "customPorts": "カスタムポート",
       "customPortsCount": "カスタムポート（{count}）",
@@ -2655,8 +2662,8 @@
       "howTitle": "仕組み",
       "readGuide": "ガイドを読む",
       "howAllTitle": "Appbox のすべてのアプリ",
-      "howAll": "各アプリは、今使っているポートのままこのアドレスで応答します。ポート 80 と 443 の Web アドレスは、Appbox のプライマリアドレスに移ります。割り当ては数秒で完了します。",
-      "howOne": "80 と 443 を含むすべてのポートで、アドレスはそのアプリ専用になります。反映されるのは、Docker アプリは数秒以内、Windows VPS は約 10 分以内です。Linux VPS では、再起動時にアドレスの変更が反映されます。変更後は 10 分待ってから、VPS のページで再起動してください。",
+      "howAll": "各アプリは、今使っているポートのままこのアドレスで応答します。ポート 80 と 443 の Web アドレスは、引き続き共有プロキシを経由します。割り当ては数秒で完了します。",
+      "howOne": "80 と 443 を含むすべてのポートで、アドレスはそのアプリ専用になります。反映されるのは、Docker アプリは数秒以内、Windows VPS は約 5 分以内、Linux VPS は次回の再起動時です。",
       "howOutboundTitle": "送信接続",
       "howOutbound": "新しい送信接続はプライマリアドレスから発信されます。全アプリでは Appbox の、単独のアプリではそのアプリのプライマリアドレスです。",
       "howPriceTitle": "料金と対象地域",
@@ -2836,6 +2843,29 @@
         "newCodes": "新しい復旧コード",
         "copyAll": "すべてコピー"
       }
+    },
+    "abuseComplainant": {
+      "intro": "ご報告ありがとうございます。このページでいつでも状況を確認でき、下のメッセージで情報を追加できます。",
+      "introClosed": "ご報告ありがとうございます。この報告は終了したため、メッセージを追加できません。新しい情報がある場合は、<email>abusebox@appbox.co</email> までメールでお知らせください。",
+      "policyLink": "不正利用報告に必要な内容",
+      "resolve": "解決して終了",
+      "resolveTitle": "この報告を解決済みにしますか?",
+      "resolveDescription": "この案件は終了します。このページから再開することはできません。",
+      "resolveFailed": "報告を終了できませんでした。もう一度お試しください。",
+      "closedTitle": "報告を終了しました",
+      "closedDescription": "ありがとうございます。ご利用のリンクは使えなくなったため、この報告への新しいリンクをメールでお送りしました。",
+      "yourReport": "あなたの報告",
+      "messages": "メッセージ",
+      "reportId": "報告 ID",
+      "allegedDate": "申し立てられた日付",
+      "notifier": "申立人",
+      "ip": "IP アドレス",
+      "port": "ポート",
+      "filename": "ファイル名",
+      "noLinkTitle": "リンクが無効か、見つかりません",
+      "noLinkDescription": "このページを開くには、不正利用報告のメールに記載されたリンクが必要です。お送りしたメールから開いてください。",
+      "notFoundTitle": "報告が見つかりません",
+      "notFoundDescription": "この報告は存在しないか、リンクの有効期限が切れている可能性があります。"
     },
     "comments": {
       "title": "コメント",

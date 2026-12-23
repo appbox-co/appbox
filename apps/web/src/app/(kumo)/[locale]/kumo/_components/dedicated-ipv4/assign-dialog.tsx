@@ -280,7 +280,8 @@ export function AssignDialog({
             <Banner
               variant="alert"
               icon={<WarningCircleIcon weight="fill" />}
-              text={t("linuxRestartNote")}
+              title={t("restartTitle")}
+              description={t("restartDescription", { app: targetName })}
             />
           ) : (
             <Banner
