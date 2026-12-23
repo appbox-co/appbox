@@ -10,6 +10,7 @@ import {
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { ApiError } from "@/api/client"
 import { routing } from "@/i18n/routing"
+import { clearLocalSession } from "@/lib/auth/clear-local-session"
 import { returnTo } from "@/lib/auth/requested-path"
 
 function readCookie(name: string) {
@@ -62,14 +63,6 @@ function isBlacklistedTokenError(error: unknown) {
     error.status === 403 &&
     error.message.toLowerCase().includes("malformed auth token")
   )
-}
-
-function clearLocalSession() {
-  return fetch("/api/auth/logout?local=1", {
-    method: "POST",
-    credentials: "include",
-    cache: "no-store"
-  }).catch(() => {})
 }
 
 export function TanstackQueryProvider({
