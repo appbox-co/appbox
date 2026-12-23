@@ -466,10 +466,7 @@ export interface DnsCheckResult {
   verified: boolean
   expected_ip?: string
   resolved_ip?: string
-  /**
-   * Root domains and redirect sources: what is wrong with the records, when
-   * not verified.
-   */
+  /** What is wrong with the records, when not verified. */
   problem?: string | null
 }
 

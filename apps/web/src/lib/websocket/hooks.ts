@@ -706,6 +706,7 @@ export function useWsQueryInvalidation(wsContext?: {
             const cyloId = asCyloId(data.cylo_id)
             if (cyloId === null) break
             const migration = data as unknown as MigrationProgressData
+            const isCopyingLive = migration.copying_live === true
             queryClient.setQueryData(
               queryKeys.migration.status(cyloId),
               migration
@@ -768,6 +769,7 @@ export function useWsQueryInvalidation(wsContext?: {
                   ...prev,
                   status: "migrating",
                   is_migrating: true,
+                  is_copying_live: isCopyingLive,
                   migration_progress: nextProgress
                 }
               }
@@ -775,33 +777,55 @@ export function useWsQueryInvalidation(wsContext?: {
             queryClient.setQueriesData<CyloSummary[]>(
               { queryKey: queryKeys.cylos.all },
               (prev) =>
-                prev?.map((cylo) =>
-                  cylo.id === cyloId
-                    ? { ...cylo, status: "migrating", is_migrating: true }
-                    : cylo
-                )
-            )
-            // Keep app status chips in sync as soon as progress starts.
-            queryClient.setQueryData<InstalledApp[]>(
-              queryKeys.installedApps.byCylo(cyloId),
-              (prev) => prev?.map((app) => ({ ...app, status: "migrating" }))
-            )
-            queryClient.setQueriesData<InstalledApp[] | InstalledApp>(
-              { queryKey: queryKeys.installedApps.all },
-              (prev) => {
-                if (!prev) return prev
-                if (Array.isArray(prev)) {
-                  return prev.map((app) =>
-                    app.cylo_id === cyloId
-                      ? { ...app, status: "migrating" }
-                      : app
-                  )
-                }
-                return (prev as InstalledApp).cylo_id === cyloId
-                  ? { ...(prev as InstalledApp), status: "migrating" }
+                // The key also matches the details of one Appbox.
+                Array.isArray(prev)
+                  ? prev.map((cylo) =>
+                      cylo.id === cyloId
+                        ? {
+                            ...cylo,
+                            status: "migrating",
+                            is_migrating: true,
+                            is_copying_live: isCopyingLive
+                          }
+                        : cylo
+                    )
                   : prev
-              }
             )
+            if (isCopyingLive) {
+              // The apps are up. Any that were marked as migrating before the
+              // copy started need their own status back.
+              const isMarked = (app?: InstalledApp) =>
+                app?.cylo_id === cyloId && app.status === "migrating"
+              queryClient.invalidateQueries({
+                queryKey: queryKeys.installedApps.all,
+                predicate: ({ state }) =>
+                  Array.isArray(state.data)
+                    ? state.data.some(isMarked)
+                    : isMarked(state.data as InstalledApp | undefined)
+              })
+            } else {
+              // Keep app status chips in sync as soon as progress starts.
+              queryClient.setQueryData<InstalledApp[]>(
+                queryKeys.installedApps.byCylo(cyloId),
+                (prev) => prev?.map((app) => ({ ...app, status: "migrating" }))
+              )
+              queryClient.setQueriesData<InstalledApp[] | InstalledApp>(
+                { queryKey: queryKeys.installedApps.all },
+                (prev) => {
+                  if (!prev) return prev
+                  if (Array.isArray(prev)) {
+                    return prev.map((app) =>
+                      app.cylo_id === cyloId
+                        ? { ...app, status: "migrating" }
+                        : app
+                    )
+                  }
+                  return (prev as InstalledApp).cylo_id === cyloId
+                    ? { ...(prev as InstalledApp), status: "migrating" }
+                    : prev
+                }
+              )
+            }
             // Admin module uses a separate query-key namespace
             queryClient.invalidateQueries({
               queryKey: ["admin", "cylos", cyloId]

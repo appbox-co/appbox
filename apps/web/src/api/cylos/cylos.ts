@@ -18,6 +18,8 @@ export interface CyloSummary {
   download_used: number
   resource_multiplier: number
   is_migrating: boolean
+  /** Migrating, but its apps are still up: a live migration is copying it. */
+  is_copying_live: boolean
   is_throttled: boolean
   is_low_quota: boolean
   package_name: string
@@ -77,6 +79,8 @@ export interface CyloDetail {
   download_total: number
   resource_multiplier: number
   is_migrating: boolean
+  /** Migrating, but its apps are still up: a live migration is copying it. */
+  is_copying_live: boolean
   is_throttled: boolean
   is_low_quota: boolean
   migration_progress?: MigrationProgress
@@ -160,6 +164,7 @@ export async function getCylosSummary(userId?: number): Promise<CyloSummary[]> {
         row.resource_multiplier_current ?? row.resource_multiplier ?? 1
       ),
       is_migrating: !!row.migrating,
+      is_copying_live: row.copying_live === true,
       is_throttled: !!row.is_throttled,
       is_low_quota: !!row.low_quota,
       package_name: String(row.package_name ?? ""),
@@ -239,6 +244,7 @@ export async function getCylo(id: number): Promise<CyloDetail> {
       raw.resource_multiplier_current ?? raw.resource_multiplier ?? 1
     ),
     is_migrating: !!raw.migrating,
+    is_copying_live: raw.copying_live === true,
     is_throttled: !!raw.is_throttled,
     is_low_quota: !!raw.low_quota,
     migration_progress: migrationProgress,
