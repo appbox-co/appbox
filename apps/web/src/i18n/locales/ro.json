@@ -1841,7 +1841,8 @@
       "reauthDescription": "Conectarea unei aplicații necesită o autentificare recentă. Introdu parola pentru a continua.",
       "redirectApp": "Aplicația <code>{scheme}</code>",
       "returningApp": "Se deschide aplicația {scheme}",
-      "cancelAndReturnApp": "Anulează și deschide aplicația {scheme}"
+      "cancelAndReturnApp": "Anulează și deschide aplicația {scheme}",
+      "allScopes": "Alege dintre toate permisiunile"
     },
     "error": {
       "metaTitle": "Conectare eșuată",
@@ -1922,7 +1923,8 @@
       "hidePassword": "Ascunde parola",
       "copied": "Copiat",
       "loading": "Se încarcă",
-      "generatePassword": "Generează parolă"
+      "generatePassword": "Generează parolă",
+      "retry": "Încearcă din nou"
     },
     "shell": {
       "quickSearch": "Căutare rapidă",
@@ -1968,7 +1970,9 @@
       "enterRecoveryCode": "Introdu unul dintre codurile de recuperare",
       "passwordResetPasskeys": "Parola a fost resetată! Cheile de acces din contul tău au fost eliminate; adaugă-le din nou din pagina de autentificare cu doi factori după ce te autentifici.",
       "or": "sau",
-      "signInWithPasskey": "Autentifică-te cu o cheie de acces"
+      "signInWithPasskey": "Autentifică-te cu o cheie de acces",
+      "checkFailedTitle": "Autentificarea ta nu a putut fi verificată",
+      "checkFailedDescription": "Nu ai fost deconectat. Așteaptă un minut, apoi încearcă din nou."
     },
     "site": {
       "searchPlaceholder": "Caută aplicații, documentație și articole",
@@ -2858,6 +2862,29 @@
         "newCodes": "Coduri de recuperare noi",
         "copyAll": "Copiază tot"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Îți mulțumim pentru raport. Îl poți urmări oricând pe această pagină și poți adăuga informații în mesajele de mai jos.",
+      "introClosed": "Mulțumim pentru raport. Este închis, așa că nu mai poți adăuga mesaje. Dacă ai informații noi, scrie la <email>abusebox@appbox.co</email>.",
+      "policyLink": "Ce trebuie să conțină un raport de abuz",
+      "resolve": "Rezolvă și închide",
+      "resolveTitle": "Rezolvi acest raport?",
+      "resolveDescription": "Această acțiune închide cazul. Nu îl poți redeschide de pe această pagină.",
+      "resolveFailed": "Raportul nu a putut fi închis. Încearcă din nou.",
+      "closedTitle": "Raport închis",
+      "closedDescription": "Mulțumim. Ți-am trimis prin e-mail un link nou către acest raport, pentru că cel pe care l-ai folosit nu mai funcționează.",
+      "yourReport": "Raportul tău",
+      "messages": "Mesaje",
+      "reportId": "ID raport",
+      "allegedDate": "Data indicată",
+      "notifier": "Reclamant",
+      "ip": "Adresă IP",
+      "port": "Port",
+      "filename": "Numele fișierului",
+      "noLinkTitle": "Link nevalid sau lipsă",
+      "noLinkDescription": "Această pagină are nevoie de linkul din e-mailul despre raportul tău de abuz. Deschide-o din e-mailul pe care ți l-am trimis.",
+      "notFoundTitle": "Raportul nu a fost găsit",
+      "notFoundDescription": "Este posibil ca acest raport să nu existe sau ca linkul să fi expirat."
     },
     "comments": {
       "title": "Comentarii",

@@ -5,21 +5,8 @@ import { useCallback } from "react"
 import type { PlansData } from "@/components/ui/plans"
 import Plans from "@/components/ui/plans"
 import type { RedditCampaignAttribution } from "@/lib/reddit-campaign-attribution"
+import { directRedditOrderUrl, redditOrderUrl } from "@/lib/reddit-order-url"
 import { hasAdvertisingConsent } from "@/lib/tracking-consent"
-
-const BILLING_URL = "https://billing.appbox.co/order.php"
-const DIRECT_BILLING_PARAMS = [
-  "pid",
-  "billingcycle",
-  "promocode",
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_content",
-  "utm_term",
-  "rdt_cid",
-  "landing_id"
-]
 
 interface RedditPlansSectionProps {
   plansData: PlansData
@@ -40,30 +27,11 @@ export function RedditPlansSection({
   description,
   messages
 }: RedditPlansSectionProps) {
-  const prepareCheckoutUrl = useCallback((url: string) => {
-    if (!hasAdvertisingConsent()) return url
-
-    const orderUrl = new URL(url, window.location.origin)
-    if (orderUrl.pathname !== "/reddit/order") return url
-
-    const billingUrl = new URL(BILLING_URL)
-
-    billingUrl.searchParams.set("spage", "product")
-    billingUrl.searchParams.set("a", "add")
-
-    DIRECT_BILLING_PARAMS.forEach((param) => {
-      const value = orderUrl.searchParams.get(param)
-      if (value) {
-        billingUrl.searchParams.set(param, value)
-      }
-    })
-
-    if (!billingUrl.searchParams.get("pid")) return url
-
-    billingUrl.searchParams.set("appbox_tracking_consent", "1")
-
-    return billingUrl.toString()
-  }, [])
+  const prepareCheckoutUrl = useCallback(
+    (url: string) =>
+      hasAdvertisingConsent() ? directRedditOrderUrl(url) : url,
+    []
+  )
 
   return (
     <section id="plans-section" className="scroll-mt-4 pt-4">
@@ -80,36 +48,9 @@ export function RedditPlansSection({
       <Plans
         data={plansData.data}
         messages={messages}
-        buildBillingUrl={({ billingCycle, baseBillingUrl }) => {
-          const billingUrl = new URL(baseBillingUrl)
-          const productId = billingUrl.searchParams.get("pid")
-
-          if (!productId) {
-            return baseBillingUrl
-          }
-
-          const orderParams = new URLSearchParams()
-
-          orderParams.set("pid", productId)
-          orderParams.set("billingcycle", billingCycle)
-
-          if (landingId) {
-            orderParams.set("landing_id", landingId)
-          }
-
-          const promoCode = billingUrl.searchParams.get("promocode")
-          if (promoCode) {
-            orderParams.set("promocode", promoCode)
-          }
-
-          Object.entries(attribution).forEach(([key, value]) => {
-            if (value) {
-              orderParams.set(key, value)
-            }
-          })
-
-          return `/reddit/order?${orderParams.toString()}`
-        }}
+        buildBillingUrl={({ billingCycle, baseBillingUrl }) =>
+          redditOrderUrl(baseBillingUrl, billingCycle, landingId, attribution)
+        }
         prepareCheckoutUrl={prepareCheckoutUrl}
       />
     </section>

@@ -1841,7 +1841,8 @@
       "reauthDescription": "Conectar una app requiere un inicio de sesión reciente. Introduce tu contraseña para continuar.",
       "redirectApp": "La app <code>{scheme}</code>",
       "returningApp": "Abriendo la app {scheme}",
-      "cancelAndReturnApp": "Cancelar y abrir la app {scheme}"
+      "cancelAndReturnApp": "Cancelar y abrir la app {scheme}",
+      "allScopes": "Elegir entre todos los permisos"
     },
     "error": {
       "metaTitle": "La conexión ha fallado",
@@ -1922,7 +1923,8 @@
       "hidePassword": "Ocultar contraseña",
       "copied": "Copiado",
       "loading": "Cargando",
-      "generatePassword": "Generar contraseña"
+      "generatePassword": "Generar contraseña",
+      "retry": "Reintentar"
     },
     "shell": {
       "quickSearch": "Búsqueda rápida",
@@ -1968,7 +1970,9 @@
       "enterRecoveryCode": "Introduce uno de tus códigos de recuperación",
       "passwordResetPasskeys": "¡Contraseña restablecida correctamente! Se han eliminado las llaves de acceso de tu cuenta; vuelve a añadirlas desde la página de autenticación de dos factores cuando hayas iniciado sesión.",
       "or": "o",
-      "signInWithPasskey": "Iniciar sesión con una llave de acceso"
+      "signInWithPasskey": "Iniciar sesión con una llave de acceso",
+      "checkFailedTitle": "No se ha podido comprobar tu sesión",
+      "checkFailedDescription": "No se ha cerrado tu sesión. Espera un minuto e inténtalo de nuevo."
     },
     "site": {
       "searchPlaceholder": "Buscar apps, documentación y artículos",
@@ -2858,6 +2862,29 @@
         "newCodes": "Nuevos códigos de recuperación",
         "copyAll": "Copiar todos"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Gracias por tu informe. Puedes seguirlo en esta página en cualquier momento y añadir información en los mensajes de abajo.",
+      "introClosed": "Gracias por tu informe. Está cerrado, así que ya no puedes añadirle mensajes. Si tienes información nueva, escribe a <email>abusebox@appbox.co</email>.",
+      "policyLink": "Qué debe incluir un informe de abuso",
+      "resolve": "Resolver y cerrar",
+      "resolveTitle": "¿Resolver este informe?",
+      "resolveDescription": "Esto cierra el caso. No puedes volver a abrirlo desde esta página.",
+      "resolveFailed": "No se pudo cerrar el informe. Inténtalo de nuevo.",
+      "closedTitle": "Informe cerrado",
+      "closedDescription": "Gracias. Te hemos enviado por correo un enlace nuevo a este informe, porque el que usaste ya no funciona.",
+      "yourReport": "Tu informe",
+      "messages": "Mensajes",
+      "reportId": "ID del informe",
+      "allegedDate": "Fecha alegada",
+      "notifier": "Denunciante",
+      "ip": "Dirección IP",
+      "port": "Puerto",
+      "filename": "Nombre del archivo",
+      "noLinkTitle": "Enlace no válido o ausente",
+      "noLinkDescription": "Esta página necesita el enlace del correo de tu informe de abuso. Ábrela desde el correo que te enviamos.",
+      "notFoundTitle": "Informe no encontrado",
+      "notFoundDescription": "Es posible que este informe no exista o que el enlace haya caducado."
     },
     "comments": {
       "title": "Comentarios",

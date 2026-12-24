@@ -1841,7 +1841,8 @@
       "reauthDescription": "Az alkalmazás csatlakoztatásához friss bejelentkezés szükséges. Add meg a jelszavad a folytatáshoz.",
       "redirectApp": "A(z) <code>{scheme}</code> alkalmazás",
       "returningApp": "A(z) {scheme} alkalmazás megnyitása",
-      "cancelAndReturnApp": "Mégse, a(z) {scheme} alkalmazás megnyitása"
+      "cancelAndReturnApp": "Mégse, a(z) {scheme} alkalmazás megnyitása",
+      "allScopes": "Választás az összes jogosultság közül"
     },
     "error": {
       "metaTitle": "A csatlakozás sikertelen",
@@ -1922,7 +1923,8 @@
       "hidePassword": "Jelszó elrejtése",
       "copied": "Másolva",
       "loading": "Betöltés",
-      "generatePassword": "Jelszó generálása"
+      "generatePassword": "Jelszó generálása",
+      "retry": "Próbáld újra"
     },
     "shell": {
       "quickSearch": "Gyorskeresés",
@@ -1968,7 +1970,9 @@
       "enterRecoveryCode": "Add meg az egyik helyreállítási kódodat",
       "passwordResetPasskeys": "A jelszó sikeresen visszaállítva! A fiókodhoz tartozó azonosítókulcsokat eltávolítottuk; bejelentkezés után add hozzá őket újra a kétfaktoros hitelesítés oldalán.",
       "or": "vagy",
-      "signInWithPasskey": "Bejelentkezés azonosítókulccsal"
+      "signInWithPasskey": "Bejelentkezés azonosítókulccsal",
+      "checkFailedTitle": "Nem sikerült ellenőrizni a bejelentkezésedet",
+      "checkFailedDescription": "Nem lettél kijelentkeztetve. Várj egy percet, majd próbáld újra."
     },
     "site": {
       "searchPlaceholder": "Keresés az alkalmazások, a dokumentáció és a blog között",
@@ -2858,6 +2862,29 @@
         "newCodes": "Új helyreállítási kódok",
         "copyAll": "Összes másolása"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Köszönjük a bejelentést. Ezen az oldalon bármikor nyomon követheted, és az alábbi üzenetekben további információt adhatsz meg.",
+      "introClosed": "Köszönjük a bejelentésedet. Lezártuk, ezért már nem írhatsz hozzá üzenetet. Ha új információd van, írj a következő címre: <email>abusebox@appbox.co</email>.",
+      "policyLink": "Mit kell tartalmaznia egy visszaélési bejelentésnek",
+      "resolve": "Megoldás és lezárás",
+      "resolveTitle": "Megoldod ezt a bejelentést?",
+      "resolveDescription": "Ez lezárja az ügyet. Erről az oldalról nem tudod újra megnyitni.",
+      "resolveFailed": "A bejelentést nem sikerült lezárni. Próbáld újra.",
+      "closedTitle": "Bejelentés lezárva",
+      "closedDescription": "Köszönjük. E-mailben küldtünk egy új hivatkozást ehhez a bejelentéshez, mert az eddigi már nem működik.",
+      "yourReport": "A bejelentésed",
+      "messages": "Üzenetek",
+      "reportId": "Bejelentés azonosítója",
+      "allegedDate": "Állítólagos dátum",
+      "notifier": "Bejelentő",
+      "ip": "IP-cím",
+      "port": "Port",
+      "filename": "Fájlnév",
+      "noLinkTitle": "Érvénytelen vagy hiányzó hivatkozás",
+      "noLinkDescription": "Ehhez az oldalhoz a visszaélési bejelentésedről szóló e-mailben lévő hivatkozás szükséges. Nyisd meg az általunk küldött e-mailből.",
+      "notFoundTitle": "A bejelentés nem található",
+      "notFoundDescription": "Lehet, hogy ez a bejelentés nem létezik, vagy a hivatkozás lejárt."
     },
     "comments": {
       "title": "Hozzászólások",

@@ -1841,7 +1841,8 @@
       "reauthDescription": "Il collegamento di un'app richiede un accesso recente. Inserisci la password per continuare.",
       "redirectApp": "App <code>{scheme}</code>",
       "returningApp": "Apertura dell'app {scheme}",
-      "cancelAndReturnApp": "Annulla e apri l'app {scheme}"
+      "cancelAndReturnApp": "Annulla e apri l'app {scheme}",
+      "allScopes": "Scegli tra tutte le autorizzazioni"
     },
     "error": {
       "metaTitle": "Collegamento non riuscito",
@@ -1922,7 +1923,8 @@
       "hidePassword": "Nascondi password",
       "copied": "Copiato",
       "loading": "Caricamento",
-      "generatePassword": "Genera password"
+      "generatePassword": "Genera password",
+      "retry": "Riprova"
     },
     "shell": {
       "quickSearch": "Ricerca rapida",
@@ -1968,7 +1970,9 @@
       "enterRecoveryCode": "Inserisci uno dei tuoi codici di recupero",
       "passwordResetPasskeys": "Password reimpostata con successo! Le passkey del tuo account sono state rimosse; aggiungile di nuovo dalla pagina dell'autenticazione a due fattori dopo aver effettuato l'accesso.",
       "or": "oppure",
-      "signInWithPasskey": "Accedi con una passkey"
+      "signInWithPasskey": "Accedi con una passkey",
+      "checkFailedTitle": "Impossibile verificare il tuo accesso",
+      "checkFailedDescription": "Non sei stato disconnesso. Aspetta un minuto, poi riprova."
     },
     "site": {
       "searchPlaceholder": "Cerca app, documentazione e articoli",
@@ -2858,6 +2862,29 @@
         "newCodes": "Nuovi codici di recupero",
         "copyAll": "Copia tutti"
       }
+    },
+    "abuseComplainant": {
+      "intro": "Grazie per la segnalazione. Puoi seguirla in questa pagina in qualsiasi momento e aggiungere informazioni nei messaggi qui sotto.",
+      "introClosed": "Grazie per la tua segnalazione. È chiusa, quindi non puoi più aggiungere messaggi. Se hai nuove informazioni, scrivi a <email>abusebox@appbox.co</email>.",
+      "policyLink": "Cosa deve contenere una segnalazione di abuso",
+      "resolve": "Risolvi e chiudi",
+      "resolveTitle": "Risolvere questa segnalazione?",
+      "resolveDescription": "Il caso verrà chiuso. Non puoi riaprirlo da questa pagina.",
+      "resolveFailed": "Impossibile chiudere la segnalazione. Riprova.",
+      "closedTitle": "Segnalazione chiusa",
+      "closedDescription": "Grazie. Ti abbiamo inviato via email un nuovo link a questa segnalazione, perché quello che hai usato non funziona più.",
+      "yourReport": "La tua segnalazione",
+      "messages": "Messaggi",
+      "reportId": "ID segnalazione",
+      "allegedDate": "Data dichiarata",
+      "notifier": "Segnalante",
+      "ip": "Indirizzo IP",
+      "port": "Porta",
+      "filename": "Nome file",
+      "noLinkTitle": "Link non valido o mancante",
+      "noLinkDescription": "Questa pagina richiede il link contenuto nell'email della tua segnalazione di abuso. Aprila dall'email che ti abbiamo inviato.",
+      "notFoundTitle": "Segnalazione non trovata",
+      "notFoundDescription": "Questa segnalazione potrebbe non esistere oppure il link è scaduto."
     },
     "comments": {
       "title": "Commenti",
