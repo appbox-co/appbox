@@ -29,14 +29,6 @@ import type {
  * stay in custom-tables.tsx.
  */
 
-/** Text that stays in English, as it does in the current design. */
-const COPY = {
-  columns: "Columns",
-  close: "Close",
-  hide: (title: string) => `Hide ${title}`,
-  reveal: (title: string) => `Reveal ${title}`
-} as const
-
 /* -------------------------------------------------------------------------- */
 /*  Cells                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -79,6 +71,7 @@ export function SecretValue({
   revealing: boolean
   onToggle: () => void
 }) {
+  const tk = useTranslations("kumo.installed")
   return (
     <span className="flex items-center gap-2">
       <span className="font-mono text-[0.9em]">{text}</span>
@@ -89,7 +82,9 @@ export function SecretValue({
           variant="ghost"
           icon={revealed ? EyeSlashIcon : EyeIcon}
           loading={revealing}
-          aria-label={revealed ? COPY.hide(title) : COPY.reveal(title)}
+          aria-label={tk(revealed ? "hideSecret" : "revealSecret", {
+            title
+          })}
           onClick={onToggle}
         />
       ) : null}
@@ -137,6 +132,7 @@ export function MutationNotices({
   onRetry: (mutationId: number) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
 
   return (
     <div className="grid grid-cols-1 gap-2" aria-live="polite">
@@ -150,7 +146,7 @@ export function MutationNotices({
               needsAttention ? (
                 <WarningIcon weight="fill" />
               ) : (
-                <Loader size="sm" />
+                <Loader size="sm" aria-label={tCommon("loading")} />
               )
             }
             title={rowLabel(mutation.rowId)}
@@ -235,12 +231,14 @@ export function ColumnsMenu({
   hidden: ReadonlySet<string>
   onToggle: (name: string, visible: boolean) => void
 }) {
+  const tk = useTranslations("kumo.installed")
+
   return (
     <DropdownMenu>
       <DropdownMenu.Trigger
         render={
           <Button size="sm" icon={SlidersHorizontalIcon}>
-            {COPY.columns}
+            {tk("columns")}
           </Button>
         }
       />
@@ -264,7 +262,7 @@ export function ColumnsMenu({
 /* -------------------------------------------------------------------------- */
 
 /**
- * Enter presses the dialog's main button, as the current design's dialogs do.
+ * Enter presses the dialog's main button, as the older design's dialogs do.
  * Kumo's Dialog takes no key handler, so each layout below puts this on a
  * wrapper. The button is the enabled one marked `data-dialog-submit`.
  */
@@ -316,6 +314,7 @@ export function FormDialog({
   children,
   footer
 }: TableDialogProps) {
+  const tCommon = useTranslations("kumo.common")
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog size="lg">
@@ -351,7 +350,7 @@ export function FormDialog({
               <Button
                 variant="ghost"
                 shape="square"
-                aria-label={COPY.close}
+                aria-label={tCommon("close")}
                 icon={XIcon}
                 className="absolute end-4 top-4"
               />

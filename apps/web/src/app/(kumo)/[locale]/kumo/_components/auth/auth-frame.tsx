@@ -2,16 +2,14 @@
 
 import type { ReactNode } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { Badge, LinkButton, Select } from "@cloudflare/kumo"
+import { LinkButton, Select } from "@cloudflare/kumo"
 import { GlobeIcon } from "@phosphor-icons/react"
 import { Icons } from "@/components/shared/icons"
 import { localeNames, supportedLocales } from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
+import { kumoRoutes } from "../kumo-routes"
 import { useChangeLocale, type Locale } from "../use-change-locale"
 import { AppStrip, AppWall, useWallApps } from "./app-wall"
-
-/** Where Appbox accounts come from: buying a plan on the main site. */
-export const PLANS_HREF = "/#plans-section"
 
 function LanguageSelect() {
   const t = useTranslations("site.buttons")
@@ -43,18 +41,12 @@ function LanguageSelect() {
   )
 }
 
-interface AuthFrameProps {
-  /** The same page in the current design. */
-  currentDesignHref: string
-  children: ReactNode
-}
-
 /**
  * The signed-out pages: the form in a column of its own, and beside it a
  * panel of the catalogue's apps drifting past, since apps are what Appbox is
  * for. On a phone the panel shrinks to one row above the form.
  */
-export function AuthFrame({ currentDesignHref, children }: AuthFrameProps) {
+export function AuthFrame({ children }: { children: ReactNode }) {
   const t = useTranslations("auth.login")
   const tInstall = useTranslations("site.simple_install_promo")
   const apps = useWallApps()
@@ -67,21 +59,10 @@ export function AuthFrame({ currentDesignHref, children }: AuthFrameProps) {
             <Icons.sitename className="h-6 w-auto text-kumo-default" />
           </a>
           <div className="flex items-center gap-1.5">
-            <Badge variant="beta" className="hidden md:inline-flex">
-              Kumo prototype
-            </Badge>
-            <LinkButton
-              href={currentDesignHref}
-              variant="ghost"
-              size="sm"
-              className="hidden md:inline-flex"
-            >
-              Current design
-            </LinkButton>
             <LanguageSelect />
             <ThemeToggle />
             <LinkButton
-              href={PLANS_HREF}
+              href={kumoRoutes.plans}
               variant="secondary"
               size="sm"
               className="hidden sm:inline-flex"

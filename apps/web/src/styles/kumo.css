@@ -1,5 +1,5 @@
 /*
- * Kumo prototype stylesheet.
+ * The Kumo pages' stylesheet.
  *
  * Loaded only by the (kumo) root layout, never alongside globals.css: Kumo's
  * theme redefines Tailwind's text scale (text-base is 14px) and color-scheme,
@@ -14,7 +14,7 @@
 }
 
 /*
- * Appbox theme (option B, "softer", chosen 19 Nov 2026), so the prototype
+ * Appbox theme (option B, "softer", chosen 19 Nov 2026), so the site
  * reads as Appbox rather than Cloudflare. The layout sets data-theme="appbox"
  * on <html>.
  *
@@ -159,7 +159,7 @@
 
 /*
  * Cards: a soft shadow under the ring. Kumo has no card hook beyond
- * LayerCard, so this also matches the card recipe the prototype's own pages
+ * LayerCard, so this also matches the card recipe our own pages
  * use: a rounded, ringed box on the base colour. Setting --tw-shadow keeps
  * the ring, which Tailwind draws in the same box-shadow.
  */

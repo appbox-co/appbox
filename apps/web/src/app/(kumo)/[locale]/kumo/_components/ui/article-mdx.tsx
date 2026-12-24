@@ -26,7 +26,7 @@ type PreProps = ComponentProps<"pre"> & {
   __pnpmCommand__?: string
 }
 
-/** The content's own components also take a className, for the current design. */
+/** The content's own components also take a className, for the older design. */
 type ContentProps = { children?: ReactNode; className?: string }
 
 /**
@@ -115,7 +115,7 @@ export const articleMdxComponents = (
     )
   },
   AlertTitle: ({ children }: ContentProps) => (
-    <p className="font-semibold">{children}</p>
+    <div className="font-semibold">{children}</div>
   ),
   AlertDescription: ({ children }: ContentProps) => <div>{children}</div>,
 

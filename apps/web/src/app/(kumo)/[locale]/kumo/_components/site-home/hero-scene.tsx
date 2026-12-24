@@ -66,6 +66,7 @@ interface Row {
  */
 export function HeroScene({ icons }: { icons: AppIcons }) {
   const t = useTranslations("appboxmanager.installedApps")
+  const tHome = useTranslations("kumo.home")
   const sceneRef = useRef<HTMLDivElement>(null)
   const [added, setAdded] = useState<Row[]>([])
 
@@ -108,7 +109,7 @@ export function HeroScene({ icons }: { icons: AppIcons }) {
   return (
     <Stage width={620} height={540} sceneRef={sceneRef}>
       <div className="ks-abs ks-lift" style={{ left: 72, top: 36, width: 600 }}>
-        <Panel title="Installed apps" count={appCount} flush>
+        <Panel title={tHome("installedApps")} count={appCount} flush>
           <div className="max-h-[232px] overflow-hidden">
             <Table layout="fixed">
               <colgroup>
