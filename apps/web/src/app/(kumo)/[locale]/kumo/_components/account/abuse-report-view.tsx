@@ -16,43 +16,13 @@ import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
 import { ShortDate, useRelativeTime } from "../ui/short-date"
 import { ViewSkeleton } from "../ui/skeletons"
-import { abuseGroup, AbuseStatusBadge, type AbuseGroup } from "./abuse-status"
-
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed. Several of
- * these are hard-coded English in the current page too.
- */
-const COPY = {
-  timeline: "Timeline",
-  noTimeline: "No timeline entries yet.",
-  reportDetails: "Report details",
-  details: "Details",
-  appbox: "Appbox",
-  adminResponse: "Admin response",
-  noDescription: "No description was given.",
-  loadFailedTitle: "This report could not be loaded",
-  loadFailedHint: "It may not exist, or it may belong to another account.",
-  backToList: "Back to abuse reports"
-} as const
-
-/** What each status means for the case, as the current page words it. */
-const TIMELINE_MESSAGES: Record<number, string> = {
-  [-1]: "The case has been created and is awaiting investigation.",
-  0: "The user has resolved the case and the files have been deleted.",
-  1: "The user has not responded to the case and the files have been quarantined.",
-  2: "The case was resolved automatically and the files have been deleted.",
-  3: "The case was resolved automatically and the files were not found.",
-  4: "The case was resolved automatically and the Appbox no longer exists.",
-  5: "The case is currently being investigated.",
-  6: "The case is currently being investigated.",
-  7: "We're searching for the data.",
-  8: "The case was investigated by a team member and is now resolved.",
-  9: "The case is currently being investigated.",
-  10: "The case is currently being investigated.",
-  11: "The case is currently being investigated.",
-  12: "Closed by complainant."
-}
+import {
+  abuseCodeKey,
+  abuseGroup,
+  AbuseStatusBadge,
+  useAbuseStatusText,
+  type AbuseGroup
+} from "./abuse-status"
 
 export interface AbuseReportViewProps {
   report: Loadable<AbuseReportDetail>
@@ -76,17 +46,26 @@ const CURRENT_STEP_TONE: Record<AbuseGroup, string> = {
 }
 
 function Timeline({ entries }: { entries: AbuseTimelineEntry[] }) {
+  const t = useTranslations("kumo.account")
+  const statusText = useAbuseStatusText()
   const relativeTime = useRelativeTime()
   if (entries.length === 0) {
-    return <p className="text-kumo-subtle">{COPY.noTimeline}</p>
+    return <p className="text-kumo-subtle">{t("abuse.noTimeline")}</p>
   }
 
   return (
     <ol className="grid list-none grid-cols-1">
       {entries.map((entry, index) => {
-        const label =
-          ABUSE_STATUS_LABELS[entry.status] ?? `Status ${entry.status}`
-        const message = TIMELINE_MESSAGES[entry.status] ?? ""
+        const known = ABUSE_STATUS_LABELS[entry.status]
+        // What the step's group is worked out from.
+        const status = known ?? `Status ${entry.status}`
+        const label = known
+          ? statusText(known, entry.status).full
+          : t("abuse.unknownStatus", { code: entry.status })
+        // What each status means for the case, as the current page words it.
+        const message = known
+          ? t(`abuseTimeline.${abuseCodeKey(entry.status)}`)
+          : ""
         const last = index === entries.length - 1
         return (
           <li
@@ -108,7 +87,7 @@ function Timeline({ entries }: { entries: AbuseTimelineEntry[] }) {
               className={cn(
                 "flex h-lh shrink-0 items-center",
                 last
-                  ? CURRENT_STEP_TONE[abuseGroup(label, entry.status)]
+                  ? CURRENT_STEP_TONE[abuseGroup(status, entry.status)]
                   : "text-kumo-inactive"
               )}
             >
@@ -160,7 +139,7 @@ function Details({ report }: { report: AbuseReportDetail }) {
         </DetailRow>
       )}
       {report.cyloname && (
-        <DetailRow label={COPY.appbox} fit>
+        <DetailRow label="Appbox" fit>
           <span className="truncate font-mono text-[0.9em]">
             {report.cyloname}
           </span>
@@ -190,6 +169,8 @@ export function AbuseReportView({
   conversation
 }: AbuseReportViewProps) {
   const t = useTranslations("account")
+  const tKumo = useTranslations("kumo.account")
+  const tCommon = useTranslations("kumo.common")
 
   if (reportState.status === "loading") return <ViewSkeleton icon />
 
@@ -199,11 +180,11 @@ export function AbuseReportView({
         <Empty
           className={EMPTY_IN_CARD}
           icon={<FlagIcon size={40} />}
-          title={COPY.loadFailedTitle}
-          description={COPY.loadFailedHint}
+          title={tKumo("abuse.reportLoadFailedTitle")}
+          description={tKumo("abuse.reportLoadFailedHint")}
           contents={
             <LinkButton href={kumoRoutes.abuseReports} variant="secondary">
-              {COPY.backToList}
+              {tKumo("abuse.backToList")}
             </LinkButton>
           }
         />
@@ -242,7 +223,7 @@ export function AbuseReportView({
       <ShellRail>
         <div className="p-4">
           <section className="rounded-lg bg-kumo-base px-4 pt-3.5 pb-2 shadow-xs ring ring-kumo-line">
-            <h2 className="font-medium">{COPY.details}</h2>
+            <h2 className="font-medium">{tCommon("details")}</h2>
             <div className="mt-1.5">
               <Details report={report} />
             </div>
@@ -259,7 +240,7 @@ export function AbuseReportView({
             RAIL_FALLBACK
           )}
         >
-          <Panel title={COPY.details}>
+          <Panel title={tCommon("details")}>
             <div className="-my-2">
               <Details report={report} />
             </div>
@@ -267,11 +248,11 @@ export function AbuseReportView({
         </aside>
 
         <div className="grid min-w-0 grid-cols-1 gap-6">
-          <Panel title={COPY.timeline}>
+          <Panel title={tKumo("abuse.timeline")}>
             <Timeline entries={timeline} />
           </Panel>
 
-          <Panel title={COPY.reportDetails}>
+          <Panel title={tKumo("abuse.reportDetails")}>
             <div className="grid gap-2">
               <h3 className="font-medium text-kumo-subtle">
                 {t("abuse.description")}
@@ -281,13 +262,15 @@ export function AbuseReportView({
                   {report.description}
                 </p>
               ) : (
-                <p className="text-kumo-subtle">{COPY.noDescription}</p>
+                <p className="text-kumo-subtle">
+                  {tKumo("abuse.noDescription")}
+                </p>
               )}
             </div>
           </Panel>
 
           {report.admin_response && (
-            <Panel title={COPY.adminResponse}>
+            <Panel title={tKumo("abuse.adminResponse")}>
               <p className="break-words whitespace-pre-wrap">
                 {report.admin_response}
               </p>

@@ -55,11 +55,6 @@ import {
 } from "./logic"
 import { appCategoryIds, usePlanRestrictions } from "./use-plan-restrictions"
 
-/** Not in the translations: the current dialog's close button says this too. */
-const COPY = {
-  close: "Close"
-} as const
-
 /* -------------------------------------------------------------------------- */
 /*  Install dialog                                                             */
 /* -------------------------------------------------------------------------- */
@@ -89,6 +84,7 @@ export function InstallDialog({
   onInstalled
 }: InstallDialogProps) {
   const t = useTranslations("appstore")
+  const tAll = useTranslations()
   const router = useRouter()
   const { cylos: sessionCylos, user, isAdmin } = useAuth()
   const effectiveUserId = targetUserId ?? user?.id ?? 0
@@ -265,10 +261,10 @@ export function InstallDialog({
         error:
           error instanceof Error
             ? error.message
-            : "Invalid installation field configuration."
+            : tAll("kumo.install.invalidConfiguration")
       }
     }
-  }, [customFields, fieldValuesWithDefaults])
+  }, [customFields, fieldValuesWithDefaults, tAll])
 
   const visibleFields = useMemo(() => {
     return Object.entries(customFields).filter(([fname, field]) => {
@@ -780,11 +776,7 @@ export function InstallDialog({
         router.push(kumoRoutes.installedApp(result.id))
       }
     } catch (error) {
-      const parsed = parseInstallError(
-        error,
-        t("install.dialog.installFailed"),
-        customFields
-      )
+      const parsed = parseInstallError(error, customFields, tAll)
       if (Object.keys(parsed.fieldErrors).length > 0) {
         setFieldErrors((prev) => ({ ...prev, ...parsed.fieldErrors }))
       }
@@ -832,8 +824,8 @@ export function InstallDialog({
   const boostUnavailableReason =
     boostInfo?.boost_install_block_reason ||
     (maxInstallBoostSlots <= 0
-      ? "No boost slots are available for this Appbox."
-      : "Boost is currently unavailable for this Appbox.")
+      ? tAll("kumo.install.noBoostSlots")
+      : tAll("kumo.install.boostUnavailable"))
   const boostUpgradeUrl = selectedCyloData?.whmcs_serviceid
     ? upgradeUrl(selectedCyloData.whmcs_serviceid)
     : undefined
@@ -861,12 +853,8 @@ export function InstallDialog({
 
   const parsedInstallError = useMemo(() => {
     if (!installMutation.error) return null
-    return parseInstallError(
-      installMutation.error,
-      t("install.dialog.installFailed"),
-      customFields
-    )
-  }, [installMutation.error, t, customFields])
+    return parseInstallError(installMutation.error, customFields, tAll)
+  }, [installMutation.error, tAll, customFields])
 
   // Apps with fields to fill in get the wider dialog, as in the current design.
   const wide = hasCustomFields || requiresDomain
@@ -1158,7 +1146,7 @@ export function InstallDialog({
               <Button
                 variant="ghost"
                 shape="square"
-                aria-label={COPY.close}
+                aria-label={tAll("kumo.common.close")}
                 icon={XIcon}
                 className="absolute end-4 top-4"
               />

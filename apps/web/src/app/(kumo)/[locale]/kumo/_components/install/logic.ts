@@ -119,26 +119,25 @@ function splitErrorMessage(message: string): string[] {
     .filter(Boolean)
 }
 
-function getDomainConflictMessage(message: string): string | undefined {
+function isDomainConflict(message: string): boolean {
   const normalized = message.toLowerCase()
-  const isDomainConflict =
+  return (
     normalized.includes("domains_domain_uindex") ||
     normalized.includes("key (domain)") ||
     (normalized.includes("domain") &&
       (normalized.includes("already in use") ||
         normalized.includes("already exists") ||
         normalized.includes("duplicate key")))
-
-  if (isDomainConflict) {
-    return "This domain is already in use. Choose another domain or remove it from the existing app first."
-  }
+  )
 }
 
+/** `t` translates from the root of the messages. */
 export function parseInstallError(
   error: unknown,
-  fallbackTitle: string,
-  customFields: Record<string, CustomField>
+  customFields: Record<string, CustomField>,
+  t: TranslateFn
 ): ParsedInstallError {
+  const fallbackTitle = t("appstore.install.dialog.installFailed")
   const fieldKeyLookup = new Map(
     Object.keys(customFields).map((key) => [key.toLowerCase(), key])
   )
@@ -152,9 +151,8 @@ export function parseInstallError(
     const cleaned = raw.trim()
     if (!cleaned) return
 
-    const domainConflictMessage = getDomainConflictMessage(cleaned)
-    if (domainConflictMessage) {
-      details.push(domainConflictMessage)
+    if (isDomainConflict(cleaned)) {
+      details.push(t("appstore.install.domain.domainAlreadyInUse"))
       return
     }
 
@@ -206,7 +204,10 @@ export function parseInstallError(
       }
 
       if (parsed?.error?.status != null) {
-        title = `${fallbackTitle} (Error ${parsed.error.status})`
+        title = t("kumo.install.errorTitle", {
+          title: fallbackTitle,
+          status: parsed.error.status
+        })
       }
       if (parsed?.error?.code != null) {
         codes.push(parsed.error.code)
@@ -300,8 +301,7 @@ export function mapCustomFieldToFormConfig(
     generatedPasswordLength:
       typeof field.params?.generatedPasswordLength === "number"
         ? field.params.generatedPasswordLength
-        : undefined,
-    generatePasswordLabel: "Generate password"
+        : undefined
   }
 
   const type = field.type
@@ -410,9 +410,6 @@ export function formatMemoryPreview(value: number, baseValue: number) {
 /*  Domains                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export const SUBDOMAIN_VALIDATION_FAILED =
-  "Unable to validate the subdomain right now."
-
 const BLOCKED_SUFFIXES = [
   "appboxes.co",
   "appbox.co",
@@ -434,20 +431,12 @@ export function getSafeAddDomainError(
   domainConflictMessage: string
 ): string {
   const message = error instanceof Error ? error.message : ""
-  const normalized = message.toLowerCase()
-  const isDomainConflict =
-    normalized.includes("domains_domain_uindex") ||
-    normalized.includes("key (domain)") ||
-    (normalized.includes("domain") &&
-      (normalized.includes("already in use") ||
-        normalized.includes("already exists") ||
-        normalized.includes("duplicate key")))
 
-  if (isDomainConflict) {
+  if (isDomainConflict(message)) {
     return domainConflictMessage
   }
 
-  if (message && !normalized.includes("sqlstate")) {
+  if (message && !message.toLowerCase().includes("sqlstate")) {
     return message
   }
 
@@ -458,92 +447,22 @@ export function getSafeAddDomainError(
 /*  DNS providers                                                              */
 /* -------------------------------------------------------------------------- */
 
-export interface DnsProvider {
-  id: string
-  name: string
-  url: string
-  steps: (host: string, ip: string) => string[]
-}
-
-export const DNS_PROVIDERS: DnsProvider[] = [
-  {
-    id: "cloudflare",
-    name: "Cloudflare",
-    url: "https://dash.cloudflare.com",
-    steps: (host, ip) => [
-      `Log in to dash.cloudflare.com and select your domain.`,
-      `Go to DNS -> Records -> Add record.`,
-      `Set Type to A, Name to "${host}", IPv4 address to ${ip}.`,
-      `Set Proxy status to "DNS only" (grey cloud) - not proxied.`,
-      `Click Save.`
-    ]
-  },
-  {
-    id: "namecheap",
-    name: "Namecheap",
-    url: "https://namecheap.com",
-    steps: (host, ip) => [
-      `Log in to namecheap.com -> Domain List -> Manage your domain.`,
-      `Click the Advanced DNS tab.`,
-      `Under Host Records click Add New Record.`,
-      `Set Type to A Record, Host to "${host}", Value to ${ip}, TTL to Automatic.`,
-      `Click the green checkmark to save.`
-    ]
-  },
-  {
-    id: "godaddy",
-    name: "GoDaddy",
-    url: "https://godaddy.com",
-    steps: (host, ip) => [
-      `Log in to godaddy.com -> My Products -> DNS next to your domain.`,
-      `Under DNS Records click Add.`,
-      `Set Type to A, Name to "${host}", Value to ${ip}, TTL to 1 hour.`,
-      `Click Save.`
-    ]
-  },
-  {
-    id: "squarespace",
-    name: "Squarespace",
-    url: "https://squarespace.com",
-    steps: (host, ip) => [
-      `Log in to account.squarespace.com -> Domains -> your domain.`,
-      `Click DNS Settings -> Custom Records -> Add Record.`,
-      `Set Type to A, Host to "${host}", Data to ${ip}.`,
-      `Click Save.`
-    ]
-  },
+/** The steps for each are in `kumo.install.dns.steps`, one per line. */
+export const DNS_PROVIDERS = [
+  { id: "cloudflare", name: "Cloudflare", url: "https://dash.cloudflare.com" },
+  { id: "namecheap", name: "Namecheap", url: "https://namecheap.com" },
+  { id: "godaddy", name: "GoDaddy", url: "https://godaddy.com" },
+  { id: "squarespace", name: "Squarespace", url: "https://squarespace.com" },
   {
     id: "route53",
     name: "AWS Route 53",
-    url: "https://console.aws.amazon.com/route53",
-    steps: (host, ip) => [
-      `Open the Route 53 console -> Hosted zones -> your domain.`,
-      `Click Create record.`,
-      `Set Record name to "${host}", Type to A, Value to ${ip}, TTL to 300.`,
-      `Click Create records.`
-    ]
+    url: "https://console.aws.amazon.com/route53"
   },
   {
     id: "digitalocean",
     name: "DigitalOcean",
-    url: "https://cloud.digitalocean.com/networking/domains",
-    steps: (host, ip) => [
-      `Log in to DigitalOcean -> Networking -> Domains -> your domain.`,
-      `Select A from the record type dropdown.`,
-      `Set Hostname to "${host}", Will Direct To to ${ip}, TTL to 3600.`,
-      `Click Create Record.`
-    ]
+    url: "https://cloud.digitalocean.com/networking/domains"
   },
-  {
-    id: "other",
-    name: "Other provider",
-    url: "",
-    steps: (host, ip) => [
-      `Log in to your DNS provider control panel.`,
-      `Find the DNS management section for your domain.`,
-      `Create a new A record with Host/Name "${host}" pointing to ${ip}.`,
-      `Set TTL to 300 or Automatic if available.`,
-      `Save and click Verify DNS below.`
-    ]
-  }
-]
+  // Any other provider: named in the page's language.
+  { id: "other", name: null, url: null }
+] as const

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { Link as KumoLink } from "@cloudflare/kumo"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -13,10 +14,11 @@ const EXTERNAL_HREF = /^(https?:|mailto:|tel:)/
  * (the typography plugin's `prose` classes are not loaded in this tree).
  */
 export function Markdown({ content }: { content?: string | null }) {
+  const t = useTranslations("kumo.appstore")
   const value = content?.trim()
 
   if (!value) {
-    return <p className="text-kumo-subtle">No description yet.</p>
+    return <p className="text-kumo-subtle">{t("noDescription")}</p>
   }
 
   return (

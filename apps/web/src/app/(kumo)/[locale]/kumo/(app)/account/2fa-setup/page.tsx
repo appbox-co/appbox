@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   use2FAStatus,
@@ -20,10 +21,9 @@ import { TwoFactorView } from "../../../_components/account/two-factor-view"
 import { AppShell } from "../../../_components/app-shell"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
-const TITLE = "Two-factor authentication"
-
 /** Kumo prototype of the two-factor authentication page, on live account data. */
 export default function KumoTwoFactorPage() {
+  const t = useTranslations("kumo.account")
   const router = useRouter()
   const queryClient = useQueryClient()
   const { user, logout } = useAuth()
@@ -48,7 +48,7 @@ export default function KumoTwoFactorPage() {
   return (
     <AppShell
       width="narrow"
-      title={TITLE}
+      title={t("twoFactor.title")}
       currentDesignHref={ROUTES.TWO_FACTOR_SETUP}
       {...shell}
     >

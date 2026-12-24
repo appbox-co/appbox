@@ -1,6 +1,7 @@
 "use client"
 
 import { use, useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useCylo, useRestartCylo } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
@@ -29,6 +30,7 @@ interface KumoAppboxPageProps {
 
 /** Kumo prototype of one Appbox's page, on live account data. */
 export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
+  const t = useTranslations("kumo.appbox")
   const { id } = use(params)
   const cyloId = Number(id)
   const { shell } = useAccountShell()
@@ -89,7 +91,7 @@ export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
     <AppShell
       width="wide"
       title={cylo?.name ?? FALLBACK_TITLE}
-      parents={[{ label: "Appboxes", href: kumoRoutes.appboxes }]}
+      parents={[{ label: t("title"), href: kumoRoutes.appboxes }]}
       currentDesignHref={ROUTES.APPBOX_DETAIL(cyloId)}
       {...shell}
     >

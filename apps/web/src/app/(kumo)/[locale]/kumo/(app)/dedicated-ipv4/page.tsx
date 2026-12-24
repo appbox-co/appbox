@@ -1,19 +1,20 @@
 "use client"
 
 import { useEffect, useMemo } from "react"
+import { useTranslations } from "next-intl"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import { useMyDedicatedIpv4 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
 import { ROUTES } from "@/constants/routes"
 import { useWebSocket } from "@/providers/websocket-provider"
 import { useAccountShell } from "../_lib/use-account-shell"
 import { AppShell } from "../../_components/app-shell"
-import { COPY } from "../../_components/dedicated-ipv4/copy"
 import { DedicatedIpv4View } from "../../_components/dedicated-ipv4/dedicated-ipv4-view"
 import { useDedicatedIpv4Enabled } from "../../_components/dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { Panel } from "../../_components/ui/panel"
 
 /** Kumo's dedicated IPv4 page, on live account data (Launch Week day 4). */
 export default function KumoDedicatedIpv4Page() {
+  const t = useTranslations("kumo.ipv4")
   const { shell } = useAccountShell()
   const enabled = useDedicatedIpv4Enabled()
   const { data: addresses } = useMyDedicatedIpv4()
@@ -57,15 +58,15 @@ export default function KumoDedicatedIpv4Page() {
   return (
     <AppShell
       width="wide"
-      title={COPY.title}
+      title={t("title")}
       currentDesignHref={ROUTES.DEDICATED_IPV4}
       {...shell}
     >
       {enabled ? (
         <DedicatedIpv4View />
       ) : (
-        <Panel title={COPY.title}>
-          <p className="text-kumo-subtle">{COPY.notAvailable}</p>
+        <Panel title={t("title")}>
+          <p className="text-kumo-subtle">{t("notAvailable")}</p>
         </Panel>
       )}
     </AppShell>
