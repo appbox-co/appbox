@@ -25,7 +25,6 @@ import {
   WarningCircleIcon,
   XIcon
 } from "@phosphor-icons/react"
-import type { DnsCheckResult } from "@/api/apps/app-store"
 import type { Domain } from "@/api/domains/domains"
 import { Link } from "@/i18n/routing"
 import { ShellRail } from "../app-shell"
@@ -95,6 +94,12 @@ export type CheckableDomain = Domain & {
   cylo_id: number
 }
 
+export interface DnsCheck {
+  verified: boolean
+  expected_ip?: string
+  resolved_ip?: string
+}
+
 /** The installed app a domain is attached to. */
 export interface DomainInstall {
   name: string
@@ -111,7 +116,7 @@ export interface DomainsViewProps {
   /** Deletes the domain. Rejects if that fails. */
   onDelete: (domain: Domain) => Promise<unknown>
   /** Checks that the domain's DNS record points at its server. */
-  onCheckDns: (domain: CheckableDomain) => Promise<DnsCheckResult>
+  onCheckDns: (domain: CheckableDomain) => Promise<DnsCheck>
 }
 
 const ALL_KINDS = "all"
@@ -504,7 +509,7 @@ export function DomainsView({
 
   const [checkingId, setCheckingId] = useState<number | null>(null)
   const [checked, setChecked] = useState<
-    ({ domain: Domain } & DnsCheckResult) | null
+    ({ domain: Domain } & DnsCheck) | null
   >(null)
 
   const all =
@@ -685,19 +690,14 @@ export function DomainsView({
             }
             title={checked.verified ? t("dnsVerified") : t("dnsNotVerified")}
             description={
-              checked.problem ? (
-                // The API's reason names the domain and the record it needs.
-                <span className="wrap-anywhere">{checked.problem}</span>
-              ) : (
-                <>
-                  <span className="font-mono text-[0.9em] break-all">
-                    {checked.domain.domain}
-                  </span>
-                  {!checked.verified && checked.expected_ip && (
-                    <> · {t("expectedIp", { ip: checked.expected_ip })}</>
-                  )}
-                </>
-              )
+              <>
+                <span className="font-mono text-[0.9em] break-all">
+                  {checked.domain.domain}
+                </span>
+                {!checked.verified && checked.expected_ip && (
+                  <> · {t("expectedIp", { ip: checked.expected_ip })}</>
+                )}
+              </>
             }
             action={
               <Button
