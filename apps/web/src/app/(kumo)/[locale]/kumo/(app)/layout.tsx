@@ -6,7 +6,6 @@ import { getServerSession } from "@/lib/auth/session"
 import { AuthProvider } from "@/providers/auth-provider"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { WebSocketProvider } from "@/providers/websocket-provider"
-import { SignInUnchecked } from "../_components/auth/sign-in-unchecked"
 import { kumoRoutes } from "../_components/kumo-routes"
 import { UiUpdateDialog } from "../_components/ui-update-dialog"
 
@@ -22,8 +21,6 @@ export default async function KumoAppLayout({
 }: KumoAppLayoutProps) {
   const { locale } = await params
   const session = await getServerSession()
-
-  if (session === "unchecked") return <SignInUnchecked />
 
   if (!session) {
     const requested = (await headers()).get(REQUESTED_PATH_HEADER)

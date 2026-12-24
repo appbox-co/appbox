@@ -1,19 +1,20 @@
 ---
 title: Dedicated IPv4
-description: Give an Appbox its own public IPv4 address, so your apps answer on it and its outbound connections leave from it.
-updated: 2026-12-10
+description: Give an Appbox, or one app on it, its own public IPv4 address for inbound and outbound connections.
+updated: 2026-12-22
 launch: day_4
 ---
 
-An Appbox normally shares its server's public IPv4 address with the other Appboxes on that server. A dedicated IPv4 address is yours alone. Once you assign it to an Appbox, your apps answer on it, and the Appbox's new outbound connections leave from it.
+An Appbox normally shares its server's public IPv4 address with the other Appboxes on that server. A dedicated IPv4 address is yours alone. You can assign it to a whole Appbox, so all its apps use it, or to one app, which then gets every port on the address, including 80 and 443.
 
-| What          | Detail                                               |
-| ------------- | ---------------------------------------------------- |
-| Price         | €5 per address per month                             |
-| Billed as     | An addon on your Appbox's service in billing         |
-| How many      | As many as you like, on one Appbox or several        |
-| Where         | Appboxes in Amsterdam only, for now                  |
-| What it opens | Your apps' existing ports, not a whole-address route |
+| What         | Detail                                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------- |
+| Price        | €5 per address per month                                                                              |
+| Billed as    | An addon on your Appbox's service in billing                                                          |
+| How many     | As many as you like, on one Appbox or several                                                         |
+| Where        | Appboxes in Amsterdam only, for now                                                                   |
+| For all apps | Opens your apps' existing ports, their web addresses on 80 and 443, and up to 50 custom ports you add |
+| For one app  | Opens every port, 80 and 443 included, straight to that app                                           |
 
 ## Buy an address
 
@@ -25,63 +26,163 @@ Each address is its own addon. Order the addon again for each extra address.
 
 The address appears in the dashboard within a minute of payment, under **Appboxes > Dedicated IPv4**. It's yours but not in use until you assign it.
 
-## Assign it to an Appbox
+## Choose all apps or one app
+
+When you assign an address, **Use it for** asks whether it's for **All apps** on the Appbox or for **One app**.
+
+| What                 | All apps                                                            | One app                                                          |
+| -------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Inbound ports        | The host ports your apps already use, plus any custom ports you add | Every port, TCP and UDP                                          |
+| Ports 80 and 443     | Serve your apps' web addresses, through Appbox's shared proxy       | Go to the app, so it can run its own web server or reverse proxy |
+| HTTPS certificates   | Appbox gets them for your apps' web addresses                       | You set them up in the app                                       |
+| Outbound connections | From every app that doesn't have an address of its own              | From that app only                                               |
+
+Choose **All apps** when you want your apps to stop sharing the server's address, for example so that a download client connects from an address nobody else uses. If an app also needs a few ports of your choice, [add custom ports](#add-custom-ports).
+
+Choose **One app** for a VPS that runs its own reverse proxy and certificates on 80 and 443, or for an app that needs more ports than you want to add one by one.
+
+An Appbox can have both kinds at the same time, each on its own address. To switch an address from one kind to the other, unassign it, wait until it shows **Not assigned**, and assign it again.
+
+## Assign it to all apps on an Appbox
 
 1. In the dashboard, open **Appboxes > Dedicated IPv4**.
 2. Next to the address, select **Assign**.
-3. Choose the Appbox.
-4. Select **Assign**.
+3. Choose the **Appbox**.
+4. Under **Use it for**, leave **All apps** selected.
+5. Select **Assign**.
 
 The address comes up within seconds. You can also do this from the Appbox's own page, on its **Dedicated IPv4** tab.
 
 Only Appboxes in Amsterdam can take an address. A suspended Appbox, or one that's moving to another server, can't take one until it's back to normal.
 
+## Assign it to one app
+
+Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall.
+
+1. In the dashboard, open **Appboxes > Dedicated IPv4**.
+2. Next to the address, select **Assign**.
+3. Choose the **Appbox**.
+4. Under **Use it for**, select **One app**.
+5. Choose the **App**.
+6. Select **Assign**.
+
+You can also open the app's own page and select **Assign an address** under **Dedicated IPv4**.
+
+When the address starts to work depends on the app:
+
+| App         | When it answers on the address                                        |
+| ----------- | --------------------------------------------------------------------- |
+| Docker app  | Within seconds                                                        |
+| Windows VPS | Within about 10 minutes, without a restart. The VPS has to be running |
+| Linux VPS   | When you restart it, at least 10 minutes after you assign the address |
+
+For a Linux VPS, wait 10 minutes after you assign the address, then restart the VPS from its page. The server needs a few minutes to pass an address change to a VPS, so a VPS that restarts too soon can miss the address and need a second restart. Do the same after you unassign an address.
+
+### Use ports 80 and 443 on a VPS
+
+1. Assign the address to the VPS, as above.
+2. At your DNS provider, add an `A` record for your domain, such as `app.example.com`, that points to the dedicated address.
+3. In the VPS, run your web server or reverse proxy on ports `80` and `443`. On a Windows VPS, also allow both ports in Windows Firewall, which blocks incoming connections by default.
+4. Set up the certificate in the VPS, for example with Let's Encrypt.
+
+Connections to the address don't pass through Appbox's shared proxy, so you don't add this domain under **Custom Domains**.
+
 ## What changes when an address is assigned
 
-Your apps answer on the address, on the host ports they already use. An app that answers at `mybox.appboxes.co:<port>` also answers at `<your address>:<port>`. To find an app's ports, open the app's page and select the **Ports** tab: the **Host Port** column lists them. Ports 80 and 443 aren't forwarded: your web apps' addresses, such as `app.mybox.appboxes.co`, stay on the shared proxy as before.
+### For all apps
 
-Outbound connections leave from the Appbox's primary address. A download client reaching its peers, or an app calling an outside service, connects from it. When the Appbox gets its first address, or its primary changes, your apps' open connections to the internet, such as IRC sessions or downloads, are disconnected. When they reconnect, they use the new address.
+Your apps answer on the address, on the host ports they already use. An app that answers at `mybox.appboxes.co:<port>` also answers at `<your address>:<port>`. To find an app's ports, open the app's page and select the **Ports** tab: the **Dedicated IPv4** column lists each address and port.
+
+The Appbox's web addresses, such as `app.mybox.appboxes.co`, move to its primary address, on ports 80 and 443. Appbox updates their DNS records for you, which can take up to 10 minutes to reach everyone. The address only serves your own Appbox's web addresses, so opening the bare IP address in a browser doesn't show an app. DNS records you manage yourself, such as those for your own domain, don't change. They keep pointing to the server's shared address, and your apps still answer there.
 
 Only your apps answer on the address. The server's own services don't listen on it, and nothing on it reaches another customer's Appbox.
 
+### For one app
+
+The app answers on the address on every port it listens on. A Docker app answers on its own ports, not on its host ports: the **Internal Port** column on the app's **Ports** tab lists them. An app with internal port `8080` answers at `<your address>:8080`.
+
+The app also keeps its host ports on the server's shared address. Its `appboxes.co` web address still goes through Appbox's shared proxy, not through the app's own address.
+
+### Outbound connections
+
+New outbound connections leave from the primary address: the app's own if it has one, otherwise the Appbox's. A download client reaching its peers, or an app calling an outside service, connects from it.
+
+When an Appbox or an app gets its first address, or its primary changes, its open connections to the internet, such as IRC sessions or downloads, are disconnected. When they reconnect, they use the new address.
+
+## Add custom ports
+
+An address for all apps can also send ports you choose to one of the Appbox's apps. An address for one app doesn't need this, because every port already goes to the app.
+
+1. In the dashboard, open **Appboxes > Dedicated IPv4**.
+2. Next to the address, select **Custom ports**.
+3. Choose the **Protocol**, TCP or UDP.
+4. Enter the **Port** on the address.
+5. For a range, enter the **Last port** too.
+6. Choose the **App** that gets the traffic.
+7. For a single port, enter the **App port** if the app listens on a different one.
+8. Select **Add port**.
+
+The port works within seconds, and shows on the app's **Ports** tab.
+
+- An address can have up to 50 custom ports. A range counts as one, and keeps its port numbers on the app.
+- TCP ports 80 and 443 can't be custom ports, because they serve the Appbox's web addresses. To run your own web server on them, assign an address to that app alone.
+- A port that one of the Appbox's apps already uses can't be a custom port.
+- Unassigning the address removes its custom ports. Uninstalling an app removes the ones that go to it.
+
 ## Use several addresses
 
-An Appbox can hold more than one address. Your apps answer on all of them. One of them is the **primary**: new outbound connections leave from the primary only.
+An Appbox can hold more than one address for all its apps, and an app can hold more than one of its own. They answer on all of them. One address in each group is the **primary**, which new outbound connections leave from. The Appbox's primary also serves its web addresses on ports 80 and 443.
 
-- The first address you assign to an Appbox becomes its primary.
-- To change it, select **Make primary** next to another address on the same Appbox. Outbound connections switch to that address, and open ones are disconnected.
-- When you assign another address, tick **Make it the primary address** to switch the source at the same time.
+- The first address you assign to an Appbox becomes the Appbox's primary. The first one you assign to an app becomes that app's primary, even if the Appbox already has one.
+- To change it, select **Make primary** next to another address of the same Appbox or app. Outbound connections switch to that address, and open ones are disconnected.
+- When you assign another address, tick **Make it the primary address** to switch at the same time.
+
+Changing the Appbox's primary also moves its web addresses. They can be unreachable for up to 10 minutes, until the DNS change reaches everyone.
 
 ## Unassign or move an address
 
 1. Next to the address, select **Unassign**.
 2. Select **Unassign** again to confirm.
 
-Your apps stop answering on the address straight away. The address stays yours, and is shown as **Being removed** until the old server confirms that it has let go of it, usually within a few minutes. After that it shows as **Not assigned**, and you can assign it to any of your Appboxes in Amsterdam.
+The Appbox's apps, or the one app, stop answering on the address straight away. The address stays yours, and is shown as **Being removed** until the old server confirms that it has let go of it, usually within a few minutes. After that it shows as **Not assigned**, and you can assign it to any of your Appboxes in Amsterdam, or to an app on one of them.
 
-The primary address can only be unassigned when it's the last address on its Appbox. If the Appbox has others, make one of them primary first. When the last address is unassigned, the Appbox's outbound connections go back to the server's shared address, and open ones are disconnected.
+A primary address can only be unassigned when it's the last one in its group: the Appbox's addresses for all apps, or one app's own. If there are others, make one of them primary first.
+
+When the last address is unassigned, open outbound connections are disconnected, and new ones leave from another address:
+
+- For all apps, that's the server's shared address. The Appbox's web addresses move back to it too, and can be unreachable for up to 10 minutes.
+- For one app, that's the Appbox's primary address if it has one, otherwise the server's shared address.
+
+Uninstalling an app unassigns its own addresses. They stay yours.
 
 ## When the Appbox moves or is suspended
 
 When an Appbox moves to another server in Amsterdam, its addresses move with it. They stop answering during the hand-over, usually for a few seconds.
 
-An Appbox that holds an address can't move out of Amsterdam, and that includes a package change that would move it. Unassign its addresses first.
+An Appbox can't move out of Amsterdam while it, or an app on it, has an address. That includes a package change that would move it. Unassign the addresses first.
 
 While an Appbox is suspended, its addresses stay assigned to it but don't forward traffic.
 
 ## Billing
 
-- If the addon is suspended, for example for an unpaid invoice, the address is unassigned but stays reserved for you. Once the addon is active again, assign the address again. If the address was the Appbox's primary and the Appbox has other addresses, the one with the lowest number becomes the primary.
+- If the addon is suspended, for example for an unpaid invoice, the address is unassigned but stays reserved for you. Once the addon is active again, assign the address again. If the address was the primary of an Appbox or app that has other addresses, the one with the lowest number becomes the primary.
 - If you cancel the addon, the address is unassigned and goes back to the pool. It may later be given to someone else, so update anything that relies on it first.
 
 ## Troubleshooting
 
-| What you see                                                                   | What to check                                                                                                                         |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| A bought address doesn't show in the dashboard                                 | Check that the invoice is paid and the addon is active in billing, then reload the page after a minute.                               |
-| "Dedicated IPv4 addresses are only available for Appboxes in Amsterdam (AMS3)" | The Appbox is in another location. Assign the address to an Appbox in Amsterdam.                                                      |
-| **Assign** is greyed out and the address shows **Being removed**               | The old server hasn't confirmed the removal yet. Wait a few minutes; the page updates on its own.                                     |
-| "The address is still being released from its previous server"                 | Same as above: the old server hasn't confirmed the removal yet. Try again in a few minutes.                                           |
-| **Unassign** is greyed out on the primary address                              | The Appbox has other addresses. Make one of them primary first.                                                                       |
-| "The server will apply the change within five minutes"                         | The change is saved, but the server couldn't be reached at that moment. It picks the change up within five minutes.                   |
-| An app doesn't answer on the address                                           | Use the app's host port from its **Ports** tab, not 80 or 443. Web addresses on 80 and 443 stay on the Appbox's `appboxes.co` domain. |
+| What you see                                                                                                            | What to check                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A bought address doesn't show in the dashboard                                                                          | Check that the invoice is paid and the addon is active in billing, then reload the page after a minute.                                                                         |
+| An Appbox shows **Not in Amsterdam**, or "Dedicated IPv4 addresses are only available for Appboxes in Amsterdam (AMS3)" | The Appbox is in another location. Assign the address to an Appbox in Amsterdam.                                                                                                |
+| **Assign** is greyed out and the address shows **Being removed**                                                        | The old server hasn't confirmed the removal yet. Wait a few minutes; the page updates on its own.                                                                               |
+| "The address is still being released from its previous server"                                                          | Same as above: the old server hasn't confirmed the removal yet. Try again in a few minutes.                                                                                     |
+| **Unassign** is greyed out on the primary address                                                                       | The Appbox or app has other addresses. Make one of them primary first.                                                                                                          |
+| "The server will apply the change within ten minutes"                                                                   | The change is saved, but the server couldn't be reached at that moment. It picks the change up within 10 minutes.                                                               |
+| An app doesn't answer on an address for all apps                                                                        | Use the app's host port, as listed on its **Ports** tab, or open its web address.                                                                                               |
+| Opening the address itself in a browser gives an error                                                                  | On an address for all apps, ports 80 and 443 only serve your Appbox's web addresses. Open one of those, such as `app.mybox.appboxes.co`.                                        |
+| "TCP ports 80 and 443 on this address serve your Appbox's web apps, so they can't be forwarded"                         | Pick other custom ports, or assign an address to the app alone to get 80 and 443.                                                                                               |
+| "That port is already used by an app on this Appbox"                                                                    | Choose another port on the address. It can still go to the same port on the app.                                                                                                |
+| Web addresses don't open after the Appbox's primary changed or was unassigned                                           | The DNS change can take up to 10 minutes to reach you. Try again after that.                                                                                                    |
+| A Docker app doesn't answer on its own address                                                                          | Use its internal port from the **Ports** tab, not its host port. It only answers on 80 or 443 if it listens on them itself.                                                     |
+| A Linux VPS doesn't answer on its own address                                                                           | Restart it from its page, at least 10 minutes after you assigned the address. Then check that the service listens on all addresses and that the VPS's firewall allows the port. |
+| A Windows VPS doesn't answer on its own address                                                                         | Make sure it's running and wait 10 minutes. Windows Firewall blocks incoming ports by default, so allow the ones you use, such as 80 and 443.                                   |
