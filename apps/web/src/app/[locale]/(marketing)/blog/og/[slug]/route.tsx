@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
+import { getTranslations } from "next-intl/server"
 import { ImageResponse } from "next/og"
-import { getAllBlogs, type Blog } from "@/lib/content"
 import { siteConfig } from "@/config/site"
+import { getAllBlogs, type Blog } from "@/lib/content"
 import { getFonts } from "@/lib/og-fonts"
 import type { LocaleOptions } from "@/lib/opendocs/types/i18n"
 import { truncateText } from "@/lib/utils"
@@ -11,111 +12,75 @@ export const dynamic = "force-dynamic"
 // Fallback URL if NEXT_PUBLIC_APP_URL is not defined
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
 
-// Create a safe absolute URL function that works even if NEXT_PUBLIC_APP_URL is undefined
-function safeAbsoluteUrl(path: string) {
-  // Ensure path starts with a slash
-  const safePath = path.startsWith("/") ? path : `/${path}`
-  return `${BASE_URL}${safePath}`
-}
+const fileUrl = (path: string) => new URL(path, BASE_URL).toString()
 
+/**
+ * The picture a shared post shows when it has none of its own: its title on
+ * the site's dashed frame. Always dark, since it can't follow a reader's theme.
+ */
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ slug: string; locale: string }> }
 ) {
-  const resolvedParams = await params
-  const locale = resolvedParams.locale as LocaleOptions
-  const post = getBlogPostBySlugAndLocale(resolvedParams.slug, locale)
+  const { slug, locale } = await params
+  const post = getBlogPostBySlugAndLocale(slug, locale as LocaleOptions)
 
   if (!post) {
-    return new ImageResponse(<Fallback src="/og.jpg" />, {
-      ...siteConfig.og.size
-    })
+    return new ImageResponse(
+      <img src={fileUrl("/og.png")} tw="w-full h-full" alt="" />,
+      siteConfig.og.size
+    )
   }
 
   const { bold, regular } = await getFonts()
+  const t = await getTranslations({ locale, namespace: "site.words" })
+  const date = new Intl.DateTimeFormat(locale, {
+    dateStyle: "long",
+    timeZone: "UTC"
+  }).format(new Date(post.date))
 
   return new ImageResponse(
     <div
-      tw={`bg-black flex flex-col min-w-full h-[${siteConfig.og.size.height}px] relative`}
+      tw="flex w-full h-full p-10"
+      style={{
+        color: "#ffffff",
+        backgroundColor: "#08080f",
+        backgroundImage:
+          "radial-gradient(ellipse 900px 420px at 50% -10%, #1c1746, #08080f 70%)"
+      }}
     >
-      <Background src="/og-background.jpg" />
-
-      <div tw="my-10 mx-14 flex flex-col">
-        <Logo src="/appbox-box-white.svg" />
-
-        <div tw="flex flex-col h-full max-h-[300px]">
-          <Title>{post.title}</Title>
-          <Author post={post} />
-        </div>
+      <div
+        tw="flex flex-1 flex-col justify-between p-12"
+        style={{ border: "1px dashed #34343f" }}
+      >
+        <img
+          src={fileUrl("/appbox-logo-white.svg")}
+          width={206}
+          height={48}
+          alt=""
+        />
+        <h1 tw="m-0 text-7xl font-bold" style={{ textWrap: "balance" }}>
+          {truncateText(post.title)}
+        </h1>
+        <p tw="m-0 text-3xl" style={{ color: "#a1a1b0" }}>
+          {[t("blog"), post.author?.name, date].filter(Boolean).join(" · ")}
+        </p>
       </div>
     </div>,
     {
       ...siteConfig.og.size,
       fonts: [
-        {
-          name: "Geist",
-          data: regular,
-          style: "normal",
-          weight: 400
-        },
-        {
-          name: "Geist",
-          data: bold,
-          style: "normal",
-          weight: 700
-        }
+        { name: "Geist", data: regular, style: "normal", weight: 400 },
+        { name: "Geist", data: bold, style: "normal", weight: 700 }
       ]
     }
   )
 }
 
-function Author({ post }: { post: Blog }) {
-  return (
-    <div tw="flex items-center pt-10">
-      {post.author?.image && (
-        <img
-          tw="w-20 h-20 rounded-full border-gray-800 border-4"
-          src={safeAbsoluteUrl(post.author?.image)}
-          alt=""
-        />
-      )}
-
-      <span tw="ml-3 text-gray-400 text-3xl">{post.author?.name}</span>
-    </div>
-  )
-}
-
-function Background({ src }: { src: string }) {
-  return (
-    <img
-      alt=""
-      src={safeAbsoluteUrl(src)}
-      tw="w-full h-full absolute left-0 top-0 opacity-70"
-    />
-  )
-}
-
-function Logo({ src }: { src: string }) {
-  return <img tw="w-28 h-28" src={safeAbsoluteUrl(src)} alt="" />
-}
-
-function Title({ children }: { children: string }) {
-  return (
-    <div tw="pt-4 flex flex-col h-full justify-center">
-      <h1 tw="text-white text-7xl w-full">{truncateText(children)}</h1>
-    </div>
-  )
-}
-
-function Fallback({ src }: { src: string }) {
-  return (
-    <div tw="flex w-full h-full">
-      <img src={safeAbsoluteUrl(src)} tw="w-full h-full" alt="" />
-    </div>
-  )
-}
-
-function getBlogPostBySlugAndLocale(slug: string, locale: LocaleOptions) {
+function getBlogPostBySlugAndLocale(
+  slug: string,
+  locale: LocaleOptions
+): Blog | undefined {
   return getAllBlogs().find((post) => {
     const [postLocale, ...slugs] = post.slugAsParams.split("/")
 

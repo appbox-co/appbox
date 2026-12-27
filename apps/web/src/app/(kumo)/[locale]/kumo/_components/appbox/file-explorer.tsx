@@ -27,15 +27,6 @@ import { FileList } from "./file-list"
 import { FileToolbar, type FileViewMode } from "./file-toolbar"
 import { FileUploadDropzone } from "./file-upload-dropzone"
 
-/**
- * Prototype-only copy, in English and sentence case. The failure message is
- * the current design's own, which is not translated either.
- */
-const COPY = {
-  loading: "Loading files",
-  loadFailed: "Failed to load directory contents."
-}
-
 /* -------------------------------------------------------------------------- */
 /*  Props                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -56,6 +47,7 @@ interface FileExplorerProps {
  */
 export function FileExplorer({ cyloId, serverName }: FileExplorerProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
+  const tKumo = useTranslations("kumo.appbox")
 
   // Navigation state
   const [currentDirId, setCurrentDirId] = useState(ROOT_ID)
@@ -240,14 +232,14 @@ export function FileExplorer({ cyloId, serverName }: FileExplorerProps) {
             <div className="min-h-100 min-w-0">
               {isLoading ? (
                 <div className="flex items-center justify-center py-20">
-                  <Loader aria-label={COPY.loading} />
+                  <Loader aria-label={tKumo("loadingFiles")} />
                 </div>
               ) : error ? (
                 <div className="p-4">
                   <Banner
                     variant="error"
                     icon={<WarningCircleIcon weight="fill" />}
-                    title={COPY.loadFailed}
+                    title={tKumo("loadFilesFailed")}
                   />
                 </div>
               ) : items.length === 0 ? (

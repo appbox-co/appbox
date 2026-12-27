@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import { Tabs } from "@cloudflare/kumo"
 import type { ContainerRange } from "@/api/installed-apps/container-stats"
 import { useContainerStats } from "@/api/installed-apps/hooks/use-container-stats"
@@ -13,22 +14,6 @@ import {
   type StatsThreshold
 } from "../ui/stats-chart"
 import { Metric, MetricGroup, type MetricState } from "../ui/stats-metric"
-
-/**
- * Prototype-only copy, in English and sentence case. The current page has
- * these strings hard-coded too; none of them has a translation key yet.
- */
-const COPY = {
-  title: "Performance",
-  cpu: "CPU",
-  ram: "RAM",
-  disk: "Disk I/O",
-  network: "Network",
-  read: "Read",
-  write: "Write",
-  download: "Download",
-  upload: "Upload"
-} as const
 
 const RANGES: ContainerRange[] = ["1h", "24h", "7d", "30d"]
 const RANGE_TABS = RANGES.map((value) => ({ value, label: value }))
@@ -70,13 +55,13 @@ function fmtMBs(v: number) {
   return `${v.toFixed(2)} MB/s`
 }
 
-function fmtTime(ts: string, range?: ContainerRange) {
+function fmtTime(ts: string, locale: string, range?: ContainerRange) {
   try {
     const d = new Date(ts)
     if (range === "7d" || range === "30d") {
-      return d.toLocaleDateString([], { month: "short", day: "numeric" })
+      return d.toLocaleDateString(locale, { month: "short", day: "numeric" })
     }
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })
   } catch {
     return ts
   }
@@ -93,7 +78,7 @@ function figuresOf(data: Point[], key: string) {
 
 /** How one kind of measurement is written: in full, and on the y axis. */
 interface Unit {
-  /** The whole value, as the current page writes it: "12.3%", "1.20 MB/s". */
+  /** The whole value, as the older page writes it: "12.3%", "1.20 MB/s". */
   format: (v: number) => string
   axis: (v: unknown) => string
 }
@@ -134,6 +119,9 @@ interface AppStatsProps {
  * are pushed over the WebSocket into the query cache, never fetched.
  */
 export function AppStats({ app, transitional = false }: AppStatsProps) {
+  const locale = useLocale()
+  const tk = useTranslations("kumo.installed")
+  const tAll = useTranslations()
   const [range, setRange] = useState<ContainerRange>("24h")
   const { sendToServer } = useWebSocket()
   const { data: stats } = useContainerStats(app.id, range)
@@ -188,7 +176,7 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
 
   const isLoading = !stats
 
-  // "Not enough data" takes priority over loading, as on the current page.
+  // "Not enough data" takes priority over loading, as on the older page.
   const stateOf = (data: Point[]): MetricState =>
     transitional || (!isLoading && data.length === 0)
       ? "empty"
@@ -199,14 +187,14 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
   /** What every chart of one unit shares. */
   const chartOf = (unit: Unit) => ({
     format: unit.format,
-    xAxisFormatter: (ts: unknown) => fmtTime(String(ts), range),
+    xAxisFormatter: (ts: unknown) => fmtTime(String(ts), locale, range),
     yAxisFormatter: unit.axis,
     tooltipFormatter: (v: unknown) => unit.format(Number(v))
   })
 
   return (
     <Panel
-      title={COPY.title}
+      title={tk("performance")}
       flush
       action={
         <Tabs
@@ -219,11 +207,11 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
     >
       <MetricGroup>
         <Metric
-          title={COPY.cpu}
+          title={tk("cpu")}
           series={[
             {
               key: "value",
-              label: COPY.cpu,
+              label: tk("cpu"),
               color: STATS_COLORS.primary,
               ...figuresOf(cpuData, "value")
             }
@@ -234,11 +222,11 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
           threshold={FULL_USE}
         />
         <Metric
-          title={COPY.ram}
+          title={tAll("appboxmanager.appDetail.boost.ram")}
           series={[
             {
               key: "value",
-              label: COPY.ram,
+              label: tAll("appboxmanager.appDetail.boost.ram"),
               color: STATS_COLORS.primary,
               ...figuresOf(memData, "value")
             }
@@ -249,17 +237,17 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
           threshold={FULL_USE}
         />
         <Metric
-          title={COPY.disk}
+          title={tk("diskIo")}
           series={[
             {
               key: "read",
-              label: COPY.read,
+              label: tk("read"),
               color: STATS_COLORS.secondary,
               ...figuresOf(diskData, "read")
             },
             {
               key: "write",
-              label: COPY.write,
+              label: tk("write"),
               color: STATS_COLORS.primary,
               ...figuresOf(diskData, "write")
             }
@@ -269,17 +257,17 @@ export function AppStats({ app, transitional = false }: AppStatsProps) {
           {...chartOf(MEGABYTES_PER_SECOND)}
         />
         <Metric
-          title={COPY.network}
+          title={tAll("dashboard.overview.network")}
           series={[
             {
               key: "download",
-              label: COPY.download,
+              label: tAll("dashboard.overview.download"),
               color: STATS_COLORS.secondary,
               ...figuresOf(netData, "download")
             },
             {
               key: "upload",
-              label: COPY.upload,
+              label: tAll("dashboard.overview.upload"),
               color: STATS_COLORS.primary,
               ...figuresOf(netData, "upload")
             }

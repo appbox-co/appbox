@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { Button, Tooltip, TooltipProvider } from "@cloudflare/kumo"
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react"
@@ -60,17 +61,12 @@ interface AppStripProps {
   from?: CrumbSource
 }
 
-const COPY = {
-  pinned: "Pinned",
-  scrollBack: "Show earlier apps",
-  scrollForward: "Show more apps"
-} as const
-
 /**
  * One-click shortcuts to every app on an Appbox. Scrolls sideways when the
  * icons do not fit; the edge fade comes from Kumo's `data-overflowing` styles.
  */
 export function AppStrip({ apps, label, from }: AppStripProps) {
+  const t = useTranslations("kumo.ui")
   const listRef = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState({ start: false, end: false })
   const overflowing = edges.start || edges.end
@@ -119,7 +115,7 @@ export function AppStrip({ apps, label, from }: AppStripProps) {
             size="xs"
             shape="square"
             icon={CaretLeftIcon}
-            aria-label={COPY.scrollBack}
+            aria-label={t("showEarlierApps")}
             disabled={!edges.start}
             onClick={() => scrollByPage(-1)}
           />
@@ -152,7 +148,7 @@ export function AppStrip({ apps, label, from }: AppStripProps) {
                       </span>
                     )}
                     {app.pinned && (
-                      <span className="text-kumo-subtle">{COPY.pinned}</span>
+                      <span className="text-kumo-subtle">{t("pinned")}</span>
                     )}
                   </span>
                 }
@@ -187,7 +183,7 @@ export function AppStrip({ apps, label, from }: AppStripProps) {
             size="xs"
             shape="square"
             icon={CaretRightIcon}
-            aria-label={COPY.scrollForward}
+            aria-label={t("showMoreApps")}
             disabled={!edges.end}
             onClick={() => scrollByPage(1)}
           />

@@ -1,5 +1,6 @@
 // This is a server-side API function
 import type { AppDetails } from "./hooks/use-app-details"
+import { publicRead } from "./public-read"
 
 // The API the rest of the app uses, so staging reads its own catalogue.
 const API_BASE_URL =
@@ -45,7 +46,7 @@ export async function getAppDetails(appName: string): Promise<AppDetails> {
 
   for (const candidate of candidates) {
     const url = `${PUBLIC_APP_ENDPOINT}/${encodeURIComponent(candidate)}`
-    const response = await fetch(url, { next: { revalidate: 3600 } }) // Cache for 1 hour
+    const response = await publicRead(url, { next: { revalidate: 3600 } }) // Cache for 1 hour
 
     if (response.ok) {
       return response.json()

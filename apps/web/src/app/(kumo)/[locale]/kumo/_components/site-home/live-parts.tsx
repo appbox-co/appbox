@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Badge } from "@cloudflare/kumo"
 import { AppIcon } from "../ui/app-icon"
 import type { CatalogueApp } from "./catalogue"
@@ -18,8 +19,9 @@ async function fetchInstallCount(): Promise<number | null> {
   }
 }
 
-/** The live install total, polled like the current page's counter; hidden when it can't be read. */
+/** The live install total, polled like the older page's counter; hidden when it can't be read. */
 export function InstallCounter() {
+  const t = useTranslations("kumo.home")
   const [count, setCount] = useState<number | null>(null)
 
   useEffect(() => {
@@ -39,10 +41,15 @@ export function InstallCounter() {
   if (count === null) return null
   return (
     <Badge variant="success" appearance="dot">
-      <strong className="font-semibold tabular-nums">
-        {count.toLocaleString("en-GB")}
-      </strong>{" "}
-      apps installed so far
+      {/* One element, so the badge's gap doesn't split the sentence. */}
+      <span>
+        {t.rich("installedSoFar", {
+          count,
+          strong: (chunks) => (
+            <strong className="font-semibold tabular-nums">{chunks}</strong>
+          )
+        })}
+      </span>
     </Badge>
   )
 }

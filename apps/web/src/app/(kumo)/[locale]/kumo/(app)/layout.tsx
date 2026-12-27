@@ -1,17 +1,21 @@
+import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { WsEventBridge } from "@/components/shared/ws-event-bridge"
+import { REQUESTED_PATH_HEADER, returnTo } from "@/lib/auth/requested-path"
 import { getServerSession } from "@/lib/auth/session"
 import { AuthProvider } from "@/providers/auth-provider"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { WebSocketProvider } from "@/providers/websocket-provider"
+import { SignInUnchecked } from "../_components/auth/sign-in-unchecked"
 import { kumoRoutes } from "../_components/kumo-routes"
+import { UiUpdateDialog } from "../_components/ui-update-dialog"
 
 interface KumoAppLayoutProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }
 
-/** Authenticated prototype pages: same session and data providers as the dashboard. */
+/** The signed-in pages, with the session and data providers of the older design's. */
 export default async function KumoAppLayout({
   children,
   params
@@ -19,19 +23,19 @@ export default async function KumoAppLayout({
   const { locale } = await params
   const session = await getServerSession()
 
+  if (session === "unchecked") return <SignInUnchecked />
+
   if (!session) {
-    redirect(`/${locale}${kumoRoutes.signIn}`)
+    const requested = (await headers()).get(REQUESTED_PATH_HEADER)
+    redirect(`/${locale}${kumoRoutes.signIn}${returnTo(requested)}`)
   }
 
   return (
     <TanstackQueryProvider>
-      <AuthProvider
-        user={session.user}
-        cylos={session.cylos}
-        signInPath={kumoRoutes.signIn}
-      >
+      <AuthProvider user={session.user} cylos={session.cylos}>
         <WebSocketProvider>
           <WsEventBridge />
+          <UiUpdateDialog />
           {children}
         </WebSocketProvider>
       </AuthProvider>
