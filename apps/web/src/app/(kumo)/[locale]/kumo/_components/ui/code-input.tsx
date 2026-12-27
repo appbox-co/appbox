@@ -16,7 +16,7 @@ function Slot({ char, hasFakeCaret, isActive }: SlotProps) {
   return (
     <span
       className={cn(
-        "relative flex h-10 w-9 items-center justify-center rounded-md bg-kumo-base font-mono text-base ring ring-kumo-line",
+        "relative flex h-10 min-w-0 flex-1 items-center justify-center rounded-md bg-kumo-base font-mono text-base ring ring-kumo-line",
         isActive && "ring-2 ring-kumo-brand"
       )}
     >
@@ -78,19 +78,22 @@ export function CodeInput({
       autoComplete="one-time-code"
       inputMode={kind === "totp" ? "numeric" : "text"}
       pattern={kind === "recovery" ? REGEXP_ONLY_DIGITS_AND_CHARS : undefined}
+      // At these widths a box is 36px wide. In a narrower place, such as the
+      // dialog or a phone, the boxes shrink to fit.
       containerClassName={cn(
-        "flex items-center gap-2",
+        "flex w-full items-center gap-2",
+        kind === "recovery" ? "max-w-87" : "max-w-66",
         disabled && "opacity-60"
       )}
       render={({ slots }) => (
         <>
-          <span className="flex gap-1.5">
+          <span className="flex flex-1 gap-1.5">
             {slots.slice(0, half).map((slot, index) => (
               <Slot key={index} {...slot} />
             ))}
           </span>
           <span aria-hidden="true" className="h-px w-2 bg-kumo-line" />
-          <span className="flex gap-1.5">
+          <span className="flex flex-1 gap-1.5">
             {slots.slice(half).map((slot, index) => (
               <Slot key={index} {...slot} />
             ))}
