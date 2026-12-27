@@ -1,4 +1,4 @@
-/** The paths of the Kumo pages. proxy.ts serves them; the files are in (app), (auth) and (site). */
+/** The paths of the Kumo pages. proxy.ts serves them; the files are under app/(kumo). */
 export const kumoRoutes = {
   home: "/dashboard",
   appStore: "/appstore",
@@ -19,6 +19,7 @@ export const kumoRoutes = {
   /** The policies: the overview, and one policy by its slug. */
   policies: "/policies",
   policy: (slug: string) => `/policies/${encodeURIComponent(slug)}`,
+  reddit: "/reddit",
   plans: "/#plans-section",
   installedApps: "/appboxmanager/installedapps",
   installedApp: (id: number | string) => `/appboxmanager/installedapps/${id}`,

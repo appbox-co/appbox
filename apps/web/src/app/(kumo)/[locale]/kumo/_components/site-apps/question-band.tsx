@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 import { PlusIcon } from "@phosphor-icons/react"
 
 export interface BandQuestion {
+  /** For links that open this question. */
+  id?: string
   question: string
   answer: ReactNode
 }
@@ -29,7 +31,7 @@ export function QuestionBand({
       {intro && <p className="ks-faq-intro">{intro}</p>}
       <div className="ks-qs">
         {items.map((item) => (
-          <details key={item.question} className="ks-q">
+          <details key={item.question} id={item.id} className="ks-q">
             <summary>
               {item.question}
               <PlusIcon aria-hidden="true" size={20} className="ks-q-icon" />
