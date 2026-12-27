@@ -16,6 +16,7 @@ import {
 import type { PlansData } from "@/components/ui/plans"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
+import { QuestionBand, type BandQuestion } from "../site-apps/question-band"
 import { ClosingBand } from "../site/closing-band"
 import { BoostScene } from "./boost-scene"
 import type {
@@ -41,6 +42,7 @@ export interface SiteHomeViewProps {
   unmetered: boolean
   boostEnabled: boolean
   affiliateId?: string
+  faq: { title: string; intro: string; items: BandQuestion[] }
 }
 
 /** The second line of a two-tone heading, in the quieter text colour. */
@@ -155,7 +157,8 @@ export function SiteHomeView({
   plans,
   unmetered,
   boostEnabled,
-  affiliateId
+  affiliateId,
+  faq
 }: SiteHomeViewProps) {
   const t = useTranslations("kumo.home")
   const ticker = [
@@ -172,7 +175,7 @@ export function SiteHomeView({
       <section className="ks-cell ks-hero">
         <div className="ks-hero-copy">
           <Link
-            href="/blog"
+            href={kumoRoutes.blog}
             className="flex w-fit max-w-full items-center gap-2 rounded-full bg-kumo-base py-1 ps-1 pe-3 text-kumo-default shadow-xs ring ring-kumo-line hover:bg-kumo-tint"
           >
             <Badge variant="blue">{t("newBadge")}</Badge>
@@ -191,7 +194,7 @@ export function SiteHomeView({
             >
               {t("browseApps")}
             </LinkButton>
-            <LinkButton href="#plans" variant="secondary">
+            <LinkButton href="#plans-section" variant="secondary">
               {t("seePlans")}
             </LinkButton>
           </div>
@@ -226,7 +229,7 @@ export function SiteHomeView({
         </Fact>
       </section>
 
-      <section className="ks-cell ks-intro">
+      <section className="ks-cell ks-intro" id="features">
         <Heading>{t.rich("whyHeading", { quiet })}</Heading>
       </section>
 
@@ -263,7 +266,7 @@ export function SiteHomeView({
             text: t("windowsText")
           }
         ]}
-        more={{ label: t("serversLink"), href: "/blog" }}
+        more={{ label: t("serversLink"), href: kumoRoutes.blog }}
         scene={<ServersScene icons={icons} />}
       />
 
@@ -308,7 +311,7 @@ export function SiteHomeView({
         )}
       </section>
 
-      <section className="ks-cell ks-plans" id="plans">
+      <section className="ks-cell ks-plans" id="plans-section">
         <div className="px-6 text-center">
           <Heading>
             {t.rich(unmetered ? "plansHeadingUnmetered" : "plansHeading", {
@@ -327,13 +330,15 @@ export function SiteHomeView({
         />
       </section>
 
+      <QuestionBand id="faq" {...faq} />
+
       <ClosingBand
         icons={icons}
         heading={t("closingHeading")}
         text={unmetered ? t("closingTextUnmetered") : t("closingText")}
         actions={
           <>
-            <a className="ks-btn-white" href="#plans">
+            <a className="ks-btn-white" href="#plans-section">
               {t("seePlans")}
             </a>
             <Link className="ks-btn-clear" href={kumoRoutes.apps}>

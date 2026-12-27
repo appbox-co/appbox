@@ -1,5 +1,5 @@
 /**
- * Pure helpers for the install dialog, taken from the current design so both
+ * Pure helpers for the install dialog, taken from the older design so both
  * dialogs decide the same things:
  *
  * - appstore/_components/install-dialog.tsx
@@ -17,7 +17,7 @@
  * - `mapCustomFieldToFormConfig` gives a date field a YYYY-MM-DD placeholder.
  * - `isSwitchChecked` came from components/ui/switch.tsx, which is gone.
  *
- * Nothing in here renders. Until the current design is removed, change the
+ * Nothing in here renders. Until the older design is removed, change the
  * originals and this file together.
  */
 
@@ -344,7 +344,7 @@ export function isSwitchChecked(value: unknown): boolean {
 
 /**
  * What a form control hands back, turned into the string the dialog stores.
- * In the current design this is the body of the `onChange` adapter that
+ * In the older design this is the body of the `onChange` adapter that
  * CustomFieldInput passes to FormFieldRenderer; it is lifted out unchanged.
  */
 export function toFieldValue(

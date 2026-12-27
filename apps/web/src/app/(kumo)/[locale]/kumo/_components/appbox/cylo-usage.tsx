@@ -15,7 +15,7 @@ import {
 /**
  * The Appbox's usage figures. Storage and bandwidth prefer the live values
  * pushed over the socket and fall back to the ones in the Appbox record, as
- * the current design does.
+ * the older design does.
  */
 function useCyloUsage(cylo: CyloDetail, userId?: number): UsageFigures {
   const { data: quota } = useCyloDiskQuota(cylo.id)

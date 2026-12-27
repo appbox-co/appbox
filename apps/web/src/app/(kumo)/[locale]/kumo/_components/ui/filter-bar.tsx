@@ -16,7 +16,7 @@ export const FILTER_BAR_SELECT = "w-full rounded-[inherit] shadow-none"
  *
  * It is a two-column grid on small screens (search across the top, an odd last
  * filter across the bottom) and a single row once the bar is 36rem wide. The
- * joining itself is plain CSS: see `.kumo-filter-bar` in kumo-prototype.css.
+ * joining itself is plain CSS: see `.kumo-filter-bar` in kumo.css.
  */
 export function FilterBar({
   children,

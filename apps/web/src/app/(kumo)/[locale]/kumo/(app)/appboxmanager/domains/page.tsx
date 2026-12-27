@@ -7,17 +7,16 @@ import { checkSubdomainDns } from "@/api/apps/app-store"
 import { useDeleteDomain, useDomains } from "@/api/domains/hooks/use-domains"
 import { WS_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
 import { useWebSocket } from "@/providers/websocket-provider"
-import { toLoadable } from "../_lib/use-account-apps"
-import { useAccountShell } from "../_lib/use-account-shell"
-import { AppShell } from "../../_components/app-shell"
+import { toLoadable } from "../../_lib/use-account-apps"
+import { useAccountShell } from "../../_lib/use-account-shell"
+import { AppShell } from "../../../_components/app-shell"
 import {
   DomainsView,
   type DomainInstall
-} from "../../_components/domains/domains-view"
+} from "../../../_components/domains/domains-view"
 
-/** Kumo prototype of the custom domains page, on live account data. */
+/** The custom domains page, on live account data. */
 export default function KumoDomainsPage() {
   const t = useTranslations("kumo.domains")
   const { shell, cylosSummary, installedApps } = useAccountShell()
@@ -26,7 +25,7 @@ export default function KumoDomainsPage() {
   const queryClient = useQueryClient()
   const { on } = useWebSocket()
 
-  // The current page's wiring, unchanged: reload when a domain changes.
+  // The older page's wiring, unchanged: reload when a domain changes.
   useEffect(() => {
     const unsubscribe = on(WS_EVENTS.DOMAIN_CHANGED, () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.domains.all })
@@ -45,18 +44,13 @@ export default function KumoDomainsPage() {
   )
 
   return (
-    <AppShell
-      width="wide"
-      title={t("title")}
-      currentDesignHref={ROUTES.DOMAINS}
-      {...shell}
-    >
+    <AppShell width="wide" title={t("title")} {...shell}>
       <DomainsView
         domains={toLoadable(domains, (data) => data ?? [])}
         installs={installs}
         appboxes={appboxes}
         onDelete={(domain) => deleteDomain.mutateAsync(domain.id)}
-        // The current page's call, unchanged: the full name, its parent's id
+        // The older page's call, unchanged: the full name, its parent's id
         // and the Appbox it should point at.
         onCheckDns={(domain) =>
           checkSubdomainDns(domain.fqdn, domain.parent, domain.cylo_id)

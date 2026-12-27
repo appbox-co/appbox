@@ -43,7 +43,7 @@ export default function KumoDashboardPage() {
     sendToServer
   } = useWebSocket()
 
-  // Same live-stats wiring as the current dashboard: connect to each server,
+  // Same live-stats wiring as the older dashboard: connect to each server,
   // subscribe to every cylo channel and request the 30 day stats range.
   useEffect(() => {
     if (!cylos?.length) return

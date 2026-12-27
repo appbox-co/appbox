@@ -41,7 +41,7 @@ export interface SiteMenu {
 
 export const ACCOUNT_LINKS = {
   billing: BILLING_BASE_URL,
-  controlPanel: "/kumo/dashboard"
+  controlPanel: kumoRoutes.home
 } as const
 
 type SiteCopy = ReturnType<typeof useTranslations<"kumo.site">>
@@ -174,7 +174,7 @@ export function siteMenus(
 /** Plain links beside the two menus. */
 export const siteLinks = (tSite: SharedCopy) => [
   { title: tSite("navigation.apps"), href: kumoRoutes.apps },
-  { title: tSite("navigation.pricing"), href: "/kumo#plans" }
+  { title: tSite("navigation.pricing"), href: kumoRoutes.plans }
 ]
 
 /** The phone menu's last group. */
@@ -189,6 +189,6 @@ export const moreLinks = (t: SiteCopy, tSite: SharedCopy): MenuLink[] => [
     icon: HardDrivesIcon,
     title: tSite("navigation.pricing"),
     text: t("menu.morePricingText"),
-    href: "/kumo#plans"
+    href: kumoRoutes.plans
   }
 ]

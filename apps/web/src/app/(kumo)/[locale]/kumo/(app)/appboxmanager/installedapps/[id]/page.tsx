@@ -19,19 +19,18 @@ import {
 } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { WS_EVENTS, WS_SERVER_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
 import type {
   DomainChangedData,
   JobProgressData,
   NotificationCreatedData
 } from "@/lib/websocket/types"
 import { useWebSocket } from "@/providers/websocket-provider"
-import { InstalledAppDevPanel } from "../../_dev/installed-app-dev-panel"
-import { useAccountShell } from "../../_lib/use-account-shell"
-import { AppShell } from "../../../_components/app-shell"
-import type { CrumbSource } from "../../../_components/breadcrumb-flow"
-import { InstalledAppView } from "../../../_components/installed/installed-app-view"
-import { kumoRoutes } from "../../../_components/kumo-routes"
+import { InstalledAppDevPanel } from "../../../_dev/installed-app-dev-panel"
+import { useAccountShell } from "../../../_lib/use-account-shell"
+import { AppShell } from "../../../../_components/app-shell"
+import type { CrumbSource } from "../../../../_components/breadcrumb-flow"
+import { InstalledAppView } from "../../../../_components/installed/installed-app-view"
+import { kumoRoutes } from "../../../../_components/kumo-routes"
 
 interface Crumb {
   label: string
@@ -100,8 +99,8 @@ interface KumoInstalledAppPageProps {
 }
 
 /**
- * Kumo prototype of one installed app's management page, on live account
- * data. The data and live-update wiring below is the current page's, with
+ * One installed app's management page, on live account
+ * data. The data and live-update wiring below is the older page's, with
  * links to Kumo's pages.
  */
 export default function KumoInstalledAppPage({
@@ -224,9 +223,6 @@ export default function KumoInstalledAppPage({
         type: "active"
       })
       queryClient.invalidateQueries({ queryKey: queryKeys.installedApps.all })
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.customTables.byInstance(appId)
-      })
     },
     [appId, queryClient]
   )
@@ -242,7 +238,8 @@ export default function KumoInstalledAppPage({
       }
 
       // "add" = install complete, "updated" = update complete: cylo-api has committed its flag
-      // changes at this point, so refetch to clear the transitional banner and load custom fields.
+      // changes at this point, so refetch to clear the transitional banner and load custom fields
+      // and tables. A finished job alone may be an uninstall, whose tables are already gone.
       if (notif.action === "add" || notif.action === "updated") {
         queryClient.invalidateQueries({
           queryKey: queryKeys.installedApps.detail(appId)
@@ -252,6 +249,9 @@ export default function KumoInstalledAppPage({
           type: "active"
         })
         queryClient.invalidateQueries({ queryKey: queryKeys.installedApps.all })
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.customTables.byInstance(appId)
+        })
       }
     },
     [appId, app, router, queryClient]
@@ -334,7 +334,6 @@ export default function KumoInstalledAppPage({
       width="wide"
       title={crumbTitle}
       parents={trailFrom(from, app, catalogueApp, tAppStore("title"), tAll)}
-      currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
       {...shell}
     >
       <InstalledAppView

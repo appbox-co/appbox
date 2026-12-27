@@ -272,9 +272,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       onSuccess: done(
         t("assigned", { address, target: targetName(target) }),
         () => setAssignOpen(false),
-        app && appKind(app) === "linux-vps"
-          ? t("restartToUse", { app: app.display_name })
-          : undefined
+        app && appKind(app) === "linux-vps" ? t("linuxRestartNote") : undefined
       ),
       onError: failed
     })
@@ -372,11 +370,14 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
               })}
             </p>
             <p>{t("disconnects", { target: name })}</p>
+            {subject.instance_id === null && <p>{t("primaryWebMove")}</p>}
           </>
         ),
         confirm: t("makePrimary")
       }
     } else {
+      const app =
+        subject.instance_id !== null ? apps.get(subject.instance_id) : undefined
       // Only a primary with nothing else beside it can be unassigned, so a
       // primary here is its target's last address.
       const last = subject.is_primary
@@ -398,7 +399,11 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
               <>
                 <p>{last}</p>
                 <p>{t("disconnects", { target: name })}</p>
+                {subject.instance_id === null && <p>{t("unassignWebMove")}</p>}
               </>
+            )}
+            {app && appKind(app) === "linux-vps" && (
+              <p>{t("linuxRestartNote")}</p>
             )}
           </>
         ),

@@ -4,6 +4,7 @@ import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../_components/kumo-routes"
 import { getAlternativesList } from "../../_components/site-alternatives/alternatives-data"
 import { SiteAlternativesView } from "../../_components/site-alternatives/alternatives-view"
+import { pageMetadata } from "../../_components/site/page-metadata"
 
 const COPY = {
   title: "App alternatives and comparisons · Appbox",
@@ -11,9 +12,17 @@ const COPY = {
     "Compare Appbox-hosted apps with popular SaaS and self-hosted alternatives."
 } as const
 
-export const metadata: Metadata = {
-  title: COPY.title,
-  description: COPY.description
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  return pageMetadata({
+    locale: (await params).locale,
+    path: kumoRoutes.alternatives,
+    title: COPY.title,
+    description: COPY.description
+  })
 }
 
 /** Every alternatives page, as cards under the catalogue's search bar. */

@@ -31,7 +31,7 @@ const SORT_OPTIONS = [
   { value: "slots_desc", labelKey: "sortSlotsDesc" }
 ] as const
 
-/** Slot sizes the catalogue uses, matching the current App Store filter. */
+/** Slot sizes the catalogue uses, matching the older App Store filter. */
 const SLOT_OPTIONS = ["1", "2", "3", "5", "10", "12"]
 
 const NOT_INSTALLED: InstalledCounts = new Map()

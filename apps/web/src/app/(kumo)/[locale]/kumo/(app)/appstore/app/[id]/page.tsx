@@ -11,7 +11,6 @@ import {
 import { useFollowMigrations } from "@/api/installed-apps/hooks/use-follow-migrations"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import { withMigrationStatus } from "@/api/installed-apps/migration-status"
-import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../../_lib/use-account-shell"
 import { useInstanceActions } from "../../../_lib/use-instance-actions"
@@ -70,7 +69,6 @@ function KumoAppDetail({ appId }: { appId: number }) {
       width="wide"
       title={app?.display_name ?? t("title")}
       parents={[{ label: t("title"), href: kumoRoutes.appStore }]}
-      currentDesignHref={ROUTES.APP_STORE_APP(appId)}
       {...shell}
     >
       <AppDetailView

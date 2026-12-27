@@ -856,7 +856,7 @@ export function InstallDialog({
     return parseInstallError(installMutation.error, customFields, tAll)
   }, [installMutation.error, tAll, customFields])
 
-  // Apps with fields to fill in get the wider dialog, as in the current design.
+  // Apps with fields to fill in get the wider dialog, as in the older design.
   const wide = hasCustomFields || requiresDomain
 
   return (
@@ -1138,7 +1138,7 @@ export function InstallDialog({
           </footer>
 
           {/*
-           * Last in the markup, as in the current dialog, so that opening it
+           * Last in the markup, as in the older dialog, so that opening it
            * puts focus on the form rather than on the close button.
            */}
           <Dialog.Close

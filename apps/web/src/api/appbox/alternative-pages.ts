@@ -1,5 +1,6 @@
 import type { MarketingContent } from "@/types/marketing-blocks"
 import type { AppDetails } from "./hooks/use-app-details"
+import { publicRead } from "./public-read"
 
 // The API the rest of the app uses, so staging reads its own catalogue.
 const API_BASE_URL =
@@ -65,7 +66,7 @@ export interface AlternativePageDetails extends AlternativePageSummary {
 }
 
 export async function getAlternativePages(): Promise<AlternativePageSummary[]> {
-  const response = await fetch(PUBLIC_ALTERNATIVES_ENDPOINT, {
+  const response = await publicRead(PUBLIC_ALTERNATIVES_ENDPOINT, {
     next: { revalidate: ALTERNATIVES_REVALIDATE_SECONDS }
   })
 
@@ -83,7 +84,7 @@ export async function getAlternativePages(): Promise<AlternativePageSummary[]> {
 export async function getAlternativePage(
   slug: string
 ): Promise<AlternativePageDetails | null> {
-  const response = await fetch(
+  const response = await publicRead(
     `${PUBLIC_ALTERNATIVES_ENDPOINT}/${encodeURIComponent(slug)}`,
     { next: { revalidate: ALTERNATIVES_REVALIDATE_SECONDS } }
   )
