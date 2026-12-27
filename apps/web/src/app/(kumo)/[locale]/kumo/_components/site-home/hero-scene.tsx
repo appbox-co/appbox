@@ -48,6 +48,7 @@ function sampleAppbox(apps: number): CyloSummary {
     download_used: 1.9 * 1024 * GiB,
     resource_multiplier: 1,
     is_migrating: false,
+    is_copying_live: false,
     is_throttled: false,
     is_low_quota: false,
     package_name: ""

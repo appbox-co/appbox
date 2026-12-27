@@ -1,0 +1,124 @@
+---
+title: Coolify VPS
+description: Install Coolify on its own virtual server on Appbox, sign in, and keep it updated and backed up.
+updated: 2026-12-23
+launch: day_4
+---
+
+Coolify deploys web apps and databases from Git repositories, Dockerfiles, Docker Compose files and ready-made images. On Appbox it comes installed on its own virtual server (VPS). You use Coolify's dashboard to deploy apps, and SSH when you need the server itself.
+
+## Install
+
+Coolify VPS needs 8 free app slots.
+
+1. Open **Coolify VPS** in the **App Store** and select **Get**.
+2. Choose your Appbox.
+3. Enter a **Subdomain** for Coolify's dashboard, such as `coolify`. The VPS always keeps this address. Each app you deploy gets one of its own.
+4. Fill in the fields below and select **Install**.
+
+| Field                          | What to enter                                                                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Administrator email            | The email address you'll sign in to Coolify with. Coolify also gives it to Let's Encrypt when it requests certificates.           |
+| Administrator and SSH password | One password for both Coolify and SSH. It needs at least 12 characters, with upper and lower case letters, a number and a symbol. |
+
+The app's page shows **installing** until Coolify is ready, then **online**.
+
+## Sign in for the first time
+
+1. Go to **Appboxes > Installed Apps** and open **Coolify VPS**.
+2. On **Overview**, find **Configuration** and open the **Web UI** link, such as `https://coolify.mybox.appboxes.co`.
+3. Sign in with the email and password you entered when you installed it.
+4. On the **Welcome to Coolify** page, select **Skip setup**. Coolify is already connected to the VPS it runs on, which it calls **localhost**.
+
+<img
+  src="/docs-images/coolify-vps/configuration.webp"
+  alt="Configuration card on Coolify VPS's app page, showing the administrator email, the hidden password, the SSH username, host and port, and the Web UI link coolify.mybox.appboxes.co"
+  width="860"
+  height="230"
+/>
+
+If you forget the password, select the eye button next to **Administrator and SSH password** under **Configuration**. It shows the password from the install, so it won't match if you've since changed it in Coolify.
+
+## Deploy an app
+
+Follow [Coolify web app deployment](/docs/apps/coolify-deploying-web-apps). It takes you from an empty project to an app with its own HTTPS address, on your Appbox domain or a domain you own.
+
+Add each app's hostname to the VPS in Appbox before you use it in Coolify. Appbox needs to know which hostnames belong to your VPS.
+
+Two of the hostnames that Coolify adds by itself don't work on Appbox. You can delete both from the app's **Domains** page:
+
+- A new app starts with a generated `sslip.io` name. It points to the server's shared address, which doesn't know your app.
+- When you add a hostname, Coolify also adds a `www` version of it. Keep that one only if you've added it in Appbox too.
+
+## Connect over SSH
+
+The details are under **Configuration** on the app's page, as **SSH host**, **SSH port** and **SSH username**. Use them in place of the examples here:
+
+```bash
+ssh -p 12345 appbox@coolify.mybox.appboxes.co
+```
+
+Sign in with the password from the install. For a root shell, run `sudo -i`.
+
+## Where your files are
+
+The VPS has its own disk, which your other Appbox apps can't see. It uses your Appbox's storage and grows as you add data.
+
+| Folder          | What it holds                                                     |
+| --------------- | ----------------------------------------------------------------- |
+| `/data/coolify` | Coolify's settings and keys, and the files of the apps you deploy |
+| `/data/docker`  | Docker volumes, including your databases                          |
+
+`/data/coolify/source/docker-compose.custom.yml` holds Appbox's settings for Coolify. Leave it in place, because it keeps Coolify's internal ports private. Coolify's updates don't change it.
+
+## Update Coolify
+
+Coolify updates itself when a new version comes out. Appbox doesn't update it for you.
+
+To choose the time yourself:
+
+1. In Coolify, open **Settings > Updates**.
+2. Set **Automatic updates** to **Disabled**.
+
+<img
+  src="/docs-images/coolify-vps/updates.webp"
+  alt="Updates settings in Coolify, with Automatic updates set to Enabled and an update frequency next to it"
+  width="860"
+  height="323"
+/>
+
+Coolify then tells you when there's a new version, and you start the update from its dashboard.
+
+The VPS runs Ubuntu, and you keep its packages up to date over SSH:
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+## Back up the VPS
+
+[Appbox Backups](/docs/platform/backups) can back up the whole VPS, with Coolify, your apps and their databases, to a second Appbox.
+
+For a database you can't replace, also schedule a backup in Coolify. Open the database in Coolify, then **Backups**. Coolify can save the copies to [S3-compatible storage](https://coolify.io/docs/core/s3-storage/overview) outside Appbox.
+
+## Give the VPS its own IPv4 address
+
+By default, only HTTP, HTTPS and SSH reach the VPS from the internet. If an app needs another port, such as a game server, assign a [dedicated IPv4 address](/docs/platform/dedicated-ipv4#assign-it-to-one-app) to Coolify VPS as **One app**. Wait ten minutes, then restart the VPS from its page. If you restart it sooner, it can miss the address and need another restart.
+
+With its own address, you can also skip Appbox's **Custom Domains** for a domain you own. Point the domain's `A` record at the address and set the domain on the app in Coolify. Coolify gets the certificate.
+
+<Alert className="my-4" variant="warning">
+  <AlertTitle className="font-bold">Published ports become public</AlertTitle>
+  <AlertDescription className="pl-2">
+    Every port that a container publishes is open to the internet on this
+    address. Docker opens published ports even if you block them in the VPS's
+    firewall. Remove the `ports:` entry from a database that only your other
+    apps use.
+  </AlertDescription>
+</Alert>
+
+## More help
+
+- [Coolify documentation](https://coolify.io/docs)
+- [Coolify's guide to Docker Compose](https://coolify.io/docs/services/configuration/docker-compose)
+- [Custom domains on Appbox](/docs/platform/custom-domains)

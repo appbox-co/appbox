@@ -9,6 +9,7 @@ import { Info, Loader2 } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
+import { postPassword, postTwoFactor } from "@/api/account/sign-in"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -57,8 +58,8 @@ export default function LoginPage() {
         (code) => pathname === `/${code}` || pathname?.startsWith(`/${code}/`)
       )
 
-      // Login sets the session cookie in a route handler. A full navigation
-      // prevents the client router from reusing the signed-out page state.
+      // The API sets the session cookie. A full navigation prevents the client
+      // router from reusing the signed-out page state.
       window.location.replace(
         hasLocalePrefix
           ? destination
@@ -68,35 +69,18 @@ export default function LoginPage() {
     [locale]
   )
 
-  function extractErrorMessage(data: unknown, fallback: string): string {
-    if (!data || typeof data !== "object") return fallback
-    const obj = data as Record<string, unknown>
-    if (typeof obj.error === "string" && obj.error) return obj.error
-    if (typeof obj.message === "string" && obj.message) return obj.message
-    return fallback
-  }
-
   async function onLoginSubmit(values: LoginValues) {
     setIsLoading(true)
     try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: values.email,
-          password: values.password
-        })
-      })
+      const result = await postPassword(values.email, values.password)
 
-      const data = await res.json()
-
-      if (!res.ok) {
-        toast.error(extractErrorMessage(data, t("error_invalid")))
+      if (result.kind === "error") {
+        toast.error(result.message || t("error_invalid"))
         return
       }
 
-      if (data.two_factor_required) {
-        setTwoFactorToken(data.two_factor_token || "")
+      if (result.kind === "two-factor") {
+        setTwoFactorToken(result.token)
         setShowTwoFactor(true)
         return
       }
@@ -114,20 +98,10 @@ export default function LoginPage() {
     async (code: string, isRecovery: boolean) => {
       setIsLoading(true)
       try {
-        const res = await fetch("/api/auth/2fa", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            two_factor_token: twoFactorToken,
-            code,
-            use_recovery: isRecovery
-          })
-        })
+        const result = await postTwoFactor(twoFactorToken, code, isRecovery)
 
-        const data = await res.json()
-
-        if (!res.ok) {
-          toast.error(extractErrorMessage(data, t("error_2fa_invalid")))
+        if (result.kind === "error") {
+          toast.error(result.message || t("error_2fa_invalid"))
           setOtpValue("")
           setRecoveryCode("")
           return
@@ -138,7 +112,7 @@ export default function LoginPage() {
         // Redirect to 2FA page if codes are exhausted so the user is forced to
         // regenerate them before they get locked out. For low (but non-zero)
         // codes the dashboard banner will handle the nudge.
-        if (data.recovery_codes_exhausted) {
+        if (result.recoveryCodesExhausted) {
           navigateAfterLogin("/account/2fa-setup")
         } else {
           navigateAfterLogin(safeRedirect)

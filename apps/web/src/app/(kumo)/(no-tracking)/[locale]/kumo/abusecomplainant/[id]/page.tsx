@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { TanstackQueryProvider } from "@/providers/query-provider"
-import { AbuseComplainantView } from "../../../_components/site-abuse/abuse-complainant-view"
+import { AbuseComplainantView } from "@/app/(kumo)/[locale]/kumo/_components/site-abuse/abuse-complainant-view"
 
 interface KumoAbuseComplainantPageProps {
   params: Promise<{ id: string; locale: string }>

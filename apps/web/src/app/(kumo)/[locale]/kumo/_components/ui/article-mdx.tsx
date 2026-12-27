@@ -115,7 +115,7 @@ export const articleMdxComponents = (
     )
   },
   AlertTitle: ({ children }: ContentProps) => (
-    <p className="font-semibold">{children}</p>
+    <div className="font-semibold">{children}</div>
   ),
   AlertDescription: ({ children }: ContentProps) => <div>{children}</div>,
 

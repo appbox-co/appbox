@@ -244,6 +244,7 @@ export function AppActions({
             disabled={
               startOnlyActionable ||
               isVmControlPending ||
+              app.power_only ||
               updateMutation.isPending
             }
             onClick={() => setUpdateConfirmOpen(true)}
@@ -272,6 +273,7 @@ export function AppActions({
             disabled={
               startOnlyActionable ||
               isTransitioning ||
+              app.power_only ||
               switchVersionMutation.isPending
             }
           >
@@ -291,6 +293,7 @@ export function AppActions({
             disabled={
               (startOnlyActionable && !isStopped) ||
               isTransitioning ||
+              app.power_only ||
               freezeMutation.isPending
             }
             onClick={() => setFreezeConfirmOpen(true)}
@@ -302,7 +305,9 @@ export function AppActions({
           <Button
             icon={PlayIcon}
             loading={unfreezeMutation.isPending}
-            disabled={isVmControlPending || unfreezeMutation.isPending}
+            disabled={
+              isVmControlPending || app.power_only || unfreezeMutation.isPending
+            }
             onClick={() => setUnfreezeConfirmOpen(true)}
           >
             {t("unfreeze")}
@@ -314,7 +319,9 @@ export function AppActions({
           variant="secondary-destructive"
           icon={TrashIcon}
           disabled={
-            isVmControlPending || (startOnlyActionable && !isRecoverableStopped)
+            isVmControlPending ||
+            app.power_only ||
+            (startOnlyActionable && !isRecoverableStopped)
           }
           onClick={() => setUninstallOpen(true)}
         >
@@ -326,7 +333,9 @@ export function AppActions({
           <CustomButtonItem
             key={btn.id}
             button={btn}
-            isTransitioning={isTransitioning || startOnlyActionable}
+            isTransitioning={
+              isTransitioning || startOnlyActionable || !!app.power_only
+            }
             isPending={triggerMutation.isPending && customConfirmId === btn.id}
             onConfirm={(payload) => {
               if (isVmControlPending) return

@@ -1,0 +1,123 @@
+---
+title: Base domains and redirects
+description: Open an app on your whole domain, such as example.com, and send visitors from other addresses, such as www.example.com, to it.
+updated: 2026-12-22
+launch: day_2
+---
+
+An app can open on your whole domain, such as `example.com`, as well as on a subdomain like `myapp.example.com`. You can also add redirects, which send visitors from one address on your domain to another, for example from `www.example.com` to `example.com`.
+
+You need a domain you own and access to its DNS settings at your registrar or DNS provider. Both features work with web apps, which are most of the **App Store**. A VPS can't use them. For what it can use, see [Custom domains](/docs/platform/custom-domains).
+
+## Install an app on your base domain
+
+1. Open the app in the **App Store** and select **Install**.
+2. Choose your Appbox and fill in the app's fields as usual.
+3. Under **Domain Type**, select **Custom Domain**.
+4. Under **Base Domain**, pick your domain. If it isn't listed yet, select **Add new domain**, type the domain, for example `example.com`, and select **Add**.
+5. Under **Address**, select **example.com itself**.
+
+<img
+  src="/docs-images/base-domains-and-redirects/install-base-domain.webp"
+  alt="Install dialog with Custom Domain selected, example.com as the base domain and example.com itself as the address"
+  width="512"
+  height="335"
+/>
+
+6. If a **DNS Setup** panel appears, set the record it shows at your DNS provider, as described in the next section.
+7. When you see **DNS verified** for `example.com`, select **Install**. **Install** stays unavailable until the record checks out.
+
+You can only choose the base domain when you install an app. To use it for an app you already have, [add a redirect](#add-other-redirects) from the base domain to that app's address.
+
+## Set the DNS record for your base domain
+
+The **DNS Setup** panel shows the record to add:
+
+| Field       | What to enter                                                             |
+| ----------- | ------------------------------------------------------------------------- |
+| Type        | `A`                                                                       |
+| Host / Name | `@`. Some providers want the full name, `example.com`, or an empty field. |
+| Value (IP)  | The IP address shown in the panel, which is your Appbox server's address  |
+
+<img
+  src="/docs-images/base-domains-and-redirects/dns-setup.webp"
+  alt="DNS Setup panel with an A record for example.com, a message that no A record was found, and a Verify Again button"
+  width="492"
+  height="342"
+/>
+
+A base domain often has records already. Check for these:
+
+- **Other `A` records:** delete them. Registrars often add one for a parking page.
+- **`AAAA` records:** delete the ones for `example.com` itself. Appbox serves apps over IPv4, and the HTTPS certificate can't be issued while the domain has an IPv6 address.
+- **A `CNAME` record:** a base domain can't use one, so delete it and use the `A` record.
+- **`MX` and `TXT` records:** leave them as they are. Your email depends on them.
+
+If your domain uses Cloudflare, set the record's proxy status to **DNS only** (grey cloud).
+
+Appbox checks the record as soon as the panel appears. After you change a record at your provider, wait a few minutes and select **Verify Again**.
+
+## Send www to your base domain
+
+An app on `example.com` doesn't answer on `www.example.com` by itself. Add a redirect so that both work:
+
+1. Open **Appboxes > Installed Apps** and select the app you installed on `example.com`.
+2. In the **Redirects** panel, select **Add Redirect**.
+3. Under **Your domain**, choose `example.com`.
+4. Under **Redirect from**, keep **Subdomain** selected and leave the name as `www`.
+5. Under **Redirect to**, choose `example.com`.
+
+<img
+  src="/docs-images/base-domains-and-redirects/add-redirect.webp"
+  alt="Add Redirect dialog with www.example.com as the address to redirect from and example.com as the address to redirect to"
+  width="512"
+  height="543"
+/>
+
+6. Add the `A` record for `www` that the **DNS Setup** panel shows. It has the same IP address as the record for your base domain. If `www` already has another `A`, `AAAA` or `CNAME` record, delete that one.
+7. When you see **DNS verified** for `www.example.com`, select **Add Redirect**.
+
+## Add other redirects
+
+The same steps work for other addresses on your domain. In the **Add Redirect** dialog:
+
+- **Redirect from** can be a subdomain or the base domain itself.
+- **Redirect to** can be the address of any of your apps, or another base domain you've added. It can't be a website outside Appbox, or an address that is itself a redirect.
+
+Each redirect is permanent (301) and keeps the rest of the URL. `www.example.com/blog?page=2` opens `example.com/blog?page=2`.
+
+A redirect belongs to the app you add it to, and each app can have up to 10. It keeps working while that app is stopped. If you uninstall the app, its redirects are removed too.
+
+**Appboxes > Custom Domains** lists your redirects with the type **Redirect** and the address each one leads to.
+
+## While the certificate is issued
+
+Appbox gets an HTTPS certificate for each new address. That usually takes a few minutes at most.
+
+- **A new app** shows **Installing** until its certificate is ready. The address doesn't open the app before then.
+- **A new redirect** works straight away for `http://` links. An `https://` link shows a security warning in the browser until the certificate is ready, so wait a few minutes before you share the address.
+
+## Remove a redirect
+
+1. Open the page of the app the redirect belongs to.
+2. In the **Redirects** panel, select the bin icon next to the redirect.
+3. Select **Remove Redirect**.
+4. Delete the address's `A` record at your DNS provider.
+
+Browsers remember permanent redirects, so yours may keep following the old one until you clear its cache.
+
+## If your Appbox moves to another server
+
+When your Appbox moves to another server, its IP address changes. We email you the new IP address and a list of the addresses to update. Change the `A` record for your base domain and for each redirect.
+
+## Troubleshooting
+
+| What you see                                                         | What to check                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "No A record was found for `example.com`"                            | The record is missing, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**.                                                                                            |
+| "`example.com` points to ... It needs one A record"                  | The domain has a different or an extra `A` record. Delete the others, such as your registrar's parking page. On Cloudflare, set the record to **DNS only**.                                                                                          |
+| "Remove the AAAA record for `example.com`"                           | Delete the `AAAA` record at your DNS provider, then select **Verify Again**.                                                                                                                                                                         |
+| "`example.com` is already used by another app."                      | Another app or a redirect has this address. Uninstall that app, or remove the redirect.                                                                                                                                                              |
+| "`www.example.com` is already used by an app or another redirect."   | Same as above.                                                                                                                                                                                                                                       |
+| There's no **example.com itself** button                             | The app can't use a base domain. Install it on a subdomain, then redirect your base domain to it from a web app's page.                                                                                                                              |
+| The app stays on **Installing**, or `https://` still shows a warning | The certificate hasn't been issued. Check that the `A` record still points to your Appbox. If your domain has a `CAA` record, it [must allow Let's Encrypt](https://letsencrypt.org/docs/caa/). If it isn't ready after 15 minutes, contact support. |

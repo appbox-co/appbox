@@ -14,6 +14,8 @@ export interface InstalledApp {
   icon_image: string
   version: string
   status: string
+  /** Only start, stop and restart work now (withMigrationStatus). */
+  power_only?: boolean
   /** Why the install failed; set only when status is "failed". */
   install_failed_reason?: string
   port: number
