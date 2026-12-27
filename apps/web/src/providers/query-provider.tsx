@@ -46,10 +46,8 @@ function isAuthSessionError(error: unknown) {
     return false
   }
 
-  // The API also answers 401 to a wrong two-factor code, from a session that
-  // is still good.
   if (error.status === 401) {
-    return !error.message.toLowerCase().includes("invalid verification code")
+    return true
   }
 
   return (
