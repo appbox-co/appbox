@@ -5,6 +5,9 @@ import { ApiError, apiPost } from "@/api/client"
  * through a route handler: the API records and limits sign-ins per IP
  * address, and behind a route handler every visitor would share the web
  * server's. The API's answer sets the session cookie itself.
+ *
+ * Confirming a password while signed in (/api/auth/reauth) does go through a
+ * route handler, so those sign-ins are recorded with the web server's address.
  */
 
 export type SignInResult =

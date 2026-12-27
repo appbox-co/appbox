@@ -1,59 +1,34 @@
 import type { Metadata } from "next"
-import { hasLocale, NextIntlClientProvider } from "next-intl"
-import { getMessages } from "next-intl/server"
-import { ThemeProvider } from "next-themes"
-import { notFound } from "next/navigation"
-import { canOpenKumo } from "@/config/kumo-access"
-import { routing } from "@/i18n/routing-config"
-import { getServerSession } from "@/lib/auth/session"
-import { fontSans } from "@/lib/fonts"
-import "@/styles/kumo-prototype.css"
-import { KumoProviders } from "./_components/kumo-providers"
-
-export const metadata: Metadata = {
-  title: "Appbox · Kumo prototype",
-  robots: { index: false, follow: false }
-}
+import { siteConfig } from "@/config/site"
+import { siteMetadata, siteViewport } from "@/config/site-metadata"
+import type { LocaleOptions } from "@/lib/opendocs/types/i18n"
+import { KumoDocument } from "./_components/kumo-document"
 
 interface KumoRootLayoutProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }
 
-/**
- * Separate root layout for the Kumo design prototype. It deliberately does not
- * import globals.css, so the prototype shows Kumo on its own and the existing
- * pages are unaffected. Moving between the two trees is a full page load.
- */
-export default async function KumoRootLayout({
-  children,
+export async function generateMetadata({
   params
-}: KumoRootLayoutProps) {
-  // Any first segment reaches this tree as [locale] (`/fonts/kumo`), so only
-  // real locales get a page.
+}: KumoRootLayoutProps): Promise<Metadata> {
   const { locale } = await params
-  if (!hasLocale(routing.locales, locale)) notFound()
+  return {
+    ...siteMetadata(locale as LocaleOptions),
+    title: siteConfig.name,
+    // Public pages set their own (page-metadata.ts). The older design's "./"
+    // would name the path under /kumo that proxy.ts rewrites to.
+    alternates: undefined
+  }
+}
 
-  // The request proxy already turns away whoever may not open Kumo
-  // (config/kumo-access.ts). This is the backstop, should a request get past it.
-  const session = await getServerSession()
-  if (!canOpenKumo(session?.user.roles)) notFound()
+export const viewport = siteViewport
 
-  const messages = await getMessages()
-  const dir = locale === "ar" || locale === "ur" ? "rtl" : "ltr"
-
-  return (
-    // data-theme="appbox": Appbox's colours and shapes over Kumo's defaults (kumo-prototype.css).
-    <html lang={locale} dir={dir} data-theme="appbox" suppressHydrationWarning>
-      <body
-        className={`${fontSans.variable} min-h-screen bg-kumo-canvas font-sans text-base text-kumo-default antialiased`}
-      >
-        <ThemeProvider attribute="data-mode" defaultTheme="dark" enableSystem>
-          <NextIntlClientProvider messages={messages}>
-            <KumoProviders>{children}</KumoProviders>
-          </NextIntlClientProvider>
-        </ThemeProvider>
-      </body>
-    </html>
-  )
+/**
+ * Root layout of the Kumo pages. It doesn't import globals.css, so the pages
+ * still on the older design, under app/[locale], and these don't affect each
+ * other. Moving between the two trees is a full page load.
+ */
+export default function KumoRootLayout(props: KumoRootLayoutProps) {
+  return <KumoDocument {...props} tracking />
 }

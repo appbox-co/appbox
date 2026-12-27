@@ -15,7 +15,7 @@ import type { JobProgressData } from "@/lib/websocket/types"
 import { useRelativeTime } from "../ui/short-date"
 
 /* -------------------------------------------------------------------------- */
-/*  State logic, unchanged from the current design                             */
+/*  State logic, unchanged from the older design                             */
 /* -------------------------------------------------------------------------- */
 
 interface StateConfig {
@@ -107,10 +107,11 @@ function ProgressBanner({
   label: string
   description: string
 }) {
+  const tCommon = useTranslations("kumo.common")
   return (
     <div role="status">
       <Banner
-        icon={<Loader size="sm" />}
+        icon={<Loader size="sm" aria-label={tCommon("loading")} />}
         title={label}
         description={description}
       />
@@ -150,6 +151,8 @@ export function MigrationNotice({
   offlineMessage,
   fallbackMessage
 }: MigrationNoticeProps) {
+  const tCommon = useTranslations("kumo.common")
+  const tk = useTranslations("kumo.installed")
   const relativeTime = useRelativeTime()
   const hasProgress =
     typeof progress === "number" && typeof live === "boolean" && !!phase
@@ -191,13 +194,13 @@ export function MigrationNotice({
                 appearance="dot"
                 className="ms-auto"
               >
-                {live ? "live" : "offline"}
+                {live ? tk("liveBadge") : tk("offlineBadge")}
               </Badge>
             </div>
 
             {!phaseIsDuplicateDescription && (
               <div className="flex items-center gap-2 text-kumo-subtle">
-                <Loader size="sm" />
+                <Loader size="sm" aria-label={tCommon("loading")} />
                 {phase}
               </div>
             )}
@@ -208,7 +211,7 @@ export function MigrationNotice({
                   {shouldShowEta(eta) && (
                     <>
                       <ClockIcon aria-hidden="true" size={14} />
-                      ETA {relativeTime(eta!)}
+                      {tk("eta", { time: relativeTime(eta!) })}
                     </>
                   )}
                 </span>
@@ -241,7 +244,7 @@ export function MigrationNotice({
           </div>
         ) : (
           <div className="flex items-center gap-2 text-kumo-subtle">
-            <Loader size="sm" />
+            <Loader size="sm" aria-label={tCommon("loading")} />
             {fallbackMessage}
           </div>
         )}
@@ -264,7 +267,7 @@ interface AppAlertsProps {
 /**
  * What is going on with the app or its Appbox right now: suspended, being
  * migrated, short of space, or in the middle of an install, update or removal.
- * Same states and wording as the current design, as plain notices in place of
+ * Same states and wording as the older design, as plain notices in place of
  * its animated scenes.
  */
 export function AppAlerts({

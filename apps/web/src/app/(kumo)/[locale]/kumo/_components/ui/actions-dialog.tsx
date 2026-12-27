@@ -57,7 +57,7 @@ export function ActionDialog({
   const footerRef = useRef<HTMLDivElement>(null)
 
   /**
-   * Enter runs the action, as it does in the current design's dialogs: from a
+   * Enter runs the action, as it does in the older design's dialogs: from a
    * text field, or from the dialog itself after a click on its background.
    * The checks are the ones its DialogContent makes.
    */

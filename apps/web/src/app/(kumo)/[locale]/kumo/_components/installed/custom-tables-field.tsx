@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { Button, Input, InputGroup, Select, Switch } from "@cloudflare/kumo"
 import {
   ArrowsClockwiseIcon,
@@ -12,23 +13,16 @@ import type { FormFieldConfig } from "@/types/dashboard"
 import { isSwitchChecked } from "../install/logic"
 import { FieldError, withRequiredMark } from "../ui/field-parts"
 
-/** Text that stays in English, as it does in the current design's form fields. */
-const COPY = {
-  showPassword: "Show password",
-  hidePassword: "Hide password",
-  generatePassword: "Generate password"
-} as const
-
 /**
  * What a control hands back: a value, or the change event of a plain input.
- * The table decides what to store for each, as the current design does.
+ * The table decides what to store for each, as the older design does.
  */
 export type FieldChange =
   string | number | boolean | { target?: { value?: unknown } } | undefined
 
 /**
  * One field of a table's add or edit form. This is the custom tables' share of
- * the current design's FormFieldRenderer: a table column only ever maps to a
+ * the older design's FormFieldRenderer: a table column only ever maps to a
  * toggle, select, password, number or text field, so its other branches have
  * no counterpart here.
  *
@@ -48,6 +42,7 @@ export function CustomTableField({
   error?: string
   onChange: (next: FieldChange) => void
 }) {
+  const tCommon = useTranslations("kumo.common")
   const [showPassword, setShowPassword] = useState(false)
   const fieldId = `form-field-${config.name}`
   const label = withRequiredMark(config.label, Boolean(config.required))
@@ -63,7 +58,7 @@ export function CustomTableField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the current design: the value seeds the
+          // Uncontrolled, as in the older design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}
@@ -111,7 +106,9 @@ export function CustomTableField({
                 shape="square"
                 icon={showPassword ? EyeSlashIcon : EyeIcon}
                 aria-label={
-                  showPassword ? COPY.hidePassword : COPY.showPassword
+                  showPassword
+                    ? tCommon("hidePassword")
+                    : tCommon("showPassword")
                 }
                 tabIndex={-1}
                 onClick={() => setShowPassword((prev) => !prev)}
@@ -130,7 +127,7 @@ export function CustomTableField({
                 setShowPassword(true)
               }}
             >
-              {config.generatePasswordLabel ?? COPY.generatePassword}
+              {tCommon("generatePassword")}
             </Button>
           ) : null}
         </div>

@@ -10,24 +10,28 @@ import {
   relatedAlternatives
 } from "../../../_components/site-alternatives/alternatives-data"
 import { appIcons } from "../../../_components/site-home/catalogue"
+import { pageMetadata } from "../../../_components/site/page-metadata"
 
 const RELATED_LIMIT = 3
 
 interface KumoAlternativePageProps {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }
 
 /** The page's own SEO fields, or ones built from the service's name. */
 export async function generateMetadata({
   params
 }: KumoAlternativePageProps): Promise<Metadata> {
-  const page = await getAlternative((await params).slug)
+  const { locale, slug } = await params
+  const page = await getAlternative(slug)
   if (!page) return {}
-  return {
+  return pageMetadata({
+    locale,
+    path: kumoRoutes.alternative(page.slug),
     title: page.seo.title || `Best ${page.name} alternatives · Appbox`,
     description: page.seo.description,
     keywords: page.seo.keywords
-  }
+  })
 }
 
 /**

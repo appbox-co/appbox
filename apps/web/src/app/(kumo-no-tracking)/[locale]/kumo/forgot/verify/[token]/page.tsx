@@ -2,16 +2,14 @@
 
 import { Suspense } from "react"
 import { useParams } from "next/navigation"
-import { AuthFrame } from "../../../../_components/auth/auth-frame"
-import { ResetPasswordView } from "../../../../_components/auth/reset-password-view"
+import { AuthFrame } from "@/app/(kumo)/[locale]/kumo/_components/auth/auth-frame"
+import { ResetPasswordView } from "@/app/(kumo)/[locale]/kumo/_components/auth/reset-password-view"
 
 function KumoResetPassword() {
   const { token } = useParams<{ token: string }>()
 
   return (
-    <AuthFrame
-      currentDesignHref={`/forgot/verify/${encodeURIComponent(token)}`}
-    >
+    <AuthFrame>
       <ResetPasswordView token={token} />
     </AuthFrame>
   )

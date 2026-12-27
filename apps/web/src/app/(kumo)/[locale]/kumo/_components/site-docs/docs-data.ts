@@ -2,6 +2,7 @@
  * The docs for the Kumo pages, read from apps/content/docs on the server, in
  * the visitor's language where a page has been translated.
  */
+import { getTranslations } from "next-intl/server"
 import { docsSectionTitle } from "@/config/docs"
 import { routing } from "@/i18n/routing-config"
 import { getAllDocs, type Doc } from "@/lib/content"
@@ -71,19 +72,27 @@ const linkTo = (doc: Doc): DocLink => ({
 })
 
 /** The sections and their pages, in reading order. */
-export function docSections(locale: string): DocSection[] {
+export async function docSections(locale: string): Promise<DocSection[]> {
+  const t = await getTranslations({ locale, namespace: "kumo.docs.sections" })
+  // A folder without a message of its own shows its name
+  const titleOf = (id: string) => {
+    const key = id as Parameters<typeof t.has>[0]
+    return t.has(key) ? t(key) : docsSectionTitle(id)
+  }
   const bySection = new Map<string, Doc[]>()
   for (const doc of docsIn(locale)) {
     const [section] = split(doc).path.split("/")
     bySection.set(section, [...(bySection.get(section) ?? []), doc])
   }
   const rank = (id: string) =>
-    SECTION_ORDER.includes(id) ? SECTION_ORDER.indexOf(id) : SECTION_ORDER.length
+    SECTION_ORDER.includes(id)
+      ? SECTION_ORDER.indexOf(id)
+      : SECTION_ORDER.length
   return [...bySection]
     .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
     .map(([id, docs]) => ({
       id,
-      title: docsSectionTitle(id),
+      title: titleOf(id),
       pages: [...docs].sort(bySort).map(linkTo)
     }))
 }
@@ -93,7 +102,7 @@ export async function getDoc(locale: string, path: string) {
   const doc = docsIn(locale).find((item) => split(item).path === path)
   if (!doc) return null
 
-  const sections = docSections(locale)
+  const sections = await docSections(locale)
   const order = sections.flatMap((section) => section.pages)
   const at = order.findIndex((page) => page.path === path)
   const section = sections.find((item) => item.id === path.split("/")[0])!
