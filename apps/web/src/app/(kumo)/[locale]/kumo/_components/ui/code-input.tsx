@@ -36,7 +36,7 @@ interface CodeInputProps {
   /** Names the field for assistive technology; there is no visible label inside it. */
   label: string
   value: string
-  /** Called with the characters as typed; the caller decides when a code is complete. */
+  /** Called with the code in upper case; the caller decides when it is complete. */
   onChange: (value: string) => void
   id?: string
   disabled?: boolean
@@ -68,7 +68,10 @@ export function CodeInput({
       maxLength={length}
       minLength={required ? length : undefined}
       value={value}
-      onChange={onChange}
+      onChange={(next) => onChange(next.toUpperCase())}
+      // Recovery codes come as XXXX-XXXX, which the pattern below refuses, and
+      // some apps copy "123 456", which would be cut to "123 45" and sent.
+      pasteTransformer={(text) => text.replace(/[^A-Z0-9]/gi, "")}
       disabled={disabled}
       required={required}
       autoFocus={autoFocus}

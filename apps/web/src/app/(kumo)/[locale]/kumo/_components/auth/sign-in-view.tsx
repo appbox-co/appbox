@@ -188,16 +188,10 @@ export function SignInView() {
   }
 
   function changeCode(value: string) {
-    const next = useRecovery
-      ? value
-          .replace(/[^A-Z0-9]/gi, "")
-          .toUpperCase()
-          .slice(0, CODE_LENGTH.recovery)
-      : value
-    setCode(next)
+    setCode(value)
     // A complete code is sent straight away, as in the older design.
-    if (next.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
-      void submitCode(next)
+    if (value.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
+      void submitCode(value)
     }
   }
 
