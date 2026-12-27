@@ -25,10 +25,14 @@ export default function KumoTwoFactorPage() {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { user, logout } = useAuth()
-  const { shell } = useAccountShell()
-  const [sessionCleared, setSessionCleared] = useState(false)
-  const { data: profile } = useProfile(sessionCleared ? 0 : user.id)
-  const { data: twoFactorStatus } = use2FAStatus(!sessionCleared)
+  // Turning two-factor on ends the session on the server. A refused request
+  // opens the sign-in page, which would lose the recovery codes, so from then
+  // on every query on this page is off, the shell's search included. (The
+  // passkeys panel isn't on the page during setup.)
+  const [sessionEnding, setSessionEnding] = useState(false)
+  const { shell } = useAccountShell({ enabled: !sessionEnding })
+  const { data: profile } = useProfile(sessionEnding ? 0 : user.id)
+  const { data: twoFactorStatus } = use2FAStatus(!sessionEnding)
 
   const generate2FA = useGenerate2FA()
   const verify2FA = useVerify2FA()
@@ -49,13 +53,15 @@ export default function KumoTwoFactorPage() {
         enabled={enabled}
         status={twoFactorStatus}
         onStartSetup={() => generate2FA.mutateAsync()}
-        // The older page's steps, unchanged: turning two-factor on ends the
-        // session on the server, so this page stops asking it for anything
-        // and clears its own copy before the recovery codes are shown.
         onVerify={async (code) => {
-          const result = await verify2FA.mutateAsync({ code })
-          setSessionCleared(true)
+          // Before the code is sent, not after: the websocket drops as soon as
+          // the session ends, and its reconnect, which refetches every query
+          // that is on, can come before the API's answer. They stay off if the
+          // code is refused: the page keeps what it has loaded.
+          setSessionEnding(true)
           await queryClient.cancelQueries()
+          const result = await verify2FA.mutateAsync({ code })
+          // The browser's own copy of the session goes too.
           queryClient.clear()
           await fetch("/api/auth/logout?local=1", {
             method: "POST",
