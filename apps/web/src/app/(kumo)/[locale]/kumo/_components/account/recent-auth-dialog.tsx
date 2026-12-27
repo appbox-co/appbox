@@ -11,7 +11,7 @@ interface RecentAuthDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   /** Runs once the sign-in is accepted; the dialog closes when it settles. */
-  onVerified: () => void | Promise<void>
+  onVerified: (usedRecoveryCode: boolean) => void | Promise<void>
   description?: string
   idPrefix?: string
 }
@@ -37,9 +37,12 @@ export function RecentAuthDialog({
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState("")
   const submissionIdRef = useRef(0)
+  // Some password managers fill in the code and then submit the form as well.
+  const busyRef = useRef(false)
 
   function reset() {
     submissionIdRef.current += 1
+    busyRef.current = false
     setPassword("")
     setCode("")
     setUseRecovery(false)
@@ -58,6 +61,8 @@ export function RecentAuthDialog({
   }
 
   async function submitReauth(code: string) {
+    if (busyRef.current) return
+    busyRef.current = true
     const submissionId = submissionIdRef.current + 1
     submissionIdRef.current = submissionId
     setIsPending(true)
@@ -89,7 +94,7 @@ export function RecentAuthDialog({
         return
       }
 
-      await onVerified()
+      await onVerified(useRecovery)
       if (!isCurrentSubmission(submissionId)) return
 
       reset()
@@ -100,17 +105,17 @@ export function RecentAuthDialog({
       setCode("")
     } finally {
       if (isCurrentSubmission(submissionId)) {
+        busyRef.current = false
         setIsPending(false)
       }
     }
   }
 
   function changeCode(value: string) {
-    const next = value.toUpperCase()
-    setCode(next)
+    setCode(value)
     // A complete code is sent straight away, as on the sign-in page.
-    if (next.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
-      void submitReauth(next)
+    if (value.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
+      void submitReauth(value)
     }
   }
 

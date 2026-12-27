@@ -163,13 +163,13 @@ function useCodeConfirmation<Result>({
 }) {
   const [code, setCode] = useState("")
   const [showForm, setShowForm] = useState(false)
-  const [signedInAgain, setSignedInAgain] = useState(false)
+  const [appCodeUsed, setAppCodeUsed] = useState(false)
   const [reauthOpen, setReauthOpen] = useState(false)
   const [pending, setPending] = useState(false)
 
   const reset = () => {
     setShowForm(false)
-    setSignedInAgain(false)
+    setAppCodeUsed(false)
     setCode("")
     onReset?.()
   }
@@ -202,8 +202,8 @@ function useCodeConfirmation<Result>({
   return {
     code,
     showForm,
-    /** A code was just used to sign in again. The API takes each code once. */
-    signedInAgain,
+    /** The app's code was just used to sign in again; the API takes it once. */
+    appCodeUsed,
     pending,
     reset,
     /** The button that starts it: tries without a code. */
@@ -221,9 +221,9 @@ function useCodeConfirmation<Result>({
     reauthDialog: {
       open: reauthOpen,
       onOpenChange: setReauthOpen,
-      onVerified: () => {
+      onVerified: (usedRecoveryCode: boolean) => {
         setCode("")
-        setSignedInAgain(true)
+        setAppCodeUsed(!usedRecoveryCode)
         setShowForm(true)
       }
     }
@@ -246,7 +246,7 @@ function RegenerateCodes({
   const {
     code,
     showForm,
-    signedInAgain,
+    appCodeUsed,
     pending,
     reset,
     start,
@@ -262,11 +262,18 @@ function RegenerateCodes({
     <div className="grid grid-cols-1 justify-items-start gap-4">
       {showForm ? (
         <>
-          <p className="text-kumo-subtle">
-            {signedInAgain
-              ? tKumo("twoFactor.nextCode")
-              : tKumo("twoFactor.regenerateConfirm")}
-          </p>
+          {appCodeUsed ? (
+            <>
+              <p className="text-kumo-subtle">
+                {tKumo("twoFactor.regenerateBody")}
+              </p>
+              <p>{tKumo("twoFactor.nextCode")}</p>
+            </>
+          ) : (
+            <p className="text-kumo-subtle">
+              {tKumo("twoFactor.regenerateConfirm")}
+            </p>
+          )}
           <CodeInput
             label={tKumo("twoFactor.authenticatorCode")}
             value={code}
@@ -321,7 +328,7 @@ function DisableTwoFactor({
   const {
     code,
     showForm,
-    signedInAgain,
+    appCodeUsed,
     pending,
     reset,
     start,
@@ -347,7 +354,7 @@ function DisableTwoFactor({
           <p className="text-kumo-subtle">
             {useRecovery
               ? t("twoFactor.disableRecoveryConfirm")
-              : signedInAgain
+              : appCodeUsed
                 ? tKumo("twoFactor.nextCode")
                 : t("twoFactor.disableConfirm")}
           </p>
