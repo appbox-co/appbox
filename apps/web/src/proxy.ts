@@ -48,10 +48,10 @@ function getLocaleFromPath(pathname: string): string | null {
 }
 
 /**
- * The pages served from app/(kumo)/[locale]/kumo, by their public path. The
- * rest are still the older design's, in app/[locale]: the admin area, the App
- * Store search page, the OAuth pages, the abuse complainant's page, the Reddit
- * landing page, the feeds and the blog posts' generated share images.
+ * The pages served from app/(kumo), by their public path. The rest are still
+ * the older design's, in app/[locale]: the admin area, the App Store search
+ * page, the OAuth pages, the Reddit landing page, the feeds and the blog posts'
+ * generated share images. The abuse complainant's page is in app/(no-tracking).
  */
 const KUMO_PAGES =
   /^\/(?:$|(?:login|dashboard|appstore)$|(?:forgot|apps|alternativesto|blog(?!\/og\/)|docs|policies)(?:\/|$)|(?:appstore\/app|appboxmanager|account)\/)/

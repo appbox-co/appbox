@@ -1,7 +1,7 @@
 /*
  * The Kumo pages' stylesheet.
  *
- * Loaded only by the (kumo) root layout, never alongside globals.css: Kumo's
+ * Loaded only by the root layouts in (kumo), never alongside globals.css: Kumo's
  * theme redefines Tailwind's text scale (text-base is 14px) and color-scheme,
  * which would change every existing page if it were imported globally.
  */

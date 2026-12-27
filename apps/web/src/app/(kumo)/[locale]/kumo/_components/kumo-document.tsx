@@ -16,7 +16,7 @@ import { KumoProviders } from "./kumo-providers"
 interface KumoDocumentProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
-  /** Off for the pages in app/(kumo-no-tracking); its layout says why. */
+  /** Off for the pages in app/(kumo)/(no-tracking); its layout says why. */
   tracking: boolean
 }
 

@@ -10,8 +10,10 @@ export { generateMetadata, viewport } from "@/app/[locale]/layout"
  *
  * It has to be a root layout: moving between two of those is a full page load,
  * so a tag loaded on another page never sees these addresses either. The Kumo
- * pages have one of their own, app/(kumo-no-tracking).
- * scripts/test-no-tracking-pages.mjs checks which pages are here.
+ * pages have one of their own, app/(kumo)/(no-tracking).
+ *
+ * When you add a page, add it to scripts/test-no-tracking-pages.mjs too, and
+ * check that signInPath() in query-provider.tsx leaves its secret out.
  */
 export default function NoTrackingLayout(
   props: Omit<ComponentProps<typeof SiteDocument>, "tracking">

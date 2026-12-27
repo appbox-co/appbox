@@ -6,7 +6,7 @@ import assert from "node:assert/strict"
 import { globSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 
-const NO_TRACKING = /^\((?:kumo-)?no-tracking\)\//
+const NO_TRACKING = /^(?:\(kumo\)\/)?\(no-tracking\)\//
 /** By folder, in either design. Add a page here when its link has a secret. */
 const SECRET_IN_ADDRESS = /\/(?:forgot\/verify|abusecomplainant)\//
 
