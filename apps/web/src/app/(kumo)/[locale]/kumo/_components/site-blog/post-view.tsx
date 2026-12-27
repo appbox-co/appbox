@@ -2,6 +2,7 @@
  * One post on the Kumo blog. A server component, so the MDX renders on the
  * server; the parts that react to the visitor are small client components.
  */
+import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { LinkButton } from "@cloudflare/kumo"
 import { CaretRightIcon, GithubLogoIcon } from "@phosphor-icons/react/ssr"
@@ -9,28 +10,15 @@ import { Mdx } from "@/components/docs/mdx"
 import { Link } from "@/i18n/routing"
 import { TanstackQueryProvider } from "@/providers/query-provider"
 import { kumoRoutes } from "../kumo-routes"
-import { LongDate } from "../ui/long-date"
-import type { ListedPost, PostView } from "./blog-data"
-import { KudosButton } from "./kudos-button"
 import { ClosingBand } from "../site/closing-band"
 import { articleMdxComponents } from "../ui/article-mdx"
 import { CopyButton } from "../ui/copy-button"
+import { LongDate } from "../ui/long-date"
 import { OnThisPage } from "../ui/on-this-page"
+import type { ListedPost, PostView } from "./blog-data"
+import { KudosButton } from "./kudos-button"
 import { PostByline, PostCover, PostRows } from "./post-parts"
 import { topicName } from "./topics"
-
-const COPY = {
-  blog: "Blog",
-  breadcrumb: "Breadcrumb",
-  topics: "Topics",
-  github: "GitHub",
-  more: "More from the blog",
-  allPosts: "All posts",
-  bandHeading: "Get your Appbox.",
-  bandText: "Pick a plan and install your first app.",
-  seePlans: "See plans",
-  browseApps: "Browse apps"
-} as const
 
 /** The blog, filtered to one topic. */
 const topicHref = (topic: string) =>
@@ -56,12 +44,15 @@ export function SitePostView({
   /** App name → icon file, for the closing band. */
   icons: Record<string, string>
 }) {
+  const t = useTranslations("kumo.blog")
+  const tCommon = useTranslations("kumo.common")
+  const tNav = useTranslations("site.navigation")
   return (
     <>
       <section className="ks-cell ks-blog-top">
         <div className="ks-blog-head">
-          <nav aria-label={COPY.breadcrumb} className="ks-crumbs">
-            <Link href={kumoRoutes.blog}>{COPY.blog}</Link>
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
+            <Link href={kumoRoutes.blog}>{tNav("blog")}</Link>
             {topics[0] && (
               <>
                 <CaretRightIcon aria-hidden="true" size={12} />
@@ -105,7 +96,7 @@ export function SitePostView({
       <section className="ks-cell ks-blog-end">
         {topics.length > 0 && (
           <div className="grid gap-3">
-            <p className="ks-mono">{COPY.topics}</p>
+            <p className="ks-mono">{t("topics")}</p>
             <ul className="ks-blog-chips">
               {topics.map((topic) => (
                 <li key={topic}>
@@ -140,7 +131,7 @@ export function SitePostView({
               variant="secondary"
               icon={<GithubLogoIcon />}
             >
-              {COPY.github}
+              GitHub
             </LinkButton>
           )}
         </div>
@@ -149,9 +140,9 @@ export function SitePostView({
       {related.length > 0 && (
         <section className="ks-cell">
           <div className="ks-blog-related-head">
-            <h2 className="ks-app-row-title">{COPY.more}</h2>
+            <h2 className="ks-app-row-title">{t("more")}</h2>
             <LinkButton href={kumoRoutes.blog} variant="ghost" size="sm">
-              {COPY.allPosts}
+              {t("allPosts")}
             </LinkButton>
           </div>
           <PostRows posts={related} three />
@@ -160,15 +151,15 @@ export function SitePostView({
 
       <ClosingBand
         icons={icons}
-        heading={COPY.bandHeading}
-        text={COPY.bandText}
+        heading={t("bandHeading")}
+        text={t("bandText")}
         actions={
           <>
             <Link className="ks-btn-white" href={kumoRoutes.plans}>
-              {COPY.seePlans}
+              {t("seePlans")}
             </Link>
             <Link className="ks-btn-clear" href={kumoRoutes.apps}>
-              {COPY.browseApps}
+              {t("browseApps")}
             </Link>
           </>
         }

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { Badge, Link as KumoLink, LinkButton, Table } from "@cloudflare/kumo"
 import { CaretRightIcon, CheckIcon, MinusIcon } from "@phosphor-icons/react"
 import { Link, useRouter } from "@/i18n/routing"
@@ -21,29 +22,6 @@ import type {
 } from "./alternatives-data"
 import { OptionIcon } from "./option-icon"
 import { OptionShot } from "./option-shot"
-
-const COPY = {
-  alternatives: "Alternatives",
-  breadcrumb: "Breadcrumb",
-  options: (count: number) => `${count} options compared`,
-  onAppbox: (count: number) => `${count} on Appbox`,
-  updated: (date: string) => `Updated ${date}`,
-  lineup: "Options compared",
-  recommendation: "Recommendation",
-  criterion: "Criterion",
-  bestFor: "Best for:",
-  strengths: "Strengths",
-  limitations: "Limitations",
-  chooseIf: "Choose it if",
-  avoidIf: "Look elsewhere if",
-  questions: (name: string) =>
-    `Questions to answer before choosing a ${name} alternative`,
-  more: "More comparisons",
-  bandHeading: "Get your Appbox.",
-  bandText: "Pick a plan and install your first app.",
-  seePlans: "See plans",
-  browseApps: "Browse apps"
-} as const
 
 /** Recommended options get the brand badge; other labels are plain. */
 const RECOMMENDED = /recommend/i
@@ -86,6 +64,7 @@ function OptionRow({
   option: AlternativeOption
   index: number
 }) {
+  const t = useTranslations("kumo.alternatives")
   return (
     <section id={optionId(index)} className="ks-app-row">
       <div className="ks-alt-option" data-shot={option.shot ? "" : undefined}>
@@ -112,7 +91,7 @@ function OptionRow({
               </div>
               {option.bestFor && (
                 <p className="text-kumo-subtle">
-                  {COPY.bestFor} {option.bestFor}
+                  {t("bestFor", { text: option.bestFor })}
                 </p>
               )}
             </div>
@@ -124,13 +103,13 @@ function OptionRow({
             <div className="ks-alt-two">
               {option.strengths.length > 0 && (
                 <div className="grid content-start gap-2">
-                  <h4 className="font-medium">{COPY.strengths}</h4>
+                  <h4 className="font-medium">{t("strengths")}</h4>
                   <Points items={option.strengths} strengths />
                 </div>
               )}
               {option.limitations.length > 0 && (
                 <div className="grid content-start gap-2">
-                  <h4 className="font-medium">{COPY.limitations}</h4>
+                  <h4 className="font-medium">{t("limitations")}</h4>
                   <Points items={option.limitations} strengths={false} />
                 </div>
               )}
@@ -141,13 +120,13 @@ function OptionRow({
             <dl className="ks-alt-fit">
               {option.chooseIf && (
                 <div>
-                  <dt>{COPY.chooseIf}</dt>
+                  <dt>{t("chooseIf")}</dt>
                   <dd>{option.chooseIf}</dd>
                 </div>
               )}
               {option.avoidIf && (
                 <div>
-                  <dt>{COPY.avoidIf}</dt>
+                  <dt>{t("avoidIf")}</dt>
                   <dd>{option.avoidIf}</dd>
                 </div>
               )}
@@ -172,6 +151,7 @@ function MatrixRow({
 }: {
   matrix: NonNullable<AlternativeView["matrix"]>
 }) {
+  const t = useTranslations("kumo.alternatives")
   return (
     <AppRow title={matrix.title ?? ""}>
       {matrix.intro && (
@@ -182,7 +162,7 @@ function MatrixRow({
           <Table.Header>
             <Table.Row>
               <Table.Head>
-                <span className="sr-only">{COPY.criterion}</span>
+                <span className="sr-only">{t("criterion")}</span>
               </Table.Head>
               {matrix.columns.map((column) => (
                 <Table.Head key={column.key}>
@@ -243,6 +223,9 @@ export function SiteAlternativeView({
   related,
   icons
 }: SiteAlternativeViewProps) {
+  const t = useTranslations("kumo.alternatives")
+  const tCommon = useTranslations("kumo.common")
+  const tNav = useTranslations("site.navigation")
   const router = useRouter()
   const formatDay = useDayFormat()
   const onAppbox = page.options.filter((option) => option.onAppbox).length
@@ -251,8 +234,8 @@ export function SiteAlternativeView({
     <>
       <section className="ks-cell ks-app-top">
         <div className="grid grid-cols-1 gap-6">
-          <nav aria-label={COPY.breadcrumb} className="ks-crumbs">
-            <Link href={kumoRoutes.alternatives}>{COPY.alternatives}</Link>
+          <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
+            <Link href={kumoRoutes.alternatives}>{tNav("alternatives")}</Link>
             <CaretRightIcon aria-hidden="true" size={12} />
             <span aria-current="page" className="text-kumo-default">
               {page.name}
@@ -260,22 +243,24 @@ export function SiteAlternativeView({
           </nav>
 
           <div className="grid gap-3">
-            <h1 className="ks-alt-h1">{page.headline}</h1>
+            <h1 className="ks-alt-h1">
+              {page.customHeadline || t("serviceTitle", { name: page.name })}
+            </h1>
             {page.subheadline && (
               <p className="ks-tagline ks-alt-sub">{page.subheadline}</p>
             )}
           </div>
 
           <div className="ks-trust">
-            <span>{COPY.options(page.options.length)}</span>
+            <span>{t("optionsCompared", { count: page.options.length })}</span>
             {onAppbox > 0 && (
               <>
                 <Separator />
-                <span>{COPY.onAppbox(onAppbox)}</span>
+                <span>{t("countOnAppbox", { count: onAppbox })}</span>
               </>
             )}
             <Separator />
-            <span>{COPY.updated(formatDay(page.updatedAt))}</span>
+            <span>{t("updated", { date: formatDay(page.updatedAt) })}</span>
             {page.website && (
               <>
                 <Separator />
@@ -292,7 +277,7 @@ export function SiteAlternativeView({
           </div>
 
           {page.options.length > 0 && (
-            <ul className="ks-alt-lineup" aria-label={COPY.lineup}>
+            <ul className="ks-alt-lineup" aria-label={t("lineup")}>
               {page.options.map((option, index) => (
                 <li key={option.name}>
                   <a href={`#${optionId(index)}`} className="ks-alt-chip">
@@ -313,7 +298,7 @@ export function SiteAlternativeView({
 
       <section className="ks-cell ks-alt-body">
         {page.recommendation && (
-          <AppRow title={page.recommendation.title ?? COPY.recommendation}>
+          <AppRow title={page.recommendation.title ?? t("recommendation")}>
             <div className="ks-prose grid grid-cols-1 gap-3">
               <Markdown content={page.recommendation.content} />
             </div>
@@ -337,7 +322,7 @@ export function SiteAlternativeView({
 
       {page.questions && (
         <QuestionBand
-          title={page.questions.title ?? COPY.questions(page.name)}
+          title={page.questions.title ?? t("questions", { name: page.name })}
           intro={page.questions.intro}
           items={page.questions.items.map((item) => ({
             question: item.question,
@@ -356,7 +341,7 @@ export function SiteAlternativeView({
       {related.length > 0 && (
         <section className="ks-cell ks-apps-sec">
           <Section
-            title={COPY.more}
+            title={t("more")}
             onSeeAll={() => router.push(kumoRoutes.alternatives)}
           >
             <ul className={appGridClass}>
@@ -372,8 +357,8 @@ export function SiteAlternativeView({
 
       <ClosingBand
         icons={icons}
-        heading={page.cta?.headline ?? COPY.bandHeading}
-        text={page.cta?.description ?? COPY.bandText}
+        heading={page.cta?.headline ?? t("bandHeading")}
+        text={page.cta?.description ?? t("bandText")}
         actions={
           page.cta ? (
             <>
@@ -392,16 +377,16 @@ export function SiteAlternativeView({
                 </Link>
               )}
               <Link className="ks-btn-clear" href={kumoRoutes.plans}>
-                {COPY.seePlans}
+                {t("seePlans")}
               </Link>
             </>
           ) : (
             <>
               <Link className="ks-btn-white" href={kumoRoutes.plans}>
-                {COPY.seePlans}
+                {t("seePlans")}
               </Link>
               <Link className="ks-btn-clear" href={kumoRoutes.apps}>
-                {COPY.browseApps}
+                {t("browseApps")}
               </Link>
             </>
           )

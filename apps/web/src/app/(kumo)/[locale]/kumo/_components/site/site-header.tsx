@@ -9,7 +9,7 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties
 } from "react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Button, cn, DropdownMenu, LinkButton } from "@cloudflare/kumo"
 import {
   CaretDownIcon,
@@ -24,28 +24,16 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Icons } from "@/components/shared/icons"
 import { Link, localeNames, supportedLocales } from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
+import { kumoRoutes } from "../kumo-routes"
 import { useQuickSearch } from "../quick-search"
 import { useChangeLocale, type Locale } from "../use-change-locale"
 import {
   ACCOUNT_LINKS,
-  MORE_LINKS,
-  SITE_LINKS,
+  moreLinks,
+  siteLinks,
   siteMenus,
   type MenuLink
 } from "./site-links"
-
-const COPY = {
-  home: "Appbox home",
-  billing: "Billing",
-  controlPanel: "Control panel",
-  getAppbox: "Get an Appbox",
-  search: "Search",
-  searchTitle: "Search (⌘K)",
-  menu: "Menu",
-  account: "Your account",
-  more: "More",
-  language: (name: string) => `Language: ${name}`
-} as const
 
 /** One menu link. Takes extra props and a ref, so Radix's Link can wrap it. */
 const MenuItem = forwardRef<
@@ -71,6 +59,7 @@ const MenuItem = forwardRef<
 
 /** The language picker: a Kumo dropdown menu of every locale the site has. */
 function LanguageMenu({ variant }: { variant: "code" | "name" }) {
+  const t = useTranslations("kumo.site")
   const locale = useLocale() as Locale
   const changeLocale = useChangeLocale()
   const name = localeNames[locale] ?? locale
@@ -82,7 +71,7 @@ function LanguageMenu({ variant }: { variant: "code" | "name" }) {
           <button
             type="button"
             className="ks-lang"
-            aria-label={COPY.language(name)}
+            aria-label={t("language", { name })}
           />
         }
       >
@@ -123,10 +112,12 @@ function LanguageMenu({ variant }: { variant: "code" | "name" }) {
  * Only the look lives in kumo-site.css.
  */
 function MainNav({ appCount }: { appCount: number }) {
+  const t = useTranslations("kumo.site")
+  const tSite = useTranslations("site")
   return (
     <NavigationMenu.Root delayDuration={80}>
       <NavigationMenu.List className="ks-nav">
-        {siteMenus(appCount).map((menu) => (
+        {siteMenus(appCount, t, tSite).map((menu) => (
           <NavigationMenu.Item key={menu.key} value={menu.key}>
             <NavigationMenu.Trigger className="ks-trigger">
               {menu.label}
@@ -153,7 +144,7 @@ function MainNav({ appCount }: { appCount: number }) {
             </NavigationMenu.Content>
           </NavigationMenu.Item>
         ))}
-        {SITE_LINKS.map((link) => (
+        {siteLinks(tSite).map((link) => (
           <NavigationMenu.Item key={link.href}>
             <NavigationMenu.Link asChild>
               <Link href={link.href} className="ks-trigger">
@@ -183,6 +174,8 @@ function MenuSheet({
   onClose: () => void
   burgerRef: React.RefObject<HTMLButtonElement | null>
 }) {
+  const t = useTranslations("kumo.site")
+  const tSite = useTranslations("site")
   const sheetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -214,13 +207,13 @@ function MenuSheet({
       className={cn("ks-sheet", open && "ks-open")}
     >
       <div className="ks-sheet-account gap-0.5">
-        <p className="ks-sheet-head">{COPY.account}</p>
+        <p className="ks-sheet-head">{t("account")}</p>
         <MenuItem
           onClick={onClose}
           link={{
             icon: ReceiptIcon,
-            title: COPY.billing,
-            text: "Invoices, plans and payment",
+            title: tSite("external_links.billing"),
+            text: t("billingText"),
             href: ACCOUNT_LINKS.billing
           }}
         />
@@ -228,13 +221,13 @@ function MenuSheet({
           onClick={onClose}
           link={{
             icon: SquaresFourIcon,
-            title: COPY.controlPanel,
-            text: "Manage your apps and Appbox",
+            title: t("controlPanel"),
+            text: t("controlPanelText"),
             href: ACCOUNT_LINKS.controlPanel
           }}
         />
       </div>
-      {siteMenus(appCount).flatMap((menu) =>
+      {siteMenus(appCount, t, tSite).flatMap((menu) =>
         menu.groups.map((group) => (
           <div key={group.title} className="grid gap-0.5">
             <p className="ks-sheet-head">{group.title}</p>
@@ -245,8 +238,8 @@ function MenuSheet({
         ))
       )}
       <div className="grid gap-0.5">
-        <p className="ks-sheet-head">{COPY.more}</p>
-        {MORE_LINKS.map((link) => (
+        <p className="ks-sheet-head">{t("more")}</p>
+        {moreLinks(t, tSite).map((link) => (
           <MenuItem key={link.title} link={link} onClick={onClose} />
         ))}
       </div>
@@ -259,6 +252,9 @@ function MenuSheet({
 }
 
 export function SiteHeader({ appCount }: { appCount: number }) {
+  const t = useTranslations("kumo.site")
+  const tSite = useTranslations("site")
+  const tGuard = useTranslations("appstore.install.guard")
   const openSearch = useQuickSearch()
   const [sheet, setSheet] = useState(false)
   const closeSheet = useCallback(() => setSheet(false), [])
@@ -266,7 +262,7 @@ export function SiteHeader({ appCount }: { appCount: number }) {
 
   return (
     <header className="ks-head">
-      <Link href="/kumo" aria-label={COPY.home}>
+      <Link href="/" aria-label={t("home")}>
         <Icons.sitename className="h-6 w-auto text-kumo-default" />
       </Link>
       <MainNav appCount={appCount} />
@@ -281,25 +277,25 @@ export function SiteHeader({ appCount }: { appCount: number }) {
           className="ks-account"
           external
         >
-          {COPY.billing}
+          {tSite("external_links.billing")}
         </LinkButton>
         <LinkButton
           href={ACCOUNT_LINKS.controlPanel}
           variant="secondary"
           className="ks-account"
         >
-          {COPY.controlPanel}
+          {t("controlPanel")}
         </LinkButton>
-        <LinkButton href="/kumo#plans" variant="primary">
-          {COPY.getAppbox}
+        <LinkButton href={kumoRoutes.plans} variant="primary">
+          {tGuard("getAppbox")}
         </LinkButton>
         <Button
           variant="secondary"
           shape="square"
-          aria-label={COPY.search}
+          aria-label={tSite("search.search")}
           aria-haspopup="dialog"
           aria-keyshortcuts="Meta+K Control+K"
-          title={COPY.searchTitle}
+          title={t("searchTitle")}
           onClick={openSearch}
         >
           <MagnifyingGlassIcon size={18} aria-hidden="true" />
@@ -309,7 +305,7 @@ export function SiteHeader({ appCount }: { appCount: number }) {
           variant="ghost"
           shape="square"
           className="ks-burger"
-          aria-label={COPY.menu}
+          aria-label={tSite("words.menu")}
           aria-expanded={sheet}
           aria-controls="ks-sheet"
           onClick={() => setSheet((current) => !current)}
