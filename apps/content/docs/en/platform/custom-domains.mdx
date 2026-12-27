@@ -42,14 +42,14 @@ The **DNS Setup** panel shows one `A` record:
 
 <img
   src="/docs-images/custom-domains/dns-setup.webp"
-  alt="DNS Setup panel with an A record for myapp.example.com pointing to the Appbox server's IP address, and a Verify Again button"
+  alt="DNS Setup panel with an A record for myapp.example.com, a message that no A record was found, and a Verify Again button"
   width="492"
-  height="286"
+  height="307"
 />
 
 Select **Need help adding this record?** for steps at Cloudflare, Namecheap, GoDaddy, Squarespace, AWS Route 53 and DigitalOcean.
 
-Appbox checks the record as soon as the panel appears. Until your provider publishes it, the panel says **DNS is not pointing to the correct IP yet.** Save the record at your provider, wait a few minutes and select **Verify Again**.
+Appbox checks the record as soon as the panel appears. If something is wrong, the panel says what to change. Until your provider publishes the record, it says "No A record was found for `myapp.example.com`". Save the record at your provider, wait a few minutes and select **Verify Again**.
 
 If your domain uses Cloudflare, set the record's proxy status to **DNS only** (grey cloud). A proxied record points to Cloudflare instead of your Appbox, so the check fails.
 
@@ -76,9 +76,11 @@ Adding or removing a domain that isn't under your Appbox's own domain restarts t
 
 ## Troubleshooting
 
-| What you see                                              | What to check                                                                                                                                                                   |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DNS is not pointing to the correct IP yet.**            | The record is missing or has a different IP, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**. |
-| The check keeps failing on a Cloudflare domain            | Set the record to **DNS only** instead of proxied.                                                                                                                              |
-| **This domain is reserved and cannot be used.**           | Domains under `appboxes.co`, `appbox.co`, `abx.bz`, `cylo.io` and `cylo.net` belong to Appbox. Choose **Appbox Domain** to use your Appbox's own address.                       |
-| **This subdomain is already in use, please try another.** | Another app or a redirect already uses that address. Choose another subdomain, uninstall that app or remove the redirect.                                                       |
+| What you see                                              | What to check                                                                                                                                             |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "No A record was found for `myapp.example.com`"           | The record is missing, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**. |
+| "`myapp.example.com` points to ... It needs one A record" | The name has a different or an extra `A` record. Correct it or delete the extra one.                                                                      |
+| "Remove the AAAA record for `myapp.example.com`"          | Appbox serves apps over IPv4. Delete the `AAAA` record at your DNS provider, then select **Verify Again**.                                                |
+| The check keeps failing on a Cloudflare domain            | Set the record to **DNS only** instead of proxied.                                                                                                        |
+| **This domain is reserved and cannot be used.**           | Domains under `appboxes.co`, `appbox.co`, `abx.bz`, `cylo.io` and `cylo.net` belong to Appbox. Choose **Appbox Domain** to use your Appbox's own address. |
+| **This subdomain is already in use, please try another.** | Another app or a redirect already uses that address. Choose another subdomain, uninstall that app or remove the redirect.                                 |
