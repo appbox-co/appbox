@@ -22,29 +22,13 @@ import {
 import { AppStoreDiscover } from "./app-store-discover"
 import { DEFAULT_SORT, type AppStoreFilters } from "./use-app-store-filters"
 
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  title: "App Store",
-  installedApps: "Installed apps",
-  found: (count: number) => `We found ${count} app${count === 1 ? "" : "s"}`,
-  allApps: "All apps",
-  allAppsHint: (count: number) =>
-    `Everything in the store, A to Z. ${count} app${count === 1 ? "" : "s"}.`,
-  emptyTitle: "No apps match those filters",
-  clearFilters: "Clear filters",
-  backToStore: "Back to the store front"
-} as const
-
 const SORT_OPTIONS = [
-  { value: "popular", label: "Most popular" },
-  { value: "newest", label: "Newest" },
-  { value: "updated", label: "Recently updated" },
-  { value: "rating", label: "Highest rated" },
-  { value: "slots_asc", label: "App slots: low to high" },
-  { value: "slots_desc", label: "App slots: high to low" }
+  { value: "popular", labelKey: "sortPopular" },
+  { value: "newest", labelKey: "sortNewest" },
+  { value: "updated", labelKey: "sortUpdated" },
+  { value: "rating", labelKey: "sortRating" },
+  { value: "slots_asc", labelKey: "sortSlotsAsc" },
+  { value: "slots_desc", labelKey: "sortSlotsDesc" }
 ] as const
 
 /** Slot sizes the catalogue uses, matching the current App Store filter. */
@@ -86,6 +70,8 @@ function AppGrid({
 }) {
   const t = useTranslations("appstore")
   const tc = useTranslations("common")
+  const tKumo = useTranslations("kumo.appstore")
+  const tCommon = useTranslations("kumo.common")
 
   if (apps.status === "loading") {
     return (
@@ -113,11 +99,11 @@ function AppGrid({
         <Empty
           className={EMPTY_IN_CARD}
           icon={<PackageIcon size={40} />}
-          title={COPY.emptyTitle}
+          title={tKumo("emptyTitle")}
           description={t("search.noResultsDescription")}
           contents={
             <Button variant="secondary" onClick={onReset}>
-              {COPY.clearFilters}
+              {tCommon("clearFilters")}
             </Button>
           }
         />
@@ -155,6 +141,7 @@ export function AppStoreView({
   onReset
 }: AppStoreViewProps) {
   const t = useTranslations("appstore")
+  const tKumo = useTranslations("kumo.appstore")
   const locale = useLocale()
 
   const { query, changeQuery, clearQuery } = useFilterQuery(
@@ -195,12 +182,12 @@ export function AppStoreView({
         <div className="grid gap-1.5">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
             <StorefrontIcon aria-hidden="true" size={24} />
-            {COPY.title}
+            {t("title")}
           </h1>
           <p className="text-kumo-subtle">{t("subtitle")}</p>
         </div>
         <LinkButton href={kumoRoutes.installedApps} variant="secondary">
-          {COPY.installedApps}
+          {tKumo("installedApps")}
         </LinkButton>
       </header>
 
@@ -216,7 +203,10 @@ export function AppStoreView({
             count: category.app_count
           }))}
           slotOptions={SLOT_OPTIONS}
-          sortOptions={SORT_OPTIONS}
+          sortOptions={SORT_OPTIONS.map(({ value, labelKey }) => ({
+            value,
+            label: tKumo(labelKey)
+          }))}
           defaultSort={DEFAULT_SORT}
         />
 
@@ -224,11 +214,11 @@ export function AppStoreView({
           <div className="flex min-h-6.5 items-center justify-between gap-3">
             <p className="text-kumo-subtle" aria-live="polite">
               {results.status === "ready"
-                ? COPY.found(results.data.length)
+                ? tKumo("found", { count: results.data.length })
                 : "\u00A0"}
             </p>
             <Button variant="ghost" size="sm" onClick={reset}>
-              {COPY.backToStore}
+              {tKumo("backToStoreFront")}
             </Button>
           </div>
         )}
@@ -255,10 +245,10 @@ export function AppStoreView({
 
           <section className="grid grid-cols-1 gap-3">
             <div className="grid gap-1">
-              <h2 className="text-lg font-semibold">{COPY.allApps}</h2>
+              <h2 className="text-lg font-semibold">{tKumo("allApps")}</h2>
               {catalogue.status === "ready" && (
                 <p className="text-kumo-subtle">
-                  {COPY.allAppsHint(catalogue.data.length)}
+                  {tKumo("allAppsHint", { count: catalogue.data.length })}
                 </p>
               )}
             </div>

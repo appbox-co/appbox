@@ -15,14 +15,16 @@ export default async function KumoDocsLayout({
   children: ReactNode
   params: Promise<{ locale: string }>
 }) {
-  const sections = docSections((await params).locale).map((section) => ({
-    id: section.id,
-    title: section.title,
-    pages: section.pages.map(({ path, title }) => ({
-      href: kumoRoutes.doc(path),
-      title
-    }))
-  }))
+  const sections = (await docSections((await params).locale)).map(
+    (section) => ({
+      id: section.id,
+      title: section.title,
+      pages: section.pages.map(({ path, title }) => ({
+        href: kumoRoutes.doc(path),
+        title
+      }))
+    })
+  )
   return (
     <section className="ks-cell ks-docs">
       <aside className="ks-docs-side">

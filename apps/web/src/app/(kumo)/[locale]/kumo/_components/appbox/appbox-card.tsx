@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import { LayerCard } from "@cloudflare/kumo"
 import type { CyloSummary } from "@/api/cylos/cylos"
 import { Link } from "@/i18n/routing"
@@ -10,20 +11,6 @@ import { AppStrip, type StripApp } from "../ui/app-strip"
 import { AppboxStatusBadges } from "./appbox-status"
 import { StorageLegend, StorageMeter } from "./usage-summary"
 import { type ServiceUsage } from "./use-appboxes-usage"
-
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  storage: "Storage",
-  storageHint: (used: string, total: string) => `${used} of ${total}`,
-  appSlots: "App slots",
-  upload: "Upload, 30 days",
-  download: "Download, 30 days",
-  apps: "Apps",
-  appsOn: (name: string) => `Apps on ${name}`
-} as const
 
 function Stat({
   label,
@@ -70,6 +57,7 @@ export function AppboxCard({
   /** The page the card is on, for the breadcrumbs of the apps it opens. */
   from?: CrumbSource
 }) {
+  const t = useTranslations("kumo.appbox")
   const storageUsed = usage?.storageUsedGb ?? cylo.storage_used
   const storagePercent = percentOf(storageUsed, cylo.storage_total)
   const upload = usage?.uploadBytes ?? cylo.upload_used
@@ -96,16 +84,16 @@ export function AppboxCard({
       <LayerCard.Primary className="gap-4">
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <Stat
-            label={COPY.storage}
+            label={t("storage")}
             value={`${storagePercent}%`}
-            hint={COPY.storageHint(
-              formatStorageGB(storageUsed),
-              formatStorageGB(cylo.storage_total)
-            )}
+            hint={t("storageHint", {
+              used: formatStorageGB(storageUsed),
+              total: formatStorageGB(cylo.storage_total)
+            })}
           >
             <dd>
               <StorageMeter
-                label={COPY.storage}
+                label={t("storage")}
                 used={storageUsed}
                 total={cylo.storage_total}
                 parts={usage?.storageParts}
@@ -118,18 +106,22 @@ export function AppboxCard({
             )}
           </Stat>
           <Stat
-            label={COPY.appSlots}
+            label={t("appSlots")}
             value={String(cylo.app_slots_used)}
             suffix={`/ ${cylo.app_slots_total}`}
           />
-          <Stat label={COPY.upload} value={formatBytes(upload, 1)} />
-          <Stat label={COPY.download} value={formatBytes(download, 1)} />
+          <Stat label={t("upload30Days")} value={formatBytes(upload, 1)} />
+          <Stat label={t("download30Days")} value={formatBytes(download, 1)} />
         </dl>
 
         {apps.length > 0 && (
           <div className="flex items-center gap-3 border-t border-kumo-hairline pt-3">
-            <span className="shrink-0 text-kumo-subtle">{COPY.apps}</span>
-            <AppStrip apps={apps} label={COPY.appsOn(cylo.name)} from={from} />
+            <span className="shrink-0 text-kumo-subtle">{t("apps")}</span>
+            <AppStrip
+              apps={apps}
+              label={t("appsOn", { name: cylo.name })}
+              from={from}
+            />
           </div>
         )}
       </LayerCard.Primary>

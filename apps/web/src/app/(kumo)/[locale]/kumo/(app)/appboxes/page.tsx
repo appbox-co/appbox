@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { ROUTES } from "@/constants/routes"
 import { useWebSocket } from "@/providers/websocket-provider"
 import { toLoadable } from "../_lib/use-account-apps"
@@ -8,11 +9,11 @@ import { useAccountShell } from "../_lib/use-account-shell"
 import { AppShell } from "../../_components/app-shell"
 import { AppboxesView } from "../../_components/appbox/appboxes-view"
 
-const TITLE = "Appboxes"
 const NO_APPS = new Map<number, never[]>()
 
 /** Kumo prototype of the Appboxes list, on live account data. */
 export default function KumoAppboxesPage() {
+  const t = useTranslations("kumo.appbox")
   const { shell, cylosSummary, installedApps, apps } = useAccountShell()
   const cylos = cylosSummary.data
 
@@ -66,7 +67,7 @@ export default function KumoAppboxesPage() {
   return (
     <AppShell
       width="wide"
-      title={TITLE}
+      title={t("title")}
       currentDesignHref={ROUTES.APPBOXES}
       {...shell}
     >

@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Button, Empty } from "@cloudflare/kumo"
 import { PackageIcon } from "@phosphor-icons/react"
 import { AppFilterBar, useFilterQuery } from "../appstore/app-filter-bar"
@@ -20,34 +20,12 @@ import { useDayFormat } from "../ui/short-date"
 import { timeOf } from "../ui/sort-head"
 import type { ListedApp } from "./catalogue-data"
 
-const COPY = {
-  title: "Apps for your Appbox",
-  count: (count: number) => `${count} apps, one click to install each.`,
-  lead: "Pick an app and it installs on your Appbox with its own web address and HTTPS. Your plan's app slots set how many you can install.",
-  found: (count: number) => `We found ${count} app${count === 1 ? "" : "s"}`,
-  backToStore: "Back to the store front",
-  featured: "Featured",
-  featuredHint: "Hand-picked by the Appbox team.",
-  charts: "Top charts",
-  chartsHint: "The best-rated apps, and the newest.",
-  topRated: "Highest rated",
-  newest: "New arrivals",
-  updated: "Recently updated",
-  categories: "Browse by category",
-  allApps: "All apps",
-  allAppsHint: (count: number) =>
-    `Everything in the catalogue, A to Z. ${count} apps.`,
-  emptyTitle: "No apps match those filters",
-  emptyText: "Try another search, or clear the filters.",
-  clearFilters: "Clear filters"
-} as const
-
 /** The public feed has no install counts, so there's no "Most popular" here. */
 const SORT_OPTIONS = [
-  { value: "name", label: "A to Z" },
-  { value: "rating", label: "Highest rated" },
-  { value: "newest", label: "Newest" },
-  { value: "updated", label: "Recently updated" }
+  { value: "name", label: "sortName" },
+  { value: "rating", label: "highestRated" },
+  { value: "newest", label: "sortNewest" },
+  { value: "updated", label: "recentlyUpdated" }
 ] as const
 const DEFAULT_SORT = "name"
 
@@ -93,6 +71,8 @@ function AppGrid({ apps }: { apps: ListedApp[] }) {
  * public feed. Filters live in the URL, with the App Store's parameter names.
  */
 export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
+  const t = useTranslations("kumo.appPage")
+  const tCommon = useTranslations("kumo.common")
   const locale = useLocale()
   const formatDay = useDayFormat()
   const { filters, setFilters, resetFilters } = useAppStoreFilters()
@@ -152,10 +132,10 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
       <section className="ks-cell">
         <div className="ks-apps-hero">
           <h1 className="ks-h1">
-            {COPY.title}
-            <span>{COPY.count(apps.length)}</span>
+            {t("catalogueTitle")}
+            <span>{t("catalogueCount", { count: apps.length })}</span>
           </h1>
-          <p className="ks-lead text-kumo-subtle">{COPY.lead}</p>
+          <p className="ks-lead text-kumo-subtle">{t("catalogueLead")}</p>
         </div>
         <div className="ks-apps-search grid gap-3">
           <AppFilterBar
@@ -171,16 +151,19 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
                 count: category.count
               }))}
             slotOptions={slotOptions}
-            sortOptions={SORT_OPTIONS}
+            sortOptions={SORT_OPTIONS.map(({ value, label }) => ({
+              value,
+              label: t(label)
+            }))}
             defaultSort={DEFAULT_SORT}
           />
           {filtered && (
             <div className="flex min-h-6.5 items-center justify-between gap-3">
               <p className="text-kumo-subtle" aria-live="polite">
-                {COPY.found(results.length)}
+                {t("found", { count: results.length })}
               </p>
               <Button variant="ghost" size="sm" onClick={reset}>
-                {COPY.backToStore}
+                {t("backToStore")}
               </Button>
             </div>
           )}
@@ -196,11 +179,11 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
               <Empty
                 className={EMPTY_IN_CARD}
                 icon={<PackageIcon size={40} />}
-                title={COPY.emptyTitle}
-                description={COPY.emptyText}
+                title={t("emptyTitle")}
+                description={t("emptyText")}
                 contents={
                   <Button variant="secondary" onClick={reset}>
-                    {COPY.clearFilters}
+                    {tCommon("clearFilters")}
                   </Button>
                 }
               />
@@ -210,7 +193,7 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
       ) : (
         <>
           <section className="ks-cell ks-apps-sec">
-            <Section title={COPY.featured} description={COPY.featuredHint}>
+            <Section title={t("featured")} description={t("featuredHint")}>
               <ul className="grid list-none grid-cols-1 gap-4 md:grid-cols-3">
                 {apps
                   .filter((app) => app.featured === 1)
@@ -226,22 +209,22 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
           </section>
 
           <section className="ks-cell ks-apps-sec">
-            <Section title={COPY.charts} description={COPY.chartsHint}>
+            <Section title={t("charts")} description={t("chartsHint")}>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <RankedList
-                  title={COPY.topRated}
+                  title={t("highestRated")}
                   apps={top("rating")}
                   installed={NOT_INSTALLED}
                   onSeeAll={() => setFilters({ sort: "rating" })}
                 />
                 <RankedList
-                  title={COPY.newest}
+                  title={t("newArrivals")}
                   apps={top("newest")}
                   installed={NOT_INSTALLED}
                   onSeeAll={() => setFilters({ sort: "newest" })}
                 />
                 <RankedList
-                  title={COPY.updated}
+                  title={t("recentlyUpdated")}
                   apps={top("updated")}
                   installed={NOT_INSTALLED}
                   detail={(app) => {
@@ -255,7 +238,7 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
           </section>
 
           <section className="ks-cell ks-apps-sec">
-            <Section title={COPY.categories}>
+            <Section title={t("categories")}>
               <CategoryTiles
                 tiles={[...categories]
                   .sort(
@@ -274,8 +257,8 @@ export function SiteCatalogueView({ apps }: { apps: ListedApp[] }) {
 
           <section className="ks-cell ks-apps-sec">
             <Section
-              title={COPY.allApps}
-              description={COPY.allAppsHint(apps.length)}
+              title={t("allApps")}
+              description={t("allAppsHint", { count: apps.length })}
             >
               <AppGrid apps={results} />
             </Section>

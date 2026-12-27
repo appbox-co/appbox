@@ -130,11 +130,6 @@ interface AppShellProps {
   children: React.ReactNode
 }
 
-const COPY = {
-  quickSearch: "Quick search",
-  goTo: "Go to"
-} as const
-
 const SIDEBAR_KEY = "kumo-sidebar-open"
 const SIDEBAR_EVENT = "kumo-sidebar-change"
 
@@ -221,6 +216,7 @@ function Brand() {
 
 /** Sidebar entry point to the ⌘K palette: a field when open, an icon when collapsed. */
 function SidebarSearch() {
+  const t = useTranslations("kumo.shell")
   const openSearch = useQuickSearch()
   const { state } = useSidebar()
 
@@ -229,7 +225,7 @@ function SidebarSearch() {
     return (
       <Sidebar.Menu>
         <Sidebar.MenuButton icon={MagnifyingGlassIcon} onClick={openSearch}>
-          {COPY.quickSearch}
+          {t("quickSearch")}
         </Sidebar.MenuButton>
       </Sidebar.Menu>
     )
@@ -242,7 +238,7 @@ function SidebarSearch() {
       className="kumo-search-surface flex h-8.5 w-full cursor-pointer items-center gap-2 rounded-lg bg-kumo-base px-2.5 text-left text-kumo-placeholder ring ring-kumo-line outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand"
     >
       <MagnifyingGlassIcon size={16} className="shrink-0 text-kumo-subtle" />
-      <span className="min-w-0 flex-1 truncate">{COPY.quickSearch}</span>
+      <span className="min-w-0 flex-1 truncate">{t("quickSearch")}</span>
       <kbd aria-hidden="true" className="font-sans text-xs text-kumo-subtle">
         ⌘K
       </kbd>
@@ -250,10 +246,21 @@ function SidebarSearch() {
   )
 }
 
+/** Kumo's sidebar toggle, with its accessible name translated. */
+function SidebarToggle() {
+  const t = useTranslations("kumo.shell")
+  const { open } = useSidebar()
+  return (
+    <Sidebar.Trigger
+      aria-label={open ? t("collapseSidebar") : t("expandSidebar")}
+    />
+  )
+}
+
 /** The sidebar is an off-canvas sheet on small screens, so it needs a top bar toggle. */
 function MobileSidebarTrigger() {
   const { isMobile } = useSidebar()
-  return isMobile ? <Sidebar.Trigger /> : null
+  return isMobile ? <SidebarToggle /> : null
 }
 
 export function ThemeToggle() {
@@ -337,6 +344,7 @@ export function AppShell({
   children
 }: AppShellProps) {
   const t = useTranslations("dashboard.sidebar")
+  const tShell = useTranslations("kumo.shell")
   const pathname = usePathname()
   const dedicatedIpv4 = useDedicatedIpv4Enabled()
   const connectedApps = useConnectedAppsEnabled()
@@ -353,7 +361,7 @@ export function AppShell({
       ]
     },
     {
-      label: "Manage",
+      label: tShell("manage"),
       items: [
         {
           label: t("appboxes"),
@@ -384,7 +392,7 @@ export function AppShell({
       ]
     },
     {
-      label: "Help",
+      label: tShell("help"),
       items: [
         {
           label: t("service_status"),
@@ -415,7 +423,7 @@ export function AppShell({
     ...search,
     {
       id: "pages",
-      label: COPY.goTo,
+      label: tShell("goTo"),
       items: groups.flatMap((group) =>
         group.items.flatMap((item) =>
           isSection(item)
@@ -463,7 +471,9 @@ export function AppShell({
         peekable
         className="h-svh overflow-clip [--sidebar-bg:var(--color-kumo-canvas)]"
       >
-        <Sidebar>
+        {/* Only the small-screen sheet is named; Kumo's own name for it is
+            English. */}
+        <Sidebar aria-label={isMobile ? tShell("navigation") : undefined}>
           <Sidebar.Header>
             <Brand />
           </Sidebar.Header>
@@ -530,7 +540,7 @@ export function AppShell({
             ))}
           </Sidebar.Content>
           <Sidebar.Footer>
-            <Sidebar.Trigger />
+            <SidebarToggle />
           </Sidebar.Footer>
         </Sidebar>
 

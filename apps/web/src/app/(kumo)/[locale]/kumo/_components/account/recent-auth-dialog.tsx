@@ -31,6 +31,7 @@ export function RecentAuthDialog({
   idPrefix = "recent-auth"
 }: RecentAuthDialogProps) {
   const t = useTranslations("account.apiKeys")
+  const tCommon = useTranslations("kumo.common")
   const [password, setPassword] = useState("")
   const [code, setCode] = useState("")
   const [useRecovery, setUseRecovery] = useState(false)
@@ -198,7 +199,7 @@ export function RecentAuthDialog({
 
           <div className="flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={close}>
-              {t("cancel")}
+              {tCommon("cancel")}
             </Button>
             <Button
               type="submit"

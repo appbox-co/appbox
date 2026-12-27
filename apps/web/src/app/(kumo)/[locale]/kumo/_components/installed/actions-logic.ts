@@ -75,8 +75,7 @@ export function mapButtonFieldToConfig(
     generatedPasswordLength:
       typeof field.params?.generatedPasswordLength === "number"
         ? field.params.generatedPasswordLength
-        : undefined,
-    generatePasswordLabel: "Generate password"
+        : undefined
   }
 
   if (field.type === "selector") {

@@ -142,7 +142,9 @@ export default async function RootLayout(props: AppLayoutProps) {
   // Without this, next-intl reads the locale from request headers and every
   // route under [locale] renders dynamically.
   setRequestLocale(locale)
-  const messages = await getMessages()
+  // The Kumo pages have their own root layout. Their text would only make every
+  // page here heavier.
+  const { kumo: _kumo, ...messages } = await getMessages()
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>
