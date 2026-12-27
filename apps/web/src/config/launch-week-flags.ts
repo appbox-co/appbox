@@ -23,7 +23,10 @@ export const nextLaunchWeekFlags = {
   day_1: false,
   day_2: false,
   day_3: false,
-  day_4: false,
+  // Dedicated IPv4 and Coolify VPS, launched on day 2. cylo-api has its own
+  // switch (LaunchWeek::DEDICATED_IPV4_ENABLED), and WHMCS hides the addon;
+  // turn those on first.
+  day_4: true,
   day_5: false
 } as const
 
