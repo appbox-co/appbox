@@ -1,7 +1,7 @@
 ---
 title: Dedicated IPv4
 description: Give an Appbox, or one app on it, its own public IPv4 address for inbound and outbound connections.
-updated: 2026-12-22
+updated: 2026-12-24
 launch: day_4
 ---
 
@@ -57,7 +57,7 @@ Only Appboxes in Amsterdam can take an address. A suspended Appbox, or one that'
 
 ## Assign it to one app
 
-Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall.
+Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall. On a Windows VPS, Appbox [blocks WinRM](#use-winrm-on-a-windows-vps) for you.
 
 1. In the dashboard, open **Appboxes > Dedicated IPv4**.
 2. Next to the address, select **Assign**.
@@ -86,6 +86,27 @@ For a Linux VPS, wait 10 minutes after you assign the address, then restart the 
 4. Set up the certificate in the VPS, for example with Let's Encrypt.
 
 Connections to the address don't pass through Appbox's shared proxy, so you don't add this domain under **Custom Domains**.
+
+### Use WinRM on a Windows VPS
+
+WinRM is the Windows service behind remote PowerShell. When a Windows VPS has its own address, Appbox blocks WinRM on TCP ports `5985` and `5986` with a Windows Firewall rule inside the VPS. The rule also stops the other apps on the same Appbox from reaching WinRM. It doesn't block Remote Desktop, on port `3389`.
+
+To use WinRM, disable the rule. Anyone on the internet can then try to sign in, so first give every Windows account on the VPS a strong password.
+
+1. In the VPS, open **Windows Defender Firewall with Advanced Security**.
+2. Select **Inbound Rules**.
+3. Right-click **Appbox: block WinRM (TCP 5985, 5986)**.
+4. Select **Disable Rule**.
+
+You can also disable it from PowerShell, opened as an administrator:
+
+```powershell
+Disable-NetFirewallRule -Name "Appbox-Block-WinRM"
+```
+
+WinRM then answers on port `5986`, over HTTPS.
+
+Don't delete the rule. While the VPS has an address, Appbox adds a missing rule again within about 10 minutes, but it leaves a disabled one alone. The rule stays in Windows after you unassign the address.
 
 ## What changes when an address is assigned
 
