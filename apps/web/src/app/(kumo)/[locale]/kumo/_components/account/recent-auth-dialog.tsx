@@ -1,13 +1,11 @@
 "use client"
 
-import { useRef, useState, type FormEvent } from "react"
+import { useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Banner, Button, Dialog, Input, Label } from "@cloudflare/kumo"
 import { WarningCircleIcon } from "@phosphor-icons/react"
 import { postReauth } from "@/api/account/reauth"
-import { CodeInput } from "../ui/code-input"
-
-const RECOVERY_CODE_LENGTH = 8
+import { CODE_LENGTH, CodeInput } from "../ui/code-input"
 
 interface RecentAuthDialogProps {
   open: boolean
@@ -20,8 +18,8 @@ interface RecentAuthDialogProps {
 
 /**
  * Asks for the password again (and a two-factor code, if the account uses
- * one) before a sensitive change. The steps and what is sent are the current
- * design's recent-auth-dialog.tsx, unchanged; only what it renders differs.
+ * one) before a sensitive change. The steps and what is sent are the older
+ * design's recent-auth-dialog.tsx; a complete code is sent without a click.
  */
 export function RecentAuthDialog({
   open,
@@ -59,8 +57,7 @@ export function RecentAuthDialog({
     onOpenChange(false)
   }
 
-  async function submitReauth(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  async function submitReauth(code: string) {
     const submissionId = submissionIdRef.current + 1
     submissionIdRef.current = submissionId
     setIsPending(true)
@@ -82,6 +79,7 @@ export function RecentAuthDialog({
         setError(
           typeof result.error === "string" ? result.error : t("reauthFailed")
         )
+        setCode("")
         return
       }
 
@@ -99,10 +97,20 @@ export function RecentAuthDialog({
     } catch {
       if (!isCurrentSubmission(submissionId)) return
       setError(t("reauthFailed"))
+      setCode("")
     } finally {
       if (isCurrentSubmission(submissionId)) {
         setIsPending(false)
       }
+    }
+  }
+
+  function changeCode(value: string) {
+    const next = value.toUpperCase()
+    setCode(next)
+    // A complete code is sent straight away, as on the sign-in page.
+    if (next.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
+      void submitReauth(next)
     }
   }
 
@@ -117,7 +125,13 @@ export function RecentAuthDialog({
       }}
     >
       <Dialog className="px-6 py-5">
-        <form onSubmit={submitReauth} className="grid grid-cols-1 gap-5">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            void submitReauth(code)
+          }}
+          className="grid grid-cols-1 gap-5"
+        >
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
               {t("reauthTitle")}
@@ -132,37 +146,17 @@ export function RecentAuthDialog({
           {twoFactorToken ? (
             <div className="grid justify-items-start gap-2">
               <Label htmlFor={`${idPrefix}-code`}>{codeLabel}</Label>
-              {useRecovery ? (
-                <CodeInput
-                  key="recovery"
-                  kind="recovery"
-                  id={`${idPrefix}-code`}
-                  label={codeLabel}
-                  value={code}
-                  onChange={(value) =>
-                    setCode(
-                      value
-                        .replace(/[^A-Z0-9]/gi, "")
-                        .toUpperCase()
-                        .slice(0, RECOVERY_CODE_LENGTH)
-                    )
-                  }
-                  disabled={isPending}
-                  required
-                  autoFocus
-                />
-              ) : (
-                <CodeInput
-                  key="totp"
-                  id={`${idPrefix}-code`}
-                  label={codeLabel}
-                  value={code}
-                  onChange={setCode}
-                  disabled={isPending}
-                  required
-                  autoFocus
-                />
-              )}
+              <CodeInput
+                key={useRecovery ? "recovery" : "totp"}
+                kind={useRecovery ? "recovery" : "totp"}
+                id={`${idPrefix}-code`}
+                label={codeLabel}
+                value={code}
+                onChange={changeCode}
+                disabled={isPending}
+                required
+                autoFocus
+              />
               <Button
                 type="button"
                 size="sm"

@@ -163,11 +163,13 @@ function useCodeConfirmation<Result>({
 }) {
   const [code, setCode] = useState("")
   const [showForm, setShowForm] = useState(false)
+  const [signedInAgain, setSignedInAgain] = useState(false)
   const [reauthOpen, setReauthOpen] = useState(false)
   const [pending, setPending] = useState(false)
 
   const reset = () => {
     setShowForm(false)
+    setSignedInAgain(false)
     setCode("")
     onReset?.()
   }
@@ -200,6 +202,8 @@ function useCodeConfirmation<Result>({
   return {
     code,
     showForm,
+    /** A code was just used to sign in again. The API takes each code once. */
+    signedInAgain,
     pending,
     reset,
     /** The button that starts it: tries without a code. */
@@ -219,6 +223,7 @@ function useCodeConfirmation<Result>({
       onOpenChange: setReauthOpen,
       onVerified: () => {
         setCode("")
+        setSignedInAgain(true)
         setShowForm(true)
       }
     }
@@ -238,19 +243,29 @@ function RegenerateCodes({
   const t = useTranslations("account")
   const tCommon = useTranslations("kumo.common")
   const tKumo = useTranslations("kumo.account")
-  const { code, showForm, pending, reset, start, enter, reauthDialog } =
-    useCodeConfirmation({
-      submit: onRegenerate,
-      onDone: (result) => onCodes(result.recovery_codes),
-      failedMessage: tKumo("twoFactor.regenerateFailed")
-    })
+  const {
+    code,
+    showForm,
+    signedInAgain,
+    pending,
+    reset,
+    start,
+    enter,
+    reauthDialog
+  } = useCodeConfirmation({
+    submit: onRegenerate,
+    onDone: (result) => onCodes(result.recovery_codes),
+    failedMessage: tKumo("twoFactor.regenerateFailed")
+  })
 
   return (
     <div className="grid grid-cols-1 justify-items-start gap-4">
       {showForm ? (
         <>
           <p className="text-kumo-subtle">
-            {tKumo("twoFactor.regenerateConfirm")}
+            {signedInAgain
+              ? tKumo("twoFactor.nextCode")
+              : tKumo("twoFactor.regenerateConfirm")}
           </p>
           <CodeInput
             label={tKumo("twoFactor.authenticatorCode")}
@@ -306,6 +321,7 @@ function DisableTwoFactor({
   const {
     code,
     showForm,
+    signedInAgain,
     pending,
     reset,
     start,
@@ -331,33 +347,20 @@ function DisableTwoFactor({
           <p className="text-kumo-subtle">
             {useRecovery
               ? t("twoFactor.disableRecoveryConfirm")
-              : t("twoFactor.disableConfirm")}
+              : signedInAgain
+                ? tKumo("twoFactor.nextCode")
+                : t("twoFactor.disableConfirm")}
           </p>
           {useRecovery ? (
-            // A pasted recovery code is tidied (letters and digits, upper
-            // case) before it is used, as on the older page.
-            <div
-              onPaste={(event) => {
-                const text = event.clipboardData
-                  .getData("text")
-                  .replace(/[^A-Z0-9]/gi, "")
-                  .toUpperCase()
-                if (text.length > 0) {
-                  event.preventDefault()
-                  handleCode(text.slice(0, CODE_LENGTH.recovery))
-                }
-              }}
-            >
-              <CodeInput
-                key="recovery"
-                kind="recovery"
-                label={t("apiKeys.recoveryCode")}
-                value={code}
-                onChange={handleCode}
-                disabled={pending}
-                autoFocus
-              />
-            </div>
+            <CodeInput
+              key="recovery"
+              kind="recovery"
+              label={t("apiKeys.recoveryCode")}
+              value={code}
+              onChange={handleCode}
+              disabled={pending}
+              autoFocus
+            />
           ) : (
             <CodeInput
               key="totp"

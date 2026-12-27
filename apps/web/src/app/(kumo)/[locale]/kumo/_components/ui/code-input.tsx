@@ -69,6 +69,9 @@ export function CodeInput({
       minLength={required ? length : undefined}
       value={value}
       onChange={onChange}
+      // Recovery codes come as XXXX-XXXX, and some apps copy "123 456". The
+      // field refuses a paste with anything but letters and digits in it.
+      pasteTransformer={(text) => text.replace(/[^A-Z0-9]/gi, "").toUpperCase()}
       disabled={disabled}
       required={required}
       autoFocus={autoFocus}
