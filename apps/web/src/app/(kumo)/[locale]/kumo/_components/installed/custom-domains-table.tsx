@@ -55,6 +55,8 @@ const SORTERS: Record<SortKey, Comparator<InstanceDomain>> = {
 interface CustomDomainsTableProps {
   domains: InstanceDomain[]
   isLoading: boolean
+  /** Only a VM needs its own web server config for the primary domain. */
+  isVmApp: boolean
   /** Whether domains can be removed right now (the app is installed and enabled). */
   canManage: boolean
   /** A configuration request is in flight; every "view config" button waits for it. */
@@ -73,6 +75,7 @@ interface CustomDomainsTableProps {
 export function CustomDomainsTable({
   domains,
   isLoading,
+  isVmApp,
   canManage,
   configPending,
   configDomain,
@@ -201,17 +204,19 @@ export function CustomDomainsTable({
                     </Table.Cell>
                     <Table.Cell>
                       <span className="flex items-center justify-end gap-1">
-                        <Button
-                          size="sm"
-                          className="whitespace-nowrap"
-                          loading={
-                            configPending && configDomain === domain.domain
-                          }
-                          disabled={configPending}
-                          onClick={() => onViewConfig(domain.domain)}
-                        >
-                          {t("customDomainsViewConfig")}
-                        </Button>
+                        {(isVmApp || !primary) && (
+                          <Button
+                            size="sm"
+                            className="whitespace-nowrap"
+                            loading={
+                              configPending && configDomain === domain.domain
+                            }
+                            disabled={configPending}
+                            onClick={() => onViewConfig(domain.domain)}
+                          >
+                            {t("customDomainsViewConfig")}
+                          </Button>
+                        )}
                         {/* The primary domain cannot be removed; its slot stays
                             empty so the buttons line up down the column. */}
                         {primary ? (

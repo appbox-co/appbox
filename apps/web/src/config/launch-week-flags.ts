@@ -23,7 +23,11 @@ export const nextLaunchWeekFlags = {
   day_1: false,
   day_2: false,
   day_3: false,
-  day_4: false,
+  // Dedicated IPv4 and the Coolify VPS docs page. The two days were swapped:
+  // this launches on day 2, and day_2 (base domains) on day 4. Three switches
+  // come first: cylo-api's LaunchWeek::DEDICATED_IPV4_ENABLED, the
+  // WHMCS addon, and the catalogue migrations that make Coolify VPS public.
+  day_4: true,
   day_5: false
 } as const
 

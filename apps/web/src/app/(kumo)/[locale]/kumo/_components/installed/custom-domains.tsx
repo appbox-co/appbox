@@ -46,12 +46,14 @@ export function CustomDomains({
   appId,
   cyloId,
   appState,
-  appEnabled
+  appEnabled,
+  isVmApp
 }: {
   appId: number
   cyloId: number
   appState: number
   appEnabled: boolean
+  isVmApp: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
   const { cylos } = useAuth()
@@ -100,10 +102,12 @@ export function CustomDomains({
   const userParentDomain = currentCylo?.domain?.toLowerCase() ?? ""
   const selectedParentDomain = selectedDomain?.domain?.toLowerCase() ?? ""
   const addWillRestartVm =
+    isVmApp &&
     Boolean(userParentDomain && selectedParentDomain) &&
     selectedParentDomain !== userParentDomain
   const deleteDomainValue = deleteTarget?.domain.toLowerCase() ?? ""
   const deleteWillRestartVm =
+    isVmApp &&
     Boolean(userParentDomain && deleteDomainValue) &&
     !(
       deleteDomainValue === userParentDomain ||
@@ -203,11 +207,12 @@ export function CustomDomains({
       )
       if (!dnsCheck.verified) {
         setSubdomainError(
-          dnsCheck.expected_ip
-            ? t("customDomainsDnsNotVerifiedExpected", {
-                ip: dnsCheck.expected_ip
-              })
-            : t("customDomainsDnsNotVerified")
+          dnsCheck.problem ||
+            (dnsCheck.expected_ip
+              ? t("customDomainsDnsNotVerifiedExpected", {
+                  ip: dnsCheck.expected_ip
+                })
+              : t("customDomainsDnsNotVerified"))
         )
         return
       }
@@ -234,8 +239,12 @@ export function CustomDomains({
         })
         setConfigOpen(true)
       }
-    } catch {
-      toast.error(t("customDomainsAddFailed"))
+    } catch (error) {
+      toast.error(
+        error instanceof Error && error.message
+          ? error.message
+          : t("customDomainsAddFailed")
+      )
     }
   }
 
@@ -298,6 +307,7 @@ export function CustomDomains({
         <CustomDomainsTable
           domains={domains}
           isLoading={isLoading}
+          isVmApp={isVmApp}
           canManage={canManageDomains}
           configPending={configMutation.isPending}
           configDomain={configMutation.variables}

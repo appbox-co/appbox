@@ -1,0 +1,181 @@
+---
+title: Backups
+description: Back up one Appbox to another on a schedule, then restore a few files, one app or the whole Appbox.
+updated: 2026-12-22
+launch: day_3
+---
+
+You need two Appboxes on the same account to use backups. One Appbox keeps the backups of the other, and for now that's the only place they can go. You schedule and restore them yourself, from the **Backups** tab on the page of the Appbox you're backing up.
+
+| What         | Detail                                                                                                     |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| Price        | No extra charge. Backups use storage on the second Appbox, but not an app slot                             |
+| Destination  | Another Appbox on your account, on any server                                                              |
+| How often    | Every hour, day or week, and whenever you select **Back up now**                                           |
+| Backed up    | Your Home folder, your apps' data and your virtual machines' disks                                         |
+| Not included | Backups that this Appbox keeps for another one, and `shared_mounts` folders, such as mounted cloud storage |
+| Encryption   | The data is encrypted with [Restic](https://restic.net/) before it leaves the Appbox                       |
+
+Your two Appboxes may be in the same data centre, or even on the same server. Keep another copy somewhere else of anything you couldn't replace.
+
+## Check the free space first
+
+The destination needs room for a full copy of what you back up, plus the changes held by older recovery points. On top of that, keep at least 8 GiB free.
+
+The first backup copies everything. Later ones only copy what has changed, so they're smaller and quicker.
+
+A backup stops when the destination has 8 GiB left. The recovery points you already have stay as they were. To carry on, free up enough space for the new data plus 8 GiB, or move the destination to a bigger plan.
+
+This matters because an Appbox with less than 5 GiB free has its apps stopped until there's space again. If several Appboxes back up to the same destination, give them different times and leave more room, because backups that run at the same time can take it below 8 GiB together.
+
+## Set up a schedule
+
+1. In the dashboard, open **Appboxes** and select the Appbox you want to back up.
+2. Open the **Backups** tab.
+3. Select **Add a destination**.
+4. Fill in the fields, using the table below.
+5. Select **Add destination**.
+
+<img
+  src="/docs-images/backups/add-destination.webp"
+  alt="Add a backup destination dialog, set to back up to mybox2 every day and keep 7 daily, 4 weekly and 3 monthly recovery points"
+  width="409"
+  height="606"
+/>
+
+| Field                       | What to enter                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Name**                    | A name for this schedule, such as `Nightly to my second Appbox`                                                     |
+| **Appbox to back up to**    | The Appbox that keeps the backups. It has to be online and not low on space                                         |
+| **How often**               | **Every hour**, **Every day** or **Every week**                                                                     |
+| **Day**                     | For weekly backups, the day they run                                                                                |
+| **Time**                    | When daily and weekly backups start. For hourly ones, set **Minute past the hour** instead                          |
+| **Timezone**                | The timezone the time is in. It starts as your browser's                                                            |
+| **Recovery points to keep** | How many **Daily**, **Weekly** and **Monthly** recovery points to keep. At least one of the three has to be above 0 |
+
+Appbox then sets up the destination, which usually takes a minute or so. The first backup runs at the next scheduled time. To start it straight away, select **Back up now**.
+
+You can add more than one destination, each with its own schedule.
+
+## Check your backups
+
+The **Backups** tab has three parts:
+
+- **Destinations** shows each schedule and how its last backup went.
+- **Recovery points** lists the finished backups you can restore from.
+- **History** lists every backup that ran, including any that failed or were skipped.
+
+<img
+  src="/docs-images/backups/backups-tab.webp"
+  alt="Backups tab with one destination, its Back up now, Pause, Edit and Remove buttons, and a list of recovery points that each have a Restore button"
+  width="860"
+  height="344"
+/>
+
+A scheduled backup is skipped if another backup or a restore is still running. Backups also don't run while the Appbox is suspended, stopped for low space or moving to another server.
+
+After each finished backup, recovery points outside the numbers you chose are deleted. For each day, week and month, the last backup is the one that's kept. So on a daily schedule, **Back up now** replaces the recovery point from earlier that day. An hourly schedule also keeps every recovery point from the last 24 hours.
+
+Try restoring a single file before you need to. It doesn't change anything else on your Appbox.
+
+## Databases and virtual machines
+
+Your apps keep running during a backup. How usable the copy of a busy app is depends on the kind of app:
+
+- Files, including a Docker app's data, are read one after another. If a database is writing at the time, its files can come from slightly different moments, and the database may need a repair after a restore, or may not start.
+- A running virtual machine's disks are all saved as they were at one moment. After a restore, it starts as it would after a power cut.
+
+For a database you care about, schedule its own export (a dump) to finish before the backup starts. The backup then includes the exported file, which you can import if the restored database doesn't start.
+
+## Restore files, an app or the whole Appbox
+
+A restore goes back into the Appbox that the backup came from.
+
+| What to restore       | What happens                                                                                             | What stops              |
+| --------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **Files and folders** | The files you pick are copied into a new folder in your storage. Nothing is overwritten                  | Nothing                 |
+| **One app**           | The app's data is replaced with the copy from the backup. This is also how you restore a virtual machine | That app                |
+| **Whole Appbox**      | Your Home folder, and the data of the apps in the backup, are replaced with the copies from the backup   | Every app on the Appbox |
+
+Apps that were running start again when the restore finishes.
+
+<img
+  src="/docs-images/backups/restore-options.webp"
+  alt="Restore dialog with a choice of Files and folders, One app or Whole Appbox"
+  width="512"
+  height="485"
+/>
+
+### Restore files and folders
+
+1. On the **Backups** tab, find the recovery point and select **Restore**.
+2. Leave **Files and folders** selected.
+3. Select **Next**.
+4. Browse the backup and tick what you want back, up to 100 items at a time.
+5. Select **Restore**.
+
+The files go into a new folder named after the date and time, such as `storage/Restored/2026-12-30 14.05/`. Inside it, they keep the folders they had under Home. The time in the name is in UTC.
+
+You can't pick files from inside a virtual machine's disk. Restore the whole virtual machine with **One app** instead.
+
+### Restore one app or the whole Appbox
+
+<Alert className="my-4" variant="warning">
+  <AlertTitle className="font-bold">
+    A restore replaces what's there now
+  </AlertTitle>
+  <AlertDescription className="pl-2">
+    Anything added or changed since the backup is lost, and you can't undo it.
+    If you only need a few files, restore them with Files and folders. Copy
+    anything you want to keep to another place first. Don't use Back up now for
+    that, because a new backup can delete the recovery point you want to
+    restore.
+  </AlertDescription>
+</Alert>
+
+1. On the **Backups** tab, find the recovery point and select **Restore**.
+2. Select **One app** or **Whole Appbox**.
+3. Select **Next**.
+4. For one app, choose the app. For the whole Appbox, check which apps are restored.
+5. Select **Next**.
+6. Read what will be replaced, then type the Appbox name to confirm.
+7. Select **Restore** with the app's name, or **Restore whole Appbox**.
+
+You can close the page while it runs. If the restored apps don't start properly, Appbox undoes the restore and puts your data back as it was.
+
+Only data is restored. An app keeps the version, address and settings it has now.
+
+**One app** only lists apps that are still installed. An app that you uninstalled and installed again counts as a new app, so use **Files and folders** to get the old one's files back.
+
+When you restore the whole Appbox:
+
+- Apps you installed after the backup keep their data. They stop during the restore too.
+- Apps you removed after the backup aren't installed again. Their files are copied into `storage/Restored/`.
+
+## Change, pause or remove a schedule
+
+Use the buttons next to the destination:
+
+- **Edit** changes the schedule and how many recovery points to keep.
+- **Pause** stops scheduled backups until you select **Resume**.
+- **Remove** deletes the schedule.
+
+Pausing or removing a schedule doesn't delete the recovery points it made. You can still restore from them, but they keep using space on the destination, and nothing clears them out while no backups run. If you want to keep fewer, lower the numbers with **Edit** and run one more backup before you pause or remove the schedule.
+
+Cancelling the destination Appbox deletes the backups on it. If you cancel the Appbox you were backing up, you can't restore its backups from the dashboard any more, so copy off anything you need first.
+
+## Troubleshooting
+
+| What you see                                                                          | What to check                                                                                                                                 |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| You can't add a destination                                                           | You need a second Appbox on the same account. It has to be online and not low on space.                                                       |
+| "The destination Appbox is being set up"                                              | Wait a minute, then select **Back up now** again.                                                                                             |
+| "We stopped this backup because the destination Appbox was running out of disk space" | Free up space on the destination for the new data plus 8 GiB, then run the backup again. Your earlier recovery points are safe.               |
+| "The destination Appbox was low on disk space, so its apps were stopped"              | Free up space on the destination and wait for its apps to start. You can then back up to it and restore from it again.                        |
+| A backup shows **Skipped**                                                            | Another backup or a restore was still running. If it happens often, back up less often or at a different time.                                |
+| No backup ran at the scheduled time                                                   | Check that the schedule isn't paused and that the Appbox was online. If the clocks changed and skipped that time, there's no backup that day. |
+| "There isn't enough free space on this Appbox to download the backup"                 | Free up space on the Appbox you're restoring to. Restoring files needs room for them plus 1 GiB.                                              |
+| A folder in the backup doesn't list all its files                                     | Only the first 2,000 items are shown. Select the whole folder to restore everything in it.                                                    |
+| An app is missing from **One app**                                                    | It isn't installed any more, or it was installed again after the backup. Restore its files with **Files and folders**.                        |
+| "The restored apps didn't start properly, so the restore was undone"                  | Your data is as it was before the restore. Try an older recovery point.                                                                       |
+| **Needs review**                                                                      | We couldn't tell whether the backup or restore finished. Our team has been alerted and will check it.                                         |

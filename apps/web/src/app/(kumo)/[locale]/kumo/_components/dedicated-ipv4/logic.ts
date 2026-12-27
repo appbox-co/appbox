@@ -9,10 +9,10 @@ import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 export type AppKind = "docker" | "linux-vps" | "windows-vps"
 
 /**
- * A Docker app takes an address at once, a Windows VPS within five minutes
- * and a Linux VPS when it next starts. The API keeps a VM's image to itself,
- * so a Windows VPS is told apart by the opt-in only Windows VMs get, or else
- * by its catalogue name.
+ * A Docker app takes an address at once, a Windows VPS within ten minutes
+ * and a Linux VPS when it restarts after those ten minutes. The API keeps a
+ * VM's image to itself, so a Windows VPS is told apart by the opt-in only
+ * Windows VMs get, or else by its catalogue name.
  */
 export function appKind(
   app: Pick<
