@@ -52,7 +52,7 @@ const ADDON_ID = 2
 
 /**
  * Puts the dedicated IPv4 addon for one Appbox's service in billing's cart.
- * Billing refuses it while the addon is hidden, which it is until day 4.
+ * Billing refuses it while the addon is hidden, which it is until launch.
  */
 function addonUrl(appbox: CyloSummary) {
   return `${BILLING_BASE_URL}/cart.php?a=add&aid=${ADDON_ID}&productid=${appbox.whmcs_serviceid}`
