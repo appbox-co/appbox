@@ -61,7 +61,7 @@ export function Sparkline({
       aria-hidden="true"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="none"
-      className={cn("h-7 w-24 shrink-0 overflow-visible", className)}
+      className={cn("h-7 w-16 shrink-0 overflow-visible", className)}
     >
       {lines.length === 0 ? (
         // Nothing to draw yet: a quiet baseline keeps the cell from jumping.
