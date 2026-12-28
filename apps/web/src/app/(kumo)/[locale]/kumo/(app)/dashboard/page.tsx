@@ -7,22 +7,28 @@ import {
   useRecentlyUpdatedApps
 } from "@/api/apps/hooks/use-app-store"
 import { useRecentBlogPosts } from "@/api/blog/hooks/use-blog"
-import { useNotifications } from "@/api/notifications/hooks/use-notifications"
+import {
+  useMarkRead,
+  useNotifications
+} from "@/api/notifications/hooks/use-notifications"
+import type { Notification } from "@/api/notifications/notifications"
+import { useRouter } from "@/i18n/routing"
 import { useAuth } from "@/providers/auth-provider"
 import { useWebSocket } from "@/providers/websocket-provider"
 import { toLoadable } from "../_lib/use-account-apps"
 import { useAccountShell } from "../_lib/use-account-shell"
 import { AppShell } from "../../_components/app-shell"
 import { HomeView } from "../../_components/dashboard/home-view"
-import { useOpenNotification } from "../../_components/dashboard/use-open-notification"
+import { notificationRoute } from "../../_components/dashboard/notifications"
 
 export default function KumoDashboardPage() {
   const locale = useLocale()
+  const router = useRouter()
   const { user } = useAuth()
 
   const { shell, userName, cylosSummary, apps } = useAccountShell()
   const notifications = useNotifications(5)
-  const openNotification = useOpenNotification()
+  const markRead = useMarkRead()
   const newestApps = useNewestApps(6)
   const recentlyUpdated = useRecentlyUpdatedApps(6)
   const blogPosts = useRecentBlogPosts(4, locale)
@@ -65,6 +71,12 @@ export default function KumoDashboardPage() {
     unsubscribe,
     sendToServer
   ])
+
+  const openNotification = (notification: Notification) => {
+    if (!notification.is_read) markRead.mutate(notification.id)
+    const route = notificationRoute(notification)
+    if (route) router.push(route)
+  }
 
   return (
     <AppShell width="narrow" {...shell}>
