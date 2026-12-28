@@ -13,21 +13,21 @@ import { sampleDomain, type AppIcons } from "./catalogue"
 import { Stage, useSceneScript } from "./scene"
 
 /** Installed on the sample Appbox before the scene starts, newest first. */
-const INSTALLED = ["n8n", "Rocket Chat", "Twenty", "Nextcloud", "Rclone"]
+const INSTALLED = ["n8n", "Jellyfin", "qBittorrent", "Nextcloud", "Plex"]
 
 /** Installed one after another while the scene runs. */
 const QUEUE = [
-  "Discourse",
+  "Immich",
   "Vaultwarden",
   "OpenClaw",
   "Wordpress",
   "Uptime Kuma",
   "AFFiNE",
-  "Chatwoot",
+  "Navidrome",
   "Syncthing",
   "Mattermost",
   "GitLab",
-  "Cal.diy",
+  "audiobookshelf",
   "Docmost"
 ]
 

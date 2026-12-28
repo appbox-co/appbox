@@ -12,29 +12,29 @@ import { Stage, usePauseOffscreen, useSceneScript } from "./scene"
 /* -------------------------------------------------------------------------- */
 
 const WIRES = [
-  { id: "ks-w-f", d: "M80 88 C 150 88, 170 158, 206 174" },
-  { id: "ks-w-r", d: "M206 222 C 170 240, 150 308, 80 308" },
-  { id: "ks-w-n", d: "M380 88 C 310 88, 290 158, 254 174" },
+  { id: "ks-w-q", d: "M80 308 C 150 308, 170 240, 206 222" },
+  { id: "ks-w-p", d: "M206 174 C 170 158, 150 88, 80 88" },
+  { id: "ks-w-i", d: "M380 88 C 310 88, 290 158, 254 174" },
   { id: "ks-w-o", d: "M254 222 C 290 240, 310 308, 380 308" }
 ]
 const PACKETS = [
-  { wire: "ks-w-f", dur: "2.6s", begin: "0s" },
-  { wire: "ks-w-f", dur: "2.6s", begin: "1.3s" },
-  { wire: "ks-w-r", dur: "2.2s", begin: "0.6s" },
-  { wire: "ks-w-n", dur: "3s", begin: "0.2s" },
+  { wire: "ks-w-q", dur: "2.6s", begin: "0s" },
+  { wire: "ks-w-q", dur: "2.6s", begin: "1.3s" },
+  { wire: "ks-w-p", dur: "2.2s", begin: "0.6s" },
+  { wire: "ks-w-i", dur: "3s", begin: "0.2s" },
   { wire: "ks-w-o", dur: "3.4s", begin: "1s" }
 ]
 const NODES = [
-  { name: "Firefox", x: 80, y: 88 },
-  { name: "Rclone", x: 80, y: 308 },
-  { name: "Nextcloud", x: 380, y: 88 },
+  { name: "Plex", x: 80, y: 88 },
+  { name: "qBittorrent", x: 80, y: 308 },
+  { name: "Immich", x: 380, y: 88 },
   { name: "OpenClaw", x: 380, y: 308 },
   { name: "n8n", x: 150, y: 52 },
   { name: "MySQL (MariaDB)", label: "MariaDB", x: 310, y: 52 }
 ]
 const TAGS = [
-  { key: "tagDownloads", x: 160, y: 126 },
-  { key: "tagBackups", x: 96, y: 254 },
+  { key: "tagDownloads", x: 96, y: 254 },
+  { key: "tagMedia", x: 118, y: 126 },
   { key: "tagPhotos", x: 300, y: 126 },
   { key: "tagSharedFiles", x: 290, y: 254 }
 ] as const
