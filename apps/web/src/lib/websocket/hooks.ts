@@ -61,6 +61,9 @@ function notificationToastVariant(
   const errors = new Set([
     "hwfailure.newfailure",
     "criticalalert.newalert",
+    "instance.install_failed",
+    // A setup app that couldn't be installed for lack of free slots
+    "cylo.error",
     "cylo.userlowquota",
     "cylo.brokenmount",
     "abuse.abuse_unresolvable",
