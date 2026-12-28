@@ -33,7 +33,8 @@ export default async function KumoAppLayout({
     redirect(`/${locale}${kumoRoutes.signIn}${returnTo(requested)}`)
   }
 
-  const search = await siteSearchData(locale, await getApps(true))
+  // Not awaited: the page is sent first, and the search fills in after it
+  const search = getApps(true).then((apps) => siteSearchData(locale, apps))
 
   return (
     <TanstackQueryProvider>

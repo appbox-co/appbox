@@ -34,11 +34,17 @@ async function fetchAccount(): Promise<AccountSearchData | null> {
  * The Appboxes and apps of a signed-in visitor to the public pages. Those pages
  * are the same for everyone, so the browser asks who is signed in, once the
  * search opens. Until there is an answer, the search has the public groups.
+ *
+ * Not React Query: its provider sends a 401 to the sign-in page, which is rate
+ * limited, and a public page must never do that.
  */
 export function useVisitorAccount() {
   const [account, setAccount] = useState<AccountSearchData | null>(null)
   const load = useCallback(() => {
-    if (!account) fetchAccount().then(setAccount, () => {})
+    if (account) return
+    fetchAccount().then(setAccount, (error) =>
+      console.error("The account couldn't be loaded for the search:", error)
+    )
   }, [account])
 
   return { account, load }

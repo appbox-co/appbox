@@ -1,6 +1,13 @@
 "use client"
 
-import { createContext, useContext, useMemo, type ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode
+} from "react"
 import { useLocale, useTranslations } from "next-intl"
 import {
   BookOpenIcon,
@@ -10,7 +17,7 @@ import {
 import type { CyloSummary } from "@/api/cylos/cylos"
 import { isSection, useDashboardNav } from "./dashboard-nav"
 import { kumoRoutes } from "./kumo-routes"
-import type { SearchGroup } from "./quick-search"
+import type { SearchGroup } from "./search-logic"
 import type { SiteSearchData } from "./site/site-search"
 import { AppIcon } from "./ui/app-icon"
 import type { StripApp } from "./ui/app-strip"
@@ -22,21 +29,30 @@ export interface AccountSearchData {
   isAdmin: boolean
 }
 
-const SiteSearchContext = createContext<SiteSearchData>({
-  apps: [],
-  docs: [],
-  posts: []
-})
+const NOTHING: SiteSearchData = { apps: [], docs: [], posts: [] }
 
-/** Gives the signed-in pages the apps, docs and posts that `AppShell` searches. */
+const SiteSearchContext = createContext(NOTHING)
+
+/**
+ * Gives the signed-in pages the apps, docs and posts that `AppShell` searches.
+ * They come as a promise, so no page waits for a search nobody has opened.
+ */
 export function SiteSearchProvider({
   search,
   children
 }: {
-  search: SiteSearchData
+  search: Promise<SiteSearchData>
   children: ReactNode
 }) {
-  return <SiteSearchContext value={search}>{children}</SiteSearchContext>
+  const [site, setSite] = useState(NOTHING)
+
+  useEffect(() => {
+    search.then(setSite, (error) =>
+      console.error("The search's apps, docs and posts didn't load:", error)
+    )
+  }, [search])
+
+  return <SiteSearchContext value={site}>{children}</SiteSearchContext>
 }
 
 export function useSiteSearch() {
@@ -128,7 +144,7 @@ export function useSearchGroups(
         id: `app-${app.id}`,
         title: app.name,
         context: app.domain,
-        // ada.appboxes.co: every Appbox's address ends in .appboxes.co
+        // ada.appboxes.co: other Appboxes' addresses end in .appboxes.co too
         sharedEnding: cylo.domain?.slice(cylo.domain.indexOf(".")),
         note: cylo.name,
         href: kumoRoutes.installedApp(app.id),

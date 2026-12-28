@@ -22,14 +22,13 @@ export function SiteShell({
   children: ReactNode
 }) {
   const t = useTranslations("kumo.site")
-  const tShell = useTranslations("kumo.shell")
   const { account, load } = useVisitorAccount()
   const groups = useSearchGroups(search, account)
 
   return (
     <QuickSearchProvider
       groups={groups}
-      placeholder={(account ? tShell : t)("searchPlaceholder")}
+      placeholder={t("searchPlaceholder")}
       onOpen={load}
     >
       <div className="ks-page">

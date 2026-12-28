@@ -23,7 +23,8 @@ export async function GET() {
     return NextResponse.json(session, {
       headers: { "Cache-Control": "no-store" }
     })
-  } catch {
+  } catch (error) {
+    console.error("The visitor's session couldn't be checked:", error)
     return NextResponse.json(null, { status: 503 })
   }
 }

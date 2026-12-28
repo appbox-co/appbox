@@ -13,7 +13,7 @@ export function useDedicatedIpv4Enabled() {
   return isDedicatedIpv4Enabled(useAuth().isAdmin)
 }
 
-/** The same for a page outside the dashboard, which has no `useAuth`. */
+/** The same without `useAuth`, which the public pages' search doesn't have. */
 export function isDedicatedIpv4Enabled(isAdmin: boolean) {
   return isNextLaunchWeekEnabled("day_4", isAdmin)
 }

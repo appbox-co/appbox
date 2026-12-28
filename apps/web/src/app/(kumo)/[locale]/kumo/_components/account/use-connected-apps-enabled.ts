@@ -11,7 +11,7 @@ export function useConnectedAppsEnabled() {
   return isConnectedAppsEnabled(useAuth().isAdmin)
 }
 
-/** The same for a page outside the dashboard, which has no `useAuth`. */
+/** The same without `useAuth`, which the public pages' search doesn't have. */
 export function isConnectedAppsEnabled(isAdmin: boolean) {
   return isNextLaunchWeekEnabled("day_5", isAdmin)
 }
