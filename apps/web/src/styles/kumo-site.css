@@ -32,10 +32,6 @@
   /* The header's height. It stays on screen, so whatever else sticks sits below it. */
   --ks-head: 64px;
 }
-/* Jump links and keyboard focus stop below the header too */
-:root:has(.ks-page) {
-  scroll-padding-top: var(--ks-head);
-}
 
 /* Its own stacking context, so dialogs and menus portalled to <body> sit above the header and the fades */
 .ks-page {
@@ -1020,18 +1016,24 @@
   height: var(--ks-head);
   padding-inline: 24px;
 }
+/* Jump links and keyboard focus stop below the header. Set on the content, because
+   scroll-padding on the page makes it jump when a header button takes focus. */
+.ks-head ~ * * {
+  scroll-margin-top: var(--ks-head);
+}
 /* What the page scrolls behind: the page's own background, glow included, and a
-   line */
+   line. Wide enough to cover the corner marks, which stick out of the frame. */
 .ks-head::before {
   content: "";
   position: absolute;
-  inset: 0 0 -1px;
+  inset: 0 -4px -1px;
   z-index: -1;
   border-bottom: 1px solid var(--color-kumo-hairline);
   background: var(--ks-glow-top) no-repeat var(--color-kumo-canvas);
 }
 /* At the top of the page the first section draws that line, at its own width, so
-   this one fades in over the first few pixels of scrolling */
+   this one fades in over the first few pixels of scrolling. Browsers without
+   scroll timelines always show it. */
 @supports (animation-timeline: scroll()) {
   .ks-head::before {
     animation: ks-fade-in linear both;
@@ -1369,7 +1371,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ks-page *,
-  .ks-page *::before,
+  /* The header's background follows the scrolling, so it keeps its fade */
+  .ks-page :not(.ks-head)::before,
   .ks-page *::after {
     animation: none !important;
     transition: none !important;
@@ -1462,7 +1465,7 @@
   align-content: start;
   gap: 16px;
   padding: 40px 48px;
-  scroll-margin-top: 16px;
+  scroll-margin-top: calc(var(--ks-head) + 16px);
 }
 .ks-app-row + .ks-app-row {
   border-top: 1px solid var(--color-kumo-hairline);
@@ -2197,7 +2200,7 @@ button.ks-btn-white {
   position: relative;
   font-weight: 600;
   text-wrap: balance;
-  scroll-margin-top: 16px;
+  scroll-margin-top: calc(var(--ks-head) + 16px);
 }
 /* A docs page's own top-level heading reads as a section, a size above h2 */
 .ks-article h1 {
