@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { useAppDetail, useAppVersions } from "@/api/apps/hooks/use-app-store"
+import { ApiError } from "@/api/client"
 import { useCylo } from "@/api/cylos/hooks/use-cylos"
 import {
   useInstalledApp,
@@ -349,6 +350,9 @@ export default function KumoInstalledAppPage({
       ? undefined
       : (app?.display_name ?? tAll("kumo.installed.fallbackTitle"))
 
+  // An app that has loaded stays on the page when loading it again fails.
+  const isGone = error instanceof ApiError && error.status === 404
+
   return (
     <AppShell
       width="wide"
@@ -360,7 +364,7 @@ export default function KumoInstalledAppPage({
         app={
           isLoading
             ? { status: "loading" }
-            : error || !app
+            : !app || isGone
               ? { status: "error" }
               : { status: "ready", data: app }
         }
