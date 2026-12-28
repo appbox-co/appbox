@@ -11,7 +11,10 @@ import {
   WarningIcon
 } from "@phosphor-icons/react"
 import type { CyloDetail } from "@/api/cylos/cylos"
-import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import {
+  INSTALL_DISPATCH_WINDOW_MS,
+  type InstalledApp
+} from "@/api/installed-apps/installed-apps"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useRelativeTime } from "../ui/short-date"
 
@@ -262,6 +265,8 @@ interface AppAlertsProps {
   app: InstalledApp
   cylo?: CyloDetail
   job?: JobProgressData
+  /** The install has run for so long that the app may be uninstalled. */
+  installStalled?: boolean
   showPayloadMessage?: boolean
 }
 
@@ -276,6 +281,7 @@ export function AppAlerts({
   app,
   cylo,
   job,
+  installStalled = false,
   showPayloadMessage = false
 }: AppAlertsProps) {
   const t = useTranslations("appboxmanager.appDetail")
@@ -416,6 +422,17 @@ export function AppAlerts({
       {lowQuotaBanner}
       {installFailedBanner}
       {progressBanner}
+      {installStalled && (
+        <Banner
+          role="status"
+          variant="alert"
+          icon={<ClockIcon weight="fill" />}
+          title={t("installStalledTitle")}
+          description={t("installStalledDescription", {
+            minutes: INSTALL_DISPATCH_WINDOW_MS / 60_000
+          })}
+        />
+      )}
     </div>
   )
 }
