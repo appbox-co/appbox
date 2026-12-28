@@ -1,8 +1,10 @@
 /*
  * The cookie banner and the support chat, in both designs. What is behind the
  * banner is darkened and blurred, so its white text and grey links can be read
- * over a light page. iubenda writes its own, weaker background-color on the
- * element, which no stylesheet can override, so this is an image on top of it.
+ * over a light page. The colours set in the iubenda account are written on the
+ * elements with !important, which no stylesheet can override, so this is an
+ * image on top of a fainter background-color. The selector takes `div` to
+ * outrank iubenda's own reset of the background.
  */
 #iubenda-cs-banner div.iubenda-cs-content {
   background-image: linear-gradient(
