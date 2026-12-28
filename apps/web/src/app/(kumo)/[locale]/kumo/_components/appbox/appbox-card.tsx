@@ -48,7 +48,8 @@ export function AppboxCard({
   cylo,
   usage,
   apps = [],
-  from
+  from,
+  prefetch
 }: {
   cylo: CyloSummary
   usage?: ServiceUsage
@@ -56,6 +57,8 @@ export function AppboxCard({
   apps?: StripApp[]
   /** The page the card is on, for the breadcrumbs of the apps it opens. */
   from?: CrumbSource
+  /** False on a public page, where every preload loads the sign-in page. */
+  prefetch?: false
 }) {
   const t = useTranslations("kumo.appbox")
   const storageUsed = usage?.storageUsedGb ?? cylo.storage_used
@@ -70,6 +73,7 @@ export function AppboxCard({
         <div className="flex min-w-0 items-baseline gap-2">
           <Link
             href={kumoRoutes.appbox(cylo.id)}
+            prefetch={prefetch}
             className="truncate font-medium text-kumo-default no-underline hover:underline"
           >
             {cylo.name}
@@ -121,6 +125,7 @@ export function AppboxCard({
               apps={apps}
               label={t("appsOn", { name: cylo.name })}
               from={from}
+              prefetch={prefetch}
             />
           </div>
         )}

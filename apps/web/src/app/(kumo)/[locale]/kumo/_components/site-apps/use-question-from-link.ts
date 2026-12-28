@@ -16,7 +16,8 @@ export function useQuestionFromLink() {
     question.open = true
     question.scrollIntoView({ behavior: "smooth" })
 
-    // Not the router: asking for the page again would count a second visit.
+    // Not the router: that renders the page again, and the Reddit page counts a
+    // visit each time it renders.
     const url = new URL(window.location.href)
     url.searchParams.delete("faq")
     url.hash = "faq"
