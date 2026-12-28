@@ -49,7 +49,7 @@ function LanguageSelect() {
 export function AuthFrame({ children }: { children: ReactNode }) {
   const t = useTranslations("auth.login")
   const tInstall = useTranslations("site.simple_install_promo")
-  const { apps, appCount } = useWallApps()
+  const apps = useWallApps()
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -89,9 +89,9 @@ export function AuthFrame({ children }: { children: ReactNode }) {
           <AppWall apps={apps} />
           <div className="absolute inset-x-0 bottom-0 grid gap-1.5 bg-linear-to-t from-kumo-tint from-45% to-transparent px-10 pt-40 pb-10">
             <h2 className="text-xl font-semibold text-balance">
-              {/* The whole catalogue's count, as on the home page. */}
-              {appCount > 0
-                ? t("app_wall_title", { count: appCount })
+              {/* The catalogue's own count, so it never goes stale. */}
+              {apps.length > 0
+                ? t("app_wall_title", { count: apps.length })
                 : t("app_wall_title_no_count")}
             </h2>
             <p className="max-w-md text-kumo-subtle text-pretty">

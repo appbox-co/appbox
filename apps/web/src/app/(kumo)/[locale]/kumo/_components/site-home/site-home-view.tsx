@@ -16,6 +16,7 @@ import type { PlansData } from "@/components/ui/plans"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
 import { QuestionBand, type BandQuestion } from "../site-apps/question-band"
+import { useQuestionFromLink } from "../site-apps/use-question-from-link"
 import { ClosingBand } from "../site/closing-band"
 import { BoostScene } from "./boost-scene"
 import type {
@@ -81,6 +82,8 @@ export function SiteHomeView({
   faq
 }: SiteHomeViewProps) {
   const t = useTranslations("kumo.home")
+  useQuestionFromLink()
+
   const ticker = [
     { icon: AppWindowIcon, text: t("tickerApps", { count: appCount }) },
     ...(boostEnabled ? [{ icon: LightningIcon, text: t("tickerBoost") }] : []),

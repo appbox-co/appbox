@@ -32,6 +32,7 @@ import { canHoldAddress } from "../dedicated-ipv4/logic"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, upgradeUrl, type Loadable } from "../shared"
+import { host } from "../site-apps/trust-row"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
@@ -398,10 +399,10 @@ export function InstalledAppView({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {new URL(app.documentation_url).hostname.replace(
-                        /^www\./,
-                        ""
-                      )}
+                      {/* Our own guides are stored as a path, /docs/apps/... */}
+                      {app.documentation_url.startsWith("/")
+                        ? "appbox.co"
+                        : host(app.documentation_url)}
                       <KumoLink.ExternalIcon />
                     </KumoLink>
                   </DetailRow>

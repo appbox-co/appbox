@@ -6,23 +6,17 @@ import { cn } from "@cloudflare/kumo"
 import { APP_ICON_BASE_URL } from "../shared"
 import type { WallApp } from "./wall-apps"
 
-interface WallCatalogue {
-  apps: WallApp[]
-  /** Every app in the catalogue, with those the wall leaves out. */
-  appCount: number
-}
-
-const WallAppsContext = createContext<WallCatalogue>({ apps: [], appCount: 0 })
+const WallAppsContext = createContext<WallApp[]>([])
 
 /** Hands the public catalogue to the signed-out pages. */
 export function WallAppsProvider({
   apps,
-  appCount,
   children
-}: WallCatalogue & { children: ReactNode }) {
-  return (
-    <WallAppsContext value={{ apps, appCount }}>{children}</WallAppsContext>
-  )
+}: {
+  apps: WallApp[]
+  children: ReactNode
+}) {
+  return <WallAppsContext value={apps}>{children}</WallAppsContext>
 }
 
 export function useWallApps() {
