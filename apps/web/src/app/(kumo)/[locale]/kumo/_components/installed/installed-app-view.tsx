@@ -26,6 +26,7 @@ import { Link } from "@/i18n/routing"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useAuth } from "@/providers/auth-provider"
 import { ShellBar } from "../app-shell"
+import { Markdown } from "../appstore/markdown"
 import { AppPortsWithDedicatedIpv4 } from "../dedicated-ipv4/app-ports"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { canHoldAddress } from "../dedicated-ipv4/logic"
@@ -239,7 +240,7 @@ export function InstalledAppView({
                   href={`https://${app.domain}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="max-w-full truncate font-mono text-[0.9em] text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
+                  className="font-mono text-[0.9em] break-all text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
                 >
                   {app.domain}
                 </a>
@@ -309,11 +310,11 @@ export function InstalledAppView({
             )}
 
             {customDescription && (
-              <div className="grid gap-1 rounded-lg bg-kumo-tint px-4 py-3">
+              <div className="grid grid-cols-1 gap-1 rounded-lg bg-kumo-tint px-4 py-3">
                 <p className="font-medium">{t("appNote")}</p>
-                <p className="break-words whitespace-pre-line text-kumo-subtle">
-                  {customDescription}
-                </p>
+                <div className="wrap-anywhere text-kumo-subtle [&_:is(code,pre)]:bg-kumo-base">
+                  <Markdown content={customDescription} keepLineBreaks />
+                </div>
               </div>
             )}
 

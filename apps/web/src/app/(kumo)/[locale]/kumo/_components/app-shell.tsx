@@ -15,12 +15,14 @@ import {
   Button,
   cn,
   DropdownMenu,
+  LinkButton,
   Sidebar,
-  Tooltip,
   useSidebar
 } from "@cloudflare/kumo"
 import {
   ArrowUpRightIcon,
+  CaretLeftIcon,
+  DesktopIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   ShieldCheckIcon,
@@ -33,8 +35,8 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
-import { NotificationsMenu } from "./dashboard/notifications-menu"
 import { isSection, useDashboardNav, type NavLink } from "./dashboard-nav"
+import { NotificationsMenu } from "./dashboard/notifications-menu"
 import { kumoRoutes } from "./kumo-routes"
 import { QuickSearchProvider, useQuickSearch } from "./quick-search"
 import {
@@ -156,17 +158,6 @@ function useIsMobile() {
   )
 }
 
-const subscribeNoop = () => () => {}
-
-/** False during SSR and hydration, true afterwards. */
-function useMounted() {
-  return useSyncExternalStore(
-    subscribeNoop,
-    () => true,
-    () => false
-  )
-}
-
 function Brand() {
   const { state } = useSidebar()
 
@@ -231,26 +222,85 @@ function MobileSidebarTrigger() {
   return isMobile ? <SidebarToggle /> : null
 }
 
-export function ThemeToggle() {
-  const t = useTranslations("dashboard.header")
-  const { resolvedTheme, setTheme } = useTheme()
-  const mounted = useMounted()
-  const isDark = !mounted || resolvedTheme === "dark"
-  const label = isDark ? t("theme_light") : t("theme_dark")
-
+/**
+ * Where the page sits: a link for each page above it, then its title. A phone
+ * has no room for them all, so there it is a way back and the title. Kumo's own
+ * phone version keeps the parent's name, which still squeezes the title.
+ */
+function Trail({
+  title,
+  parents
+}: {
+  title: string
+  parents: { label: string; href: string }[]
+}) {
+  const above = [{ label: "Appbox", href: kumoRoutes.home }, ...parents]
+  const back = above[above.length - 1]
   return (
-    <Tooltip
-      content={label}
-      render={
-        <Button
+    <>
+      <Breadcrumbs size="sm" className="mr-0 sm:hidden">
+        <LinkButton
+          href={back.href}
           variant="ghost"
           shape="square"
-          aria-label={label}
-          icon={isDark ? SunIcon : MoonIcon}
-          onClick={() => setTheme(isDark ? "light" : "dark")}
+          aria-label={back.label}
+          icon={<CaretLeftIcon className="rtl:rotate-180" />}
+          // The breadcrumbs cut off anything outside them, such as a focus ring.
+          className="focus-visible:ring-inset"
         />
-      }
-    />
+        <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
+      </Breadcrumbs>
+      <Breadcrumbs size="sm" className="hidden sm:flex">
+        {above.map((page) => (
+          <Fragment key={page.href}>
+            <Breadcrumbs.Link href={page.href}>{page.label}</Breadcrumbs.Link>
+            <Breadcrumbs.Separator />
+          </Fragment>
+        ))}
+        <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
+      </Breadcrumbs>
+    </>
+  )
+}
+
+const THEMES = [
+  { value: "light", icon: SunIcon },
+  { value: "dark", icon: MoonIcon },
+  { value: "system", icon: DesktopIcon }
+] as const
+
+/** Light, dark or the device's own setting. The button shows the look in use. */
+export function ThemeToggle() {
+  const t = useTranslations("site.themes")
+  const { theme, setTheme } = useTheme()
+
+  return (
+    <DropdownMenu>
+      <DropdownMenu.Trigger
+        render={
+          <Button variant="ghost" shape="square" aria-label={t("theme")}>
+            {/* Chosen in CSS, since the server doesn't know the theme */}
+            <SunIcon className="in-data-[mode=dark]:hidden" />
+            <MoonIcon className="hidden in-data-[mode=dark]:block" />
+          </Button>
+        }
+      />
+      <DropdownMenu.Content align="end">
+        <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
+          {THEMES.map(({ value, icon }) => (
+            <DropdownMenu.RadioItem
+              key={value}
+              value={value}
+              icon={icon}
+              closeOnClick
+            >
+              {t(value)}
+              <DropdownMenu.RadioItemIndicator className="ms-auto" />
+            </DropdownMenu.RadioItem>
+          ))}
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
+    </DropdownMenu>
   )
 }
 
@@ -430,23 +480,7 @@ export function AppShell({
           <header className="flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line px-3">
             <MobileSidebarTrigger />
             <div className="min-w-0 flex-1">
-              {title && (
-                <Breadcrumbs size="sm">
-                  <Breadcrumbs.Link href={kumoRoutes.home}>
-                    Appbox
-                  </Breadcrumbs.Link>
-                  <Breadcrumbs.Separator />
-                  {parents.map((parent) => (
-                    <Fragment key={parent.href}>
-                      <Breadcrumbs.Link href={parent.href}>
-                        {parent.label}
-                      </Breadcrumbs.Link>
-                      <Breadcrumbs.Separator />
-                    </Fragment>
-                  ))}
-                  <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
-                </Breadcrumbs>
-              )}
+              {title && <Trail title={title} parents={parents} />}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <ThemeToggle />
