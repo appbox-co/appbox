@@ -10,15 +10,6 @@ import {
 } from "@phosphor-icons/react"
 import type { FileItem } from "@/api/files/files"
 
-/** Whether the server allows anything in the menu for this item. */
-export function hasFileActions(item: FileItem) {
-  return (
-    item.capabilities.canDownload ||
-    item.capabilities.canRename ||
-    item.capabilities.canDelete
-  )
-}
-
 interface FileActionsMenuProps {
   item: FileItem
   onRename: (item: FileItem) => void
@@ -27,8 +18,10 @@ interface FileActionsMenuProps {
 }
 
 /**
- * The "…" button of a file or folder and its menu: download, rename and
- * delete, each shown only when the server allows it for that item.
+ * The "…" button of a file or folder and its menu: download (files only),
+ * rename and delete. An action the server doesn't allow is greyed out. When it
+ * allows none, the menu says why: the item is one of Appbox's own folders, such
+ * as `apps`, or was made by an app that runs as another user.
  */
 export function FileActionsMenu({
   item,
@@ -38,6 +31,8 @@ export function FileActionsMenu({
 }: FileActionsMenuProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
   const tKumo = useTranslations("kumo.appbox")
+  const { canDownload, canRename, canDelete } = item.capabilities
+  const readOnly = !canDownload && !canRename && !canDelete
 
   return (
     <DropdownMenu>
@@ -53,31 +48,37 @@ export function FileActionsMenu({
         }
       />
       <DropdownMenu.Content align="end">
-        {item.capabilities.canDownload && (
-          <DropdownMenu.Item
-            icon={DownloadSimpleIcon}
-            onClick={() => onDownload(item)}
-          >
-            {t("download")}
-          </DropdownMenu.Item>
-        )}
-        {item.capabilities.canRename && (
+        <DropdownMenu.Group>
+          {readOnly && (
+            <DropdownMenu.Label className="max-w-64 pl-2! font-normal text-kumo-subtle">
+              {tKumo("itemReadOnly")}
+            </DropdownMenu.Label>
+          )}
+          {item.type === "file" && (
+            <DropdownMenu.Item
+              icon={DownloadSimpleIcon}
+              disabled={!canDownload}
+              onClick={() => onDownload(item)}
+            >
+              {t("download")}
+            </DropdownMenu.Item>
+          )}
           <DropdownMenu.Item
             icon={PencilSimpleIcon}
+            disabled={!canRename}
             onClick={() => onRename(item)}
           >
             {t("rename")}
           </DropdownMenu.Item>
-        )}
-        {item.capabilities.canDelete && (
           <DropdownMenu.Item
             icon={TrashIcon}
             variant="danger"
+            disabled={!canDelete}
             onClick={() => onDelete(item)}
           >
             {t("delete")}
           </DropdownMenu.Item>
-        )}
+        </DropdownMenu.Group>
       </DropdownMenu.Content>
     </DropdownMenu>
   )

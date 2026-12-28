@@ -2,7 +2,7 @@
 
 import type { FileItem } from "@/api/files/files"
 import { formatBytes } from "@/lib/utils/format"
-import { FileActionsMenu, hasFileActions } from "./file-actions-menu"
+import { FileActionsMenu } from "./file-actions-menu"
 import { FileTypeIcon } from "./file-icon"
 
 interface FileGridProps {
@@ -94,19 +94,16 @@ export function FileGrid({
                 </div>
               )}
 
-              {/* Action menu — only show if the item has at least one action.
-                  It sits beside the tile's button, not inside it, so neither
-                  a click nor a key press on it opens the item. */}
-              {hasFileActions(item) && (
-                <div className="absolute end-1.5 top-1.5">
-                  <FileActionsMenu
-                    item={item}
-                    onRename={onRename}
-                    onDelete={onDelete}
-                    onDownload={onDownload}
-                  />
-                </div>
-              )}
+              {/* The menu sits beside the tile's button, not inside it, so
+                  neither a click nor a key press on it opens the item. */}
+              <div className="absolute end-1.5 top-1.5">
+                <FileActionsMenu
+                  item={item}
+                  onRename={onRename}
+                  onDelete={onDelete}
+                  onDownload={onDownload}
+                />
+              </div>
             </li>
           )
         })}
