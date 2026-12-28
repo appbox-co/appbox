@@ -28,6 +28,8 @@
 
 /* Its own stacking context, so dialogs and menus portalled to <body> sit above the header and the fades */
 .ks-page {
+  /* How wide the text of a post, a doc or a policy gets */
+  --ks-text: 46rem;
   isolation: isolate;
   min-height: 100vh;
   padding-inline: max(16px, env(safe-area-inset-left, 0px))
@@ -41,16 +43,50 @@
   overflow-x: clip;
 }
 
-/* The frame */
+/* The frame, at Cloudflare's widths. As on cloudflare.com, the header, hero,
+   closing band and footer fill 1480px and the other sections a 1200px column.
+   A page with data-frame has no column: blog.cloudflare.com fills 1440px, and
+   Cloudflare's docs fill the window. */
 .ks-frame {
   position: relative;
-  max-width: 1200px;
+  max-width: 1480px;
   margin-inline: auto;
   border-inline: 1px dashed var(--color-kumo-line);
+}
+.ks-frame:has([data-frame="blog"]) {
+  max-width: 1440px;
 }
 .ks-cell {
   position: relative;
   border-top: 1px solid var(--color-kumo-hairline);
+}
+@media (min-width: 1024px) {
+  .ks-page {
+    padding-inline: 8px;
+  }
+  .ks-page:has([data-frame="docs"]) {
+    padding-inline: 0;
+  }
+  .ks-frame:has([data-frame="docs"]) {
+    max-width: none;
+    border-inline: 0;
+  }
+  .ks-frame:has([data-frame="docs"]) .ks-cell::before,
+  .ks-frame:has([data-frame="docs"]) .ks-cell::after {
+    display: none;
+  }
+}
+@media (min-width: 1240px) {
+  .ks-frame:not(:has([data-frame]))
+    .ks-cell:not(.ks-hero, .ks-closing, .ks-foot) {
+    max-width: 1200px;
+    margin-inline: auto;
+    border-inline: 1px dashed var(--color-kumo-line);
+  }
+  /* The line under the hero is the next section's, which is narrower */
+  .ks-hero {
+    box-shadow: 0 1px var(--color-kumo-hairline);
+  }
 }
 .ks-cell::before,
 .ks-cell::after,
@@ -463,7 +499,7 @@
 .ks-ticker-in {
   display: flex;
   width: max-content;
-  animation: kumo-wall-left 40s linear infinite;
+  animation: kumo-wall-left 80s linear infinite;
 }
 .ks-ticker span {
   display: inline-flex;
@@ -479,7 +515,8 @@
   display: grid;
   grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 24px;
-  padding: 48px;
+  /* On the docs the footer is as wide as the window, its content isn't */
+  padding: 48px max(48px, 50% - 692px);
 }
 .ks-foot ul {
   display: grid;
@@ -2043,7 +2080,7 @@ button.ks-btn-white {
 .ks-blog-head {
   display: grid;
   gap: 16px;
-  max-width: 48rem;
+  max-width: var(--ks-text);
 }
 .ks-blog-title {
   font-size: clamp(2rem, 1.35rem + 2.2vw, 2.875rem);
@@ -2095,9 +2132,26 @@ button.ks-btn-white {
   color: var(--text-color-kumo-default);
 }
 
+/* The post in the middle of the frame, with "On this page" beside it in one of
+   two 230px columns, which leave room for the text's full width at 1280px */
+@media (min-width: 1280px) {
+  .ks-app-body:has(.ks-blog-article) {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+  .ks-blog-article {
+    padding-inline: calc(230px + 24px) 24px;
+  }
+  .ks-blog-article > *,
+  .ks-blog-top > *,
+  .ks-blog-end > * {
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
 /* The post's text */
 .ks-article {
-  max-width: 46rem;
+  max-width: var(--ks-text);
   font-size: 16px;
   line-height: 1.75;
   overflow-wrap: break-word;
@@ -2260,7 +2314,7 @@ button.ks-btn-white {
   display: grid;
   justify-items: center;
   gap: 8px;
-  max-width: 46rem;
+  max-width: var(--ks-text);
   margin-top: 64px;
   padding-top: 48px;
   border-top: 1px solid var(--color-kumo-hairline);
@@ -2411,7 +2465,7 @@ button.ks-btn-white {
   padding: 40px 48px 48px;
 }
 .ks-blog-end > * {
-  max-width: 46rem;
+  max-width: var(--ks-text);
 }
 .ks-blog-chips {
   display: flex;
@@ -2924,7 +2978,7 @@ button.ks-btn-white {
 .ks-doc-head {
   display: grid;
   gap: 12px;
-  max-width: 46rem;
+  max-width: var(--ks-text);
   margin-bottom: 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--color-kumo-hairline);
@@ -2954,7 +3008,7 @@ button.ks-btn-white {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  max-width: 46rem;
+  max-width: var(--ks-text);
   margin-top: 56px;
 }
 .ks-doc-pager a {
@@ -3004,5 +3058,37 @@ button.ks-btn-white {
   }
   .ks-doc-pager .ks-doc-next {
     grid-column: 1;
+  }
+}
+
+/* The docs at the widths of Cloudflare's: the columns at the window's edges,
+   and the text in the middle of what is left. The policies use .ks-docs too,
+   without data-frame, and stay in the 1200px column. */
+@media (min-width: 1024px) {
+  .ks-docs[data-frame="docs"] {
+    --ks-text: 40.5rem;
+  }
+  .ks-docs[data-frame="docs"] .ks-docs-home {
+    max-width: calc(1126px + 2 * 48px);
+    margin-inline: auto;
+  }
+  .ks-docs[data-frame="docs"] :is(.ks-doc-head, .ks-article, .ks-doc-pager) {
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1280px) {
+  .ks-docs[data-frame="docs"] {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .ks-docs[data-frame="docs"] .ks-doc {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+  .ks-docs[data-frame="docs"] .ks-doc .ks-docs-main {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1536px) {
+  .ks-docs[data-frame="docs"] {
+    --ks-text: 49rem;
   }
 }
