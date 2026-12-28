@@ -22,7 +22,12 @@ import {
 } from "@phosphor-icons/react"
 import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Icons } from "@/components/shared/icons"
-import { Link, localeNames, supportedLocales } from "@/i18n/routing"
+import {
+  Link,
+  localeDirection,
+  localeNames,
+  supportedLocales
+} from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
 import { kumoRoutes } from "../kumo-routes"
 import { PageLink } from "../page-link"
@@ -113,10 +118,15 @@ function LanguageMenu({ variant }: { variant: "code" | "name" }) {
  * Only the look lives in kumo-site.css.
  */
 function MainNav({ appCount }: { appCount: number }) {
+  const locale = useLocale()
   const t = useTranslations("kumo.site")
   const tSite = useTranslations("site")
   return (
-    <NavigationMenu.Root delayDuration={80}>
+    <NavigationMenu.Root
+      className="ks-nav-root"
+      dir={localeDirection(locale)}
+      delayDuration={80}
+    >
       <NavigationMenu.List className="ks-nav">
         {siteMenus(appCount, t, tSite).map((menu) => (
           <NavigationMenu.Item key={menu.key} value={menu.key}>

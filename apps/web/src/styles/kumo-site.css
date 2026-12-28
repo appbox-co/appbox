@@ -891,6 +891,10 @@
 }
 
 /* Assistant: a chat transcript */
+/* The card ends close to the cell's edge: keep it above the cell's fade */
+.ks-stage:has(.ks-chat) {
+  z-index: 2;
+}
 .ks-chat {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -1064,12 +1068,15 @@
 .ks-ind[data-state="hidden"] {
   animation: ks-fade-out 0.15s forwards;
 }
-/* The shared panel, which Radix sizes to the open menu's content */
+/* The shared panel, which Radix sizes to the open menu's content. It starts
+   19px before the buttons, which lines its text up with the first one's. */
+.ks-nav-root {
+  position: relative;
+}
 .ks-viewport-pos {
   position: absolute;
-  top: calc(100% - 4px);
-  left: 50%;
-  translate: -50% 0;
+  top: calc(100% + 12px);
+  inset-inline-start: -19px;
 }
 .ks-viewport {
   position: relative;
@@ -1105,7 +1112,7 @@
 .ks-content {
   position: absolute;
   top: 5px;
-  left: 5px;
+  inset-inline-start: 5px;
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   width: calc(var(--cols) * 300px);
