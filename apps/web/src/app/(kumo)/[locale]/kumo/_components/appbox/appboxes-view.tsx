@@ -235,8 +235,8 @@ function AppboxRow({ row }: { row: Row }) {
 
   return (
     <Table.Row>
-      {/* Takes the slack, down to a width that fits most names. Below that the
-          table scrolls. */}
+      {/* Takes the slack, down to a width that fits most names. Each column's
+          breakpoint has to leave it that much, or the table scrolls. */}
       <Table.Cell className="w-full max-w-0 min-w-48 overflow-hidden">
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-kumo-tint text-kumo-subtle ring ring-kumo-hairline">
@@ -303,7 +303,7 @@ function AppboxRow({ row }: { row: Row }) {
       <Table.Cell className="hidden @min-[66rem]:table-cell">
         <Bandwidth row={row} />
       </Table.Cell>
-      <Table.Cell className="hidden @min-[86rem]:table-cell">
+      <Table.Cell className="hidden @min-[87rem]:table-cell">
         <DiskIo row={row} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[54rem]:table-cell">
@@ -623,7 +623,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                       onSort={sortBy}
                       className="hidden @min-[66rem]:table-cell"
                     />
-                    <Table.Head className="hidden whitespace-nowrap @min-[86rem]:table-cell">
+                    <Table.Head className="hidden whitespace-nowrap @min-[87rem]:table-cell">
                       {tKumo("diskIo")}
                     </Table.Head>
                     <Table.Head className="hidden @min-[54rem]:table-cell">
