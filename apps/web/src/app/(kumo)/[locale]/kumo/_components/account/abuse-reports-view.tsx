@@ -317,7 +317,7 @@ export function AbuseReportsView({ reports }: AbuseReportsViewProps) {
   return (
     <div className="flex flex-col gap-6">
       <header className="grid gap-1.5">
-        <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
+        <h1 className="flex items-center gap-2.5 text-2xl font-semibold wrap-anywhere">
           <FlagIcon aria-hidden="true" size={24} />
           {tKumo("abuse.title")}
         </h1>

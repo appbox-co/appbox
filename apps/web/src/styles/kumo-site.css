@@ -132,6 +132,7 @@
 .ks-h1 {
   font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.25rem);
   line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 .ks-h2 {
   font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
