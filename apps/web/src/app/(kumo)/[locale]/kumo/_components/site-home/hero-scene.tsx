@@ -155,7 +155,11 @@ export function HeroScene({ icons }: { icons: AppIcons }) {
         className="ks-abs ks-lift"
         style={{ left: 20, top: 316, width: 540 }}
       >
-        <AppboxCard cylo={sampleAppbox(appCount)} apps={strip} />
+        <AppboxCard
+          cylo={sampleAppbox(appCount)}
+          apps={strip}
+          prefetch={false}
+        />
       </div>
     </Stage>
   )
