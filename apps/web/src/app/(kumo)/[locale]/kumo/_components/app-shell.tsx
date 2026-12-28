@@ -171,7 +171,7 @@ function Brand() {
     return (
       <Icons.emblem
         aria-label="Appbox"
-        className="size-8 shrink-0 p-[3px] text-kumo-default [&_g]:text-inherit!"
+        className="size-8 shrink-0 p-[3px] text-kumo-default"
       />
     )
   }
@@ -459,8 +459,8 @@ export function AppShell({
           />
 
           <div className="@container/shell flex min-h-0 flex-1">
-            {/* The bottom padding lets everything scroll clear of the cookie
-                  button (consent-banner.css). */}
+            {/* The bottom padding here and on the right-hand column lets both
+                  scroll clear of the cookie button (consent-banner.css). */}
             <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pt-6 pb-16 sm:px-8 sm:pt-8">
               {/* Padding sits outside the column so its max width is the content width. */}
               <div
@@ -482,7 +482,7 @@ export function AppShell({
                   that docking it does not squeeze the page. */}
             <aside
               ref={setRail}
-              className="hidden w-80 shrink-0 overflow-y-auto border-s border-kumo-line @min-[91rem]/shell:not-empty:block"
+              className="hidden w-80 shrink-0 overflow-y-auto border-s border-kumo-line pb-16 @min-[91rem]/shell:not-empty:block"
             />
           </div>
         </div>
