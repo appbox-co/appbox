@@ -19,7 +19,10 @@ const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppLink(
   if (EXTERNAL_HREF.test(target)) {
     return <a ref={ref} href={target} {...rest} />
   }
-  return <Link ref={ref} href={target} {...rest} />
+  // A new tab gains nothing from a prefetch, and an order link counts one as a
+  // click.
+  const prefetch = rest.target === "_blank" ? false : undefined
+  return <Link ref={ref} href={target} prefetch={prefetch} {...rest} />
 })
 
 /**

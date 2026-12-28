@@ -74,6 +74,7 @@ export default async function KumoHomePage({
             showResourceMultipliers: launchWeekFlags.day_2,
             showVps: launchWeekFlags.day_5
           }).map((question) => ({
+            id: `faq-${question}`,
             question: t(`questions.${question}.title`),
             // Our own HTML, from the locale files.
             answer: (
