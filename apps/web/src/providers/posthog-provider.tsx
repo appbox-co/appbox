@@ -141,7 +141,8 @@ function allowRedditTrackingIfConsentBridgeRan() {
 // client only, so this lives in its own boundary to keep pages prerenderable.
 function PostHogPageviewTracker() {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+  // A string, because Next.js makes a new object when only the hash changes.
+  const query = useSearchParams().toString()
 
   useEffect(() => {
     if (pathname) {
@@ -149,14 +150,14 @@ function PostHogPageviewTracker() {
 
       const includeAdvertisingAttribution = hasAdvertisingConsent()
       const attributionParams = includeAdvertisingAttribution
-        ? persistAttributionParams(searchParams.toString(), {
+        ? persistAttributionParams(query, {
             allowStorage: true
           })
-        : persistAttributionParams(searchParams.toString(), {
+        : persistAttributionParams(query, {
             allowStorage: false
           })
 
-      syncPostHogAttribution(searchParams.toString())
+      syncPostHogAttribution(query)
       syncPostHogSessionRecording()
       trackRedditPageVisit()
 
@@ -179,7 +180,7 @@ function PostHogPageviewTracker() {
         ...(includeAdvertisingAttribution ? attributionParams : {})
       })
     }
-  }, [pathname, searchParams])
+  }, [pathname, query])
 
   return null
 }

@@ -15,18 +15,18 @@ declare global {
 
 export function Analytics() {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+  // A string, because Next.js makes a new object when only the hash changes.
+  const query = useSearchParams().toString()
 
   useEffect(() => {
     if (typeof window.gtag === "function") {
-      const query = searchParams.toString()
       const url = query ? `${pathname}?${query}` : pathname
       window.gtag("config", "GT-T53F3CT6", {
         page_path: url
       })
       console.log(`Page view tracked: ${url}`) // Optional: for debugging
     }
-  }, [pathname, searchParams])
+  }, [pathname, query])
 
   return null
 }
