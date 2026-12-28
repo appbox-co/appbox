@@ -235,7 +235,8 @@ function MobileSidebarTrigger() {
 
 /**
  * Where the page sits: a link for each page above it, then its title. A phone
- * has no room for them all, so there it is a way back and the title.
+ * has no room for them all, so there it is a way back and the title. Kumo's own
+ * phone version keeps the parent's name, which still squeezes the title.
  */
 function Trail({
   title,
@@ -255,6 +256,8 @@ function Trail({
           shape="square"
           aria-label={back.label}
           icon={<CaretLeftIcon className="rtl:rotate-180" />}
+          // The breadcrumbs cut off anything outside them, such as a focus ring.
+          className="focus-visible:ring-inset"
         />
         <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
       </Breadcrumbs>
