@@ -69,6 +69,8 @@ export interface InstalledAppViewProps {
   catalogueVersions?: AppVersion[]
   /** The job running on the app right now, if any. */
   job?: JobProgressData
+  /** The install has run for so long that the app may be uninstalled. */
+  installStalled: boolean
   pinned: boolean
   pinPending: boolean
   onTogglePin: () => void
@@ -89,6 +91,7 @@ export function InstalledAppView({
   cylo,
   catalogueVersions,
   job,
+  installStalled,
   pinned,
   pinPending,
   onTogglePin,
@@ -151,6 +154,10 @@ export function InstalledAppView({
     !TRANSITIONAL_STATUSES.has(effectiveStatus) &&
     effectiveStatus !== "offline" &&
     isAppOperational
+  const isInstallRemovable =
+    installStalled &&
+    cylo?.status !== "suspended" &&
+    effectiveStatus === "installing"
   const appForActions = {
     ...effectiveApp,
     available_versions: availableVersions
@@ -265,7 +272,13 @@ export function InstalledAppView({
       </header>
 
       {/* Suspended Appbox, migration, low space, or a job in progress. */}
-      <AppAlerts app={app} cylo={cylo} job={job} showPayloadMessage={false} />
+      <AppAlerts
+        app={app}
+        cylo={cylo}
+        job={job}
+        installStalled={isInstallRemovable}
+        showPayloadMessage={false}
+      />
 
       {tab === "overview" && (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -286,7 +299,7 @@ export function InstalledAppView({
                 )
               }
             >
-              {actionsAvailable || isStartRecoverable ? (
+              {actionsAvailable || isStartRecoverable || isInstallRemovable ? (
                 <AppActions
                   app={appForActions}
                   startOnlyActionable={isStartRecoverable}
