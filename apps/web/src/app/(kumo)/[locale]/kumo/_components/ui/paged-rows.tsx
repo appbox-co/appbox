@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import { Pagination } from "@cloudflare/kumo"
 import {
   nextSort,
@@ -97,6 +98,58 @@ export function usePagedRows<Row, Key extends string>(
   }
 }
 
+/** Kumo's page controls, with its own English text translated. */
+export function PageControls({
+  page,
+  setPage,
+  perPage,
+  total,
+  controls,
+  children
+}: {
+  page: number
+  setPage: (page: number) => void
+  perPage: number
+  total: number
+  controls?: "full" | "simple"
+  /** Shown between the count and the buttons, such as a page size choice. */
+  children?: ReactNode
+}) {
+  const t = useTranslations("kumo.ui")
+  return (
+    <Pagination
+      page={page}
+      setPage={setPage}
+      perPage={perPage}
+      totalCount={total}
+      className="flex-wrap gap-y-3"
+      labels={{
+        navigation: t("pagination.navigation"),
+        firstPage: t("pagination.firstPage"),
+        previousPage: t("pagination.previousPage"),
+        nextPage: t("pagination.nextPage"),
+        lastPage: t("pagination.lastPage"),
+        pageNumber: t("pagination.pageNumber"),
+        pageSize: t("pagination.pageSize")
+      }}
+    >
+      <Pagination.Info className="whitespace-nowrap">
+        {({ pageShowingRange }) => (
+          <span aria-live="polite">
+            {t.rich("pagination.showing", {
+              range: pageShowingRange,
+              total,
+              num: (chunks) => <span className="tabular-nums">{chunks}</span>
+            })}
+          </span>
+        )}
+      </Pagination.Info>
+      {children}
+      <Pagination.Controls controls={controls} />
+    </Pagination>
+  )
+}
+
 /**
  * Page controls under a list: where it is, the page size, and the buttons.
  * Hidden while everything fits on the smallest page. `fixedSize` leaves out
@@ -111,27 +164,26 @@ export function PageFooter({
   fixedSize?: boolean
   className?: string
 }) {
+  const t = useTranslations("kumo.ui")
   if (pager.total <= (fixedSize ? pager.perPage : pager.sizes[0])) return null
 
   return (
     <div className={className}>
-      <Pagination
+      <PageControls
         page={pager.page}
         setPage={pager.setPage}
         perPage={pager.perPage}
-        totalCount={pager.total}
-        className="flex-wrap gap-y-3"
+        total={pager.total}
       >
-        <Pagination.Info className="whitespace-nowrap" />
         {!fixedSize && (
           <Pagination.PageSize
+            label={t("pagination.perPage")}
             value={pager.perPage}
             options={pager.sizes}
             onChange={pager.setPerPage}
           />
         )}
-        <Pagination.Controls />
-      </Pagination>
+      </PageControls>
     </div>
   )
 }

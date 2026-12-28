@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { cn, Link as KumoLink, Slider } from "@cloudflare/kumo"
 import { SparkleIcon } from "@phosphor-icons/react"
-import { kumoRoutes } from "../kumo-routes"
 import {
   BOOST_CAP,
   BOOST_MAX_SLOTS,
@@ -11,30 +11,9 @@ import {
   calcMultiplier,
   formatFixed
 } from "../install/logic"
-import { gigabytes, slotCount, type BaseResources } from "./app-page"
+import { kumoRoutes } from "../kumo-routes"
+import { gigabytes, type BaseResources } from "./app-page"
 import { AppRow } from "./app-row"
-
-const COPY = {
-  title: "Resources",
-  unboostable: (name: string, slots: number) =>
-    `${name} runs with no memory or CPU limit and uses ${slotCount(slots)}, so boost slots don't change it.`,
-  intro: (name: string, needs: string, slots: number) =>
-    `${name} ${needs}, and uses ${slotCount(slots)}. Move the slider to see what boost slots add.`,
-  memory: "Memory",
-  cpus: "CPUs",
-  slotsUsed: "App slots used",
-  withoutBoost: "Without boost",
-  fromBoost: (amount: string) => `+${amount} from boost`,
-  slotsPlusBoost: (slots: number, boost: number) =>
-    `${slotCount(slots)} + ${boost} boost`,
-  boostSlots: "Boost slots",
-  boostCount: (count: number) => `${count} slot${count === 1 ? "" : "s"}`,
-  note: (gains: string, noCpuLimit: boolean) =>
-    `Each boost slot adds 10% to its ${gains}, up to 8x${
-      noCpuLimit ? "; with no CPU limit, boost adds memory only" : ""
-    }. Boost slots come out of your plan's app slots, and you can change them after you install.`,
-  howBoostWorks: "How App Boost works"
-} as const
 
 const BOOST_DOCS = kumoRoutes.doc("platform/app-boost")
 
@@ -42,15 +21,6 @@ const BOOST_DOCS = kumoRoutes.doc("platform/app-boost")
 const MILESTONES = Array.from({ length: BOOST_CAP }, (_, index) =>
   Math.round(index / BOOST_STEP)
 )
-
-/** "needs at least 4 GB of memory, has no CPU limit" */
-function needsOf({ memory, cpus }: BaseResources) {
-  if (memory && cpus)
-    return `needs at least ${gigabytes(memory)} of memory and ${cpus} CPUs`
-  if (memory)
-    return `needs at least ${gigabytes(memory)} of memory, has no CPU limit`
-  return `needs at least ${cpus} CPUs, has no memory limit`
-}
 
 /** One figure in a strip of figures divided by hairlines. */
 function Stat({
@@ -82,56 +52,71 @@ export function ResourcesRow({
   appName: string
   base: BaseResources
 }) {
+  const t = useTranslations("kumo.appPage")
+  const tBoost = useTranslations("appstore.install.boost")
   const [boost, setBoost] = useState(0)
   // The glide starts with the first change, as in the install dialog.
   const [glide, setGlide] = useState(false)
 
   if (!base.memory && !base.cpus) {
     return (
-      <AppRow title={COPY.title}>
-        <p>{COPY.unboostable(appName, base.slots)}</p>
+      <AppRow title={t("resources")}>
+        <p>{t("unboostable", { name: appName, slots: base.slots })}</p>
       </AppRow>
     )
   }
 
   const multiplier = calcMultiplier(boost, BOOST_STEP, BOOST_CAP)
-  const gains = [base.memory && "memory", base.cpus && "CPU"]
-    .filter(Boolean)
-    .join(" and ")
+  // Which of memory and CPU the app has a limit for, and so boost adds to.
+  const kind =
+    base.memory && base.cpus ? "Both" : base.memory ? "Memory" : "Cpus"
 
   return (
-    <AppRow title={COPY.title}>
+    <AppRow title={t("resources")}>
       <div className="grid gap-5">
-        <p>{COPY.intro(appName, needsOf(base), base.slots)}</p>
+        <p>
+          {t(`intro${kind}`, {
+            name: appName,
+            memory: gigabytes(base.memory),
+            cpus: base.cpus,
+            slots: base.slots
+          })}
+        </p>
 
         <div className="ks-stats">
           {base.memory > 0 && (
             <Stat
-              label={COPY.memory}
+              label={t("memory")}
               value={gigabytes(base.memory * multiplier)}
               note={
                 boost
-                  ? COPY.fromBoost(gigabytes(base.memory * (multiplier - 1)))
-                  : COPY.withoutBoost
+                  ? t("fromBoost", {
+                      amount: gigabytes(base.memory * (multiplier - 1))
+                    })
+                  : t("withoutBoost")
               }
             />
           )}
           {base.cpus > 0 && (
             <Stat
-              label={COPY.cpus}
+              label={tBoost("cpus")}
               value={formatFixed(base.cpus * multiplier)}
               note={
                 boost
-                  ? COPY.fromBoost(formatFixed(base.cpus * (multiplier - 1)))
-                  : COPY.withoutBoost
+                  ? t("fromBoost", {
+                      amount: formatFixed(base.cpus * (multiplier - 1))
+                    })
+                  : t("withoutBoost")
               }
             />
           )}
           <Stat
-            label={COPY.slotsUsed}
+            label={t("slotsUsed")}
             value={String(base.slots + boost)}
             note={
-              boost ? COPY.slotsPlusBoost(base.slots, boost) : COPY.withoutBoost
+              boost
+                ? t("slotsPlusBoost", { slots: base.slots, boost })
+                : t("withoutBoost")
             }
           />
         </div>
@@ -144,10 +129,10 @@ export function ResourcesRow({
                 size={16}
                 className="text-kumo-brand"
               />
-              {COPY.boostSlots}
+              {t("boostSlots")}
             </span>
             <span className="font-medium tabular-nums">
-              {COPY.boostCount(boost)} · {formatFixed(multiplier)}x
+              {t("boostCount", { count: boost })} · {formatFixed(multiplier)}x
             </span>
           </div>
           <Slider<number>
@@ -157,7 +142,7 @@ export function ResourcesRow({
             max={BOOST_MAX_SLOTS}
             step={1}
             largeStep={Math.ceil(BOOST_MAX_SLOTS / 10)}
-            getAriaLabel={() => COPY.boostSlots}
+            getAriaLabel={() => t("boostSlots")}
             onValueChange={(next) => {
               setGlide(true)
               setBoost(next)
@@ -180,8 +165,8 @@ export function ResourcesRow({
         </div>
 
         <p className="text-sm text-kumo-subtle">
-          {COPY.note(gains, !base.cpus)}{" "}
-          <KumoLink href={BOOST_DOCS}>{COPY.howBoostWorks}</KumoLink>
+          {t(`note${kind}`)}{" "}
+          <KumoLink href={BOOST_DOCS}>{t("howBoostWorks")}</KumoLink>
         </p>
       </div>
     </AppRow>

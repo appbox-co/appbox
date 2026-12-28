@@ -1,10 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-
-const COPY = {
-  title: "On this page"
-} as const
+import { useTranslations } from "next-intl"
 
 /** A heading the list links to; depth 3 sits under the section before it. */
 export interface PageSection {
@@ -15,6 +12,7 @@ export interface PageSection {
 
 /** "On this page": an article's sections, the one being read marked. */
 export function OnThisPage({ sections }: { sections: PageSection[] }) {
+  const t = useTranslations("docs")
   const [current, setCurrent] = useState(sections[0]?.url)
 
   useEffect(() => {
@@ -45,8 +43,8 @@ export function OnThisPage({ sections }: { sections: PageSection[] }) {
   }, [sections])
 
   return (
-    <nav aria-label={COPY.title} className="ks-on-this-page">
-      <p className="ks-mono">{COPY.title}</p>
+    <nav aria-label={t("on_this_page")} className="ks-on-this-page">
+      <p className="ks-mono">{t("on_this_page")}</p>
       <ol>
         {sections.map((section) => (
           <li key={section.url} data-depth={section.depth}>

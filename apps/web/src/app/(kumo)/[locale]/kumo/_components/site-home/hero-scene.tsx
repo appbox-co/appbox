@@ -13,21 +13,21 @@ import { sampleDomain, type AppIcons } from "./catalogue"
 import { Stage, useSceneScript } from "./scene"
 
 /** Installed on the sample Appbox before the scene starts, newest first. */
-const INSTALLED = ["n8n", "Jellyfin", "qBittorrent", "Nextcloud", "Plex"]
+const INSTALLED = ["n8n", "Rocket Chat", "Twenty", "Nextcloud", "Rclone"]
 
 /** Installed one after another while the scene runs. */
 const QUEUE = [
-  "Immich",
+  "Discourse",
   "Vaultwarden",
   "OpenClaw",
   "Wordpress",
   "Uptime Kuma",
   "AFFiNE",
-  "Navidrome",
+  "Chatwoot",
   "Syncthing",
   "Mattermost",
   "GitLab",
-  "audiobookshelf",
+  "Cal.diy",
   "Docmost"
 ]
 
@@ -66,6 +66,7 @@ interface Row {
  */
 export function HeroScene({ icons }: { icons: AppIcons }) {
   const t = useTranslations("appboxmanager.installedApps")
+  const tHome = useTranslations("kumo.home")
   const sceneRef = useRef<HTMLDivElement>(null)
   const [added, setAdded] = useState<Row[]>([])
 
@@ -108,7 +109,7 @@ export function HeroScene({ icons }: { icons: AppIcons }) {
   return (
     <Stage width={620} height={540} sceneRef={sceneRef}>
       <div className="ks-abs ks-lift" style={{ left: 72, top: 36, width: 600 }}>
-        <Panel title="Installed apps" count={appCount} flush>
+        <Panel title={tHome("installedApps")} count={appCount} flush>
           <div className="max-h-[232px] overflow-hidden">
             <Table layout="fixed">
               <colgroup>
@@ -154,7 +155,11 @@ export function HeroScene({ icons }: { icons: AppIcons }) {
         className="ks-abs ks-lift"
         style={{ left: 20, top: 316, width: 540 }}
       >
-        <AppboxCard cylo={sampleAppbox(appCount)} apps={strip} />
+        <AppboxCard
+          cylo={sampleAppbox(appCount)}
+          apps={strip}
+          prefetch={false}
+        />
       </div>
     </Stage>
   )

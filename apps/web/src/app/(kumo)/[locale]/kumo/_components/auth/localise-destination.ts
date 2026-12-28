@@ -1,7 +1,7 @@
 import { getPathname, routing } from "@/i18n/routing"
 
 /**
- * Puts the locale in front of a path that has none, as the current design's
+ * Puts the locale in front of a path that has none, as the older design's
  * login page does before its full-page load.
  */
 export function localiseDestination(destination: string, locale: string) {

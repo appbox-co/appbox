@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   use2FAStatus,
@@ -10,8 +11,6 @@ import {
   useRegenerateRecoveryCodes,
   useVerify2FA
 } from "@/api/account/hooks/use-account"
-import { passkeysEnabled } from "@/config/passkeys"
-import { ROUTES } from "@/constants/routes"
 import { useRouter } from "@/i18n/routing"
 import { useAuth } from "@/providers/auth-provider"
 import { useAccountShell } from "../../_lib/use-account-shell"
@@ -20,24 +19,27 @@ import { TwoFactorView } from "../../../_components/account/two-factor-view"
 import { AppShell } from "../../../_components/app-shell"
 import { kumoRoutes } from "../../../_components/kumo-routes"
 
-const TITLE = "Two-factor authentication"
-
-/** Kumo prototype of the two-factor authentication page, on live account data. */
+/** The two-factor authentication page, on live account data. */
 export default function KumoTwoFactorPage() {
+  const t = useTranslations("kumo.account")
   const router = useRouter()
   const queryClient = useQueryClient()
   const { user, logout } = useAuth()
-  const { shell } = useAccountShell()
-  const [sessionCleared, setSessionCleared] = useState(false)
-  const { data: profile } = useProfile(sessionCleared ? 0 : user.id)
-  const { data: twoFactorStatus } = use2FAStatus(!sessionCleared)
+  // Turning two-factor on ends the session on the server. A refused request
+  // opens the sign-in page, which would lose the recovery codes, so from then
+  // on every query on this page is off, the shell's search included. (The
+  // passkeys panel isn't on the page during setup.)
+  const [sessionEnding, setSessionEnding] = useState(false)
+  const { shell } = useAccountShell({ enabled: !sessionEnding })
+  const { data: profile } = useProfile(sessionEnding ? 0 : user.id)
+  const { data: twoFactorStatus } = use2FAStatus(!sessionEnding)
 
   const generate2FA = useGenerate2FA()
   const verify2FA = useVerify2FA()
   const regenerate = useRegenerateRecoveryCodes()
   const disable2FA = useDisable2FA()
 
-  // As on the current page: the session's own flag is checked fresh on every
+  // As on the older page: the session's own flag is checked fresh on every
   // page load, so it is safe to show at once; the status request overrides it
   // when it answers, and adds the detail.
   const enabled =
@@ -46,23 +48,20 @@ export default function KumoTwoFactorPage() {
     user.two_factor_enabled
 
   return (
-    <AppShell
-      width="narrow"
-      title={TITLE}
-      currentDesignHref={ROUTES.TWO_FACTOR_SETUP}
-      {...shell}
-    >
+    <AppShell width="narrow" title={t("twoFactor.title")} {...shell}>
       <TwoFactorView
         enabled={enabled}
         status={twoFactorStatus}
         onStartSetup={() => generate2FA.mutateAsync()}
-        // The current page's steps, unchanged: turning two-factor on ends the
-        // session on the server, so this page stops asking it for anything
-        // and clears its own copy before the recovery codes are shown.
         onVerify={async (code) => {
-          const result = await verify2FA.mutateAsync({ code })
-          setSessionCleared(true)
+          // Before the code is sent, not after: the websocket drops as soon as
+          // the session ends, and its reconnect, which refetches every query
+          // that is on, can come before the API's answer. They stay off if the
+          // code is refused: the page keeps what it has loaded.
+          setSessionEnding(true)
           await queryClient.cancelQueries()
+          const result = await verify2FA.mutateAsync({ code })
+          // The browser's own copy of the session goes too.
           queryClient.clear()
           await fetch("/api/auth/logout?local=1", {
             method: "POST",
@@ -75,7 +74,7 @@ export default function KumoTwoFactorPage() {
         onRegenerate={(code) => regenerate.mutateAsync({ code })}
         onDisable={(code) => disable2FA.mutateAsync({ code })}
         onDisabled={() => logout()}
-        passkeys={passkeysEnabled && <PasskeysPanel />}
+        passkeys={<PasskeysPanel />}
       />
     </AppShell>
   )

@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl"
 import { Table } from "@cloudflare/kumo"
 import {
   CaretDownIcon,
@@ -66,6 +67,10 @@ export function SortHead<Key extends string>({
   onSort: (key: Key) => void
   className?: string
 }) {
+  const t = useTranslations("kumo.ui")
+  const locale = useLocale()
+  // Lower case reads right in English; other languages keep the header's own.
+  const column = locale === "en" ? label.toLowerCase() : label
   const direction = sort?.key === sortKey ? sort.dir : null
   const Icon =
     direction === "asc"
@@ -87,7 +92,7 @@ export function SortHead<Key extends string>({
     >
       <button
         type="button"
-        title={`Sort by ${label.toLowerCase()}`}
+        title={t("sortBy", { column })}
         onClick={() => onSort(sortKey)}
         className="-mx-1.5 -my-1 flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 font-semibold whitespace-nowrap hover:bg-kumo-tint focus-visible:outline-2 focus-visible:outline-kumo-brand"
       >

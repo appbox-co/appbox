@@ -1,38 +1,14 @@
 import { useTranslations } from "next-intl"
 import { Plus } from "lucide-react"
 import { FAQAccordion } from "@/components/marketing/faq-accordion"
-
-const questions = [
-  "payment_methods",
-  "deployment_time",
-  "server_location",
-  "root_access",
-  "docker",
-  "security",
-  "data_access",
-  "additional_software",
-  "fuse_rclone",
-  "refund_policy",
-  "custom_domain",
-  "upgrade_after_purchase",
-  "app_slots",
-  "resource_multipliers",
-  "app_freeze",
-  "excluded_app_categories",
-  "vps"
-]
-
-const gatedQuestions: Record<string, string> = {
-  resource_multipliers: "showResourceMultipliers",
-  vps: "showVps"
-}
+import { faqQuestions } from "@/config/faq"
 
 export function FAQSection({
   title,
   description,
   id,
-  showResourceMultipliers = true,
-  showVps = true
+  showResourceMultipliers,
+  showVps
 }: {
   title: string
   description?: string
@@ -41,14 +17,7 @@ export function FAQSection({
   showVps?: boolean
 }) {
   const t = useTranslations("site.faq")
-  const flags: Record<string, boolean> = {
-    showResourceMultipliers,
-    showVps
-  }
-  const visibleQuestions = questions.filter((q) => {
-    const gate = gatedQuestions[q]
-    return !gate || flags[gate]
-  })
+  const visibleQuestions = faqQuestions({ showResourceMultipliers, showVps })
   const sectionId = id ?? "faq"
 
   return (

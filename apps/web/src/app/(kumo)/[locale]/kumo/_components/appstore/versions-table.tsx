@@ -2,14 +2,9 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
-import { Badge, Pagination, Table } from "@cloudflare/kumo"
+import { Badge, Table } from "@cloudflare/kumo"
+import { PageControls } from "../ui/paged-rows"
 import { useDayFormat } from "../ui/short-date"
-
-const COPY = {
-  appSlots: "App slots",
-  unlimited: "Unlimited",
-  default: "Default"
-} as const
 
 const VERSIONS_PER_PAGE = 5
 
@@ -25,10 +20,10 @@ export interface VersionRow {
 }
 
 /** 0 means "no limit" for a version's base memory and CPUs. */
-function limit(value: number | undefined) {
+function limit(value: number | undefined, unlimited: string) {
   const amount = Number(value ?? 0)
   if (!Number.isFinite(amount)) return "—"
-  return amount === 0 ? COPY.unlimited : String(amount)
+  return amount === 0 ? unlimited : String(amount)
 }
 
 /**
@@ -50,6 +45,7 @@ export function VersionsTable<Row extends VersionRow>({
   notesShownAbove?: Row
 }) {
   const t = useTranslations("appstore")
+  const tKumo = useTranslations("kumo.appstore")
   const formatDay = useDayFormat()
   const [page, setPage] = useState(1)
   const rows = versions.slice(
@@ -64,7 +60,7 @@ export function VersionsTable<Row extends VersionRow>({
           <Table.Header>
             <Table.Row>
               <Table.Head>{t("app.version")}</Table.Head>
-              <Table.Head>{COPY.appSlots}</Table.Head>
+              <Table.Head>{tKumo("appSlots")}</Table.Head>
               <Table.Head className="hidden sm:table-cell">
                 {t("app.baseMemory")}
               </Table.Head>
@@ -90,7 +86,7 @@ export function VersionsTable<Row extends VersionRow>({
                         {version.version}
                       </span>
                       {version === current && (
-                        <Badge variant="secondary">{COPY.default}</Badge>
+                        <Badge variant="secondary">{tKumo("default")}</Badge>
                       )}
                     </span>
                   </Table.Cell>
@@ -98,10 +94,10 @@ export function VersionsTable<Row extends VersionRow>({
                     {slots > 0 ? slots : fallbackSlots}
                   </Table.Cell>
                   <Table.Cell className="hidden tabular-nums sm:table-cell">
-                    {limit(version.memory)}
+                    {limit(version.memory, tKumo("unlimited"))}
                   </Table.Cell>
                   <Table.Cell className="hidden tabular-nums sm:table-cell">
-                    {limit(version.cpus)}
+                    {limit(version.cpus, tKumo("unlimited"))}
                   </Table.Cell>
                   <Table.Cell className="hidden whitespace-nowrap text-kumo-subtle md:table-cell">
                     {formatDay(version.created_at)}
@@ -121,11 +117,11 @@ export function VersionsTable<Row extends VersionRow>({
       </div>
       {versions.length > VERSIONS_PER_PAGE && (
         <div className="border-t border-kumo-hairline p-3">
-          <Pagination
+          <PageControls
             page={page}
             setPage={setPage}
             perPage={VERSIONS_PER_PAGE}
-            totalCount={versions.length}
+            total={versions.length}
             controls="simple"
           />
         </div>

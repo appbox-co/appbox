@@ -12,7 +12,11 @@ export default async function KumoAuthLayout({
 }: {
   children: ReactNode
 }) {
-  const apps = toWallApps(await getApps(true))
+  const apps = await getApps(true)
 
-  return <WallAppsProvider apps={apps}>{children}</WallAppsProvider>
+  return (
+    <WallAppsProvider apps={toWallApps(apps)} appCount={apps.length}>
+      {children}
+    </WallAppsProvider>
+  )
 }

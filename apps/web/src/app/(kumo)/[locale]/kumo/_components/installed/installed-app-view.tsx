@@ -32,6 +32,7 @@ import { canHoldAddress } from "../dedicated-ipv4/logic"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, upgradeUrl, type Loadable } from "../shared"
+import { host } from "../site-apps/trust-row"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
@@ -48,21 +49,6 @@ import { CustomTables } from "./custom-tables"
 import { InstanceStatusBadge } from "./instance-controls"
 import { PortAssignments } from "./port-assignments"
 import { Redirects } from "./redirects"
-
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  open: "Open app",
-  pin: "Pin to the top",
-  unpin: "Unpin",
-  onAppbox: "on",
-  details: "Details",
-  appSlots: "App slots",
-  documentation: "Documentation",
-  upgrade: "Upgrade plan"
-} as const
 
 const TRANSITIONAL_STATUSES = new Set([
   "installing",
@@ -108,6 +94,9 @@ export function InstalledAppView({
   onRevealField
 }: InstalledAppViewProps) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
+  const tAll = useTranslations()
   const locale = useLocale()
   const { isAdmin } = useAuth()
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
@@ -137,7 +126,7 @@ export function InstalledAppView({
 
   const app = appState.data
 
-  /* ── Derived state, unchanged from the current design ── */
+  /* ── Derived state, unchanged from the older design ── */
   const availableVersions =
     app.available_versions && app.available_versions.length > 0
       ? app.available_versions
@@ -184,7 +173,7 @@ export function InstalledAppView({
   const tab = tabs.some((entry) => entry.value === activeTab)
     ? activeTab
     : DEFAULT_TAB
-  const pinLabel = pinned ? COPY.unpin : COPY.pin
+  const pinLabel = pinned ? tk("unpin") : tk("pin")
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -201,7 +190,9 @@ export function InstalledAppView({
             render={
               <Button
                 shape="square"
-                aria-label={`${pinLabel}: ${app.display_name}`}
+                aria-label={tk(pinned ? "unpinNamed" : "pinNamed", {
+                  name: app.display_name
+                })}
                 aria-pressed={pinned}
                 loading={pinPending}
                 icon={
@@ -222,7 +213,7 @@ export function InstalledAppView({
               variant="primary"
               icon={ArrowSquareOutIcon}
             >
-              {COPY.open}
+              {tk("openApp")}
             </LinkButton>
           )}
         </div>
@@ -256,13 +247,17 @@ export function InstalledAppView({
               </>
             )}
             <span>
-              {COPY.onAppbox}{" "}
-              <Link
-                href={kumoRoutes.appbox(app.cylo_id)}
-                className="font-medium text-kumo-default no-underline hover:underline"
-              >
-                {app.cylo_name}
-              </Link>
+              {tk.rich("onAppbox", {
+                name: app.cylo_name,
+                appbox: (chunks) => (
+                  <Link
+                    href={kumoRoutes.appbox(app.cylo_id)}
+                    className="font-medium text-kumo-default no-underline hover:underline"
+                  >
+                    {chunks}
+                  </Link>
+                )
+              })}
             </span>
           </p>
         </div>
@@ -284,7 +279,7 @@ export function InstalledAppView({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {COPY.upgrade}
+                    {tk("upgradePlan")}
                     <KumoLink.ExternalIcon />
                   </KumoLink>
                 )
@@ -364,7 +359,7 @@ export function InstalledAppView({
           </div>
 
           <aside className="grid grid-cols-1 gap-4 lg:sticky lg:top-0">
-            <Panel title={COPY.details}>
+            <Panel title={tCommon("details")}>
               <dl className="-my-2 divide-y divide-kumo-hairline">
                 <DetailRow label={t("version")}>
                   <Link
@@ -396,18 +391,18 @@ export function InstalledAppView({
                     {app.server_name}
                   </span>
                 </DetailRow>
-                <DetailRow label={COPY.appSlots}>{app.app_slots}</DetailRow>
+                <DetailRow label={tk("slotsTitle")}>{app.app_slots}</DetailRow>
                 {app.documentation_url && (
-                  <DetailRow label={COPY.documentation}>
+                  <DetailRow label={tAll("site.navigation.documentation")}>
                     <KumoLink
                       href={app.documentation_url}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {new URL(app.documentation_url).hostname.replace(
-                        /^www\./,
-                        ""
-                      )}
+                      {/* Our own guides are stored as a path, /docs/apps/... */}
+                      {app.documentation_url.startsWith("/")
+                        ? "appbox.co"
+                        : host(app.documentation_url)}
                       <KumoLink.ExternalIcon />
                     </KumoLink>
                   </DetailRow>

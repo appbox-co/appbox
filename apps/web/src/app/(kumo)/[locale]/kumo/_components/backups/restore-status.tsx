@@ -22,6 +22,16 @@ import {
 } from "@/lib/backup-format"
 import { cn, formatBytes } from "@/lib/utils"
 
+/**
+ * Shows the `<path>` part of a message. Left to right in every language, or a
+ * final "/" moves to the front in Arabic.
+ */
+export const path = (chunks: ReactNode) => (
+  <span dir="ltr" className="font-mono text-[0.9em] break-all">
+    {chunks}
+  </span>
+)
+
 function RestoreStateBadge({ state }: { state: RestoreState }) {
   const t = useTranslations("appboxmanager.backups.restore")
   // Running states are warnings, as Kumo shows an app that is changing.
@@ -40,6 +50,7 @@ function RestoreStateBadge({ state }: { state: RestoreState }) {
  */
 export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const t = useTranslations("appboxmanager.backups.restore")
+  const tCommon = useTranslations("kumo.common")
   const format = useFormatter()
   const steps = RESTORE_STEPS[restore.mode]
   const active = RUNNING_RESTORE_STATES.includes(restore.state)
@@ -54,9 +65,6 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
   const done = downloading?.bytes_done ?? 0
   // e.g. "storage/Restored/2026-12-20 03.00"
   const folder = restore.result?.folder
-  const path = (chunks: ReactNode) => (
-    <span className="font-mono text-[0.9em] break-all">{chunks}</span>
-  )
 
   return (
     <div className="grid grid-cols-1 gap-4" aria-live="polite">
@@ -89,7 +97,7 @@ export function RestoreStatus({ restore }: { restore: BackupRestore }) {
                   {passed ? (
                     <CheckIcon size={16} className="text-kumo-success" />
                   ) : current ? (
-                    <Loader size="sm" />
+                    <Loader size="sm" aria-label={tCommon("loading")} />
                   ) : (
                     <span className="size-1.5 rounded-full bg-kumo-line" />
                   )}
