@@ -124,28 +124,12 @@ export function Stage({
   sceneRef: RefObject<HTMLDivElement | null>
   children: ReactNode
 }) {
-  const stageRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
-    const fit = () =>
-      stage.style.setProperty(
-        "--s",
-        Math.min(SCENE_SCALE, stage.clientWidth / width).toFixed(4)
-      )
-    fit()
-    const observer = new ResizeObserver(fit)
-    observer.observe(stage)
-    return () => observer.disconnect()
-  }, [width])
-
   return (
     <div
-      ref={stageRef}
       className="ks-stage"
       style={
         {
+          "--w": `${width}px`,
           "--ar": `${width} / ${height}`,
           maxWidth: width * SCENE_SCALE
         } as CSSProperties
