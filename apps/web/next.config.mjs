@@ -8,6 +8,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Without these two, next dev writes an AGENTS.md here, next to the
+  // repository's own. agentUpgrade also fails an AI agent's first build after a
+  // new Next.js advisory, and the pre-commit hook runs a build.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: {
     root: path.resolve(__dirname, "../..")
   },
