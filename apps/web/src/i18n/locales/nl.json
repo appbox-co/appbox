@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Welke beveiligingsfuncties bieden jullie?",
-          "content": "<p class=\"mb-4 leading-relaxed\">We nemen beveiliging serieus en gebruiken meerdere beschermingslagen om je gegevens te beveiligen:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Elke Appbox draait in zijn eigen sandbox om je gegevens te isoleren</li><li>Alle verbindingen gebruiken HTTPS, waardoor gegevens onderweg worden versleuteld</li><li>Onbeperkte VPN-accounts (voor in aanmerking komende pakketten) laten je je verkeer via Appbox routeren</li><li>Dagelijkse verwijdering van logs (FTP, SSH, HTTP, VPN, enz.) voor extra privacy</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">We nemen beveiliging serieus en gebruiken meerdere beschermingslagen om je gegevens te beveiligen:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Elke Appbox draait in zijn eigen sandbox om je gegevens te isoleren</li><li>Webverkeer naar je Appbox gebruikt HTTPS, waardoor gegevens onderweg worden versleuteld</li><li>Onbeperkte VPN-accounts (voor in aanmerking komende pakketten) laten je je verkeer via Appbox routeren</li><li>Dagelijkse verwijdering van logs (FTP, SSH, HTTP, VPN, enz.) voor extra privacy</li></ul>"
         },
         "data_access": {
           "title": "Hoe krijg ik vanaf mijn computer toegang tot mijn Appbox-gegevens?",
@@ -2071,7 +2071,7 @@
       "installText": "Opensource-apps zijn vaak lastig te installeren. Bij Appbox kies je waar de app draait, het adres en een wachtwoord en klik je op Installeren. Appbox regelt de rest.",
       "installLink": "Bekijk de App Store",
       "boostHeading": "App Boost.<quiet>Meer kracht voor één app.</quiet>",
-      "boostText": "Geef één app meer CPU en RAM uit je vrije appslots. Je hoeft niet van plan te wisselen, en Docker-apps gebruiken de nieuwe resources zonder herstart.",
+      "boostText": "Geef één app meer CPU en RAM uit je vrije appslots. Je hoeft niet van plan te wisselen, en apps gebruiken de nieuwe resources automatisch (een VPS moet je herstarten).",
       "boostLink": "Lees over App Boost",
       "serversHeading": "Virtual private servers.<quiet>Linux en Windows.</quiet>",
       "serversText": "Elke VPS is een volledige KVM-VM met root-toegang en een console in het dashboard, zodat je jezelf niet kunt buitensluiten. Draai Docker, snaps, flatpaks of alle Windows-software die je nodig hebt.",
@@ -2080,11 +2080,11 @@
       "windowsText": "Maak verbinding via RDP met beheerdersrechten. Je Appbox-gegevens staan op de Z:-schijf.",
       "serversLink": "Lees de berichten van de Launch Week",
       "connectedTitle": "Verbonden apps",
-      "connectedText": "Apps delen opslag en communiceren via een eigen lokale bridge, zodat een download terechtkomt waar je mediaserver hem ziet.",
+      "connectedText": "Apps delen opslag en communiceren via een eigen lokale bridge, zodat alle communicatie tussen apps lokaal blijft en niemand anders die kan zien.",
       "assistantTitle": "Je AI-assistent",
-      "assistantText": "OpenClaw draait op je Appbox en antwoordt in de chatapps die je al gebruikt, met je bestanden en databases bij de hand.",
+      "assistantText": "OpenClaw draait op je Appbox en antwoordt in de chatapps die je al gebruikt, zoals WhatsApp, met de bestanden en databases op je Appbox.",
       "sovereignTitle": "Soevereine cloud",
-      "sovereignText": "Eigen Open Compute-hardware en een netwerk dat we zelf beheren, dus onder je apps zit geen cloud van een ander.",
+      "sovereignText": "Je apps draaien op hardware op maat en op ons eigen netwerk (we hebben onze eigen internetprovider), dus er komt geen cloud van derden aan te pas.",
       "appsHeading": "{count, plural, =0 {Apps, klaar om uit te rollen.} one {# app, klaar om uit te rollen.} other {# apps, klaar om uit te rollen.}}<quiet>Je installeert ze allemaal op dezelfde manier.</quiet>",
       "appsText": "Mediaservers, databases, ontwikkeltools, chat en bestandssynchronisatie, plus virtuele Linux- en Windows-machines.",
       "plansHeading": "Plannen in elke maat.<quiet>Kies de opslag en appslots die je nodig hebt.</quiet>",
