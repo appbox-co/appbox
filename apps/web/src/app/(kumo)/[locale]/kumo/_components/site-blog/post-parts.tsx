@@ -64,7 +64,7 @@ export function PostCover({
           alt=""
           fill
           priority={priority}
-          sizes="(min-width: 1200px) 600px, (min-width: 900px) 50vw, 100vw"
+          sizes="(min-width: 1440px) 664px, (min-width: 900px) 50vw, 100vw"
         />
       ) : (
         <span className="ks-blog-brand">
