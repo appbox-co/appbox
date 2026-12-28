@@ -50,6 +50,8 @@ export function FileActionsMenu({
       <DropdownMenu.Content align="end">
         <DropdownMenu.Group>
           {readOnly && (
+            // Kumo indents a label to line up with the text of rows that have
+            // an icon; pl-2! keeps this sentence at the menu's edge.
             <DropdownMenu.Label className="max-w-64 pl-2! font-normal text-kumo-subtle">
               {tKumo("itemReadOnly")}
             </DropdownMenu.Label>
