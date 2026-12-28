@@ -37,9 +37,25 @@ export function CheckboxOption({
   )
 }
 
+/** Whether the VPS can be restarted now, by the same rules as its own page. */
+export function canRestart(app: InstalledApp) {
+  return canRunInBulk("restart", app)
+}
+
 /**
- * A Linux VPS picks up an address change when it restarts. While it runs,
- * this offers to restart it along with the change.
+ * The message for a Linux VPS that can't be restarted now: a stopped one gets
+ * the change when it starts, and one that is busy or frozen needs a restart
+ * afterwards.
+ */
+export function noRestartKey(app: InstalledApp) {
+  return app.status === "offline" || app.status === "inactive"
+    ? "linuxNotRunning"
+    : "linuxRestartNote"
+}
+
+/**
+ * A Linux VPS picks up an address change when it restarts. While it can be
+ * restarted, this offers to do that along with the change.
  */
 export function RestartOption({
   app,
@@ -51,12 +67,12 @@ export function RestartOption({
   onCheckedChange: (checked: boolean) => void
 }) {
   const t = useTranslations("kumo.ipv4")
-  if (!canRunInBulk("restart", app)) {
+  if (!canRestart(app)) {
     return (
       <Banner
         size="sm"
         icon={<InfoIcon weight="fill" />}
-        text={t("linuxNotRunning", { app: app.display_name })}
+        text={t(noRestartKey(app), { app: app.display_name })}
       />
     )
   }
