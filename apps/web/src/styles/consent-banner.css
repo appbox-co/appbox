@@ -41,9 +41,10 @@ div.iubenda-uspr-btn {
 
 /*
  * On phones, tablets and narrow windows the chat's button lies on the
- * unanswered banner, and on the preferences panel, over their Accept buttons.
- * The chat comes back once they close. In wider windows the button is to the
- * right of the banner, which is 960px wide and centered.
+ * unanswered banner, over Accept, and on small phones also on the preferences
+ * panel, over "Save and continue". The chat comes back once they close. In
+ * wider windows the button is to the right of the banner, which is 960px wide
+ * and centered.
  */
 @media (width < 1152px) {
   :root:has(
