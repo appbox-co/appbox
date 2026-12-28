@@ -2827,6 +2827,7 @@ button.ks-btn-white {
 }
 .ks-docs-home-head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 .ks-docs-block {
