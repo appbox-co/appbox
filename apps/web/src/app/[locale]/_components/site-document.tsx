@@ -6,7 +6,7 @@ import { Analytics } from "@/components/marketing/analytics"
 import { MarketingScreenshotMode } from "@/components/marketing/marketing-screenshot-mode"
 import { ConsentTags, GoogleTag } from "@/components/shared/site-tags"
 import { siteConfig } from "@/config/site"
-import { localeDirection, routing } from "@/i18n/routing"
+import { routing } from "@/i18n/routing"
 import { fontSans } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { PostHogProvider } from "@/providers/posthog-provider"
@@ -31,6 +31,7 @@ export async function SiteDocument({
   tracking
 }: SiteDocumentProps) {
   const locale = (await params).locale.toString() || routing.defaultLocale
+  const dir = locale === "ar" || locale === "ur" ? "rtl" : "ltr"
 
   // Without this, next-intl reads the locale from request headers and every
   // route under [locale] renders dynamically.
@@ -40,7 +41,7 @@ export async function SiteDocument({
   const { kumo: _kumo, ...messages } = await getMessages()
 
   return (
-    <html lang={locale} dir={localeDirection(locale)} suppressHydrationWarning>
+    <html lang={locale} dir={dir} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#181423" />
         <meta name="apple-mobile-web-app-title" content={siteConfig.name} />

@@ -1064,15 +1064,12 @@
 .ks-ind[data-state="hidden"] {
   animation: ks-fade-out 0.15s forwards;
 }
-/* The shared panel, which Radix sizes to the open menu's content. It starts
-   19px before the buttons, which lines its text up with the first one's. */
-.ks-nav-root {
-  position: relative;
-}
+/* The shared panel, which Radix sizes to the open menu's content */
 .ks-viewport-pos {
   position: absolute;
-  top: calc(100% + 12px);
-  inset-inline-start: -19px;
+  top: calc(100% - 4px);
+  left: 50%;
+  translate: -50% 0;
 }
 .ks-viewport {
   position: relative;
@@ -1108,7 +1105,7 @@
 .ks-content {
   position: absolute;
   top: 5px;
-  inset-inline-start: 5px;
+  left: 5px;
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   width: calc(var(--cols) * 300px);
