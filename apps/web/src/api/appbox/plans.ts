@@ -1,5 +1,6 @@
 // Server-side function to fetch plans data
 import { PlansData } from "@/components/ui/plans"
+import stagingPlans from "./plans-staging.json"
 
 // Set to true to use mock data for testing Black Friday promotions
 const USE_MOCK_DATA = false
@@ -396,6 +397,8 @@ export async function getPlans(): Promise<PlansData> {
     console.error("❌ Error fetching plans data:", error)
     // Fallback to mock data if API fails
     console.log("🔄 Falling back to mock data")
-    return MOCK_PLANS_DATA
+    // Staging only: billing.appbox.co is out of reach, so show the plans as
+    // the public feed listed them on 28 December 2026.
+    return stagingPlans as unknown as PlansData
   }
 }

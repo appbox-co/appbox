@@ -1,0 +1,979 @@
+{
+  "data": [
+    {
+      "sort": 1,
+      "description": "Entry-level appbox pricing for beginners and new users.",
+      "slug": "beginner-pricing",
+      "title": "Beginner Appbox Pricing",
+      "short_title": "Beginner Pricing",
+      "plans": [
+        {
+          "sort": 1,
+          "product_id": 83,
+          "title": "BG-2000",
+          "short_title": "BG-2000",
+          "storage_capacity": "2TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 2,
+          "connection_speed": "10Gbps",
+          "excluded_app_categories": {
+            "8": "Streaming",
+            "9": "Stacks",
+            "10": "CMS",
+            "11": "Operating System",
+            "12": "Webserver",
+            "29": "VPS",
+            "30": "Windows"
+          },
+          "resources": "1x",
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€8.74",
+                  "discounted_per_month": "€6.12",
+                  "savings_per_month": "€2.62",
+                  "total_savings": "€2.62"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€8.74",
+                "billed": "€8.74"
+              },
+              "quarterly": {
+                "per_month": "€8.30",
+                "billed": "€24.91"
+              },
+              "semiannually": {
+                "per_month": "€7.87",
+                "billed": "€47.20"
+              },
+              "annually": {
+                "per_month": "€7.43",
+                "billed": "€89.15"
+              }
+            }
+          }
+        },
+        {
+          "sort": 2,
+          "product_id": 84,
+          "title": "BG-3000",
+          "short_title": "BG-3000",
+          "storage_capacity": "3TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 2,
+          "connection_speed": "10Gbps",
+          "excluded_app_categories": {
+            "8": "Streaming",
+            "9": "Stacks",
+            "10": "CMS",
+            "11": "Operating System",
+            "12": "Webserver",
+            "29": "VPS",
+            "30": "Windows"
+          },
+          "resources": "1x",
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€10.99",
+                  "discounted_per_month": "€7.69",
+                  "savings_per_month": "€3.30",
+                  "total_savings": "€3.30"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€10.99",
+                "billed": "€10.99"
+              },
+              "quarterly": {
+                "per_month": "€10.44",
+                "billed": "€31.32"
+              },
+              "semiannually": {
+                "per_month": "€9.89",
+                "billed": "€59.35"
+              },
+              "annually": {
+                "per_month": "€9.34",
+                "billed": "€112.10"
+              }
+            }
+          }
+        }
+      ],
+      "icon": {
+        "type": "image/svg+xml",
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "sort": 2,
+      "description": "Standard appbox pricing for users who need more storage and apps.",
+      "slug": "appbox-pricing",
+      "title": "Appbox Pricing",
+      "short_title": "Appbox Pricing",
+      "plans": [
+        {
+          "sort": 1,
+          "product_id": 68,
+          "title": "NG-3500",
+          "short_title": "NG-3500",
+          "storage_capacity": "3.5TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 10,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "1x",
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€13.95",
+                  "discounted_per_month": "€9.77",
+                  "savings_per_month": "€4.19",
+                  "total_savings": "€4.19"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€13.95",
+                "billed": "€13.95"
+              },
+              "quarterly": {
+                "per_month": "€13.25",
+                "billed": "€39.76"
+              },
+              "semiannually": {
+                "per_month": "€12.56",
+                "billed": "€75.33"
+              },
+              "annually": {
+                "per_month": "€11.86",
+                "billed": "€142.29"
+              }
+            }
+          }
+        },
+        {
+          "sort": 2,
+          "product_id": 69,
+          "title": "NG-4500",
+          "short_title": "NG-4500",
+          "storage_capacity": "4.5TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 12,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "1.2x",
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€18.51",
+                  "discounted_per_month": "€12.96",
+                  "savings_per_month": "€5.55",
+                  "total_savings": "€5.55"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€18.51",
+                "billed": "€18.51"
+              },
+              "quarterly": {
+                "per_month": "€17.58",
+                "billed": "€52.75"
+              },
+              "semiannually": {
+                "per_month": "€16.66",
+                "billed": "€99.95"
+              },
+              "annually": {
+                "per_month": "€15.73",
+                "billed": "€188.80"
+              }
+            }
+          }
+        },
+        {
+          "sort": 3,
+          "product_id": 70,
+          "title": "NG-6000",
+          "short_title": "NG-6000",
+          "storage_capacity": "6TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 14,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "1.4x",
+          "recommended": true,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€24.60",
+                  "discounted_per_month": "€17.22",
+                  "savings_per_month": "€7.38",
+                  "total_savings": "€7.38"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€24.60",
+                "billed": "€24.60"
+              },
+              "quarterly": {
+                "per_month": "€23.37",
+                "billed": "€70.10"
+              },
+              "semiannually": {
+                "per_month": "€22.14",
+                "billed": "€132.83"
+              },
+              "annually": {
+                "per_month": "€20.91",
+                "billed": "€250.90"
+              }
+            }
+          }
+        },
+        {
+          "sort": 4,
+          "product_id": 71,
+          "title": "NG-8000",
+          "short_title": "NG-8000",
+          "storage_capacity": "8TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 16,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "1.6x",
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€31.90",
+                  "discounted_per_month": "€22.33",
+                  "savings_per_month": "€9.57",
+                  "total_savings": "€9.57"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€31.90",
+                "billed": "€31.90"
+              },
+              "quarterly": {
+                "per_month": "€30.30",
+                "billed": "€90.91"
+              },
+              "semiannually": {
+                "per_month": "€28.71",
+                "billed": "€172.25"
+              },
+              "annually": {
+                "per_month": "€27.11",
+                "billed": "€325.35"
+              }
+            }
+          }
+        },
+        {
+          "sort": 5,
+          "product_id": 72,
+          "title": "NG-12000",
+          "short_title": "NG-12000",
+          "storage_capacity": "12TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 20,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "1.8x",
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€43.99",
+                  "discounted_per_month": "€30.79",
+                  "savings_per_month": "€13.20",
+                  "total_savings": "€13.20"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€43.99",
+                "billed": "€43.99"
+              },
+              "quarterly": {
+                "per_month": "€41.79",
+                "billed": "€125.37"
+              },
+              "semiannually": {
+                "per_month": "€39.59",
+                "billed": "€237.55"
+              },
+              "annually": {
+                "per_month": "€37.39",
+                "billed": "€448.70"
+              }
+            }
+          }
+        }
+      ],
+      "icon": {
+        "type": "image/svg+xml",
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "sort": 3,
+      "description": "Dedicated and semi-dedicated appbox pricing options, for enterprises and power users.",
+      "slug": "dedicated-pricing",
+      "title": "Dedicated & Semi-Dedicated Appbox Pricing",
+      "short_title": "Dedicated Pricing",
+      "plans": [
+        {
+          "sort": 1,
+          "product_id": 75,
+          "title": "NG-18000",
+          "short_title": "NG-18000",
+          "storage_capacity": "18TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 30,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "2x",
+          "raid": "X",
+          "number_of_disks": 1,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€67.99",
+                  "discounted_per_month": "€47.59",
+                  "savings_per_month": "€20.40",
+                  "total_savings": "€20.40"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€67.99",
+                "billed": "€67.99"
+              },
+              "quarterly": {
+                "per_month": "€67.99",
+                "billed": "€203.97"
+              },
+              "semiannually": {
+                "per_month": "€67.99",
+                "billed": "€407.94"
+              },
+              "annually": {
+                "per_month": "€67.99",
+                "billed": "€815.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 3,
+          "product_id": 76,
+          "title": "NG-54000",
+          "short_title": "NG-54000",
+          "storage_capacity": "54TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 50,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "4x",
+          "raid": "0/1/1E",
+          "number_of_disks": 3,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€149.99",
+                  "discounted_per_month": "€104.99",
+                  "savings_per_month": "€45.00",
+                  "total_savings": "€45.00"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€149.99",
+                "billed": "€149.99"
+              },
+              "quarterly": {
+                "per_month": "€149.99",
+                "billed": "€449.97"
+              },
+              "semiannually": {
+                "per_month": "€149.99",
+                "billed": "€899.94"
+              },
+              "annually": {
+                "per_month": "€149.99",
+                "billed": "€1799.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 4,
+          "product_id": 77,
+          "title": "NG-72000",
+          "short_title": "NG-72000",
+          "storage_capacity": "72TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 60,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "6x",
+          "raid": "0/1/10/5/6",
+          "number_of_disks": 4,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€199.99",
+                  "discounted_per_month": "€139.99",
+                  "savings_per_month": "€60.00",
+                  "total_savings": "€60.00"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€199.99",
+                "billed": "€199.99"
+              },
+              "quarterly": {
+                "per_month": "€199.99",
+                "billed": "€599.97"
+              },
+              "semiannually": {
+                "per_month": "€199.99",
+                "billed": "€1199.94"
+              },
+              "annually": {
+                "per_month": "€199.99",
+                "billed": "€2399.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 2,
+          "product_id": 78,
+          "title": "NG-36000",
+          "short_title": "NG-36000",
+          "storage_capacity": "36TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 40,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "3x",
+          "raid": "0/1",
+          "number_of_disks": 2,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€101.99",
+                  "discounted_per_month": "€71.39",
+                  "savings_per_month": "€30.60",
+                  "total_savings": "€30.60"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€101.99",
+                "billed": "€101.99"
+              },
+              "quarterly": {
+                "per_month": "€101.99",
+                "billed": "€305.97"
+              },
+              "semiannually": {
+                "per_month": "€101.99",
+                "billed": "€611.94"
+              },
+              "annually": {
+                "per_month": "€101.99",
+                "billed": "€1223.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 5,
+          "product_id": 79,
+          "title": "NG-144000",
+          "short_title": "NG-144000",
+          "storage_capacity": "144TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 200,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "8x",
+          "raid": "0/1/10/5/6/50/60",
+          "number_of_disks": 8,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€399.99",
+                  "discounted_per_month": "€279.99",
+                  "savings_per_month": "€120.00",
+                  "total_savings": "€120.00"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€399.99",
+                "billed": "€399.99"
+              },
+              "quarterly": {
+                "per_month": "€399.99",
+                "billed": "€1199.97"
+              },
+              "semiannually": {
+                "per_month": "€399.99",
+                "billed": "€2399.94"
+              },
+              "annually": {
+                "per_month": "€399.99",
+                "billed": "€4799.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 6,
+          "product_id": 80,
+          "title": "NG-216000",
+          "short_title": "NG-216000",
+          "storage_capacity": "216TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 200,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "8x",
+          "raid": "0/1/10/5/6/50/60",
+          "number_of_disks": 12,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€592.99",
+                  "discounted_per_month": "€415.09",
+                  "savings_per_month": "€177.90",
+                  "total_savings": "€177.90"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€592.99",
+                "billed": "€592.99"
+              },
+              "quarterly": {
+                "per_month": "€592.99",
+                "billed": "€1778.97"
+              },
+              "semiannually": {
+                "per_month": "€592.99",
+                "billed": "€3557.94"
+              },
+              "annually": {
+                "per_month": "€592.99",
+                "billed": "€7115.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 7,
+          "product_id": 81,
+          "title": "NG-432000",
+          "short_title": "NG-432000",
+          "storage_capacity": "432TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 200,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "8x",
+          "raid": "0/1/10/5/6/50/60",
+          "number_of_disks": 24,
+          "available": true,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€1181.99",
+                  "discounted_per_month": "€827.39",
+                  "savings_per_month": "€354.60",
+                  "total_savings": "€354.60"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€1181.99",
+                "billed": "€1181.99"
+              },
+              "quarterly": {
+                "per_month": "€1181.99",
+                "billed": "€3545.97"
+              },
+              "semiannually": {
+                "per_month": "€1181.99",
+                "billed": "€7091.94"
+              },
+              "annually": {
+                "per_month": "€1181.99",
+                "billed": "€14183.88"
+              }
+            }
+          }
+        },
+        {
+          "sort": 8,
+          "product_id": 82,
+          "title": "NG-Ultima",
+          "short_title": "NG-Ultima",
+          "storage_capacity": "648TB",
+          "storage_type": "HDD",
+          "traffic": "Unmetered",
+          "app_slots": 400,
+          "connection_speed": "25Gbps",
+          "excluded_app_categories": null,
+          "resources": "10x",
+          "raid": "0/1/10/5/6/50/60",
+          "number_of_disks": 36,
+          "available": false,
+          "promotion": {
+            "active": true,
+            "promo_code": "WELCOME",
+            "title": "30% Off Your First Month",
+            "description": "Save 30% on your first month",
+            "discount_percentage": 30,
+            "duration_months": 1,
+            "applies_to": [
+              "monthly"
+            ],
+            "discount_type": "percentage",
+            "auto_apply": true,
+            "promotional_pricing": {
+              "EUR": {
+                "monthly": {
+                  "original_per_month": "€1771.99",
+                  "discounted_per_month": "€1240.39",
+                  "savings_per_month": "€531.60",
+                  "total_savings": "€531.60"
+                }
+              }
+            },
+            "terms": "Discount applies to your first month only. Regular pricing applies after promotional period.",
+            "expiry_date": null,
+            "badge_text": "SAVE 30%"
+          },
+          "pricing": {
+            "EUR": {
+              "monthly": {
+                "per_month": "€1771.99",
+                "billed": "€1771.99"
+              },
+              "quarterly": {
+                "per_month": "€1771.99",
+                "billed": "€5315.97"
+              },
+              "semiannually": {
+                "per_month": "€1771.99",
+                "billed": "€10631.94"
+              },
+              "annually": {
+                "per_month": "€1771.99",
+                "billed": "€21263.88"
+              }
+            }
+          }
+        }
+      ],
+      "icon": {
+        "type": "image/svg+xml",
+        "width": null,
+        "height": null
+      }
+    }
+  ]
+}
