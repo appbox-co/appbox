@@ -10,7 +10,11 @@ import { useAuth } from "@/providers/auth-provider"
  * the app panel all ask here, so they open together.
  */
 export function useDedicatedIpv4Enabled() {
-  const { isAdmin } = useAuth()
+  return isDedicatedIpv4Enabled(useAuth().isAdmin)
+}
+
+/** The same without `useAuth`, which the public pages' search doesn't have. */
+export function isDedicatedIpv4Enabled(isAdmin: boolean) {
   return isNextLaunchWeekEnabled("day_4", isAdmin)
 }
 
