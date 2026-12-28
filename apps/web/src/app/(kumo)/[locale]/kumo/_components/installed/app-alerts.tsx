@@ -364,6 +364,7 @@ export function AppAlerts({
   const installFailedBanner =
     app.status === "failed" ? (
       <Banner
+        role="alert"
         variant="error"
         icon={<WarningCircleIcon weight="fill" />}
         title={t("installFailedTitle")}
