@@ -31,18 +31,23 @@ import {
   type DedicatedIpv4Forward,
   type DedicatedIpv4ForwardRequest
 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
-import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import {
+  useInstalledApps,
+  useRestartApp
+} from "@/api/installed-apps/hooks/use-installed-apps"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { BILLING_BASE_URL, EMPTY_IN_CARD } from "../shared"
 import { ActionDialog } from "../ui/actions-dialog"
 import { Panel } from "../ui/panel"
 import { LinesSkeleton } from "../ui/skeletons"
+import { canRunInBulk } from "../installed/instance-controls"
 import { AddressTable, type AddressAction } from "./address-table"
 import { AddressTraffic } from "./address-traffic"
 import { AssignDialog, type AssignRequest } from "./assign-dialog"
 import { CustomPortsDialog } from "./custom-ports-dialog"
 import { appKind, forwardPorts, primaryOf, sortAddresses } from "./logic"
+import { RestartOption } from "./restart-option"
 
 /** Billing lists the addons a customer can order, per service, here. */
 const ADDONS_URL = `${BILLING_BASE_URL}/cart.php?gid=addons`
@@ -164,6 +169,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const unassignMutation = useUnassignDedicatedIpv4()
   const addPortMutation = useAddDedicatedIpv4Forward()
   const removePortMutation = useRemoveDedicatedIpv4Forward()
+  const restartMutation = useRestartApp()
   const busy =
     assignMutation.isPending ||
     primaryMutation.isPending ||
@@ -177,6 +183,8 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
     address: DedicatedIpv4Address
   } | null>(null)
   const [actionOpen, setActionOpen] = useState(false)
+  // Whether to restart a Linux VPS that an address is unassigned from.
+  const [restart, setRestart] = useState(true)
   const [assignAddress, setAssignAddress] = useState<DedicatedIpv4Address>()
   const [assignOpen, setAssignOpen] = useState(false)
   // A new key mounts the assign dialog afresh, so each opening starts empty.
@@ -243,6 +251,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       return
     }
     setAction({ kind, address })
+    setRestart(true)
     setDialogError(undefined)
     setActionOpen(true)
   }
@@ -258,22 +267,45 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const failed = (err: unknown) =>
     setDialogError(failureMessage(err, t("actionFailed")))
 
-  const assign = (request: AssignRequest) => {
+  /** The app an address belongs to, when it is a Linux VPS. */
+  const linuxVps = (instanceId: number | null | undefined) => {
+    const app = instanceId ? apps.get(instanceId) : undefined
+    return app && appKind(app) === "linux-vps" ? app : undefined
+  }
+
+  /**
+   * After a change to a Linux VPS's addresses: restarts it if asked to, and
+   * says how it picks the change up. Until its server knows of the change, a
+   * restart would miss it.
+   */
+  const pickUpChange = (
+    app: InstalledApp | undefined,
+    restartNow: boolean,
+    applied: boolean | undefined
+  ) => {
+    if (!app) return undefined
+    const name = { app: app.display_name }
+    if (applied === false) return t("linuxRestartLater", name)
+    if (!canRunInBulk("restart", app)) return t("linuxNotRunning", name)
+    if (!restartNow) return t("linuxRestartNote")
+    restartMutation.mutate(app.id)
+    return t("linuxRestarting", name)
+  }
+
+  const assign = (request: AssignRequest, restartNow: boolean) => {
     const address = all.find((a) => a.id === request.id)?.address ?? ""
     const target = {
       cylo_id: request.cyloId,
       instance_id: request.instanceId ?? null
     }
-    const app =
-      request.instanceId !== undefined
-        ? apps.get(request.instanceId)
-        : undefined
+    const vps = linuxVps(request.instanceId)
     assignMutation.mutate(request, {
-      onSuccess: done(
-        t("assigned", { address, target: targetName(target) }),
-        () => setAssignOpen(false),
-        app && appKind(app) === "linux-vps" ? t("linuxRestartNote") : undefined
-      ),
+      onSuccess: (result) =>
+        done(
+          t("assigned", { address, target: targetName(target) }),
+          () => setAssignOpen(false),
+          pickUpChange(vps, restartNow, result?.applied)
+        )(result),
       onError: failed
     })
   }
@@ -288,8 +320,14 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         onError: failed
       })
     } else {
+      const vps = linuxVps(action.address.instance_id)
       unassignMutation.mutate(id, {
-        onSuccess: done(t("unassignedToast", { address }), close),
+        onSuccess: (result) =>
+          done(
+            t("unassignedToast", { address }),
+            close,
+            pickUpChange(vps, restart, result?.applied)
+          )(result),
         onError: failed
       })
     }
@@ -376,8 +414,6 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         confirm: t("makePrimary")
       }
     } else {
-      const app =
-        subject.instance_id !== null ? apps.get(subject.instance_id) : undefined
       // Only a primary with nothing else beside it can be unassigned, so a
       // primary here is its target's last address.
       const last = subject.is_primary
@@ -402,15 +438,17 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
                 {subject.instance_id === null && <p>{t("unassignWebMove")}</p>}
               </>
             )}
-            {app && appKind(app) === "linux-vps" && (
-              <p>{t("linuxRestartNote")}</p>
-            )}
           </>
         ),
         confirm: t("unassign")
       }
     }
   }
+
+  const unassignedVps =
+    action?.kind === "unassign"
+      ? linuxVps(action.address.instance_id)
+      : undefined
 
   /* ---- The panel ---- */
 
@@ -536,7 +574,15 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         confirmDisabled={busy}
         destructive={action?.kind === "unassign"}
         onConfirm={confirmAction}
-      />
+      >
+        {unassignedVps && (
+          <RestartOption
+            app={unassignedVps}
+            checked={restart}
+            onCheckedChange={setRestart}
+          />
+        )}
+      </ActionDialog>
     </>
   )
 }
