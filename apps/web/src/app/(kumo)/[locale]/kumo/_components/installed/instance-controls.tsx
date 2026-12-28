@@ -58,7 +58,9 @@ function describe(app: InstalledApp) {
     running: app.status === "online",
     stopped: app.status === "offline" || app.status === "inactive",
     frozen: app.status === "frozen",
-    transitioning: TRANSITIONAL.has(app.status)
+    // The API refuses these actions for a failed install too. It isn't in
+    // TRANSITIONAL because that set also colours the status badge.
+    transitioning: TRANSITIONAL.has(app.status) || app.status === "failed"
   }
 }
 
@@ -77,13 +79,11 @@ export function canRunInBulk(action: InstanceAction, app: InstalledApp) {
 
 /** Row buttons are slightly more permissive than bulk, again matching the older design. */
 function rowDisabled(action: InstanceAction, app: InstalledApp) {
-  const { running, stopped, frozen } = describe(app)
-  const transitioning =
-    app.vm_control_pending === true || TRANSITIONAL.has(app.status)
-  if (action === "start") return running || frozen || transitioning
-  if (action === "stop" || action === "restart")
-    return stopped || frozen || transitioning
-  return transitioning || app.power_only === true
+  const { running, stopped, frozen, transitioning } = describe(app)
+  if (app.vm_control_pending || transitioning) return true
+  if (action === "start") return running || frozen
+  if (action === "stop" || action === "restart") return stopped || frozen
+  return app.power_only === true
 }
 
 /** Message keys of the known statuses, of installs and of Appboxes. */

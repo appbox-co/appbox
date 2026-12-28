@@ -1060,6 +1060,30 @@
     visibility: hidden;
   }
 }
+/* The logo makes room for the buttons, whose length depends on the language: it
+   gets a little smaller, then only the emblem is left. */
+.ks-home {
+  container-type: inline-size;
+  flex: 1 0 24px;
+  max-width: 103px;
+}
+.ks-home-name {
+  width: 100%;
+  height: auto;
+}
+.ks-home-emblem {
+  display: none;
+  width: 24px;
+  height: auto;
+}
+@container (max-width: 72px) {
+  .ks-home-name {
+    display: none;
+  }
+  .ks-home-emblem {
+    display: block;
+  }
+}
 .ks-nav {
   position: relative;
   display: flex;
@@ -1070,6 +1094,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   margin-inline-start: auto;
 }
 .ks-trigger {
@@ -1320,7 +1345,7 @@
   }
 }
 /* Billing and Control panel move into the menu sheet when the header gets narrow */
-@media (max-width: 720px) {
+@media (max-width: 810px) {
   .ks-account {
     display: none;
   }
@@ -1386,6 +1411,15 @@
   }
   .ks-float:nth-child(n + 4) {
     display: none;
+  }
+}
+@media (max-width: 360px) {
+  .ks-head {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .ks-head-end {
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
