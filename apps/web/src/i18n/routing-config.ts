@@ -86,6 +86,11 @@ export const routing = defineRouting({
   }
 })
 
+/** Which way a locale's text runs, for `dir`. */
+export function localeDirection(locale: string) {
+  return locale === "ar" || locale === "ur" ? "rtl" : "ltr"
+}
+
 export const dateLocales: LocalizedRecord = {
   ar: "ar",
   bn: "bn-BD",
