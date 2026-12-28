@@ -289,7 +289,7 @@ export function CyloCharts({ cylo }: { cylo: CyloDetail }) {
 
   const xAxisFormatter = makeXAxisFormatter(statsRange, locale)
 
-  // The current page draws an empty chart once a range arrives with no
+  // The older page draws an empty chart once a range arrives with no
   // points; here that is the same "Not enough data" as on the app page.
   const stateOf = (data: unknown[]): MetricState =>
     !stats ? "loading" : data.length === 0 ? "empty" : "ready"

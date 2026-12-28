@@ -31,8 +31,12 @@ function flatten(messages, prefix = "") {
   )
 }
 
-/** The placeholders, tags and `select` branches in a message. */
+/**
+ * The placeholders, tags and `select` branches in a message. The FAQ's answers
+ * are HTML, which the pages show without formatting it.
+ */
 function shape(message) {
+  if (/<\w+ class=/.test(message)) return "html"
   const parts = new Set()
   const visit = (elements) => {
     for (const element of elements) {

@@ -17,7 +17,7 @@ export const ABUSE_GROUPS: { value: AbuseGroup; tone: Tone }[] = [
 ]
 
 /**
- * Each backend status code's group: the tone the current design's badge gives
+ * Each backend status code's group: the tone the older design's badge gives
  * it (error, pending, success, neutral), unchanged.
  */
 const GROUP_BY_CODE: Record<number, AbuseGroup> = {

@@ -261,7 +261,7 @@ export function CustomDomains({
 
   /**
    * Enter saves from anywhere in the add dialog except a button or link,
-   * which keep their own activation: the rule the current dialogs follow.
+   * which keep their own activation: the rule the older dialogs follow.
    */
   const handleAddDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.defaultPrevented) return

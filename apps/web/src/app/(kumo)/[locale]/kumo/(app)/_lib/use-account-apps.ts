@@ -21,17 +21,20 @@ export function toLoadable<TData, TItem>(
 
 /**
  * The signed-in user's Appboxes and installed apps (pinned first), plus the
- * matching quick search entries, so every prototype page offers the same ⌘K
- * results. Pages that show VM power controls pass `watchVmControl`.
+ * matching quick search entries, so every page offers the same ⌘K
+ * results. Pages that show VM power controls pass `watchVmControl`. With
+ * `enabled` off it asks the API for nothing, for a page whose session has ended.
  */
 export function useAccountApps({
-  watchVmControl = false
-}: { watchVmControl?: boolean } = {}) {
+  watchVmControl = false,
+  enabled = true
+}: { watchVmControl?: boolean; enabled?: boolean } = {}) {
   const t = useTranslations("kumo.shell")
   const tSidebar = useTranslations("dashboard.sidebar")
-  const cylosSummary = useCylosSummary()
+  const cylosSummary = useCylosSummary(enabled)
   const installedApps = useInstalledApps(undefined, undefined, {
-    watchVmControl
+    watchVmControl,
+    enabled
   })
   const cylos = cylosSummary.data ?? []
 
@@ -40,7 +43,8 @@ export function useAccountApps({
   const pinnedApps = useQueries({
     queries: cylos.map((cylo) => ({
       queryKey: queryKeys.pinnedApps.byCylo(cylo.id),
-      queryFn: () => getPinnedApps(cylo.id)
+      queryFn: () => getPinnedApps(cylo.id),
+      enabled
     }))
   })
   const appsByCylo = new Map<number, StripApp[]>(

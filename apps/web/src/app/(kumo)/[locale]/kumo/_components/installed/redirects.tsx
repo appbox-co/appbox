@@ -38,9 +38,9 @@ import { LinesSkeleton } from "../ui/skeletons"
 
 /*
  * The rules here (the limit, the source name, which targets are offered, the
- * default target and the source check) are taken from the current design's
+ * default target and the source check) are taken from the older design's
  * app/[locale]/(dashboard)/appboxmanager/installedapps/[id]/_components/
- * redirects-card.tsx. Until the current design is removed, change that file
+ * redirects-card.tsx. Until the older design is removed, change that file
  * and this one together.
  */
 

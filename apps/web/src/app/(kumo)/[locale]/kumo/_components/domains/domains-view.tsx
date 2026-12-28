@@ -44,7 +44,7 @@ import { ListSkeleton } from "../ui/skeletons"
 import { compareText, SortHead, timeOf, type SortState } from "../ui/sort-head"
 
 /* -------------------------------------------------------------------------- */
-/*  Rules, carried over from the current page                                  */
+/*  Rules, carried over from the older page                                  */
 /* -------------------------------------------------------------------------- */
 
 /**
@@ -543,7 +543,7 @@ export function DomainsView({
       appName: domainKind === "base" ? null : (install?.name ?? domain.app),
       appIcon: install?.icon ?? "",
       appbox: domain.cylo_id ? (appboxes.get(domain.cylo_id) ?? null) : null,
-      // The current page's rule for who gets the button, limited to the
+      // The older page's rule for who gets the button, limited to the
       // domains the check can actually run for.
       checkable: domainKind === "custom" && isCheckable(domain) ? domain : null,
       // An app's address or redirect is removed from the app's own page.

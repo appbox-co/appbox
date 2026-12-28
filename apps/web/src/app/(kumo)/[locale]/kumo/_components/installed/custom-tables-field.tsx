@@ -15,14 +15,14 @@ import { FieldError, withRequiredMark } from "../ui/field-parts"
 
 /**
  * What a control hands back: a value, or the change event of a plain input.
- * The table decides what to store for each, as the current design does.
+ * The table decides what to store for each, as the older design does.
  */
 export type FieldChange =
   string | number | boolean | { target?: { value?: unknown } } | undefined
 
 /**
  * One field of a table's add or edit form. This is the custom tables' share of
- * the current design's FormFieldRenderer: a table column only ever maps to a
+ * the older design's FormFieldRenderer: a table column only ever maps to a
  * toggle, select, password, number or text field, so its other branches have
  * no counterpart here.
  *
@@ -58,7 +58,7 @@ export function CustomTableField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the current design: the value seeds the
+          // Uncontrolled, as in the older design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}

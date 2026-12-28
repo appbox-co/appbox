@@ -19,7 +19,7 @@ export function SiteFooter() {
       title: tSite("navigation.product"),
       links: [
         { title: tSite("navigation.apps"), href: kumoRoutes.apps },
-        { title: t("footer.plans"), href: "/kumo#plans" },
+        { title: t("footer.plans"), href: kumoRoutes.plans },
         { title: "VPS", href: `${kumoRoutes.apps}?category=VPS` },
         { title: "OpenClaw", href: kumoRoutes.app("OpenClaw") }
       ]

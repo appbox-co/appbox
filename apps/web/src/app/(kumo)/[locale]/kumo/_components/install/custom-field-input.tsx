@@ -223,7 +223,7 @@ function SearchFieldInput({
 /* -------------------------------------------------------------------------- */
 
 /**
- * The dialog's share of the current design's FormFieldRenderer. Install
+ * The dialog's share of the older design's FormFieldRenderer. Install
  * fields only ever map to text, email, number, password or select, so its
  * toggle, textarea and search branches have no counterpart here.
  */
@@ -254,7 +254,7 @@ function FormField({
           placeholder={config.placeholder}
           disabled={config.disabled}
           items={config.options ?? []}
-          // Uncontrolled, as in the current design: the value seeds the
+          // Uncontrolled, as in the older design: the value seeds the
           // control once and later outside changes do not move it.
           defaultValue={value || null}
           onValueChange={(next) => onChange(next ?? undefined)}

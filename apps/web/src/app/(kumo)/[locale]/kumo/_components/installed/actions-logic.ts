@@ -1,6 +1,6 @@
 /**
  * Pure helpers for an installed app's actions, copied verbatim from the
- * current design so both pages behave the same:
+ * older design so both pages behave the same:
  *
  * - appboxmanager/installedapps/[id]/_components/app-actions.tsx
  *

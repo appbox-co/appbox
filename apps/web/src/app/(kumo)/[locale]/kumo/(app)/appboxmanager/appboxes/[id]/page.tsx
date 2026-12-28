@@ -12,15 +12,14 @@ import {
 } from "@/api/pinned-apps/hooks/use-pinned-apps"
 import { unpinApp } from "@/api/pinned-apps/pinned-apps"
 import { queryKeys } from "@/constants/query-keys"
-import { ROUTES } from "@/constants/routes"
 import { useWebSocket } from "@/providers/websocket-provider"
-import { AppboxDevPanel } from "../../_dev/appbox-dev-panel"
-import { toLoadable } from "../../_lib/use-account-apps"
-import { useAccountShell } from "../../_lib/use-account-shell"
-import { useInstanceActions } from "../../_lib/use-instance-actions"
-import { AppShell } from "../../../_components/app-shell"
-import { AppboxView } from "../../../_components/appbox/appbox-view"
-import { kumoRoutes } from "../../../_components/kumo-routes"
+import { AppboxDevPanel } from "../../../_dev/appbox-dev-panel"
+import { toLoadable } from "../../../_lib/use-account-apps"
+import { useAccountShell } from "../../../_lib/use-account-shell"
+import { useInstanceActions } from "../../../_lib/use-instance-actions"
+import { AppShell } from "../../../../_components/app-shell"
+import { AppboxView } from "../../../../_components/appbox/appbox-view"
+import { kumoRoutes } from "../../../../_components/kumo-routes"
 
 const FALLBACK_TITLE = "Appbox"
 
@@ -28,7 +27,7 @@ interface KumoAppboxPageProps {
   params: Promise<{ id: string; locale: string }>
 }
 
-/** Kumo prototype of one Appbox's page, on live account data. */
+/** One Appbox's page, on live account data. */
 export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
   const t = useTranslations("kumo.appbox")
   const { id } = use(params)
@@ -47,7 +46,7 @@ export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
   const pinMutation = usePinApp()
   const unpinMutation = useMutation({ mutationFn: unpinApp })
 
-  /* ---- Live updates: the current page's wiring, unchanged ---- */
+  /* ---- Live updates: the older page's wiring, unchanged ---- */
   const { connectToServer, disconnectFromServer, subscribe, unsubscribe } =
     useWebSocket()
 
@@ -92,7 +91,6 @@ export default function KumoAppboxPage({ params }: KumoAppboxPageProps) {
       width="wide"
       title={cylo?.name ?? FALLBACK_TITLE}
       parents={[{ label: t("title"), href: kumoRoutes.appboxes }]}
-      currentDesignHref={ROUTES.APPBOX_DETAIL(cyloId)}
       {...shell}
     >
       <AppboxView

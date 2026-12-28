@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import { Badge, cn, LayerCard, LinkButton, Tabs } from "@cloudflare/kumo"
 import { CaretRightIcon } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
+import { trackBeginCheckout } from "@/lib/posthog"
 import { BILLING_BASE_URL } from "../shared"
 import { spaced } from "./catalogue"
 
@@ -25,7 +26,7 @@ const BILLED_KEYS = {
 /** The smallest shared plan that runs Windows VPS; dedicated plans all do. */
 const WINDOWS_TIER = 18000
 
-/** The current page's rule, copied from components/ui/plans.tsx. */
+/** The older page's rule, copied from components/ui/plans.tsx. */
 function supportsWindowsVps(plan: Plan, group: Group) {
   const descriptor =
     `${group.slug} ${group.title} ${group.short_title}`.toLowerCase()
@@ -182,6 +183,22 @@ function PlanCard({
             variant="primary"
             className="mt-auto w-full justify-center"
             external
+            // Counted here with the plan's details, so the listener that
+            // counts every other billing link leaves this one alone.
+            data-appbox-checkout-tracked="manual"
+            onClick={(event) => {
+              event.currentTarget.href = trackBeginCheckout(
+                orderUrl,
+                "plan_card_click",
+                {
+                  billing_product_id: plan.product_id,
+                  billing_cycle: cycle,
+                  plan_title: plan.title,
+                  plan_short_title: plan.short_title,
+                  plan_group: group.title
+                }
+              )
+            }}
           >
             {t("orderNow")}
           </LinkButton>
@@ -280,7 +297,7 @@ function PlanGroup({
   )
 }
 
-/** Every plan group from the billing feed, in the feed's order, as on the current page. */
+/** Every plan group from the billing feed, in the feed's order, as on the older page. */
 export function Plans({
   plans,
   affiliateId,

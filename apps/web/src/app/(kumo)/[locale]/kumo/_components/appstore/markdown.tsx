@@ -10,7 +10,7 @@ const EXTERNAL_HREF = /^(https?:|mailto:|tel:)/
 
 /**
  * App descriptions are Markdown from the catalogue. Rendered with the same
- * parser and link safety check as the current design, styled with Kumo tokens
+ * parser and link safety check as the older design, styled with Kumo tokens
  * (the typography plugin's `prose` classes are not loaded in this tree).
  */
 export function Markdown({ content }: { content?: string | null }) {

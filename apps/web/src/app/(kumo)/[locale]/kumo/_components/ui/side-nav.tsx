@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl"
 import { BookOpenIcon, ListIcon } from "@phosphor-icons/react"
-import { Link, usePathname } from "@/i18n/routing"
+import { Link } from "@/i18n/routing"
+import { usePublicPathname } from "../use-public-pathname"
 
 /** A group of pages in the side column, such as a docs section. */
 export interface SideNavSection {
@@ -30,7 +31,7 @@ export function SideNav({
   query = ""
 }: SideNavProps & { query?: string }) {
   const t = useTranslations("kumo.ui")
-  const pathname = usePathname()
+  const pathname = usePublicPathname()
   const q = query.trim().toLowerCase()
   const current = (href: string) => (pathname === href ? "page" : undefined)
   return (
@@ -73,7 +74,7 @@ export function SideNav({
 /** The same pages behind a button on a narrow screen. */
 export function SideNavMenu(props: SideNavProps) {
   // The layout stays mounted between pages; a new key closes the menu on each.
-  const pathname = usePathname()
+  const pathname = usePublicPathname()
   return (
     <details key={pathname} className="ks-docs-menu">
       <summary>

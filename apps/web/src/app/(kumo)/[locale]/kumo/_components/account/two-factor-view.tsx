@@ -145,7 +145,7 @@ function RecoveryCodes({
 /* -------------------------------------------------------------------------- */
 
 /**
- * The current page's flow, unchanged: try without a code first; the API then
+ * The older page's flow, unchanged: try without a code first; the API then
  * says whether it wants a recent sign-in, a code, or neither. After signing
  * in again the code form shows. `submit` sends the change with a code (empty
  * at first); once it succeeds the form closes and `onDone` runs.
@@ -163,11 +163,13 @@ function useCodeConfirmation<Result>({
 }) {
   const [code, setCode] = useState("")
   const [showForm, setShowForm] = useState(false)
+  const [appCodeUsed, setAppCodeUsed] = useState(false)
   const [reauthOpen, setReauthOpen] = useState(false)
   const [pending, setPending] = useState(false)
 
   const reset = () => {
     setShowForm(false)
+    setAppCodeUsed(false)
     setCode("")
     onReset?.()
   }
@@ -200,6 +202,8 @@ function useCodeConfirmation<Result>({
   return {
     code,
     showForm,
+    /** The app's code was just used to sign in again; the API takes it once. */
+    appCodeUsed,
     pending,
     reset,
     /** The button that starts it: tries without a code. */
@@ -217,8 +221,9 @@ function useCodeConfirmation<Result>({
     reauthDialog: {
       open: reauthOpen,
       onOpenChange: setReauthOpen,
-      onVerified: () => {
+      onVerified: (usedRecoveryCode: boolean) => {
         setCode("")
+        setAppCodeUsed(!usedRecoveryCode)
         setShowForm(true)
       }
     }
@@ -238,20 +243,37 @@ function RegenerateCodes({
   const t = useTranslations("account")
   const tCommon = useTranslations("kumo.common")
   const tKumo = useTranslations("kumo.account")
-  const { code, showForm, pending, reset, start, enter, reauthDialog } =
-    useCodeConfirmation({
-      submit: onRegenerate,
-      onDone: (result) => onCodes(result.recovery_codes),
-      failedMessage: tKumo("twoFactor.regenerateFailed")
-    })
+  const {
+    code,
+    showForm,
+    appCodeUsed,
+    pending,
+    reset,
+    start,
+    enter,
+    reauthDialog
+  } = useCodeConfirmation({
+    submit: onRegenerate,
+    onDone: (result) => onCodes(result.recovery_codes),
+    failedMessage: tKumo("twoFactor.regenerateFailed")
+  })
 
   return (
     <div className="grid grid-cols-1 justify-items-start gap-4">
       {showForm ? (
         <>
-          <p className="text-kumo-subtle">
-            {tKumo("twoFactor.regenerateConfirm")}
-          </p>
+          {appCodeUsed ? (
+            <>
+              <p className="text-kumo-subtle">
+                {tKumo("twoFactor.regenerateBody")}
+              </p>
+              <p>{tKumo("twoFactor.nextCode")}</p>
+            </>
+          ) : (
+            <p className="text-kumo-subtle">
+              {tKumo("twoFactor.regenerateConfirm")}
+            </p>
+          )}
           <CodeInput
             label={tKumo("twoFactor.authenticatorCode")}
             value={code}
@@ -306,6 +328,7 @@ function DisableTwoFactor({
   const {
     code,
     showForm,
+    appCodeUsed,
     pending,
     reset,
     start,
@@ -331,33 +354,20 @@ function DisableTwoFactor({
           <p className="text-kumo-subtle">
             {useRecovery
               ? t("twoFactor.disableRecoveryConfirm")
-              : t("twoFactor.disableConfirm")}
+              : appCodeUsed
+                ? tKumo("twoFactor.nextCode")
+                : t("twoFactor.disableConfirm")}
           </p>
           {useRecovery ? (
-            // A pasted recovery code is tidied (letters and digits, upper
-            // case) before it is used, as on the current page.
-            <div
-              onPaste={(event) => {
-                const text = event.clipboardData
-                  .getData("text")
-                  .replace(/[^A-Z0-9]/gi, "")
-                  .toUpperCase()
-                if (text.length > 0) {
-                  event.preventDefault()
-                  handleCode(text.slice(0, CODE_LENGTH.recovery))
-                }
-              }}
-            >
-              <CodeInput
-                key="recovery"
-                kind="recovery"
-                label={t("apiKeys.recoveryCode")}
-                value={code}
-                onChange={handleCode}
-                disabled={pending}
-                autoFocus
-              />
-            </div>
+            <CodeInput
+              key="recovery"
+              kind="recovery"
+              label={t("apiKeys.recoveryCode")}
+              value={code}
+              onChange={handleCode}
+              disabled={pending}
+              autoFocus
+            />
           ) : (
             <CodeInput
               key="totp"
