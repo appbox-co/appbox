@@ -17,12 +17,12 @@ import {
   DropdownMenu,
   LinkButton,
   Sidebar,
-  Tooltip,
   useSidebar
 } from "@cloudflare/kumo"
 import {
   ArrowUpRightIcon,
   CaretLeftIcon,
+  DesktopIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   ShieldCheckIcon,
@@ -158,17 +158,6 @@ function useIsMobile() {
   )
 }
 
-const subscribeNoop = () => () => {}
-
-/** False during SSR and hydration, true afterwards. */
-function useMounted() {
-  return useSyncExternalStore(
-    subscribeNoop,
-    () => true,
-    () => false
-  )
-}
-
 function Brand() {
   const { state } = useSidebar()
 
@@ -274,26 +263,44 @@ function Trail({
   )
 }
 
+const THEMES = [
+  { value: "light", icon: SunIcon },
+  { value: "dark", icon: MoonIcon },
+  { value: "system", icon: DesktopIcon }
+] as const
+
+/** Light, dark or the device's own setting. The button shows the look in use. */
 export function ThemeToggle() {
-  const t = useTranslations("dashboard.header")
-  const { resolvedTheme, setTheme } = useTheme()
-  const mounted = useMounted()
-  const isDark = !mounted || resolvedTheme === "dark"
-  const label = isDark ? t("theme_light") : t("theme_dark")
+  const t = useTranslations("site.themes")
+  const { theme, setTheme } = useTheme()
 
   return (
-    <Tooltip
-      content={label}
-      render={
-        <Button
-          variant="ghost"
-          shape="square"
-          aria-label={label}
-          icon={isDark ? SunIcon : MoonIcon}
-          onClick={() => setTheme(isDark ? "light" : "dark")}
-        />
-      }
-    />
+    <DropdownMenu>
+      <DropdownMenu.Trigger
+        render={
+          <Button variant="ghost" shape="square" aria-label={t("theme")}>
+            {/* Chosen in CSS, since the server doesn't know the theme */}
+            <SunIcon className="in-data-[mode=dark]:hidden" />
+            <MoonIcon className="hidden in-data-[mode=dark]:block" />
+          </Button>
+        }
+      />
+      <DropdownMenu.Content align="end">
+        <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
+          {THEMES.map(({ value, icon }) => (
+            <DropdownMenu.RadioItem
+              key={value}
+              value={value}
+              icon={icon}
+              closeOnClick
+            >
+              {t(value)}
+              <DropdownMenu.RadioItemIndicator className="ms-auto" />
+            </DropdownMenu.RadioItem>
+          ))}
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
+    </DropdownMenu>
   )
 }
 
