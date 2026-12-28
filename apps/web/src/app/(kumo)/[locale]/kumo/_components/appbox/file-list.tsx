@@ -12,7 +12,7 @@ import type { FileItem } from "@/api/files/files"
 import { formatBytes } from "@/lib/utils/format"
 import { useRelativeTime } from "../ui/short-date"
 import { nextSort, SortHead, type SortState } from "../ui/sort-head"
-import { FileActionsMenu, hasFileActions } from "./file-actions-menu"
+import { FileActionsMenu } from "./file-actions-menu"
 import { FileTypeIcon } from "./file-icon"
 
 type SortKey = "name" | "size" | "modifiedTime"
@@ -247,21 +247,19 @@ export function FileList({
 
                   {/* Actions — visible by default for touch and pointer users */}
                   <Table.Cell className="py-0!">
-                    {hasFileActions(item) && (
-                      <div
-                        className="flex justify-end"
-                        onClick={(event) => event.stopPropagation()}
-                        onDoubleClick={(event) => event.stopPropagation()}
-                        onKeyDown={(event) => event.stopPropagation()}
-                      >
-                        <FileActionsMenu
-                          item={item}
-                          onRename={onRename}
-                          onDelete={onDelete}
-                          onDownload={onDownload}
-                        />
-                      </div>
-                    )}
+                    <div
+                      className="flex justify-end"
+                      onClick={(event) => event.stopPropagation()}
+                      onDoubleClick={(event) => event.stopPropagation()}
+                      onKeyDown={(event) => event.stopPropagation()}
+                    >
+                      <FileActionsMenu
+                        item={item}
+                        onRename={onRename}
+                        onDelete={onDelete}
+                        onDownload={onDownload}
+                      />
+                    </div>
                   </Table.Cell>
                 </Table.Row>
               )
