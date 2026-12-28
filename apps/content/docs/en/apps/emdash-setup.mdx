@@ -1,0 +1,115 @@
+---
+title: EmDash setup
+description: Install EmDash on Appbox, pick a template, create your passkey and publish your first post.
+updated: 2026-12-28
+---
+
+EmDash is a content management system for blogs and small websites. You write in its admin panel, and it publishes to your own address. You sign in with a passkey (your fingerprint, face, device PIN or a security key), so there's no password to set.
+
+## Before you install
+
+Settle on the address first. A passkey works only on the address where you created it, so if the address changes later, your passkey stops working.
+
+The template sets how your site looks, and you can't change it after the install.
+
+| Template  | Good for                  | Site name visitors see     |
+| --------- | ------------------------- | -------------------------- |
+| Blog      | Posts and articles        | Always "My Blog" in 0.1.0  |
+| Marketing | A product or company site | The one you enter in setup |
+| Portfolio | Showing your work         | The one you enter in setup |
+| Starter   | A bare site to build up   | Always "My Site" in 0.1.0  |
+
+## Install
+
+1. Open **EmDash** in the **App Store** and select **Install**.
+2. Choose your Appbox.
+3. Leave **Select Version** on the default.
+4. Enter a **Subdomain**, such as `emdash`, or select **Custom Domain** to use your own.
+5. Choose a **Site Template**.
+6. Select **Install**.
+
+## Set up your site
+
+Your site is public as soon as it's installed. The admin panel needs a private link until you've created your account.
+
+1. Go to **Appboxes > Installed Apps** and open EmDash.
+2. Under **Configuration**, open the **Admin Panel** link. Don't share it, because anyone who has it can finish the setup in your place.
+
+   <img
+     src="/docs-images/emdash/configuration.webp"
+     alt="EmDash's Configuration card in Appbox, with the Site Template, Site URL and Admin Panel link"
+     width="784"
+     height="143"
+   />
+
+3. Enter a **Site Title** and a **Tagline**, then select **Continue**.
+
+   <img
+     src="/docs-images/emdash/setup-wizard.webp"
+     alt="The first step of EmDash's setup wizard, with Site Title and Tagline filled in"
+     width="860"
+     height="484"
+   />
+
+4. Enter your email address and name, then select **Continue**.
+5. Select **Create Passkey** and follow your browser's prompts.
+6. On the sign-in page, select **Sign in with Passkey**.
+7. Select **Get Started** to close the welcome message.
+
+From now on, sign in at `https://emdash.mybox.appboxes.co/_emdash/admin`.
+
+### Add a second passkey
+
+If you lose your only passkey, you can't sign in. Add another one now, on a different device or in a password manager:
+
+1. Go to **Settings > Security** and select **Add Passkey**.
+2. Enter a name, such as `Phone`.
+3. Select **Register Passkey**. When your browser asks where to save it, choose a different place from the first one.
+
+<img
+  src="/docs-images/emdash/passkeys.webp"
+  alt="EmDash's Security Settings page listing two passkeys, Setup passkey and Phone"
+  width="860"
+  height="484"
+/>
+
+## Publish your first post
+
+These steps are for the Blog template. With another template, open one of the types listed under **Content** in the menu instead, such as **Pages**.
+
+1. Open **Posts** and select **Add New**.
+2. Enter a **Title** and write your post under **Content**.
+3. Select **Save**. The post is now a draft that visitors can't see.
+4. Select **Publish**.
+5. Select **View Site** to see it on your site.
+
+<img
+  src="/docs-images/emdash/publish-post.webp"
+  alt="A post in EmDash's editor just after publishing, with its status set to Published"
+  width="860"
+  height="484"
+/>
+
+To take a post down again, open it and select **Unpublish**.
+
+## Updates and backups
+
+An update from Appbox keeps your posts, pages, uploads, settings and passkeys. They're stored in the app's `data` folder, `/APPBOX_DATA/apps/emdash.mybox.appboxes.co/data`. The content is in `emdash.db`, and the files you upload are in `uploads`.
+
+Back up the whole `data` folder before you update, because Appbox can't take EmDash back to an older version.
+
+## Troubleshooting
+
+| What you see                                             | What to check                                                                                                                                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Setup failed: Forbidden"                                | You opened the setup page without its private link. Open the **Admin Panel** link under **Configuration** on EmDash's page in Appbox.                                               |
+| "OAuth provider github is not configured"                | The sign-in page shows **GitHub** and **Google** buttons, but they aren't set up. Use **Sign in with Passkey**.                                                                     |
+| "Email is not configured"                                | EmDash on Appbox doesn't send email, so **Sign in with email link** doesn't work. Use **Sign in with Passkey**.                                                                     |
+| Your site is still called "My Blog" or "My Site"         | The Blog and Starter templates have a fixed name in version 0.1.0. To show your own, install EmDash again with Marketing or Portfolio.                                              |
+| Someone you invited gets a page not found error          | Invite links don't work in version 0.1.0, so only the first user can sign in.                                                                                                       |
+| You've lost your passkey, or your site's address changed | [Contact support](https://billing.appbox.co/submitticket.php) to have the sign-in reset. You keep your content, and you go through setup again to create a new account and passkey. |
+
+## More help
+
+- [Working with content](https://docs.emdashcms.com/guides/working-with-content/)
+- [EmDash documentation](https://docs.emdashcms.com/)
