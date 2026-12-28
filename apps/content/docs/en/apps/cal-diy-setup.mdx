@@ -1,0 +1,165 @@
+---
+title: Cal.diy setup
+description: Install Cal.diy on Appbox, secure the admin account, set up your booking page and turn on email.
+updated: 2026-12-28
+---
+
+Cal.diy gives you a booking page. People open it, see the times you're free and pick one. It's the community edition of Cal.com, and it runs at your own address.
+
+## Before you install
+
+Decide on the admin's email, username and password first. The username becomes part of your public address: with `alex`, your booking page is `https://cal-diy.mybox.appboxes.co/alex`.
+
+<Alert className="my-4" variant="warning">
+  <AlertTitle className="font-bold">
+    Don't change these three in Cal.diy later
+  </AlertTitle>
+  <AlertDescription className="pl-2">
+    Cal.diy checks the admin's email, username and password each time it starts.
+    If one of them has changed since the install, version 0.1.4 stops at its
+    next restart and your booking page goes offline.
+  </AlertDescription>
+</Alert>
+
+## Install
+
+1. Open **Cal.diy** in the **App Store** and select **Install**.
+2. Choose your Appbox. Cal.diy uses 4 GB of memory.
+3. Leave **Select Version** on the default.
+4. Enter a **Subdomain**, such as `cal-diy`, or select **Custom Domain** to use your own.
+5. Fill in the fields below.
+6. Select **Install**.
+
+| Field                   | What to enter                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Initial Admin Email     | Your email address. You sign in with it.                                                                          |
+| Initial Admin Username  | The last part of your booking page's address. If you leave it on `admin`, the page is at `/admin`.                |
+| Initial Admin Full Name | The name people see on your booking page. You can change this one later.                                          |
+| Initial Admin Password  | 15 to 128 characters, with at least one uppercase letter, one lowercase letter and one number. Keep a copy of it. |
+
+## Sign in for the first time
+
+1. Open `https://cal-diy.mybox.appboxes.co/auth/login`.
+2. Enter your admin email and password, then select **Continue**.
+3. Select **For personal use**, then **Continue**.
+4. Check your name and add a photo or bio if you want one. Leave **Username** as it is.
+5. Select **Continue**.
+6. On **Connect your calendar**, select **Skip for now**.
+
+An orange bar then asks you to turn on two-factor authentication. Your sign-in page is on the public internet, so do it now:
+
+1. Go to **Settings > Security > Two factor authentication** and turn on the switch.
+2. Enter your password.
+3. Scan the QR code with an authenticator app.
+4. Enter the 6-digit code from the app.
+5. Save the 10 backup codes with **Copy** or **Download** before you select **Close**.
+
+Closing the window signs you out. Sign in again with your password and a code from the app.
+
+## Set up your booking page
+
+### Set your hours
+
+1. Open **Availability** and select **New**.
+2. Enter a name, such as `Working hours`, and select **Continue**.
+3. Change the days and times. A new schedule starts as Monday to Friday, 9:00am to 5:00pm.
+4. Check the timezone, then select **Save**.
+
+### Choose where you meet
+
+New event types use **Cal Video**, which needs an API key from Daily.co. Without one, people can book but don't get a meeting link. Choose another location for each event type you offer:
+
+1. Open **Event types** and select the event, such as **30 min meeting**.
+2. Under **Location**, choose **Link meeting** and paste a link from your own video service. You can also choose a phone call or an address.
+3. Select **Save**.
+
+### Share it
+
+Event types that are switched off here don't show on your booking page.
+
+<img
+  src="/docs-images/cal-diy/event-types.webp"
+  alt="The Event types page in Cal.diy, with a 30 minute and a 15 minute meeting switched on and a hidden one switched off"
+  width="860"
+  height="484"
+/>
+
+To send people the whole list, select **Copy public page link**. To send one event, use the link button on its row. They don't need an account to book.
+
+<img
+  src="/docs-images/cal-diy/booking-page.webp"
+  alt="A Cal.diy booking page as a guest sees it, with a calendar and the free times for the chosen day"
+  width="860"
+  height="484"
+/>
+
+## Turn on email
+
+Cal.diy can't send email until you give it an email account to send from. Until then, the page tells people "We sent an email" after they book, but nothing arrives. You can see new bookings under **Bookings**.
+
+The email settings are in two files that FTP and File Browser can't edit, so you need a terminal. The **Ubuntu Container** app gives you one and uses one app slot.
+
+1. Install **Ubuntu Container** from the **App Store** on the same Appbox.
+2. Open it from **Appboxes > Installed Apps** and connect with its **SSH Command**.
+3. Open the first file, with your own Cal.diy address in the path:
+
+   ```bash
+   sudo nano /APPBOX_DATA/apps/cal-diy.mybox.appboxes.co/data/config/cal.env
+   ```
+
+4. Find these lines and fill them in with your email provider's settings. Don't put quotes around the values.
+
+   ```ini
+   EMAIL_FROM=bookings@example.com
+   EMAIL_FROM_NAME=Alex Smith
+   EMAIL_SERVER_HOST=smtp.example.com
+   EMAIL_SERVER_PORT=587
+   EMAIL_SERVER_USER=bookings@example.com
+   ```
+
+5. Press **Ctrl+O** and **Enter** to save, then **Ctrl+X** to close the file.
+6. Open the second file, which holds the passwords:
+
+   ```bash
+   sudo nano /APPBOX_DATA/apps/cal-diy.mybox.appboxes.co/data/config/integrations.env
+   ```
+
+7. Add this line at the end with the password or app password for the email account, then save and close the file:
+
+   ```ini
+   EMAIL_SERVER_PASSWORD=your-email-password
+   ```
+
+8. On Cal.diy's page in Appbox, select **Actions > Restart**.
+
+Each setting can appear only once in these files. If one is there twice, Cal.diy doesn't start.
+
+To test it, book a meeting with yourself from a private browser window. You and the guest should both get an email with the meeting link.
+
+## Updates and backups
+
+An update from Appbox keeps your account, event types, bookings and settings. They're stored in the app's `data` folder, `/APPBOX_DATA/apps/cal-diy.mybox.appboxes.co/data`.
+
+<Alert className="my-4" variant="warning">
+  <AlertTitle className="font-bold">Back up before you update</AlertTitle>
+  <AlertDescription className="pl-2">
+    Cal.diy changes its database when it starts after an update, and Appbox
+    can't take it back to the older version. Without a backup of the `data`
+    folder, you can't undo an update that goes wrong.
+  </AlertDescription>
+</Alert>
+
+## Troubleshooting
+
+| What you see                                                      | What to check                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cal.diy doesn't come back after a restart                         | If you changed the admin's email, username or password in Cal.diy, [contact support](https://billing.appbox.co/submitticket.php). If you've just edited the email settings, check that each one is in the files only once and has no quotes around it. |
+| Nobody gets booking emails                                        | [Turn on email](#turn-on-email). If you've already done it, compare the settings with your email provider's, then restart Cal.diy.                                                                                                                     |
+| A booking says the meeting link is in the email, but there's none | The event type still uses **Cal Video**. [Choose another location](#choose-where-you-meet).                                                                                                                                                            |
+| The password doesn't meet the rules when you install              | Use at least 15 characters, with an uppercase letter, a lowercase letter and a number.                                                                                                                                                                 |
+| You've forgotten the admin password                               | [Contact support](https://billing.appbox.co/submitticket.php) for a reset. The **Forgot?** link on the sign-in page works only once email is on, and a password changed that way stops Cal.diy at its next restart.                                    |
+
+## More help
+
+- [Cal.diy documentation](https://www.cal.diy/)
+- Setting up [Google](https://www.cal.diy/apps/google), [Microsoft](https://www.cal.diy/apps/microsoft) and [Zoom](https://www.cal.diy/apps/zoom), which need API keys from your own developer account
