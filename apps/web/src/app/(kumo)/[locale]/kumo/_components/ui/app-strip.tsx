@@ -21,7 +21,7 @@ export interface StripApp {
 }
 
 /** Pinned apps first (in their saved order), then everything else installed. */
-function toStripApps(
+export function toStripApps(
   pinnedApps: PinnedApp[] = [],
   installedApps: InstalledApp[] = []
 ): StripApp[] {
@@ -51,23 +51,6 @@ function toStripApps(
     }))
 
   return [...pinned, ...others]
-}
-
-/** Each Appbox's apps by its id. `pins` are in the same order as `cylos`. */
-export function stripAppsByCylo(
-  cylos: { id: number }[],
-  pins: (PinnedApp[] | undefined)[],
-  installedApps: InstalledApp[] = []
-): Map<number, StripApp[]> {
-  return new Map(
-    cylos.map((cylo, index) => [
-      cylo.id,
-      toStripApps(
-        pins[index],
-        installedApps.filter((app) => app.cylo_id === cylo.id)
-      )
-    ])
-  )
 }
 
 interface AppStripProps {

@@ -21,27 +21,59 @@ import {
 } from "@cloudflare/kumo"
 import {
   ArrowUpRightIcon,
+  BookOpenIcon,
+  HardDrivesIcon,
+  HouseIcon,
+  LifebuoyIcon,
   MagnifyingGlassIcon,
   MoonIcon,
+  PlusCircleIcon,
+  PulseIcon,
   ShieldCheckIcon,
   SignOutIcon,
+  StorefrontIcon,
   SunIcon,
   UserCircleIcon,
-  WrenchIcon
+  WrenchIcon,
+  type Icon
 } from "@phosphor-icons/react"
 import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
-import { useAuth } from "@/providers/auth-provider"
-import { isSection, useDashboardNav, type NavLink } from "./dashboard-nav"
+import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
+import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
-import { QuickSearchProvider, useQuickSearch } from "./quick-search"
 import {
-  useSearchGroups,
-  useSiteSearch,
-  type AccountSearchData
-} from "./search-groups"
+  QuickSearchProvider,
+  useQuickSearch,
+  type SearchGroup
+} from "./quick-search"
+import { BILLING_BASE_URL } from "./shared"
 import { usePublicPathname } from "./use-public-pathname"
+
+interface NavLink {
+  label: string
+  href: string
+  external?: boolean
+}
+
+type NavItem = NavLink & { icon: Icon }
+
+/** A parent that opens inline to show its pages, as in Cloudflare's sidebar. */
+interface NavSection {
+  label: string
+  icon: Icon
+  children: NavLink[]
+}
+
+interface NavGroup {
+  label?: string
+  items: (NavItem | NavSection)[]
+}
+
+function isSection(item: NavItem | NavSection): item is NavSection {
+  return "children" in item
+}
 
 export interface AppShellUser {
   name: string
@@ -91,8 +123,8 @@ interface AppShellProps {
    * the account home) or `wide` (1400px, as on catalogue and list pages).
    */
   width?: "narrow" | "wide"
-  /** The account's Appboxes and apps, for the quick search. */
-  search: Omit<AccountSearchData, "isAdmin">
+  /** Page-specific quick search entries (apps, Appboxes). Pages are added here. */
+  search?: SearchGroup[]
   onSignOut?: () => void
   children: React.ReactNode
 }
@@ -313,18 +345,115 @@ export function AppShell({
   title,
   parents = [],
   width = "wide",
-  search,
+  search = [],
   onSignOut,
   children
 }: AppShellProps) {
+  const t = useTranslations("dashboard.sidebar")
   const tShell = useTranslations("kumo.shell")
   const pathname = usePublicPathname()
-  const { isAdmin } = useAuth()
-  const groups = useDashboardNav(isAdmin)
-  const searchGroups = useSearchGroups(useSiteSearch(), { ...search, isAdmin })
+  const dedicatedIpv4 = useDedicatedIpv4Enabled()
+  const connectedApps = useConnectedAppsEnabled()
+
+  const groups: NavGroup[] = [
+    {
+      items: [
+        { label: t("dashboard"), href: kumoRoutes.home, icon: HouseIcon },
+        {
+          label: t("appstore"),
+          href: kumoRoutes.appStore,
+          icon: StorefrontIcon
+        }
+      ]
+    },
+    {
+      label: tShell("manage"),
+      items: [
+        {
+          label: t("appboxes"),
+          icon: HardDrivesIcon,
+          children: [
+            { label: t("appboxes"), href: kumoRoutes.appboxes },
+            { label: t("installed_apps"), href: kumoRoutes.installedApps },
+            { label: t("domains"), href: kumoRoutes.domains },
+            ...(dedicatedIpv4
+              ? [{ label: t("dedicated_ipv4"), href: kumoRoutes.dedicatedIpv4 }]
+              : [])
+          ]
+        },
+        {
+          label: t("account"),
+          icon: UserCircleIcon,
+          children: [
+            { label: t("profile"), href: kumoRoutes.profile },
+            { label: t("two_factor"), href: kumoRoutes.twoFactor },
+            { label: t("api_keys"), href: kumoRoutes.apiKeys },
+            ...(connectedApps
+              ? [{ label: t("connected_apps"), href: kumoRoutes.connectedApps }]
+              : []),
+            { label: t("abuse_reports"), href: kumoRoutes.abuseReports }
+          ]
+        },
+        { label: t("add_appbox"), href: "/", icon: PlusCircleIcon }
+      ]
+    },
+    {
+      label: tShell("help"),
+      items: [
+        {
+          label: t("service_status"),
+          href: "https://status.appbox.co/",
+          icon: PulseIcon,
+          external: true
+        },
+        {
+          label: t("support_billing"),
+          href: `${BILLING_BASE_URL}/`,
+          icon: LifebuoyIcon,
+          external: true
+        },
+        {
+          label: t("knowledgebase"),
+          href: `${BILLING_BASE_URL}/index.php?rp=/knowledgebase`,
+          icon: BookOpenIcon,
+          external: true
+        }
+      ]
+    }
+  ]
 
   const isActive = (link: NavLink) =>
     pathname === link.href || pathname.startsWith(`${link.href}/`)
+
+  const searchGroups: SearchGroup[] = [
+    ...search,
+    {
+      id: "pages",
+      label: tShell("goTo"),
+      items: groups.flatMap((group) =>
+        group.items.flatMap((item) =>
+          isSection(item)
+            ? item.children.map((child) => ({
+                id: `page-${child.href}`,
+                title: child.label,
+                context: item.label,
+                href: child.href,
+                external: child.external,
+                icon: <item.icon size={16} />
+              }))
+            : [
+                {
+                  id: `page-${item.href}`,
+                  title: item.label,
+                  href: item.href,
+                  external: item.external,
+                  icon: <item.icon size={16} />
+                }
+              ]
+        )
+      )
+    }
+  ]
 
   // The remembered state is for the desktop rail only. On small screens the
   // sidebar is a sheet that should start closed on every page.
@@ -335,10 +464,7 @@ export function AppShell({
   const [bar, setBar] = useState<HTMLElement | null>(null)
 
   return (
-    <QuickSearchProvider
-      groups={searchGroups}
-      placeholder={tShell("searchPlaceholder")}
-    >
+    <QuickSearchProvider groups={searchGroups}>
       {/*
         As on Cloudflare's dashboard: the sidebar sits on the page canvas, and
         when minimised it expands over the page while hovered or focused

@@ -41,16 +41,42 @@
   overflow-x: clip;
 }
 
-/* The frame */
+/* The frame, at Cloudflare's widths. As on cloudflare.com, the header, hero,
+   closing band and footer fill 1480px and the other sections a 1200px column.
+   A page with data-frame has no column: blog.cloudflare.com fills 1440px, and
+   Cloudflare's docs fill the window. */
 .ks-frame {
   position: relative;
-  max-width: 1200px;
+  max-width: 1480px;
   margin-inline: auto;
   border-inline: 1px dashed var(--color-kumo-line);
+}
+.ks-frame:has([data-frame="blog"]) {
+  max-width: 1440px;
 }
 .ks-cell {
   position: relative;
   border-top: 1px solid var(--color-kumo-hairline);
+}
+@media (min-width: 1024px) {
+  .ks-page {
+    padding-inline: 8px;
+  }
+  .ks-page:has([data-frame="docs"]) {
+    padding-inline: 0;
+  }
+  .ks-frame:has([data-frame="docs"]) {
+    max-width: none;
+    border-inline: 0;
+  }
+}
+@media (min-width: 1240px) {
+  .ks-frame:not(:has([data-frame]))
+    .ks-cell:not(.ks-hero, .ks-closing, .ks-foot) {
+    max-width: 1200px;
+    margin-inline: auto;
+    border-inline: 1px dashed var(--color-kumo-line);
+  }
 }
 .ks-cell::before,
 .ks-cell::after,
@@ -479,7 +505,8 @@
   display: grid;
   grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 24px;
-  padding: 48px;
+  /* On the docs the footer is as wide as the window, its content isn't */
+  padding: 48px max(48px, 50% - 692px);
 }
 .ks-foot ul {
   display: grid;
@@ -2043,7 +2070,7 @@ button.ks-btn-white {
 .ks-blog-head {
   display: grid;
   gap: 16px;
-  max-width: 48rem;
+  max-width: 46rem;
 }
 .ks-blog-title {
   font-size: clamp(2rem, 1.35rem + 2.2vw, 2.875rem);
@@ -2093,6 +2120,22 @@ button.ks-btn-white {
 .ks-on-this-page a[aria-current] {
   border-inline-start-color: var(--color-kumo-brand);
   color: var(--text-color-kumo-default);
+}
+
+/* The post in the middle of the frame, with "On this page" to its right */
+@media (min-width: 1280px) {
+  .ks-app-body:has(.ks-blog-article) {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+  .ks-blog-article {
+    padding-inline: 16rem 0;
+  }
+  .ks-blog-article > *,
+  .ks-blog-top > *,
+  .ks-blog-end > * {
+    width: 100%;
+    margin-inline: auto;
+  }
 }
 
 /* The post's text */
@@ -3004,5 +3047,38 @@ button.ks-btn-white {
   }
   .ks-doc-pager .ks-doc-next {
     grid-column: 1;
+  }
+}
+
+/* The docs at the widths of Cloudflare's: the columns at the window's edges,
+   and the text in the middle of what is left */
+@media (min-width: 1024px) {
+  .ks-docs[data-frame]::before,
+  .ks-docs[data-frame]::after {
+    display: none;
+  }
+  .ks-docs[data-frame] .ks-docs-home {
+    max-width: 1222px;
+    margin-inline: auto;
+  }
+  .ks-docs[data-frame] :is(.ks-doc-head, .ks-article, .ks-doc-pager) {
+    max-width: 40.5rem;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1280px) {
+  .ks-docs[data-frame] {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .ks-docs[data-frame] .ks-doc {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+  .ks-docs[data-frame] .ks-doc .ks-docs-main {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1536px) {
+  .ks-docs[data-frame] :is(.ks-doc-head, .ks-article, .ks-doc-pager) {
+    max-width: 49rem;
   }
 }
