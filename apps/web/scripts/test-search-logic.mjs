@@ -36,6 +36,7 @@ const groups = [
     items: [
       app("Nginx & PHP 8.3", "site.ada.appboxes.co", "ada"),
       app("Wordpress", "wordpress.ada.appboxes.co", "ada"),
+      app("Files", "box.ada.appboxes.co", "ada"),
       app("Wordpress", "journal.example.com", "media"),
       app("cylo-telegraf", undefined, "media")
     ]
@@ -84,11 +85,16 @@ assert.ok(find("app").startsWith("pages: App Store"))
 assert.equal(domains("wordpress.ada.appboxes.co"), "wordpress.ada.appboxes.co")
 assert.equal(domains("journal"), "journal.example.com")
 assert.equal(domains("example.com"), "journal.example.com")
-assert.equal(domains("ada"), "site.ada.appboxes.co, wordpress.ada.appboxes.co")
+assert.equal(
+  domains("ada"),
+  "site.ada.appboxes.co, wordpress.ada.appboxes.co, box.ada.appboxes.co"
+)
 
 /* The ending every Appbox shares finds nothing by itself */
 assert.equal(domains("appboxes"), "")
 assert.equal(domains(".co"), "journal.example.com")
+// "box" is in that ending too, but this app has it in its own part
+assert.equal(domains("box"), "box.ada.appboxes.co")
 
 /* Every word has to be there, in any order and any part */
 assert.equal(domains("ada wordpress"), "wordpress.ada.appboxes.co")
