@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { useSearchParams } from "next/navigation"
 import { cn, LinkButton } from "@cloudflare/kumo"
 import {
   AppWindowIcon,
@@ -24,6 +23,7 @@ import { directRedditOrderUrl, redditOrderUrl } from "@/lib/reddit-order-url"
 import { hasAdvertisingConsent } from "@/lib/tracking-consent"
 import { kumoRoutes } from "../kumo-routes"
 import { QuestionBand } from "../site-apps/question-band"
+import { useQuestionFromLink } from "../site-apps/use-question-from-link"
 import type { AppIcons, CatalogueApp } from "../site-home/catalogue"
 import { HeroScene } from "../site-home/hero-scene"
 import { InstallScene } from "../site-home/install-scene"
@@ -103,24 +103,6 @@ function SixFacts({
       ))}
     </section>
   )
-}
-
-/** A link such as `?faq=app_slots` opens that question and goes to it. */
-function useQuestionFromLink() {
-  const id = useSearchParams().get("faq")
-
-  useEffect(() => {
-    const question = document.getElementById(`faq-${id}`)
-    if (!(question instanceof HTMLDetailsElement)) return
-    question.open = true
-    document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" })
-
-    // Not the router: asking for the page again would count a second visit.
-    const url = new URL(window.location.href)
-    url.searchParams.delete("faq")
-    url.hash = "faq"
-    window.history.replaceState(null, "", url)
-  }, [id])
 }
 
 export function RedditView({
