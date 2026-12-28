@@ -18,7 +18,7 @@ export default async function KumoSiteLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const search = siteSearchData(locale, await getApps(true))
+  const search = await siteSearchData(locale, await getApps(true))
 
   return (
     <SiteShell search={search} footer={<SiteFooter />}>

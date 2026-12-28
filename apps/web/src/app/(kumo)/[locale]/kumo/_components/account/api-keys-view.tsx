@@ -49,21 +49,6 @@ import { RecentAuthDialog } from "./recent-auth-dialog"
 import { ScopePicker, scopesHintId, ScopeSummary } from "./scope-picker"
 import { When } from "./when"
 
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  title: "API keys",
-  create: "Create API key",
-  editTitle: "Edit API key",
-  revokeTitle: "Revoke API key",
-  confirmRevoke: "Revoke key",
-  secretTitle: "Save your API key",
-  editKey: (name: string) => `Edit ${name}`,
-  revokeKey: (name: string) => `Revoke ${name}`
-} as const
-
 export interface ApiKeysViewProps {
   /** Every API key on the account, revoked and expired ones included. */
   keys: Loadable<ApiKey[]>
@@ -164,6 +149,7 @@ interface RowActionsProps {
 /** Edit and revoke, which only a key that still works can have done to it. */
 function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
   const t = useTranslations("account.apiKeys")
+  const tKumo = useTranslations("kumo.account")
   const disabled = row.status !== "active"
 
   return (
@@ -172,7 +158,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
         size="sm"
         icon={PencilSimpleIcon}
         className="whitespace-nowrap"
-        aria-label={COPY.editKey(row.key.name)}
+        aria-label={tKumo("editName", { name: row.key.name })}
         disabled={disabled}
         onClick={() => onEdit(row.key)}
       >
@@ -183,7 +169,7 @@ function RowActions({ row, onEdit, onRevoke }: RowActionsProps) {
         variant="secondary-destructive"
         icon={TrashIcon}
         className="whitespace-nowrap"
-        aria-label={COPY.revokeKey(row.key.name)}
+        aria-label={tKumo("revokeName", { name: row.key.name })}
         disabled={disabled}
         onClick={() => onRevoke(row.key)}
       >
@@ -319,6 +305,7 @@ export function ApiKeysView({
   onRetryScopes
 }: ApiKeysViewProps) {
   const t = useTranslations("account.apiKeys")
+  const tKumo = useTranslations("kumo.account")
 
   const [sort, setSort] = useState<Sort>(null)
 
@@ -504,7 +491,7 @@ export function ApiKeysView({
 
   const createButton = (
     <Button variant="primary" icon={PlusIcon} onClick={startCreate}>
-      {COPY.create}
+      {tKumo("apiKeys.create")}
     </Button>
   )
 
@@ -514,7 +501,7 @@ export function ApiKeysView({
         <div className="grid max-w-prose gap-1.5">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold">
             <KeyIcon aria-hidden="true" size={24} />
-            {COPY.title}
+            {tKumo("apiKeys.title")}
           </h1>
           <p className="text-kumo-subtle">{t("description")}</p>
         </div>
@@ -640,7 +627,7 @@ export function ApiKeysView({
           <form onSubmit={submitCreate} className="grid grid-cols-1 gap-5">
             <div className="grid gap-1.5">
               <Dialog.Title className="text-lg font-semibold">
-                {COPY.create}
+                {tKumo("apiKeys.create")}
               </Dialog.Title>
               <Dialog.Description className="text-kumo-subtle">
                 {t("createDescription")}
@@ -704,7 +691,7 @@ export function ApiKeysView({
                     : undefined
                 }
               >
-                {COPY.create}
+                {tKumo("apiKeys.create")}
               </Button>
             </div>
           </form>
@@ -734,7 +721,7 @@ export function ApiKeysView({
           <div className="grid gap-1.5">
             <Dialog.Title className="flex items-center gap-2 text-lg font-semibold">
               <KeyIcon aria-hidden="true" size={20} />
-              {COPY.secretTitle}
+              {tKumo("apiKeys.secretTitle")}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
               {t("secretDescription")}
@@ -776,7 +763,7 @@ export function ApiKeysView({
           <form onSubmit={submitEdit} className="grid grid-cols-1 gap-5">
             <div className="grid gap-1.5">
               <Dialog.Title className="text-lg font-semibold">
-                {COPY.editTitle}
+                {tKumo("apiKeys.editTitle")}
               </Dialog.Title>
               <Dialog.Description className="text-kumo-subtle">
                 {t("editDescription")}
@@ -842,7 +829,7 @@ export function ApiKeysView({
         <Dialog className="grid grid-cols-1 gap-5 px-6 py-5">
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
-              {COPY.revokeTitle}
+              {tKumo("apiKeys.revokeTitle")}
             </Dialog.Title>
             <Dialog.Description className="text-kumo-subtle">
               {t("revokeDescription")}
@@ -872,7 +859,7 @@ export function ApiKeysView({
               disabled={revoking}
               loading={revoking}
             >
-              {COPY.confirmRevoke}
+              {tKumo("apiKeys.confirmRevoke")}
             </Button>
           </div>
         </Dialog>

@@ -119,6 +119,8 @@
 }
 .ks-hero-copy {
   display: grid;
+  /* As wide as the column, however long the longest line of a translation is. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 22px;
   padding: 64px 40px 64px 48px;

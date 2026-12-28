@@ -43,6 +43,7 @@ export function BaseDomainSelector({
   onSelect
 }: BaseDomainSelectorProps) {
   const t = useTranslations("appstore")
+  const tCommon = useTranslations("kumo.common")
   const [domains, setDomains] = useState<DomainOption[]>([])
   const [loadingDomains, setLoadingDomains] = useState(false)
   const [domainSearch, setDomainSearch] = useState("")
@@ -262,7 +263,7 @@ export function BaseDomainSelector({
                 />
                 {loadingDomains ? (
                   <div className="flex items-center justify-center py-4 text-kumo-subtle">
-                    <Loader size="sm" />
+                    <Loader size="sm" aria-label={tCommon("loading")} />
                   </div>
                 ) : filteredDomains.length === 0 && domainSearch ? (
                   <p className="px-3.5 py-2 text-kumo-subtle">

@@ -30,16 +30,8 @@ import { InstalledAppDevPanel } from "../../_dev/installed-app-dev-panel"
 import { useAccountShell } from "../../_lib/use-account-shell"
 import { AppShell } from "../../../_components/app-shell"
 import type { CrumbSource } from "../../../_components/breadcrumb-flow"
-import { COPY as IPV4_COPY } from "../../../_components/dedicated-ipv4/copy"
 import { InstalledAppView } from "../../../_components/installed/installed-app-view"
 import { kumoRoutes } from "../../../_components/kumo-routes"
-
-const COPY = {
-  installedApps: "Installed apps",
-  fallbackTitle: "Installed app",
-  appboxes: "Appboxes",
-  domains: "Custom domains"
-} as const
 
 interface Crumb {
   label: string
@@ -56,9 +48,13 @@ function trailFrom(
   from: string | undefined,
   app: InstalledApp | undefined,
   catalogueApp: { id: number; display_name: string } | undefined,
-  appStoreTitle: string
+  appStoreTitle: string,
+  tAll: (key: string) => string
 ): Crumb[] {
-  const appboxes = { label: COPY.appboxes, href: kumoRoutes.appboxes }
+  const appboxes = {
+    label: tAll("dashboard.sidebar.appboxes"),
+    href: kumoRoutes.appboxes
+  }
   const appStore = { label: appStoreTitle, href: kumoRoutes.appStore }
   const trails: Record<CrumbSource, Crumb[]> = {
     home: [],
@@ -69,9 +65,14 @@ function trailFrom(
           { label: app.cylo_name, href: kumoRoutes.appbox(app.cylo_id) }
         ]
       : [appboxes],
-    domains: [{ label: COPY.domains, href: kumoRoutes.domains }],
+    domains: [
+      {
+        label: tAll("kumo.installed.customDomains"),
+        href: kumoRoutes.domains
+      }
+    ],
     "dedicated-ipv4": [
-      { label: IPV4_COPY.title, href: kumoRoutes.dedicatedIpv4 }
+      { label: tAll("kumo.ipv4.title"), href: kumoRoutes.dedicatedIpv4 }
     ],
     "appstore-app": catalogueApp
       ? [
@@ -85,7 +86,12 @@ function trailFrom(
   }
   return from && Object.hasOwn(trails, from)
     ? trails[from as CrumbSource]
-    : [{ label: COPY.installedApps, href: kumoRoutes.installedApps }]
+    : [
+        {
+          label: tAll("kumo.installed.title"),
+          href: kumoRoutes.installedApps
+        }
+      ]
 }
 
 interface KumoInstalledAppPageProps {
@@ -107,6 +113,7 @@ export default function KumoInstalledAppPage({
   const appId = Number(id)
   const t = useTranslations("appboxmanager.appDetail")
   const tAppStore = useTranslations("appstore")
+  const tAll = useTranslations()
   const router = useRouter()
   const { shell } = useAccountShell()
 
@@ -320,13 +327,13 @@ export default function KumoInstalledAppPage({
   const crumbTitle =
     isLoading || catalogueLoading
       ? undefined
-      : (app?.display_name ?? COPY.fallbackTitle)
+      : (app?.display_name ?? tAll("kumo.installed.fallbackTitle"))
 
   return (
     <AppShell
       width="wide"
       title={crumbTitle}
-      parents={trailFrom(from, app, catalogueApp, tAppStore("title"))}
+      parents={trailFrom(from, app, catalogueApp, tAppStore("title"), tAll)}
       currentDesignHref={ROUTES.INSTALLED_APP_DETAIL(appId)}
       {...shell}
     >

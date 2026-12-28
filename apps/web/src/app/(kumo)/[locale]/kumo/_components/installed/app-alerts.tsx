@@ -107,10 +107,11 @@ function ProgressBanner({
   label: string
   description: string
 }) {
+  const tCommon = useTranslations("kumo.common")
   return (
     <div role="status">
       <Banner
-        icon={<Loader size="sm" />}
+        icon={<Loader size="sm" aria-label={tCommon("loading")} />}
         title={label}
         description={description}
       />
@@ -150,6 +151,8 @@ export function MigrationNotice({
   offlineMessage,
   fallbackMessage
 }: MigrationNoticeProps) {
+  const tCommon = useTranslations("kumo.common")
+  const tk = useTranslations("kumo.installed")
   const relativeTime = useRelativeTime()
   const hasProgress =
     typeof progress === "number" && typeof live === "boolean" && !!phase
@@ -191,13 +194,13 @@ export function MigrationNotice({
                 appearance="dot"
                 className="ms-auto"
               >
-                {live ? "live" : "offline"}
+                {live ? tk("liveBadge") : tk("offlineBadge")}
               </Badge>
             </div>
 
             {!phaseIsDuplicateDescription && (
               <div className="flex items-center gap-2 text-kumo-subtle">
-                <Loader size="sm" />
+                <Loader size="sm" aria-label={tCommon("loading")} />
                 {phase}
               </div>
             )}
@@ -208,7 +211,7 @@ export function MigrationNotice({
                   {shouldShowEta(eta) && (
                     <>
                       <ClockIcon aria-hidden="true" size={14} />
-                      ETA {relativeTime(eta!)}
+                      {tk("eta", { time: relativeTime(eta!) })}
                     </>
                   )}
                 </span>
@@ -241,7 +244,7 @@ export function MigrationNotice({
           </div>
         ) : (
           <div className="flex items-center gap-2 text-kumo-subtle">
-            <Loader size="sm" />
+            <Loader size="sm" aria-label={tCommon("loading")} />
             {fallbackMessage}
           </div>
         )}
