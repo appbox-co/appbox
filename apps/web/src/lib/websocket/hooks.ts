@@ -61,9 +61,6 @@ function notificationToastVariant(
   const errors = new Set([
     "hwfailure.newfailure",
     "criticalalert.newalert",
-    "instance.install_failed",
-    // A setup app that couldn't be installed for lack of free slots
-    "cylo.error",
     "cylo.userlowquota",
     "cylo.brokenmount",
     "abuse.abuse_unresolvable",
@@ -355,12 +352,9 @@ export function useWsQueryInvalidation(wsContext?: {
               })
               // Slot usage is tracked on cylo summaries/details, not instance lists.
               queryClient.invalidateQueries({ queryKey: queryKeys.cylos.all })
-            } else if (
-              notif.action === "add" ||
-              notif.action === "install_failed"
-            ) {
-              // Install finished or failed: refresh both instance metadata (e.g.
-              // installed date, status) and appbox slot counters.
+            } else if (notif.action === "add") {
+              // Install finished: refresh both instance metadata (e.g. installed date)
+              // and appbox slot counters.
               queryClient.invalidateQueries({
                 queryKey: queryKeys.installedApps.all
               })

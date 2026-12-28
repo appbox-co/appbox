@@ -6,7 +6,7 @@ import { notFound } from "next/navigation"
 import { Analytics } from "@/components/marketing/analytics"
 import { ConsentTags, GoogleTag } from "@/components/shared/site-tags"
 import { siteConfig } from "@/config/site"
-import { routing } from "@/i18n/routing-config"
+import { localeDirection, routing } from "@/i18n/routing-config"
 import { fontSans } from "@/lib/fonts"
 import { PostHogProvider } from "@/providers/posthog-provider"
 import "@/styles/consent-banner.css"
@@ -35,11 +35,15 @@ export async function KumoDocument({
   // page renders dynamically.
   setRequestLocale(locale)
   const messages = await getMessages()
-  const dir = locale === "ar" || locale === "ur" ? "rtl" : "ltr"
 
   return (
     // data-theme="appbox": Appbox's colours and shapes over Kumo's defaults (kumo.css).
-    <html lang={locale} dir={dir} data-theme="appbox" suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={localeDirection(locale)}
+      data-theme="appbox"
+      suppressHydrationWarning
+    >
       <head>
         <meta name="apple-mobile-web-app-title" content={siteConfig.name} />
         {tracking ? (

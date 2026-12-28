@@ -239,7 +239,7 @@ export function InstalledAppView({
                   href={`https://${app.domain}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="max-w-full truncate font-mono text-[0.9em] text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
+                  className="min-w-0 font-mono text-[0.9em] wrap-anywhere text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
                 >
                   {app.domain}
                 </a>
