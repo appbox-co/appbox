@@ -9,8 +9,8 @@ import type { SiteSearchData } from "./site-search"
 import { useVisitorAccount } from "./use-visitor-account"
 
 /**
- * The public pages' frame: the header, the ⌘K search, and the dashed column
- * every section sits in.
+ * The public pages' frame: the header, the ⌘K search, and the sections, at the
+ * widths kumo-site.css gives each kind of page.
  */
 export function SiteShell({
   search,
