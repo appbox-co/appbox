@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Katere varnostne funkcije ponujate?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Varnost jemljemo resno in uvajamo več plasti zaščite za varovanje vaših podatkov:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Vsak Appbox teče v svojem peskovniku za izolacijo vaših podatkov</li><li>Vse povezave uporabljajo HTTPS, ki šifrira podatke med prenosom</li><li>Neomejeni računi VPN (za ustrezne pakete) vam omogočajo usmerjanje prometa prek Appbox</li><li>Dnevno brisanje dnevnikov (FTP, SSH, HTTP, VPN itd.) za dodatno zasebnost</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Varnost jemljemo resno in uvajamo več plasti zaščite za varovanje vaših podatkov:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Vsak Appbox teče v svojem peskovniku za izolacijo vaših podatkov</li><li>Spletni promet do vašega Appboxa uporablja HTTPS, ki šifrira podatke med prenosom</li><li>Neomejeni računi VPN (za ustrezne pakete) vam omogočajo usmerjanje prometa prek Appbox</li><li>Dnevno brisanje dnevnikov (FTP, SSH, HTTP, VPN itd.) za dodatno zasebnost</li></ul>"
         },
         "data_access": {
           "title": "Kako lahko dostopam do podatkov Appbox iz svojega računalnika?",
@@ -2315,7 +2315,7 @@
       "installText": "Odprtokodne aplikacije je pogosto zapleteno namestiti. V Appboxu izberete, kje aplikacija teče, njen naslov in geslo, nato kliknete namestitev. Za preostalo poskrbi Appbox.",
       "installLink": "Brskaj po trgovini z aplikacijami",
       "boostHeading": "App Boost.<quiet>Več moči za eno aplikacijo.</quiet>",
-      "boostText": "Eni aplikaciji dodelite več CPU in RAM iz prostih mest za aplikacije. Paketa vam ni treba menjati, aplikacije Docker pa nove vire dobijo brez ponovnega zagona.",
+      "boostText": "Eni aplikaciji dodelite več CPU in RAM iz prostih mest za aplikacije. Paketa vam ni treba menjati, aplikacije pa nove vire dobijo samodejno (VPS je treba znova zagnati).",
       "boostLink": "Preberite o App Boost",
       "serversHeading": "Navidezni zasebni strežniki.<quiet>Linux in Windows.</quiet>",
       "serversText": "Vsak VPS je polnopraven navidezni stroj KVM z root dostopom in konzolo na nadzorni plošči, zato se ne morete zakleniti ven. Zaženite Docker, pakete snap, flatpak ali katero koli programsko opremo za Windows.",
@@ -2324,11 +2324,11 @@
       "windowsText": "Povežite se prek RDP s skrbniškim dostopom. Vaši podatki iz Appboxa so na pogonu Z:.",
       "serversLink": "Preberite objave Launch Week",
       "connectedTitle": "Povezane aplikacije",
-      "connectedText": "Aplikacije si delijo shrambo in komunicirajo prek zasebnega lokalnega mostu, zato prenos pristane tam, kjer ga vidi vaš predstavnostni strežnik.",
+      "connectedText": "Aplikacije si delijo shrambo in komunicirajo prek zasebnega lokalnega mostu, zato vsa komunikacija med njimi ostane lokalna in je nihče drug ne more videti.",
       "assistantTitle": "Vaš pomočnik AI",
-      "assistantText": "OpenClaw teče v vašem Appboxu in odgovarja v aplikacijah za klepet, ki jih že uporabljate, z vašimi datotekami in zbirkami podatkov pri roki.",
+      "assistantText": "OpenClaw teče v vašem Appboxu in odgovarja v aplikacijah za klepet, ki jih že uporabljate, na primer v WhatsAppu, z datotekami in zbirkami podatkov v vašem Appboxu.",
       "sovereignTitle": "Suvereni oblak",
-      "sovereignText": "Strojna oprema Open Compute po meri in omrežje, ki ga upravljamo sami, zato pod vašimi aplikacijami ni tujega oblaka.",
+      "sovereignText": "Vaše aplikacije tečejo na strojni opremi po meri in v našem lastnem omrežju (imamo svojega ponudnika interneta), zato pri tem ni tujega oblaka.",
       "appsHeading": "{count, plural, =0 {Aplikacije, pripravljene za zagon.} one {# aplikacija, pripravljena za zagon.} two {# aplikaciji, pripravljeni za zagon.} few {# aplikacije, pripravljene za zagon.} other {# aplikacij, pripravljenih za zagon.}}<quiet>Vse se namestijo na enak način.</quiet>",
       "appsText": "Predstavnostni strežniki, zbirke podatkov, razvojna orodja, klepet in sinhronizacija datotek ter navidezni stroji Linux in Windows.",
       "plansHeading": "Paketi vseh velikosti.<quiet>Izberite shrambo in mesta za aplikacije, ki jih potrebujete.</quiet>",

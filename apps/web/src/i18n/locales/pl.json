@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Jakie funkcje bezpieczeństwa oferujecie?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Poważnie traktujemy bezpieczeństwo, wdrażając wiele warstw ochrony Twoich danych:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Każdy Appbox działa we własnej piaskownicy, aby izolować Twoje dane</li><li>Wszystkie połączenia używają HTTPS, szyfrując dane w tranzycie</li><li>Nielimitowane konta VPN (dla kwalifikujących się pakietów) pozwalają kierować ruch przez Appbox</li><li>Codzienne usuwanie logów (FTP, SSH, HTTP, VPN itd.) dla dodatkowej prywatności</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Poważnie traktujemy bezpieczeństwo, wdrażając wiele warstw ochrony Twoich danych:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Każdy Appbox działa we własnej piaskownicy, aby izolować Twoje dane</li><li>Ruch WWW do Twojego Appboxa używa HTTPS, szyfrując dane w tranzycie</li><li>Nielimitowane konta VPN (dla kwalifikujących się pakietów) pozwalają kierować ruch przez Appbox</li><li>Codzienne usuwanie logów (FTP, SSH, HTTP, VPN itd.) dla dodatkowej prywatności</li></ul>"
         },
         "data_access": {
           "title": "Jak mogę uzyskać dostęp do danych Appbox z komputera?",
@@ -2315,7 +2315,7 @@
       "installText": "Aplikacje open source często trudno zainstalować. W Appbox wybierasz, gdzie działa aplikacja, jej adres i hasło, a potem klikasz „Zainstaluj”. Resztę konfiguruje Appbox.",
       "installLink": "Przeglądaj sklep z aplikacjami",
       "boostHeading": "App Boost.<quiet>Więcej mocy dla jednej aplikacji.</quiet>",
-      "boostText": "Daj jednej aplikacji więcej CPU i RAM z wolnych slotów aplikacji. Nie musisz zmieniać planu, a aplikacje Docker dostają nowe zasoby bez restartu.",
+      "boostText": "Daj jednej aplikacji więcej CPU i RAM z wolnych slotów aplikacji. Nie musisz zmieniać planu, a aplikacje automatycznie dostają nowe zasoby (VPS wymaga restartu).",
       "boostLink": "Przeczytaj o App Boost",
       "serversHeading": "Wirtualne serwery prywatne.<quiet>Linux i Windows.</quiet>",
       "serversText": "Każdy VPS to pełna maszyna wirtualna KVM z dostępem root i konsolą w panelu, więc nie zablokujesz sobie dostępu. Uruchamiaj Docker, pakiety snap, flatpak lub dowolne programy dla Windows.",
@@ -2324,11 +2324,11 @@
       "windowsText": "Łącz się przez RDP z uprawnieniami administratora. Dane z Appboxa znajdziesz na dysku Z:.",
       "serversLink": "Przeczytaj wpisy z Launch Week",
       "connectedTitle": "Połączone aplikacje",
-      "connectedText": "Aplikacje współdzielą pamięć masową i komunikują się przez prywatny lokalny mostek, więc pobrane pliki trafiają tam, gdzie widzi je Twój serwer multimediów.",
+      "connectedText": "Aplikacje współdzielą pamięć masową i komunikują się przez prywatny lokalny mostek, więc cała komunikacja między nimi pozostaje lokalna i nikt inny jej nie widzi.",
       "assistantTitle": "Twój asystent AI",
-      "assistantText": "OpenClaw działa na Twoim Appboxie i odpowiada w komunikatorach, których już używasz, mając pod ręką Twoje pliki i bazy danych.",
+      "assistantText": "OpenClaw działa na Twoim Appboxie i odpowiada w komunikatorach, których już używasz, takich jak WhatsApp, korzystając z plików i baz danych na Twoim Appboxie.",
       "sovereignTitle": "Suwerenna chmura",
-      "sovereignText": "Własny sprzęt Open Compute i sieć, którą sami prowadzimy, więc pod Twoimi aplikacjami nie ma cudzej chmury.",
+      "sovereignText": "Twoje aplikacje działają na sprzęcie zbudowanym na zamówienie i w naszej własnej sieci (prowadzimy własnego dostawcę internetu), więc nie ma w tym cudzej chmury.",
       "appsHeading": "{count, plural, =0 {Aplikacje gotowe do uruchomienia.} one {# aplikacja gotowa do uruchomienia.} few {# aplikacje gotowe do uruchomienia.} many {# aplikacji gotowych do uruchomienia.} other {# aplikacji gotowej do uruchomienia.}}<quiet>Każdą instaluje się tak samo.</quiet>",
       "appsText": "Serwery multimediów, bazy danych, narzędzia deweloperskie, czat i synchronizacja plików, a do tego maszyny wirtualne z Linuksem i Windowsem.",
       "plansHeading": "Plany w każdym rozmiarze.<quiet>Wybierz tyle pamięci masowej i slotów aplikacji, ile potrzebujesz.</quiet>",

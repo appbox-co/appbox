@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Koje sigurnosne značajke nudite?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Sigurnost shvaćamo ozbiljno i primjenjujemo više slojeva zaštite kako bismo zaštitili vaše podatke:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Svaki Appbox radi u vlastitom sandboxu kako bi izolirao vaše podatke</li><li>Sve veze koriste HTTPS, čime se šifriraju podaci u prijenosu</li><li>Neograničeni VPN računi (za kvalificirajuće pakete) omogućuju vam usmjeravanje prometa kroz Appbox</li><li>Dnevno brisanje logova (FTP, SSH, HTTP, VPN itd.) za dodatnu privatnost</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Sigurnost shvaćamo ozbiljno i primjenjujemo više slojeva zaštite kako bismo zaštitili vaše podatke:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Svaki Appbox radi u vlastitom sandboxu kako bi izolirao vaše podatke</li><li>Web promet prema vašem Appboxu koristi HTTPS, čime se šifriraju podaci u prijenosu</li><li>Neograničeni VPN računi (za kvalificirajuće pakete) omogućuju vam usmjeravanje prometa kroz Appbox</li><li>Dnevno brisanje logova (FTP, SSH, HTTP, VPN itd.) za dodatnu privatnost</li></ul>"
         },
         "data_access": {
           "title": "Kako mogu pristupiti svojim Appbox podacima s računala?",
@@ -2315,7 +2315,7 @@
       "installText": "Aplikacije otvorenog koda često je složeno instalirati. Na Appboxu odaberete gdje će aplikacija raditi, njezinu adresu i lozinku pa kliknete „Instaliraj“. Appbox postavlja sve ostalo.",
       "installLink": "Pregledaj Trgovinu aplikacija",
       "boostHeading": "App Boost.<quiet>Više snage za jednu aplikaciju.</quiet>",
-      "boostText": "Dodijelite jednoj aplikaciji više CPU-a i RAM-a iz slobodnih app slotova. Ne morate mijenjati plan, a Docker aplikacije preuzimaju nove resurse bez ponovnog pokretanja.",
+      "boostText": "Dodijelite jednoj aplikaciji više CPU-a i RAM-a iz slobodnih app slotova. Ne morate mijenjati plan, a aplikacije automatski preuzimaju nove resurse (VPS treba ponovno pokrenuti).",
       "boostLink": "Saznajte više o App Boostu",
       "serversHeading": "Virtualni privatni serveri.<quiet>Linux i Windows.</quiet>",
       "serversText": "Svaki VPS je potpuni KVM virtualni stroj s root pristupom i konzolom na nadzornoj ploči, pa ne možete ostati zaključani izvan njega. Pokrećite Docker, snap i flatpak pakete ili bilo koji Windows softver koji trebate.",
@@ -2324,11 +2324,11 @@
       "windowsText": "Spojite se putem RDP-a s administratorskim pristupom. Podaci s vašeg Appboxa nalaze se na disku Z:.",
       "serversLink": "Pročitaj objave iz tjedna lansiranja",
       "connectedTitle": "Povezane aplikacije",
-      "connectedText": "Aplikacije dijele pohranu i komuniciraju preko privatnog lokalnog mosta, pa preuzeta datoteka stiže tamo gdje je vidi vaš medijski server.",
+      "connectedText": "Aplikacije dijele pohranu i komuniciraju preko privatnog lokalnog mosta, pa sva komunikacija među njima ostaje lokalna i nitko drugi je ne može vidjeti.",
       "assistantTitle": "Vaš AI asistent",
-      "assistantText": "OpenClaw radi na vašem Appboxu i odgovara u aplikacijama za razgovor koje već koristite, a vaše datoteke i baze podataka su mu pri ruci.",
+      "assistantText": "OpenClaw radi na vašem Appboxu i odgovara u aplikacijama za razgovor koje već koristite, poput WhatsAppa, služeći se datotekama i bazama podataka na vašem Appboxu.",
       "sovereignTitle": "Suvereni oblak",
-      "sovereignText": "Prilagođeni Open Compute hardver i mreža kojom sami upravljamo, pa pod vašim aplikacijama nema tuđeg oblaka.",
+      "sovereignText": "Vaše aplikacije rade na prilagođenom hardveru i u našoj vlastitoj mreži (imamo vlastitog pružatelja internetskih usluga), pa u tome nema tuđeg oblaka.",
       "appsHeading": "{count, plural, =0 {Aplikacije spremne za postavljanje.} one {# aplikacija spremna za postavljanje.} few {# aplikacije spremne za postavljanje.} other {# aplikacija spremnih za postavljanje.}}<quiet>Sve se instaliraju na isti način.</quiet>",
       "appsText": "Medijski serveri, baze podataka, razvojni alati, chat i sinkronizacija datoteka te Linux i Windows virtualni strojevi.",
       "plansHeading": "Planovi za svaku veličinu.<quiet>Odaberite pohranu i app slotove koji vam trebaju.</quiet>",

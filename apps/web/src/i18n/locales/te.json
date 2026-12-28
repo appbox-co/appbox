@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "మీరు ఏ security features అందిస్తారు?",
-          "content": "<p class=\"mb-4 leading-relaxed\">మీ data ను రక్షించడానికి మేము security ను serious గా తీసుకుని అనేక protection layers అమలు చేస్తాము:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>ప్రతి Appbox తన స్వంత sandbox లో run అవుతూ మీ data ను isolate చేస్తుంది</li><li>అన్ని connections HTTPS ఉపయోగిస్తాయి, transit లో data encrypt అవుతుంది</li><li>Unlimited VPN accounts (qualifying packages కోసం) మీ traffic ను Appbox ద్వారా route చేయడానికి సహాయపడతాయి</li><li>అదనపు privacy కోసం daily log deletion (FTP, SSH, HTTP, VPN, etc.)</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">మీ data ను రక్షించడానికి మేము security ను serious గా తీసుకుని అనేక protection layers అమలు చేస్తాము:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>ప్రతి Appbox తన స్వంత sandbox లో run అవుతూ మీ data ను isolate చేస్తుంది</li><li>మీ Appboxకు వచ్చే web traffic HTTPS ఉపయోగిస్తుంది, transit లో data encrypt అవుతుంది</li><li>Unlimited VPN accounts (qualifying packages కోసం) మీ traffic ను Appbox ద్వారా route చేయడానికి సహాయపడతాయి</li><li>అదనపు privacy కోసం daily log deletion (FTP, SSH, HTTP, VPN, etc.)</li></ul>"
         },
         "data_access": {
           "title": "నా computer నుండి నా Appbox data ను ఎలా access చేయాలి?",
@@ -2315,7 +2315,7 @@
       "installText": "ఓపెన్-సోర్స్ యాప్‌లను ఇన్‌స్టాల్ చేయడం తరచూ క్లిష్టంగా ఉంటుంది. Appboxలో యాప్ ఎక్కడ నడవాలి, దాని అడ్రస్, పాస్‌వర్డ్ మీరు ఎంచుకుని ఇన్‌స్టాల్ క్లిక్ చేస్తారు. మిగతా సెటప్ Appbox చేస్తుంది.",
       "installLink": "యాప్ స్టోర్ చూడండి",
       "boostHeading": "App Boost.<quiet>ఒక యాప్‌కు ఎక్కువ శక్తి.</quiet>",
-      "boostText": "మీ ఖాళీ యాప్ స్లాట్‌ల నుండి ఒక యాప్‌కు ఎక్కువ CPU, RAM ఇవ్వండి. ప్లాన్ మార్చాల్సిన అవసరం లేదు, Docker యాప్‌లు రీస్టార్ట్ లేకుండానే కొత్త రిసోర్స్‌లను తీసుకుంటాయి.",
+      "boostText": "మీ ఖాళీ యాప్ స్లాట్‌ల నుండి ఒక యాప్‌కు ఎక్కువ CPU, RAM ఇవ్వండి. ప్లాన్ మార్చాల్సిన అవసరం లేదు, యాప్‌లు కొత్త రిసోర్స్‌లను ఆటోమేటిక్‌గా తీసుకుంటాయి (VPSలను రీస్టార్ట్ చేయాలి).",
       "boostLink": "App Boost గురించి చదవండి",
       "serversHeading": "వర్చువల్ ప్రైవేట్ సర్వర్‌లు.<quiet>Linux, Windows.</quiet>",
       "serversText": "ప్రతి VPS root యాక్సెస్, డాష్‌బోర్డ్‌లో కన్సోల్ ఉన్న పూర్తి KVM వర్చువల్ మెషీన్, కాబట్టి మీరు ఎప్పటికీ లాక్ అవుట్ కారు. Docker, snaps, flatpaks లేదా మీకు కావాల్సిన ఏ Windows సాఫ్ట్‌వేర్‌నైనా నడపండి.",
@@ -2324,11 +2324,11 @@
       "windowsText": "అడ్మిన్ యాక్సెస్‌తో RDP ద్వారా కనెక్ట్ అవ్వండి. మీ Appbox డేటా Z: డ్రైవ్‌లో ఉంటుంది.",
       "serversLink": "లాంచ్ వీక్ పోస్ట్‌లు చదవండి",
       "connectedTitle": "అనుసంధానమైన యాప్‌లు",
-      "connectedText": "యాప్‌లు స్టోరేజ్‌ను పంచుకుంటాయి, ప్రైవేట్ లోకల్ బ్రిడ్జ్ ద్వారా కమ్యూనికేట్ చేసుకుంటాయి, కాబట్టి డౌన్‌లోడ్ మీ మీడియా సర్వర్‌కు కనిపించే చోటే చేరుతుంది.",
+      "connectedText": "యాప్‌లు స్టోరేజ్‌ను పంచుకుంటాయి, ప్రైవేట్ లోకల్ బ్రిడ్జ్ ద్వారా కమ్యూనికేట్ చేసుకుంటాయి, కాబట్టి వాటి మధ్య కమ్యూనికేషన్ అంతా లోకల్‌గానే ఉంటుంది, మరెవరూ దాన్ని చూడలేరు.",
       "assistantTitle": "మీ AI అసిస్టెంట్",
-      "assistantText": "OpenClaw మీ Appboxలో నడుస్తుంది, మీరు ఇప్పటికే వాడుతున్న చాట్ యాప్‌లలో సమాధానం ఇస్తుంది. మీ ఫైల్‌లు, డేటాబేస్‌లు దానికి అందుబాటులో ఉంటాయి.",
+      "assistantText": "OpenClaw మీ Appboxలో నడుస్తుంది, WhatsApp వంటి మీరు ఇప్పటికే వాడుతున్న చాట్ యాప్‌లలో సమాధానం ఇస్తుంది. దీనికి మీ Appboxలోని ఫైల్‌లు, డేటాబేస్‌లను ఉపయోగిస్తుంది.",
       "sovereignTitle": "సావరిన్ క్లౌడ్",
-      "sovereignText": "కస్టమ్ Open Compute హార్డ్‌వేర్, మేము నడిపే నెట్‌వర్క్, కాబట్టి మీ యాప్‌ల కింద మరెవరి క్లౌడ్ లేదు.",
+      "sovereignText": "మీ యాప్‌లు కస్టమ్ హార్డ్‌వేర్‌పై, మా సొంత నెట్‌వర్క్‌లో నడుస్తాయి (మా ISPని మేమే నడుపుతాము), కాబట్టి ఇందులో మరెవరి క్లౌడ్ ప్రమేయం లేదు.",
       "appsHeading": "{count, plural, =0 {డిప్లాయ్‌కు సిద్ధంగా ఉన్న యాప్‌లు.} one {# యాప్, డిప్లాయ్‌కు సిద్ధం.} other {# యాప్‌లు, డిప్లాయ్‌కు సిద్ధం.}}<quiet>ప్రతిదీ ఒకే విధంగా ఇన్‌స్టాల్ అవుతుంది.</quiet>",
       "appsText": "మీడియా సర్వర్‌లు, డేటాబేస్‌లు, డెవ్ టూల్స్, చాట్, ఫైల్ సింక్, అలాగే Linux, Windows వర్చువల్ మెషీన్‌లు.",
       "plansHeading": "ప్రతి అవసరానికి ప్లాన్‌లు.<quiet>మీకు కావాల్సిన స్టోరేజ్, యాప్ స్లాట్‌లు ఎంచుకోండి.</quiet>",

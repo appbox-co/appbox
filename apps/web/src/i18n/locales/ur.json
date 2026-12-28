@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "آپ کون سی security features دیتے ہیں؟",
-          "content": "<p class=\"mb-4 leading-relaxed\">ہم security کو سنجیدگی سے لیتے ہیں اور آپ کے data کی حفاظت کے لیے protection کی کئی layers نافذ کرتے ہیں:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>ہر Appbox آپ کے data کو isolate کرنے کے لیے اپنی sandbox میں چلتا ہے</li><li>تمام connections HTTPS استعمال کرتے ہیں، جس سے data transit میں encrypted رہتا ہے</li><li>Unlimited VPN accounts (qualifying packages کے لیے) آپ کو اپنی traffic Appbox کے ذریعے route کرنے دیتے ہیں</li><li>اضافی privacy کے لیے daily log deletion (FTP, SSH, HTTP, VPN, etc.)</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">ہم security کو سنجیدگی سے لیتے ہیں اور آپ کے data کی حفاظت کے لیے protection کی کئی layers نافذ کرتے ہیں:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>ہر Appbox آپ کے data کو isolate کرنے کے لیے اپنی sandbox میں چلتا ہے</li><li>آپ کے Appbox تک web traffic HTTPS استعمال کرتی ہے، جس سے data transit میں encrypted رہتا ہے</li><li>Unlimited VPN accounts (qualifying packages کے لیے) آپ کو اپنی traffic Appbox کے ذریعے route کرنے دیتے ہیں</li><li>اضافی privacy کے لیے daily log deletion (FTP, SSH, HTTP, VPN, etc.)</li></ul>"
         },
         "data_access": {
           "title": "میں اپنے computer سے Appbox data تک کیسے رسائی حاصل کروں؟",
@@ -2315,7 +2315,7 @@
       "installText": "اوپن سورس ایپس انسٹال کرنا اکثر پیچیدہ ہوتا ہے۔ Appbox پر آپ منتخب کرتے ہیں کہ ایپ کہاں چلے، اس کا پتہ اور پاس ورڈ کیا ہو، پھر انسٹال پر کلک کرتے ہیں۔ باقی سب Appbox سیٹ کر دیتا ہے۔",
       "installLink": "ایپ اسٹور دیکھیں",
       "boostHeading": "App Boost۔<quiet>ایک ایپ کے لیے زیادہ طاقت۔</quiet>",
-      "boostText": "اپنے فالتو App Slots سے کسی ایک ایپ کو مزید CPU اور RAM دیں۔ پلان بدلنے کی ضرورت نہیں، اور Docker ایپس دوبارہ شروع ہوئے بغیر نئے وسائل استعمال کرنے لگتی ہیں۔",
+      "boostText": "اپنے فالتو App Slots سے کسی ایک ایپ کو مزید CPU اور RAM دیں۔ پلان بدلنے کی ضرورت نہیں، اور ایپس نئے وسائل خود بخود استعمال کرنے لگتی ہیں (VPS کو دوبارہ شروع کرنا پڑتا ہے)۔",
       "boostLink": "App Boost کے بارے میں پڑھیں",
       "serversHeading": "ورچوئل پرائیویٹ سرورز۔<quiet>Linux اور Windows۔</quiet>",
       "serversText": "ہر VPS ایک مکمل KVM ورچوئل مشین ہے جس میں root رسائی اور ڈیش بورڈ میں کنسول ملتا ہے، اس لیے آپ کبھی باہر لاک نہیں ہوتے۔ Docker، snaps، flatpaks یا اپنی ضرورت کا کوئی بھی Windows سافٹ ویئر چلائیں۔",
@@ -2324,11 +2324,11 @@
       "windowsText": "ایڈمن رسائی کے ساتھ RDP سے جڑیں۔ آپ کا Appbox ڈیٹا Z: ڈرائیو پر ہے۔",
       "serversLink": "لانچ ویک کی پوسٹس پڑھیں",
       "connectedTitle": "آپس میں جڑی ایپس",
-      "connectedText": "ایپس اسٹوریج مشترک رکھتی ہیں اور ایک نجی مقامی برج پر بات کرتی ہیں، اس لیے ڈاؤن لوڈ وہیں پہنچتا ہے جہاں آپ کا میڈیا سرور اسے دیکھ سکے۔",
+      "connectedText": "ایپس اسٹوریج مشترک رکھتی ہیں اور ایک نجی مقامی برج پر بات کرتی ہیں، اس لیے ان کے درمیان تمام رابطہ مقامی رہتا ہے اور کوئی اور اسے نہیں دیکھ سکتا۔",
       "assistantTitle": "آپ کا AI اسسٹنٹ",
-      "assistantText": "OpenClaw آپ کے Appbox پر چلتا ہے اور انہی چیٹ ایپس میں جواب دیتا ہے جو آپ پہلے سے استعمال کرتے ہیں، آپ کی فائلیں اور ڈیٹابیس اس کی پہنچ میں ہوتے ہیں۔",
+      "assistantText": "OpenClaw آپ کے Appbox پر چلتا ہے اور انہی چیٹ ایپس میں جواب دیتا ہے جو آپ پہلے سے استعمال کرتے ہیں، جیسے WhatsApp، اور اس کے لیے آپ کے Appbox کی فائلیں اور ڈیٹابیس استعمال کرتا ہے۔",
       "sovereignTitle": "خودمختار کلاؤڈ",
-      "sovereignText": "کسٹم Open Compute ہارڈویئر اور ہمارا اپنا چلایا ہوا نیٹ ورک، تاکہ آپ کی ایپس کے نیچے کسی اور کا کلاؤڈ نہ ہو۔",
+      "sovereignText": "آپ کی ایپس کسٹم ہارڈویئر اور ہمارے اپنے نیٹ ورک پر چلتی ہیں (ہم اپنا ISP خود چلاتے ہیں)، اس لیے اس میں کسی اور کا کلاؤڈ شامل نہیں۔",
       "appsHeading": "{count, plural, =0 {ایپس، تعیناتی کے لیے تیار۔} one {# ایپ، تعیناتی کے لیے تیار۔} other {# ایپس، تعیناتی کے لیے تیار۔}}<quiet>ہر ایک اسی طریقے سے انسٹال ہوتی ہے۔</quiet>",
       "appsText": "میڈیا سرورز، ڈیٹابیس، ڈویلپر ٹولز، چیٹ اور فائل سنک، نیز Linux اور Windows ورچوئل مشینیں۔",
       "plansHeading": "ہر سائز کے لیے پلانز۔<quiet>اپنی ضرورت کی اسٹوریج اور App Slots منتخب کریں۔</quiet>",

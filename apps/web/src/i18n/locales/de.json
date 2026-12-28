@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Welche Sicherheitsfunktionen bietet ihr an?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Wir nehmen Sicherheit ernst und implementieren mehrere Schutzebenen zum Schutz deiner Daten:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Jede Appbox läuft in ihrer eigenen Sandbox, um deine Daten zu isolieren</li><li>Alle Verbindungen nutzen HTTPS und verschlüsseln Daten bei der Übertragung</li><li>Unbegrenzte VPN-Konten (für qualifizierende Pakete) ermöglichen es dir, deinen Datenverkehr über Appbox zu leiten</li><li>Tägliche Log-Löschung (FTP, SSH, HTTP, VPN usw.) für zusätzlichen Datenschutz</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Wir nehmen Sicherheit ernst und implementieren mehrere Schutzebenen zum Schutz deiner Daten:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Jede Appbox läuft in ihrer eigenen Sandbox, um deine Daten zu isolieren</li><li>Der Webverkehr zu deiner Appbox nutzt HTTPS und wird bei der Übertragung verschlüsselt</li><li>Unbegrenzte VPN-Konten (für qualifizierende Pakete) ermöglichen es dir, deinen Datenverkehr über Appbox zu leiten</li><li>Tägliche Log-Löschung (FTP, SSH, HTTP, VPN usw.) für zusätzlichen Datenschutz</li></ul>"
         },
         "data_access": {
           "title": "Wie kann ich von meinem Computer aus auf meine Appbox-Daten zugreifen?",
@@ -2315,7 +2315,7 @@
       "installText": "Open-Source-Apps sind oft kompliziert zu installieren. Bei Appbox wählst du, wo die App läuft, ihre Adresse und ein Passwort und klickst dann auf Installieren. Den Rest richtet Appbox ein.",
       "installLink": "App Store durchsuchen",
       "boostHeading": "App Boost.<quiet>Mehr Leistung für eine App.</quiet>",
-      "boostText": "Gib einer App mehr CPU und RAM aus deinen freien App-Slots. Du musst den Tarif nicht wechseln, und Docker-Apps übernehmen die neuen Ressourcen ohne Neustart.",
+      "boostText": "Gib einer App mehr CPU und RAM aus deinen freien App-Slots. Du musst den Tarif nicht wechseln, und Apps übernehmen die neuen Ressourcen automatisch (ein VPS muss neu gestartet werden).",
       "boostLink": "Mehr über App Boost",
       "serversHeading": "Virtuelle private Server.<quiet>Linux und Windows.</quiet>",
       "serversText": "Jeder VPS ist eine vollwertige KVM-VM mit Root-Zugriff und einer Konsole im Dashboard, damit du dich nicht aussperren kannst. Nutze Docker, Snaps, Flatpaks oder jede Windows-Software, die du brauchst.",
@@ -2324,11 +2324,11 @@
       "windowsText": "Verbinde dich per RDP mit Adminrechten. Deine Appbox-Daten liegen auf Laufwerk Z:.",
       "serversLink": "Beiträge zur Launch Week lesen",
       "connectedTitle": "Verbundene Apps",
-      "connectedText": "Apps teilen sich den Speicher und kommunizieren über eine private lokale Bridge, sodass ein Download dort landet, wo dein Medienserver ihn sieht.",
+      "connectedText": "Apps teilen sich den Speicher und kommunizieren über eine private lokale Bridge. So bleibt die gesamte Kommunikation zwischen ihnen lokal, und niemand sonst kann sie sehen.",
       "assistantTitle": "Dein KI-Assistent",
-      "assistantText": "OpenClaw läuft auf deiner Appbox, antwortet in den Chat-Apps, die du schon nutzt, und hat deine Dateien und Datenbanken zur Hand.",
+      "assistantText": "OpenClaw läuft auf deiner Appbox und antwortet in den Chat-Apps, die du schon nutzt, zum Beispiel WhatsApp. Dabei greift es auf die Dateien und Datenbanken auf deiner Appbox zu.",
       "sovereignTitle": "Souveräne Cloud",
-      "sovereignText": "Eigene Open-Compute-Hardware und ein Netzwerk, das wir selbst betreiben. Unter deinen Apps liegt also keine fremde Cloud.",
+      "sovereignText": "Deine Apps laufen auf eigens gebauter Hardware und in unserem eigenen Netzwerk (wir betreiben unseren eigenen Internetanbieter). Eine fremde Cloud ist nicht beteiligt.",
       "appsHeading": "{count, plural, =0 {Apps, sofort einsatzbereit.} one {# App, sofort einsatzbereit.} other {# Apps, sofort einsatzbereit.}}<quiet>Jede wird auf dieselbe Weise installiert.</quiet>",
       "appsText": "Medienserver, Datenbanken, Entwicklertools, Chat und Dateisynchronisierung sowie virtuelle Linux- und Windows-Maschinen.",
       "plansHeading": "Tarife in jeder Größe.<quiet>Wähle den Speicher und die App-Slots, die du brauchst.</quiet>",

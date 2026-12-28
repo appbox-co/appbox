@@ -3,7 +3,7 @@
     "heading": "Deploy apps in <span>seconds</span>",
     "subheading": "Host {flipwords} with one click",
     "tagline": "Your Cloud, Your Rules",
-    "description": "Skip the complex server setup. Choose from 60+ ready-to-deploy apps, click install, and you're live in seconds. Powerful hosting without the headaches.",
+    "description": "Bypass the server setup and just pick one of 60+ apps to host. Click install and it's running in seconds. Powerful hosting without the associated complexity.",
     "meta_title": "Appbox - Deploy Apps in Seconds | One-Click App Hosting",
     "flipwords": [
       "websites",
@@ -494,76 +494,76 @@
     "faq": {
       "section": {
         "title": "Frequently Asked Questions",
-        "description": "Find answers to our most common questions and discover how Appbox can benefit you."
+        "description": "Answers to frequently asked questions, and how you can benefit from Appbox."
       },
       "questions": {
         "payment_methods": {
           "title": "What payment methods do you accept?",
-          "content": "<p class=\"mb-4 leading-relaxed\">We offer multiple payment options to make your purchase as seamless as possible:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>PayPal</li><li class=\"list-inside\">Debit/Credit Cards<ul class=\"list-disc ml-6 pl-4 space-y-1\"><li>Discover</li><li>Maestro (Including Switch)</li><li>MasterCard</li><li>Visa</li><li>Visa Debit</li><li>Visa Electron</li></ul></li><li class=\"list-inside\">Cryptocurrencies<ul class=\"list-disc ml-6 pl-4 space-y-1\"><li>Bitcoin (BTC)</li><li>Ethereum (ETH)</li><li>Dogecoin (DOGE)</li><li>Litecoin (LTC)</li><li>Bitcoin Cash (BCH)</li><li>Binance Coin (BNB)</li><li>USD Coin (USDC)</li><li>Shiba Inu (SHIB)</li><li>Polygon (MATIC)</li><li>Solana (SOL)</li><li>TRON (TRX)</li><li>Ripple (XRP)</li><li>DAI</li></ul></li></ul><p class=\"mb-4 leading-relaxed\">We also provide flexible billing cycles—monthly, quarterly, semi-annually, or annually. If you'd like to see more options, just let us know.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">We offer several ways you can pay for Appbox:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>PayPal</li><li class=\"list-inside\">Debit/Credit Cards<ul class=\"list-disc ml-6 pl-4 space-y-1\"><li>Discover</li><li>Maestro (Including Switch)</li><li>MasterCard</li><li>Visa</li><li>Visa Debit</li><li>Visa Electron</li></ul></li><li class=\"list-inside\">Cryptocurrencies<ul class=\"list-disc ml-6 pl-4 space-y-1\"><li>Bitcoin (BTC)</li><li>Ethereum (ETH)</li><li>Dogecoin (DOGE)</li><li>Litecoin (LTC)</li><li>Bitcoin Cash (BCH)</li><li>Binance Coin (BNB)</li><li>USD Coin (USDC)</li><li>Shiba Inu (SHIB)</li><li>Polygon (MATIC)</li><li>Solana (SOL)</li><li>TRON (TRX)</li><li>Ripple (XRP)</li><li>DAI</li></ul></li></ul><p class=\"mb-4 leading-relaxed\">You can choose to be billed monthly, quarterly, half-yearly or annually. Let us know if you'd like to see other options.</p>"
         },
         "deployment_time": {
           "title": "How quickly will I get my Appbox?",
-          "content": "<p class=\"mb-4 leading-relaxed\">As soon as your payment is confirmed, our automated system deploys your Appbox right away. Any apps you choose during checkout are also set up instantly, so you can start using them without delay.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">We automatically provision your Appbox as soon as your payment is confirmed. You can also select apps at checkout, which will be provisioned as well and ready for you to use immediately.</p>"
         },
         "server_location": {
           "title": "Where are your servers located?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Our servers reside in dedicated racks at Digital Realty AMS3 in Amsterdam, Netherlands, ensuring top-tier performance and reliability.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Our servers are housed in dedicated racks at Digital Realty AMS3 in Amsterdam, Netherlands, for top performance and reliability.</p>"
         },
         "root_access": {
           "title": "Do you offer root access?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Yes. VPS apps give you full root access on Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux, and AlmaLinux. Windows 11 Pro VPS apps provide full Remote Desktop and administrator access.</p><p class=\"mb-4 leading-relaxed\">Because these are full KVM virtual machines, you can install custom software, manage services, use Docker, snaps, Flatpaks, kernel modules, and run your own stack alongside your Appbox apps.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">For VPS apps, yes you have full root access to and control over the underlying OS (Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux, AlmaLinux). For Windows 11 Pro VPS apps, you have full access via Remote Desktop and as an administrator of that OS.</p><p class=\"mb-4 leading-relaxed\">These are standalone KVM virtual machines so you can additionally run and manage other software, Docker, snaps, Flatpaks, kernel modules and other stacks alongside the apps on your Appbox.</p>"
         },
         "docker": {
           "title": "Can I use Docker?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Yes. Docker is available on VPS apps, where you get a full virtual machine with root access and control over the operating system.</p><p class=\"mb-4 leading-relaxed\">Docker is not available inside managed one-click apps, because those apps are already containerized and isolated by Appbox. If you need Docker, install a Linux VPS app and run it there.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">You can run Docker on a VPS app (you get a full VM with root and OS access).</p><p class=\"mb-4 leading-relaxed\">You cannot run Docker within any other app as Appbox provides these as containerized and isolated products. You'll need to install a Linux VPS app and run Docker there.</p>"
         },
         "security": {
           "title": "What security features do you offer?",
-          "content": "<p class=\"mb-4 leading-relaxed\">We take security seriously, implementing multiple layers of protection to safeguard your data:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Each Appbox runs in its own sandbox to isolate your data</li><li>All connections use HTTPS, encrypting data in transit</li><li>Unlimited VPN accounts (for qualifying packages) let you route your traffic through Appbox</li><li>Daily log deletion (FTP, SSH, HTTP, VPN, etc.) for additional privacy</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">We have several layers of security around your data. Each Appbox is sandboxed. Web traffic to your Appbox uses HTTPS.</p><p class=\"mb-4 leading-relaxed\">You can (on qualifying packages) have unlimited VPN accounts and route your traffic through your Appbox. We delete logs daily (FTP, SSH, HTTP, VPN etc) for additional privacy.</p>"
         },
         "data_access": {
           "title": "How can I access my Appbox data from my computer?",
-          "content": "<p class=\"mb-4 leading-relaxed\">We offer several convenient ways to manage your Appbox files and media:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Use sync apps such as Resilio or Syncthing to keep files updated automatically.</li><li>Stream media from anywhere with Plex, Navidrome, or similar apps.</li><li>Download files securely using FTP over TLS, HTTPS, or other protocols.</li></ul><p class=\"mb-4 leading-relaxed\">The App Store includes various apps to help you stay connected to your data in the way that works best for you.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">You can manage files and media on your Appbox in various ways. You can use sync apps like Resilio or Syncthing to keep files updated automatically. You can stream media from anywhere via apps like Plex or Navidrome. You can download files securely via HTTPS, FTP (over TLS) etc.</p><p class=\"mb-4 leading-relaxed\">There are other apps in the App Store that allow you to interact with your Appbox files and data in other ways that may better suit you.</p>"
         },
         "additional_software": {
           "title": "Can I install software not available in the App Store?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Absolutely. Our VPS apps let you install custom software with root access, and Windows VPS apps include a full Remote Desktop experience. This gives you the freedom to run the tools and applications you need.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Yes, you can install and run any software you like on our VPS apps (you get root access to do this). Windows VPS apps provide a full Remote Desktop experience for this purpose, allowing you to run whatever apps or tools you feel you need.</p>"
         },
         "fuse_rclone": {
           "title": "Do you allow FuSE mounts or Rclone?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Yes, we do. Our OS apps fully support FuSE, and we offer a dedicated Rclone app in the App Store for quick and easy cloud storage integration.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Yes, we do. Our OS apps fully support FuSE, and we have an app in the App Store for integrating cloud storage providers (Rclone) which makes this very simple.</p>"
         },
         "refund_policy": {
           "title": "What is your refund policy?",
-          "content": "<p class=\"mb-4 leading-relaxed\">We offer a 7-day pro-rated refund window for new customers. Existing customers have different eligibility criteria for refunds. Payments made with cryptocurrencies, purchases of dedicated IP addresses, and certain other transactions are non-refundable. <a href=\"/policies/refund-policy\" class=\"text-primary underline hover:text-primary/90\">View our complete refund policy</a> for full details.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">New customers can receive a pro-rated refund for up to 7 days after purchase. There are other conditions around refunds for existing customers. We do not offer refunds on payments made via cryptocurrency, purchases of dedicated IP addresses or certain other transactions. See <a href=\"/policies/refund-policy\" class=\"text-primary underline hover:text-primary/90\">our full refund policy</a> for more information.</p>"
         },
         "custom_domain": {
           "title": "Can I use my own domain name?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Yes. You can map your own domain and set up subdomains for each application. Simply add an A record in your DNS pointing to your Appbox, and we'll handle the rest to get you up and running smoothly.</p><p class=\"mb-4 leading-relaxed\">VPS apps also support multiple custom domains and Appbox subdomains with automatic SSL, so you can host several sites or services from the same VPS.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Yes, you can use your own domain and create subdomains for different apps. You just need to create an A record in your DNS for this domain that points to your Appbox and we do the rest.</p><p class=\"mb-4 leading-relaxed\">You can also use several domains and Appbox subdomains on a VPS, with automatic SSL, so you can run multiple apps, sites and services from that VPS.</p>"
         },
         "upgrade_after_purchase": {
           "title": "Can I upgrade after purchase?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Yes, we will transfer everything from your old plan to your new plan automatically.</p><p class=\"mb-4 leading-relaxed\">Everything will be the same, you won't even notice it. The only thing that may change will be specific port numbers, if you're accessing an app by port number directly, for example FTP.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Yes, we will automatically move everything over from your current plan to the new one.</p><p class=\"mb-4 leading-relaxed\">It will remain exactly as is and you won't notice a difference. The only potential change to this would be the port numbers, if you access an app by port number (e.g. for FTP).</p>"
         },
         "app_slots": {
           "title": "What are App Slots?",
-          "content": "<p class=\"mb-4 leading-relaxed\">App Slots are the capacity units your Appbox uses to install apps. Each app uses one or more App Slots depending on its resource requirements, and heavier versions may need more slots.</p><p class=\"mb-4 leading-relaxed\">The <a href=\"/apps\" class=\"text-primary underline hover:text-primary/90\">Apps page</a> shows how many App Slots each app uses. On an app detail page, scroll to the resources section near the bottom to see the RAM and CPU assigned to each version.</p><p class=\"mb-4 leading-relaxed\">You can also spend spare App Slots on Per-App Boost to give an installed app more CPU and RAM without upgrading your whole plan.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Your Appbox has a number of 'App Slots' which are used to install apps on the Appbox. Different apps require different amounts of these (and some heavier versions of apps more so).</p><p class=\"mb-4 leading-relaxed\">You can see how many of these slots an app requires on the <a href=\"/apps\" class=\"text-primary underline hover:text-primary/90\">Apps page</a> and details of the RAM and CPU allocated to the different versions of an app at the bottom of that app's individual page.</p><p class=\"mb-4 leading-relaxed\">You can also allocate spare App Slots to an app (Per-App Boost) to increase the RAM and CPU available to that app without upgrading your whole plan.</p>"
         },
         "resource_multipliers": {
           "title": "How does per-app boost work?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Every app starts with base RAM and CPU resources determined by its version. Per-App Boost lets you increase those resources for individual apps by spending extra App Slots.</p><p class=\"mb-4 leading-relaxed\">Each boost slot adds +10% resources to the app. You decide which apps get more power and can adjust the boost at any time.</p><p class=\"mb-4 leading-relaxed\">Per-App Boost is included on all plans. You can configure it when installing an app or from the installed-app page in <a href=\"https://www.appbox.co/appboxmanager/appboxes\" class=\"text-primary underline hover:text-primary/90\">Appbox Manager</a>.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Apps come with a default amount of RAM and CPU, set by their version. You can boost these for any app at the cost of additional App Slots.</p><p class=\"mb-4 leading-relaxed\">Each slot provides a further 10% resources for that app. You can choose which apps you do this for and change the level of boost at any time.</p><p class=\"mb-4 leading-relaxed\">This is included as part of all plans and can be set when you install an app (and later on the installed app's page in <a href=\"https://www.appbox.co/appboxmanager/appboxes\" class=\"text-primary underline hover:text-primary/90\">Appbox Manager</a>).</p>"
         },
         "app_freeze": {
           "title": "Can I pause an app without losing data?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Yes. App Freeze lets you stop an installed app and reclaim its App Slots while keeping its data and configuration intact.</p><p class=\"mb-4 leading-relaxed\">When you unfreeze the app, it starts again with the same data. You just need enough free App Slots available to cover the app and any boost slots it was using.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Yes, you can use App Freeze to stop an app and free up the App Slots associated with it.</p><p class=\"mb-4 leading-relaxed\">You can then unfreeze the app and it will continue as before, with all its data and configuration intact. You'll just need enough App Slots free to unfreeze it (and any additional slots used for Per-App Boost on that app).</p>"
         },
         "excluded_app_categories": {
           "title": "What are excluded app categories?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Some plans have restrictions on certain app categories that cannot be installed on them. These are called \"Excluded App Categories\".</p><p class=\"mb-4 leading-relaxed\">When viewing our pricing plans, you'll see excluded categories listed as clickable badges under plans that have restrictions. This helps you understand which types of apps won't be available on that particular plan.</p><p class=\"mb-4 leading-relaxed\">You can click on any excluded category badge to view all the apps in that category, so you know exactly which applications would not be installable on that plan.</p><p class=\"mb-4 leading-relaxed\">If you need access to apps in an excluded category, consider choosing a higher-tier plan that doesn't have those restrictions.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Some plans exclude specific categories of apps. These are \"Excluded App Categories\".</p><p class=\"mb-4 leading-relaxed\">You'll see these listed as badges on the pricing plans themselves.</p><p class=\"mb-4 leading-relaxed\">You can click those badges to see a list of all apps in that category, which you cannot install on that plan.</p><p class=\"mb-4 leading-relaxed\">If you do need these apps you may want to look at a higher plan that does not exclude them.</p>"
         },
         "vps": {
           "title": "How do I get a VPS?",
-          "content": "<p class=\"mb-4 leading-relaxed\">VPS apps are available in the <a href=\"/apps?category=VPS\" class=\"text-primary underline hover:text-primary/90\">App Store</a> just like any other app. Pick a Linux or Windows distribution, install it on your Appbox, and it runs alongside your other apps.</p><p class=\"mb-4 leading-relaxed\">You can allocate extra resources to your VPS using Per-App Boost, giving it more RAM and CPU by spending additional App Slots. This lets you right-size your VPS without upgrading your entire plan.</p>"
+          "content": "<p class=\"mb-4 leading-relaxed\">You can install a VPS from the <a href=\"/apps?category=VPS\" class=\"text-primary underline hover:text-primary/90\">App Store</a> as you would any other app. Choose a Windows or Linux OS, install it on your Appbox and it runs alongside your other apps.</p><p class=\"mb-4 leading-relaxed\">You can then use additional App Slots to give the VPS more resources (RAM and CPU) via Per-App Boost. This allows you to scale the VPS up or down as appropriate without changing your overall plan.</p>"
         }
       }
     },
@@ -2271,11 +2271,11 @@
       "yourAppboxHub": "Your Appbox",
       "localNetwork": "local network",
       "chatInvoicesAsk": "Add this week's invoices to Twenty.",
-      "chatInvoicesReply": "Done. Three new invoices are in Twenty, linked to their companies.",
-      "chatDownAsk": "Is anything down?",
-      "chatDownReply": "All 9 monitors are up. Plex restarted at 07:40 after an update.",
-      "chatBackupAsk": "Did last night's backup finish?",
-      "chatBackupReply": "Yes, it finished at 03:12. 14.2 GB, with Nextcloud and Immich included.",
+      "chatInvoicesReply": "Done. There are 3 new ones in Twenty now, associated with the relevant companies.",
+      "chatDownAsk": "Anything not working?",
+      "chatDownReply": "All 9 monitors are fine. Plex restarted at 07:40 (it was updated).",
+      "chatBackupAsk": "Last night's backup completed?",
+      "chatBackupReply": "It did, at 03:12. It's 14.2 GB including Immich and Nextcloud.",
       "chatBot": "bot · {channel}",
       "routers": "Our routers · peering we choose",
       "upToSpeed": "up to {speed}",
@@ -2302,45 +2302,45 @@
       "newBadge": "New",
       "launchWeek": "Launch week: read all the posts",
       "heroHeading": "Deploy apps in seconds<quiet>on your own Appbox</quiet>",
-      "heroLead": "{count, plural, =0 {Pick an app and an address, then click install. Each app gets its own web address and shares your Appbox's storage.} one {Pick one of # app and an address, then click install. Each app gets its own web address and shares your Appbox's storage.} other {Pick one of # apps and an address, then click install. Each app gets its own web address and shares your Appbox's storage.}}",
+      "heroLead": "{count, plural, =0 {Select an app and an address to install. Each app has its own web address and shares the storage space of your Appbox.} one {Select one of # app and an address to install. Each app has its own web address and shares the storage space of your Appbox.} other {Select one of # apps and an address to install. Each app has its own web address and shares the storage space of your Appbox.}}",
       "browseApps": "Browse apps",
       "seePlans": "See plans",
       "appsFactTitle": "{count, plural, =0 {Apps, one click} one {# app, one click} other {# apps, one click}}",
-      "appsFactText": "Every app installs from the same short form and gets its own web address.",
+      "appsFactText": "All apps are installed from the same (brief) form and then have their own web address.",
       "ownAppboxTitle": "Your own Appbox",
-      "plansRange": "Plans run from {minStorage} to {maxStorage} of storage and from {minSlots} to {maxSlots} app slots.",
+      "plansRange": "Appbox plans range from {minSlots} to {maxSlots} app slots and {minStorage} to {maxStorage} of storage.",
       "plansRangeUnknown": "Plans for a few apps up to hundreds, with storage to match.",
       "hardwareTitle": "Hardware we own",
-      "hardwareText": "We run our own servers and network.",
-      "hardwareTextSpeed": "We run our own servers and network. Each Appbox connects at up to {speed}.",
+      "hardwareText": "We run our own servers and network for this.",
+      "hardwareTextSpeed": "We run our own servers and network for this. Each Appbox connects at up to {speed}.",
       "whyHeading": "Why Appbox<quiet>Self-hosted apps without the server work.</quiet>",
       "installHeading": "Simple as a click.<quiet>Zero configuration.</quiet>",
-      "installText": "Open-source apps are often complex to install. On Appbox you choose where the app runs, its address and a password, then click install. Appbox sets up the rest.",
+      "installText": "Most open source apps are difficult to install. On Appbox you specify where you want the app running, its URL and a password, and hit install. Appbox does the rest.",
       "installLink": "Browse the App Store",
       "boostHeading": "App Boost.<quiet>More power for one app.</quiet>",
-      "boostText": "Give one app more CPU and RAM from your spare app slots. You don't need to change plans, and Docker apps pick up the new resources without a restart.",
+      "boostText": "You can allocate more resources (CPU or RAM) to any app using your spare app slots. No need to change plans and apps automatically update to reflect this (VPSes require a restart).",
       "boostLink": "Read about App Boost",
       "serversHeading": "Virtual private servers.<quiet>Linux and Windows.</quiet>",
-      "serversText": "Each VPS is a full KVM virtual machine with root access and a console in the dashboard, so you can't get locked out. Run Docker, snaps, flatpaks or any Windows software you need.",
+      "serversText": "Each VPS is a standalone KVM virtual machine with root access and a console in the dashboard (you can't be locked out of it). Install and run Docker, snaps, flatpaks or any Windows software you need.",
       "distrosTitle": "Six Linux distros",
-      "distrosText": "Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux and AlmaLinux.",
-      "windowsText": "Connect over RDP with admin access. Your Appbox data is on the Z: drive.",
+      "distrosText": "Ubuntu, Debian, Arch, Fedora, Rocky and AlmaLinux.",
+      "windowsText": "You can RDP into the VPS with full admin access. Your Appbox content is on the Z: drive of that machine.",
       "serversLink": "Read the Launch Week posts",
       "connectedTitle": "Connected apps",
-      "connectedText": "Apps share storage and talk over a private local bridge, so a download lands where your media server can see it.",
+      "connectedText": "Apps share storage and communicate via a private local bridge, so all communication between apps stays local so no one else can see it.",
       "assistantTitle": "Your AI assistant",
-      "assistantText": "OpenClaw runs on your Appbox and answers in the chat apps you already use, with your files and databases to hand.",
+      "assistantText": "OpenClaw sits on your Appbox and answers within your existing chat apps such as WhatsApp, using the files and databases on your Appbox.",
       "sovereignTitle": "Sovereign cloud",
-      "sovereignText": "Custom Open Compute hardware and a network we run, so no one else's cloud sits under your apps.",
+      "sovereignText": "We provide custom hardware and our own network (we run our own ISP) for your apps to run on, so there's no third party cloud involved.",
       "appsHeading": "{count, plural, =0 {Apps, ready to deploy.} one {# app, ready to deploy.} other {# apps, ready to deploy.}}<quiet>Each one installs the same way.</quiet>",
-      "appsText": "Media servers, databases, dev tools, chat and file sync, plus Linux and Windows virtual machines.",
+      "appsText": "Databases and media servers, tools for development, file sync and chat apps. Linux and Windows virtual machines.",
       "plansHeading": "Plans for every size.<quiet>Pick the storage and app slots you need.</quiet>",
       "plansHeadingUnmetered": "Plans for every size.<quiet>Unmetered traffic on all of them.</quiet>",
-      "pricesNote": "Prices are per month in euros.",
-      "pricesNoteBoost": "Every plan includes App Boost. Prices are per month in euros.",
+      "pricesNote": "Prices are monthly in euros.",
+      "pricesNoteBoost": "They all include App Boost. Prices are monthly in euros.",
       "closingHeading": "Get your Appbox.",
-      "closingText": "Pick a plan and install your first app. The servers are ours.",
-      "closingTextUnmetered": "Pick a plan and install your first app. Traffic is unmetered, and the servers are ours."
+      "closingText": "Select a plan and install an app to get started. The servers are ours.",
+      "closingTextUnmetered": "Select a plan and install an app to get started. Traffic is unmetered and the servers are ours."
     },
     "appPage": {
       "ratingTitle": "Rating {score}: upvotes minus downvotes",

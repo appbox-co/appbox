@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Quelles fonctionnalités de sécurité proposez-vous ?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Nous prenons la sécurité au sérieux et mettons en œuvre plusieurs couches de protection pour protéger vos données :</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Chaque Appbox fonctionne dans son propre bac à sable afin d'isoler vos données</li><li>Toutes les connexions utilisent HTTPS, ce qui chiffre les données en transit</li><li>Des comptes VPN illimités (pour les formules éligibles) vous permettent de faire transiter votre trafic via Appbox</li><li>Suppression quotidienne des journaux (FTP, SSH, HTTP, VPN, etc.) pour une confidentialité supplémentaire</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Nous prenons la sécurité au sérieux et mettons en œuvre plusieurs couches de protection pour protéger vos données :</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Chaque Appbox fonctionne dans son propre bac à sable afin d'isoler vos données</li><li>Le trafic web vers votre Appbox utilise HTTPS, ce qui chiffre les données en transit</li><li>Des comptes VPN illimités (pour les formules éligibles) vous permettent de faire transiter votre trafic via Appbox</li><li>Suppression quotidienne des journaux (FTP, SSH, HTTP, VPN, etc.) pour une confidentialité supplémentaire</li></ul>"
         },
         "data_access": {
           "title": "Comment accéder aux données de mon Appbox depuis mon ordinateur ?",
@@ -2315,7 +2315,7 @@
       "installText": "Les apps open source sont souvent complexes à installer. Sur Appbox, vous choisissez où l'app s'exécute, son adresse et un mot de passe, puis vous cliquez sur Installer. Appbox s'occupe du reste.",
       "installLink": "Parcourir l'App Store",
       "boostHeading": "App Boost.<quiet>Plus de puissance pour une app.</quiet>",
-      "boostText": "Donnez plus de CPU et de RAM à une app avec vos app slots libres. Pas besoin de changer de formule, et les apps Docker profitent des nouvelles ressources sans redémarrage.",
+      "boostText": "Donnez plus de CPU et de RAM à une app avec vos app slots libres. Pas besoin de changer de formule, et les apps profitent automatiquement des nouvelles ressources (les VPS doivent être redémarrés).",
       "boostLink": "En savoir plus sur App Boost",
       "serversHeading": "Serveurs privés virtuels.<quiet>Linux et Windows.</quiet>",
       "serversText": "Chaque VPS est une machine virtuelle KVM complète, avec accès root et une console dans le tableau de bord : impossible de rester bloqué dehors. Exécutez Docker, des snaps, des flatpaks ou le logiciel Windows de votre choix.",
@@ -2324,11 +2324,11 @@
       "windowsText": "Connectez-vous en RDP avec un accès administrateur. Vos données Appbox sont sur le lecteur Z:.",
       "serversLink": "Lire les articles de la Launch Week",
       "connectedTitle": "Apps connectées",
-      "connectedText": "Les apps partagent le stockage et communiquent par un pont local privé : un téléchargement arrive là où votre serveur multimédia peut le voir.",
+      "connectedText": "Les apps partagent le stockage et communiquent par un pont local privé : toute la communication entre elles reste locale et personne d'autre ne peut la voir.",
       "assistantTitle": "Votre assistant IA",
-      "assistantText": "OpenClaw s'exécute sur votre Appbox et répond dans les messageries que vous utilisez déjà, avec vos fichiers et vos bases de données à portée de main.",
+      "assistantText": "OpenClaw s'exécute sur votre Appbox et répond dans les messageries que vous utilisez déjà, comme WhatsApp, à l'aide des fichiers et des bases de données de votre Appbox.",
       "sovereignTitle": "Cloud souverain",
-      "sovereignText": "Du matériel Open Compute sur mesure et un réseau que nous exploitons : aucun cloud tiers ne se trouve sous vos apps.",
+      "sovereignText": "Vos apps tournent sur du matériel sur mesure et sur notre propre réseau (nous sommes notre propre fournisseur d'accès) : aucun cloud tiers n'intervient.",
       "appsHeading": "{count, plural, =0 {Des apps prêtes à déployer.} one {# app prête à déployer.} other {# apps prêtes à déployer.}}<quiet>Toutes s'installent de la même façon.</quiet>",
       "appsText": "Serveurs multimédias, bases de données, outils de développement, messagerie et synchronisation de fichiers, plus des machines virtuelles Linux et Windows.",
       "plansHeading": "Des formules pour tous les besoins.<quiet>Choisissez le stockage et les app slots nécessaires.</quiet>",
