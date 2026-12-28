@@ -8,6 +8,10 @@ import { useAuth } from "@/providers/auth-provider"
  * Week day 5, everyone after. The page and its sidebar link both ask here.
  */
 export function useConnectedAppsEnabled() {
-  const { isAdmin } = useAuth()
+  return isConnectedAppsEnabled(useAuth().isAdmin)
+}
+
+/** The same for a page outside the dashboard, which has no `useAuth`. */
+export function isConnectedAppsEnabled(isAdmin: boolean) {
   return isNextLaunchWeekEnabled("day_5", isAdmin)
 }

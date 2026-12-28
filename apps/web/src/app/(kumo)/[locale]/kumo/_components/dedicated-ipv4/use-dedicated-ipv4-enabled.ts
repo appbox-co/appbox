@@ -10,7 +10,11 @@ import { useAuth } from "@/providers/auth-provider"
  * the app panel all ask here, so they open together.
  */
 export function useDedicatedIpv4Enabled() {
-  const { isAdmin } = useAuth()
+  return isDedicatedIpv4Enabled(useAuth().isAdmin)
+}
+
+/** The same for a page outside the dashboard, which has no `useAuth`. */
+export function isDedicatedIpv4Enabled(isAdmin: boolean) {
   return isNextLaunchWeekEnabled("day_4", isAdmin)
 }
 
