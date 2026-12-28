@@ -14,7 +14,7 @@ export function useQuestionFromLink() {
     const question = document.getElementById(`faq-${id}`)
     if (!(question instanceof HTMLDetailsElement)) return
     question.open = true
-    document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" })
+    question.scrollIntoView({ behavior: "smooth" })
 
     // Not the router: asking for the page again would count a second visit.
     const url = new URL(window.location.href)
