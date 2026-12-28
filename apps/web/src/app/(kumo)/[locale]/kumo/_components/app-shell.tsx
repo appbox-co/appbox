@@ -33,6 +33,7 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
+import { NotificationsMenu } from "./dashboard/notifications-menu"
 import { isSection, useDashboardNav, type NavLink } from "./dashboard-nav"
 import { kumoRoutes } from "./kumo-routes"
 import { QuickSearchProvider, useQuickSearch } from "./quick-search"
@@ -93,6 +94,8 @@ interface AppShellProps {
   width?: "narrow" | "wide"
   /** The account's Appboxes and apps, for the quick search. */
   search: Omit<AccountSearchData, "isAdmin">
+  /** Shows the notifications menu, which asks the API for the user's own. */
+  showNotifications: boolean
   onSignOut?: () => void
   children: React.ReactNode
 }
@@ -312,6 +315,7 @@ export function AppShell({
   parents = [],
   width = "wide",
   search,
+  showNotifications,
   onSignOut,
   children
 }: AppShellProps) {
@@ -446,6 +450,7 @@ export function AppShell({
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <ThemeToggle />
+              {showNotifications && <NotificationsMenu />}
               <UserMenu user={user} onSignOut={onSignOut} />
             </div>
           </header>
