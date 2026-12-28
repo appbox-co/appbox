@@ -2,8 +2,8 @@
 
 import { useId, useState } from "react"
 import { useTranslations } from "next-intl"
-import { Banner, Button, Select } from "@cloudflare/kumo"
-import { InfoIcon } from "@phosphor-icons/react"
+import { Banner, Button, Checkbox, Select } from "@cloudflare/kumo"
+import { InfoIcon, WarningCircleIcon } from "@phosphor-icons/react"
 import type { CyloSummary } from "@/api/cylos/cylos"
 import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
@@ -16,7 +16,6 @@ import {
   primaryOf,
   type AddressTarget
 } from "./logic"
-import { CheckboxOption, RestartOption } from "./restart-option"
 
 /** Appboxes the API refuses to assign to. */
 export const UNAVAILABLE_APPBOX_STATUSES = new Set(["suspended", "migrating"])
@@ -46,8 +45,7 @@ interface AssignDialogProps {
   pending: boolean
   /** Why the last attempt failed. */
   error?: string
-  /** `restart` says whether to restart a Linux VPS afterwards. */
-  onAssign: (request: AssignRequest, restart: boolean) => void
+  onAssign: (request: AssignRequest) => void
 }
 
 /**
@@ -84,8 +82,8 @@ export function AssignDialog({
     fixedApp ? String(fixedApp.id) : null
   )
   const [primary, setPrimary] = useState(false)
-  const [restart, setRestart] = useState(true)
   const useForId = useId()
+  const primaryId = useId()
 
   const cyloId = cyloValue !== null ? Number(cyloValue) : null
   const appbox = appboxes.find((c) => c.id === cyloId)
@@ -133,17 +131,14 @@ export function AssignDialog({
       confirmDisabled={!ready || pending}
       onConfirm={() => {
         if (!ready || !chosenAddress || !target) return
-        onAssign(
-          {
-            id: chosenAddress.id,
-            cyloId: target.cylo_id,
-            ...(target.instance_id !== null && {
-              instanceId: target.instance_id
-            }),
-            primary: !!currentPrimary && primary
-          },
-          restart
-        )
+        onAssign({
+          id: chosenAddress.id,
+          cyloId: target.cylo_id,
+          ...(target.instance_id !== null && {
+            instanceId: target.instance_id
+          }),
+          primary: !!currentPrimary && primary
+        })
       }}
     >
       <div className="grid grid-cols-1 gap-5">
@@ -281,11 +276,11 @@ export function AssignDialog({
           ))}
 
         {target &&
-          (chosenApp && kind === "linux-vps" ? (
-            <RestartOption
-              app={chosenApp}
-              checked={restart}
-              onCheckedChange={setRestart}
+          (kind === "linux-vps" ? (
+            <Banner
+              variant="alert"
+              icon={<WarningCircleIcon weight="fill" />}
+              text={t("linuxRestartNote")}
             />
           ) : (
             <Banner
@@ -304,15 +299,24 @@ export function AssignDialog({
         {target && (
           <div className="grid gap-1.5">
             {currentPrimary ? (
-              <CheckboxOption
-                label={t("makePrimaryLabel")}
-                hint={t("makePrimaryHint", {
-                  target: targetName,
-                  current: currentPrimary.address
-                })}
-                checked={primary}
-                onCheckedChange={setPrimary}
-              />
+              <label className="flex cursor-pointer items-start gap-2.5">
+                <span className="flex h-lh items-center">
+                  <Checkbox
+                    checked={primary}
+                    onCheckedChange={(checked) => setPrimary(checked === true)}
+                    aria-labelledby={primaryId}
+                  />
+                </span>
+                <span className="grid min-w-0 gap-0.5">
+                  <span id={primaryId}>{t("makePrimaryLabel")}</span>
+                  <span className="text-sm text-kumo-subtle">
+                    {t("makePrimaryHint", {
+                      target: targetName,
+                      current: currentPrimary.address
+                    })}
+                  </span>
+                </span>
+              </label>
             ) : (
               <p className="text-kumo-subtle">
                 {t("firstIsPrimary", { target: targetName })}
