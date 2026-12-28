@@ -322,17 +322,11 @@ export function useWsQueryInvalidation(wsContext?: {
         case WS_EVENTS.NOTIFICATION_CREATED: {
           const notif = data as unknown as NotificationCreatedData
 
-          // Every notification list shares this prefix.
+          // Refetches the notification lists and the unread count: their keys
+          // share this prefix.
           queryClient.invalidateQueries({
             queryKey: queryKeys.notifications.all
           })
-
-          // Set unread count directly from the event payload
-          if (typeof notif.unread_count === "number") {
-            queryClient.setQueryData(queryKeys.notifications.unread, {
-              count: notif.unread_count
-            })
-          }
 
           // Show a toast for the incoming notification
           showNotificationToast(notif)

@@ -16,7 +16,7 @@ import type { Notification } from "@/api/notifications/notifications"
 import { getNotificationSubtext } from "@/components/dashboard/notification-helpers"
 import { AppIcon } from "../ui/app-icon"
 import { useRelativeTime } from "../ui/short-date"
-import { notificationMenuIcon } from "./notifications"
+import { notificationMenuIcon, notificationRoute } from "./notifications"
 import { useOpenNotification } from "./use-open-notification"
 
 function RowIcon({
@@ -107,17 +107,18 @@ function NotificationList({ onClose }: { onClose: () => void }) {
     data,
     isLoading,
     hasNextPage,
-    isFetchingNextPage,
+    isFetching,
     isFetchNextPageError,
     fetchNextPage
   } = useInfiniteNotifications()
   const notifications = flattenNotifications(data)
 
-  // Older notifications load when the end of the list comes into view. A
-  // failed load isn't tried again until the menu is next opened.
+  // Older notifications load when the end of the list comes into view, but not
+  // during a refetch: loading more would cancel it, and a notification that
+  // had just arrived would be missing. A failed load isn't tried again until
+  // the menu is next opened.
   const endRef = useRef<HTMLLIElement>(null)
-  const canLoadMore =
-    hasNextPage && !isFetchingNextPage && !isFetchNextPageError
+  const canLoadMore = hasNextPage && !isFetching && !isFetchNextPageError
   useEffect(() => {
     const end = endRef.current
     if (!end || !canLoadMore) return
@@ -166,7 +167,7 @@ function NotificationList({ onClose }: { onClose: () => void }) {
           }
           onOpen={() => {
             openNotification(notification)
-            onClose()
+            if (notificationRoute(notification)) onClose()
           }}
         />
       ))}

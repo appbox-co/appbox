@@ -31,8 +31,17 @@ export function notificationIcon(type: string) {
   return NOTIFICATION_ICONS[type] ?? DEFAULT_NOTIFICATION_ICON
 }
 
+// The toast for a new notification has its own colours, in
+// `notificationToastVariant`: those also mark progress, such as an install
+// starting, which is no longer news in a list.
+
 /** Actions that say something failed. */
-const FAILED_ACTIONS = new Set(["install_failed", "newfailure", "newalert"])
+const FAILED_ACTIONS = new Set([
+  "install_failed",
+  "error",
+  "newfailure",
+  "newalert"
+])
 
 /** Actions that say something needs attention. */
 const WARNING_ACTIONS = new Set([
