@@ -275,8 +275,9 @@ export function SiteHeader({ appCount }: { appCount: number }) {
 
   return (
     <header className="ks-head">
-      <Link href="/" aria-label={t("home")}>
-        <Icons.sitename className="h-6 w-auto text-kumo-default" />
+      <Link href="/" aria-label={t("home")} className="ks-home">
+        <Icons.sitename className="ks-home-name text-kumo-default" />
+        <Icons.emblem className="ks-home-emblem text-kumo-default" />
       </Link>
       <MainNav appCount={appCount} />
       <div className="ks-head-end">
@@ -299,8 +300,12 @@ export function SiteHeader({ appCount }: { appCount: number }) {
         >
           {t("controlPanel")}
         </LinkButton>
-        <LinkButton href={kumoRoutes.plans} variant="primary">
-          {tGuard("getAppbox")}
+        <LinkButton
+          href={kumoRoutes.plans}
+          variant="primary"
+          className="min-w-0 shrink [&>span]:min-w-0"
+        >
+          <span className="truncate">{tGuard("getAppbox")}</span>
         </LinkButton>
         <Button
           variant="secondary"
