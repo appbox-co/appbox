@@ -35,10 +35,16 @@ function getLocaleAwarePath(path: string) {
   return `/${locale}${path}`
 }
 
-/** The sign-in page, which returns to the page this is called on. */
+/**
+ * The sign-in page, which returns to the page this is called on. The token in
+ * an abuse complaint's link stays off it: the sign-in page has tracking tags.
+ */
 function signInPath() {
   const { pathname, search } = window.location
-  return `${getLocaleAwarePath("/login")}${returnTo(`${pathname}${search}`)}`
+  const signIn = getLocaleAwarePath("/login")
+  return new URLSearchParams(search).has("token")
+    ? signIn
+    : `${signIn}${returnTo(`${pathname}${search}`)}`
 }
 
 function isAuthSessionError(error: unknown) {
