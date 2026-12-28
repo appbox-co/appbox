@@ -41,12 +41,15 @@ div.iubenda-uspr-btn {
 
 /*
  * On phones, tablets and narrow windows the chat's button lies on the
- * unanswered banner, over Accept. The chat comes back once it is answered. In
- * wider windows the button is to the right of the banner, which is 960px wide
- * and centered.
+ * unanswered banner, and on the preferences panel, over their Accept buttons.
+ * The chat comes back once they close. In wider windows the button is to the
+ * right of the banner, which is 960px wide and centered.
  */
 @media (width < 1152px) {
-  :root:has(#iubenda-cs-banner.iubenda-cs-visible)
+  :root:has(
+      #iubenda-cs-banner.iubenda-cs-visible,
+      #iubenda-iframe.iubenda-iframe-visible
+    )
     :is(.woot-widget-holder, .woot--bubble-holder) {
     display: none;
   }
