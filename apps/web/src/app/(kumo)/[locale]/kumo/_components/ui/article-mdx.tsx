@@ -78,7 +78,7 @@ export const articleMdxComponents = (
         // these only reserve space until it loads.
         width={Number(width) || 1600}
         height={Number(height) || 900}
-        sizes="(min-width: 1024px) 736px, 100vw"
+        sizes="(min-width: 1024px) 784px, 100vw"
       />
     ) : null,
   table: (props: ComponentProps<"table">) => (

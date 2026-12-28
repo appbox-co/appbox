@@ -26,7 +26,7 @@ export default async function KumoDocsLayout({
     })
   )
   return (
-    <section className="ks-cell ks-docs">
+    <section className="ks-cell ks-docs" data-frame="docs">
       <aside className="ks-docs-side">
         <DocsSidebar sections={sections} />
       </aside>
