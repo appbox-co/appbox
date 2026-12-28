@@ -24,6 +24,17 @@
   --ks-screen-fg: oklch(86% 0 0);
   --ks-screen-dim: oklch(64% 0 0);
   --ks-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ks-glow-top: radial-gradient(
+    64rem 34rem at 50% -6rem,
+    var(--ks-glow),
+    transparent 70%
+  );
+  /* The header's height. It stays on screen, so whatever else sticks sits below it. */
+  --ks-head: 64px;
+}
+/* Jump links and keyboard focus stop below the header too */
+:root:has(.ks-page) {
+  scroll-padding-top: var(--ks-head);
 }
 
 /* Its own stacking context, so dialogs and menus portalled to <body> sit above the header and the fades */
@@ -34,11 +45,7 @@
   min-height: 100vh;
   padding-inline: max(16px, env(safe-area-inset-left, 0px))
     max(16px, env(safe-area-inset-right, 0px));
-  background-image: radial-gradient(
-    64rem 34rem at 50% -6rem,
-    var(--ks-glow),
-    transparent 70%
-  );
+  background-image: var(--ks-glow-top);
   background-repeat: no-repeat;
   overflow-x: clip;
 }
@@ -1004,12 +1011,33 @@
  * slides the content across, while the highlight slides to the new trigger.
  */
 .ks-head {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 14px 24px;
+  height: var(--ks-head);
+  padding-inline: 24px;
+}
+/* What the page scrolls behind: the page's own background, glow included, and a
+   line */
+.ks-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  z-index: -1;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  background: var(--ks-glow-top) no-repeat var(--color-kumo-canvas);
+}
+/* At the top of the page the first section draws that line, at its own width, so
+   this one fades in over the first few pixels of scrolling */
+@supports (animation-timeline: scroll()) {
+  .ks-head::before {
+    animation: ks-fade-in linear both;
+    animation-timeline: scroll();
+    animation-range: 0 8px;
+  }
 }
 .ks-nav {
   position: relative;
@@ -1492,7 +1520,7 @@
   }
   .ks-app-stick {
     position: sticky;
-    top: 16px;
+    top: var(--ks-head);
     padding: 40px 32px;
   }
 }
@@ -1795,7 +1823,7 @@
   }
   .ks-alt-fig {
     position: sticky;
-    top: 16px;
+    top: calc(var(--ks-head) + 16px);
   }
 }
 @media (max-width: 640px) {
@@ -2663,12 +2691,12 @@ button.ks-btn-white {
 }
 .ks-docs-side-in {
   position: sticky;
-  top: 0;
+  top: var(--ks-head);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 20px;
-  max-height: 100vh;
+  max-height: calc(100vh - var(--ks-head));
   overflow: auto;
   padding: 24px 14px 32px;
 }
@@ -2951,11 +2979,11 @@ button.ks-btn-white {
 }
 .ks-doc-aside-in {
   position: sticky;
-  top: 0;
+  top: var(--ks-head);
   display: grid;
   align-content: start;
   gap: 18px;
-  max-height: 100vh;
+  max-height: calc(100vh - var(--ks-head));
   overflow: auto;
   padding: 32px 20px 32px 24px;
 }
