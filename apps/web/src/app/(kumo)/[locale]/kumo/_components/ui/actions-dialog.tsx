@@ -78,7 +78,9 @@ export function ActionDialog({
       return
 
     // Let native keyboard activation keep ownership for focused interactive controls.
+    // Kumo's checkbox is a span with a role.
     if (targetTag === "button" || targetTag === "a") return
+    if (target.getAttribute("role") === "checkbox") return
 
     // Cancel is rendered first and the action last. While the action is
     // disabled, Enter does nothing rather than reach Cancel.

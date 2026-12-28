@@ -32,13 +32,12 @@ import { BILLING_BASE_URL, EMPTY_IN_CARD } from "../shared"
 import { ActionDialog } from "../ui/actions-dialog"
 import { Panel } from "../ui/panel"
 import { LinesSkeleton } from "../ui/skeletons"
-import { canRunInBulk } from "../installed/instance-controls"
 import { AddressTable, type AddressAction } from "./address-table"
 import { AddressTraffic } from "./address-traffic"
 import { AssignDialog, type AssignRequest } from "./assign-dialog"
 import { CustomPortsDialog } from "./custom-ports-dialog"
 import { appKind, forwardPorts, primaryOf, sortAddresses } from "./logic"
-import { RestartOption } from "./restart-option"
+import { canRestart, noRestartKey, RestartOption } from "./restart-option"
 
 /**
  * Billing's addons page, where the customer picks the Appbox an address is
@@ -221,24 +220,45 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
     return app && appKind(app) === "linux-vps" ? app : undefined
   }
 
-  /**
-   * After a change to a Linux VPS's addresses: restarts it if asked to, and
-   * says how it picks the change up. Until its server knows of the change, a
-   * restart would miss it.
-   */
-  const pickUpChange = (
-    app: InstalledApp | undefined,
-    restartNow: boolean,
-    applied: boolean | undefined
-  ) => {
-    if (!app) return undefined
+  const restartVps = (app: InstalledApp) =>
+    restartMutation.mutate(app.id, {
+      onSuccess: () =>
+        toast.success(t("linuxRestarting", { app: app.display_name })),
+      // useRestartApp has already shown why the restart was refused.
+      onError: () => toast.info(t("linuxRestartNote"))
+    })
+
+  /** How a Linux VPS gets a change when it isn't restarted along with it. */
+  const laterNote = (app: InstalledApp, applied: boolean | undefined) => {
     const name = { app: app.display_name }
     if (applied === false) return t("linuxRestartLater", name)
-    if (!canRunInBulk("restart", app)) return t("linuxNotRunning", name)
-    if (!restartNow) return t("linuxRestartNote")
-    restartMutation.mutate(app.id)
-    return t("linuxRestarting", name)
+    if (canRestart(app)) return t("linuxRestartNote")
+    return t(noRestartKey(app), name)
   }
+
+  /**
+   * `done`, and then the restart of the Linux VPS whose addresses changed, if
+   * there is one and it was asked for. Not while its server doesn't know of
+   * the change yet: the restart would miss it.
+   */
+  const doneWithRestart =
+    (
+      message: string,
+      close: () => void,
+      app: InstalledApp | undefined,
+      restartNow: boolean
+    ) =>
+    (result: { applied?: boolean }) => {
+      const applied = result?.applied
+      const restarts =
+        restartNow && applied !== false && !!app && canRestart(app)
+      done(
+        message,
+        close,
+        app && !restarts ? laterNote(app, applied) : undefined
+      )(result)
+      if (restarts) restartVps(app)
+    }
 
   const assign = (request: AssignRequest, restartNow: boolean) => {
     const address = all.find((a) => a.id === request.id)?.address ?? ""
@@ -246,14 +266,13 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       cylo_id: request.cyloId,
       instance_id: request.instanceId ?? null
     }
-    const vps = linuxVps(request.instanceId)
     assignMutation.mutate(request, {
-      onSuccess: (result) =>
-        done(
-          t("assigned", { address, target: targetName(target) }),
-          () => setAssignOpen(false),
-          pickUpChange(vps, restartNow, result?.applied)
-        )(result),
+      onSuccess: doneWithRestart(
+        t("assigned", { address, target: targetName(target) }),
+        () => setAssignOpen(false),
+        linuxVps(request.instanceId),
+        restartNow
+      ),
       onError: failed
     })
   }
@@ -268,14 +287,13 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         onError: failed
       })
     } else {
-      const vps = linuxVps(action.address.instance_id)
       unassignMutation.mutate(id, {
-        onSuccess: (result) =>
-          done(
-            t("unassignedToast", { address }),
-            close,
-            pickUpChange(vps, restart, result?.applied)
-          )(result),
+        onSuccess: doneWithRestart(
+          t("unassignedToast", { address }),
+          close,
+          linuxVps(action.address.instance_id),
+          restart
+        ),
         onError: failed
       })
     }
@@ -434,16 +452,6 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
             {t("appboxDescription")}
           </p>
         )}
-        {scope.kind === "app" && appKind(scope.app) === "linux-vps" && (
-          <div className="border-b border-kumo-hairline p-3">
-            <Banner
-              size="sm"
-              variant="alert"
-              icon={<WarningCircleIcon weight="fill" />}
-              text={t("linuxRestartNote")}
-            />
-          </div>
-        )}
 
         {isLoading ? (
           <LinesSkeleton />
@@ -516,6 +524,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         error={actionOpen ? dialogError : undefined}
         cancelLabel={tCommon("cancel")}
         cancelDisabled={busy}
+        cancelAutoFocus
         onCancel={() => setActionOpen(false)}
         confirmLabel={actionText.confirm}
         confirmLoading={busy}
