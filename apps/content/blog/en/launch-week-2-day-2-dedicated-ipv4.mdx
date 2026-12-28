@@ -1,22 +1,22 @@
 ---
 title: Launch Week 2 Day 2 - Your own IPv4 address, and Coolify
 date: 2026-12-29 10:00:00
-excerpt: Day 2 of Launch Week 2. You can now add a dedicated IPv4 address to your Appbox for €5 a month, for all your apps or just one. There's also a new app, Coolify VPS, for hosting your own web apps.
+excerpt: Day 2 of Launch Week 2. You can now get a dedicated IPv4 address for your Appbox for €5 per month, for all your apps or just one. We've also launched Coolify VPS, an app for hosting your own web apps.
 author_id: rid
 tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
 ---
 
 # Launch Week 2 Day 2: Your own IPv4 address, and Coolify
 
-You can now add a dedicated IPv4 address to your Appbox for €5 a month. There's also a new app, Coolify VPS, for hosting your own web apps and databases.
+You can now pay €5 per month to have a dedicated IPv4 address for your Appbox. We've also launched an app, Coolify VPS, that lets you host your own web apps and databases.
 
 ## Dedicated IPv4
 
-An Appbox normally shares its server's IPv4 address with the other Appboxes on that server. A dedicated address is only used by you. People reach your apps on it, and your apps' outgoing connections come from it too.
+Normally your Appbox shares the server's IPv4 address with any other Appboxes on that server. A dedicated address is for your use only. People connect to your apps on it, and your apps connect out from it.
 
-When we [moved to our own network](/blog/network-upgrade-black-friday) last year, we said dedicated IP addresses were next on the list.
+We [moved to our own network](/blog/network-upgrade-black-friday) last year and mentioned dedicated IPs as one of the next things we'd do.
 
-You choose whether an address is for all the apps on an Appbox or for one app:
+You can decide if the address is for all apps on the Appbox, or a specific app:
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Assigning an address to an Appbox, with a choice of all apps or one app" width="900" height="374" className="mt-8 mb-10" />
@@ -24,9 +24,9 @@ You choose whether an address is for all the apps on an Appbox or for one app:
 
 ### All apps
 
-Your apps keep the ports they already have and can now be reached on the new address as well. Their web addresses, such as `app.mybox.appboxes.co`, move to it and we update the DNS for you.
+Your apps keep the ports they already have, and you can now also reach them on this address. Their web addresses (e.g. `app.mybox.appboxes.co`) now point there and we update the DNS for you.
 
-You can also add up to 50 custom ports to an address and choose which app each one goes to. For example, TeamSpeak normally uses UDP port 9987. If you send that port to your TeamSpeak server, people can connect with just the IP address.
+You can add up to 50 custom ports to the address and decide which app each one points to. TeamSpeak normally uses UDP port 9987, for example. Point that port at your TeamSpeak server and people can connect with just the IP address.
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Sending UDP port 9987 to a TeamSpeak server" width="900" height="565" className="mt-8 mb-10" />
@@ -34,51 +34,53 @@ You can also add up to 50 custom ports to an address and choose which app each o
 
 ### One app
 
-The app gets the address to itself, including ports 80 and 443. This is most useful for a VPS, because you can run your own web server on the normal ports. Point your domain's `A` record at the address and it goes straight to the VPS.
+The app gets the address to itself, including ports 80 and 443.
 
-The other ports the app uses are open to the internet too, so make sure any database or admin page on it needs a password.
+This is mainly useful for a VPS, as you can then run your own web server on the standard ports and point your domain's `A` record at the IP address.
+
+Any other ports the app uses are also public, so make sure there's a password on any admin or database pages.
 
 ## How to get one
 
-1. Order **Dedicated IPv4** from the [addons page](https://billing.appbox.co/cart.php?gid=addons) and choose the Appbox it's for.
-2. Once you've paid, the address appears in the dashboard within a minute, under **Dedicated IPv4**.
-3. Select **Assign**, then choose the Appbox and either all apps or one app.
+1. Go to the [addons page](https://billing.appbox.co/cart.php?gid=addons), order **Dedicated IPv4** and select the Appbox you want it for.
+2. The address shows in your dashboard under **Dedicated IPv4** within a minute of paying.
+3. Click **Assign** and select the Appbox, then all apps or a specific one.
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Two addresses in the dashboard, one for all apps on an Appbox and one for a Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
 </p>
 
-Most apps can be reached on the address within seconds, but a VPS takes longer:
+You can usually access your apps on the address within seconds. A VPS takes longer:
 
-- **Linux VPS:** wait ten minutes after you assign the address, then restart the VPS. If you restart it sooner, you may have to do it again.
-- **Windows VPS:** it takes up to ten minutes and you don't need to restart it. You also have to allow the ports you want to use in Windows Firewall.
+- **Linux VPS:** wait 10 minutes after assigning, then reboot the VPS. If you reboot earlier, you may need to do it again.
+- **Windows VPS:** it takes up to 10 minutes and no reboot is necessary. You do need to open the ports you want to use in Windows Firewall.
 
-The first time you assign an address, any connections your apps have open will drop and reconnect from the new one. If you have a big download or an IRC session running, you may want to wait until it's finished.
+The first time you assign an address, any active connections to and from your apps will drop and reconnect on the new one. You may want to wait until any big download or IRC session has finished.
 
 ## Before you order
 
-- Your Appbox has to be in Amsterdam for now.
-- You can't set reverse DNS yet. If you need it to run a mail server, please wait until we've added it.
-- To cancel an address, open a ticket. We may give it to someone else later, so first change anything that points to it.
+- At this stage the Appbox must be in Amsterdam.
+- You can't set reverse DNS on the address yet. If you need this to host a mail server, please wait until we've added it.
+- You can cancel the address via ticket. We may give it to someone else later, so update anything pointing to it first.
 
-There's more about ports, using several addresses and moving them between Appboxes in the [Dedicated IPv4 docs](/docs/platform/dedicated-ipv4).
+There is more detail on ports, using several addresses and moving them between Appboxes in the [Dedicated IPv4 docs](/docs/platform/dedicated-ipv4).
 
 ## Coolify VPS
 
-[Coolify](https://coolify.io) is an open-source tool for hosting your own web apps and databases. You give it a Git repository, a Dockerfile or a Docker Compose file, and it builds the app and puts it online with HTTPS.
+[Coolify](https://coolify.io) is an open-source tool that lets you host your own web apps and databases. You give it a Git repo, a Dockerfile or a Docker Compose file, and it sets up the app and makes it accessible via HTTPS.
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Part of Coolify's page for adding an app, with options for a Git repository, a Dockerfile and Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
 </p>
 
-Our app installs it on its own Ubuntu server on your Appbox. You choose the admin email and password when you install it, and you also get SSH with root access. It took between four and eight minutes to install when we tested it.
+We install it on its own Ubuntu VPS within your Appbox. You set an admin email and password for it, and get root SSH access to the VPS. It took between four and eight minutes when we tested it.
 
-It needs 8 free app slots, so NG-3500 is the smallest plan it fits on.
+It requires 8 free app slots, so you need at least an NG-3500 plan for this.
 
-Each app you deploy gets its own hostname, on your Appbox domain or a domain you own. Add the hostname to the VPS in Appbox first and then set it in Coolify. We've written a [guide with an example](/docs/apps/coolify-deploying-web-apps).
+Each app you host gets a hostname. This can be on your Appbox domain or one you own. You need to add the hostname to the VPS in Appbox first and then set it in Coolify. We have a [guide with an example](/docs/apps/coolify-deploying-web-apps) for this.
 
-By default, only HTTP, HTTPS and SSH are open to the internet. If you want to run something that needs other ports, such as a game server, you can give the VPS its own IPv4 address. Any port your containers publish is then public, so don't publish one for a database that only your own apps use.
+Only SSH, HTTP and HTTPS are open by default. You can give the VPS its own IPv4 address if you want to use other ports (e.g. to host a game server). Any port your containers publish is then public, so don't publish one for a database that only your own apps use.
 
-Coolify updates itself, and you can turn that off in its settings. The [Coolify VPS docs](/docs/apps/coolify-vps) cover this and how to back up your databases.
+Coolify auto-updates, and you can disable this in its settings. The [Coolify VPS docs](/docs/apps/coolify-vps) cover this and backing up your databases.
 
 See you back here tomorrow for Day 3.
