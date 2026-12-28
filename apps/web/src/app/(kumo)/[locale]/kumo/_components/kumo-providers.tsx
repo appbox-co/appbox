@@ -5,6 +5,7 @@ import { useTheme } from "next-themes"
 import { LinkProvider, TooltipProvider } from "@cloudflare/kumo"
 import { Toaster } from "sonner"
 import { PageLink } from "./page-link"
+import { useSectionHistory } from "./use-section-history"
 
 type AppLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to?: string }
 
@@ -47,6 +48,7 @@ function Toasts() {
 }
 
 export function KumoProviders({ children }: { children: React.ReactNode }) {
+  useSectionHistory()
   return (
     <LinkProvider component={AppLink}>
       <TooltipProvider>{children}</TooltipProvider>
