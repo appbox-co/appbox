@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Hvilke sikkerhetsfunksjoner tilbyr dere?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Vi tar sikkerhet på alvor og bruker flere lag med beskyttelse for å sikre dataene dine:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Hver Appbox kjører i sin egen sandbox for å isolere dataene dine</li><li>Alle tilkoblinger bruker HTTPS, som krypterer data under overføring</li><li>Ubegrensede VPN-kontoer (for kvalifiserte pakker) lar deg rute trafikken din gjennom Appbox</li><li>Daglig sletting av logger (FTP, SSH, HTTP, VPN osv.) for ekstra personvern</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Vi tar sikkerhet på alvor og bruker flere lag med beskyttelse for å sikre dataene dine:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Hver Appbox kjører i sin egen sandbox for å isolere dataene dine</li><li>Nettrafikk til Appboxen din bruker HTTPS, som krypterer data under overføring</li><li>Ubegrensede VPN-kontoer (for kvalifiserte pakker) lar deg rute trafikken din gjennom Appbox</li><li>Daglig sletting av logger (FTP, SSH, HTTP, VPN osv.) for ekstra personvern</li></ul>"
         },
         "data_access": {
           "title": "Hvordan får jeg tilgang til Appbox-dataene mine fra datamaskinen?",
@@ -2071,7 +2071,7 @@
       "installText": "Apper med åpen kildekode er ofte kompliserte å installere. På Appbox velger du hvor appen skal kjøre, adressen og et passord, og klikker på Installer. Appbox setter opp resten.",
       "installLink": "Utforsk Appbutikken",
       "boostHeading": "App Boost.<quiet>Mer kraft til én app.</quiet>",
-      "boostText": "Gi én app mer CPU og RAM fra ledige app-plasser. Du trenger ikke bytte plan, og Docker-apper tar i bruk de nye ressursene uten omstart.",
+      "boostText": "Gi én app mer CPU og RAM fra ledige app-plasser. Du trenger ikke bytte plan, og appene tar automatisk i bruk de nye ressursene (en VPS må startes på nytt).",
       "boostLink": "Les om App Boost",
       "serversHeading": "Virtuelle private servere.<quiet>Linux og Windows.</quiet>",
       "serversText": "Hver VPS er en fullverdig virtuell KVM-maskin med root-tilgang og en konsoll i dashbordet, så du ikke kan låse deg ute. Kjør Docker, snaps, flatpaks eller den Windows-programvaren du trenger.",
@@ -2080,11 +2080,11 @@
       "windowsText": "Koble til via RDP med administratortilgang. Appbox-dataene dine ligger på Z:-stasjonen.",
       "serversLink": "Les innleggene fra Launch Week",
       "connectedTitle": "Tilkoblede apper",
-      "connectedText": "Appene deler lagringsplass og snakker sammen over en privat lokal bro, så en nedlasting havner der medieserveren din kan se den.",
+      "connectedText": "Appene deler lagringsplass og snakker sammen over en privat lokal bro, så all kommunikasjon mellom dem forblir lokal, og ingen andre kan se den.",
       "assistantTitle": "Din AI-assistent",
-      "assistantText": "OpenClaw kjører på Appboxen din og svarer i chatappene du allerede bruker, med filene og databasene dine for hånden.",
+      "assistantText": "OpenClaw kjører på Appboxen din og svarer i chatappene du allerede bruker, for eksempel WhatsApp, ved hjelp av filene og databasene på Appboxen din.",
       "sovereignTitle": "Suveren sky",
-      "sovereignText": "Spesialbygd Open Compute-maskinvare og et nettverk vi drifter selv, så ingen andres sky ligger under appene dine.",
+      "sovereignText": "Appene dine kjører på spesialbygd maskinvare og vårt eget nettverk (vi driver vår egen internettleverandør), så ingen andres sky er involvert.",
       "appsHeading": "{count, plural, =0 {Apper, klare til utrulling.} one {# app, klar til utrulling.} other {# apper, klare til utrulling.}}<quiet>Alle installeres på samme måte.</quiet>",
       "appsText": "Medieservere, databaser, utviklerverktøy, chat og filsynkronisering, pluss virtuelle Linux- og Windows-maskiner.",
       "plansHeading": "Planer i alle størrelser.<quiet>Velg lagringsplassen og app-plassene du trenger.</quiet>",

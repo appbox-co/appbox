@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Hangi güvenlik özelliklerini sunuyorsunuz?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Güvenliği ciddiye alıyor ve verilerinizi korumak için birden fazla koruma katmanı uyguluyoruz:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Verilerinizi izole etmek için her Appbox kendi sandbox'ında çalışır</li><li>Tüm bağlantılar HTTPS kullanır ve aktarım halindeki verileri şifreler</li><li>Sınırsız VPN hesabı (uygun paketler için) trafiğinizi Appbox üzerinden yönlendirmenizi sağlar</li><li>Ek gizlilik için günlük log silme (FTP, SSH, HTTP, VPN vb.)</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Güvenliği ciddiye alıyor ve verilerinizi korumak için birden fazla koruma katmanı uyguluyoruz:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Verilerinizi izole etmek için her Appbox kendi sandbox'ında çalışır</li><li>Appbox'ınıza gelen web trafiği HTTPS kullanır ve aktarım halindeki veriler şifrelenir</li><li>Sınırsız VPN hesabı (uygun paketler için) trafiğinizi Appbox üzerinden yönlendirmenizi sağlar</li><li>Ek gizlilik için günlük log silme (FTP, SSH, HTTP, VPN vb.)</li></ul>"
         },
         "data_access": {
           "title": "Appbox verilerime bilgisayarımdan nasıl erişebilirim?",
@@ -2071,7 +2071,7 @@
       "installText": "Açık kaynaklı uygulamaları kurmak çoğu zaman karmaşıktır. Appbox'ta uygulamanın nerede çalışacağını, adresini ve bir parola seçip Yükle'ye tıklarsınız. Gerisini Appbox halleder.",
       "installLink": "Uygulama Mağazasına göz at",
       "boostHeading": "Uygulama Boost.<quiet>Tek bir uygulamaya daha fazla güç.</quiet>",
-      "boostText": "Boştaki app slotlarınızla bir uygulamaya daha fazla CPU ve RAM verin. Plan değiştirmeniz gerekmez; Docker uygulamaları yeni kaynakları yeniden başlatılmadan kullanır.",
+      "boostText": "Boştaki app slotlarınızla bir uygulamaya daha fazla CPU ve RAM verin. Plan değiştirmeniz gerekmez; uygulamalar yeni kaynakları otomatik olarak kullanır (VPS'lerin yeniden başlatılması gerekir).",
       "boostLink": "Uygulama Boost hakkında bilgi alın",
       "serversHeading": "Sanal özel sunucular.<quiet>Linux ve Windows.</quiet>",
       "serversText": "Her VPS, root erişimi ve kontrol panelinde konsolu olan tam bir KVM sanal makinesidir, böylece dışarıda kalmazsınız. Docker, snap, flatpak veya ihtiyacınız olan herhangi bir Windows yazılımını çalıştırın.",
@@ -2080,11 +2080,11 @@
       "windowsText": "RDP ile yönetici erişimiyle bağlanın. Appbox verileriniz Z: sürücüsündedir.",
       "serversLink": "Lansman Haftası yazılarını okuyun",
       "connectedTitle": "Bağlantılı uygulamalar",
-      "connectedText": "Uygulamalar depolama alanını paylaşır ve özel bir yerel köprü üzerinden haberleşir; böylece indirilen dosya medya sunucunuzun görebileceği yere gelir.",
+      "connectedText": "Uygulamalar depolama alanını paylaşır ve özel bir yerel köprü üzerinden haberleşir; böylece aralarındaki tüm iletişim yerel kalır ve başka kimse göremez.",
       "assistantTitle": "Yapay zeka asistanınız",
-      "assistantText": "OpenClaw Appbox'ınızda çalışır ve dosyalarınıza ve veritabanlarınıza erişerek zaten kullandığınız sohbet uygulamalarından yanıt verir.",
+      "assistantText": "OpenClaw Appbox'ınızda çalışır ve WhatsApp gibi zaten kullandığınız sohbet uygulamalarından, Appbox'ınızdaki dosyaları ve veritabanlarını kullanarak yanıt verir.",
       "sovereignTitle": "Egemen bulut",
-      "sovereignText": "Özel Open Compute donanımı ve kendi işlettiğimiz ağ; uygulamalarınızın altında başkasının bulutu yoktur.",
+      "sovereignText": "Uygulamalarınız özel donanımda ve kendi ağımızda çalışır (kendi internet servis sağlayıcımızı işletiyoruz); işin içinde üçüncü taraf bir bulut yoktur.",
       "appsHeading": "{count, plural, =0 {Yayına hazır uygulamalar.} one {Yayına hazır # uygulama.} other {Yayına hazır # uygulama.}}<quiet>Hepsi aynı şekilde yüklenir.</quiet>",
       "appsText": "Medya sunucuları, veritabanları, geliştirici araçları, sohbet ve dosya eşitleme, ayrıca Linux ve Windows sanal makineleri.",
       "plansHeading": "Her boyuta uygun plan.<quiet>İhtiyacınız olan depolama alanını ve app slotlarını seçin.</quiet>",

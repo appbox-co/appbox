@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Ce funcții de securitate oferiți?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Tratăm securitatea cu seriozitate și implementăm mai multe straturi de protecție pentru a-ți proteja datele:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Fiecare Appbox rulează în propriul sandbox pentru a-ți izola datele</li><li>Toate conexiunile folosesc HTTPS, criptând datele în tranzit</li><li>Conturile VPN nelimitate (pentru pachetele eligibile) îți permit să îți rutezi traficul prin Appbox</li><li>Ștergerea zilnică a jurnalelor (FTP, SSH, HTTP, VPN etc.) pentru confidențialitate suplimentară</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Tratăm securitatea cu seriozitate și implementăm mai multe straturi de protecție pentru a-ți proteja datele:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Fiecare Appbox rulează în propriul sandbox pentru a-ți izola datele</li><li>Traficul web către Appbox-ul tău folosește HTTPS, criptând datele în tranzit</li><li>Conturile VPN nelimitate (pentru pachetele eligibile) îți permit să îți rutezi traficul prin Appbox</li><li>Ștergerea zilnică a jurnalelor (FTP, SSH, HTTP, VPN etc.) pentru confidențialitate suplimentară</li></ul>"
         },
         "data_access": {
           "title": "Cum îmi pot accesa datele Appbox de pe computer?",
@@ -2071,7 +2071,7 @@
       "installText": "Aplicațiile open-source sunt adesea greu de instalat. Pe Appbox alegi unde rulează aplicația, adresa ei și o parolă, apoi apeși pe instalare. Appbox se ocupă de restul.",
       "installLink": "Răsfoiește magazinul de aplicații",
       "boostHeading": "App Boost.<quiet>Mai multă putere pentru o aplicație.</quiet>",
-      "boostText": "Dă unei aplicații mai mult CPU și RAM din sloturile de aplicații libere. Nu trebuie să schimbi planul, iar aplicațiile Docker preiau noile resurse fără repornire.",
+      "boostText": "Dă unei aplicații mai mult CPU și RAM din sloturile de aplicații libere. Nu trebuie să schimbi planul, iar aplicațiile preiau automat noile resurse (un VPS trebuie repornit).",
       "boostLink": "Citește despre App Boost",
       "serversHeading": "Servere virtuale private.<quiet>Linux și Windows.</quiet>",
       "serversText": "Fiecare VPS este o mașină virtuală KVM completă, cu acces root și o consolă în dashboard, așa că nu poți rămâne blocat pe dinafară. Rulează Docker, snap, flatpak sau orice software Windows ai nevoie.",
@@ -2080,11 +2080,11 @@
       "windowsText": "Conectează-te prin RDP cu acces de administrator. Datele de pe Appbox-ul tău sunt pe unitatea Z:.",
       "serversLink": "Citește articolele din Săptămâna lansărilor",
       "connectedTitle": "Aplicații conectate",
-      "connectedText": "Aplicațiile folosesc aceeași stocare și comunică printr-o punte locală privată, așa că o descărcare ajunge acolo unde o vede serverul tău media.",
+      "connectedText": "Aplicațiile folosesc aceeași stocare și comunică printr-o punte locală privată, așa că toată comunicarea dintre ele rămâne locală și nimeni altcineva nu o poate vedea.",
       "assistantTitle": "Asistentul tău AI",
-      "assistantText": "OpenClaw rulează pe Appbox-ul tău și răspunde în aplicațiile de chat pe care le folosești deja, având la îndemână fișierele și bazele tale de date.",
+      "assistantText": "OpenClaw rulează pe Appbox-ul tău și răspunde în aplicațiile de chat pe care le folosești deja, cum ar fi WhatsApp, folosind fișierele și bazele de date de pe Appbox-ul tău.",
       "sovereignTitle": "Cloud suveran",
-      "sovereignText": "Hardware Open Compute personalizat și o rețea administrată de noi, așa că sub aplicațiile tale nu se află cloudul altcuiva.",
+      "sovereignText": "Aplicațiile tale rulează pe hardware personalizat și în propria noastră rețea (avem propriul furnizor de internet), așa că nu este implicat niciun cloud terț.",
       "appsHeading": "{count, plural, =0 {Aplicații gata de instalare.} one {# aplicație gata de instalare.} few {# aplicații gata de instalare.} other {# de aplicații gata de instalare.}}<quiet>Toate se instalează la fel.</quiet>",
       "appsText": "Servere media, baze de date, unelte pentru dezvoltatori, chat și sincronizare de fișiere, plus mașini virtuale Linux și Windows.",
       "plansHeading": "Planuri pentru orice mărime.<quiet>Alege stocarea și sloturile de aplicații de care ai nevoie.</quiet>",

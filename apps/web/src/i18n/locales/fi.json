@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Mitä tietoturvaominaisuuksia tarjoatte?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Otamme tietoturvan vakavasti ja toteutamme useita suojauskerroksia datasi turvaamiseksi:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Jokainen Appbox toimii omassa hiekkalaatikossaan datasi eristämiseksi</li><li>Kaikki yhteydet käyttävät HTTPS:ää ja salaavat siirrettävän datan</li><li>Rajoittamattomat VPN-tilit (kelpoisissa paketeissa) antavat sinun reitittää liikenteesi Appboxin kautta</li><li>Päivittäinen lokien poisto (FTP, SSH, HTTP, VPN jne.) lisää yksityisyyttä</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Otamme tietoturvan vakavasti ja toteutamme useita suojauskerroksia datasi turvaamiseksi:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Jokainen Appbox toimii omassa hiekkalaatikossaan datasi eristämiseksi</li><li>Verkkoliikenne Appboxiisi käyttää HTTPS:ää, joka salaa siirrettävän datan</li><li>Rajoittamattomat VPN-tilit (kelpoisissa paketeissa) antavat sinun reitittää liikenteesi Appboxin kautta</li><li>Päivittäinen lokien poisto (FTP, SSH, HTTP, VPN jne.) lisää yksityisyyttä</li></ul>"
         },
         "data_access": {
           "title": "Miten voin käyttää Appbox-dataani tietokoneeltani?",
@@ -2071,7 +2071,7 @@
       "installText": "Avoimen lähdekoodin sovellusten asentaminen on usein mutkikasta. Appboxissa valitset, missä sovellus toimii, sen osoitteen ja salasanan ja klikkaat Asenna. Appbox hoitaa loput.",
       "installLink": "Selaa App Storea",
       "boostHeading": "App Boost.<quiet>Lisää tehoa yhdelle sovellukselle.</quiet>",
-      "boostText": "Anna yhdelle sovellukselle lisää CPU:ta ja RAM-muistia vapaista sovellussloteistasi. Pakettia ei tarvitse vaihtaa, ja Docker-sovellukset saavat uudet resurssit käyttöön ilman uudelleenkäynnistystä.",
+      "boostText": "Anna yhdelle sovellukselle lisää CPU:ta ja RAM-muistia vapaista sovellussloteistasi. Pakettia ei tarvitse vaihtaa, ja sovellukset saavat uudet resurssit käyttöön automaattisesti (VPS on käynnistettävä uudelleen).",
       "boostLink": "Lue lisää App Boostista",
       "serversHeading": "Virtuaaliset yksityispalvelimet.<quiet>Linux ja Windows.</quiet>",
       "serversText": "Jokainen VPS on täysi KVM-virtuaalikone, jossa on root-oikeudet ja konsoli hallintapaneelissa, joten et voi jäädä lukituksi ulos. Käytä Dockeria, snap- tai flatpak-paketteja tai mitä tahansa tarvitsemaasi Windows-ohjelmaa.",
@@ -2080,11 +2080,11 @@
       "windowsText": "Yhdistä RDP:llä järjestelmänvalvojan oikeuksin. Appboxisi tiedot ovat Z:-asemalla.",
       "serversLink": "Lue julkaisuviikon kirjoitukset",
       "connectedTitle": "Yhdistetyt sovellukset",
-      "connectedText": "Sovellukset jakavat tallennustilan ja keskustelevat yksityisen paikallisen sillan kautta, joten ladattu tiedosto päätyy sinne, missä mediapalvelimesi näkee sen.",
+      "connectedText": "Sovellukset jakavat tallennustilan ja keskustelevat yksityisen paikallisen sillan kautta, joten kaikki niiden välinen viestintä pysyy paikallisena eikä kukaan muu näe sitä.",
       "assistantTitle": "Oma tekoälyavustaja",
-      "assistantText": "OpenClaw toimii Appboxissasi ja vastaa jo käyttämissäsi chat-sovelluksissa, tiedostosi ja tietokantasi käden ulottuvilla.",
+      "assistantText": "OpenClaw toimii Appboxissasi ja vastaa jo käyttämissäsi chat-sovelluksissa, kuten WhatsAppissa, Appboxisi tiedostojen ja tietokantojen avulla.",
       "sovereignTitle": "Itsenäinen pilvi",
-      "sovereignText": "Räätälöity Open Compute -laitteisto ja itse ylläpitämämme verkko, joten sovellustesi alla ei ole kenenkään muun pilveä.",
+      "sovereignText": "Sovelluksesi toimivat räätälöidyllä laitteistolla ja omassa verkossamme (meillä on oma internetoperaattori), joten kolmannen osapuolen pilveä ei ole mukana.",
       "appsHeading": "{count, plural, =0 {Sovellukset valmiina käyttöön.} one {# sovellus valmiina käyttöön.} other {# sovellusta valmiina käyttöön.}}<quiet>Kaikki asennetaan samalla tavalla.</quiet>",
       "appsText": "Mediapalvelimia, tietokantoja, kehitystyökaluja, chatteja ja tiedostojen synkronointia sekä Linux- ja Windows-virtuaalikoneita.",
       "plansHeading": "Paketteja joka kokoon.<quiet>Valitse tarvitsemasi tallennustila ja sovellusslotit.</quiet>",

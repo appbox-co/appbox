@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "আপনারা কী security feature দেন?",
-          "content": "<p class=\"mb-4 leading-relaxed\">আমরা security-কে গুরুত্ব দিয়ে আপনার data রক্ষায় একাধিক layer-এর protection দিই:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>আপনার data isolate রাখতে প্রতিটি Appbox নিজস্ব sandbox-এ চলে</li><li>সব connection HTTPS ব্যবহার করে, transit অবস্থায় data encrypt করে</li><li>Unlimited VPN account (যোগ্য package-এর জন্য) আপনাকে Appbox-এর মাধ্যমে traffic route করতে দেয়</li><li>অতিরিক্ত privacy-এর জন্য daily log deletion (FTP, SSH, HTTP, VPN ইত্যাদি)</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">আমরা security-কে গুরুত্ব দিয়ে আপনার data রক্ষায় একাধিক layer-এর protection দিই:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>আপনার data isolate রাখতে প্রতিটি Appbox নিজস্ব sandbox-এ চলে</li><li>আপনার Appbox-এর web traffic HTTPS ব্যবহার করে, transit অবস্থায় data encrypt করে</li><li>Unlimited VPN account (যোগ্য package-এর জন্য) আপনাকে Appbox-এর মাধ্যমে traffic route করতে দেয়</li><li>অতিরিক্ত privacy-এর জন্য daily log deletion (FTP, SSH, HTTP, VPN ইত্যাদি)</li></ul>"
         },
         "data_access": {
           "title": "আমি কীভাবে আমার computer থেকে Appbox data access করব?",
@@ -2071,7 +2071,7 @@
       "installText": "ওপেন-সোর্স অ্যাপ ইনস্টল করা প্রায়ই জটিল। Appbox-এ আপনি বেছে নেন অ্যাপ কোথায় চলবে, তার ঠিকানা ও একটি পাসওয়ার্ড, তারপর ইনস্টলে ক্লিক করেন। বাকি সেটআপ Appbox করে দেয়।",
       "installLink": "অ্যাপ স্টোর দেখুন",
       "boostHeading": "App Boost।<quiet>একটি অ্যাপের জন্য বাড়তি শক্তি।</quiet>",
-      "boostText": "আপনার খালি অ্যাপ স্লট থেকে একটি অ্যাপকে বাড়তি CPU ও RAM দিন। প্ল্যান বদলাতে হয় না, আর Docker অ্যাপ রিস্টার্ট ছাড়াই নতুন রিসোর্স পেয়ে যায়।",
+      "boostText": "আপনার খালি অ্যাপ স্লট থেকে একটি অ্যাপকে বাড়তি CPU ও RAM দিন। প্ল্যান বদলাতে হয় না, আর অ্যাপগুলো নিজে থেকেই নতুন রিসোর্স পেয়ে যায় (VPS রিস্টার্ট করতে হয়)।",
       "boostLink": "App Boost সম্পর্কে পড়ুন",
       "serversHeading": "ভার্চুয়াল প্রাইভেট সার্ভার।<quiet>Linux ও Windows।</quiet>",
       "serversText": "প্রতিটি VPS একটি পূর্ণ KVM ভার্চুয়াল মেশিন, root অ্যাক্সেস ও ড্যাশবোর্ডে কনসোল সহ, তাই আপনি কখনো লক আউট হবেন না। Docker, snaps, flatpaks বা দরকারি যেকোনো Windows সফটওয়্যার চালান।",
@@ -2080,11 +2080,11 @@
       "windowsText": "অ্যাডমিন অ্যাক্সেস সহ RDP দিয়ে কানেক্ট করুন। আপনার Appbox-এর ডেটা Z: ড্রাইভে থাকে।",
       "serversLink": "লঞ্চ উইকের পোস্ট পড়ুন",
       "connectedTitle": "সংযুক্ত অ্যাপ",
-      "connectedText": "অ্যাপগুলো স্টোরেজ ভাগ করে এবং একটি প্রাইভেট লোকাল ব্রিজে যোগাযোগ করে, তাই ডাউনলোড সেখানেই যায় যেখান থেকে আপনার মিডিয়া সার্ভার তা দেখতে পায়।",
+      "connectedText": "অ্যাপগুলো স্টোরেজ ভাগ করে এবং একটি প্রাইভেট লোকাল ব্রিজে যোগাযোগ করে, তাই অ্যাপগুলোর মধ্যের সব যোগাযোগ লোকাল থাকে এবং অন্য কেউ তা দেখতে পায় না।",
       "assistantTitle": "আপনার AI অ্যাসিস্ট্যান্ট",
-      "assistantText": "OpenClaw আপনার Appbox-এ চলে এবং আপনি যে চ্যাট অ্যাপ আগে থেকে ব্যবহার করেন সেখানেই উত্তর দেয়। আপনার ফাইল ও ডেটাবেস তার হাতের কাছেই থাকে।",
+      "assistantText": "OpenClaw আপনার Appbox-এ চলে এবং আপনি যে চ্যাট অ্যাপ আগে থেকে ব্যবহার করেন, যেমন WhatsApp, সেখানেই উত্তর দেয়। এ জন্য এটি আপনার Appbox-এর ফাইল ও ডেটাবেস ব্যবহার করে।",
       "sovereignTitle": "সার্বভৌম ক্লাউড",
-      "sovereignText": "কাস্টম Open Compute হার্ডওয়্যার ও আমাদের নিজস্ব নেটওয়ার্ক, তাই আপনার অ্যাপের নিচে অন্য কারও ক্লাউড থাকে না।",
+      "sovereignText": "আপনার অ্যাপ চলে কাস্টম হার্ডওয়্যার ও আমাদের নিজস্ব নেটওয়ার্কে (আমরা নিজেদের ISP নিজেরাই চালাই), তাই এতে অন্য কারও ক্লাউড জড়িত নেই।",
       "appsHeading": "{count, plural, =0 {ডিপ্লয়ের জন্য তৈরি অ্যাপ।} one {#টি অ্যাপ, ডিপ্লয়ের জন্য তৈরি।} other {#টি অ্যাপ, ডিপ্লয়ের জন্য তৈরি।}}<quiet>প্রতিটি একইভাবে ইনস্টল হয়।</quiet>",
       "appsText": "মিডিয়া সার্ভার, ডেটাবেস, ডেভ টুল, চ্যাট ও ফাইল সিঙ্ক, সাথে Linux ও Windows ভার্চুয়াল মেশিন।",
       "plansHeading": "সব আকারের প্ল্যান।<quiet>প্রয়োজনমতো স্টোরেজ ও অ্যাপ স্লট বেছে নিন।</quiet>",

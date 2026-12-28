@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "どのようなセキュリティ機能がありますか？",
-          "content": "<p class=\"mb-4 leading-relaxed\">お客様のデータを守るため、複数レイヤーの保護を実装し、セキュリティを重視しています:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>各 Appbox は独自のサンドボックスで実行され、データを分離します</li><li>すべての接続は HTTPS を使用し、転送中のデータを暗号化します</li><li>対象パッケージでは無制限の VPN アカウントにより、通信を Appbox 経由にできます</li><li>FTP、SSH、HTTP、VPN などのログを毎日削除し、プライバシーをさらに保護します</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">お客様のデータを守るため、複数レイヤーの保護を実装し、セキュリティを重視しています:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>各 Appbox は独自のサンドボックスで実行され、データを分離します</li><li>Appbox への Web トラフィックは HTTPS を使用し、転送中のデータを暗号化します</li><li>対象パッケージでは無制限の VPN アカウントにより、通信を Appbox 経由にできます</li><li>FTP、SSH、HTTP、VPN などのログを毎日削除し、プライバシーをさらに保護します</li></ul>"
         },
         "data_access": {
           "title": "自分のコンピューターから Appbox のデータにアクセスするには？",
@@ -2071,7 +2071,7 @@
       "installText": "オープンソースのアプリは、インストールが複雑なことも少なくありません。Appbox では、アプリを動かす場所、アドレス、パスワードを指定してインストールをクリックするだけ。残りは Appbox が設定します。",
       "installLink": "App Store を見る",
       "boostHeading": "App Boost。<quiet>1 つのアプリにもっとパワーを。</quiet>",
-      "boostText": "空いている App Slots を使って、1 つのアプリの CPU と RAM を増やせます。プラン変更は不要で、Docker アプリは再起動なしで新しいリソースが反映されます。",
+      "boostText": "空いている App Slots を使って、1 つのアプリの CPU と RAM を増やせます。プラン変更は不要で、新しいリソースはアプリに自動で反映されます (VPS は再起動が必要です)。",
       "boostLink": "App Boost について読む",
       "serversHeading": "仮想専用サーバー。<quiet>Linux と Windows。</quiet>",
       "serversText": "各 VPS は root 権限付きの完全な KVM 仮想マシンです。ダッシュボードにコンソールがあるので、締め出される心配はありません。Docker、snap、flatpak、必要な Windows ソフトウェアを自由に実行できます。",
@@ -2080,11 +2080,11 @@
       "windowsText": "RDP で管理者権限を使って接続できます。Appbox のデータは Z: ドライブにあります。",
       "serversLink": "ローンチウィークの記事を読む",
       "connectedTitle": "連携するアプリ",
-      "connectedText": "アプリ同士はストレージを共有し、プライベートなローカルブリッジで通信します。ダウンロードしたファイルは、そのままメディアサーバーから参照できます。",
+      "connectedText": "アプリ同士はストレージを共有し、プライベートなローカルブリッジで通信します。アプリ間の通信はすべてローカルにとどまるため、ほかの誰にも見られません。",
       "assistantTitle": "あなたの AI アシスタント",
-      "assistantText": "OpenClaw は Appbox 上で動き、いつものチャットアプリで応答します。ファイルやデータベースもすぐに活用できます。",
+      "assistantText": "OpenClaw は Appbox 上で動き、WhatsApp などいつものチャットアプリで応答します。その際、Appbox にあるファイルやデータベースを利用します。",
       "sovereignTitle": "ソブリンクラウド",
-      "sovereignText": "独自仕様の Open Compute ハードウェアと自社運用のネットワークを使うため、アプリの下に他社のクラウドはありません。",
+      "sovereignText": "アプリは、独自仕様のハードウェアと自社ネットワークの上で動きます (ISP も自社で運営しています)。他社のクラウドは関わりません。",
       "appsHeading": "{count, plural, =0 {すぐに使えるアプリ。} other {# 本のアプリがすぐ使えます。}}<quiet>インストール方法はどれも同じです。</quiet>",
       "appsText": "メディアサーバー、データベース、開発ツール、チャット、ファイル同期に加え、Linux と Windows の仮想マシンも。",
       "plansHeading": "どんな規模にも合うプラン。<quiet>必要なストレージと App Slots を選べます。</quiet>",
