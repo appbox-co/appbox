@@ -26,7 +26,7 @@ export function useAccountShell(
         // As in the older design's header, which also leads there.
         canOpenAdmin: user.roles === "admin" && ADMIN_MODULE_AVAILABLE
       },
-      search: account.searchGroups,
+      search: account.search,
       onSignOut: () => void logout()
     }
   }

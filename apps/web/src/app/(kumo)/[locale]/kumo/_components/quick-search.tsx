@@ -10,18 +10,17 @@ import {
 } from "react"
 import { useTranslations } from "next-intl"
 import { CommandPalette } from "@cloudflare/kumo"
-import { HardDrivesIcon } from "@phosphor-icons/react"
-import type { CyloSummary } from "@/api/cylos/cylos"
 import { useRouter } from "@/i18n/routing"
-import { kumoRoutes } from "./kumo-routes"
-import { AppIcon } from "./ui/app-icon"
-import type { StripApp } from "./ui/app-strip"
 
 export interface SearchItem {
   id: string
   title: string
-  /** Shown after the title in a quieter colour, e.g. the Appbox an app is on. */
+  /** Shown after the title in a quieter colour, e.g. an app's domain. */
   context?: string
+  /** How every item's `context` ends, so it finds nothing by itself. */
+  sharedEnding?: string
+  /** Shown at the end of the row, e.g. the Appbox an app is on. */
+  note?: string
   href: string
   external?: boolean
   icon: ReactNode
@@ -30,6 +29,8 @@ export interface SearchItem {
 export interface SearchGroup {
   id: string
   label: string
+  /** The person's own things, which come before every other group. */
+  own?: boolean
   items: SearchItem[]
 }
 
@@ -44,61 +45,65 @@ export function useQuickSearch() {
   return useContext(QuickSearchContext)
 }
 
-/** Search entries for every installed app (pinned first) and every Appbox. */
-export function buildSearchGroups(
-  cylos: CyloSummary[],
-  appsByCylo: ReadonlyMap<number, StripApp[]>,
-  labels: { apps: string; appboxes: string }
-): SearchGroup[] {
-  const apps = cylos.flatMap((cylo) =>
-    (appsByCylo.get(cylo.id) ?? []).map((app) => ({ app, cylo }))
-  )
-  // Stable sort, so pinned apps lead without reordering within each Appbox.
-  apps.sort((a, b) => Number(b.app.pinned) - Number(a.app.pinned))
+/**
+ * How well an item matches what was typed, 0 for best. Null when a word isn't
+ * in it at all.
+ */
+function rankOf(item: SearchItem, query: string): number | null {
+  const words = query.split(/\s+/)
+  const title = item.title.toLowerCase()
+  const note = item.note?.toLowerCase() ?? ""
+  const context = item.context?.toLowerCase() ?? ""
+  const ending = item.sharedEnding?.toLowerCase()
+  const contextEnd =
+    ending && context.endsWith(ending)
+      ? context.length - ending.length
+      : context.length
 
-  return [
-    {
-      id: "apps",
-      label: labels.apps,
-      items: apps.map(({ app, cylo }) => ({
-        id: `app-${app.id}`,
-        title: app.name,
-        context: cylo.name,
-        href: kumoRoutes.installedApp(app.id),
-        icon: <AppIcon icon={app.icon} name={app.name} />
-      }))
-    },
-    {
-      id: "appboxes",
-      label: labels.appboxes,
-      items: cylos.map((cylo) => ({
-        id: `cylo-${cylo.id}`,
-        title: cylo.name,
-        context: cylo.server_name,
-        href: kumoRoutes.appbox(cylo.id),
-        icon: <HardDrivesIcon size={16} />
-      }))
-    }
-  ]
+  const matches = words.every((word) => {
+    if (title.includes(word) || note.includes(word)) return true
+    const at = context.indexOf(word)
+    return at !== -1 && at < contextEnd
+  })
+  if (!matches) return null
+  if (title === query) return 0
+  if (title.startsWith(query)) return 1
+  if (title.includes(` ${query}`)) return 2
+  return words.every((word) => title.includes(word)) ? 3 : 4
 }
 
-function filterGroups(groups: SearchGroup[], query: string) {
-  const needle = query.trim().toLowerCase()
+/** The person's own things first, then whatever matches best. */
+function searchIn(groups: SearchGroup[], typed: string): SearchGroup[] {
+  const query = typed.trim().toLowerCase()
+  if (!query) {
+    return groups
+      .map((group) => ({ ...group, items: group.items.slice(0, IDLE_LIMIT) }))
+      .filter((group) => group.items.length > 0)
+  }
 
   return groups
-    .map((group) => ({
-      ...group,
-      items: needle
-        ? group.items
-            .filter((item) =>
-              `${item.title} ${item.context ?? ""}`
-                .toLowerCase()
-                .includes(needle)
-            )
-            .slice(0, MATCH_LIMIT)
-        : group.items.slice(0, IDLE_LIMIT)
-    }))
-    .filter((group) => group.items.length > 0)
+    .map((group) => {
+      const found = group.items
+        .flatMap((item) => {
+          const rank = rankOf(item, query)
+          return rank === null ? [] : [{ item, rank }]
+        })
+        .sort((a, b) => a.rank - b.rank)
+      return {
+        group: {
+          ...group,
+          items: found.slice(0, MATCH_LIMIT).map(({ item }) => item)
+        },
+        best: found[0]?.rank
+      }
+    })
+    .filter((result) => result.best !== undefined)
+    .sort(
+      (a, b) =>
+        Number(b.group.own ?? false) - Number(a.group.own ?? false) ||
+        a.best - b.best
+    )
+    .map(({ group }) => group)
 }
 
 function Key({ children }: { children: ReactNode }) {
@@ -111,8 +116,9 @@ function Key({ children }: { children: ReactNode }) {
 
 interface QuickSearchProviderProps {
   groups: SearchGroup[]
-  /** The search field's hint; the dashboard's names its Appboxes. */
-  placeholder?: string
+  /** The search field's hint. */
+  placeholder: string
+  onOpen?: () => void
   children: ReactNode
 }
 
@@ -123,13 +129,14 @@ interface QuickSearchProviderProps {
 export function QuickSearchProvider({
   groups,
   placeholder,
+  onOpen,
   children
 }: QuickSearchProviderProps) {
   const t = useTranslations("kumo.shell")
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
-  const results = useMemo(() => filterGroups(groups, query), [groups, query])
+  const results = useMemo(() => searchIn(groups, query), [groups, query])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -141,6 +148,10 @@ export function QuickSearchProvider({
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [])
+
+  useEffect(() => {
+    if (open) onOpen?.()
+  }, [open, onOpen])
 
   const close = () => {
     setOpen(false)
@@ -170,7 +181,7 @@ export function QuickSearchProvider({
         onSelect={(item, { newTab }) => go(item, newTab)}
       >
         <CommandPalette.Input
-          placeholder={placeholder ?? t("searchPlaceholder")}
+          placeholder={placeholder}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="none"
@@ -192,14 +203,24 @@ export function QuickSearchProvider({
                         go(item, event.metaKey || event.ctrlKey)
                       }
                     >
-                      <span className="flex min-w-0 items-center gap-3">
+                      <span className="flex w-full min-w-0 items-center gap-3">
                         <span className="flex size-5 shrink-0 items-center justify-center text-kumo-subtle">
                           {item.icon}
                         </span>
-                        <span className="truncate">{item.title}</span>
-                        {item.context && (
-                          <span className="truncate text-kumo-subtle">
-                            {item.context}
+                        {/* A long domain goes under the title, never cut short */}
+                        <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+                          <span className="max-w-full truncate">
+                            {item.title}
+                          </span>
+                          {item.context && (
+                            <span className="min-w-0 wrap-anywhere text-kumo-subtle">
+                              {item.context}
+                            </span>
+                          )}
+                        </span>
+                        {item.note && (
+                          <span className="max-w-1/3 shrink-0 truncate text-kumo-subtle">
+                            {item.note}
                           </span>
                         )}
                       </span>
