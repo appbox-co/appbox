@@ -43,3 +43,12 @@ div.iubenda-uspr-btn {
   ) {
   display: none !important;
 }
+
+/*
+ * iubenda's button for changing the answer sits at the bottom left, where the
+ * dashboard has the sidebar's toggle. It goes to the other side, which is the
+ * left in Arabic and Urdu. The attribute is here to outrank iubenda's rule.
+ */
+:root:has(.kumo-app) button.iubenda-tp-btn[data-tp-float="bottom-left"] {
+  inset-inline: auto 0 !important;
+}
