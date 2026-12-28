@@ -58,7 +58,8 @@ function describe(app: InstalledApp) {
     running: app.status === "online",
     stopped: app.status === "offline" || app.status === "inactive",
     frozen: app.status === "frozen",
-    // The API refuses all of these actions for an app that failed to install.
+    // The API refuses these actions for a failed install too. It isn't in
+    // TRANSITIONAL because that set also colours the status badge.
     transitioning: TRANSITIONAL.has(app.status) || app.status === "failed"
   }
 }
