@@ -6,12 +6,16 @@ import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { useAppDetail, useAppVersions } from "@/api/apps/hooks/use-app-store"
+import { ApiError } from "@/api/client"
 import { useCylo } from "@/api/cylos/hooks/use-cylos"
 import {
   useInstalledApp,
   useRevealInstalledAppCustomField
 } from "@/api/installed-apps/hooks/use-installed-apps"
-import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import {
+  installRemovableAt,
+  type InstalledApp
+} from "@/api/installed-apps/installed-apps"
 import {
   usePinApp,
   usePinnedApps,
@@ -120,11 +124,28 @@ export default function KumoInstalledAppPage({
 
   const {
     data: app,
+    dataUpdatedAt,
     isLoading,
-    error
+    error,
+    refetch
   } = useInstalledApp(appId, {
     watchVmControl: true
   })
+
+  /* An install this old may be uninstalled. Load the app again at that moment:
+     the page may have missed the end of the install, for example while the
+     computer was asleep, and must not suggest removing a working app. */
+  const removableAt = app ? installRemovableAt(app) : null
+  const installStalled = removableAt !== null && dataUpdatedAt >= removableAt
+  useEffect(() => {
+    if (removableAt === null || installStalled) return
+    const timer = setTimeout(
+      () => void refetch(),
+      Math.max(0, removableAt - Date.now())
+    )
+    return () => clearTimeout(timer)
+  }, [removableAt, installStalled, refetch])
+
   const { data: cylo } = useCylo(app?.cylo_id ?? 0)
   const { data: appVersions } = useAppVersions(app?.app_id ?? 0)
   // Only for the breadcrumbs of an app opened from its App Store page
@@ -329,6 +350,9 @@ export default function KumoInstalledAppPage({
       ? undefined
       : (app?.display_name ?? tAll("kumo.installed.fallbackTitle"))
 
+  // An app that has loaded stays on the page when loading it again fails.
+  const isGone = error instanceof ApiError && error.status === 404
+
   return (
     <AppShell
       width="wide"
@@ -340,13 +364,14 @@ export default function KumoInstalledAppPage({
         app={
           isLoading
             ? { status: "loading" }
-            : error || !app
+            : !app || isGone
               ? { status: "error" }
               : { status: "ready", data: app }
         }
         cylo={cylo}
         catalogueVersions={appVersions}
         job={job}
+        installStalled={installStalled}
         pinned={isPinned}
         pinPending={isPinPending}
         onTogglePin={togglePin}
