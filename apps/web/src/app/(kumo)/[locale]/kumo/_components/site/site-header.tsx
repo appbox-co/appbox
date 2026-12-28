@@ -192,7 +192,9 @@ function MenuSheet({
   useEffect(() => {
     if (!open) return
     const onClick = (event: MouseEvent) => {
-      const target = event.target as Node
+      const target = event.target as Element
+      // The language and theme menus open outside the sheet
+      if (target.closest("[role=menu]")) return
       if (
         !sheetRef.current?.contains(target) &&
         !burgerRef.current?.contains(target)
