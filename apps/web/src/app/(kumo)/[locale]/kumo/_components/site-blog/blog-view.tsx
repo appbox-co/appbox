@@ -77,7 +77,7 @@ export function SiteBlogView({
 
   return (
     <>
-      <section className="ks-cell">
+      <section className="ks-cell" data-frame="blog">
         <div className="ks-apps-hero">
           <h1 className="ks-h1">
             {tNav("blog")}
