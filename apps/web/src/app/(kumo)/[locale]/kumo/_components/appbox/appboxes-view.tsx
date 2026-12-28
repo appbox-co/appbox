@@ -250,7 +250,7 @@ function AppboxRow({ row }: { row: Row }) {
               {cylo.name}
             </Link>
             <span className="truncate text-kumo-subtle">
-              <span className="@min-[80rem]:hidden">
+              <span className="@min-[78rem]:hidden">
                 <span className="font-mono text-[0.9em]">
                   {cylo.server_name}
                 </span>
@@ -261,7 +261,7 @@ function AppboxRow({ row }: { row: Row }) {
           </span>
         </span>
       </Table.Cell>
-      <Table.Cell className="hidden font-mono text-[0.9em] whitespace-nowrap @min-[80rem]:table-cell">
+      <Table.Cell className="hidden font-mono text-[0.9em] whitespace-nowrap @min-[78rem]:table-cell">
         {cylo.server_name}
       </Table.Cell>
       <Table.Cell>
@@ -595,7 +595,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                       sortKey="server"
                       sort={sort}
                       onSort={sortBy}
-                      className="hidden @min-[80rem]:table-cell"
+                      className="hidden @min-[78rem]:table-cell"
                     />
                     <SortHead
                       label={tKumo("statusLabel")}
