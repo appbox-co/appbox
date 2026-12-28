@@ -41,6 +41,7 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
+import { NotificationsMenu } from "./dashboard/notifications-menu"
 import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
 import {
@@ -125,6 +126,8 @@ interface AppShellProps {
   width?: "narrow" | "wide"
   /** Page-specific quick search entries (apps, Appboxes). Pages are added here. */
   search?: SearchGroup[]
+  /** Shows the notifications menu, which asks the API for the user's own. */
+  showNotifications?: boolean
   onSignOut?: () => void
   children: React.ReactNode
 }
@@ -201,10 +204,12 @@ function Brand() {
 
   if (state === "collapsed") {
     return (
-      <Icons.emblem
+      <span
         aria-label="Appbox"
-        className="size-8 shrink-0 p-[3px] text-kumo-default [&_g]:text-inherit!"
-      />
+        className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-kumo-contrast text-sm font-semibold text-kumo-inverse"
+      >
+        A
+      </span>
     )
   }
 
@@ -344,6 +349,7 @@ export function AppShell({
   parents = [],
   width = "wide",
   search = [],
+  showNotifications = false,
   onSignOut,
   children
 }: AppShellProps) {
@@ -572,6 +578,7 @@ export function AppShell({
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <ThemeToggle />
+              {showNotifications && <NotificationsMenu />}
               <UserMenu user={user} onSignOut={onSignOut} />
             </div>
           </header>
@@ -585,9 +592,7 @@ export function AppShell({
           />
 
           <div className="@container/shell flex min-h-0 flex-1">
-            {/* The bottom padding lets everything scroll clear of the cookie
-                  button (consent-banner.css). */}
-            <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pt-6 pb-16 sm:px-8 sm:pt-8">
+            <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
               {/* Padding sits outside the column so its max width is the content width. */}
               <div
                 className={cn(
