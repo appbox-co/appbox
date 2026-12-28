@@ -67,12 +67,15 @@ export function ClosingBand({
         {ticker.length > 0 && (
           <div className="ks-ticker" aria-hidden="true">
             <div className="ks-ticker-in">
-              {[...ticker, ...ticker].map((item, index) => (
-                <span key={index}>
-                  <item.icon size={16} />
-                  {item.text}
-                </span>
-              ))}
+              {/* It loops at its middle, so each half has to be wider than the band */}
+              {[...ticker, ...ticker, ...ticker, ...ticker].map(
+                (item, index) => (
+                  <span key={index}>
+                    <item.icon size={16} />
+                    {item.text}
+                  </span>
+                )
+              )}
             </div>
           </div>
         )}
