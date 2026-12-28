@@ -59,6 +59,8 @@ Only Appboxes in Amsterdam can take an address. A suspended Appbox, or one that'
 
 Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall. On a Windows VPS, Appbox [blocks WinRM](#use-winrm-on-a-windows-vps) for you.
 
+On a Docker app, TCP ports `4822`, `6081`, `6900` and `6901` stay closed unless the app's **Ports** tab lists them. The Ubuntu and Debian desktop apps use these ports internally, behind their sign-in. Open the desktop at the app's web address instead.
+
 1. In the dashboard, open **Appboxes > Dedicated IPv4**.
 2. Next to the address, select **Assign**.
 3. Choose the **Appbox**.
@@ -148,6 +150,7 @@ The port works within seconds, and shows on the app's **Ports** tab.
 - An address can have up to 50 custom ports. A range counts as one, and keeps its port numbers on the app.
 - TCP ports 80 and 443 can't be custom ports, because they serve the Appbox's web addresses. To run your own web server on them, assign an address to that app alone.
 - A port that one of the Appbox's apps already uses can't be a custom port.
+- A custom port, or a range, doesn't open the [ports that stay closed on a Docker app](#assign-it-to-one-app).
 - Unassigning the address removes its custom ports. Uninstalling an app removes the ones that go to it.
 
 ## Use several addresses
