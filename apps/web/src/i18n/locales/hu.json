@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Milyen biztonsági funkciókat kínáltok?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Komolyan vesszük a biztonságot, és több védelmi réteget alkalmazunk az adataid megóvására:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Minden Appbox saját sandboxban fut az adataid izolálásához</li><li>Minden kapcsolat HTTPS-t használ, titkosítva az átvitel alatt lévő adatokat</li><li>Korlátlan VPN fiókok (a jogosult csomagoknál), amelyekkel forgalmadat az Appboxon keresztül irányíthatod</li><li>Napi naplótörlés (FTP, SSH, HTTP, VPN stb.) a további adatvédelemért</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Komolyan vesszük a biztonságot, és több védelmi réteget alkalmazunk az adataid megóvására:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Minden Appbox saját sandboxban fut az adataid izolálásához</li><li>Az Appboxodra irányuló webes forgalom HTTPS-t használ, titkosítva az átvitel alatt lévő adatokat</li><li>Korlátlan VPN fiókok (a jogosult csomagoknál), amelyekkel forgalmadat az Appboxon keresztül irányíthatod</li><li>Napi naplótörlés (FTP, SSH, HTTP, VPN stb.) a további adatvédelemért</li></ul>"
         },
         "data_access": {
           "title": "Hogyan érhetem el az Appbox adataimat a számítógépemről?",
@@ -2071,7 +2071,7 @@
       "installText": "A nyílt forráskódú alkalmazások telepítése gyakran bonyolult. Az Appboxon kiválasztod, hol fusson az alkalmazás, megadod a címét és egy jelszót, majd a Telepítés gombra kattintasz. A többit az Appbox intézi.",
       "installLink": "App Store böngészése",
       "boostHeading": "App Boost.<quiet>Több erő egy alkalmazásnak.</quiet>",
-      "boostText": "Adj egy alkalmazásnak több CPU-t és RAM-ot a szabad app slotjaidból. Nem kell csomagot váltanod, a Docker-alkalmazások pedig újraindítás nélkül megkapják az új erőforrásokat.",
+      "boostText": "Adj egy alkalmazásnak több CPU-t és RAM-ot a szabad app slotjaidból. Nem kell csomagot váltanod, az alkalmazások pedig automatikusan megkapják az új erőforrásokat (a VPS-t újra kell indítani).",
       "boostLink": "Tudnivalók az App Boostról",
       "serversHeading": "Virtuális privát szerverek.<quiet>Linux és Windows.</quiet>",
       "serversText": "Minden VPS teljes értékű KVM virtuális gép root hozzáféréssel és az irányítópulton elérhető konzollal, így nem zárhatod ki magad. Futtass Dockert, snap- vagy flatpak-csomagokat, vagy bármilyen Windows-programot, amire szükséged van.",
@@ -2080,11 +2080,11 @@
       "windowsText": "Csatlakozz RDP-n rendszergazdai hozzáféréssel. Az Appboxod adatai a Z: meghajtón vannak.",
       "serversLink": "Az indulási hét bejegyzései",
       "connectedTitle": "Összekapcsolt alkalmazások",
-      "connectedText": "Az alkalmazások közös tárhelyet használnak, és privát helyi hídon keresztül kommunikálnak, így a letöltés ott landol, ahol a médiaszervered látja.",
+      "connectedText": "Az alkalmazások közös tárhelyet használnak, és privát helyi hídon keresztül kommunikálnak, így a köztük zajló kommunikáció végig helyben marad, és senki más nem láthatja.",
       "assistantTitle": "A saját MI-asszisztensed",
-      "assistantText": "Az OpenClaw az Appboxodon fut, a már használt csevegőalkalmazásokban válaszol, és kéznél vannak neki a fájljaid és adatbázisaid.",
+      "assistantText": "Az OpenClaw az Appboxodon fut, és a már használt csevegőalkalmazásaidban, például a WhatsAppban válaszol, az Appboxodon lévő fájlok és adatbázisok alapján.",
       "sovereignTitle": "Szuverén felhő",
-      "sovereignText": "Egyedi Open Compute hardver és saját üzemeltetésű hálózat, így az alkalmazásaid alatt nincs senki más felhője.",
+      "sovereignText": "Az alkalmazásaid egyedi hardveren és a saját hálózatunkon futnak (saját internetszolgáltatót üzemeltetünk), így nincs benne harmadik fél felhője.",
       "appsHeading": "{count, plural, =0 {Telepítésre kész alkalmazások.} one {# telepítésre kész alkalmazás.} other {# telepítésre kész alkalmazás.}}<quiet>Mindegyik ugyanúgy telepíthető.</quiet>",
       "appsText": "Médiaszerverek, adatbázisok, fejlesztői eszközök, csevegés és fájlszinkronizálás, valamint Linux és Windows virtuális gépek.",
       "plansHeading": "Csomagok minden méretben.<quiet>Válaszd ki a szükséges tárhelyet és app slotokat.</quiet>",

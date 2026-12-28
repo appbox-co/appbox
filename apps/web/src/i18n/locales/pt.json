@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "Quais recursos de segurança vocês oferecem?",
-          "content": "<p class=\"mb-4 leading-relaxed\">Levamos segurança a sério e implementamos várias camadas de proteção para proteger seus dados:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Cada Appbox roda em seu próprio sandbox para isolar seus dados</li><li>Todas as conexões usam HTTPS, criptografando dados em trânsito</li><li>Contas VPN ilimitadas (para pacotes qualificados) permitem rotear seu tráfego pela Appbox</li><li>Exclusão diária de logs (FTP, SSH, HTTP, VPN etc.) para privacidade adicional</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">Levamos segurança a sério e implementamos várias camadas de proteção para proteger seus dados:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>Cada Appbox roda em seu próprio sandbox para isolar seus dados</li><li>O tráfego web para a sua Appbox usa HTTPS, criptografando dados em trânsito</li><li>Contas VPN ilimitadas (para pacotes qualificados) permitem rotear seu tráfego pela Appbox</li><li>Exclusão diária de logs (FTP, SSH, HTTP, VPN etc.) para privacidade adicional</li></ul>"
         },
         "data_access": {
           "title": "Como posso acessar os dados da minha Appbox pelo computador?",
@@ -2071,7 +2071,7 @@
       "installText": "Apps de código aberto costumam ser complicados de instalar. Na Appbox, você escolhe onde o app roda, o endereço dele e uma senha, e clica em Instalar. A Appbox cuida do resto.",
       "installLink": "Explorar a App Store",
       "boostHeading": "App Boost.<quiet>Mais potência para um app.</quiet>",
-      "boostText": "Dê mais CPU e RAM a um app usando seus app slots livres. Não é preciso mudar de plano, e apps Docker passam a usar os novos recursos sem reiniciar.",
+      "boostText": "Dê mais CPU e RAM a um app usando seus app slots livres. Não é preciso mudar de plano, e os apps passam a usar os novos recursos automaticamente (VPS precisam ser reiniciados).",
       "boostLink": "Saiba mais sobre o App Boost",
       "serversHeading": "Servidores virtuais privados.<quiet>Linux e Windows.</quiet>",
       "serversText": "Cada VPS é uma máquina virtual KVM completa, com acesso root e um console no painel, então você nunca fica trancado do lado de fora. Rode Docker, snaps, flatpaks ou qualquer software Windows de que precisar.",
@@ -2080,11 +2080,11 @@
       "windowsText": "Conecte-se por RDP com acesso de administrador. Os dados da sua Appbox ficam na unidade Z:.",
       "serversLink": "Ler os artigos da Launch Week",
       "connectedTitle": "Apps conectados",
-      "connectedText": "Os apps compartilham o armazenamento e se comunicam por uma bridge local privada, então um download chega onde seu servidor de mídia consegue vê-lo.",
+      "connectedText": "Os apps compartilham o armazenamento e se comunicam por uma bridge local privada, então toda a comunicação entre eles fica local e ninguém mais pode vê-la.",
       "assistantTitle": "Seu assistente de IA",
-      "assistantText": "O OpenClaw roda na sua Appbox e responde nos apps de chat que você já usa, com seus arquivos e bancos de dados à mão.",
+      "assistantText": "O OpenClaw roda na sua Appbox e responde nos apps de chat que você já usa, como o WhatsApp, usando os arquivos e bancos de dados da sua Appbox.",
       "sovereignTitle": "Nuvem soberana",
-      "sovereignText": "Hardware Open Compute sob medida e uma rede operada por nós: não há nuvem de terceiros por baixo dos seus apps.",
+      "sovereignText": "Seus apps rodam em hardware sob medida e na nossa própria rede (operamos nosso próprio provedor de internet), sem nenhuma nuvem de terceiros envolvida.",
       "appsHeading": "{count, plural, =0 {Apps prontos para implantar.} one {# app pronto para implantar.} other {# apps prontos para implantar.}}<quiet>Todos são instalados do mesmo jeito.</quiet>",
       "appsText": "Servidores de mídia, bancos de dados, ferramentas de desenvolvimento, chat e sincronização de arquivos, além de máquinas virtuais Linux e Windows.",
       "plansHeading": "Planos de todos os tamanhos.<quiet>Escolha o armazenamento e os app slots de que precisa.</quiet>",

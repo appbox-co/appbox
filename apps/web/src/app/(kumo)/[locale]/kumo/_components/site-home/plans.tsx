@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl"
 import { Badge, cn, LayerCard, LinkButton, Tabs } from "@cloudflare/kumo"
 import { CaretRightIcon } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
+import { Link } from "@/i18n/routing"
 import { trackBeginCheckout } from "@/lib/posthog"
+import { kumoRoutes } from "../kumo-routes"
 import { BILLING_BASE_URL } from "../shared"
 import { spaced } from "./catalogue"
 
@@ -171,9 +173,12 @@ function PlanCard({
           <div className="flex flex-wrap gap-1 border-t border-kumo-hairline pt-2 text-xs text-kumo-subtle">
             <span className="w-full">{t("notIncluded")}</span>
             {excluded.map((category) => (
-              <Badge key={category} variant="secondary">
-                {category}
-              </Badge>
+              <Link
+                key={category}
+                href={`${kumoRoutes.apps}?category=${encodeURIComponent(category)}`}
+              >
+                <Badge variant="secondary">{category}</Badge>
+              </Link>
             ))}
           </div>
         )}

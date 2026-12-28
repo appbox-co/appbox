@@ -514,7 +514,7 @@
         },
         "security": {
           "title": "你们提供哪些安全功能？",
-          "content": "<p class=\"mb-4 leading-relaxed\">我们非常重视安全，并通过多层保护来保障你的数据：</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>每个 Appbox 都在自己的沙箱中运行，以隔离你的数据</li><li>所有连接都使用 HTTPS，对传输中的数据加密</li><li>无限 VPN 账号（适用于符合条件的套餐）可让你通过 Appbox 路由流量</li><li>每日删除日志（FTP、SSH、HTTP、VPN 等），进一步保护隐私</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">我们非常重视安全，并通过多层保护来保障你的数据：</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>每个 Appbox 都在自己的沙箱中运行，以隔离你的数据</li><li>访问你 Appbox 的网页流量使用 HTTPS，对传输中的数据加密</li><li>无限 VPN 账号（适用于符合条件的套餐）可让你通过 Appbox 路由流量</li><li>每日删除日志（FTP、SSH、HTTP、VPN 等），进一步保护隐私</li></ul>"
         },
         "data_access": {
           "title": "如何从电脑访问我的 Appbox 数据？",
@@ -2065,7 +2065,7 @@
       "installText": "开源应用安装起来往往很复杂。在 Appbox 上，你只需选择应用运行的位置、访问地址和密码，然后点击安装，其余由 Appbox 完成。",
       "installLink": "浏览 App Store",
       "boostHeading": "App Boost。<quiet>让单个应用性能更强。</quiet>",
-      "boostText": "用闲置的 App Slots 为某个应用增加 CPU 和内存。无需更换套餐，Docker 应用无需重启即可用上新资源。",
+      "boostText": "用闲置的 App Slots 为某个应用增加 CPU 和内存。无需更换套餐，应用会自动用上新资源（VPS 需要重启）。",
       "boostLink": "了解 App Boost",
       "serversHeading": "虚拟专用服务器。<quiet>Linux 和 Windows。</quiet>",
       "serversText": "每个 VPS 都是完整的 KVM 虚拟机，提供 root 权限和控制面板内的控制台，因此你不会被锁在外面。Docker、snap、flatpak 或任何需要的 Windows 软件都能运行。",
@@ -2074,11 +2074,11 @@
       "windowsText": "通过 RDP 以管理员权限连接。你的 Appbox 数据在 Z: 盘。",
       "serversLink": "阅读发布周文章",
       "connectedTitle": "应用互联",
-      "connectedText": "应用之间共享存储，并通过私有的本地桥接网络通信，下载的文件，媒体服务器能直接读取。",
+      "connectedText": "应用之间共享存储，并通过私有的本地桥接网络通信，应用间的所有通信都留在本地，其他人无法看到。",
       "assistantTitle": "你的 AI 助手",
-      "assistantText": "OpenClaw 运行在你的 Appbox 上，在你常用的聊天应用里回复你，并可随时使用你的文件和数据库。",
+      "assistantText": "OpenClaw 运行在你的 Appbox 上，在 WhatsApp 等你常用的聊天应用里回复你，并使用你 Appbox 上的文件和数据库。",
       "sovereignTitle": "主权云",
-      "sovereignText": "定制的 Open Compute 硬件，加上我们自己运营的网络，你的应用底下没有别人的云。",
+      "sovereignText": "你的应用运行在定制硬件和我们自己的网络上（我们自己运营 ISP），不涉及任何第三方云。",
       "appsHeading": "{count, plural, =0 {应用，随时可部署。} other {# 款应用，随时可部署。}}<quiet>安装方式全都一样。</quiet>",
       "appsText": "媒体服务器、数据库、开发工具、聊天和文件同步，还有 Linux 和 Windows 虚拟机。",
       "plansHeading": "各种规模的套餐。<quiet>按需选择存储空间和 App Slots。</quiet>",

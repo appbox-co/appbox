@@ -520,7 +520,7 @@
         },
         "security": {
           "title": "तुम्ही कोणती security features देता?",
-          "content": "<p class=\"mb-4 leading-relaxed\">तुमचा data सुरक्षित ठेवण्यासाठी आम्ही security गंभीरपणे घेतो आणि अनेक protection layers वापरतो:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>तुमचा data isolate करण्यासाठी प्रत्येक Appbox स्वतःच्या sandbox मध्ये चालतो</li><li>सर्व connections HTTPS वापरतात, ज्यामुळे transit मधील data encrypt होतो</li><li>Unlimited VPN accounts (योग्य packages साठी) तुम्हाला तुमचा traffic Appbox मधून route करू देतात</li><li>Additional privacy साठी daily log deletion (FTP, SSH, HTTP, VPN, इ.)</li></ul>"
+          "content": "<p class=\"mb-4 leading-relaxed\">तुमचा data सुरक्षित ठेवण्यासाठी आम्ही security गंभीरपणे घेतो आणि अनेक protection layers वापरतो:</p><ul class=\"list-disc ml-8 pl-4 mb-4 space-y-2\"><li>तुमचा data isolate करण्यासाठी प्रत्येक Appbox स्वतःच्या sandbox मध्ये चालतो</li><li>तुमच्या Appbox कडे येणारा web traffic HTTPS वापरतो, ज्यामुळे transit मधील data encrypt होतो</li><li>Unlimited VPN accounts (योग्य packages साठी) तुम्हाला तुमचा traffic Appbox मधून route करू देतात</li><li>Additional privacy साठी daily log deletion (FTP, SSH, HTTP, VPN, इ.)</li></ul>"
         },
         "data_access": {
           "title": "मी माझ्या computer वरून Appbox data कसा access करू शकतो?",
@@ -2071,7 +2071,7 @@
       "installText": "ओपन-सोर्स अॅप्स इन्स्टॉल करणे अनेकदा किचकट असते. Appbox वर अॅप कुठे चालेल, त्याचा पत्ता आणि पासवर्ड तुम्ही निवडता, मग इन्स्टॉलवर क्लिक करता. बाकी सेटअप Appbox करतो.",
       "installLink": "अॅप स्टोअर पाहा",
       "boostHeading": "App Boost.<quiet>एका अॅपसाठी जास्त ताकद.</quiet>",
-      "boostText": "तुमच्या मोकळ्या अॅप स्लॉटमधून एका अॅपला जास्त CPU आणि RAM द्या. प्लॅन बदलण्याची गरज नाही, आणि Docker अॅप्स रीस्टार्टशिवाय नवीन रिसोर्स घेतात.",
+      "boostText": "तुमच्या मोकळ्या अॅप स्लॉटमधून एका अॅपला जास्त CPU आणि RAM द्या. प्लॅन बदलण्याची गरज नाही, आणि अॅप्स नवीन रिसोर्स आपोआप घेतात (VPS रीस्टार्ट करावा लागतो).",
       "boostLink": "App Boost बद्दल वाचा",
       "serversHeading": "व्हर्च्युअल प्रायव्हेट सर्व्हर.<quiet>Linux आणि Windows.</quiet>",
       "serversText": "प्रत्येक VPS हे root अॅक्सेस आणि डॅशबोर्डमधील कन्सोल असलेले पूर्ण KVM व्हर्च्युअल मशीन आहे, त्यामुळे तुम्ही कधीही लॉक आउट होत नाही. Docker, snaps, flatpaks किंवा लागेल ते कोणतेही Windows सॉफ्टवेअर चालवा.",
@@ -2080,11 +2080,11 @@
       "windowsText": "अॅडमिन अॅक्सेससह RDP वरून कनेक्ट करा. तुमच्या Appbox चा डेटा Z: ड्राइव्हवर आहे.",
       "serversLink": "लाँच वीकच्या पोस्ट वाचा",
       "connectedTitle": "एकमेकांशी जोडलेली अॅप्स",
-      "connectedText": "अॅप्स स्टोरेज शेअर करतात आणि खाजगी लोकल ब्रिजवरून संवाद साधतात, त्यामुळे डाउनलोड तुमच्या मीडिया सर्व्हरला दिसेल अशा ठिकाणीच पोहोचते.",
+      "connectedText": "अॅप्स स्टोरेज शेअर करतात आणि खाजगी लोकल ब्रिजवरून संवाद साधतात, त्यामुळे त्यांच्यातील सर्व संवाद लोकल राहतो आणि इतर कोणीही तो पाहू शकत नाही.",
       "assistantTitle": "तुमचा AI असिस्टंट",
-      "assistantText": "OpenClaw तुमच्या Appbox वर चालतो आणि तुम्ही आधीच वापरत असलेल्या चॅट अॅप्समध्ये उत्तर देतो. तुमच्या फाइल आणि डेटाबेस त्याच्या हाताशी असतात.",
+      "assistantText": "OpenClaw तुमच्या Appbox वर चालतो आणि तुम्ही आधीच वापरत असलेल्या चॅट अॅप्समध्ये, जसे की WhatsApp, उत्तर देतो. त्यासाठी तो तुमच्या Appbox वरील फाइल आणि डेटाबेस वापरतो.",
       "sovereignTitle": "सार्वभौम क्लाउड",
-      "sovereignText": "कस्टम Open Compute हार्डवेअर आणि आम्ही चालवतो ते नेटवर्क, त्यामुळे तुमच्या अॅप्सखाली दुसऱ्या कोणाचाही क्लाउड नसतो.",
+      "sovereignText": "तुमची अॅप्स कस्टम हार्डवेअरवर आणि आमच्या स्वतःच्या नेटवर्कवर चालतात (आम्ही आमचा स्वतःचा ISP चालवतो), त्यामुळे यात दुसऱ्या कोणाचाही क्लाउड नसतो.",
       "appsHeading": "{count, plural, =0 {डिप्लॉयसाठी तयार अॅप्स.} one {# अॅप, डिप्लॉयसाठी तयार.} other {# अॅप्स, डिप्लॉयसाठी तयार.}}<quiet>प्रत्येक त्याच पद्धतीने इन्स्टॉल होते.</quiet>",
       "appsText": "मीडिया सर्व्हर, डेटाबेस, डेव्ह टूल, चॅट आणि फाइल सिंक, तसेच Linux आणि Windows व्हर्च्युअल मशीन.",
       "plansHeading": "प्रत्येक गरजेसाठी प्लॅन.<quiet>तुम्हाला हवे ते स्टोरेज आणि अॅप स्लॉट निवडा.</quiet>",
