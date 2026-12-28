@@ -569,8 +569,15 @@
       var(--color-kumo-elevated)
     );
 }
+/* Registered so that atan2() gets it in pixels: Safari miscalculates with cqi */
+@property --ks-stage-w {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 .ks-stage {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   aspect-ratio: var(--ar);
 }
@@ -579,7 +586,9 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
-  transform: scale(var(--s, 1));
+  /* The stage's width over the scene's: tan(atan2(a, b)) is a / b as a number */
+  --ks-stage-w: 100cqi;
+  transform: scale(tan(atan2(var(--ks-stage-w), var(--w))));
 }
 .ks-paused,
 .ks-paused * {
