@@ -29,11 +29,17 @@ export function isSafeLinkUrl(value: string): boolean {
   return isSafeInternalPath(value) || isSafeExternalUrl(value)
 }
 
+/** https://USERNAME:PASSWORD@host is an example to copy, not a page to open. */
+function hasLogin(value: string): boolean {
+  const { username, password } = new URL(value)
+  return username !== "" || password !== ""
+}
+
 export function isSafeMarkdownHref(value: string): boolean {
   return (
     value.startsWith("#") ||
     isSafeInternalPath(value) ||
-    isSafeExternalUrl(value) ||
+    (isSafeExternalUrl(value) && !hasLogin(value)) ||
     value.startsWith("mailto:") ||
     value.startsWith("tel:")
   )
