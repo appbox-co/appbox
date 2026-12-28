@@ -3,7 +3,10 @@
 import { forwardRef, type ComponentPropsWithoutRef } from "react"
 import { Link, usePathname } from "@/i18n/routing"
 
-type PageLinkProps = ComponentPropsWithoutRef<typeof Link> & { href: string }
+type PageLinkProps = Omit<
+  ComponentPropsWithoutRef<typeof Link>,
+  "href" | "onNavigate"
+> & { href: string }
 
 /**
  * A link that also works when it leads to a place on the page you are on, such
