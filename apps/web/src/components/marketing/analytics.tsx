@@ -1,8 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { usePathname } from "next/navigation"
-import { usePageViewQuery } from "@/lib/page-view-query"
+import { usePathname, useSearchParams } from "next/navigation"
 
 declare global {
   interface Window {
@@ -16,7 +15,8 @@ declare global {
 
 export function Analytics() {
   const pathname = usePathname()
-  const query = usePageViewQuery()
+  // A string, because Next.js makes a new object when only the hash changes.
+  const query = useSearchParams().toString()
 
   useEffect(() => {
     if (typeof window.gtag === "function") {
