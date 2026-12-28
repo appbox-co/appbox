@@ -1035,11 +1035,12 @@
   scroll-margin-top: var(--ks-head);
 }
 /* What the page scrolls behind: the page's own background, glow included, and a
-   line, from one side of the window to the other */
+   line, from one side of the window to the other. It starts above the header
+   because Safari on iPhones leaves a gap under its status bar. */
 .ks-head::before {
   content: "";
   position: absolute;
-  inset: 0 -50vw -1px;
+  inset: -2px -50vw -1px;
   z-index: -1;
   border-bottom: 1px solid var(--color-kumo-hairline);
   background: var(--ks-glow-top) no-repeat var(--color-kumo-canvas);
