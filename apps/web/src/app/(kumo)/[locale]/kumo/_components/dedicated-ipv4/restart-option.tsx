@@ -43,9 +43,8 @@ export function canRestart(app: InstalledApp) {
 }
 
 /**
- * The message for a Linux VPS that can't be restarted now: a stopped one gets
- * the change when it starts, and one that is busy or frozen needs a restart
- * afterwards.
+ * The message for a Linux VPS that isn't restarted along with a change: a
+ * stopped one gets the change when it starts, any other when it is restarted.
  */
 export function noRestartKey(app: InstalledApp) {
   return app.status === "offline" || app.status === "inactive"

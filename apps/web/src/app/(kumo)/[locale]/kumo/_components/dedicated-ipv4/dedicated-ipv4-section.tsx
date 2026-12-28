@@ -266,9 +266,16 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const failed = (err: unknown) =>
     setDialogError(failureMessage(err, t("actionFailed")))
 
-  /** The app an address belongs to, when it is a Linux VPS. */
+  /**
+   * The app an address belongs to, when it is a Linux VPS. An app's own page
+   * already has it, even if the list of installed apps didn't load.
+   */
   const linuxVps = (instanceId: number | null | undefined) => {
-    const app = instanceId ? apps.get(instanceId) : undefined
+    if (!instanceId) return undefined
+    const app =
+      scope.kind === "app" && scope.app.id === instanceId
+        ? scope.app
+        : apps.get(instanceId)
     return app && appKind(app) === "linux-vps" ? app : undefined
   }
 
@@ -283,9 +290,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   /** How a Linux VPS gets a change when it isn't restarted along with it. */
   const laterNote = (app: InstalledApp, applied: boolean | undefined) => {
     const name = { app: app.display_name }
-    if (applied === false) return t("linuxRestartLater", name)
-    if (canRestart(app)) return t("linuxRestartNote")
-    return t(noRestartKey(app), name)
+    return t(applied === false ? "linuxRestartLater" : noRestartKey(app), name)
   }
 
   /**
