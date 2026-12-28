@@ -41,6 +41,7 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
+import { NotificationsMenu } from "./dashboard/notifications-menu"
 import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "./kumo-routes"
 import {
@@ -125,6 +126,8 @@ interface AppShellProps {
   width?: "narrow" | "wide"
   /** Page-specific quick search entries (apps, Appboxes). Pages are added here. */
   search?: SearchGroup[]
+  /** Shows the notifications menu, which asks the API for the user's own. */
+  showNotifications?: boolean
   onSignOut?: () => void
   children: React.ReactNode
 }
@@ -346,6 +349,7 @@ export function AppShell({
   parents = [],
   width = "wide",
   search = [],
+  showNotifications = false,
   onSignOut,
   children
 }: AppShellProps) {
@@ -574,6 +578,7 @@ export function AppShell({
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <ThemeToggle />
+              {showNotifications && <NotificationsMenu />}
               <UserMenu user={user} onSignOut={onSignOut} />
             </div>
           </header>
