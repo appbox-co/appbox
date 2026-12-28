@@ -37,6 +37,17 @@ function supportsWindowsVps(plan: Plan, group: Group) {
   return tier !== null && Number.parseInt(tier[1], 10) >= WINDOWS_TIER
 }
 
+/** Changes to a plan's order link, for a page that counts its own orders. */
+export interface OrderLinks {
+  /** The link shown on the card, from the plan's link to billing. */
+  buildUrl: (billingUrl: string, cycle: Cycle) => string
+  /**
+   * Called once on each click, for the link to follow. It may depend on cookie
+   * consent, and may record the order.
+   */
+  prepareUrl: (url: string) => string
+}
+
 function withAffiliate(url: string, affiliateId?: string) {
   if (!affiliateId) return url
   const target = new URL(url)
@@ -65,7 +76,8 @@ function PlanCard({
   cycle,
   affiliateId,
   boostEnabled,
-  showTraffic
+  showTraffic,
+  orderLinks
 }: {
   plan: Plan
   group: Group
@@ -73,6 +85,7 @@ function PlanCard({
   affiliateId?: string
   boostEnabled: boolean
   showTraffic: boolean
+  orderLinks?: OrderLinks
 }) {
   const t = useTranslations("kumo.home")
   const tPlans = useTranslations("plans")
@@ -84,7 +97,7 @@ function PlanCard({
   const promoPrice = promotion?.promotional_pricing.EUR[cycle]
   const promoMonths = promotion?.duration_months ?? 1
   const available = plan.available !== false
-  const orderUrl = withAffiliate(
+  const billingUrl = withAffiliate(
     available
       ? `${BILLING_BASE_URL}/order.php?spage=product&a=add&pid=${plan.product_id}&billingcycle=${cycle}${
           promotion?.auto_apply && promotion.promo_code
@@ -94,6 +107,10 @@ function PlanCard({
       : `${BILLING_BASE_URL}/contact.php`,
     affiliateId
   )
+  const orderUrl =
+    available && orderLinks
+      ? orderLinks.buildUrl(billingUrl, cycle)
+      : billingUrl
   const excluded = Object.values(plan.excluded_app_categories ?? {})
 
   return (
@@ -193,7 +210,7 @@ function PlanCard({
             data-appbox-checkout-tracked="manual"
             onClick={(event) => {
               event.currentTarget.href = trackBeginCheckout(
-                orderUrl,
+                orderLinks ? orderLinks.prepareUrl(orderUrl) : orderUrl,
                 "plan_card_click",
                 {
                   billing_product_id: plan.product_id,
@@ -227,12 +244,14 @@ function PlanGroup({
   group,
   affiliateId,
   boostEnabled,
-  showTraffic
+  showTraffic,
+  orderLinks
 }: {
   group: Group
   affiliateId?: string
   boostEnabled: boolean
   showTraffic: boolean
+  orderLinks?: OrderLinks
 }) {
   const tPlans = useTranslations("plans")
   const [cycle, setCycle] = useState<Cycle>("monthly")
@@ -290,6 +309,7 @@ function PlanGroup({
                 affiliateId={affiliateId}
                 boostEnabled={boostEnabled}
                 showTraffic={showTraffic}
+                orderLinks={orderLinks}
               />
             ))}
           </div>
@@ -307,13 +327,15 @@ export function Plans({
   plans,
   affiliateId,
   boostEnabled,
-  showTraffic
+  showTraffic,
+  orderLinks
 }: {
   plans: PlansData
   affiliateId?: string
   boostEnabled: boolean
   /** Off when the section heading already says traffic is unmetered. */
   showTraffic: boolean
+  orderLinks?: OrderLinks
 }) {
   return (
     <>
@@ -324,6 +346,7 @@ export function Plans({
           affiliateId={affiliateId}
           boostEnabled={boostEnabled}
           showTraffic={showTraffic}
+          orderLinks={orderLinks}
         />
       ))}
     </>

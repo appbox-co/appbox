@@ -98,7 +98,11 @@ for (const path of [
   "/docs",
   "/docs/apps/plex",
   "/policies",
-  "/policies/privacy-policy"
+  "/policies/privacy-policy",
+  "/oauth/consent",
+  "/oauth/error",
+  "/abusecomplainant/5",
+  "/reddit"
 ]) {
   const inside = path === "/" ? "" : path
   assert.equal(
@@ -127,15 +131,11 @@ for (const path of [
   )
 }
 
-// Still the older design's.
+// The admin area is still the older design's; the rest aren't pages.
 for (const path of [
   "/blog/og/introducing-n8n-on-appbox",
   "/de/blog/og/introducing-n8n-on-appbox",
-  "/appstore/search",
-  "/oauth/consent",
-  "/oauth/error",
-  "/abusecomplainant/5",
-  "/reddit",
+  "/reddit/order?pid=83",
   "/admin",
   "/feed/blog/en/rss"
 ]) {
@@ -144,7 +144,7 @@ for (const path of [
   assert.ok(!target?.includes("/kumo"), `${path} stays as it was: ${target}`)
 }
 
-// The addresses the Kumo pages had before launch.
+// The addresses the Kumo pages had before launch, and the older search page.
 for (const [from, to] of [
   ["/kumo", "/"],
   ["/kumo/dashboard", "/dashboard"],
@@ -153,6 +153,8 @@ for (const [from, to] of [
   ["/kumo/appboxes", "/appboxmanager/appboxes"],
   ["/kumo/domains", "/appboxmanager/domains"],
   ["/kumo/dedicated-ipv4", "/appboxmanager/dedicated-ipv4"],
+  ["/appstore/search?q=plex&sort=newest", "/appstore?q=plex&sort=newest"],
+  ["/de/appstore/search?category=5", "/de/appstore?category=5"],
   ["/de/kumo", "/de"],
   ["/de/kumo/blog/a-post", "/de/blog/a-post"],
   ["/de/kumo/installedapps/5", "/de/appboxmanager/installedapps/5"]
