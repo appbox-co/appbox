@@ -208,7 +208,7 @@ export function AssistantScene({ icons }: { icons: AppIcons }) {
     <Stage width={460} height={360} sceneRef={sceneRef}>
       <div
         className="ks-abs ks-chat"
-        style={{ left: 60, top: 20, width: 340, height: 270 }}
+        style={{ left: 60, top: 20, width: 340, height: 320 }}
       >
         <div className="ks-chat-head">
           <AppIcon

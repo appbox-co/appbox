@@ -891,6 +891,10 @@
 }
 
 /* Assistant: a chat transcript */
+/* The card ends close to the cell's edge: keep it above the cell's fade */
+.ks-stage:has(.ks-chat) {
+  z-index: 2;
+}
 .ks-chat {
   display: grid;
   grid-template-rows: auto 1fr;
