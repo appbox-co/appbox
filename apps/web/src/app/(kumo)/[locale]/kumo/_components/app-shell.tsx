@@ -15,14 +15,12 @@ import {
   Button,
   cn,
   DropdownMenu,
-  LinkButton,
   Sidebar,
   Tooltip,
   useSidebar
 } from "@cloudflare/kumo"
 import {
   ArrowUpRightIcon,
-  CaretLeftIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   ShieldCheckIcon,
@@ -35,8 +33,8 @@ import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
 import { useAuth } from "@/providers/auth-provider"
-import { isSection, useDashboardNav, type NavLink } from "./dashboard-nav"
 import { NotificationsMenu } from "./dashboard/notifications-menu"
+import { isSection, useDashboardNav, type NavLink } from "./dashboard-nav"
 import { kumoRoutes } from "./kumo-routes"
 import { QuickSearchProvider, useQuickSearch } from "./quick-search"
 import {
@@ -231,47 +229,6 @@ function SidebarToggle() {
 function MobileSidebarTrigger() {
   const { isMobile } = useSidebar()
   return isMobile ? <SidebarToggle /> : null
-}
-
-/**
- * Where the page sits: a link for each page above it, then its title. A phone
- * has no room for them all, so there it is a way back and the title. Kumo's own
- * phone version keeps the parent's name, which still squeezes the title.
- */
-function Trail({
-  title,
-  parents
-}: {
-  title: string
-  parents: { label: string; href: string }[]
-}) {
-  const above = [{ label: "Appbox", href: kumoRoutes.home }, ...parents]
-  const back = above[above.length - 1]
-  return (
-    <>
-      <Breadcrumbs size="sm" className="mr-0 sm:hidden">
-        <LinkButton
-          href={back.href}
-          variant="ghost"
-          shape="square"
-          aria-label={back.label}
-          icon={<CaretLeftIcon className="rtl:rotate-180" />}
-          // The breadcrumbs cut off anything outside them, such as a focus ring.
-          className="focus-visible:ring-inset"
-        />
-        <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
-      </Breadcrumbs>
-      <Breadcrumbs size="sm" className="hidden sm:flex">
-        {above.map((page) => (
-          <Fragment key={page.href}>
-            <Breadcrumbs.Link href={page.href}>{page.label}</Breadcrumbs.Link>
-            <Breadcrumbs.Separator />
-          </Fragment>
-        ))}
-        <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
-      </Breadcrumbs>
-    </>
-  )
 }
 
 export function ThemeToggle() {
@@ -473,7 +430,23 @@ export function AppShell({
           <header className="flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line px-3">
             <MobileSidebarTrigger />
             <div className="min-w-0 flex-1">
-              {title && <Trail title={title} parents={parents} />}
+              {title && (
+                <Breadcrumbs size="sm">
+                  <Breadcrumbs.Link href={kumoRoutes.home}>
+                    Appbox
+                  </Breadcrumbs.Link>
+                  <Breadcrumbs.Separator />
+                  {parents.map((parent) => (
+                    <Fragment key={parent.href}>
+                      <Breadcrumbs.Link href={parent.href}>
+                        {parent.label}
+                      </Breadcrumbs.Link>
+                      <Breadcrumbs.Separator />
+                    </Fragment>
+                  ))}
+                  <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
+                </Breadcrumbs>
+              )}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <ThemeToggle />

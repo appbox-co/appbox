@@ -48,7 +48,7 @@ function SlotsSummary({ cylos }: { cylos: Loadable<CyloSummary[]> }) {
       {cylos.status === "loading" ? (
         <SkeletonLine className="h-2.5 w-64 max-w-full rounded-full" />
       ) : (
-        <ul className="grid min-w-0 grow basis-56 list-none grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-x-8 gap-y-3">
+        <ul className="grid min-w-0 flex-1 list-none grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-x-8 gap-y-3">
           {cylos.data.map((cylo) => {
             const percent = percentOf(cylo.app_slots_used, cylo.app_slots_total)
             const usage = tk("slotsUsed", {
