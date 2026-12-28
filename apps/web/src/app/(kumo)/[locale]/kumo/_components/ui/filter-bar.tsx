@@ -6,9 +6,10 @@ export const FILTER_BAR_INPUT = "shadow-none"
 /**
  * Class for each `Select` in a `FilterBar`. Kumo wraps the trigger in an
  * element of its own, which is what the bar rounds, so the trigger inherits.
+ * `min-w-0` lets a long label truncate instead of widening the bar.
  * Add a width from `@xl` up, e.g. `@xl:w-40`.
  */
-export const FILTER_BAR_SELECT = "w-full rounded-[inherit] shadow-none"
+export const FILTER_BAR_SELECT = "w-full min-w-0 rounded-[inherit] shadow-none"
 
 /**
  * Search and filters joined into one bar inside a soft tray, as on Cloudflare's
