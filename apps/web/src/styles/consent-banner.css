@@ -39,6 +39,19 @@ div.iubenda-uspr-btn {
   overflow-y: auto !important;
 }
 
+/*
+ * On phones, tablets and narrow windows the chat's button lies on the
+ * unanswered banner, over Accept. The chat comes back once it is answered. In
+ * wider windows the button is to the right of the banner, which is 960px wide
+ * and centered.
+ */
+@media (width < 1152px) {
+  :root:has(#iubenda-cs-banner.iubenda-cs-visible)
+    :is(.woot-widget-holder, .woot--bubble-holder) {
+    display: none;
+  }
+}
+
 /* The dashboard, in either design, shows neither. */
 :root:is(.dashboard-layout, :has(.kumo-app))
   :is(
