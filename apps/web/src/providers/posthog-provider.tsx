@@ -1,13 +1,14 @@
 "use client"
 
 import { Suspense, useEffect } from "react"
-import { usePathname, useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import posthog from "posthog-js"
 import {
   attachAttributionToBillingLinks,
   ATTRIBUTION_PARAM_NAMES,
   persistAttributionParams
 } from "@/lib/marketing-attribution"
+import { usePageViewQuery } from "@/lib/page-view-query"
 import { captureBeginCheckoutEvent } from "@/lib/posthog"
 import {
   allowRedditTracking,
@@ -141,8 +142,7 @@ function allowRedditTrackingIfConsentBridgeRan() {
 // client only, so this lives in its own boundary to keep pages prerenderable.
 function PostHogPageviewTracker() {
   const pathname = usePathname()
-  // A string, because Next.js makes a new object when only the hash changes.
-  const query = useSearchParams().toString()
+  const query = usePageViewQuery()
 
   useEffect(() => {
     if (pathname) {
