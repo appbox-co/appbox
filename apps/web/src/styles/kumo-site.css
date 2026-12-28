@@ -1301,8 +1301,7 @@
   display: none;
 }
 @media (max-width: 1079px) {
-  .ks-nav,
-  .ks-viewport-pos {
+  .ks-nav-root {
     display: none;
   }
   .ks-burger {
@@ -1345,7 +1344,7 @@
   }
 }
 /* Billing and Control panel move into the menu sheet when the header gets narrow */
-@media (max-width: 810px) {
+@media (max-width: 767px) {
   .ks-account {
     display: none;
   }
@@ -1413,7 +1412,7 @@
     display: none;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 359px) {
   .ks-head {
     gap: 8px;
     padding-inline: 8px;

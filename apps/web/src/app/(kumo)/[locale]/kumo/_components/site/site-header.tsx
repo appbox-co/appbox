@@ -300,12 +300,14 @@ export function SiteHeader({ appCount }: { appCount: number }) {
         >
           {t("controlPanel")}
         </LinkButton>
+        {/* Kumo wraps the text in a span of its own, which has to shrink too. The
+            line is as tall as the button, or `truncate` cuts tall Urdu letters. */}
         <LinkButton
           href={kumoRoutes.plans}
           variant="primary"
           className="min-w-0 shrink [&>span]:min-w-0"
         >
-          <span className="truncate">{tGuard("getAppbox")}</span>
+          <span className="truncate leading-9">{tGuard("getAppbox")}</span>
         </LinkButton>
         <Button
           variant="secondary"
