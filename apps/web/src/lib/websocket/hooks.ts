@@ -7,7 +7,6 @@ import { toast } from "sonner"
 import type { Comment, CommentsPage } from "@/api/comments/comments"
 import type { CyloDetail, CyloDiskQuota, CyloSummary } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
-import type { Notification } from "@/api/notifications/notifications"
 import { WS_EVENTS, WS_SERVER_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
 import type {
@@ -62,6 +61,9 @@ function notificationToastVariant(
   const errors = new Set([
     "hwfailure.newfailure",
     "criticalalert.newalert",
+    "instance.install_failed",
+    // A setup app that couldn't be installed for lack of free slots
+    "cylo.error",
     "cylo.userlowquota",
     "cylo.brokenmount",
     "abuse.abuse_unresolvable",
@@ -323,34 +325,11 @@ export function useWsQueryInvalidation(wsContext?: {
         case WS_EVENTS.NOTIFICATION_CREATED: {
           const notif = data as unknown as NotificationCreatedData
 
-          // Map raw backend shape → frontend Notification and prepend to all
-          // notification list queries (they share the queryKeys.notifications.all prefix).
-          const mapped: Notification = {
-            id: notif.id,
-            user_id: notif.user_id,
-            type: notif.type,
-            content: notif.content,
-            is_read: notif.unread === 0,
-            relid: notif.relid,
-            action: notif.action,
-            created_at: notif.created_at
-          }
-
-          const allQueries = queryClient.getQueriesData<Notification[]>({
+          // Refetches the notification lists and the unread count: their keys
+          // share this prefix.
+          queryClient.invalidateQueries({
             queryKey: queryKeys.notifications.all
           })
-          for (const [key, list] of allQueries) {
-            if (Array.isArray(list)) {
-              queryClient.setQueryData(key, [mapped, ...list])
-            }
-          }
-
-          // Set unread count directly from the event payload
-          if (typeof notif.unread_count === "number") {
-            queryClient.setQueryData(queryKeys.notifications.unread, {
-              count: notif.unread_count
-            })
-          }
 
           // Show a toast for the incoming notification
           showNotificationToast(notif)

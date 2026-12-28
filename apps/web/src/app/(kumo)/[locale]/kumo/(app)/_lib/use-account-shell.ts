@@ -27,6 +27,7 @@ export function useAccountShell(
         canOpenAdmin: user.roles === "admin" && ADMIN_MODULE_AVAILABLE
       },
       search: account.search,
+      showNotifications: options.enabled ?? true,
       onSignOut: () => void logout()
     }
   }

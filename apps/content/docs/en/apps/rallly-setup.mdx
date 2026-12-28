@@ -1,0 +1,118 @@
+---
+title: Rallly setup
+description: Install Rallly on Appbox, sign in as its admin, send your first poll and see who can make it.
+updated: 2026-12-28
+---
+
+Rallly finds a date that suits a group. You offer a few dates, send people a link, and they mark the ones they can make. They don't need an account to answer.
+
+## Before you install
+
+Rallly needs an email account it can send from. It uses email for sign-in codes, password resets and new-response notifications, and the install window won't let you leave the SMTP fields empty. Your email provider's help pages list its SMTP host, port and TLS mode. Some providers want an app password here instead of your normal one.
+
+You can't change the install fields from Appbox afterwards, so check them before you select **Install**.
+
+## Install
+
+1. Open **Rallly** in the **App Store** and select **Install**.
+2. Choose your Appbox. You can install Rallly once on each Appbox.
+3. Leave **Select Version** on the default.
+4. Enter a **Subdomain**, such as `rallly`, or select **Custom Domain** to use your own.
+5. Fill in the fields below.
+6. Select **Install**.
+
+| Field                     | What to enter                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Initial Admin Email       | Your email address. You sign in with it.                                                                                                                  |
+| Support Email             | The address people should write to if they need help                                                                                                      |
+| SMTP Host                 | Your email provider's SMTP server, such as `smtp.example.com`                                                                                             |
+| No-reply Email            | The address Rallly sends from. Your email provider has to allow it.                                                                                       |
+| SMTP Port                 | `587` or `2525` for STARTTLS, `465` for TLS                                                                                                               |
+| SMTP TLS Mode             | The mode that matches the port. Don't use **Plain** with an email provider, because it sends your password unencrypted.                                   |
+| SMTP Username             | The username for the email account                                                                                                                        |
+| SMTP Password             | The password or app password for the email account                                                                                                        |
+| Allow Public Registration | Leave it on **Disabled** unless you want anyone with the address to be able to sign up. [More than one user](#more-than-one-user) needs a Rallly license. |
+| Enable Email Login        | Leave it on **Enabled** so you can sign in with a code sent by email                                                                                      |
+
+Appbox creates the admin password for you, so there's no field for it.
+
+## Sign in for the first time
+
+1. Go to **Appboxes > Installed Apps** and open Rallly.
+2. Under **Configuration**, select the eye button next to **Initial Admin Password**, then copy the password.
+3. Open the **Login URL** link, such as `https://rallly.mybox.appboxes.co/login`.
+4. Enter your admin email and select **Continue with email**.
+5. Enter the password and select **Login with email**.
+6. Enter a name for your space, such as your team's name, and select **Create Space**.
+
+To choose your own password, go to **Settings > Security** in Rallly. Appbox keeps showing the one from the install, which stops working once you change it.
+
+You can also sign in without a password. Leave it empty, select **Login with email**, and enter the 6-digit code Rallly sends you.
+
+## Send your first poll
+
+1. Select **Create** and enter a **Title**. **Location** and **Description** are optional.
+2. In the calendar, select each date you want to offer. To offer times as well as days, turn on **Specify times**.
+3. Under **Settings**, choose whether people can comment, have to give an email address, or can see each other's answers.
+4. Select **Create Poll**.
+5. Copy the invite link and send it to everyone you want to ask. To find it again later, open the poll and select **Share**.
+
+<img
+  src="/docs-images/rallly/invite-link.webp"
+  alt="Rallly's Share window with the poll's invite link on rallly.mybox.appboxes.co"
+  width="448"
+  height="250"
+/>
+
+People open the link, select their answer under each date until it shows **Yes**, **If need be** or **No**, then select **Continue** and enter their name.
+
+<img
+  src="/docs-images/rallly/answer-poll.webp"
+  alt="A Rallly poll as a guest sees it, with two dates marked Yes and one marked If need be"
+  width="860"
+  height="484"
+/>
+
+Rallly emails you each time someone answers. To see all the answers together, open the poll from **Polls**.
+
+<img
+  src="/docs-images/rallly/poll-results.webp"
+  alt="The organizer's view of a Rallly poll, with the answers from two people for three dates"
+  width="860"
+  height="484"
+/>
+
+When you've decided, select **Manage > Schedule**, choose the date and select **Schedule**.
+
+## More than one user
+
+The free version of Rallly is for one user. Anyone can answer your polls, but to have other people create their own you need [a license from Rallly](https://support.rallly.co/self-hosting/licensing). You add it in **Control Panel > License**.
+
+If **Allow Public Registration** is on **Enabled**, a **Sign up** link shows on the sign-in page. Without a license, people can still sign up, and Rallly then shows a message that you've gone over its limit.
+
+## Updates and backups
+
+An update from Appbox keeps your polls, accounts and settings. They're stored in the app's `data` folder, `/APPBOX_DATA/apps/rallly.mybox.appboxes.co/data`.
+
+<Alert className="my-4" variant="warning">
+  <AlertTitle className="font-bold">Back up before you update</AlertTitle>
+  <AlertDescription className="pl-2">
+    Rallly changes its database when it starts after an update, and Appbox can't
+    take it back to the older version. Without a backup of the `data` folder,
+    you can't undo an update that goes wrong.
+  </AlertDescription>
+</Alert>
+
+## Troubleshooting
+
+| What you see                                   | What to check                                                                                                                                                                                                          |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sign-in codes and notifications don't arrive   | Look in your spam folder, then compare the SMTP fields under **Configuration** with your email provider's settings. If one is wrong, [contact support](https://billing.appbox.co/submitticket.php) to have it changed. |
+| The password from Appbox doesn't work          | You've changed it in Rallly since installing. Use the new one, or sign in with an emailed code.                                                                                                                        |
+| "You have exceeded the limits of your license" | More than one person has an account. See [More than one user](#more-than-one-user).                                                                                                                                    |
+| You can't select a date in the calendar        | The date has passed. Use the arrow above the calendar to go to the next month.                                                                                                                                         |
+| `/register` shows a page not found error       | **Allow Public Registration** is on **Disabled**.                                                                                                                                                                      |
+
+## More help
+
+See the [Rallly documentation](https://support.rallly.co/) for everything Appbox doesn't change.
