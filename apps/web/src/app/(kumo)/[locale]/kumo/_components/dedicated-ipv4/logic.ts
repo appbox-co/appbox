@@ -17,7 +17,7 @@ export const APP_KIND_KEYS = {
 
 /**
  * A Docker app takes an address at once, a Windows VPS within ten minutes
- * and a Linux VPS when it restarts after those ten minutes. The API keeps a
+ * and a Linux VPS when it restarts. The API keeps a
  * VM's image to itself, so a Windows VPS is told apart by the opt-in only
  * Windows VMs get, or else by its catalogue name.
  */
