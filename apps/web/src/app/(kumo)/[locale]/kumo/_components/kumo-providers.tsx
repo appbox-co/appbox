@@ -4,7 +4,7 @@ import { forwardRef, type AnchorHTMLAttributes } from "react"
 import { useTheme } from "next-themes"
 import { LinkProvider, TooltipProvider } from "@cloudflare/kumo"
 import { Toaster } from "sonner"
-import { Link } from "@/i18n/routing"
+import { PageLink } from "./page-link"
 
 type AppLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to?: string }
 
@@ -22,7 +22,7 @@ const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppLink(
   // A new tab gains nothing from a prefetch, and an order link counts one as a
   // click.
   const prefetch = rest.target === "_blank" ? false : undefined
-  return <Link ref={ref} href={target} prefetch={prefetch} {...rest} />
+  return <PageLink ref={ref} href={target} prefetch={prefetch} {...rest} />
 })
 
 /**

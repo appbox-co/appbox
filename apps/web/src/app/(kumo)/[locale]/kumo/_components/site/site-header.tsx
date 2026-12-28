@@ -25,6 +25,7 @@ import { Icons } from "@/components/shared/icons"
 import { Link, localeNames, supportedLocales } from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
 import { kumoRoutes } from "../kumo-routes"
+import { PageLink } from "../page-link"
 import { useQuickSearch } from "../quick-search"
 import { useChangeLocale, type Locale } from "../use-change-locale"
 import {
@@ -42,7 +43,7 @@ const MenuItem = forwardRef<
 >(function MenuItem({ link, className, ...rest }, ref) {
   const Icon = link.icon
   return (
-    <Link
+    <PageLink
       ref={ref}
       href={link.href}
       className={cn("ks-item", className)}
@@ -53,7 +54,7 @@ const MenuItem = forwardRef<
         <span className="font-medium text-kumo-default">{link.title}</span>
         <span className="text-kumo-subtle">{link.text}</span>
       </span>
-    </Link>
+    </PageLink>
   )
 })
 
@@ -147,9 +148,9 @@ function MainNav({ appCount }: { appCount: number }) {
         {siteLinks(tSite).map((link) => (
           <NavigationMenu.Item key={link.href}>
             <NavigationMenu.Link asChild>
-              <Link href={link.href} className="ks-trigger">
+              <PageLink href={link.href} className="ks-trigger">
                 {link.title}
-              </Link>
+              </PageLink>
             </NavigationMenu.Link>
           </NavigationMenu.Item>
         ))}

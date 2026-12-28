@@ -1,0 +1,36 @@
+"use client"
+
+import { forwardRef, type ComponentPropsWithoutRef } from "react"
+import { Link, usePathname } from "@/i18n/routing"
+
+type PageLinkProps = ComponentPropsWithoutRef<typeof Link> & { href: string }
+
+/**
+ * A link that also works when it leads to a place on the page you are on, such
+ * as /#plans-section on the home page. Next.js doesn't scroll there when the
+ * address already ends in that hash, and on a page that was opened with a hash
+ * it adds the new one after it.
+ */
+export const PageLink = forwardRef<HTMLAnchorElement, PageLinkProps>(
+  function PageLink({ href, ...rest }, ref) {
+    const pathname = usePathname()
+    const [path, id] = href.split("#")
+
+    return (
+      <Link
+        ref={ref}
+        href={href}
+        onNavigate={(event) => {
+          const target = id && path === pathname && document.getElementById(id)
+          if (!target) return
+          event.preventDefault()
+          if (window.location.hash !== `#${id}`) {
+            window.history.pushState(null, "", `#${id}`)
+          }
+          target.scrollIntoView()
+        }}
+        {...rest}
+      />
+    )
+  }
+)

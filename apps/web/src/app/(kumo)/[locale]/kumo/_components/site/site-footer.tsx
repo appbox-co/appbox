@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl"
 import { Icons } from "@/components/shared/icons"
 import { InfoEmail } from "@/components/shared/info-email"
 import { siteConfig } from "@/config/site"
-import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
+import { PageLink } from "../page-link"
 
 interface FooterColumn {
   title: string
@@ -81,7 +81,7 @@ export function SiteFooter() {
           <ul>
             {column.links.map((link) => (
               <li key={link.title}>
-                <Link href={link.href}>{link.title}</Link>
+                <PageLink href={link.href}>{link.title}</PageLink>
               </li>
             ))}
           </ul>
