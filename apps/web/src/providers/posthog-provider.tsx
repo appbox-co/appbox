@@ -1,13 +1,14 @@
 "use client"
 
 import { Suspense, useEffect } from "react"
-import { usePathname, useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import posthog from "posthog-js"
 import {
   attachAttributionToBillingLinks,
   ATTRIBUTION_PARAM_NAMES,
   persistAttributionParams
 } from "@/lib/marketing-attribution"
+import { usePageViewQuery } from "@/lib/page-view-query"
 import { captureBeginCheckoutEvent } from "@/lib/posthog"
 import {
   allowRedditTracking,
@@ -141,7 +142,7 @@ function allowRedditTrackingIfConsentBridgeRan() {
 // client only, so this lives in its own boundary to keep pages prerenderable.
 function PostHogPageviewTracker() {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+  const query = usePageViewQuery()
 
   useEffect(() => {
     if (pathname) {
@@ -149,14 +150,14 @@ function PostHogPageviewTracker() {
 
       const includeAdvertisingAttribution = hasAdvertisingConsent()
       const attributionParams = includeAdvertisingAttribution
-        ? persistAttributionParams(searchParams.toString(), {
+        ? persistAttributionParams(query, {
             allowStorage: true
           })
-        : persistAttributionParams(searchParams.toString(), {
+        : persistAttributionParams(query, {
             allowStorage: false
           })
 
-      syncPostHogAttribution(searchParams.toString())
+      syncPostHogAttribution(query)
       syncPostHogSessionRecording()
       trackRedditPageVisit()
 
@@ -179,7 +180,7 @@ function PostHogPageviewTracker() {
         ...(includeAdvertisingAttribution ? attributionParams : {})
       })
     }
-  }, [pathname, searchParams])
+  }, [pathname, query])
 
   return null
 }

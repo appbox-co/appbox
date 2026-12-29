@@ -1,9 +1,16 @@
 /*
  * The cookie banner and the support chat, in both designs. What is behind the
- * banner is darkened and blurred, so its text can be read.
+ * banner is darkened and blurred, so its white text and grey links can be read
+ * over a light page. The colours set in the iubenda account are written on the
+ * elements with !important, which no stylesheet can override, so this is an
+ * image on top of a fainter background-color. The selector takes `div` to
+ * outrank iubenda's own reset of the background.
  */
 #iubenda-cs-banner div.iubenda-cs-content {
-  background-color: rgba(0, 0, 0, 0.6) !important;
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.8),
+    rgba(0, 0, 0, 0.8)
+  ) !important;
   backdrop-filter: blur(10px);
 }
 #iubenda-cs-banner {
@@ -30,6 +37,23 @@ div.iubenda-uspr-btn {
   max-height: calc(100dvh - 8rem) !important;
   align-items: flex-start !important;
   overflow-y: auto !important;
+}
+
+/*
+ * On phones, tablets and narrow windows the chat's button lies on the
+ * unanswered banner, over Accept, and on small phones also on the preferences
+ * panel, over "Save and continue". The chat comes back once they close. In
+ * wider windows the button is to the right of the banner, which is 960px wide
+ * and centered.
+ */
+@media (width < 1152px) {
+  :root:has(
+      #iubenda-cs-banner.iubenda-cs-visible,
+      #iubenda-iframe.iubenda-iframe-visible
+    )
+    :is(.woot-widget-holder, .woot--bubble-holder) {
+    display: none;
+  }
 }
 
 /* The dashboard, in either design, shows neither. */
