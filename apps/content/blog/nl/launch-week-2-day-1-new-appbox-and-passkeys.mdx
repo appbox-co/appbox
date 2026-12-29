@@ -1,0 +1,79 @@
+---
+title: "Launch Week 2 dag 1 - De nieuwe Appbox, en inloggen met een passkey"
+date: 2026-12-28 10:00:00
+excerpt: "Dag 1 van Launch Week 2. De website en het dashboard hebben een nieuw ontwerp, en je kunt nu inloggen met een passkey in plaats van een wachtwoord."
+author_id: rid
+tags: [appbox, launch-week, dashboard, passkeys, security]
+---
+
+# Launch Week 2 dag 1: de nieuwe Appbox
+
+De nieuwe Appbox-site is live. We hebben de site en het dashboard samen ontworpen, dus ze hebben nu dezelfde look-and-feel, net als de App Store, de documentatie en de blog. Je kunt nu ook inloggen met een passkey.
+
+Al het andere blijft hetzelfde: je Appboxes, apps, bestanden en hun adressen. Log gewoon in zoals je gewend bent.
+
+## Waarom we weer een nieuw ontwerp hebben gemaakt
+
+In maart brachten we een nieuw dashboard uit, dus je vraagt je waarschijnlijk af waarom het zo snel alweer veranderd is. Onze oude site was echt verouderd en we vonden het ontwerp van maart een beetje gehaast.
+
+Deze keer zijn we uitgegaan van een gevestigd designframework en hebben we er veel meer over nagedacht. We hebben ook alle AI-slop weggehaald.
+
+## Zoeken vanaf elke pagina
+
+Je kunt nu op `Cmd+K` (Mac) of `Ctrl+K` (Windows of Linux) drukken en typen om te zoeken in je apps, je Appboxes en de pagina's van het dashboard. Je gaat meteen naar een app, zodat je niet hoeft door te klikken.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-search.webp" alt="Snelzoeken met passende apps en een Appbox in de resultaten" width="728" height="367" className="mt-8 mb-10" />
+</p>
+
+Op de hoofdpagina van het dashboard staan je Appboxes en apps, je recente activiteit en wat er nieuw of onlangs bijgewerkt is in de App Store. Je krijgt er ook een melding als je tweefactorauthenticatie niet aan hebt staan.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-home.webp" alt="De hoofdpagina van het dashboard met het zoekvak, Appboxes, apps, recente activiteit en een herinnering over tweefactorauthenticatie" width="988" height="503" className="mt-8 mb-10" />
+</p>
+
+## Appboxes en apps
+
+Als je meerdere Appboxes hebt, kun je erin zoeken op naam, server of plan en ze filteren op status. Je kunt ze ook sorteren op gebruikte opslag of op bandbreedte in de afgelopen 30 dagen.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-appboxes.webp" alt="Drie Appboxes in een lijst met hun opslag, appslots, bandbreedte over 30 dagen en apps" width="1152" height="348" className="mt-8 mb-10" />
+</p>
+
+Elke app die je hebt geïnstalleerd, heeft een eigen pagina. Daar vind je een tabblad voor de poorten van de app, en een consoletabblad als het een VPS is. In het adres van de pagina staat ook welk tabblad je bekijkt, dus je kunt de pagina als bladwijzer opslaan of vernieuwen en op dezelfde plek terugkomen. Je kunt de apps die je het meest gebruikt ook bovenaan je lijst vastzetten.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-app-ports.webp" alt="Het tabblad Poorten op de pagina van een Jellyfin-app" width="919" height="423" className="mt-8 mb-10" />
+</p>
+
+## Inloggen met een passkey
+
+Met passkeys log je in met je vingerafdruk, je gezicht of de pincode van je apparaat. Er is geen wachtwoord of tweefactorstap, omdat je door de passkey te gebruiken al bewijst dat je het apparaat hebt.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-sign-in.webp" alt="De inlogpagina met een knop om in te loggen met een passkey" width="592" height="450" className="mt-8 mb-10" />
+</p>
+
+Zo voeg je er een toe:
+
+1. Open in het dashboard **Tweefactorauthenticatie** onder **Account**.
+2. Kies onder **Passkeys** voor **Passkey toevoegen**.
+3. Volg de melding van je browser of telefoon en geef de passkey daarna een naam.
+
+Als je al een tijdje geleden bent ingelogd, vragen we om je wachtwoord voordat je dit instelt.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-passkeys.webp" alt="Het paneel Passkeys met een iPhone en een werklaptop" width="992" height="298" className="mt-8 mb-10" />
+</p>
+
+Kies de volgende keer **Inloggen met een passkey**.
+
+Ook als je een passkey hebt toegevoegd, kun je nog steeds inloggen met je wachtwoord. Je kunt meer dan één passkey toevoegen, bijvoorbeeld een voor je telefoon en een voor je laptop. Als je een vergeten wachtwoord opnieuw moet instellen, verwijderen we de passkeys van het account. Je kunt ze weer toevoegen zodra je bent ingelogd.
+
+## Als iets er niet goed uitziet
+
+Pagina's staan nog steeds op dezelfde adressen, dus je bladwijzers zouden nog moeten werken. Kun je een pagina niet vinden, of denk je dat een pagina er niet goed uitziet, laat het ons dan weten via support@appbox.co. Stuur het liefst een screenshot en het adres van de pagina mee, zodat we die kunnen vinden.
+
+Laat ons op [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) weten wat je van de nieuwe site vindt.
+
+Tot morgen, voor dag 2.

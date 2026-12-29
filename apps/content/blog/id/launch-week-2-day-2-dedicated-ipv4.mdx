@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2 Hari 2 - Alamat IPv4 Anda sendiri, dan Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Hari 2 Launch Week 2. Sekarang Anda bisa mendapatkan alamat IPv4 dedicated untuk Appbox Anda seharga €5 per bulan, untuk semua aplikasi atau satu aplikasi saja. Kami juga meluncurkan Coolify VPS, aplikasi untuk meng-host web app Anda sendiri."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2 Hari 2: Alamat IPv4 Anda sendiri, dan Coolify
+
+Sekarang, dengan membayar €5 per bulan, Appbox Anda bisa punya alamat IPv4 dedicated. Kami juga meluncurkan sebuah aplikasi, Coolify VPS, yang memungkinkan Anda meng-host web app dan database sendiri.
+
+## IPv4 Dedicated
+
+Biasanya Appbox Anda berbagi alamat IPv4 server dengan Appbox lain di server tersebut. Dengan alamat dedicated, Anda punya alamat yang hanya dipakai oleh Anda. Orang lain terhubung ke aplikasi Anda lewat alamat itu, dan aplikasi Anda juga terhubung ke luar dari alamat itu.
+
+Tahun lalu kami [pindah ke jaringan kami sendiri](/blog/network-upgrade-black-friday) dan menyebut IP dedicated sebagai salah satu hal yang akan kami kerjakan berikutnya.
+
+Anda bisa menentukan apakah alamat ini untuk semua aplikasi di Appbox, atau untuk aplikasi tertentu:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Menetapkan alamat ke Appbox, dengan pilihan semua aplikasi atau satu aplikasi" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Semua aplikasi
+
+Port aplikasi Anda tetap sama, dan sekarang Anda juga bisa mengaksesnya lewat alamat ini. URL web aplikasi (misalnya `app.mybox.appboxes.co`) sekarang mengarah ke sana, dan kami memperbarui DNS-nya agar sesuai.
+
+Anda bisa menambahkan hingga 200 port kustom ke alamat ini dan menentukan aplikasi mana yang dituju. Beberapa aplikasi punya port yang biasa dipakai (misalnya TeamSpeak memakai port UDP 9987). Sekarang Anda bisa mengarahkan port ini ke aplikasinya, dan orang lain bisa terhubung hanya dengan alamat IP.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Mengarahkan port UDP 9987 ke server TeamSpeak" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Satu aplikasi
+
+Alamat itu sepenuhnya untuk aplikasi tersebut, termasuk port 80 dan 443.
+
+Ini terutama berguna untuk VPS, karena Anda bisa meng-host web server sendiri di port standar ini dan mengarahkan record `A` domain Anda ke alamat IP tersebut untuk mengaksesnya.
+
+Port lain yang dipakai aplikasi juga terbuka untuk publik, jadi pastikan semua halaman admin atau database dilindungi kata sandi.
+
+## Cara mendapatkannya
+
+1. Buka [halaman addon](https://billing.appbox.co/cart.php?gid=addons), pesan **Dedicated IPv4**, dan pilih Appbox yang ingin Anda beri alamat.
+2. Alamatnya muncul di dashboard Anda di bawah **IPv4 Dedicated** dalam satu menit setelah pembayaran.
+3. Klik **Tetapkan** dan pilih Appbox-nya, lalu pilih semua aplikasi atau aplikasi tertentu.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Dua alamat di dashboard, satu untuk semua aplikasi di sebuah Appbox dan satu untuk Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Biasanya Anda bisa mengakses aplikasi lewat alamat itu dalam hitungan detik. VPS butuh waktu lebih lama:
+
+- **Linux VPS:** perlu di-restart, dan kami bisa melakukannya untuk Anda saat Anda menetapkan alamat.
+- **Windows VPS:** butuh waktu hingga 10 menit dan tidak perlu di-reboot. Namun, Anda perlu membuka port yang ingin dipakai di Windows Firewall.
+
+Saat pertama kali Anda menetapkan alamat, semua koneksi aktif ke dan dari aplikasi Anda akan terputus, lalu tersambung lagi lewat alamat yang baru. Anda mungkin ingin menunggu sampai download besar atau sesi IRC selesai.
+
+## Sebelum memesan
+
+- Untuk saat ini, Appbox harus berada di Amsterdam.
+- Anda belum bisa mengatur reverse DNS untuk alamat ini. Jika Anda membutuhkannya untuk meng-host server email, tunggu sampai kami menambahkannya.
+- Anda bisa membatalkan alamat ini lewat tiket. Nantinya kami mungkin memberikannya kepada orang lain, jadi perbarui dulu semua yang mengarah ke alamat itu.
+
+Penjelasan lebih rinci tentang port, memakai beberapa alamat, dan memindahkannya antar-Appbox ada di [dokumentasi IPv4 Dedicated](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) adalah alternatif open source untuk Vercel, Netlify, dan Heroku yang Anda host sendiri. Anda memakai dashboard-nya untuk membuat situs web, web app, dan database Anda online. Coolify lalu men-deploy dan menjalankan semuanya, serta menyediakan HTTPS.
+
+Anda bisa memakainya untuk:
+
+- Men-deploy situs web atau aplikasi dari repositori Git. Anda menghubungkan repo-nya, lalu Coolify mem-build dan men-deploy aplikasi atau situs tersebut. Jika Anda menghubungkannya lewat GitHub App milik Coolify, proses tadi bisa diulang setiap kali Anda melakukan push. Coolify juga bisa men-deploy dari image Docker, file Docker Compose, atau Dockerfile.
+- Menginstal software lain dengan sekali klik. Ada 360+ layanan yang bisa Anda instal lewat Coolify, termasuk WordPress, Ghost, n8n, Supabase, dan Umami. Semuanya bisa Anda lihat di [katalog Coolify](https://coolify.io/services).
+- Meng-host database (PostgreSQL, MySQL, MariaDB, MongoDB, dan Redis). Anda juga bisa mengaturnya agar dicadangkan ke S3 (kecuali Redis).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Sebagian halaman Coolify untuk menambahkan aplikasi, dengan pilihan repositori Git, Dockerfile, dan Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Anda bisa meng-host sebanyak yang sanggup ditangani VPS (RAM 8 GB dan 4 core). Tidak ada biaya tambahan per aplikasi atau situs yang di-host.
+
+Kami menginstalnya di VPS Ubuntu terpisah sebagai bagian dari Appbox Anda. Anda menentukan email dan kata sandi admin untuknya, dan mendapat akses SSH root ke VPS tersebut. Proses ini memakan waktu sekitar 4-8 menit saat kami mengujinya.
+
+Aplikasi ini memerlukan 8 app slot kosong, jadi Anda membutuhkan minimal paket NG-3500.
+
+Setiap aplikasi yang Anda host mendapat hostname. Hostname ini bisa memakai domain Appbox Anda atau domain milik Anda sendiri. Anda perlu menambahkan hostname ke VPS di Appbox terlebih dahulu, baru kemudian mengaturnya di Coolify. Kami punya [panduan dengan contoh](/docs/apps/coolify-deploying-web-apps) untuk ini.
+
+Secara default hanya SSH, HTTP, dan HTTPS yang terbuka. Anda bisa memberi VPS alamat IPv4 sendiri jika ingin memakai port lain (misalnya untuk meng-host server game). Setelah itu, semua port yang dipublikasikan container Anda akan terbuka untuk publik, jadi jangan publikasikan port database yang hanya dipakai aplikasi Anda sendiri.
+
+Coolify diperbarui secara otomatis, dan Anda bisa menonaktifkannya di pengaturan Coolify. [Dokumentasi Coolify VPS](/docs/apps/coolify-vps) menjelaskan hal ini dan cara mencadangkan database Anda.
+
+Sampai jumpa lagi di sini besok untuk Hari 3.
