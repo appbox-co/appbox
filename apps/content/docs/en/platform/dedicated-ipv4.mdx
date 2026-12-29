@@ -1,7 +1,7 @@
 ---
 title: Dedicated IPv4
 description: Give an Appbox, or one app on it, its own public IPv4 address for inbound and outbound connections.
-updated: 2026-12-24
+updated: 2026-12-29
 launch: day_4
 ---
 
@@ -57,7 +57,7 @@ Only Appboxes in Amsterdam can take an address. A suspended Appbox, or one that'
 
 ## Assign it to one app
 
-Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall. On a Windows VPS, Appbox [blocks WinRM](#use-winrm-on-a-windows-vps) for you.
+Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall. On a Windows VPS, Appbox blocks [Remote Desktop](#use-remote-desktop-on-a-windows-vps) on the address and [WinRM](#use-winrm-on-a-windows-vps) for you.
 
 1. In the dashboard, open **Appboxes > Dedicated IPv4**.
 2. Next to the address, select **Assign**.
@@ -88,9 +88,29 @@ A Linux VPS picks up address changes when it restarts, and everything running on
 
 Connections to the address don't pass through Appbox's shared proxy, so you don't add this domain under **Custom Domains**.
 
+### Use Remote Desktop on a Windows VPS
+
+Connect to a Windows VPS at your Appbox's `appboxes.co` address and the VPS's host port, whether or not the VPS has a dedicated address. For example, if the host port is `14334`, connect to `mybox.appboxes.co:14334`.
+
+1. In the dashboard, open the VPS's page.
+2. Select the **Ports** tab.
+3. Find the row with **Internal Port** `3389`. Its **Host Port** is the one to use.
+
+Remote Desktop doesn't answer on the dedicated address, because Appbox blocks port `3389` there with two Windows Firewall rules inside the VPS, one for TCP and one for UDP. Bots look for that port and guess passwords. After 10 wrong ones, Windows locks the account for 10 minutes, and you can't sign in either.
+
+To open port `3389` on the address anyway, disable both rules. Anyone on the internet can then try to sign in, so first give every Windows account on the VPS a strong password. Even then, bots can keep your account locked. To disable the rules, open PowerShell as an administrator and run:
+
+```powershell
+Disable-NetFirewallRule -Name "Appbox-Block-RDP-*"
+```
+
+You can also disable them in **Windows Defender Firewall with Advanced Security**, under **Inbound Rules**. Their names start with **Appbox: block Remote Desktop on**, followed by the address.
+
+Don't delete the rules. Appbox adds a missing rule again within about 10 minutes, but it leaves a disabled one alone. Each address has its own two rules, so port `3389` starts out blocked on every new address.
+
 ### Use WinRM on a Windows VPS
 
-WinRM is the Windows service behind remote PowerShell. When a Windows VPS has its own address, Appbox blocks WinRM on TCP ports `5985` and `5986` with a Windows Firewall rule inside the VPS. The rule also stops the other apps on the same Appbox from reaching WinRM. It doesn't block Remote Desktop, on port `3389`.
+WinRM is the Windows service behind remote PowerShell. When a Windows VPS has its own address, Appbox blocks WinRM on TCP ports `5985` and `5986` with a Windows Firewall rule inside the VPS. The rule also stops the other apps on the same Appbox from reaching WinRM.
 
 To use WinRM, disable the rule. Anyone on the internet can then try to sign in, so first give every Windows account on the VPS a strong password.
 
@@ -216,3 +236,4 @@ While an Appbox is suspended, its addresses stay assigned to it but don't forwar
 | A Docker app doesn't answer on its own address                                                                          | Use its internal port from the **Ports** tab, not its host port. It only answers on 80 or 443 if it listens on them itself.                                                     |
 | A Linux VPS doesn't answer on its own address                                                                           | Restart it from its page if it hasn't restarted since you assigned the address. Then check that the service listens on all addresses and that the VPS firewall allows the port. |
 | A Windows VPS doesn't answer on its own address                                                                         | Make sure it's running and wait 10 minutes. Windows Firewall blocks incoming ports by default, so allow the ones you use, such as 80 and 443.                                   |
+| Remote Desktop doesn't connect to a Windows VPS's own address                                                           | Appbox blocks port `3389` there. [Connect to the VPS's host port](#use-remote-desktop-on-a-windows-vps) on `mybox.appboxes.co` instead.                                         |
