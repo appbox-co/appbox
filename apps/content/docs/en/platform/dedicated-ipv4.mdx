@@ -183,7 +183,7 @@ When an Appbox moves to another server in Amsterdam, its addresses move with it.
 
 The move gives your apps new port numbers, but the old ones keep working on your addresses, so you don't need to change anything that connects to them:
 
-- On an address for all apps, each old port number becomes a custom port that goes to the same app. They count towards the 200, and you can remove the ones you don't need. Custom ports you added yourself still reach their app.
+- On an address for all apps, each old port number becomes a custom port that goes to the same app. They count towards the 200, and you can remove the ones you don't need. If the address reaches 200, the remaining old numbers stop working. Custom ports you added yourself still reach their app.
 - An address for one app keeps answering on the same ports. A VPS sets its address up again by itself when it starts on the new server.
 
 On the server's shared address, only the new port numbers work.
