@@ -67,13 +67,21 @@ There is more detail on ports, using several addresses and moving them between A
 
 ## Coolify VPS
 
-[Coolify](https://coolify.io) is an open-source tool that lets you host your own web apps and databases. You give it a Git repo, a Dockerfile or a Docker Compose file, and it sets up the app and makes it accessible via HTTPS.
+[Coolify](https://coolify.io) is an open source alternative to Vercel, Netlify and Heroku that you host yourself. You use its dashboard to put your websites, web apps and databases online. Coolify then handles the deployment and running of these and provides HTTPS.
+
+You can use it to:
+
+- Deploy a website or app from a Git repository. You link the repo and Coolify builds and deploys the app or site. When you push an update to the repo it does the above again. It can also deploy from a Docker image, Docker Compose file or Dockerfile.
+- Install other software in one click. There are 360+ services you can install via Coolify, including WordPress, Ghost, n8n, Supabase and Umami. You can see them all in [Coolify's catalogue](https://coolify.io/services).
+- Host databases (PostgreSQL, MySQL, MariaDB, MongoDB and Redis). You can also configure these to back up to S3 (except Redis).
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Part of Coolify's page for adding an app, with options for a Git repository, a Dockerfile and Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
 </p>
 
-We install it on its own Ubuntu VPS within your Appbox. You set an admin email and password for it, and get root SSH access to the VPS. It took between four and eight minutes when we tested it.
+You can host as many of the above as the VPS can support (it has 8 GB RAM and 4 cores). There is no additional cost per app or site hosted.
+
+We install this on a separate Ubuntu VPS as part of your Appbox. You set an admin email and password for it, and get root SSH access to the VPS. This took roughly 4-8 minutes when we tested it.
 
 It requires 8 free app slots, so you need at least an NG-3500 plan for this.
 
