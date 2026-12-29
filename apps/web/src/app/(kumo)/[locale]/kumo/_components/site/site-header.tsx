@@ -30,7 +30,7 @@ import {
 } from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
 import { kumoRoutes } from "../kumo-routes"
-import { PageLink } from "../page-link"
+import { NO_PREFETCH, PageLink } from "../page-link"
 import { useQuickSearch } from "../quick-search"
 import { useChangeLocale, type Locale } from "../use-change-locale"
 import {
@@ -44,7 +44,7 @@ import {
 /** One menu link. Takes extra props and a ref, so Radix's Link can wrap it. */
 const MenuItem = forwardRef<
   HTMLAnchorElement,
-  { link: MenuLink } & Omit<ComponentPropsWithoutRef<"a">, "href">
+  { link: MenuLink } & Omit<ComponentPropsWithoutRef<typeof PageLink>, "href">
 >(function MenuItem({ link, className, ...rest }, ref) {
   const Icon = link.icon
   return (
@@ -238,6 +238,7 @@ function MenuSheet({
             text: t("controlPanelText"),
             href: ACCOUNT_LINKS.controlPanel
           }}
+          prefetch={false}
         />
       </div>
       {siteMenus(appCount, t, tSite).flatMap((menu) =>
@@ -297,6 +298,7 @@ export function SiteHeader({ appCount }: { appCount: number }) {
           href={ACCOUNT_LINKS.controlPanel}
           variant="secondary"
           className="ks-account"
+          {...NO_PREFETCH}
         >
           {t("controlPanel")}
         </LinkButton>
