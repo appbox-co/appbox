@@ -98,7 +98,7 @@ export function sortAddresses(addresses: readonly DedicatedIpv4Address[]) {
 }
 
 /** The most custom ports one address can have, as the API allows. */
-export const MAX_FORWARDS = 50
+export const MAX_FORWARDS = 200
 
 /** Custom ports work on an address shared by an Appbox, not on an app's own. */
 export function canForward(address: DedicatedIpv4Address) {

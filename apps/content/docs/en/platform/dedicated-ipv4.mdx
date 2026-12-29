@@ -7,14 +7,14 @@ launch: day_4
 
 An Appbox normally shares its server's public IPv4 address with the other Appboxes on that server. A dedicated IPv4 address is yours alone. You can assign it to a whole Appbox, so all its apps use it, or to one app, which then gets every port on the address, including 80 and 443.
 
-| What         | Detail                                                                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------- |
-| Price        | €5 per address per month                                                                              |
-| Billed as    | An addon on your Appbox's service in billing                                                          |
-| How many     | As many as you like, on one Appbox or several                                                         |
-| Where        | Appboxes in Amsterdam only, for now                                                                   |
-| For all apps | Opens your apps' existing ports, their web addresses on 80 and 443, and up to 50 custom ports you add |
-| For one app  | Opens every port, 80 and 443 included, straight to that app                                           |
+| What         | Detail                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| Price        | €5 per address per month                                                                       |
+| Billed as    | An addon on your Appbox's service in billing                                                   |
+| How many     | As many as you like, on one Appbox or several                                                  |
+| Where        | Appboxes in Amsterdam only, for now                                                            |
+| For all apps | Opens your apps' existing ports, their web addresses on 80 and 443, and up to 200 custom ports |
+| For one app  | Opens every port, 80 and 443 included, straight to that app                                    |
 
 ## Buy an address
 
@@ -146,7 +146,7 @@ An address for all apps can also send ports you choose to one of the Appbox's ap
 
 The port works within seconds, and shows on the app's **Ports** tab.
 
-- An address can have up to 50 custom ports. A range counts as one, and keeps its port numbers on the app.
+- An address can have up to 200 custom ports. A range counts as one, and keeps its port numbers on the app.
 - TCP ports 80 and 443 can't be custom ports, because they serve the Appbox's web addresses. To run your own web server on them, assign an address to that app alone.
 - A port that one of the Appbox's apps already uses can't be a custom port.
 - Unassigning the address removes its custom ports. Uninstalling an app removes the ones that go to it.
@@ -180,6 +180,13 @@ Uninstalling an app unassigns its own addresses. They stay yours.
 ## When the Appbox moves or is suspended
 
 When an Appbox moves to another server in Amsterdam, its addresses move with it. They stop answering during the hand-over, usually for a few seconds.
+
+The move gives your apps new port numbers, but the old ones keep working on your addresses, so you don't need to change anything that connects to them:
+
+- On an address for all apps, each old port number becomes a custom port that goes to the same app. They count towards the 200, and you can remove the ones you don't need. Custom ports you added yourself still reach their app.
+- An address for one app keeps answering on the same ports. A VPS sets its address up again by itself when it starts on the new server.
+
+On the server's shared address, only the new port numbers work.
 
 An Appbox can't move out of Amsterdam while it, or an app on it, has an address. That includes a package change that would move it. Unassign the addresses first.
 
