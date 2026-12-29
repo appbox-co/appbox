@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl"
 import { LinkButton } from "@cloudflare/kumo"
 import { ClockIcon, PlugsIcon } from "@phosphor-icons/react"
 import { kumoRoutes } from "../kumo-routes"
+import { NO_PREFETCH } from "../page-link"
 import { ConnectionStatus } from "./status"
 
 /**
@@ -58,7 +59,7 @@ export function OAuthErrorView({
       <p className="text-pretty">
         {rateLimited ? t("rateLimitedTryAgain") : t("tryAgain")}
       </p>
-      <LinkButton href={kumoRoutes.home} variant="secondary">
+      <LinkButton href={kumoRoutes.home} variant="secondary" {...NO_PREFETCH}>
         {t("dashboard")}
       </LinkButton>
     </ConnectionStatus>
