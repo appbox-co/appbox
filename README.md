@@ -93,7 +93,6 @@ This repository contains the open-source code for the [Appbox](https://www.appbo
 │           ├── lib/           # Utility libraries
 │           └── styles/        # CSS styles
 └── packages/                  # Shared packages
-    ├── eslint-config/         # ESLint configuration
     └── typescript-config/     # TypeScript configuration
 ```
 
