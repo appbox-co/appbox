@@ -1,7 +1,7 @@
 ---
 title: Coolify VPS
 description: Install Coolify on its own virtual server on Appbox, sign in, and keep it updated and backed up.
-updated: 2026-12-23
+updated: 2026-12-27
 launch: day_4
 ---
 
@@ -11,7 +11,7 @@ Coolify deploys web apps and databases from Git repositories, Dockerfiles, Docke
 
 Coolify VPS needs 8 free app slots.
 
-1. Open **Coolify VPS** in the **App Store** and select **Get**.
+1. Open **Coolify VPS** in the **App Store** and select **Install**.
 2. Choose your Appbox.
 3. Enter a **Subdomain** for Coolify's dashboard, such as `coolify`. The VPS always keeps this address. Each app you deploy gets one of its own.
 4. Fill in the fields below and select **Install**.
@@ -95,11 +95,9 @@ The VPS runs Ubuntu, and you keep its packages up to date over SSH:
 sudo apt update && sudo apt upgrade
 ```
 
-## Back up the VPS
+## Back up your databases
 
-[Appbox Backups](/docs/platform/backups) can back up the whole VPS, with Coolify, your apps and their databases, to a second Appbox.
-
-For a database you can't replace, also schedule a backup in Coolify. Open the database in Coolify, then **Backups**. Coolify can save the copies to [S3-compatible storage](https://coolify.io/docs/core/s3-storage/overview) outside Appbox.
+Schedule a backup in Coolify for any database you can't replace. Open the database in Coolify, then **Backups**. Coolify can save the copies to [S3-compatible storage](https://coolify.io/docs/core/s3-storage/overview) outside Appbox.
 
 ## Give the VPS its own IPv4 address
 
