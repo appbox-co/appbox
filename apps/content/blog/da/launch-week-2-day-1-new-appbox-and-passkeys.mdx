@@ -1,0 +1,79 @@
+---
+title: "Launch Week 2 dag 1 - Det nye Appbox og login med adgangsnøgle"
+date: 2026-12-28 10:00:00
+excerpt: "Dag 1 af Launch Week 2. Hjemmesiden og dashboardet har fået et nyt design, og du kan nu logge ind med en adgangsnøgle i stedet for en adgangskode."
+author_id: rid
+tags: [appbox, launch-week, dashboard, passkeys, security]
+---
+
+# Launch Week 2 dag 1: Det nye Appbox
+
+Det nye Appbox-site er live. Vi har designet sitet og dashboardet sammen, så de nu har samme udseende og føles ens at bruge. Det samme gælder App Store, dokumentationen og bloggen. Du kan nu også logge ind med en adgangsnøgle.
+
+Alt andet er uændret: dine Appboxes, apps, filer og deres adresser. Log ind, som du plejer.
+
+## Hvorfor vi har lavet designet om igen
+
+Vi lancerede et nyt dashboard i marts, så du undrer dig sikkert over, hvorfor det allerede er ændret igen. Vores gamle site var virkelig forældet, og vi syntes, at designet fra marts var lidt forhastet.
+
+Denne gang har vi taget udgangspunkt i et etableret designframework og tænkt meget mere over det. Vi har også fjernet enhver form for AI-slop.
+
+## Søg fra alle sider
+
+Du kan nu trykke på `Cmd+K` (Mac) eller `Ctrl+K` (Windows eller Linux) og skrive for at søge i dine apps, dine Appboxes og dashboardets sider. Du kommer direkte til en app, så du ikke behøver at klikke dig frem til den.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-search.webp" alt="Hurtig søgning, der viser matchende apps og en Appbox" width="728" height="367" className="mt-8 mb-10" />
+</p>
+
+Dashboardets hovedside viser dine Appboxes og apps, din seneste aktivitet, og hvad der er nyt eller opdateret for nylig i App Store. Den fortæller dig også, hvis du ikke har slået tofaktorgodkendelse til.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-home.webp" alt="Dashboardets hovedside med søgefeltet, Appboxes, apps, seneste aktivitet og en påmindelse om tofaktorgodkendelse" width="988" height="503" className="mt-8 mb-10" />
+</p>
+
+## Appboxes og apps
+
+Hvis du har flere Appboxes, kan du søge i dem efter navn, server eller plan og filtrere dem efter status. Du kan også sortere dem efter brugt lagerplads eller efter båndbredde de seneste 30 dage.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-appboxes.webp" alt="Tre Appboxes på en liste med deres lagerplads, app-slots, båndbredde over 30 dage og apps" width="1152" height="348" className="mt-8 mb-10" />
+</p>
+
+Der er en side for hver app, du har installeret. Her er der en fane til appens porte og en konsolfane, hvis det er en VPS. Sidens adresse indeholder den fane, du er på, så du kan gemme den som bogmærke eller genindlæse den og komme tilbage til samme sted. Du kan også fastgøre de apps, du bruger mest, øverst på din liste.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-app-ports.webp" alt="Fanen Porte på siden for en Jellyfin-app" width="919" height="423" className="mt-8 mb-10" />
+</p>
+
+## Log ind med en adgangsnøgle
+
+Med adgangsnøgler kan du logge ind med dit fingeraftryk, dit ansigt eller din enheds pinkode. Der er ingen adgangskode og intet tofaktortrin, for når du bruger adgangsnøglen, beviser det allerede, at du har enheden.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-sign-in.webp" alt="Loginsiden med en knap til at logge ind med en adgangsnøgle" width="592" height="450" className="mt-8 mb-10" />
+</p>
+
+Sådan tilføjer du en:
+
+1. Åbn **Tofaktorgodkendelse** under **Konto** i dashboardet.
+2. Vælg **Tilføj en adgangsnøgle** under **Adgangsnøgler**.
+3. Følg anvisningen fra din browser eller telefon, og giv derefter adgangsnøglen et navn.
+
+Hvis det er et stykke tid siden, du loggede ind, beder vi om din adgangskode, før du sætter det op.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-passkeys.webp" alt="Panelet Adgangsnøgler med en iPhone og en bærbar arbejdscomputer" width="992" height="298" className="mt-8 mb-10" />
+</p>
+
+Næste gang vælger du **Log ind med en adgangsnøgle**.
+
+Du kan stadig logge ind med din adgangskode, når du har tilføjet en adgangsnøgle. Du kan tilføje mere end én, for eksempel en til din telefon og en til din bærbare computer. Hvis du er nødt til at nulstille en glemt adgangskode, fjerner vi adgangsnøglerne på kontoen, og du kan tilføje dem igen, når du er logget ind.
+
+## Hvis noget ser forkert ud
+
+Siderne har stadig de samme adresser, så dine bogmærker burde fortsat virke. Hvis du ikke kan finde en side eller synes, at en side ser forkert ud, så skriv til os på support@appbox.co. Send helst et skærmbillede og sidens adresse, så vi kan finde den.
+
+Fortæl os på [GitHub Discussions](https://github.com/appbox-co/appbox/discussions), hvad du synes om det nye site.
+
+Vi ses her igen i morgen til dag 2.
