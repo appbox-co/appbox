@@ -15,9 +15,8 @@ allowBuilds:
 overrides:
   "@types/react": "^19.0.10"
   "@types/react-dom": "^19.0.4"
-  postcss: "8.5.10"
-  posthog-js>dompurify: "3.4.2"
   "@microsoft/tsdoc-config>ajv": "6.14.0"
+  "@tailwindcss/typography>postcss-selector-parser": "^6.1.6"
 
 onlyBuiltDependencies:
   - "@parcel/watcher"
