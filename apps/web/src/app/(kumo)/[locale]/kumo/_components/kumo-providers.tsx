@@ -4,6 +4,7 @@ import { forwardRef, type AnchorHTMLAttributes } from "react"
 import { useTheme } from "next-themes"
 import { LinkProvider, TooltipProvider } from "@cloudflare/kumo"
 import { Toaster } from "sonner"
+import { kumoRoutes } from "./kumo-routes"
 import { PageLink } from "./page-link"
 import { useSectionHistory } from "./use-section-history"
 
@@ -21,8 +22,11 @@ const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppLink(
     return <a ref={ref} href={target} {...rest} />
   }
   // A new tab gains nothing from a prefetch, and an order link counts one as a
-  // click.
-  const prefetch = rest.target === "_blank" ? false : undefined
+  // click. The site's firewall limits requests for the sign-in page.
+  const prefetch =
+    rest.target === "_blank" || target.startsWith(kumoRoutes.signIn)
+      ? false
+      : undefined
   return <PageLink ref={ref} href={target} prefetch={prefetch} {...rest} />
 })
 
