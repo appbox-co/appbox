@@ -14,13 +14,14 @@ import { useWebSocket } from "@/providers/websocket-provider"
  *
  * The live event only reaches tabs that are connected when it is sent, so it
  * just triggers a fetch of the newest announcement. The same fetch runs each
- * time the connection opens and when someone returns to the tab.
+ * time the connection opens, and when someone returns to the tab, because a
+ * connection can die without the browser noticing.
  */
 export function useUiUpdatePrompt() {
   const ws = useWebSocket()
   const queryClient = useQueryClient()
   const { data: latest } = useQuery({
-    queryKey: queryKeys.notifications.uiUpdate,
+    queryKey: queryKeys.uiUpdate,
     queryFn: getLatestUiUpdateId,
     refetchOnWindowFocus: true
   })
@@ -30,9 +31,7 @@ export function useUiUpdatePrompt() {
   if (seen === undefined && latest !== undefined) setSeen(latest)
 
   const check = useCallback(() => {
-    void queryClient.invalidateQueries({
-      queryKey: queryKeys.notifications.uiUpdate
-    })
+    void queryClient.invalidateQueries({ queryKey: queryKeys.uiUpdate })
   }, [queryClient])
 
   useWsEvent(WS_EVENTS.UI_UPDATE, check, ws)
