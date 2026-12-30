@@ -1,7 +1,7 @@
 ---
 title: Coolify VPS
 description: Install Coolify on its own virtual server on Appbox, sign in, and keep it updated and backed up.
-updated: 2026-12-27
+updated: 2026-12-30
 launch: day_4
 ---
 
@@ -95,9 +95,11 @@ The VPS runs Ubuntu, and you keep its packages up to date over SSH:
 sudo apt update && sudo apt upgrade
 ```
 
-## Back up your databases
+## Back up the VPS
 
-Schedule a backup in Coolify for any database you can't replace. Open the database in Coolify, then **Backups**. Coolify can save the copies to [S3-compatible storage](https://coolify.io/docs/core/s3-storage/overview) outside Appbox.
+[Appbox Backups](/docs/platform/backups) can back up the whole VPS, with Coolify, your apps and their databases, to a second Appbox.
+
+For a database you can't replace, also schedule a backup in Coolify. Open the database in Coolify, then **Backups**. Coolify can save the copies to [S3-compatible storage](https://coolify.io/docs/core/s3-storage/overview) outside Appbox.
 
 ## Give the VPS its own IPv4 address
 

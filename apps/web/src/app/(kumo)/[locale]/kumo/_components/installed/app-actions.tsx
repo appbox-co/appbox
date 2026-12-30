@@ -482,6 +482,7 @@ export function AppActions({
         onOpenChange={setUninstallOpen}
         title={tk("namedAction.uninstall", { name: app.display_name })}
         description={t("confirmUninstall")}
+        error={uninstallMutation.error?.message}
         cancelLabel={tCommon("cancel")}
         cancelDisabled={uninstallMutation.isPending}
         onCancel={() => setUninstallOpen(false)}

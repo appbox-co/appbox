@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, Den 2 - Vlastní adresa IPv4 a Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Den 2 Launch Week 2. Za 5 € měsíčně teď můžete mít pro svůj Appbox vyhrazenou adresu IPv4, a to pro všechny aplikace nebo jen pro jednu. Spustili jsme také Coolify VPS, aplikaci pro hostování vlastních webových aplikací."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, Den 2: Vlastní adresa IPv4 a Coolify
+
+Za 5 € měsíčně teď můžete mít pro svůj Appbox vyhrazenou adresu IPv4. Spustili jsme také aplikaci Coolify VPS, se kterou můžete hostovat vlastní webové aplikace a databáze.
+
+## Vyhrazená IPv4
+
+Běžně váš Appbox sdílí adresu IPv4 serveru s ostatními Appboxy na tomto serveru. Vyhrazenou adresu máte jen pro sebe: lidé se přes ni připojují k vašim aplikacím a vaše aplikace se z ní připojují ven.
+
+Loni jsme [přešli na vlastní síť](/blog/network-upgrade-black-friday) a vyhrazené IP adresy jsme zmínili jako jednu z dalších věcí, do kterých se pustíme.
+
+Můžete se rozhodnout, jestli bude tato adresa pro všechny aplikace na Appboxu, nebo pro jednu konkrétní:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Přiřazení adresy k Appboxu s volbou všech aplikací nebo jedné aplikace" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Všechny aplikace
+
+Vaše aplikace mají dál stejné porty a nově se k nim dostanete i přes tuto adresu. Jejich webové adresy (např. `app.mybox.appboxes.co`) teď směřují na ni a DNS podle toho aktualizujeme.
+
+K této adrese můžete přiřadit až 200 vlastních portů a rozhodnout, na kterou aplikaci směřují. Některé aplikace mají port, který běžně používají (např. TeamSpeak používá UDP port 9987). Tento port teď můžete nasměrovat na aplikaci a lidé se připojí jen pomocí IP adresy.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Nasměrování UDP portu 9987 na server TeamSpeak" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Jedna aplikace
+
+Aplikace dostane adresu jen pro sebe, včetně portů 80 a 443.
+
+Hodí se to hlavně pro VPS, protože na těchto standardních portech pak můžete hostovat vlastní webový server a `A` záznam své domény nasměrovat na tuto IP adresu, abyste se k němu dostali.
+
+Všechny další porty, které aplikace používá, jsou také veřejné, takže se ujistěte, že všechny administrační a databázové stránky mají heslo.
+
+## Jak ji získat
+
+1. Přejděte na [stránku doplňků](https://billing.appbox.co/cart.php?gid=addons), objednejte položku **Dedicated IPv4** a vyberte Appbox, pro který ji chcete.
+2. Do minuty po zaplacení se adresa zobrazí v dashboardu v sekci **Vyhrazená IPv4**.
+3. Klikněte na **Přiřadit** a vyberte Appbox, potom všechny aplikace nebo jednu konkrétní.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Dvě adresy v dashboardu, jedna pro všechny aplikace na Appboxu a jedna pro Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Aplikace jsou na této adrese obvykle dostupné během několika sekund. U VPS to trvá déle:
+
+- **VPS s Linuxem:** potřebuje restart, který za vás můžeme provést, když adresu přiřazujete.
+- **VPS s Windows:** trvá to až 10 minut a restart není potřeba. Porty, které chcete používat, ale musíte otevřít v bráně Windows Firewall.
+
+Když adresu přiřadíte poprvé, všechna aktivní připojení k vašim aplikacím i z nich se přeruší a znovu se naváží na nové adrese. Možná budete chtít počkat, až skončí velké stahování nebo relace IRC.
+
+## Než si ji objednáte
+
+- V této fázi musí být Appbox v Amsterdamu.
+- Reverzní DNS zatím u adresy nastavit nejde. Pokud ho potřebujete k hostování poštovního serveru, počkejte prosím, až ho přidáme.
+- Adresu můžete zrušit přes ticket. Později ji můžeme dát někomu jinému, takže nejdřív upravte všechno, co na ni směřuje.
+
+Víc podrobností o portech, používání více adres a jejich přesouvání mezi Appboxy najdete v [dokumentaci k vyhrazené IPv4](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) je open source alternativa k Vercelu, Netlify a Heroku, kterou si hostujete sami. Přes její dashboard dostanete své weby, webové aplikace a databáze online. Coolify se pak stará o jejich nasazení a provoz a zajišťuje HTTPS.
+
+S Coolify můžete:
+
+- Nasadit web nebo aplikaci z Git repozitáře. Propojíte repozitář a Coolify aplikaci nebo web sestaví a nasadí. Pokud ho propojíte přes GitHub App od Coolify, může to zopakovat pokaždé, když uděláte push. Umí také nasazovat z Docker image, souboru Docker Compose nebo Dockerfile.
+- Nainstalovat další software jedním kliknutím. Přes Coolify můžete nainstalovat více než 360 služeb, včetně WordPressu, Ghostu, n8n, Supabase a Umami. Všechny najdete v [katalogu Coolify](https://coolify.io/services).
+- Hostovat databáze (PostgreSQL, MySQL, MariaDB, MongoDB a Redis). Můžete u nich také nastavit zálohování do S3 (kromě Redisu).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Část stránky Coolify pro přidání aplikace s možnostmi pro Git repozitář, Dockerfile a Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Můžete toho hostovat tolik, kolik VPS zvládne (má 8 GB RAM a 4 jádra). Za jednotlivé hostované aplikace nebo weby se nic navíc neplatí.
+
+Coolify instalujeme na samostatný VPS s Ubuntu jako součást vašeho Appboxu. Nastavíte si k němu administrátorský e-mail a heslo a dostanete root přístup k VPS přes SSH. Když jsme to testovali, trvalo to zhruba 4-8 minut.
+
+Vyžaduje 8 volných app slotů, takže potřebujete alespoň tarif NG-3500.
+
+Každá aplikace, kterou hostujete, dostane hostname. Může být na vaší Appbox doméně nebo na doméně, kterou vlastníte. Hostname musíte nejdřív přidat k VPS v Appboxu a potom ho nastavit v Coolify. Máme k tomu [návod s příkladem](/docs/apps/coolify-deploying-web-apps).
+
+Ve výchozím nastavení jsou otevřené jen SSH, HTTP a HTTPS. Pokud chcete používat jiné porty (např. k hostování herního serveru), můžete dát VPS vlastní adresu IPv4. Každý port, který vaše kontejnery publikují, je pak veřejný, takže nepublikujte port databáze, kterou používají jen vaše vlastní aplikace.
+
+Coolify se aktualizuje automaticky a v jeho nastavení to můžete vypnout. V [dokumentaci ke Coolify VPS](/docs/apps/coolify-vps) najdete tohle i zálohování databází.
+
+Zítra se tu uvidíme u Dne 3.

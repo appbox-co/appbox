@@ -1,0 +1,79 @@
+---
+title: "Launch Week 2, 1. gün - Yeni Appbox ve geçiş anahtarıyla oturum açma"
+date: 2026-12-28 10:00:00
+excerpt: "Launch Week 2'nin 1. günü. Web sitesinin ve dashboard'un tasarımı yenilendi ve artık parola yerine geçiş anahtarıyla oturum açabilirsiniz."
+author_id: rid
+tags: [appbox, launch-week, dashboard, passkeys, security]
+---
+
+# Launch Week 2, 1. gün: Yeni Appbox
+
+Yeni Appbox sitesi yayında. Siteyi ve dashboard'u birlikte tasarladık, böylece artık Uygulama Mağazası, dokümantasyon ve blogla birlikte aynı görünüme ve tarza sahipler. Artık geçiş anahtarıyla da oturum açabilirsiniz.
+
+Geri kalan her şey aynı: Appbox'larınız, uygulamalarınız, dosyalarınız ve bunların adresleri. Lütfen her zamanki gibi oturum açın.
+
+## Tasarımı neden bir kez daha değiştirdik
+
+Mart ayında yeni bir dashboard yayınlamıştık, bu yüzden neden bu kadar kısa sürede yine değiştiğini merak ediyorsunuzdur. Eski sitemiz gerçekten çağın gerisinde kalmıştı ve mart ayındaki tasarımın biraz aceleye geldiğini düşünüyorduk.
+
+Bu kez yerleşik bir tasarım çerçevesinden yola çıktık ve üzerinde çok daha fazla düşündük. Ne kadar yapay zekâ çöpü varsa hepsinden de kurtulduk.
+
+## Her sayfadan arama yapın
+
+Artık `Cmd+K` (Mac) veya `Ctrl+K` (Windows veya Linux) tuşlarına basıp yazarak uygulamalarınızda, Appbox'larınızda ve dashboard sayfalarında arama yapabilirsiniz. Arama sizi doğrudan uygulamaya götürür, yani oraya kadar tıklayarak gitmeniz gerekmez.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-search.webp" alt="Eşleşen uygulamaları ve bir Appbox'ı listeleyen hızlı arama" width="728" height="367" className="mt-8 mb-10" />
+</p>
+
+Dashboard'un ana sayfasında Appbox'larınız, uygulamalarınız, son etkinlikleriniz ve Uygulama Mağazası'nda yeni olan veya yakın zamanda güncellenen uygulamalar listelenir. Sayfa, iki faktörlü kimlik doğrulamanız açık değilse bunu da bildirir.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-home.webp" alt="Arama kutusu, Appbox'lar, uygulamalar, son etkinlikler ve iki faktörlü kimlik doğrulama hatırlatmasıyla dashboard'un ana sayfası" width="988" height="503" className="mt-8 mb-10" />
+</p>
+
+## Appbox'lar ve uygulamalar
+
+Birden fazla Appbox'ınız varsa bunları ada, sunucuya veya plana göre arayabilir, duruma göre filtreleyebilirsiniz. Ayrıca kullanılan depolamaya veya son 30 gündeki bant genişliği kullanımına göre sıralayabilirsiniz.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-appboxes.webp" alt="Depolama, app slotları, 30 günlük bant genişliği ve uygulamalarıyla listelenen üç Appbox" width="1152" height="348" className="mt-8 mb-10" />
+</p>
+
+Yüklediğiniz her uygulamanın bir sayfası var. Bu sayfada uygulamanın portları için bir sekme, uygulama bir VPS ise bir de konsol sekmesi bulunur. Sayfanın adresi, baktığınız sekmeyi de içerir. Böylece sayfayı yer imlerine ekleyebilir veya yeniden yükleyebilir ve aynı yere dönebilirsiniz. En çok kullandığınız uygulamaları listenizin en üstüne de sabitleyebilirsiniz.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-app-ports.webp" alt="Bir Jellyfin uygulamasının sayfasındaki Portlar sekmesi" width="919" height="423" className="mt-8 mb-10" />
+</p>
+
+## Geçiş anahtarıyla oturum açın
+
+Geçiş anahtarları; parmak iziniz, yüzünüz veya cihazınızın PIN'i ile oturum açmanızı sağlar. Parola veya iki faktörlü doğrulama adımı yoktur, çünkü geçiş anahtarını kullanmak cihazın sizde olduğunu zaten kanıtlar.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-sign-in.webp" alt="Geçiş anahtarıyla oturum açma düğmesinin bulunduğu oturum açma sayfası" width="592" height="450" className="mt-8 mb-10" />
+</p>
+
+Geçiş anahtarı eklemek için:
+
+1. Dashboard'da **Hesap** altındaki **İki Faktörlü Kimlik Doğrulama** sayfasını açın.
+2. **Geçiş anahtarları** altında **Geçiş anahtarı ekle** öğesini seçin.
+3. Tarayıcınızın veya telefonunuzun yönergelerini izleyin, ardından geçiş anahtarına bir ad verin.
+
+Oturum açmanızın üzerinden uzun zaman geçtiyse bunu ayarlamadan önce parolanızı isteriz.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-passkeys.webp" alt="Bir iPhone'un ve bir iş dizüstü bilgisayarının listelendiği Geçiş anahtarları paneli" width="992" height="298" className="mt-8 mb-10" />
+</p>
+
+Bir dahaki sefere **Geçiş anahtarıyla oturum aç** öğesini seçin.
+
+Geçiş anahtarı ekledikten sonra da parolanızla oturum açabilirsiniz. Birden fazla geçiş anahtarı ekleyebilirsiniz, örneğin biri telefonunuz, biri dizüstü bilgisayarınız için. Unuttuğunuz bir parolayı sıfırlamanız gerekirse hesaptaki geçiş anahtarlarını kaldırırız. Oturum açtıktan sonra bunları yeniden ekleyebilirsiniz.
+
+## Bir şey yanlış görünüyorsa
+
+Sayfalar hâlâ aynı adreslerde, yani yer imleriniz çalışmaya devam etmeli. Bir sayfayı bulamıyorsanız veya bir sayfanın yanlış göründüğünü düşünüyorsanız lütfen support@appbox.co adresinden bize bildirin. Bunun en iyi yolu, sayfayı bulabilmemiz için bir ekran görüntüsüyle birlikte sayfanın adresini göndermenizdir.
+
+Yeni site hakkındaki düşüncelerinizi lütfen [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) üzerinden bize yazın.
+
+Yarın 2. gün için yine burada görüşürüz.

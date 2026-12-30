@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2 の 2 日目 - 自分専用の IPv4 アドレスと Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Launch Week 2 の 2 日目です。月額 €5 で、Appbox に専用 IPv4 アドレスを付けられるようになりました。すべてのアプリで使うことも、1 つのアプリだけで使うこともできます。自分の Web アプリをホストするためのアプリ、Coolify VPS も公開しました。"
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2 の 2 日目：自分専用の IPv4 アドレスと Coolify
+
+月額 €5 で、Appbox に専用 IPv4 アドレスを付けられるようになりました。また、自分の Web アプリやデータベースをホストできるアプリ、Coolify VPS も公開しました。
+
+## 専用 IPv4
+
+通常、Appbox はサーバーの IPv4 アドレスを、同じサーバー上のほかの Appbox と共有しています。専用アドレスなら、使うのはあなただけです。ほかの人はこのアドレスであなたのアプリに接続し、アプリから外部への接続もこのアドレスから行われます。
+
+昨年、[自社のネットワークに移行](/blog/network-upgrade-black-friday)した際に、次に取り組むことのひとつとして専用 IP を挙げていました。
+
+このアドレスを Appbox のすべてのアプリで使うか、特定のアプリで使うかを選べます：
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Appbox にアドレスを割り当てる画面。すべてのアプリか 1 つのアプリかを選択できます" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### すべてのアプリ
+
+アプリのポートはこれまでと同じで、このアドレスからもアクセスできるようになります。アプリの Web URL（例：`app.mybox.appboxes.co`）はこのアドレスを指すようになり、DNS もそれに合わせてこちらで更新します。
+
+このアドレスには最大 200 個のカスタムポートを設定でき、それぞれをどのアプリに向けるかを選べます。アプリによっては、通常使うポートが決まっています（例：TeamSpeak は UDP ポート 9987）。このポートをアプリに向ければ、ほかの人は IP アドレスだけで接続できます。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="UDP ポート 9987 を TeamSpeak サーバーに送る設定" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### 1 つのアプリ
+
+このアドレスは、ポート 80 と 443 も含めて、そのアプリ専用になります。
+
+これは主に VPS で役立ちます。これらの標準ポートで自分の Web サーバーをホストし、ドメインの `A` レコードをこの IP アドレスに向ければアクセスできるからです。
+
+アプリが使うほかのポートもすべて公開されるので、管理画面やデータベースのページには必ずパスワードを設定してください。
+
+## アドレスの取得方法
+
+1. [アドオンページ](https://billing.appbox.co/cart.php?gid=addons)で **Dedicated IPv4** を注文し、使いたい Appbox を選択します。
+2. お支払いから 1 分以内に、ダッシュボードの **専用 IPv4** にアドレスが表示されます。
+3. **割り当てる** をクリックして Appbox を選択し、続けてすべてのアプリか特定のアプリを選択します。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="ダッシュボードに表示された 2 つのアドレス。片方は Appbox のすべてのアプリ用、もう片方は Coolify VPS 用です" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+通常は、数秒以内にこのアドレスでアプリにアクセスできるようになります。VPS の場合はもっと時間がかかります：
+
+- **Linux VPS**：再起動が必要です。アドレスを割り当てるときに、こちらで再起動することもできます。
+- **Windows VPS**：最大 10 分かかりますが、再起動は不要です。ただし、使いたいポートを Windows ファイアウォールで開く必要があります。
+
+アドレスを初めて割り当てるときは、アプリへの接続もアプリからの接続も、使用中のものはいったん切断され、新しいアドレスで再接続されます。大きなダウンロードや IRC のセッションがある場合は、終わるまで待ったほうがよいかもしれません。
+
+## 注文する前に
+
+- 現時点では、Appbox がアムステルダムにある必要があります。
+- このアドレスには、まだ逆引き DNS を設定できません。メールサーバーをホストするために必要な場合は、対応するまでお待ちください。
+- アドレスはチケットで解約できます。その後、別の人に割り当てることがあるので、解約する前に、このアドレスを指しているものをすべて更新しておいてください。
+
+ポート、複数のアドレスの使い方、Appbox 間でのアドレスの移動について、詳しくは[専用 IPv4 のドキュメント](/docs/platform/dedicated-ipv4)をご覧ください。
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) は、Vercel、Netlify、Heroku の代わりになるオープンソースのツールで、自分でホストして使います。Coolify のダッシュボードから、Web サイト、Web アプリ、データベースをオンラインで使えるようにします。デプロイと実行は Coolify が行い、HTTPS も用意してくれます。
+
+Coolify でできること：
+
+- Git リポジトリから Web サイトやアプリをデプロイする。リポジトリを連携すると、Coolify がアプリやサイトをビルドしてデプロイします。Coolify の GitHub App で連携すれば、プッシュするたびに同じ処理をもう一度実行できます。Docker イメージ、Docker Compose ファイル、Dockerfile からもデプロイできます。
+- ほかのソフトウェアをワンクリックでインストールする。WordPress、Ghost、n8n、Supabase、Umami など、360 以上のサービスを Coolify からインストールできます。すべてのサービスは [Coolify のカタログ](https://coolify.io/services)で確認できます。
+- データベース（PostgreSQL、MySQL、MariaDB、MongoDB、Redis）をホストする。S3 にバックアップするように設定することもできます（Redis を除く）。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Coolify のアプリ追加ページの一部。Git リポジトリ、Dockerfile、Docker Compose の選択肢があります" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+VPS（RAM 8 GB、4 コア）で動かせる範囲なら、いくつでもホストできます。ホストするアプリやサイトごとの追加料金はかかりません。
+
+Coolify は、Appbox の一部として、独立した Ubuntu VPS にインストールします。管理者のメールアドレスとパスワードはご自身で設定し、VPS には root で SSH 接続できます。私たちがテストしたときは、およそ 4～8 分かかりました。
+
+空いている App Slots が 8 つ必要なので、NG-3500 以上のプランが必要です。
+
+ホストするアプリには、それぞれホスト名が付きます。Appbox のドメインでも、自分が所有するドメインでもかまいません。先に Appbox で VPS にホスト名を追加してから、Coolify で設定する必要があります。手順は[例付きのガイド](/docs/apps/coolify-deploying-web-apps)をご覧ください。
+
+デフォルトで開いているのは SSH、HTTP、HTTPS だけです。ほかのポートを使いたい場合（ゲームサーバーをホストする場合など）は、VPS に専用の IPv4 アドレスを割り当てられます。その場合、コンテナが公開するポートはすべて外部からアクセスできるようになるので、自分のアプリだけが使うデータベースのポートは公開しないでください。
+
+Coolify は自動で更新されます。自動更新は Coolify の設定で無効にできます。この点とデータベースのバックアップについては、[Coolify VPS のドキュメント](/docs/apps/coolify-vps)で説明しています。
+
+明日の 3 日目に、またここでお会いしましょう。

@@ -60,7 +60,7 @@ From now on, sign in at `https://emdash.mybox.appboxes.co/_emdash/admin`.
 
 ### Add a second passkey
 
-If you lose your only passkey, you can't sign in. Add another one now, on a different device or in a password manager:
+If you lose your only passkey and haven't set up email, you can't sign in. Add another one now, on a different device or in a password manager:
 
 1. Go to **Settings > Security** and select **Add Passkey**.
 2. Enter a name, such as `Phone`.
@@ -78,6 +78,8 @@ Now check that both passkeys work. In version 1.8.0, a small number of new passk
 1. Stay signed in here, and open a private browser window.
 2. Go to `https://emdash.mybox.appboxes.co/_emdash/admin` and sign in with each passkey in turn.
 3. If one fails, go back to **Settings > Security** in the first window, delete it and add another.
+
+For another way in, enter your mail provider's SMTP details in **Settings > Email**. The sign-in page then also shows **Sign in with email link**, which works without a passkey.
 
 ## Publish your first post
 
@@ -133,11 +135,11 @@ Back up the whole `data` folder before you update, because Appbox can't take EmD
 
 ## Troubleshooting
 
-| What you see                                             | What to check                                                                                                                                                                                                                                                                                       |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Setup failed"                                           | You opened the setup page without its private link. Open the **Admin Panel** link under **Configuration** on EmDash's page in Appbox.                                                                                                                                                               |
-| Search engines don't list your site                      | Check that **Site Status** in **Settings > General** says **Live**.                                                                                                                                                                                                                                 |
-| You've lost your passkey, or your site's address changed | [Contact support](https://billing.appbox.co/submitticket.php) to have the sign-in reset. Then open the **Admin Panel** link and go through setup again, choosing **Empty site** so that no sample posts are added. You keep your content, but the reset removes every user, so invite people again. |
+| What you see                                             | What to check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Setup failed"                                           | You opened the setup page without its private link. Open the **Admin Panel** link under **Configuration** on EmDash's page in Appbox.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Search engines don't list your site                      | Check that **Site Status** in **Settings > General** says **Live**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| You've lost your passkey, or your site's address changed | If you've set up email, select **Sign in with email link** on the sign-in page and enter the email address you use in EmDash. The link works once and expires after 15 minutes. Then go to **Settings > Security**, add a new passkey and remove the old one. If the page doesn't show that option, [contact support](https://billing.appbox.co/submitticket.php) to have the sign-in reset. Then open the **Admin Panel** link and go through setup again, choosing **Empty site** so that no sample posts are added. You keep your content, but the reset removes every user, so invite people again. |
 
 ## More help
 

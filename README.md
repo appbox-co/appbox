@@ -73,28 +73,25 @@ This repository contains the open-source code for the [Appbox](https://www.appbo
 
 ```
 .
-├── apps/
-│   ├── content/               # Content files
-│   │   ├── blog/              # Blog posts in MDX format
-│   │   │   ├── en/            # English blog posts
-│   │   │   └── pt/            # Portuguese blog posts
-│   │   ├── docs/              # Documentation in MDX format
-│   │   │   ├── en/            # English documentation
-│   │   │   └── pt/            # Portuguese documentation
-│   │   └── policies/          # Policy documents in MDX format
-│   │       └── en/            # English policy documents
-│   └── web/                   # Next.js web application
-│       ├── public/            # Static assets
-│       └── src/               # Source code
-│           ├── app/           # Next.js app router
-│           ├── components/    # React components
-│           ├── config/        # Site configuration
-│           ├── i18n/          # Internationalization
-│           ├── lib/           # Utility libraries
-│           └── styles/        # CSS styles
-└── packages/                  # Shared packages
-    ├── eslint-config/         # ESLint configuration
-    └── typescript-config/     # TypeScript configuration
+└── apps/
+    ├── content/               # Content files
+    │   ├── blog/              # Blog posts in MDX format
+    │   │   ├── en/            # English blog posts
+    │   │   └── pt/            # Portuguese blog posts
+    │   ├── docs/              # Documentation in MDX format
+    │   │   ├── en/            # English documentation
+    │   │   └── pt/            # Portuguese documentation
+    │   └── policies/          # Policy documents in MDX format
+    │       └── en/            # English policy documents
+    └── web/                   # Next.js web application
+        ├── public/            # Static assets
+        └── src/               # Source code
+            ├── app/           # Next.js app router
+            ├── components/    # React components
+            ├── config/        # Site configuration
+            ├── i18n/          # Internationalization
+            ├── lib/           # Utility libraries
+            └── styles/        # CSS styles
 ```
 
 ## Dashboard Design Language
