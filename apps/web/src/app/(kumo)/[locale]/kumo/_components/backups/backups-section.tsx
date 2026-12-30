@@ -21,6 +21,7 @@ import {
   RUNNING_RESTORE_STATES,
   type BackupPlan,
   type BackupRun,
+  type BackupSelection,
   type RecoveryPoint
 } from "@/api/backups/backups"
 import {
@@ -34,8 +35,14 @@ import {
 import type { CyloDetail } from "@/api/cylos/cylos"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { queryKeys } from "@/constants/query-keys"
-import { isOneOf, parseApiDate, RUN_ERROR_CODES } from "@/lib/backup-format"
+import {
+  isOneOf,
+  parseApiDate,
+  RUN_ERROR_CODES,
+  SNAPSHOT_HOME
+} from "@/lib/backup-format"
 import { EMPTY_IN_CARD } from "../shared"
 import { ActionDialog } from "../ui/actions-dialog"
 import { PageFooter, usePagedRows } from "../ui/paged-rows"
@@ -58,8 +65,39 @@ function useDateTime() {
     })
 }
 
+/** Names the apps and folders of a backup that doesn't cover the whole Appbox. */
+function Covers({
+  selection,
+  installedApps
+}: {
+  selection: BackupSelection
+  /** undefined while loading. */
+  installedApps?: InstalledApp[]
+}) {
+  const t = useTranslations("appboxmanager.backups")
+  const format = useFormatter()
+  if (selection.instance_ids.length && !installedApps) return null
+  const apps = selection.instance_ids.map(
+    (id) => installedApps?.find((a) => a.id === id)?.display_name
+  )
+  const gone = apps.filter((name) => !name).length
+  const items = [
+    ...apps.filter((name) => name !== undefined),
+    ...(gone ? [t("coversGone", { count: gone })] : []),
+    ...selection.paths.map(
+      (path) => t("picker.home") + path.slice(SNAPSHOT_HOME.length)
+    )
+  ]
+  return (
+    <p className="line-clamp-2 text-sm wrap-anywhere text-kumo-subtle">
+      {t("covers", { items: format.list(items) })}
+    </p>
+  )
+}
+
 function PlanRow({
   plan,
+  installedApps,
   destinationName,
   lastRun,
   busy,
@@ -70,6 +108,7 @@ function PlanRow({
   onRemove
 }: {
   plan: BackupPlan
+  installedApps?: InstalledApp[]
   destinationName: string
   lastRun?: BackupRun
   busy: boolean
@@ -117,6 +156,9 @@ function PlanRow({
               )
             })}
           </p>
+          {plan.selection && (
+            <Covers selection={plan.selection} installedApps={installedApps} />
+          )}
           <p className="text-sm text-kumo-subtle">
             {schedule} · {s.timezone} ·{" "}
             {t("plan.keeps", {
@@ -175,11 +217,15 @@ function PlanRow({
 
 function RecoveryPoints({
   points,
-  canRestore,
+  installedApps,
   onRestore
 }: {
   points: RecoveryPoint[]
-  canRestore: boolean
+  /**
+   * undefined while loading. A whole-Appbox restore lists the apps installed
+   * since the backup, which it stops too, so it waits for them.
+   */
+  installedApps?: InstalledApp[]
   onRestore: (point: RecoveryPoint) => void
 }) {
   const t = useTranslations("appboxmanager.backups")
@@ -211,12 +257,20 @@ function RecoveryPoints({
                   <Table.Cell className="whitespace-nowrap">
                     {dateTime(point.created_at)}
                   </Table.Cell>
-                  <Table.Cell>{point.destination_name}</Table.Cell>
+                  <Table.Cell>
+                    {point.destination_name}
+                    {point.selection && (
+                      <Covers
+                        selection={point.selection}
+                        installedApps={installedApps}
+                      />
+                    )}
+                  </Table.Cell>
                   <Table.Cell className="text-right">
                     <Button
                       size="sm"
                       icon={ArrowCounterClockwiseIcon}
-                      disabled={!canRestore}
+                      disabled={!installedApps}
                       onClick={() => onRestore(point)}
                     >
                       {t("restoreButton")}
@@ -379,7 +433,8 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
           name: values.name,
           destination_kind: "appbox",
           destination_cylo_id: values.destinationCyloId!,
-          settings: values.settings
+          settings: values.settings,
+          selection: values.selection
         },
         {
           onSuccess: (res) => {
@@ -395,7 +450,11 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
       updatePlan.mutate(
         {
           planId: editing.id,
-          input: { name: values.name, settings: values.settings }
+          input: {
+            name: values.name,
+            settings: values.settings,
+            selection: values.selection
+          }
         },
         {
           onSuccess: () => {
@@ -496,6 +555,7 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
               <PlanRow
                 key={plan.id}
                 plan={plan}
+                installedApps={installedApps}
                 destinationName={cyloNameOf(plan.destination_cylo_id)}
                 lastRun={lastRunOf(plan.id)}
                 busy={planBusy}
@@ -516,9 +576,7 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
 
       <RecoveryPoints
         points={points}
-        // A whole-Appbox restore lists the apps installed since the backup,
-        // which it stops too, so it waits for the app list.
-        canRestore={!!installedApps}
+        installedApps={installedApps}
         onRestore={setRestoreFrom}
       />
 
@@ -529,6 +587,8 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
         open={editOpen}
         onOpenChange={setEditOpen}
         cyloId={cyloId}
+        serverName={cylo.server_name}
+        installedApps={installedApps}
         plan={editing === "new" ? undefined : editing}
         destinations={destinations}
         pending={createPlan.isPending || updatePlan.isPending}
