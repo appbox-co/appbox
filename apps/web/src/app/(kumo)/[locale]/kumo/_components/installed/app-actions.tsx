@@ -53,6 +53,14 @@ import {
   type ButtonField
 } from "./actions-logic"
 
+/**
+ * Drops the error of an earlier try, so that a dialog doesn't open with it.
+ * Only after an error: a reset would also let go of a request still running.
+ */
+function clearError(mutation: { isError: boolean; reset: () => void }) {
+  if (mutation.isError) mutation.reset()
+}
+
 interface AppActionsProps {
   app: InstalledApp
   startOnlyActionable?: boolean
@@ -250,7 +258,7 @@ export function AppActions({
               updateMutation.isPending
             }
             onClick={() => {
-              updateMutation.reset()
+              clearError(updateMutation)
               setUpdateConfirmOpen(true)
             }}
           >
@@ -269,7 +277,7 @@ export function AppActions({
             onValueChange={(val) => {
               if (val === null) return
               setSelectedSwitchVersionId(val)
-              switchVersionMutation.reset()
+              clearError(switchVersionMutation)
               setSwitchConfirmOpen(true)
             }}
             renderValue={(val) =>
@@ -303,7 +311,7 @@ export function AppActions({
               freezeMutation.isPending
             }
             onClick={() => {
-              freezeMutation.reset()
+              clearError(freezeMutation)
               setFreezeConfirmOpen(true)
             }}
           >
@@ -318,7 +326,7 @@ export function AppActions({
               isVmControlPending || app.power_only || unfreezeMutation.isPending
             }
             onClick={() => {
-              unfreezeMutation.reset()
+              clearError(unfreezeMutation)
               setUnfreezeConfirmOpen(true)
             }}
           >
@@ -336,7 +344,7 @@ export function AppActions({
             (startOnlyActionable && !isRecoverableStopped)
           }
           onClick={() => {
-            uninstallMutation.reset()
+            clearError(uninstallMutation)
             setUninstallOpen(true)
           }}
         >
