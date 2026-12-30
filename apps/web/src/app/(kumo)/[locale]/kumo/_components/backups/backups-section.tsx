@@ -95,6 +95,17 @@ function Covers({
   )
 }
 
+function RunError({ code }: { code: string }) {
+  const t = useTranslations("appboxmanager.backups")
+  return (
+    <p className="mt-1 text-sm text-kumo-subtle">
+      {isOneOf(RUN_ERROR_CODES, code)
+        ? t(`runErrors.${code}`)
+        : t("runErrors.other", { code })}
+    </p>
+  )
+}
+
 function PlanRow({
   plan,
   installedApps,
@@ -172,6 +183,9 @@ function PlanRow({
               {t("plan.last", { time: dateTime(lastRun.created_at) })}
               <RunStateBadge state={lastRun.state} />
             </p>
+          )}
+          {lastRun?.state === "complete" && lastRun.error_code && (
+            <RunError code={lastRun.error_code} />
           )}
         </div>
       </div>
@@ -265,6 +279,7 @@ function RecoveryPoints({
                         installedApps={installedApps}
                       />
                     )}
+                    {point.error_code && <RunError code={point.error_code} />}
                   </Table.Cell>
                   <Table.Cell className="text-right">
                     <Button
@@ -325,13 +340,7 @@ function History({ history }: { history: BackupRun[] }) {
                         </span>
                       )}
                     </span>
-                    {r.error_code && (
-                      <span className="mt-1 block text-sm text-kumo-subtle">
-                        {isOneOf(RUN_ERROR_CODES, r.error_code)
-                          ? t(`runErrors.${r.error_code}`)
-                          : t("runErrors.other", { code: r.error_code })}
-                      </span>
-                    )}
+                    {r.error_code && <RunError code={r.error_code} />}
                   </Table.Cell>
                   <Table.Cell className="hidden whitespace-nowrap sm:table-cell">
                     {r.finished_at ? dateTime(r.finished_at) : "—"}
