@@ -53,7 +53,7 @@ This matters because an Appbox with less than 5 GiB free has its apps stopped un
 | **Timezone**                | The timezone the time is in. It starts as your browser's                                                            |
 | **Recovery points to keep** | How many **Daily**, **Weekly** and **Monthly** recovery points to keep. At least one of the three has to be above 0 |
 
-Appbox then sets up the destination, which usually takes a minute or so. The first backup runs at the next scheduled time. To start it straight away, select **Back up now**.
+Appbox then sets up the destination, which usually takes a minute or two. The first backup starts by itself once that's done, and later ones follow your schedule.
 
 You can add more than one destination, each with its own schedule.
 
@@ -169,7 +169,7 @@ Cancelling the destination Appbox deletes the backups on it. If you cancel the A
 | What you see                                                                          | What to check                                                                                                                                 |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | You can't add a destination                                                           | You need a second Appbox on the same account. It has to be online and not low on space.                                                       |
-| "The destination Appbox is being set up"                                              | Wait a minute, then select **Back up now** again.                                                                                             |
+| "The destination Appbox is being set up"                                              | Wait a minute or two. The first backup starts by itself once the destination is ready.                                                        |
 | "We stopped this backup because the destination Appbox was running out of disk space" | Free up space on the destination for the new data plus 8 GiB, then run the backup again. Your earlier recovery points are safe.               |
 | "The destination Appbox was low on disk space, so its apps were stopped"              | Free up space on the destination and wait for its apps to start. You can then back up to it and restore from it again.                        |
 | A backup shows **Skipped**                                                            | Another backup or a restore was still running. If it happens often, back up less often or at a different time.                                |

@@ -53,6 +53,14 @@ import {
   type ButtonField
 } from "./actions-logic"
 
+/**
+ * Drops the error of an earlier try, so that a dialog doesn't open with it.
+ * Only after an error: a reset would also let go of a request still running.
+ */
+function clearError(mutation: { isError: boolean; reset: () => void }) {
+  if (mutation.isError) mutation.reset()
+}
+
 interface AppActionsProps {
   app: InstalledApp
   startOnlyActionable?: boolean
@@ -249,7 +257,10 @@ export function AppActions({
               app.power_only ||
               updateMutation.isPending
             }
-            onClick={() => setUpdateConfirmOpen(true)}
+            onClick={() => {
+              clearError(updateMutation)
+              setUpdateConfirmOpen(true)
+            }}
           >
             {t("update")} ({defaultVersion})
           </Button>
@@ -266,6 +277,7 @@ export function AppActions({
             onValueChange={(val) => {
               if (val === null) return
               setSelectedSwitchVersionId(val)
+              clearError(switchVersionMutation)
               setSwitchConfirmOpen(true)
             }}
             renderValue={(val) =>
@@ -298,7 +310,10 @@ export function AppActions({
               app.power_only ||
               freezeMutation.isPending
             }
-            onClick={() => setFreezeConfirmOpen(true)}
+            onClick={() => {
+              clearError(freezeMutation)
+              setFreezeConfirmOpen(true)
+            }}
           >
             {t("freeze")}
           </Button>
@@ -310,7 +325,10 @@ export function AppActions({
             disabled={
               isVmControlPending || app.power_only || unfreezeMutation.isPending
             }
-            onClick={() => setUnfreezeConfirmOpen(true)}
+            onClick={() => {
+              clearError(unfreezeMutation)
+              setUnfreezeConfirmOpen(true)
+            }}
           >
             {t("unfreeze")}
           </Button>
@@ -325,7 +343,10 @@ export function AppActions({
             app.power_only ||
             (startOnlyActionable && !isRecoverableStopped)
           }
-          onClick={() => setUninstallOpen(true)}
+          onClick={() => {
+            clearError(uninstallMutation)
+            setUninstallOpen(true)
+          }}
         >
           {t("uninstall")}
         </Button>
