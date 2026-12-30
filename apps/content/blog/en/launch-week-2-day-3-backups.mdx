@@ -1,0 +1,74 @@
+---
+title: Launch Week 2 Day 3 - Encrypted backups for your Appbox
+date: 2026-12-30 10:00:00
+excerpt: Day 3 of Launch Week 2. You can now schedule encrypted backups from one Appbox to another, then restore a few files, one app or everything. Until 10 January, a second Appbox is 30% off for 3 months.
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 Day 3: Encrypted backups
+
+You can now schedule encrypted backups from one Appbox to another and restore them yourself, no ticket involved. They cover your apps and files as well as any VPS on the Appbox. There's no extra cost for this if you have more than one Appbox and they don't use an app slot. They do take up space on that other Appbox.
+
+At this stage you can only back up to another Appbox, but we will add options to back up to external storage in the future. If you only have the one, we have a code for [30% off a second Appbox](#30-off-a-second-appbox) for its first 3 months.
+
+## Your backups are encrypted
+
+Everything in a backup is encrypted before being sent to the other Appbox and remains so there, including the names of your files. The files stored on there can't be read on their own. We do this with an open source tool called [Restic](https://restic.net/) which encrypts every backup, so you don't need to do anything to enable this.
+
+## What you can use it for
+
+If you delete something by mistake (e.g. a folder) you can look at the latest backup, select that folder and we'll put a copy of it in your storage.
+
+In a similar way, if you change something in an app and regret it you can restore its data to how it was yesterday. You can do this for a VPS too and we restore the entire disk, including anything you've installed on it. As a last resort you can restore the entire Appbox.
+
+## Set up a schedule
+
+1. Open the Appbox you want to do this for and click **Backups**.
+2. Click **Add a destination** and select the other Appbox to hold the backups.
+3. Choose to back up hourly, daily or weekly.
+4. Decide how many daily, weekly and monthly backups to keep.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Choosing the Appbox to back up to and a daily schedule" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+You can at any point also click **Back up now** (e.g. before making a big change to an app).
+
+The first one copies everything, subsequent ones only back up changes so they are smaller and quicker.
+
+## Restore what you need
+
+Each completed backup is a point you can restore from. Click **Restore** next to it and decide what you want restored.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Choosing to restore files and folders, one app or the whole Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Files and folders: we put a copy in a new folder in your storage. This doesn't affect or replace anything currently on the Appbox and your apps keep running.
+- One app: we stop the app, restore its data and restart it if it was running. Use this for a VPS as well.
+- Whole Appbox: your Home folder and the apps in the backup go back to how they were.
+
+The last two replace the current data of the app or Appbox and cannot be undone. Apps stay on the version they have now. If you only need one file, use the first option. If the apps don't start correctly after a restore we revert everything to how it was previously.
+
+## 30% off a second Appbox
+
+On [your second Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) you can use code **BACKUP30** to get 30% off the first 3 months of any monthly billed plan, after which it's the full price. You can cancel at any point before that.
+
+It's once per customer and valid until the end of Sunday 10 January 2027. You need to be [logged into billing](https://billing.appbox.co/clientarea.php) to use it, as it's for existing customers.
+
+Select a plan that has space for a full copy, any older backups you wish to keep and at least 8 GiB free. Backups stop once there is only 8 GiB free on the second Appbox.
+
+We put a new second Appbox on another server whenever one has space.
+
+## Before you rely on it
+
+Apps continue running during this, so you can end up backing up a busy database in the middle of a change to it. If it's an important database, also arrange an export of it and the backup will include this file. A VPS backup is a snapshot of its disk as it existed at that point and upon restore it starts as if you'd cut the power and turned it back on.
+
+If you have two Appboxes already these may be on the same server or in the same data centre. You should have a copy elsewhere of anything essential you couldn't otherwise restore.
+
+Give a file a try being restored before you need one, it does nothing else to the Appbox.
+
+There are [docs](/docs/platform/backups) for all aspects of this and what to do if a backup doesn't work.
+
+See you back here tomorrow for Day 4.
