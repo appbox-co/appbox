@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
-import { Badge, Button, Checkbox, cn, Radio, Table } from "@cloudflare/kumo"
+import { Button, Checkbox, cn, Radio, Table } from "@cloudflare/kumo"
 import {
   ArrowCounterClockwiseIcon,
   ArrowLeftIcon,
@@ -24,12 +24,16 @@ import type {
 } from "@/api/backups/backups"
 import { FileTypeIcon } from "../appbox/file-icon"
 import { path, RestoreStatus } from "../backups/restore-status"
+import { RunStateBadge } from "../backups/run-state-badge"
 import { Panel } from "../ui/panel"
-import { Stage, useSceneScript } from "./scene"
+import { Packet, SceneDialog, Stage, useSceneScript } from "./scene"
 
 const FROM = "ada"
 const TO = "bob"
-/** The backup made while the scene runs, then the scheduled ones before it. */
+/**
+ * The backup made while the scene runs, then the scheduled ones before it. It
+ * replaces the one from earlier that day, as a daily schedule keeps one a day.
+ */
 const NEW_RUN = "2026-12-30T14:12:00Z"
 const EARLIER = ["2026-12-30T03:00:00Z", "2026-12-29T03:00:00Z"]
 const FOLDER = "storage/Restored/2026-12-30 14.12"
@@ -40,38 +44,6 @@ const WIRE = "M158 50 L 462 50"
 
 type Step = "choose" | "files" | "started"
 type Press = "run" | "restore" | "next" | "submit" | "close"
-
-function RunBadge({ state }: { state: BackupRunState }) {
-  const t = useTranslations("appboxmanager.backups")
-  return (
-    <Badge
-      variant={state === "complete" ? "success" : "warning"}
-      appearance="dot"
-    >
-      {t(`runState.${state}`)}
-    </Badge>
-  )
-}
-
-function Packets({ back }: { back: boolean }) {
-  return (
-    <g className="ks-traffic">
-      {[0, 0.45, 0.9, 1.35, 1.8].map((phase) => (
-        <circle key={phase} className="ks-pkt" r="4">
-          <animateMotion
-            path={WIRE}
-            dur="2.25s"
-            begin={`${-phase}s`}
-            repeatCount="indefinite"
-            {...(back
-              ? { keyPoints: "1;0", keyTimes: "0;1", calcMode: "linear" }
-              : {})}
-          />
-        </circle>
-      ))}
-    </g>
-  )
-}
 
 /** The Backups tab making a backup and restoring from it, under a diagram of the two Appboxes. */
 export function BackupsScene() {
@@ -84,6 +56,7 @@ export function BackupsScene() {
       dateStyle: "medium",
       timeStyle: "short"
     })
+  const planName = tHome("backupPlanName", { name: TO })
   const sceneRef = useRef<HTMLDivElement>(null)
   const [run, setRun] = useState<{ at: string; state: BackupRunState }>({
     at: EARLIER[0],
@@ -115,7 +88,7 @@ export function BackupsScene() {
         await sleep(ms)
       }
       setRun({ at: NEW_RUN, state: "complete" })
-      setPoints([NEW_RUN, ...EARLIER])
+      setPoints([NEW_RUN, EARLIER[1]])
       await sleep(2200)
       await press("restore")
       setStep("choose")
@@ -142,7 +115,6 @@ export function BackupsScene() {
     }
   })
 
-  const running = run.state !== "complete"
   const status: BackupRestore | null = restore && {
     id: "restore",
     run_id: "run",
@@ -163,8 +135,20 @@ export function BackupsScene() {
     <Stage width={620} height={640} sceneRef={sceneRef}>
       <svg viewBox="0 0 620 640" className="ks-graph">
         <path className="ks-wire ks-bridge" d={WIRE} />
-        {run.state === "uploading" && <Packets key="up" back={false} />}
-        {restore === "staging" && <Packets key="down" back />}
+        {(run.state === "uploading" || restore === "staging") && (
+          <g className="ks-traffic">
+            {[0, 0.45, 0.9, 1.35, 1.8].map((phase) => (
+              <Packet
+                key={phase}
+                path={WIRE}
+                dur={2.25}
+                phase={phase}
+                back={restore === "staging"}
+                r={4}
+              />
+            ))}
+          </g>
+        )}
       </svg>
       {[
         { name: FROM, x: 120 },
@@ -209,7 +193,7 @@ export function BackupsScene() {
                 <HardDrivesIcon size={16} />
               </span>
               <div className="grid min-w-0 gap-0.5">
-                <span className="font-medium">{tHome("backupPlanName")}</span>
+                <span className="font-medium">{planName}</span>
                 <p className="text-sm text-kumo-subtle">
                   {t.rich("plan.to", {
                     name: TO,
@@ -221,12 +205,12 @@ export function BackupsScene() {
                   })}
                 </p>
                 <p className="text-sm text-kumo-subtle">
-                  {t("schedule.daily", { time: "03:00" })} · Europe/Amsterdam ·{" "}
+                  {t("schedule.daily", { time: "03:00" })} · Europe/London ·{" "}
                   {t("plan.keeps", { daily: 7, weekly: 4, monthly: 3 })}
                 </p>
                 <p className="flex items-center gap-2 text-sm text-kumo-subtle">
                   {t("plan.last", { time: dateTime(run.at) })}
-                  <RunBadge state={run.state} />
+                  <RunStateBadge state={run.state} />
                 </p>
               </div>
             </div>
@@ -235,7 +219,7 @@ export function BackupsScene() {
                 size="sm"
                 variant="primary"
                 icon={PlayIcon}
-                disabled={running}
+                disabled={run.state !== "complete"}
                 className={cn(pressed === "run" && "ks-press")}
               >
                 {t("plan.run")}
@@ -277,12 +261,11 @@ export function BackupsScene() {
                   <Table.Cell className="whitespace-nowrap">
                     {dateTime(point)}
                   </Table.Cell>
-                  <Table.Cell>{tHome("backupPlanName")}</Table.Cell>
+                  <Table.Cell>{planName}</Table.Cell>
                   <Table.Cell className="text-right">
                     <Button
                       size="sm"
                       icon={ArrowCounterClockwiseIcon}
-                      disabled={running}
                       className={cn(
                         pressed === "restore" && point === NEW_RUN && "ks-press"
                       )}
@@ -298,85 +281,74 @@ export function BackupsScene() {
         <div className={cn("ks-backdrop", !dialog && "ks-off")} />
       </div>
 
-      {/* Centred, as the dashboard's dialogs are */}
-      <div
-        className={cn(
-          "ks-abs ks-dialog-pos inset-0 flex items-center justify-center",
-          !dialog && "ks-closed"
-        )}
+      <SceneDialog
+        open={dialog}
+        wide
+        title={t("restore.dialogTitle")}
+        description={t("restore.dialogDescription", {
+          time: dateTime(NEW_RUN),
+          destination: planName
+        })}
       >
-        <div className="ks-lift grid w-[512px] grid-cols-1 gap-5 rounded-xl bg-kumo-base px-6 py-5 text-kumo-default">
-          <div className="grid grid-cols-1 gap-1.5">
-            <h2 className="text-lg font-semibold">
-              {t("restore.dialogTitle")}
-            </h2>
-            <p className="text-kumo-subtle">
-              {t("restore.dialogDescription", {
-                time: dateTime(NEW_RUN),
-                destination: tHome("backupPlanName")
-              })}
-            </p>
-          </div>
-          {step === "choose" && (
-            <>
-              <Radio.Group
-                legend={t("restore.chooseLabel")}
-                appearance="card"
-                value={"files" satisfies RestoreMode}
+        {step === "choose" && (
+          <>
+            <Radio.Group
+              legend={t("restore.chooseLabel")}
+              appearance="card"
+              value={"files" satisfies RestoreMode}
+            >
+              {(["files", "app", "full"] as const).map((value) => (
+                <Radio.Item
+                  key={value}
+                  value={value}
+                  label={t(`restore.mode.${value}.title`)}
+                  description={t(`restore.mode.${value}.description`)}
+                />
+              ))}
+            </Radio.Group>
+            <div className="flex justify-end gap-2">
+              <Button>{t("restore.cancel")}</Button>
+              <Button
+                variant="primary"
+                className={cn(pressed === "next" && "ks-press")}
               >
-                {(["files", "app", "full"] as const).map((value) => (
-                  <Radio.Item
-                    key={value}
-                    value={value}
-                    label={t(`restore.mode.${value}.title`)}
-                    description={t(`restore.mode.${value}.description`)}
-                  />
-                ))}
-              </Radio.Group>
-              <div className="flex justify-end gap-2">
-                <Button>{t("restore.cancel")}</Button>
-                <Button
-                  variant="primary"
-                  className={cn(pressed === "next" && "ks-press")}
-                >
-                  {t("restore.next")}
-                </Button>
-              </div>
-            </>
-          )}
-          {step === "files" && (
-            <>
-              <FilePicker picked={picked} />
-              <p className="rounded-lg bg-kumo-tint px-3 py-2">
-                {t.rich("restore.filesWhere", { folder: `${FOLDER}/`, path })}
-              </p>
-              <div className="flex justify-end gap-2">
-                <Button icon={ArrowLeftIcon}>{t("restore.back")}</Button>
-                <Button
-                  variant="primary"
-                  disabled={!picked}
-                  className={cn(pressed === "submit" && "ks-press")}
-                >
-                  {t("restore.restoreFiles", { count: picked ? 1 : 0 })}
-                </Button>
-              </div>
-            </>
-          )}
-          {step === "started" && (
-            <>
-              {status && <RestoreStatus restore={status} />}
-              <div className="flex justify-end">
-                <Button
-                  variant="primary"
-                  className={cn(pressed === "close" && "ks-press")}
-                >
-                  {t("restore.close")}
-                </Button>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
+                {t("restore.next")}
+              </Button>
+            </div>
+          </>
+        )}
+        {step === "files" && (
+          <>
+            <FilePicker picked={picked} />
+            <p className="rounded-lg bg-kumo-tint px-3 py-2">
+              {t.rich("restore.filesWhere", { folder: `${FOLDER}/`, path })}
+            </p>
+            <div className="flex justify-end gap-2">
+              <Button icon={ArrowLeftIcon}>{t("restore.back")}</Button>
+              <Button
+                variant="primary"
+                disabled={!picked}
+                className={cn(pressed === "submit" && "ks-press")}
+              >
+                {t("restore.restoreFiles", { count: picked ? 1 : 0 })}
+              </Button>
+            </div>
+          </>
+        )}
+        {step === "started" && (
+          <>
+            {status && <RestoreStatus restore={status} />}
+            <div className="flex justify-end">
+              <Button
+                variant="primary"
+                className={cn(pressed === "close" && "ks-press")}
+              >
+                {t("restore.close")}
+              </Button>
+            </div>
+          </>
+        )}
+      </SceneDialog>
     </Stage>
   )
 }

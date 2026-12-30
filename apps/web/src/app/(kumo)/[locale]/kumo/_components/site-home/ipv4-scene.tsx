@@ -2,73 +2,45 @@
 
 import { useRef, useState } from "react"
 import { useTranslations } from "next-intl"
-import {
-  Badge,
-  Banner,
-  Button,
-  cn,
-  Empty,
-  Select,
-  Table
-} from "@cloudflare/kumo"
-import {
-  CopyIcon,
-  GlobeIcon,
-  InfoIcon,
-  NetworkIcon
-} from "@phosphor-icons/react"
+import { Banner, Button, cn, Empty, Select } from "@cloudflare/kumo"
+import { GlobeIcon, InfoIcon, NetworkIcon } from "@phosphor-icons/react"
+import type { DedicatedIpv4Address } from "@/api/dedicated-ipv4/dedicated-ipv4"
+import { AddressTable } from "../dedicated-ipv4/address-table"
 import { EMPTY_IN_CARD } from "../shared"
 import { AppIcon } from "../ui/app-icon"
 import { Panel } from "../ui/panel"
 import { AppPageHeader } from "./app-page-header"
 import type { AppIcons } from "./catalogue"
-import { Stage, useSceneScript } from "./scene"
+import { Packet, SceneDialog, Stage, useSceneScript } from "./scene"
 
 /** Addresses from the ranges reserved for documentation. */
 const OWN = "203.0.113.24"
 const SHARED = "198.51.100.7"
 const APP = "Teamspeak 3 Server"
+/** The app's own address, as the API returns it. */
+const ADDRESS: DedicatedIpv4Address = {
+  id: 1,
+  address: OWN,
+  cylo_id: 1,
+  instance_id: 1,
+  is_primary: true,
+  whmcs_addon_id: null,
+  removal_pending: false,
+  assigned_at: null
+}
 
 const OWN_Y = 44
 const SHARED_Y = 126
 /** The app that gets the address, then two that keep sharing. */
 const APPS = [
   { name: APP, label: "TeamSpeak", y: 44 },
-  { name: "Plex", label: "Plex", y: 98 },
+  { name: "Vaultwarden", label: "Vaultwarden", y: 98 },
   { name: "Nextcloud", label: "Nextcloud", y: 148 }
 ]
 
 /** From the internet, through one of the two addresses, to an app. */
 const route = (via: number, y: number) =>
   `M88 85 C 130 85, 146 ${via}, 190 ${via} L 356 ${via} C 392 ${via}, 404 ${y}, 440 ${y}`
-
-function Packet({
-  path,
-  dur,
-  phase,
-  back,
-  own
-}: {
-  path: string
-  dur: number
-  phase: number
-  back?: boolean
-  own: boolean
-}) {
-  return (
-    <circle className={cn("ks-pkt", !own && "ks-shared")} r={own ? 3.5 : 2.75}>
-      <animateMotion
-        path={path}
-        dur={`${dur}s`}
-        begin={`${-phase}s`}
-        repeatCount="indefinite"
-        {...(back
-          ? { keyPoints: "1;0", keyTimes: "0;1", calcMode: "linear" }
-          : {})}
-      />
-    </circle>
-  )
-}
 
 /**
  * An app's page while it gets an address of its own, under a diagram of the
@@ -131,22 +103,15 @@ export function Ipv4Scene({ icons }: { icons: AppIcons }) {
           d={route(OWN_Y, APPS[0].y)}
         />
         {APPS.map((app, index) => {
-          const path = route(own(index) ? OWN_Y : SHARED_Y, app.y)
+          const dot = {
+            path: route(own(index) ? OWN_Y : SHARED_Y, app.y),
+            r: own(index) ? 3.5 : 2.75,
+            className: cn(!own(index) && "ks-shared")
+          }
           return (
             <g key={`${app.name}-${own(index)}`} className="ks-traffic">
-              <Packet
-                path={path}
-                dur={3}
-                phase={index * 0.9}
-                own={own(index)}
-              />
-              <Packet
-                path={path}
-                dur={3.4}
-                phase={1.4 + index * 0.7}
-                back
-                own={own(index)}
-              />
+              <Packet {...dot} dur={3} phase={index * 0.9} />
+              <Packet {...dot} dur={3.4} phase={1.4 + index * 0.7} back />
             </g>
           )
         })}
@@ -207,42 +172,15 @@ export function Ipv4Scene({ icons }: { icons: AppIcons }) {
             )}
           >
             {assigned ? (
-              <Table>
-                <Table.Header>
-                  <Table.Row>
-                    <Table.Head>{t("address")}</Table.Head>
-                    <Table.Head className="w-full">{t("traffic")}</Table.Head>
-                    <Table.Head />
-                  </Table.Row>
-                </Table.Header>
-                <Table.Body>
-                  <Table.Row>
-                    <Table.Cell>
-                      <span className="flex items-center gap-1.5">
-                        <span className="font-mono text-[0.9em] whitespace-nowrap">
-                          {OWN}
-                        </span>
-                        <Button
-                          size="sm"
-                          shape="square"
-                          variant="ghost"
-                          aria-label={t("copy", { address: OWN })}
-                          icon={CopyIcon}
-                        />
-                        <Badge variant="secondary">{t("primary")}</Badge>
-                      </span>
-                    </Table.Cell>
-                    <Table.Cell className="whitespace-nowrap">
-                      {t("inOut")}
-                    </Table.Cell>
-                    <Table.Cell>
-                      <span className="flex justify-end gap-1.5">
-                        <Button size="sm">{t("unassign")}</Button>
-                      </span>
-                    </Table.Cell>
-                  </Table.Row>
-                </Table.Body>
-              </Table>
+              <AddressTable
+                context="app"
+                addresses={[ADDRESS]}
+                all={[ADDRESS]}
+                apps={new Map()}
+                appboxNames={new Map()}
+                busy={false}
+                onAction={() => {}}
+              />
             ) : (
               <Empty
                 className={EMPTY_IN_CARD}
@@ -257,55 +195,45 @@ export function Ipv4Scene({ icons }: { icons: AppIcons }) {
         <div className={cn("ks-backdrop", !dialog && "ks-off")} />
       </div>
 
-      {/* Centred, as the dashboard's dialogs are */}
-      <div
-        className={cn(
-          "ks-abs ks-dialog-pos inset-0 flex items-center justify-center",
-          !dialog && "ks-closed"
-        )}
+      <SceneDialog
+        open={dialog}
+        title={t("assignToAppTitle", { app: APP })}
+        description={t("assignDescription")}
       >
-        <div className="ks-lift grid w-[512px] grid-cols-1 gap-5 rounded-xl bg-kumo-base px-6 py-5 text-kumo-default">
-          <div className="grid grid-cols-1 gap-1.5">
-            <h2 className="text-lg font-semibold">
-              {t("assignToAppTitle", { app: APP })}
-            </h2>
-            <p className="text-kumo-subtle">{t("assignDescription")}</p>
-          </div>
-          <Select
-            label={t("address")}
-            className="w-full"
-            value={OWN}
-            renderValue={() => (
-              <span className="font-mono text-[0.9em]">{OWN}</span>
-            )}
-          >
-            <Select.Option value={OWN}>{OWN}</Select.Option>
-          </Select>
-          <Banner
-            size="sm"
-            icon={<InfoIcon weight="fill" />}
-            text={t("timingDocker", { app: APP })}
-          />
-          <div className="grid gap-1.5">
-            <p className="text-kumo-subtle">
-              {t("firstIsPrimary", { target: APP })}
-            </p>
-            <p className="text-kumo-subtle">
-              {t("disconnects", { target: APP })}
-            </p>
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button>{tCommon("cancel")}</Button>
-            <Button
-              variant="primary"
-              loading={saving}
-              className={cn(pressed === "assign" && "ks-press")}
-            >
-              {t("assign")}
-            </Button>
-          </div>
+        <Select
+          label={t("address")}
+          className="w-full"
+          value={OWN}
+          renderValue={() => (
+            <span className="font-mono text-[0.9em]">{OWN}</span>
+          )}
+        >
+          <Select.Option value={OWN}>{OWN}</Select.Option>
+        </Select>
+        <Banner
+          size="sm"
+          icon={<InfoIcon weight="fill" />}
+          text={t("timingDocker", { app: APP })}
+        />
+        <div className="grid gap-1.5">
+          <p className="text-kumo-subtle">
+            {t("firstIsPrimary", { target: APP })}
+          </p>
+          <p className="text-kumo-subtle">
+            {t("disconnects", { target: APP })}
+          </p>
         </div>
-      </div>
+        <div className="flex justify-end gap-2">
+          <Button>{tCommon("cancel")}</Button>
+          <Button
+            variant="primary"
+            loading={saving}
+            className={cn(pressed === "assign" && "ks-press")}
+          >
+            {t("assign")}
+          </Button>
+        </div>
+      </SceneDialog>
     </Stage>
   )
 }
