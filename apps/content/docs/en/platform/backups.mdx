@@ -40,9 +40,9 @@ This matters because an Appbox with less than 5 GiB free has its apps stopped un
 
 <img
   src="/docs-images/backups/add-destination.webp"
-  alt="Add a backup destination dialog, set to back up to mybox2 every day and keep 7 daily, 4 weekly and 3 monthly recovery points"
+  alt="Add a backup destination dialog, set to back up the whole Appbox to mybox2 every day and keep 7 daily, 4 weekly and 3 monthly recovery points"
   width="409"
-  height="606"
+  height="748"
 />
 
 | Field                       | What to enter                                                                                                       |
@@ -66,13 +66,20 @@ You can add more than one destination, each with its own schedule.
 2. Tick the apps to back up.
 3. Under **Folders**, browse your Home folder and tick the folders to back up. A folder's subfolders are included.
 
+<img
+  src="/docs-images/backups/choose-apps-and-folders.webp"
+  alt="What to back up set to Some apps and folders, with the Nginx & PHP 8.3 app and two folders in storage ticked"
+  width="409"
+  height="521"
+/>
+
 You can choose up to 100 apps and folders for each schedule. To back up a single file, choose the folder it's in.
 
-An app's backup has the app's own data, or a virtual machine's disks. It doesn't have files the app keeps somewhere else in your Home folder. If your media server plays films from `storage/Movies`, for example, tick that folder too.
+Ticking an app backs up its own data, or its disks if it's a virtual machine. Files that the app uses from somewhere else in your Home folder aren't included. If your media server plays films from `storage/Movies`, for example, tick that folder too.
 
 Apps you install later aren't added to the schedule. An app that you uninstall and install again counts as a new app, so tick it again.
 
-If something you chose is gone when a backup runs, the rest is still backed up, and **History** says that part of it is missing. If nothing you chose is left, the backup fails.
+If something you chose is gone when a backup runs, the rest is still backed up, and the schedule and the recovery point both say that part of it is missing. If nothing you chose is left, the backup fails. Links to other folders aren't followed, so choose the folder that the link leads to.
 
 You can use more than one schedule, such as one app every hour and the whole Appbox every week. Each schedule keeps its own copy on the destination, so anything that two of them cover takes up space twice. Schedules that start at the same minute run together. A backup that's due while another one is still running is skipped.
 

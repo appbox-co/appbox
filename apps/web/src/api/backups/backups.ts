@@ -91,6 +91,8 @@ export interface RecoveryPoint {
   finished_at: string | null
   /** Only on a recovery point of some apps and folders. */
   selection?: BackupSelection
+  /** Only when the backup finished without something it should have. */
+  error_code?: string
 }
 
 /* -------------------------------------------------------------------------- */
