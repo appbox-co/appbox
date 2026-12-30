@@ -26,7 +26,7 @@ You can decide if this address is for all apps on the Appbox, or a specific app:
 
 Your apps continue to have the same ports associated with them and you can now also access them via this address. Their associated web URLs (e.g. `app.mybox.appboxes.co`) now point there and we update the DNS accordingly.
 
-You can associate up to 50 custom ports with this address and decide which app they point to. Some apps have a port they normally use (e.g. TeamSpeak uses UDP port 9987). You can now point this port at the app and people can connect via the IP address alone.
+You can associate up to 200 custom ports with this address and decide which app they point to. Some apps have a port they normally use (e.g. TeamSpeak uses UDP port 9987). You can now point this port at the app and people can connect via the IP address alone.
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Sending UDP port 9987 to a TeamSpeak server" width="900" height="565" className="mt-8 mb-10" />
@@ -52,7 +52,7 @@ Any other ports the app uses are also public, so make sure there's a password on
 
 You can usually access your apps on the address within seconds. A VPS takes longer:
 
-- **Linux VPS:** wait 10 minutes after assigning, then reboot the VPS. If you reboot earlier, you may need to do it again.
+- **Linux VPS:** it needs a restart, which we can do for you when you assign the address.
 - **Windows VPS:** it takes up to 10 minutes and no reboot is necessary. You do need to open the ports you want to use in Windows Firewall.
 
 The first time you assign an address, any active connections to and from your apps will drop and reconnect on the new one. You may want to wait until any big download or IRC session has finished.
@@ -67,13 +67,21 @@ There is more detail on ports, using several addresses and moving them between A
 
 ## Coolify VPS
 
-[Coolify](https://coolify.io) is an open-source tool that lets you host your own web apps and databases. You give it a Git repo, a Dockerfile or a Docker Compose file, and it sets up the app and makes it accessible via HTTPS.
+[Coolify](https://coolify.io) is an open source alternative to Vercel, Netlify and Heroku that you host yourself. You use its dashboard to put your websites, web apps and databases online. Coolify then handles the deployment and running of these and provides HTTPS.
+
+You can use it to:
+
+- Deploy a website or app from a Git repository. You link the repo and Coolify builds and deploys the app or site. If you link it via Coolify's GitHub App, it can do the above again each time you push. It can also deploy from a Docker image, Docker Compose file or Dockerfile.
+- Install other software in one click. There are 360+ services you can install via Coolify, including WordPress, Ghost, n8n, Supabase and Umami. You can see them all in [Coolify's catalogue](https://coolify.io/services).
+- Host databases (PostgreSQL, MySQL, MariaDB, MongoDB and Redis). You can also configure these to back up to S3 (except Redis).
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Part of Coolify's page for adding an app, with options for a Git repository, a Dockerfile and Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
 </p>
 
-We install it on its own Ubuntu VPS within your Appbox. You set an admin email and password for it, and get root SSH access to the VPS. It took between four and eight minutes when we tested it.
+You can host as many of the above as the VPS can support (it has 8 GB RAM and 4 cores). There is no additional cost per app or site hosted.
+
+We install this on a separate Ubuntu VPS as part of your Appbox. You set an admin email and password for it, and get root SSH access to the VPS. This took roughly 4-8 minutes when we tested it.
 
 It requires 8 free app slots, so you need at least an NG-3500 plan for this.
 

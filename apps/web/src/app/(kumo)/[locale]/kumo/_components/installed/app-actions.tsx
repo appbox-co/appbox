@@ -245,6 +245,7 @@ export function AppActions({
             disabled={
               startOnlyActionable ||
               isVmControlPending ||
+              app.status === "installing" ||
               app.power_only ||
               updateMutation.isPending
             }
