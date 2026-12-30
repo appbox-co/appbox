@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { getLatestUiUpdateId } from "@/api/notifications/notifications"
 import { WS_EVENTS } from "@/constants/events"
@@ -13,8 +13,8 @@ import { useWebSocket } from "@/providers/websocket-provider"
  * after this page loaded. Each design shows its own dialog.
  *
  * The live event only reaches tabs that are connected when it is sent, so it
- * just triggers a fetch of the newest announcement. The same fetch runs after a
- * reconnect, like every query, and when someone returns to the tab.
+ * just triggers a fetch of the newest announcement. The same fetch runs each
+ * time the connection opens and when someone returns to the tab.
  */
 export function useUiUpdatePrompt() {
   const ws = useWebSocket()
@@ -29,15 +29,19 @@ export function useUiUpdatePrompt() {
   const [seen, setSeen] = useState<number>()
   if (seen === undefined && latest !== undefined) setSeen(latest)
 
-  useWsEvent(
-    WS_EVENTS.UI_UPDATE,
-    useCallback(() => {
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.notifications.uiUpdate
-      })
-    }, [queryClient]),
-    ws
-  )
+  const check = useCallback(() => {
+    void queryClient.invalidateQueries({
+      queryKey: queryKeys.notifications.uiUpdate
+    })
+  }, [queryClient])
+
+  useWsEvent(WS_EVENTS.UI_UPDATE, check, ws)
+
+  // The refetch every query gets on a reconnect runs before the connection is
+  // open, so it misses an announcement made in between.
+  useEffect(() => {
+    if (ws.isConnected) check()
+  }, [ws.isConnected, check])
 
   return {
     open: seen !== undefined && latest !== undefined && latest > seen,
