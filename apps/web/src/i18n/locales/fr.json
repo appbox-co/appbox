@@ -1630,6 +1630,8 @@
       "anotherAppbox": "une autre Appbox",
       "paused": "En pause",
       "expired": "Supprimé par les règles de conservation",
+      "covers": "Uniquement {items}",
+      "coversGone": "{count, plural, one {# app qui n'est plus installée} other {# apps qui ne sont plus installées}}",
       "showMore": "Afficher {count} de plus",
       "destinations": "Destinations",
       "emptyTitle": "Aucune sauvegarde pour le moment",
@@ -1705,6 +1707,20 @@
         "destination": "Appbox de destination",
         "destinationPlaceholder": "Choisir une Appbox",
         "destinationHint": "Les sauvegardes utilisent le stockage de cette Appbox. Elles n'utilisent pas d'app slot.",
+        "what": "Éléments à sauvegarder",
+        "whatAll": "Toute l'Appbox",
+        "whatAllHint": "Votre dossier Accueil et toutes vos apps, y compris celles que vous installerez plus tard.",
+        "whatSome": "Certaines apps et certains dossiers",
+        "whatSomeHint": "Uniquement les apps et les dossiers que vous choisissez ici.",
+        "loadingApps": "Chargement de vos apps…",
+        "apps": "Apps",
+        "appsHint": "Les données propres à l'app sont sauvegardées. Si elle conserve des fichiers dans un autre dossier, comme storage, choisissez aussi ce dossier.",
+        "folders": "Dossiers",
+        "openFolder": "Dossier actuel",
+        "loadingFolders": "Chargement des dossiers…",
+        "foldersFailed": "Ce dossier n'a pas pu être ouvert. Réessayez dans un instant.",
+        "noFolders": "Il n'y a aucun dossier ici.",
+        "tooMany": "Vous pouvez choisir jusqu'à {max} apps et dossiers.",
         "schedule": "Planification",
         "frequency": "Fréquence",
         "hourly": "Toutes les heures",
@@ -1743,6 +1759,7 @@
         "dialogTitle": "Restaurer",
         "dialogDescription": "Depuis la sauvegarde du {time}, conservée sur {destination}.",
         "chooseLabel": "Que voulez-vous restaurer ?",
+        "notWhole": "Cette sauvegarde ne contient que certaines de vos apps et certains de vos dossiers. Vous ne pouvez donc pas restaurer toute l'Appbox à partir de celle-ci.",
         "mode": {
           "files": {
             "title": "Fichiers et dossiers",
@@ -1859,6 +1876,7 @@
         "destination_full": "Comme l'Appbox de destination manquait d'espace disque, ses apps ont été arrêtées et elle n'a pas pu recevoir cette sauvegarde. Libérez de l'espace sur cette Appbox, puis relancez la sauvegarde. Vous pourrez restaurer à partir de l'Appbox de destination quand ses apps seront en cours d'exécution.",
         "destination_too_small": "L'Appbox de destination n'a pas assez d'espace pour une sauvegarde de cette Appbox, nous ne l'avons donc pas lancée. Libérez-y assez d'espace pour toutes les données, plus 8 GiB, ou passez l'Appbox de destination à une offre supérieure, puis relancez la sauvegarde.",
         "destination_space_limit": "Nous avons arrêté cette sauvegarde, car l'Appbox de destination allait manquer d'espace disque. Vos sauvegardes précédentes y sont intactes. Libérez sur l'Appbox de destination assez d'espace pour les nouvelles données, plus 8 GiB, puis relancez la sauvegarde.",
+        "selection_incomplete": "Une ou plusieurs apps ou un ou plusieurs dossiers de cette planification n'ont pas été sauvegardés, car ils n'existent plus ou sont des liens vers un autre dossier. Modifiez la planification pour changer ce qu'elle sauvegarde.",
         "other": "Code d'erreur {code}."
       }
     }

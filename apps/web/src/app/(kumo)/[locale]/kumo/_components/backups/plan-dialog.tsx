@@ -215,6 +215,7 @@ export function PlanDialog({
                 <div className="grid gap-3">
                   <Checkbox.Group
                     legend={t("apps")}
+                    appearance="card"
                     value={chosenIds.map(String)}
                     onValueChange={(ids) => setAppIds(ids.map(Number))}
                   >

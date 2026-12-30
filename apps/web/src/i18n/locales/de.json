@@ -1630,6 +1630,8 @@
       "anotherAppbox": "eine andere Appbox",
       "paused": "Pausiert",
       "expired": "Nach Aufbewahrungsregeln entfernt",
+      "covers": "Nur {items}",
+      "coversGone": "{count, plural, one {# App, die nicht mehr installiert ist} other {# Apps, die nicht mehr installiert sind}}",
       "showMore": "{count} weitere anzeigen",
       "destinations": "Ziele",
       "emptyTitle": "Noch keine Backups",
@@ -1705,6 +1707,20 @@
         "destination": "Appbox, auf der die Backups gespeichert werden",
         "destinationPlaceholder": "Appbox wählen",
         "destinationHint": "Backups belegen Speicher auf der gewählten Appbox. Sie belegen keinen App-Slot.",
+        "what": "Was gesichert wird",
+        "whatAll": "Ganze Appbox",
+        "whatAllHint": "Dein Home-Ordner und alle deine Apps, auch solche, die du später installierst.",
+        "whatSome": "Einzelne Apps und Ordner",
+        "whatSomeHint": "Nur die Apps und Ordner, die du hier auswählst.",
+        "loadingApps": "Deine Apps werden geladen…",
+        "apps": "Apps",
+        "appsHint": "Gesichert werden die eigenen Daten der App. Legt sie Dateien in einem anderen Ordner ab, zum Beispiel in storage, wähle auch diesen Ordner aus.",
+        "folders": "Ordner",
+        "openFolder": "Aktueller Ordner",
+        "loadingFolders": "Ordner werden geladen…",
+        "foldersFailed": "Dieser Ordner konnte nicht geöffnet werden. Versuche es gleich noch einmal.",
+        "noFolders": "Hier gibt es keine Ordner.",
+        "tooMany": "Du kannst bis zu {max} Apps und Ordner auswählen.",
         "schedule": "Zeitplan",
         "frequency": "Wie oft",
         "hourly": "Jede Stunde",
@@ -1743,6 +1759,7 @@
         "dialogTitle": "Wiederherstellen",
         "dialogDescription": "Aus dem Backup vom {time}. Gespeichert auf: {destination}.",
         "chooseLabel": "Was wiederhergestellt werden soll",
+        "notWhole": "Dieses Backup enthält nur einige deiner Apps und Ordner. Die ganze Appbox lässt sich daraus nicht wiederherstellen.",
         "mode": {
           "files": {
             "title": "Dateien und Ordner",
@@ -1859,6 +1876,7 @@
         "destination_full": "Auf der Ziel-Appbox war der Speicherplatz knapp. Deshalb wurden ihre Apps gestoppt und sie konnte dieses Backup nicht aufnehmen. Gib dort etwas Speicherplatz frei und starte das Backup dann noch einmal. Du kannst von ihr wiederherstellen, sobald ihre Apps laufen.",
         "destination_too_small": "Auf der Ziel-Appbox ist nicht genug Platz für ein Backup dieser Appbox, deshalb haben wir es nicht gestartet. Gib dort genug Speicherplatz für alle Daten plus 8 GiB frei oder wechsle für die Ziel-Appbox zu einem größeren Tarif und starte das Backup dann noch einmal.",
         "destination_space_limit": "Wir haben dieses Backup gestoppt, weil auf der Ziel-Appbox der Speicherplatz knapp wurde. Deine früheren Backups dort sind unversehrt. Gib auf der Ziel-Appbox genug Speicherplatz für die neuen Daten plus 8 GiB frei und starte das Backup dann noch einmal.",
+        "selection_incomplete": "Mindestens eine App oder ein Ordner in diesem Zeitplan wurde nicht gesichert, weil die Daten nicht mehr vorhanden sind oder auf einen anderen Ordner verlinken. Bearbeite den Zeitplan, um zu ändern, was gesichert wird.",
         "other": "Fehlercode {code}."
       }
     }
