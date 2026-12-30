@@ -18,12 +18,20 @@ export interface BackupSettings {
   retention_mode: "appbox"
 }
 
+/** The apps (by instance id) and folders (from /home) that a backup covers. */
+export interface BackupSelection {
+  instance_ids: number[]
+  paths: string[]
+}
+
 export interface BackupPlan {
   id: string
   name: string
   destination_kind: "appbox"
   destination_cylo_id: number
   settings: BackupSettings
+  /** null for the whole Appbox. */
+  selection: BackupSelection | null
   paused: boolean
   removed_at: string | null
   created_at: string
@@ -81,6 +89,8 @@ export interface RecoveryPoint {
   destination_name: string
   created_at: string
   finished_at: string | null
+  /** Only on a recovery point of some apps and folders. */
+  selection?: BackupSelection
 }
 
 /* -------------------------------------------------------------------------- */
@@ -173,10 +183,12 @@ export interface BackupPlanInput {
   destination_kind: "appbox"
   destination_cylo_id: number
   settings: BackupSettings
+  /** The whole Appbox when left out. */
+  selection?: BackupSelection | null
 }
 
 export type BackupPlanUpdate = Partial<
-  Pick<BackupPlan, "name" | "settings" | "paused">
+  Pick<BackupPlan, "name" | "settings" | "selection" | "paused">
 >
 
 export type RestoreRequest =
