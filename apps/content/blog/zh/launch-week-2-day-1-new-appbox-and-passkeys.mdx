@@ -1,0 +1,79 @@
+---
+title: "Launch Week 2 第 1 天 - 新版 Appbox，以及使用通行密钥登录"
+date: 2026-12-28 10:00:00
+excerpt: "Launch Week 2 第 1 天。网站和仪表板换上了新设计，你现在还可以用通行密钥代替密码登录。"
+author_id: rid
+tags: [appbox, launch-week, dashboard, passkeys, security]
+---
+
+# Launch Week 2 第 1 天：新版 Appbox
+
+新的 Appbox 网站已经上线。我们把网站和仪表板放在一起设计，所以它们现在的外观和使用感受是一致的，App Store、文档和博客也是如此。你现在还可以使用通行密钥登录。
+
+其他一切照旧：你的 Appbox、应用、文件以及它们的地址都没有变。请像往常一样登录。
+
+## 为什么又重新设计了一次
+
+我们三月份才发布了新的仪表板，所以你可能在想，为什么这么快又变了。我们的旧网站确实太过时了，而三月份的设计，我们也觉得做得有点仓促。
+
+这一次，我们以一套成熟的设计框架为基础，也花了多得多的心思。那些粗制滥造的 AI 文案和设计，我们也全部清理掉了。
+
+## 在任何页面都能搜索
+
+现在你可以按 `Cmd+K`（Mac）或 `Ctrl+K`（Windows 或 Linux），然后输入内容，搜索你的应用、Appbox 和仪表板的各个页面。它会直接带你进入应用，不用再一层层点进去。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-search.webp" alt="快速搜索，列出了匹配的应用和一个 Appbox" width="728" height="367" className="mt-8 mb-10" />
+</p>
+
+仪表板的主页面会列出你的 Appbox 和应用、最近活动，以及 App Store 中新上架或最近更新的内容。如果你没有开启双因素认证，它也会提醒你。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-home.webp" alt="仪表板主页面，上面有搜索框、Appbox、应用、最近活动和双因素认证提醒" width="988" height="503" className="mt-8 mb-10" />
+</p>
+
+## Appbox 和应用
+
+如果你有多个 Appbox，可以按名称、服务器或套餐搜索，并按状态筛选。你还可以按已用存储空间或最近 30 天的带宽用量排序。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-appboxes.webp" alt="列表中的三个 Appbox，显示各自的存储空间、App Slots、30 天带宽用量和应用" width="1152" height="348" className="mt-8 mb-10" />
+</p>
+
+你安装的每个应用都有自己的页面，其中有一个标签页显示应用的端口，如果是 VPS，还有一个控制台标签页。页面地址包含你正在查看的标签页，所以收藏或刷新页面后，仍会回到同一个位置。你还可以把最常用的应用固定在列表顶部。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-app-ports.webp" alt="Jellyfin 应用页面上的“端口”标签页" width="919" height="423" className="mt-8 mb-10" />
+</p>
+
+## 使用通行密钥登录
+
+有了通行密钥，你可以用指纹、面容或设备的 PIN 码登录。不需要输入密码，也没有双因素认证步骤，因为使用通行密钥本身就证明了设备在你手上。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-sign-in.webp" alt="登录页面，上面有使用通行密钥登录的按钮" width="592" height="450" className="mt-8 mb-10" />
+</p>
+
+添加方法：
+
+1. 在仪表板中，打开**账号**下的**双因素认证**。
+2. 在**通行密钥**下，选择**添加通行密钥**。
+3. 按照浏览器或手机上的提示操作，然后给通行密钥起个名字。
+
+如果你登录已经有一段时间了，我们会在设置之前要求你输入密码。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-passkeys.webp" alt="“通行密钥”面板，列出了一部 iPhone 和一台工作用笔记本电脑" width="992" height="298" className="mt-8 mb-10" />
+</p>
+
+下次登录时，选择**使用通行密钥登录**。
+
+添加通行密钥后，你仍然可以用密码登录。你可以添加多个通行密钥，例如手机一个，笔记本电脑一个。如果你忘记密码，需要重置，我们会移除账号上的通行密钥，你登录后可以重新添加。
+
+## 如果发现哪里不对
+
+各个页面的地址没有变，所以你的书签应该仍然能用。如果你找不到某个页面，或者觉得某个页面显示不对，请发邮件到 support@appbox.co 告诉我们。最好附上截图和页面地址，方便我们找到它。
+
+欢迎在 [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) 上告诉我们你对新网站的看法。
+
+明天第 2 天，我们在这里再见。

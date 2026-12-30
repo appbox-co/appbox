@@ -1,7 +1,9 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { Link as KumoLink } from "@cloudflare/kumo"
 import ReactMarkdown from "react-markdown"
+import remarkBreaks from "remark-breaks"
 import remarkGfm from "remark-gfm"
 import { isSafeMarkdownHref } from "@/lib/marketing/safe-urls"
 
@@ -9,20 +11,28 @@ const EXTERNAL_HREF = /^(https?:|mailto:|tel:)/
 
 /**
  * App descriptions are Markdown from the catalogue. Rendered with the same
- * parser and link safety check as the current design, styled with Kumo tokens
+ * parser and link safety check as the older design, styled with Kumo tokens
  * (the typography plugin's `prose` classes are not loaded in this tree).
  */
-export function Markdown({ content }: { content?: string | null }) {
+export function Markdown({
+  content,
+  keepLineBreaks = false
+}: {
+  content?: string | null
+  /** Show each line break in the text, where Markdown would join the lines. */
+  keepLineBreaks?: boolean
+}) {
+  const t = useTranslations("kumo.appstore")
   const value = content?.trim()
 
   if (!value) {
-    return <p className="text-kumo-subtle">No description yet.</p>
+    return <p className="text-kumo-subtle">{t("noDescription")}</p>
   }
 
   return (
     <div className="grid grid-cols-1 gap-3">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={keepLineBreaks ? [remarkGfm, remarkBreaks] : [remarkGfm]}
         components={{
           // The page already has an h1 and section h2s, so headings start at h3.
           h1: ({ children }) => (
@@ -48,6 +58,8 @@ export function Markdown({ content }: { content?: string | null }) {
           strong: ({ children }) => (
             <strong className="font-medium">{children}</strong>
           ),
+          // An image would load from whatever host the text names.
+          img: ({ alt }) => alt,
           hr: () => <hr className="border-kumo-hairline" />,
           blockquote: ({ children }) => (
             <blockquote className="border-s-2 border-kumo-line ps-3 text-kumo-subtle">
@@ -69,7 +81,8 @@ export function Markdown({ content }: { content?: string | null }) {
             return (
               <KumoLink href={href} target="_blank" rel="noopener noreferrer">
                 {text}
-                <KumoLink.ExternalIcon />
+                {/* className replaces Kumo's own, which sets the line weight. */}
+                <KumoLink.ExternalIcon className="link-external-icon shrink-0" />
               </KumoLink>
             )
           },

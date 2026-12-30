@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, 2. gün - Kendi IPv4 adresiniz ve Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Launch Week 2'nin 2. günü. Artık ayda 5 € karşılığında Appbox'ınız için, tüm uygulamalarınızda veya yalnızca birinde kullanmak üzere özel bir IPv4 adresi alabilirsiniz. Ayrıca kendi web uygulamalarınızı barındırmaya yarayan Coolify VPS uygulamasını yayınladık."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, 2. gün: Kendi IPv4 adresiniz ve Coolify
+
+Artık ayda 5 € ödeyerek Appbox'ınız için özel bir IPv4 adresine sahip olabilirsiniz. Ayrıca kendi web uygulamalarınızı ve veritabanlarınızı barındırmanızı sağlayan Coolify VPS adlı bir uygulama yayınladık.
+
+## Özel IPv4
+
+Normalde Appbox'ınız sunucunun IPv4 adresini o sunucudaki diğer Appbox'larla paylaşır. Özel IPv4 ile ise yalnızca sizin kullandığınız bir adresiniz olur. İnsanlar uygulamalarınıza bu adres üzerinden bağlanır, uygulamalarınız da dışarıya bu adresten bağlanır.
+
+Geçen yıl [kendi ağımıza geçtik](/blog/network-upgrade-black-friday) ve özel IP'lerin sıradaki işlerimizden biri olduğunu söylemiştik.
+
+Bu adresin Appbox'taki tüm uygulamalar için mi yoksa belirli bir uygulama için mi olacağına karar verebilirsiniz:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Tüm uygulamalar veya tek uygulama seçeneğiyle bir Appbox'a adres atama" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Tüm uygulamalar
+
+Uygulamalarınızın portları aynı kalır ve artık onlara bu adres üzerinden de erişebilirsiniz. Uygulamalarınızın web adresleri (ör. `app.mybox.appboxes.co`) artık buraya yönlenir ve DNS'i buna göre güncelleriz.
+
+Bu adrese en fazla 200 özel port bağlayabilir ve bunların hangi uygulamaya yönleneceğine karar verebilirsiniz. Bazı uygulamaların normalde kullandığı bir port vardır (ör. TeamSpeak 9987 numaralı UDP portunu kullanır). Artık bu portu uygulamaya yönlendirebilirsiniz ve insanlar yalnızca IP adresiyle bağlanabilir.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="9987 numaralı UDP portunu bir TeamSpeak sunucusuna yönlendirme" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Tek uygulama
+
+Adres, 80 ve 443 numaralı portlar dahil, yalnızca o uygulamaya ait olur.
+
+Bu öncelikle VPS için kullanışlıdır, çünkü kendi web sunucunuzu bu standart portlarda barındırabilir ve ona erişmek için domaininizin `A` kaydını IP adresine yönlendirebilirsiniz.
+
+Uygulamanın kullandığı diğer tüm portlar da herkese açıktır, bu yüzden tüm yönetim ve veritabanı sayfalarında parola olduğundan emin olun.
+
+## Nasıl alınır
+
+1. [Eklentiler sayfasına](https://billing.appbox.co/cart.php?gid=addons) gidin, **Dedicated IPv4** sipariş edin ve hangi Appbox için istediğinizi seçin.
+2. Adres, ödemeden sonra bir dakika içinde dashboard'unuzda **Özel IPv4** altında görünür.
+3. **Ata** düğmesine tıklayın ve Appbox'ı, ardından tüm uygulamaları veya belirli bir uygulamayı seçin.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Dashboard'da iki adres, biri bir Appbox'taki tüm uygulamalar, diğeri bir Coolify VPS için" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Uygulamalarınıza genellikle saniyeler içinde bu adresten erişebilirsiniz. VPS'te bu daha uzun sürer:
+
+- **Linux VPS:** yeniden başlatılması gerekir. Adresi atarken bunu sizin için yapabiliriz.
+- **Windows VPS:** 10 dakikaya kadar sürer ve yeniden başlatma gerekmez. Ancak kullanmak istediğiniz portları Windows Güvenlik Duvarı'nda açmanız gerekir.
+
+İlk kez adres atadığınızda, uygulamalarınıza gelen ve uygulamalarınızdan giden tüm etkin bağlantılar kesilir ve yeni adres üzerinden yeniden kurulur. Büyük bir indirme veya IRC oturumu varsa bitmesini beklemek isteyebilirsiniz.
+
+## Sipariş vermeden önce
+
+- Şu aşamada Appbox'ın Amsterdam'da olması gerekir.
+- Adres için henüz ters DNS ayarlayamazsınız. E-posta sunucusu barındırmak için buna ihtiyacınız varsa lütfen biz bunu ekleyene kadar bekleyin.
+- Adresi destek talebi açarak iptal edebilirsiniz. Adresi daha sonra başka birine verebiliriz, bu yüzden önce ona yönlenen her şeyi güncelleyin.
+
+Portlar, birden fazla adres kullanma ve adresleri Appbox'lar arasında taşıma hakkında daha fazla ayrıntıyı [Özel IPv4 dokümantasyonunda](/docs/platform/dedicated-ipv4) bulabilirsiniz.
+
+## Coolify VPS
+
+[Coolify](https://coolify.io); Vercel, Netlify ve Heroku'ya kendi barındırdığınız, açık kaynaklı bir alternatiftir. Web sitelerinizi, web uygulamalarınızı ve veritabanlarınızı onun dashboard'unu kullanarak yayına alırsınız. Ardından Coolify bunların dağıtımını ve çalıştırılmasını üstlenir ve HTTPS sağlar.
+
+Coolify ile şunları yapabilirsiniz:
+
+- Bir Git deposundan web sitesi veya uygulama dağıtmak. Depoyu bağlarsınız, Coolify da uygulamayı veya siteyi derleyip dağıtır. Depoyu Coolify'ın GitHub App'i üzerinden bağlarsanız her push yaptığınızda bunu yeniden yapabilir. Docker imajından, Docker Compose dosyasından veya Dockerfile'dan da dağıtım yapabilir.
+- Diğer yazılımları tek tıkla kurmak. Coolify üzerinden kurabileceğiniz 360'tan fazla servis var. WordPress, Ghost, n8n, Supabase ve Umami de bunların arasında. Hepsini [Coolify'ın kataloğunda](https://coolify.io/services) görebilirsiniz.
+- Veritabanı barındırmak (PostgreSQL, MySQL, MariaDB, MongoDB ve Redis). Bunları S3'e yedeklenecek şekilde de ayarlayabilirsiniz (Redis hariç).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Coolify'ın uygulama ekleme sayfasının Git deposu, Dockerfile ve Docker Compose seçeneklerini gösteren bir bölümü" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Bunlardan VPS'in kaldırabileceği kadarını barındırabilirsiniz (8 GB RAM'i ve 4 çekirdeği var). Barındırdığınız uygulama veya site başına ek ücret yoktur.
+
+Bunu, Appbox'ınızın bir parçası olarak ayrı bir Ubuntu VPS'e kurarız. Bir yönetici e-postası ve parolası belirlersiniz ve VPS'e root SSH erişimi alırsınız. Test ettiğimizde bu yaklaşık 4-8 dakika sürdü.
+
+Bunun için 8 boş app slotu gerekir, yani en az NG-3500 planına ihtiyacınız var.
+
+Barındırdığınız her uygulama bir hostname alır. Bu, Appbox domaininizde veya size ait bir domainde olabilir. Hostname'i önce Appbox'ta VPS'e eklemeniz, ardından Coolify'da ayarlamanız gerekir. Bunun için [örnekli bir rehberimiz](/docs/apps/coolify-deploying-web-apps) var.
+
+Varsayılan olarak yalnızca SSH, HTTP ve HTTPS açıktır. Başka portlar kullanmak isterseniz (ör. oyun sunucusu barındırmak için) VPS'e kendi IPv4 adresini verebilirsiniz. Bu durumda container'larınızın yayınladığı her port herkese açık olur, bu yüzden yalnızca kendi uygulamalarınızın kullandığı bir veritabanı için port yayınlamayın.
+
+Coolify otomatik olarak güncellenir. Bunu ayarlarından kapatabilirsiniz. [Coolify VPS dokümantasyonu](/docs/apps/coolify-vps) bu konuyu ve veritabanlarınızı yedeklemeyi anlatır.
+
+Yarın 3. gün için yine burada görüşürüz.

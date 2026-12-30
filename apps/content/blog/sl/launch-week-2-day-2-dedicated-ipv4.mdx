@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, 2. dan - Lasten naslov IPv4 in Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "2. dan tedna Launch Week 2. Za 5 € na mesec lahko zdaj dobite namenski naslov IPv4 za svoj Appbox, za vse aplikacije ali samo za eno. Predstavili smo tudi Coolify VPS, aplikacijo za gostovanje lastnih spletnih aplikacij."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, 2. dan: Lasten naslov IPv4 in Coolify
+
+Za 5 € na mesec imate zdaj lahko namenski naslov IPv4 za svoj Appbox. Predstavili smo tudi aplikacijo Coolify VPS, s katero lahko gostite lastne spletne aplikacije in podatkovne baze.
+
+## Namenski IPv4
+
+Običajno si vaš Appbox deli naslov IPv4 strežnika z drugimi Appboxi na tem strežniku. Namenski naslov pa imate samo zase: ljudje se prek njega povezujejo z vašimi aplikacijami, vaše aplikacije pa se z njega povezujejo navzven.
+
+Lani smo [prešli na lastno omrežje](/blog/network-upgrade-black-friday) in namenske naslove IP omenili kot eno od naslednjih stvari, ki se jih bomo lotili.
+
+Odločite se lahko, ali bo ta naslov za vse aplikacije v Appboxu ali za eno določeno aplikacijo:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Dodelitev naslova Appboxu z izbiro vseh aplikacij ali ene aplikacije" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Vse aplikacije
+
+Vaše aplikacije obdržijo ista vrata, zdaj pa lahko do njih dostopate tudi prek tega naslova. Njihovi spletni naslovi (npr. `app.mybox.appboxes.co`) zdaj kažejo nanj, mi pa ustrezno posodobimo DNS.
+
+S tem naslovom lahko povežete do 200 vrat po meri in določite, na katero aplikacijo kažejo. Nekatere aplikacije imajo vrata, ki jih običajno uporabljajo (npr. TeamSpeak uporablja vrata UDP 9987). Ta vrata lahko zdaj usmerite na aplikacijo in ljudje se lahko povežejo samo z naslovom IP.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Usmerjanje vrat UDP 9987 na strežnik TeamSpeak" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Ena aplikacija
+
+Aplikacija dobi naslov samo zase, vključno z vrati 80 in 443.
+
+To je uporabno predvsem za VPS, saj lahko potem na teh standardnih vratih gostite svoj spletni strežnik in zapis `A` svoje domene usmerite na ta naslov IP, da lahko dostopate do njega.
+
+Vsa druga vrata, ki jih aplikacija uporablja, so prav tako javna, zato poskrbite, da imajo vse skrbniške strani in strani podatkovnih baz geslo.
+
+## Kako ga dobite
+
+1. Pojdite na [stran z dodatki](https://billing.appbox.co/cart.php?gid=addons), naročite **Dedicated IPv4** in izberite Appbox, za katerega ga želite.
+2. Naslov se v minuti po plačilu prikaže v nadzorni plošči pod **Namenski IPv4**.
+3. Kliknite **Dodeli** in izberite Appbox, nato pa vse aplikacije ali eno določeno.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Dva naslova v nadzorni plošči, eden za vse aplikacije v Appboxu in eden za Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Aplikacije so na tem naslovu običajno dosegljive v nekaj sekundah. Pri VPS traja dlje:
+
+- **VPS s sistemom Linux:** potreben je vnovični zagon, ki ga lahko ob dodelitvi naslova opravimo namesto vas.
+- **VPS s sistemom Windows:** traja do 10 minut, vnovični zagon pa ni potreben. V požarnem zidu Windows pa morate odpreti vrata, ki jih želite uporabljati.
+
+Ko prvič dodelite naslov, se bodo vse aktivne povezave do vaših aplikacij in iz njih prekinile in znova vzpostavile na novem naslovu. Morda boste želeli počakati, da se konča večji prenos ali seja IRC.
+
+## Pred naročilom
+
+- Appbox mora biti za zdaj v Amsterdamu.
+- Povratnega DNS (reverse DNS) za ta naslov še ni mogoče nastaviti. Če ga potrebujete za gostovanje poštnega strežnika, počakajte, da to dodamo.
+- Naslov lahko odpoveste z zahtevkom za podporo. Pozneje ga lahko damo komu drugemu, zato najprej posodobite vse, kar kaže nanj.
+
+Več podrobnosti o vratih, uporabi več naslovov in njihovem premikanju med Appboxi je v [dokumentaciji za namenski IPv4](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) je odprtokodna alternativa storitvam Vercel, Netlify in Heroku, ki jo gostite sami. Z njeno nadzorno ploščo postavite na splet svoja spletna mesta, spletne aplikacije in podatkovne baze. Coolify nato poskrbi za njihovo objavo in delovanje ter zagotovi HTTPS.
+
+S Coolify lahko:
+
+- Objavite spletno mesto ali aplikacijo iz repozitorija Git. Povežete repozitorij, Coolify pa aplikacijo ali spletno mesto zgradi in objavi. Če ga povežete prek Coolifyjeve aplikacije GitHub App, lahko to ponovi ob vsakem ukazu push. Objavlja lahko tudi iz slike Docker, datoteke Docker Compose ali datoteke Dockerfile.
+- Z enim klikom namestite drugo programsko opremo. Prek Coolify lahko namestite več kot 360 storitev, med njimi WordPress, Ghost, n8n, Supabase in Umami. Vse si lahko ogledate v [katalogu Coolify](https://coolify.io/services).
+- Gostite podatkovne baze (PostgreSQL, MySQL, MariaDB, MongoDB in Redis). Nastavite lahko tudi njihovo varnostno kopiranje v S3 (razen za Redis).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Del strani Coolify za dodajanje aplikacije, z možnostmi za repozitorij Git, Dockerfile in Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Vsega tega lahko gostite toliko, kolikor zmore VPS (ima 8 GB RAM-a in 4 jedra). Za posamezno aplikacijo ali spletno mesto ni dodatnih stroškov.
+
+Coolify namestimo na ločen VPS z Ubuntu kot del vašega Appboxa. Zanj nastavite skrbniški e-poštni naslov in geslo ter dobite root dostop do VPS prek SSH. Ko smo to preizkusili, je trajalo približno 4-8 minut.
+
+Zahteva 8 prostih mest za aplikacije, zato potrebujete vsaj paket NG-3500.
+
+Vsaka aplikacija, ki jo gostite, dobi ime gostitelja. To je lahko na vaši domeni Appbox ali na domeni, ki je v vaši lasti. Ime gostitelja morate najprej dodati k VPS v Appboxu, nato pa ga nastaviti v Coolify. Za to imamo [vodnik s primerom](/docs/apps/coolify-deploying-web-apps).
+
+Privzeto so odprta samo vrata za SSH, HTTP in HTTPS. Če želite uporabljati druga vrata (npr. za gostovanje igralnega strežnika), lahko VPS-u dodelite lasten naslov IPv4. Vsa vrata, ki jih vaši vsebniki objavijo, so potem javna, zato ne objavite vrat podatkovne baze, ki jo uporabljajo samo vaše aplikacije.
+
+Coolify se posodablja samodejno, to pa lahko izklopite v njegovih nastavitvah. To in varnostno kopiranje podatkovnih baz opisuje [dokumentacija za Coolify VPS](/docs/apps/coolify-vps).
+
+Se vidimo tukaj jutri, na 3. dan.

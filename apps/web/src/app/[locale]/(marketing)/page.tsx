@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import Script from "next/script"
 import { ArrowUpRightIcon } from "lucide-react"
 import { getAppDetails } from "@/api/appbox/app-details"
 import { getPlans } from "@/api/appbox/plans"
 import { AppConnectionsSection } from "@/components/marketing/app-connections-section"
 import { AppsMarquee } from "@/components/marketing/apps-marquee"
+import { ChatWidget } from "@/components/marketing/chat-widget"
 import { DashboardPromoSection } from "@/components/marketing/dashboard-promo-section"
 import { FAQSection } from "@/components/marketing/faq-section"
 import { FeaturesSection } from "@/components/marketing/features-section"
@@ -255,28 +255,7 @@ export default async function IndexPage(props: IndexPageProps) {
         showVps={launchWeekFlags.day_5}
       />
 
-      <Script
-        id="chatwoot-widget"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function(d,t) {
-              var BASE_URL="https://chatwoot.appbox.co";
-              var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
-              g.src=BASE_URL+"/packs/js/sdk.js";
-              g.defer = true;
-              g.async = true;
-              s.parentNode.insertBefore(g,s);
-              g.onload=function(){
-                window.chatwootSDK.run({
-                  websiteToken: 'A8Ddn77aZ43frViEkFT8trZg',
-                  baseUrl: BASE_URL
-                })
-              }
-            })(document,"script");
-          `
-        }}
-      />
+      <ChatWidget />
     </div>
   )
 }

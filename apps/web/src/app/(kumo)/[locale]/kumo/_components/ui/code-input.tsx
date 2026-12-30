@@ -16,7 +16,7 @@ function Slot({ char, hasFakeCaret, isActive }: SlotProps) {
   return (
     <span
       className={cn(
-        "relative flex h-10 w-9 items-center justify-center rounded-md bg-kumo-base font-mono text-base ring ring-kumo-line",
+        "relative flex h-10 w-9 min-w-0 items-center justify-center rounded-md bg-kumo-base font-mono text-base ring ring-kumo-line",
         isActive && "ring-2 ring-kumo-brand"
       )}
     >
@@ -36,7 +36,7 @@ interface CodeInputProps {
   /** Names the field for assistive technology; there is no visible label inside it. */
   label: string
   value: string
-  /** Called with the characters as typed; the caller decides when a code is complete. */
+  /** Called with the code in upper case; the caller decides when it is complete. */
   onChange: (value: string) => void
   id?: string
   disabled?: boolean
@@ -45,7 +45,7 @@ interface CodeInputProps {
 }
 
 /**
- * One box per character, split into two groups, as the current design enters
+ * One box per character, split into two groups, as the older design enters
  * codes. Authenticator codes take digits; recovery codes take letters as well.
  */
 export function CodeInput({
@@ -68,26 +68,30 @@ export function CodeInput({
       maxLength={length}
       minLength={required ? length : undefined}
       value={value}
-      onChange={onChange}
+      onChange={(next) => onChange(next.toUpperCase())}
+      // Recovery codes come as XXXX-XXXX, which the pattern below refuses, and
+      // some apps copy "123 456", which would be cut to "123 45" and sent.
+      pasteTransformer={(text) => text.replace(/[^A-Z0-9]/gi, "")}
       disabled={disabled}
       required={required}
       autoFocus={autoFocus}
       autoComplete="one-time-code"
       inputMode={kind === "totp" ? "numeric" : "text"}
       pattern={kind === "recovery" ? REGEXP_ONLY_DIGITS_AND_CHARS : undefined}
+      // The boxes shrink where the field doesn't fit, as in a dialog or on a phone.
       containerClassName={cn(
-        "flex items-center gap-2",
+        "flex max-w-full min-w-0 items-center gap-2",
         disabled && "opacity-60"
       )}
       render={({ slots }) => (
         <>
-          <span className="flex gap-1.5">
+          <span className="flex min-w-0 gap-1.5">
             {slots.slice(0, half).map((slot, index) => (
               <Slot key={index} {...slot} />
             ))}
           </span>
-          <span aria-hidden="true" className="h-px w-2 bg-kumo-line" />
-          <span className="flex gap-1.5">
+          <span aria-hidden="true" className="h-px w-2 shrink-0 bg-kumo-line" />
+          <span className="flex min-w-0 gap-1.5">
             {slots.slice(half).map((slot, index) => (
               <Slot key={index} {...slot} />
             ))}

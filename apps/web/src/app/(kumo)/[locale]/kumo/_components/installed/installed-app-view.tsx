@@ -17,6 +17,7 @@ import {
 import type { AppVersion } from "@/api/apps/app-store"
 import type { CyloDetail } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import {
   isLaunchWeekEnabled,
   isNextLaunchWeekEnabled
@@ -25,12 +26,14 @@ import { Link } from "@/i18n/routing"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useAuth } from "@/providers/auth-provider"
 import { ShellBar } from "../app-shell"
+import { Markdown } from "../appstore/markdown"
 import { AppPortsWithDedicatedIpv4 } from "../dedicated-ipv4/app-ports"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { canHoldAddress } from "../dedicated-ipv4/logic"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, upgradeUrl, type Loadable } from "../shared"
+import { host } from "../site-apps/trust-row"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
@@ -47,21 +50,6 @@ import { CustomTables } from "./custom-tables"
 import { InstanceStatusBadge } from "./instance-controls"
 import { PortAssignments } from "./port-assignments"
 import { Redirects } from "./redirects"
-
-/**
- * Prototype-only copy, in English and sentence case (a Kumo rule the existing
- * translation strings do not follow) until the direction is agreed.
- */
-const COPY = {
-  open: "Open app",
-  pin: "Pin to the top",
-  unpin: "Unpin",
-  onAppbox: "on",
-  details: "Details",
-  appSlots: "App slots",
-  documentation: "Documentation",
-  upgrade: "Upgrade plan"
-} as const
 
 const TRANSITIONAL_STATUSES = new Set([
   "installing",
@@ -81,6 +69,8 @@ export interface InstalledAppViewProps {
   catalogueVersions?: AppVersion[]
   /** The job running on the app right now, if any. */
   job?: JobProgressData
+  /** The install has run for so long that the app may be uninstalled. */
+  installStalled: boolean
   pinned: boolean
   pinPending: boolean
   onTogglePin: () => void
@@ -101,12 +91,16 @@ export function InstalledAppView({
   cylo,
   catalogueVersions,
   job,
+  installStalled,
   pinned,
   pinPending,
   onTogglePin,
   onRevealField
 }: InstalledAppViewProps) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tk = useTranslations("kumo.installed")
+  const tCommon = useTranslations("kumo.common")
+  const tAll = useTranslations()
   const locale = useLocale()
   const { isAdmin } = useAuth()
   const dedicatedIpv4 = useDedicatedIpv4ForAppbox(
@@ -136,7 +130,7 @@ export function InstalledAppView({
 
   const app = appState.data
 
-  /* ── Derived state, unchanged from the current design ── */
+  /* ── Derived state, unchanged from the older design ── */
   const availableVersions =
     app.available_versions && app.available_versions.length > 0
       ? app.available_versions
@@ -147,7 +141,8 @@ export function InstalledAppView({
             created_at: v.created_at
           }))
           .filter((v) => v.id > 0 && v.version.length > 0)
-  const effectiveStatus = cylo?.is_migrating ? "migrating" : app.status
+  const effectiveApp = withMigrationStatus(app, cylo)
+  const effectiveStatus = effectiveApp.status
   const isAppOperational = app.enabled && app.state === 1
   const isStartRecoverable =
     cylo?.status !== "suspended" &&
@@ -159,9 +154,12 @@ export function InstalledAppView({
     !TRANSITIONAL_STATUSES.has(effectiveStatus) &&
     effectiveStatus !== "offline" &&
     isAppOperational
+  const isInstallRemovable =
+    installStalled &&
+    cylo?.status !== "suspended" &&
+    effectiveStatus === "installing"
   const appForActions = {
-    ...app,
-    status: effectiveStatus,
+    ...effectiveApp,
     available_versions: availableVersions
   }
   const planUpgradeUrl = cylo?.whmcs_serviceid
@@ -183,7 +181,7 @@ export function InstalledAppView({
   const tab = tabs.some((entry) => entry.value === activeTab)
     ? activeTab
     : DEFAULT_TAB
-  const pinLabel = pinned ? COPY.unpin : COPY.pin
+  const pinLabel = pinned ? tk("unpin") : tk("pin")
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -200,7 +198,9 @@ export function InstalledAppView({
             render={
               <Button
                 shape="square"
-                aria-label={`${pinLabel}: ${app.display_name}`}
+                aria-label={tk(pinned ? "unpinNamed" : "pinNamed", {
+                  name: app.display_name
+                })}
                 aria-pressed={pinned}
                 loading={pinPending}
                 icon={
@@ -221,7 +221,7 @@ export function InstalledAppView({
               variant="primary"
               icon={ArrowSquareOutIcon}
             >
-              {COPY.open}
+              {tk("openApp")}
             </LinkButton>
           )}
         </div>
@@ -247,7 +247,7 @@ export function InstalledAppView({
                   href={`https://${app.domain}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="max-w-full truncate font-mono text-[0.9em] text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
+                  className="font-mono text-[0.9em] break-all text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
                 >
                   {app.domain}
                 </a>
@@ -255,20 +255,30 @@ export function InstalledAppView({
               </>
             )}
             <span>
-              {COPY.onAppbox}{" "}
-              <Link
-                href={kumoRoutes.appbox(app.cylo_id)}
-                className="font-medium text-kumo-default no-underline hover:underline"
-              >
-                {app.cylo_name}
-              </Link>
+              {tk.rich("onAppbox", {
+                name: app.cylo_name,
+                appbox: (chunks) => (
+                  <Link
+                    href={kumoRoutes.appbox(app.cylo_id)}
+                    className="font-medium text-kumo-default no-underline hover:underline"
+                  >
+                    {chunks}
+                  </Link>
+                )
+              })}
             </span>
           </p>
         </div>
       </header>
 
       {/* Suspended Appbox, migration, low space, or a job in progress. */}
-      <AppAlerts app={app} cylo={cylo} job={job} showPayloadMessage={false} />
+      <AppAlerts
+        app={app}
+        cylo={cylo}
+        job={job}
+        installStalled={isInstallRemovable}
+        showPayloadMessage={false}
+      />
 
       {tab === "overview" && (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -283,13 +293,13 @@ export function InstalledAppView({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {COPY.upgrade}
+                    {tk("upgradePlan")}
                     <KumoLink.ExternalIcon />
                   </KumoLink>
                 )
               }
             >
-              {actionsAvailable || isStartRecoverable ? (
+              {actionsAvailable || isStartRecoverable || isInstallRemovable ? (
                 <AppActions
                   app={appForActions}
                   startOnlyActionable={isStartRecoverable}
@@ -313,11 +323,11 @@ export function InstalledAppView({
             )}
 
             {customDescription && (
-              <div className="grid gap-1 rounded-lg bg-kumo-tint px-4 py-3">
+              <div className="grid grid-cols-1 gap-1 rounded-lg bg-kumo-tint px-4 py-3">
                 <p className="font-medium">{t("appNote")}</p>
-                <p className="break-words whitespace-pre-line text-kumo-subtle">
-                  {customDescription}
-                </p>
+                <div className="wrap-anywhere text-kumo-subtle [&_:is(code,pre)]:bg-kumo-base">
+                  <Markdown content={customDescription} keepLineBreaks />
+                </div>
               </div>
             )}
 
@@ -346,6 +356,7 @@ export function InstalledAppView({
                   cyloId={app.cylo_id}
                   appState={app.state}
                   appEnabled={app.enabled}
+                  isVmApp={isVmApp}
                 />
               )}
 
@@ -362,7 +373,7 @@ export function InstalledAppView({
           </div>
 
           <aside className="grid grid-cols-1 gap-4 lg:sticky lg:top-0">
-            <Panel title={COPY.details}>
+            <Panel title={tCommon("details")}>
               <dl className="-my-2 divide-y divide-kumo-hairline">
                 <DetailRow label={t("version")}>
                   <Link
@@ -394,18 +405,18 @@ export function InstalledAppView({
                     {app.server_name}
                   </span>
                 </DetailRow>
-                <DetailRow label={COPY.appSlots}>{app.app_slots}</DetailRow>
+                <DetailRow label={tk("slotsTitle")}>{app.app_slots}</DetailRow>
                 {app.documentation_url && (
-                  <DetailRow label={COPY.documentation}>
+                  <DetailRow label={tAll("site.navigation.documentation")}>
                     <KumoLink
                       href={app.documentation_url}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {new URL(app.documentation_url).hostname.replace(
-                        /^www\./,
-                        ""
-                      )}
+                      {/* Our own guides are stored as a path, /docs/apps/... */}
+                      {app.documentation_url.startsWith("/")
+                        ? "appbox.co"
+                        : host(app.documentation_url)}
                       <KumoLink.ExternalIcon />
                     </KumoLink>
                   </DetailRow>
@@ -422,6 +433,7 @@ export function InstalledAppView({
                     !app.enabled ||
                     app.state !== 1 ||
                     cylo?.status === "suspended" ||
+                    cylo?.is_migrating ||
                     TRANSITIONAL_STATUSES.has(effectiveStatus) ||
                     effectiveStatus === "offline"
                   }

@@ -2,6 +2,10 @@ import {
   DatabaseIcon,
   HardDrivesIcon,
   InfoIcon,
+  PackageIcon,
+  ReceiptIcon,
+  ShieldCheckIcon,
+  UserCircleIcon,
   WarningCircleIcon,
   WarningIcon,
   type Icon
@@ -27,6 +31,55 @@ export function notificationIcon(type: string) {
   return NOTIFICATION_ICONS[type] ?? DEFAULT_NOTIFICATION_ICON
 }
 
+// The toast for a new notification has its own colours, in
+// `notificationToastVariant`: those also mark progress, such as an install
+// starting, which is no longer news in a list.
+
+/** Actions that say something failed. */
+const FAILED_ACTIONS = new Set([
+  "install_failed",
+  "error",
+  "newfailure",
+  "newalert"
+])
+
+/** Actions that say something needs attention. */
+const WARNING_ACTIONS = new Set([
+  "userdecreasingquota",
+  "userlowquota",
+  "adminlowquota",
+  "brokenmount",
+  "heavydiskio",
+  "throttled",
+  "warning"
+])
+
+/** What each notification is about, by the types the API sends. */
+const SUBJECT_ICONS: Record<string, Icon> = {
+  instance: PackageIcon,
+  cylo: HardDrivesIcon,
+  throttled: HardDrivesIcon,
+  throttledcylo: HardDrivesIcon,
+  user: UserCircleIcon,
+  invoice: ReceiptIcon,
+  abuse: ShieldCheckIcon
+}
+
+/** The notifications menu's icon: the problem, if it reports one, or its subject. */
+export function notificationMenuIcon({ type, action }: Notification): {
+  icon: Icon
+  /** A filled icon in the problem's colour; unset for the rest. */
+  alertClassName?: string
+} {
+  if (FAILED_ACTIONS.has(action)) {
+    return { icon: WarningCircleIcon, alertClassName: "text-kumo-danger" }
+  }
+  if (WARNING_ACTIONS.has(action)) {
+    return { icon: WarningIcon, alertClassName: "text-kumo-warning" }
+  }
+  return { icon: SUBJECT_ICONS[type] ?? InfoIcon }
+}
+
 const ABUSE_REPORT_ACTIONS = new Set([
   "abuse_unresolvable",
   "abuse_reply_admin",
@@ -35,7 +88,7 @@ const ABUSE_REPORT_ACTIONS = new Set([
   "abuse_reply_user"
 ])
 
-/** The Kumo page a notification opens, as the current design's notification menu maps them. */
+/** The Kumo page a notification opens, as the older design's notification menu maps them. */
 export function notificationRoute({
   type,
   action,

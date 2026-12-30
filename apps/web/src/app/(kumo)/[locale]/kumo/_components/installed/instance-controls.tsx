@@ -58,11 +58,13 @@ function describe(app: InstalledApp) {
     running: app.status === "online",
     stopped: app.status === "offline" || app.status === "inactive",
     frozen: app.status === "frozen",
-    transitioning: TRANSITIONAL.has(app.status)
+    // The API refuses these actions for a failed install too. It isn't in
+    // TRANSITIONAL because that set also colours the status badge.
+    transitioning: TRANSITIONAL.has(app.status) || app.status === "failed"
   }
 }
 
-/** Whether a bulk action applies to this install (same rules as the current design). */
+/** Whether a bulk action applies to this install (same rules as the older design). */
 export function canRunInBulk(action: InstanceAction, app: InstalledApp) {
   if (app.vm_control_pending) return false
   const { stopped, frozen, transitioning } = describe(app)
@@ -70,28 +72,48 @@ export function canRunInBulk(action: InstanceAction, app: InstalledApp) {
   if (action === "stop")
     return !transitioning && !frozen && app.status === "online"
   if (action === "restart") return !transitioning && !frozen && !stopped
+  if (app.power_only) return false
   if (action === "freeze") return !transitioning && !frozen
   return frozen
 }
 
-/** Row buttons are slightly more permissive than bulk, again matching the current design. */
+/** Row buttons are slightly more permissive than bulk, again matching the older design. */
 function rowDisabled(action: InstanceAction, app: InstalledApp) {
-  const { running, stopped, frozen } = describe(app)
-  const transitioning =
-    app.vm_control_pending === true || TRANSITIONAL.has(app.status)
-  if (action === "start") return running || frozen || transitioning
-  if (action === "stop" || action === "restart")
-    return stopped || frozen || transitioning
-  return transitioning
+  const { running, stopped, frozen, transitioning } = describe(app)
+  if (app.vm_control_pending || transitioning) return true
+  if (action === "start") return running || frozen
+  if (action === "stop" || action === "restart") return stopped || frozen
+  return app.power_only === true
 }
 
-export function statusLabel(status: string) {
-  const value = String(status ?? "inactive").toLowerCase()
-  return value.charAt(0).toUpperCase() + value.slice(1)
+/** Message keys of the known statuses, of installs and of Appboxes. */
+const STATUS_KEYS: Record<string, string> = {
+  online: "common.status.online",
+  offline: "common.status.offline",
+  inactive: "kumo.installed.statusInactive",
+  restarting: "common.status.restarting",
+  frozen: "common.status.frozen",
+  migrating: "common.status.migrating",
+  installing: "common.status.installing",
+  updating: "appboxmanager.appDetail.updating",
+  deleting: "kumo.installed.statusDeleting",
+  suspended: "common.status.suspended"
+}
+
+/** A status as shown to the customer. An unknown one is shown as the API sends it. */
+export function useStatusLabel() {
+  const t = useTranslations()
+  return (status: string) => {
+    const value = String(status ?? "inactive").toLowerCase()
+    return Object.hasOwn(STATUS_KEYS, value)
+      ? t(STATUS_KEYS[value])
+      : value.charAt(0).toUpperCase() + value.slice(1)
+  }
 }
 
 export function InstanceStatusBadge({ status }: { status: string }) {
   const value = String(status ?? "inactive").toLowerCase()
+  const statusLabel = useStatusLabel()
   const label = statusLabel(value)
 
   if (value === "frozen") return <Badge variant="info">{label}</Badge>
@@ -171,6 +193,7 @@ export function InstanceRowActions({
   onRun: (action: InstanceAction) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tk = useTranslations("kumo.installed")
   const actions: InstanceAction[] = [
     "start",
     "stop",
@@ -189,7 +212,9 @@ export function InstanceRowActions({
               size="sm"
               shape="square"
               icon={ACTION_ICONS[action]}
-              aria-label={`${t(action)} ${app.display_name}`}
+              aria-label={tk(`namedAction.${action}`, {
+                name: app.display_name
+              })}
               loading={busy === action}
               disabled={busy !== undefined || rowDisabled(action, app)}
               onClick={() => onRun(action)}

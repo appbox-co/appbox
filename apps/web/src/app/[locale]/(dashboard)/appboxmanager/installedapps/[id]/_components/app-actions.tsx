@@ -424,7 +424,10 @@ export function AppActions({
             size="sm"
             className={ACTION_BUTTON_CLASSNAME}
             disabled={
-              startOnlyActionable || uninstallOnly || updateMutation.isPending
+              startOnlyActionable ||
+              uninstallOnly ||
+              app.power_only ||
+              updateMutation.isPending
             }
             onClick={() => setUpdateConfirmOpen(true)}
           >
@@ -448,6 +451,7 @@ export function AppActions({
               disabled={
                 startOnlyActionable ||
                 isTransitioning ||
+                app.power_only ||
                 switchVersionMutation.isPending
               }
             >
@@ -474,6 +478,7 @@ export function AppActions({
             disabled={
               (startOnlyActionable && !isStopped) ||
               isTransitioning ||
+              app.power_only ||
               freezeMutation.isPending
             }
             onClick={() => setFreezeConfirmOpen(true)}
@@ -491,7 +496,7 @@ export function AppActions({
             variant="outline"
             size="sm"
             className={ACTION_BUTTON_CLASSNAME}
-            disabled={unfreezeMutation.isPending}
+            disabled={app.power_only || unfreezeMutation.isPending}
             onClick={() => setUnfreezeConfirmOpen(true)}
           >
             {unfreezeMutation.isPending ? (
@@ -508,7 +513,9 @@ export function AppActions({
           variant="destructive"
           size="sm"
           className={ACTION_BUTTON_CLASSNAME}
-          disabled={startOnlyActionable && !isRecoverableStopped}
+          disabled={
+            app.power_only || (startOnlyActionable && !isRecoverableStopped)
+          }
           onClick={() => setUninstallOpen(true)}
         >
           <Trash2 className="mr-1.5 size-4" />
@@ -520,7 +527,9 @@ export function AppActions({
           <CustomButtonItem
             key={btn.id}
             button={btn}
-            isTransitioning={isTransitioning || startOnlyActionable}
+            isTransitioning={
+              isTransitioning || startOnlyActionable || !!app.power_only
+            }
             isPending={triggerMutation.isPending && customConfirmId === btn.id}
             onConfirm={(payload) => {
               let popup: Window | null = null

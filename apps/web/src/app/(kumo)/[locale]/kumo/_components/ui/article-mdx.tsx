@@ -26,7 +26,7 @@ type PreProps = ComponentProps<"pre"> & {
   __pnpmCommand__?: string
 }
 
-/** The content's own components also take a className, for the current design. */
+/** The content's own components also take a className, for the older design. */
 type ContentProps = { children?: ReactNode; className?: string }
 
 /**
@@ -78,7 +78,7 @@ export const articleMdxComponents = (
         // these only reserve space until it loads.
         width={Number(width) || 1600}
         height={Number(height) || 900}
-        sizes="(min-width: 1024px) 736px, 100vw"
+        sizes="(min-width: 1024px) 784px, 100vw"
       />
     ) : null,
   table: (props: ComponentProps<"table">) => (
@@ -115,7 +115,7 @@ export const articleMdxComponents = (
     )
   },
   AlertTitle: ({ children }: ContentProps) => (
-    <p className="font-semibold">{children}</p>
+    <div className="font-semibold">{children}</div>
   ),
   AlertDescription: ({ children }: ContentProps) => <div>{children}</div>,
 

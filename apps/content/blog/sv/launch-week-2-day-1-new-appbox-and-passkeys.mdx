@@ -1,0 +1,79 @@
+---
+title: "Launch Week 2 dag 1 - Nya Appbox och inloggning med lösennyckel"
+date: 2026-12-28 10:00:00
+excerpt: "Dag 1 av Launch Week 2. Webbplatsen och dashboarden har fått en ny design, och du kan nu logga in med en lösennyckel i stället för ett lösenord."
+author_id: rid
+tags: [appbox, launch-week, dashboard, passkeys, security]
+---
+
+# Launch Week 2 dag 1: Nya Appbox
+
+Nya Appbox-sajten är live. Vi har designat sajten och dashboarden tillsammans, så nu har de samma utseende och känsla, precis som App Store, dokumentationen och bloggen. Du kan nu också logga in med en lösennyckel.
+
+Allt annat är sig likt: dina Appboxar, appar, filer och deras adresser. Logga in som vanligt.
+
+## Varför vi gjorde om designen igen
+
+Vi släppte en ny dashboard i mars, så du undrar nog varför den har ändrats igen så snart. Vår gamla sajt var verkligen föråldrad, och vi tyckte att designen från mars var lite framstressad.
+
+Den här gången har vi utgått från ett etablerat designramverk och tänkt igenom allt mycket mer. Vi har också gjort oss av med all AI-slop.
+
+## Sök från vilken sida som helst
+
+Du kan nu trycka på `Cmd+K` (Mac) eller `Ctrl+K` (Windows eller Linux) och skriva för att söka bland dina appar, dina Appboxar och sidorna i dashboarden. Du kommer direkt till en app, så du slipper klicka dig fram till den.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-search.webp" alt="Snabbsökning som visar matchande appar och en Appbox" width="728" height="367" className="mt-8 mb-10" />
+</p>
+
+Dashboardens huvudsida visar dina Appboxar och appar, din senaste aktivitet och vad som är nytt eller nyligen uppdaterat i App Store. Den säger också till om du inte har slagit på tvåfaktorsautentisering.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-home.webp" alt="Dashboardens huvudsida med sökrutan, Appboxar, appar, senaste aktivitet och en påminnelse om tvåfaktorsautentisering" width="988" height="503" className="mt-8 mb-10" />
+</p>
+
+## Appboxar och appar
+
+Om du har flera Appboxar kan du söka bland dem på namn, server eller plan och filtrera dem på status. Du kan också sortera dem efter använd lagring eller efter bandbredd under de senaste 30 dagarna.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-appboxes.webp" alt="Tre Appboxar i en lista med lagring, appplatser, bandbredd över 30 dagar och appar" width="1152" height="348" className="mt-8 mb-10" />
+</p>
+
+Det finns en sida för varje app du har installerat. Där finns en flik för appens portar och en konsolflik om det är en VPS. Sidans adress innehåller fliken du tittar på, så du kan bokmärka eller ladda om sidan och komma tillbaka till samma ställe. Du kan också fästa de appar du använder mest högst upp i listan.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-app-ports.webp" alt="Fliken Portar på sidan för en Jellyfin-app" width="919" height="423" className="mt-8 mb-10" />
+</p>
+
+## Logga in med lösennyckel
+
+Med lösennycklar loggar du in med ditt fingeravtryck, ditt ansikte eller enhetens PIN-kod. Det finns inget lösenord eller tvåfaktorssteg, eftersom du redan bevisar att du har enheten när du använder lösennyckeln.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-sign-in.webp" alt="Inloggningssidan med en knapp för att logga in med lösennyckel" width="592" height="450" className="mt-8 mb-10" />
+</p>
+
+Så lägger du till en:
+
+1. Öppna **Tvåfaktorsautentisering** under **Konto** i dashboarden.
+2. Välj **Lägg till en lösennyckel** under **Lösennycklar**.
+3. Följ uppmaningen från webbläsaren eller telefonen och ge sedan lösennyckeln ett namn.
+
+Om det var ett tag sedan du loggade in ber vi om ditt lösenord innan du ställer in det här.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-1-passkeys.webp" alt="Panelen Lösennycklar med en iPhone och en bärbar jobbdator" width="992" height="298" className="mt-8 mb-10" />
+</p>
+
+Nästa gång väljer du **Logga in med lösennyckel**.
+
+Du kan fortfarande logga in med ditt lösenord när du har lagt till en lösennyckel. Du kan lägga till fler än en, till exempel en för telefonen och en för din bärbara dator. Om du måste återställa ett glömt lösenord tar vi bort lösennycklarna på kontot, och du kan lägga till dem igen när du har loggat in.
+
+## Om något ser fel ut
+
+Sidorna finns kvar på samma adresser, så dina bokmärken bör fortfarande fungera. Om du inte hittar en sida, eller tycker att en sida ser fel ut, hör av dig till support@appbox.co. Skicka helst med en skärmbild och sidans adress, så att vi kan hitta den.
+
+Berätta gärna på [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) vad du tycker om den nya sajten.
+
+Vi ses här igen i morgon för dag 2.

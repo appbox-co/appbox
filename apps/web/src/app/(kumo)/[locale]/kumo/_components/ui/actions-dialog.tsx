@@ -57,7 +57,7 @@ export function ActionDialog({
   const footerRef = useRef<HTMLDivElement>(null)
 
   /**
-   * Enter runs the action, as it does in the current design's dialogs: from a
+   * Enter runs the action, as it does in the older design's dialogs: from a
    * text field, or from the dialog itself after a click on its background.
    * The checks are the ones its DialogContent makes.
    */
@@ -78,7 +78,9 @@ export function ActionDialog({
       return
 
     // Let native keyboard activation keep ownership for focused interactive controls.
+    // Kumo's checkbox is a span with a role.
     if (targetTag === "button" || targetTag === "a") return
+    if (target.getAttribute("role") === "checkbox") return
 
     // Cancel is rendered first and the action last. While the action is
     // disabled, Enter does nothing rather than reach Cancel.
@@ -130,7 +132,7 @@ export function ActionDialog({
             />
           )}
 
-          <div ref={footerRef} className="flex justify-end gap-2">
+          <div ref={footerRef} className="flex flex-wrap justify-end gap-2">
             <Button
               autoFocus={cancelAutoFocus}
               disabled={cancelDisabled}

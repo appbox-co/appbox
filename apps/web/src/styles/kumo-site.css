@@ -1,7 +1,7 @@
 /*
  * Kumo public site: the home page and the header and footer that later public
  * pages will share. Loaded by the (site) layout inside the Kumo root layout,
- * so Kumo's tokens and the Appbox theme (kumo-prototype.css) are in scope.
+ * so Kumo's tokens and the Appbox theme (kumo.css) are in scope.
  *
  * Layout after cloudflare.com: a framed column with dashed side rails, cells
  * divided by hairlines with corner marks, and flat pieces of the real Kumo
@@ -24,33 +24,72 @@
   --ks-screen-fg: oklch(86% 0 0);
   --ks-screen-dim: oklch(64% 0 0);
   --ks-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
-}
-
-/* Its own stacking context, so dialogs and menus portalled to <body> sit above the header and the fades */
-.ks-page {
-  isolation: isolate;
-  min-height: 100vh;
-  padding-inline: max(16px, env(safe-area-inset-left, 0px))
-    max(16px, env(safe-area-inset-right, 0px));
-  background-image: radial-gradient(
+  --ks-glow-top: radial-gradient(
     64rem 34rem at 50% -6rem,
     var(--ks-glow),
     transparent 70%
   );
+  /* The header's height. It stays on screen, so whatever else sticks sits below it. */
+  --ks-head: 64px;
+}
+
+/* Its own stacking context, so dialogs and menus portalled to <body> sit above the header and the fades */
+.ks-page {
+  /* How wide the text of a post, a doc or a policy gets */
+  --ks-text: 46rem;
+  isolation: isolate;
+  min-height: 100vh;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px))
+    max(16px, env(safe-area-inset-right, 0px));
+  background-image: var(--ks-glow-top);
   background-repeat: no-repeat;
   overflow-x: clip;
 }
 
-/* The frame */
+/* The frame, at Cloudflare's widths. As on cloudflare.com, the header, hero,
+   closing band and footer fill 1480px and the other sections a 1200px column.
+   A page with data-frame has no column: blog.cloudflare.com fills 1440px, and
+   Cloudflare's docs fill the window. */
 .ks-frame {
   position: relative;
-  max-width: 1200px;
+  max-width: 1480px;
   margin-inline: auto;
   border-inline: 1px dashed var(--color-kumo-line);
+}
+.ks-frame:has([data-frame="blog"]) {
+  max-width: 1440px;
 }
 .ks-cell {
   position: relative;
   border-top: 1px solid var(--color-kumo-hairline);
+}
+@media (min-width: 1024px) {
+  .ks-page {
+    padding-inline: 8px;
+  }
+  .ks-page:has([data-frame="docs"]) {
+    padding-inline: 0;
+  }
+  .ks-frame:has([data-frame="docs"]) {
+    max-width: none;
+    border-inline: 0;
+  }
+  .ks-frame:has([data-frame="docs"]) .ks-cell::before,
+  .ks-frame:has([data-frame="docs"]) .ks-cell::after {
+    display: none;
+  }
+}
+@media (min-width: 1240px) {
+  .ks-frame:not(:has([data-frame]))
+    .ks-cell:not(.ks-hero, .ks-closing, .ks-foot) {
+    max-width: 1200px;
+    margin-inline: auto;
+    border-inline: 1px dashed var(--color-kumo-line);
+  }
+  /* The line under the hero is the next section's, which is narrower */
+  .ks-hero {
+    box-shadow: 0 1px var(--color-kumo-hairline);
+  }
 }
 .ks-cell::before,
 .ks-cell::after,
@@ -119,6 +158,8 @@
 }
 .ks-hero-copy {
   display: grid;
+  /* As wide as the column, however long the longest line of a translation is. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 22px;
   padding: 64px 40px 64px 48px;
@@ -141,6 +182,13 @@
 }
 .ks-fact + .ks-fact {
   border-inline-start: 1px solid var(--color-kumo-hairline);
+}
+/* Six facts: two rows of three, each row with its own dividers */
+.ks-facts-six .ks-fact:nth-child(3n + 1) {
+  border-inline-start: 0;
+}
+.ks-facts-six .ks-fact:nth-child(n + 4) {
+  border-top: 1px solid var(--color-kumo-hairline);
 }
 .ks-fact h3,
 .ks-tile h3 {
@@ -212,6 +260,9 @@
   padding: 72px 0 64px;
   text-align: center;
 }
+.ks-apps > .ks-sub {
+  padding-inline: 24px;
+}
 .ks-wall {
   display: grid;
   gap: 12px;
@@ -264,7 +315,7 @@
   padding-inline: 24px;
 }
 
-/* Plans: one row per group that scrolls sideways, as on the current page */
+/* Plans: one row per group that scrolls sideways, as on the older page */
 .ks-plans {
   padding: 72px 0 56px;
 }
@@ -330,8 +381,14 @@
   }
 }
 .ks-plan {
+  display: flex;
   flex: none;
+  flex-direction: column;
   width: 236px;
+}
+/* As tall as the tallest card, so every order button is at the bottom */
+.ks-plan > :last-child {
+  flex: 1;
 }
 .ks-plan.ks-popular {
   box-shadow: 0 0 0 1.5px var(--color-kumo-brand);
@@ -445,7 +502,7 @@
 .ks-ticker-in {
   display: flex;
   width: max-content;
-  animation: kumo-wall-left 40s linear infinite;
+  animation: kumo-wall-left 80s linear infinite;
 }
 .ks-ticker span {
   display: inline-flex;
@@ -461,7 +518,8 @@
   display: grid;
   grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 24px;
-  padding: 48px;
+  /* On the docs the footer is as wide as the window, its content isn't */
+  padding: 48px max(48px, 50% - 692px);
 }
 .ks-foot ul {
   display: grid;
@@ -514,8 +572,15 @@
       var(--color-kumo-elevated)
     );
 }
+/* Registered so that atan2() gets it in pixels: Safari miscalculates with cqi */
+@property --ks-stage-w {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 .ks-stage {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   aspect-ratio: var(--ar);
 }
@@ -524,7 +589,9 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
-  transform: scale(var(--s, 1));
+  /* The stage's width over the scene's: tan(atan2(a, b)) is a / b as a number */
+  --ks-stage-w: 100cqi;
+  transform: scale(tan(atan2(var(--ks-stage-w), var(--w))));
 }
 .ks-paused,
 .ks-paused * {
@@ -836,6 +903,10 @@
 }
 
 /* Assistant: a chat transcript */
+/* The card ends close to the cell's edge: keep it above the cell's fade */
+.ks-stage:has(.ks-chat) {
+  z-index: 2;
+}
 .ks-chat {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -949,12 +1020,69 @@
  * slides the content across, while the highlight slides to the new trigger.
  */
 .ks-head {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 14px 24px;
+  height: var(--ks-head);
+  padding-inline: 24px;
+}
+/* Jump links and keyboard focus stop below the header. Set on the content, because
+   scroll-padding on the page makes it jump when a header button takes focus. */
+.ks-head ~ * * {
+  scroll-margin-top: var(--ks-head);
+}
+/* What the page scrolls behind: the page's own background, glow included, and a
+   line, from one side of the window to the other. It starts above the header
+   because Safari on iPhones leaves a gap under its status bar. */
+.ks-head::before {
+  content: "";
+  position: absolute;
+  inset: -2px -50vw -1px;
+  z-index: -1;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  background: var(--ks-glow-top) no-repeat var(--color-kumo-canvas);
+}
+/* At the top of the page the first section draws that line, at its own width, so
+   this one shows once the page has scrolled. Browsers without scroll timelines
+   always show it. Not a fade: Safari can leave one half done, and the page then
+   shows through the header. */
+@supports (animation-timeline: scroll()) {
+  .ks-head::before {
+    animation: ks-head-show linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes ks-head-show {
+  from {
+    visibility: hidden;
+  }
+}
+/* The logo makes room for the buttons, whose length depends on the language: it
+   gets a little smaller, then only the emblem is left. */
+.ks-home {
+  container-type: inline-size;
+  flex: 1 0 24px;
+  max-width: 103px;
+}
+.ks-home-name {
+  width: 100%;
+  height: auto;
+}
+.ks-home-emblem {
+  display: none;
+  width: 24px;
+  height: auto;
+}
+@container (max-width: 72px) {
+  .ks-home-name {
+    display: none;
+  }
+  .ks-home-emblem {
+    display: block;
+  }
 }
 .ks-nav {
   position: relative;
@@ -966,6 +1094,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   margin-inline-start: auto;
 }
 .ks-trigger {
@@ -1009,12 +1138,15 @@
 .ks-ind[data-state="hidden"] {
   animation: ks-fade-out 0.15s forwards;
 }
-/* The shared panel, which Radix sizes to the open menu's content */
+/* The shared panel, which Radix sizes to the open menu's content. It starts
+   19px before the buttons, which lines its text up with the first one's. */
+.ks-nav-root {
+  position: relative;
+}
 .ks-viewport-pos {
   position: absolute;
-  top: calc(100% - 4px);
-  left: 50%;
-  translate: -50% 0;
+  top: calc(100% + 12px);
+  inset-inline-start: -19px;
 }
 .ks-viewport {
   position: relative;
@@ -1050,7 +1182,7 @@
 .ks-content {
   position: absolute;
   top: 5px;
-  left: 5px;
+  inset-inline-start: 5px;
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   width: calc(var(--cols) * 300px);
@@ -1169,8 +1301,7 @@
   display: none;
 }
 @media (max-width: 1079px) {
-  .ks-nav,
-  .ks-viewport-pos {
+  .ks-nav-root {
     display: none;
   }
   .ks-burger {
@@ -1213,7 +1344,7 @@
   }
 }
 /* Billing and Control panel move into the menu sheet when the header gets narrow */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .ks-account {
     display: none;
   }
@@ -1281,9 +1412,19 @@
     display: none;
   }
 }
+@media (max-width: 359px) {
+  .ks-head {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .ks-head-end {
+    gap: 4px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ks-page *,
-  .ks-page *::before,
+  /* The header's background depends on the scrolling and doesn't move */
+  .ks-page :not(.ks-head)::before,
   .ks-page *::after {
     animation: none !important;
     transition: none !important;
@@ -1376,7 +1517,7 @@
   align-content: start;
   gap: 16px;
   padding: 40px 48px;
-  scroll-margin-top: 16px;
+  scroll-margin-top: calc(var(--ks-head) + 16px);
 }
 .ks-app-row + .ks-app-row {
   border-top: 1px solid var(--color-kumo-hairline);
@@ -1437,7 +1578,7 @@
   }
   .ks-app-stick {
     position: sticky;
-    top: 16px;
+    top: var(--ks-head);
     padding: 40px 32px;
   }
 }
@@ -1553,6 +1694,24 @@
 .ks-q-answer {
   padding-bottom: 24px;
   color: var(--text-color-kumo-subtle);
+}
+/* The home page's answers are HTML from the locale files */
+.ks-faq-html :is(p, ul, ol) + :is(p, ul, ol),
+.ks-faq-html li + li {
+  margin-top: 8px;
+}
+.ks-faq-html :is(ul, ol) {
+  padding-inline-start: 20px;
+}
+.ks-faq-html ul {
+  list-style: disc;
+}
+.ks-faq-html ol {
+  list-style: decimal;
+}
+.ks-faq-html a {
+  color: var(--text-color-kumo-link);
+  text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
   .ks-q-icon {
@@ -1722,7 +1881,7 @@
   }
   .ks-alt-fig {
     position: sticky;
-    top: 16px;
+    top: calc(var(--ks-head) + 16px);
   }
 }
 @media (max-width: 640px) {
@@ -2007,7 +2166,7 @@ button.ks-btn-white {
 .ks-blog-head {
   display: grid;
   gap: 16px;
-  max-width: 48rem;
+  max-width: var(--ks-text);
 }
 .ks-blog-title {
   font-size: clamp(2rem, 1.35rem + 2.2vw, 2.875rem);
@@ -2059,9 +2218,26 @@ button.ks-btn-white {
   color: var(--text-color-kumo-default);
 }
 
+/* The post in the middle of the frame, with "On this page" beside it in one of
+   two 230px columns, which leave room for the text's full width at 1280px */
+@media (min-width: 1280px) {
+  .ks-app-body:has(.ks-blog-article) {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+  .ks-blog-article {
+    padding-inline: calc(230px + 24px) 24px;
+  }
+  .ks-blog-article > *,
+  .ks-blog-top > *,
+  .ks-blog-end > * {
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
 /* The post's text */
 .ks-article {
-  max-width: 46rem;
+  max-width: var(--ks-text);
   font-size: 16px;
   line-height: 1.75;
   overflow-wrap: break-word;
@@ -2076,7 +2252,7 @@ button.ks-btn-white {
   position: relative;
   font-weight: 600;
   text-wrap: balance;
-  scroll-margin-top: 16px;
+  scroll-margin-top: calc(var(--ks-head) + 16px);
 }
 /* A docs page's own top-level heading reads as a section, a size above h2 */
 .ks-article h1 {
@@ -2224,7 +2400,7 @@ button.ks-btn-white {
   display: grid;
   justify-items: center;
   gap: 8px;
-  max-width: 46rem;
+  max-width: var(--ks-text);
   margin-top: 64px;
   padding-top: 48px;
   border-top: 1px solid var(--color-kumo-hairline);
@@ -2306,7 +2482,8 @@ button.ks-btn-white {
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-kumo-brand) 55%, transparent);
+  box-shadow: 0 0 0 2px
+    color-mix(in oklab, var(--color-kumo-brand) 55%, transparent);
 }
 .ks-kudos[data-pop] .ks-kudos-circle {
   animation: ks-kudos-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -2374,7 +2551,7 @@ button.ks-btn-white {
   padding: 40px 48px 48px;
 }
 .ks-blog-end > * {
-  max-width: 46rem;
+  max-width: var(--ks-text);
 }
 .ks-blog-chips {
   display: flex;
@@ -2572,12 +2749,12 @@ button.ks-btn-white {
 }
 .ks-docs-side-in {
   position: sticky;
-  top: 0;
+  top: var(--ks-head);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 20px;
-  max-height: 100vh;
+  max-height: calc(100vh - var(--ks-head));
   overflow: auto;
   padding: 24px 14px 32px;
 }
@@ -2609,7 +2786,8 @@ button.ks-btn-white {
   padding: 0 6px;
   border-radius: 4px;
   box-shadow: inset 0 0 0 1px var(--color-kumo-line);
-  font: 11px/18px var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font: 11px/18px
+    var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 .ks-docs-nav {
   display: grid;
@@ -2682,6 +2860,7 @@ button.ks-btn-white {
 }
 .ks-docs-home-head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 .ks-docs-block {
@@ -2859,11 +3038,11 @@ button.ks-btn-white {
 }
 .ks-doc-aside-in {
   position: sticky;
-  top: 0;
+  top: var(--ks-head);
   display: grid;
   align-content: start;
   gap: 18px;
-  max-height: 100vh;
+  max-height: calc(100vh - var(--ks-head));
   overflow: auto;
   padding: 32px 20px 32px 24px;
 }
@@ -2886,7 +3065,7 @@ button.ks-btn-white {
 .ks-doc-head {
   display: grid;
   gap: 12px;
-  max-width: 46rem;
+  max-width: var(--ks-text);
   margin-bottom: 32px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--color-kumo-hairline);
@@ -2916,7 +3095,7 @@ button.ks-btn-white {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  max-width: 46rem;
+  max-width: var(--ks-text);
   margin-top: 56px;
 }
 .ks-doc-pager a {
@@ -2966,5 +3145,37 @@ button.ks-btn-white {
   }
   .ks-doc-pager .ks-doc-next {
     grid-column: 1;
+  }
+}
+
+/* The docs at the widths of Cloudflare's: the columns at the window's edges,
+   and the text in the middle of what is left. The policies use .ks-docs too,
+   without data-frame, and stay in the 1200px column. */
+@media (min-width: 1024px) {
+  .ks-docs[data-frame="docs"] {
+    --ks-text: 40.5rem;
+  }
+  .ks-docs[data-frame="docs"] .ks-docs-home {
+    max-width: calc(1126px + 2 * 48px);
+    margin-inline: auto;
+  }
+  .ks-docs[data-frame="docs"] :is(.ks-doc-head, .ks-article, .ks-doc-pager) {
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1280px) {
+  .ks-docs[data-frame="docs"] {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .ks-docs[data-frame="docs"] .ks-doc {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+  .ks-docs[data-frame="docs"] .ks-doc .ks-docs-main {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1536px) {
+  .ks-docs[data-frame="docs"] {
+    --ks-text: 49rem;
   }
 }

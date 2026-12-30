@@ -18,11 +18,12 @@ import {
 /*  Queries                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export function useCylosSummary() {
+export function useCylosSummary(enabled = true) {
   const { user } = useAuth()
   return useQuery({
     queryKey: queryKeys.cylos.all,
-    queryFn: () => getCylosSummary(user.id)
+    queryFn: () => getCylosSummary(user.id),
+    enabled
   })
 }
 

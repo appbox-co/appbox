@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, päivä 2 - Oma IPv4-osoite ja Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Launch Week 2, päivä 2. Voit nyt hankkia Appboxillesi oman IPv4-osoitteen hintaan 5 € kuukaudessa, joko kaikille sovelluksillesi tai vain yhdelle. Julkaisimme myös Coolify VPS:n, sovelluksen omien web-sovellustesi hostaamiseen."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, päivä 2: Oma IPv4-osoite ja Coolify
+
+Voit nyt maksaa 5 € kuukaudessa ja saada Appboxillesi oman IPv4-osoitteen. Julkaisimme myös sovelluksen nimeltä Coolify VPS, jolla voit hostata omia web-sovelluksiasi ja tietokantojasi.
+
+## Oma IPv4
+
+Tavallisesti Appboxisi jakaa palvelimen IPv4-osoitteen muiden samalla palvelimella olevien Appboxien kanssa. Tämän avulla saat osoitteen, joka on vain sinun käytössäsi. Sovelluksiisi yhdistetään sen kautta, ja sovelluksesi ottavat siitä yhteyttä ulospäin.
+
+[Siirryimme omaan verkkoomme](/blog/network-upgrade-black-friday) viime vuonna ja mainitsimme omat IP-osoitteet yhtenä seuraavista asioista, jotka aioimme tehdä.
+
+Voit päättää, onko osoite kaikille Appboxin sovelluksille vai tietylle sovellukselle:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Osoitteen liittäminen Appboxiin, vaihtoehtoina kaikki sovellukset tai yksi sovellus" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Kaikki sovellukset
+
+Sovelluksillasi on edelleen samat portit, ja pääset niihin nyt myös tämän osoitteen kautta. Niiden verkko-osoitteet (esim. `app.mybox.appboxes.co`) osoittavat nyt siihen, ja päivitämme DNS:n sen mukaisesti.
+
+Voit liittää tähän osoitteeseen enintään 200 omaa porttia ja päättää, mihin sovellukseen ne osoittavat. Joillakin sovelluksilla on portti, jota ne tavallisesti käyttävät (esim. TeamSpeak käyttää UDP-porttia 9987). Voit nyt ohjata tämän portin sovellukselle, ja ihmiset voivat yhdistää pelkällä IP-osoitteella.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="UDP-portin 9987 ohjaaminen TeamSpeak-palvelimelle" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Yksi sovellus
+
+Sovellus saa osoitteen kokonaan itselleen, myös portit 80 ja 443.
+
+Tästä on hyötyä ennen kaikkea VPS:n kanssa, koska voit silloin hostata omaa verkkopalvelintasi näissä vakioporteissa ja osoittaa verkkotunnuksesi `A`-tietueen IP-osoitteeseen, jotta pääset palvelimeen.
+
+Myös kaikki muut sovelluksen käyttämät portit ovat julkisia, joten varmista, että kaikilla hallinta- ja tietokantasivuilla on salasana.
+
+## Näin hankit osoitteen
+
+1. Siirry [lisäosien sivulle](https://billing.appbox.co/cart.php?gid=addons), tilaa **Dedicated IPv4** ja valitse Appbox, jolle haluat sen.
+2. Osoite näkyy dashboardissasi kohdassa **Oma IPv4** minuutin kuluessa maksusta.
+3. Klikkaa **Liitä** ja valitse ensin Appbox, sitten kaikki sovellukset tai tietty sovellus.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Kaksi osoitetta dashboardissa, toinen Appboxin kaikille sovelluksille ja toinen Coolify VPS:lle" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Yleensä pääset sovelluksiisi osoitteen kautta muutamassa sekunnissa. VPS:n kohdalla siinä kestää kauemmin:
+
+- **Linux-VPS:** se täytyy käynnistää uudelleen, ja voimme tehdä sen puolestasi, kun liität osoitteen.
+- **Windows-VPS:** siinä kestää enintään 10 minuuttia, eikä uudelleenkäynnistystä tarvita. Sinun on kuitenkin avattava Windowsin palomuurissa portit, joita haluat käyttää.
+
+Kun liität osoitteen ensimmäisen kerran, kaikki sovellustesi aktiiviset yhteydet sisään ja ulos katkeavat ja muodostuvat uudelleen uuden osoitteen kautta. Saatat haluta odottaa, että mahdolliset suuret lataukset tai IRC-istunnot ovat päättyneet.
+
+## Ennen kuin tilaat
+
+- Tässä vaiheessa Appboxin on oltava Amsterdamissa.
+- Osoitteelle ei voi vielä määrittää käänteistä DNS:ää. Jos tarvitset sitä sähköpostipalvelimen hostaamiseen, odota, kunnes olemme lisänneet sen.
+- Voit perua osoitteen tukipyynnöllä. Saatamme antaa sen myöhemmin jollekin toiselle, joten päivitä ensin kaikki, mikä osoittaa siihen.
+
+Porteista, useiden osoitteiden käytöstä ja niiden siirtämisestä Appboxien välillä kerrotaan tarkemmin [Oma IPv4 -dokumentaatiossa](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) on avoimen lähdekoodin vaihtoehto Vercelille, Netlifylle ja Herokulle, ja hostaat sitä itse. Viet verkkosivustosi, web-sovelluksesi ja tietokantasi verkkoon sen dashboardin kautta. Coolify hoitaa sitten niiden julkaisun ja pyörittämisen ja tarjoaa HTTPS:n.
+
+Sillä voit:
+
+- Julkaista verkkosivuston tai sovelluksen Git-repositoriosta. Linkität repositorion, ja Coolify rakentaa ja julkaisee sovelluksen tai sivuston. Jos linkität sen Coolifyn GitHub Appin kautta, Coolify voi tehdä saman uudelleen aina, kun pushaat. Se voi julkaista myös Docker-imagesta, Docker Compose -tiedostosta tai Dockerfilestä.
+- Asentaa muita ohjelmistoja yhdellä klikkauksella. Coolifyn kautta voit asentaa yli 360 palvelua, muun muassa WordPressin, Ghostin, n8n:n, Supabasen ja Umamin. Näet ne kaikki [Coolifyn luettelossa](https://coolify.io/services).
+- Hostata tietokantoja (PostgreSQL, MySQL, MariaDB, MongoDB ja Redis). Voit myös määrittää niille varmuuskopioinnin S3:een (paitsi Redisille).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Osa Coolifyn sivusta, jolla lisätään sovellus, vaihtoehtoina Git-repositorio, Dockerfile ja Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Voit hostata näitä niin monta kuin VPS jaksaa pyörittää (siinä on 8 Gt RAM-muistia ja 4 ydintä). Yksittäisistä sovelluksista tai sivustoista ei tule lisäkuluja.
+
+Asennamme tämän erilliselle Ubuntu-VPS:lle osana Appboxiasi. Määrität sille ylläpitäjän sähköpostiosoitteen ja salasanan ja saat VPS:ään SSH-yhteyden root-käyttäjänä. Tähän kului noin 4-8 minuuttia, kun testasimme sitä.
+
+Se vaatii 8 vapaata sovellusslottia, joten tarvitset vähintään NG-3500-paketin.
+
+Jokainen hostaamasi sovellus saa isäntänimen. Se voi olla Appbox-verkkotunnuksesi tai omistamasi verkkotunnuksen alla. Sinun täytyy ensin lisätä isäntänimi VPS:lle Appboxissa ja asettaa se sitten Coolifyssa. Meillä on tähän [opas, jossa on esimerkki](/docs/apps/coolify-deploying-web-apps).
+
+Oletuksena vain SSH, HTTP ja HTTPS ovat auki. Voit antaa VPS:lle oman IPv4-osoitteen, jos haluat käyttää muita portteja (esim. pelipalvelimen hostaamiseen). Silloin kaikki konttiesi julkaisemat portit ovat julkisia, joten älä julkaise porttia tietokannalle, jota vain omat sovelluksesi käyttävät.
+
+Coolify päivittyy automaattisesti, ja voit poistaa tämän käytöstä sen asetuksissa. [Coolify VPS -dokumentaatiossa](/docs/apps/coolify-vps) kerrotaan tästä ja tietokantojesi varmuuskopioinnista.
+
+Nähdään täällä taas huomenna, kun on päivä 3.

@@ -40,6 +40,7 @@ interface InstalledAppsQueryOptions {
    * to see the request begin and end.
    */
   watchVmControl?: boolean
+  enabled?: boolean
 }
 
 const VM_CONTROL_REFETCH_MS = 5000
@@ -51,7 +52,7 @@ function isPreshutdownVm(app: InstalledApp) {
 export function useInstalledApps(
   cyloId?: number,
   userIdOverride?: number,
-  { watchVmControl = false }: InstalledAppsQueryOptions = {}
+  { watchVmControl = false, enabled = true }: InstalledAppsQueryOptions = {}
 ) {
   const { user } = useAuth()
   return useQuery({
@@ -59,6 +60,7 @@ export function useInstalledApps(
       ? queryKeys.installedApps.byCylo(cyloId)
       : queryKeys.installedApps.all,
     queryFn: () => getInstalledApps(cyloId, userIdOverride ?? user.id),
+    enabled,
     refetchInterval: watchVmControl
       ? (query) =>
           query.state.data?.some(isPreshutdownVm)

@@ -19,14 +19,19 @@ export function isLaunchWeekEnabled(flag: FlagKey, isAdmin = false): boolean {
 export const nextLaunchWeekFlags = {
   // Backups and restore on the Appbox page. cylo-api has its own switch
   // (LaunchWeek::APPBOX_BACKUPS_ENABLED); turn both on together.
-  appbox_backups: false,
+  appbox_backups: true,
   day_1: false,
-  // Base domains and redirects. cylo-api has its own switches
-  // (LaunchWeek::ROOT_DOMAINS_ENABLED and REDIRECTS_ENABLED); turn those on
-  // first and off last.
+  // Base domains and redirects, launching on day 4. cylo-api has its own
+  // switches (LaunchWeek::ROOT_DOMAINS_ENABLED, REDIRECTS_ENABLED and
+  // WEB_APP_MULTI_DOMAINS_ENABLED); turn those on first and off last.
   day_2: true,
-  day_3: false,
-  day_4: false,
+  // The Backups docs page. Turn it on with appbox_backups.
+  day_3: true,
+  // Dedicated IPv4 and the Coolify VPS docs page. The two days were swapped:
+  // this launches on day 2, and day_2 (base domains) on day 4. Three switches
+  // come first: cylo-api's LaunchWeek::DEDICATED_IPV4_ENABLED, the
+  // WHMCS addon, and the catalogue migrations that make Coolify VPS public.
+  day_4: true,
   day_5: false
 } as const
 

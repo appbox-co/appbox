@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2 dag 2 - Din egen IPv4-adresse og Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Dag 2 af Launch Week 2. Du kan nu få en dedikeret IPv4-adresse til din Appbox for 5 € pr. måned, til alle dine apps eller kun en enkelt. Vi har også lanceret Coolify VPS, en app til at hoste dine egne webapps."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2 dag 2: Din egen IPv4-adresse og Coolify
+
+For 5 € pr. måned kan du nu få en dedikeret IPv4-adresse til din Appbox. Vi har også lanceret en app, Coolify VPS, som du kan bruge til at hoste dine egne webapps og databaser.
+
+## Dedikeret IPv4
+
+Normalt deler din Appbox serverens IPv4-adresse med de andre Appboxes på serveren. Her får du en adresse, som kun er til dig. Folk opretter forbindelse til dine apps via den, og dine apps opretter forbindelse udadtil fra den.
+
+Sidste år [flyttede vi til vores eget netværk](/blog/network-upgrade-black-friday) og nævnte dedikerede IP-adresser som noget af det næste, vi ville lave.
+
+Du bestemmer, om adressen skal gælde for alle apps på din Appbox eller for en bestemt app:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Tildeling af en adresse til en Appbox med valg mellem alle apps og én app" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Alle apps
+
+Dine apps beholder de samme porte, og du kan nu også få adgang til dem via denne adresse. Deres web-URL'er (f.eks. `app.mybox.appboxes.co`) peger nu på den, og vi opdaterer DNS, så det passer.
+
+Du kan knytte op til 200 egne porte til adressen og bestemme, hvilken app de peger på. Nogle apps har en port, de normalt bruger (TeamSpeak bruger f.eks. UDP-port 9987). Du kan nu lade den port pege på appen, så folk kan oprette forbindelse med IP-adressen alene.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="UDP-port 9987 sendes til en TeamSpeak-server" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Én app
+
+Appen får adressen for sig selv, inklusive port 80 og 443.
+
+Det er især nyttigt til en VPS, fordi du så kan hoste din egen webserver på disse standardporte og lade dit domænes `A`-record pege på IP-adressen for at få adgang til den.
+
+Alle andre porte, som appen bruger, er også offentlige, så sørg for, at der er adgangskode på alle admin- og databasesider.
+
+## Sådan får du en
+
+1. Gå til [siden med tilkøb](https://billing.appbox.co/cart.php?gid=addons), bestil **Dedicated IPv4**, og vælg den Appbox, du vil have den til.
+2. Adressen vises i dit dashboard under **Dedikeret IPv4** senest et minut efter betalingen.
+3. Klik på **Tildel**, og vælg din Appbox og derefter alle apps eller en bestemt app.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="To adresser i dashboardet, en til alle apps på en Appbox og en til en Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Du kan som regel få adgang til dine apps på adressen i løbet af få sekunder. En VPS tager længere tid:
+
+- **Linux-VPS:** Den skal genstartes, og det kan vi gøre for dig, når du tildeler adressen.
+- **Windows-VPS:** Det tager op til 10 minutter, og det er ikke nødvendigt at genstarte. Du skal dog åbne de porte, du vil bruge, i Windows Firewall.
+
+Første gang du tildeler en adresse, bliver alle aktive forbindelser til og fra dine apps afbrudt og oprettet igen på den nye. Du vil måske gerne vente, til en stor download eller IRC-session er færdig.
+
+## Før du bestiller
+
+- Lige nu skal din Appbox ligge i Amsterdam.
+- Du kan ikke sætte reverse DNS op på adressen endnu. Hvis du har brug for det til at hoste en mailserver, så vent, til vi har tilføjet det.
+- Du kan opsige adressen via en ticket. Vi giver den måske til en anden senere, så opdater først alt, der peger på den.
+
+Du kan læse mere om porte, brug af flere adresser og flytning af dem mellem Appboxes i [dokumentationen til Dedikeret IPv4](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) er et open source-alternativ til Vercel, Netlify og Heroku, som du selv hoster. Du bruger Coolifys dashboard til at få dine hjemmesider, webapps og databaser online. Coolify står derefter for at deploye og køre dem og sørger for HTTPS.
+
+Du kan bruge det til at:
+
+- Deploye en hjemmeside eller app fra et Git-repository. Du tilknytter repoet, og Coolify bygger og deployer appen eller sitet. Hvis du tilknytter det via Coolifys GitHub App, kan Coolify gøre det igen, hver gang du pusher. Det kan også deploye fra et Docker-image, en Docker Compose-fil eller en Dockerfile.
+- Installere anden software med ét klik. Der er over 360 tjenester, du kan installere via Coolify, blandt andet WordPress, Ghost, n8n, Supabase og Umami. Du kan se dem alle i [Coolifys katalog](https://coolify.io/services).
+- Hoste databaser (PostgreSQL, MySQL, MariaDB, MongoDB og Redis). Du kan også sætte dem op til at tage backup til S3 (undtagen Redis).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="En del af Coolifys side til at tilføje en app, med muligheder for et Git-repository, en Dockerfile og Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Du kan hoste lige så meget af ovenstående, som VPS'en kan klare (den har 8 GB RAM og 4 kerner). Det koster ikke ekstra pr. app eller site, du hoster.
+
+Vi installerer det på en separat Ubuntu-VPS som en del af din Appbox. Du vælger en admin-e-mail og en adgangskode til det og får root-SSH-adgang til VPS'en. Det tog cirka 4-8 minutter, da vi testede det.
+
+Det kræver 8 ledige app-slots, så du skal mindst have en NG-3500-plan.
+
+Hver app, du hoster, får et hostname. Det kan være på dit Appbox-domæne eller et, du selv ejer. Du skal først tilføje dit hostname til VPS'en i Appbox og derefter angive det i Coolify. Vi har en [guide med et eksempel](/docs/apps/coolify-deploying-web-apps) til det.
+
+Kun SSH, HTTP og HTTPS er åbne som standard. Du kan give VPS'en sin egen IPv4-adresse, hvis du vil bruge andre porte (f.eks. til at hoste en spilserver). Enhver port, som dine containere publicerer, er så offentlig, så publicer ikke en port til en database, som kun dine egne apps bruger.
+
+Coolify opdaterer sig selv automatisk, og du kan slå det fra i Coolifys indstillinger. [Dokumentationen til Coolify VPS](/docs/apps/coolify-vps) dækker dette og backup af dine databaser.
+
+Vi ses her igen i morgen til dag 3.

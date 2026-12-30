@@ -1,14 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { ArrowsOutSimpleIcon } from "@phosphor-icons/react"
 import { ScreenshotDialog } from "../appstore/screenshot-dialog"
 import type { AlternativeOption } from "./alternatives-data"
-
-const COPY = {
-  expand: (name: string) => `View the ${name} screenshot full size`
-} as const
 
 /**
  * An option's screenshot beside its text, which opens full size. Phone
@@ -21,6 +18,7 @@ export function OptionShot({
   name: string
   shot: NonNullable<AlternativeOption["shot"]>
 }) {
+  const t = useTranslations("kumo.alternatives")
   const [open, setOpen] = useState(false)
   const [tall, setTall] = useState(false)
 
@@ -29,7 +27,7 @@ export function OptionShot({
       <button
         type="button"
         className="ks-alt-shot group"
-        aria-label={COPY.expand(name)}
+        aria-label={t("expandShot", { name })}
         onClick={() => setOpen(true)}
       >
         <Image
