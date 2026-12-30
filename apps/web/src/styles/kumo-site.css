@@ -749,7 +749,7 @@
   background: oklch(93% 0.01 255);
 }
 
-/* Connected apps and hardware: plain diagrams with dashed lines */
+/* Connected apps, hardware, dedicated IPv4 and backups: plain diagrams with dashed lines */
 .ks-graph {
   position: absolute;
   inset: 0;
@@ -768,6 +768,20 @@
 }
 .ks-pkt {
   fill: var(--color-kumo-brand);
+}
+/* Dedicated IPv4: traffic on the shared address, and the routes that swap */
+.ks-pkt.ks-shared {
+  fill: var(--text-color-kumo-subtle);
+  opacity: 0.8;
+}
+.ks-route {
+  transition: opacity 0.4s;
+}
+.ks-route.ks-off {
+  opacity: 0;
+}
+.ks-traffic {
+  animation: ks-fade-in 0.5s ease-out both;
 }
 .ks-node,
 .ks-hub {
@@ -820,6 +834,48 @@
 .ks-wtag.ks-brand {
   box-shadow: 0 0 0 1px var(--color-kumo-brand);
   color: var(--text-color-kumo-brand);
+}
+.ks-addr,
+.ks-chip {
+  position: absolute;
+  border-radius: 10px;
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    0 10px 20px -14px var(--ks-drop);
+  transition:
+    box-shadow 0.4s,
+    opacity 0.4s;
+}
+.ks-addr {
+  display: grid;
+  justify-items: center;
+  width: 166px;
+  padding: 7px 10px;
+  translate: -50% -50%;
+  color: var(--text-color-kumo-subtle);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.ks-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 128px;
+  padding: 6px 12px 6px 6px;
+  translate: 0 -50%;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ks-addr.ks-own,
+.ks-chip.ks-own {
+  box-shadow:
+    0 0 0 1.5px var(--color-kumo-brand),
+    0 0 28px var(--ks-glow);
+}
+.ks-addr.ks-idle {
+  opacity: 0.55;
 }
 .ks-router {
   position: absolute;

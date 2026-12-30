@@ -37,13 +37,16 @@ function watchVisibility(
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
+const pauseSvgs = (element: HTMLElement) =>
+  element.querySelectorAll("svg").forEach((svg) => svg.pauseAnimations())
+
 /** For animations that run by themselves (CSS, SVG): stop them off screen. */
 export function usePauseOffscreen(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const element = ref.current
     if (!element) return
     if (reducedMotion()) {
-      element.querySelectorAll("svg").forEach((svg) => svg.pauseAnimations())
+      pauseSvgs(element)
       return
     }
     return watchVisibility(element, () => {})
@@ -67,7 +70,11 @@ export function useSceneScript(
 
   useEffect(() => {
     const element = ref.current
-    if (!element || reducedMotion()) return
+    if (!element) return
+    if (reducedMotion()) {
+      pauseSvgs(element)
+      return
+    }
 
     let stopped = false
     let visible = false
