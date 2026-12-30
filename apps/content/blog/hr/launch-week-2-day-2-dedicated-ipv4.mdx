@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, 2. dan - Vlastita IPv4 adresa i Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "2. dan Launch Weeka 2. Za 5 € mjesečno sada možete dobiti namjensku IPv4 adresu za svoj Appbox, za sve aplikacije ili samo za jednu. Pokrenuli smo i Coolify VPS, aplikaciju za hostanje vlastitih web aplikacija."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, 2. dan: Vlastita IPv4 adresa i Coolify
+
+Za 5 € mjesečno sada možete imati namjensku IPv4 adresu za svoj Appbox. Pokrenuli smo i aplikaciju Coolify VPS, koja vam omogućuje hostanje vlastitih web aplikacija i baza podataka.
+
+## Namjenska IPv4
+
+Vaš Appbox inače dijeli IPv4 adresu servera s ostalim Appboxima na tom serveru. Namjensku adresu imate samo za sebe: ljudi se preko nje povezuju s vašim aplikacijama, a vaše se aplikacije s nje povezuju prema van.
+
+Prošle smo godine [prešli na vlastitu mrežu](/blog/network-upgrade-black-friday) i spomenuli namjenske IP adrese kao jednu od sljedećih stvari koje ćemo napraviti.
+
+Možete odlučiti hoće li ta adresa biti za sve aplikacije na Appboxu ili za jednu određenu:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Dodjela adrese Appboxu, uz izbor svih aplikacija ili jedne aplikacije" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Sve aplikacije
+
+Vaše aplikacije zadržavaju iste portove, a sada im možete pristupiti i preko ove adrese. Njihove web adrese (npr. `app.mybox.appboxes.co`) sada vode na nju, a mi u skladu s tim ažuriramo DNS.
+
+S ovom adresom možete povezati do 200 prilagođenih portova i odlučiti na koju aplikaciju vode. Neke aplikacije imaju port koji inače koriste (npr. TeamSpeak koristi UDP port 9987). Taj port sada možete usmjeriti na aplikaciju, a ljudi se mogu povezati samo pomoću IP adrese.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Usmjeravanje UDP porta 9987 na TeamSpeak server" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Jedna aplikacija
+
+Aplikacija dobiva adresu samo za sebe, uključujući portove 80 i 443.
+
+To je korisno prije svega za VPS jer tada na tim standardnim portovima možete hostati vlastiti web server i usmjeriti `A` zapis svoje domene na tu IP adresu kako biste mu pristupili.
+
+Svi ostali portovi koje aplikacija koristi također su javni, pa provjerite imaju li sve administratorske stranice i stranice baza podataka lozinku.
+
+## Kako je dobiti
+
+1. Idite na [stranicu s dodacima](https://billing.appbox.co/cart.php?gid=addons), naručite dodatak **Dedicated IPv4** i odaberite Appbox za koji ga želite.
+2. Adresa se pojavljuje na nadzornoj ploči pod **Namjenska IPv4** u roku od minute nakon plaćanja.
+3. Kliknite **Dodijeli** i odaberite Appbox, a zatim sve aplikacije ili jednu određenu.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Dvije adrese na nadzornoj ploči, jedna za sve aplikacije na Appboxu i jedna za Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Aplikacijama obično možete pristupiti na toj adresi u roku od nekoliko sekundi. Za VPS traje dulje:
+
+- **Linux VPS:** potreban je restart, koji možemo napraviti za vas kad dodijelite adresu.
+- **Windows VPS:** traje do 10 minuta i restart nije potreban. Ipak, u Windows vatrozidu trebate otvoriti portove koje želite koristiti.
+
+Kad prvi put dodijelite adresu, sve aktivne veze prema vašim aplikacijama i iz njih prekinut će se i ponovno uspostaviti na novoj adresi. Možda ćete htjeti pričekati da završi neko veliko preuzimanje ili IRC sesija.
+
+## Prije narudžbe
+
+- Appbox za sada mora biti u Amsterdamu.
+- Za ovu adresu još ne možete postaviti reverse DNS. Ako vam to treba za hostanje mail servera, pričekajte dok to ne dodamo.
+- Adresu možete otkazati putem ticketa. Kasnije je možemo dati nekom drugom, pa prvo ažurirajte sve što vodi na nju.
+
+Više detalja o portovima, korištenju više adresa i njihovu premještanju između Appboxa ima u [dokumentaciji za namjensku IPv4](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) je open source alternativa za Vercel, Netlify i Heroku koju sami hostate. Pomoću njegove nadzorne ploče stavljate svoje web stranice, web aplikacije i baze podataka na internet. Coolify se zatim brine za njihovo postavljanje i rad te osigurava HTTPS.
+
+S Coolifyjem možete:
+
+- Postaviti web stranicu ili aplikaciju iz Git repozitorija. Povežete repozitorij, a Coolify izgradi i postavi aplikaciju ili stranicu. Ako ga povežete putem Coolifyjeve aplikacije GitHub App, može to ponoviti svaki put kad napravite push. Može postavljati i iz Docker slike, Docker Compose datoteke ili Dockerfilea.
+- Instalirati drugi softver jednim klikom. Putem Coolifyja možete instalirati više od 360 servisa, uključujući WordPress, Ghost, n8n, Supabase i Umami. Sve ih možete vidjeti u [Coolifyjevu katalogu](https://coolify.io/services).
+- Hostati baze podataka (PostgreSQL, MySQL, MariaDB, MongoDB i Redis). Možete postaviti i njihovo sigurnosno kopiranje na S3 (osim za Redis).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Dio Coolifyjeve stranice za dodavanje aplikacije, s opcijama za Git repozitorij, Dockerfile i Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Možete hostati koliko god toga VPS može podnijeti (ima 8 GB RAM-a i 4 jezgre). Nema dodatnih troškova po hostanoj aplikaciji ili stranici.
+
+Coolify instaliramo na zaseban Ubuntu VPS u sklopu vašeg Appboxa. Za njega postavljate administratorski e-mail i lozinku te dobivate root SSH pristup VPS-u. Kad smo to testirali, trajalo je otprilike 4-8 minuta.
+
+Potrebno je 8 slobodnih app slotova, pa vam za to treba barem plan NG-3500.
+
+Svaka aplikacija koju hostate dobiva hostname. Može biti na vašoj Appbox domeni ili na domeni koju posjedujete. Hostname prvo morate dodati VPS-u u Appboxu, a zatim ga postaviti u Coolifyju. Za to imamo [vodič s primjerom](/docs/apps/coolify-deploying-web-apps).
+
+Prema zadanim postavkama otvoreni su samo SSH, HTTP i HTTPS. Ako želite koristiti druge portove (npr. za hostanje servera za igru), VPS-u možete dati vlastitu IPv4 adresu. Svaki port koji vaši kontejneri objave tada je javan, pa nemojte objavljivati port baze podataka koju koriste samo vaše aplikacije.
+
+Coolify se automatski ažurira, a to možete isključiti u njegovim postavkama. [Dokumentacija za Coolify VPS](/docs/apps/coolify-vps) opisuje to i sigurnosno kopiranje baza podataka.
+
+Vidimo se ovdje sutra za 3. dan.

@@ -1,26 +1,26 @@
 ---
 title: Dedicated IPv4
 description: Give an Appbox, or one app on it, its own public IPv4 address for inbound and outbound connections.
-updated: 2026-12-24
+updated: 2026-12-29
 launch: day_4
 ---
 
 An Appbox normally shares its server's public IPv4 address with the other Appboxes on that server. A dedicated IPv4 address is yours alone. You can assign it to a whole Appbox, so all its apps use it, or to one app, which then gets every port on the address, including 80 and 443.
 
-| What         | Detail                                                                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------- |
-| Price        | €5 per address per month                                                                              |
-| Billed as    | An addon on your Appbox's service in billing                                                          |
-| How many     | As many as you like, on one Appbox or several                                                         |
-| Where        | Appboxes in Amsterdam only, for now                                                                   |
-| For all apps | Opens your apps' existing ports, their web addresses on 80 and 443, and up to 50 custom ports you add |
-| For one app  | Opens every port, 80 and 443 included, straight to that app                                           |
+| What         | Detail                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| Price        | €5 per address per month                                                                       |
+| Billed as    | An addon on your Appbox's service in billing                                                   |
+| How many     | As many as you like, on one Appbox or several                                                  |
+| Where        | Appboxes in Amsterdam only, for now                                                            |
+| For all apps | Opens your apps' existing ports, their web addresses on 80 and 443, and up to 200 custom ports |
+| For one app  | Opens every port, 80 and 443 included, straight to that app                                    |
 
 ## Buy an address
 
 1. Open the [addons page](https://billing.appbox.co/cart.php?gid=addons) in billing.
-2. Under **Dedicated IPv4**, choose the Appbox service the address is for.
-3. Select **Order Now**, then check out and pay.
+2. Under **Dedicated IPv4**, set **Assigned Product** to the Appbox the address is for. If you have more than one Appbox, the page selects the first.
+3. Select **Add to Cart**, then check out and pay.
 
 Each address is its own addon. Order the addon again for each extra address.
 
@@ -57,14 +57,17 @@ Only Appboxes in Amsterdam can take an address. A suspended Appbox, or one that'
 
 ## Assign it to one app
 
-Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall. On a Windows VPS, Appbox [blocks WinRM](#use-winrm-on-a-windows-vps) for you.
+Every port the app listens on becomes reachable from the internet, including ones that Appbox doesn't publish. Before you assign the address, make sure that any database or admin page in the app needs a password. On a VPS, you can also block ports in its firewall. On a Windows VPS, Appbox blocks [Remote Desktop](#use-remote-desktop-on-a-windows-vps) on the address and [WinRM](#use-winrm-on-a-windows-vps) for you.
+
+On a Docker app, TCP ports `4822`, `6081`, `6900` and `6901` stay closed unless the app's **Ports** tab lists them. The Ubuntu and Debian desktop apps use these ports internally, behind their sign-in. Open the desktop at the app's web address instead.
 
 1. In the dashboard, open **Appboxes > Dedicated IPv4**.
 2. Next to the address, select **Assign**.
 3. Choose the **Appbox**.
 4. Under **Use it for**, select **One app**.
 5. Choose the **App**.
-6. Select **Assign**.
+6. For a Linux VPS, leave the restart box ticked unless you want to restart it yourself later.
+7. Select **Assign**.
 
 You can also open the app's own page and select **Assign an address** under **Dedicated IPv4**.
 
@@ -74,9 +77,9 @@ When the address starts to work depends on the app:
 | ----------- | --------------------------------------------------------------------- |
 | Docker app  | Within seconds                                                        |
 | Windows VPS | Within about 10 minutes, without a restart. The VPS has to be running |
-| Linux VPS   | When you restart it, at least 10 minutes after you assign the address |
+| Linux VPS   | Once it has restarted                                                 |
 
-For a Linux VPS, wait 10 minutes after you assign the address, then restart the VPS from its page. The server needs a few minutes to pass an address change to a VPS, so a VPS that restarts too soon can miss the address and need a second restart. Do the same after you unassign an address.
+A Linux VPS picks up address changes when it restarts, and everything running on it stops until it's back up. If you'd rather choose the moment, untick the restart box and restart the VPS from its page when it suits you. The same applies when you unassign an address.
 
 ### Use ports 80 and 443 on a VPS
 
@@ -87,9 +90,29 @@ For a Linux VPS, wait 10 minutes after you assign the address, then restart the 
 
 Connections to the address don't pass through Appbox's shared proxy, so you don't add this domain under **Custom Domains**.
 
+### Use Remote Desktop on a Windows VPS
+
+Connect to a Windows VPS at your Appbox's `appboxes.co` address and the VPS's host port, whether or not the VPS has a dedicated address. For example, if the host port is `14334`, connect to `mybox.appboxes.co:14334`.
+
+1. In the dashboard, open the VPS's page.
+2. Select the **Ports** tab.
+3. Find the row with **Internal Port** `3389`. Its **Host Port** is the one to use.
+
+Remote Desktop doesn't answer on the dedicated address, because Appbox blocks port `3389` there with two Windows Firewall rules inside the VPS, one for TCP and one for UDP. Bots look for that port and guess passwords. After 10 wrong ones, Windows locks the account for 10 minutes, and you can't sign in either.
+
+To open port `3389` on the address anyway, disable both rules. Anyone on the internet can then try to sign in, so first give every Windows account on the VPS a strong password. Even then, bots can keep your account locked. To disable the rules, open PowerShell as an administrator and run:
+
+```powershell
+Disable-NetFirewallRule -Name "Appbox-Block-RDP-*"
+```
+
+You can also disable them in **Windows Defender Firewall with Advanced Security**, under **Inbound Rules**. Their names start with **Appbox: block Remote Desktop on**, followed by the address.
+
+Don't delete the rules. Appbox adds a missing rule again within about 10 minutes, but it leaves a disabled one alone. Each address has its own two rules, so port `3389` starts out blocked on every new address.
+
 ### Use WinRM on a Windows VPS
 
-WinRM is the Windows service behind remote PowerShell. When a Windows VPS has its own address, Appbox blocks WinRM on TCP ports `5985` and `5986` with a Windows Firewall rule inside the VPS. The rule also stops the other apps on the same Appbox from reaching WinRM. It doesn't block Remote Desktop, on port `3389`.
+WinRM is the Windows service behind remote PowerShell. When a Windows VPS has its own address, Appbox blocks WinRM on TCP ports `5985` and `5986` with a Windows Firewall rule inside the VPS. The rule also stops the other apps on the same Appbox from reaching WinRM.
 
 To use WinRM, disable the rule. Anyone on the internet can then try to sign in, so first give every Windows account on the VPS a strong password.
 
@@ -145,9 +168,10 @@ An address for all apps can also send ports you choose to one of the Appbox's ap
 
 The port works within seconds, and shows on the app's **Ports** tab.
 
-- An address can have up to 50 custom ports. A range counts as one, and keeps its port numbers on the app.
+- An address can have up to 200 custom ports. A range counts as one, and keeps its port numbers on the app.
 - TCP ports 80 and 443 can't be custom ports, because they serve the Appbox's web addresses. To run your own web server on them, assign an address to that app alone.
 - A port that one of the Appbox's apps already uses can't be a custom port.
+- A custom port, or a range, doesn't open the [ports that stay closed on a Docker app](#assign-it-to-one-app).
 - Unassigning the address removes its custom ports. Uninstalling an app removes the ones that go to it.
 
 ## Use several addresses
@@ -180,6 +204,13 @@ Uninstalling an app unassigns its own addresses. They stay yours.
 
 When an Appbox moves to another server in Amsterdam, its addresses move with it. They stop answering during the hand-over, usually for a few seconds.
 
+The move gives your apps new port numbers, but the old ones keep working on your addresses, so you don't need to change anything that connects to them:
+
+- On an address for all apps, each old port number becomes a custom port that goes to the same app. They count towards the 200, and you can remove the ones you don't need. If the address reaches 200, the remaining old numbers stop working. Custom ports you added yourself still reach their app.
+- An address for one app keeps answering on the same ports. A VPS sets its address up again by itself when it starts on the new server.
+
+On the server's shared address, only the new port numbers work.
+
 An Appbox can't move out of Amsterdam while it, or an app on it, has an address. That includes a package change that would move it. Unassign the addresses first.
 
 While an Appbox is suspended, its addresses stay assigned to it but don't forward traffic.
@@ -187,7 +218,7 @@ While an Appbox is suspended, its addresses stay assigned to it but don't forwar
 ## Billing
 
 - If the addon is suspended, for example for an unpaid invoice, the address is unassigned but stays reserved for you. Once the addon is active again, assign the address again. If the address was the primary of an Appbox or app that has other addresses, the one with the lowest number becomes the primary.
-- If you cancel the addon, the address is unassigned and goes back to the pool. It may later be given to someone else, so update anything that relies on it first.
+- To cancel an address, [open a ticket](https://billing.appbox.co/submitticket.php). We unassign it and return it to the pool. It may later be given to someone else, so update anything that relies on it first.
 
 ## Troubleshooting
 
@@ -199,11 +230,13 @@ While an Appbox is suspended, its addresses stay assigned to it but don't forwar
 | "The address is still being released from its previous server"                                                          | Same as above: the old server hasn't confirmed the removal yet. Try again in a few minutes.                                                                                     |
 | **Unassign** is greyed out on the primary address                                                                       | The Appbox or app has other addresses. Make one of them primary first.                                                                                                          |
 | "The server will apply the change within ten minutes"                                                                   | The change is saved, but the server couldn't be reached at that moment. It picks the change up within 10 minutes.                                                               |
+| "The server couldn't be told right away"                                                                                | The address change is saved, but the VPS wasn't restarted. Wait 10 minutes, then restart it from its page.                                                                      |
 | An app doesn't answer on an address for all apps                                                                        | Use the app's host port, as listed on its **Ports** tab, or open its web address.                                                                                               |
 | Opening the address itself in a browser gives an error                                                                  | On an address for all apps, ports 80 and 443 only serve your Appbox's web addresses. Open one of those, such as `app.mybox.appboxes.co`.                                        |
 | "TCP ports 80 and 443 on this address serve your Appbox's web apps, so they can't be forwarded"                         | Pick other custom ports, or assign an address to the app alone to get 80 and 443.                                                                                               |
 | "That port is already used by an app on this Appbox"                                                                    | Choose another port on the address. It can still go to the same port on the app.                                                                                                |
 | Web addresses don't open after the Appbox's primary changed or was unassigned                                           | The DNS change can take up to 10 minutes to reach you. Try again after that.                                                                                                    |
 | A Docker app doesn't answer on its own address                                                                          | Use its internal port from the **Ports** tab, not its host port. It only answers on 80 or 443 if it listens on them itself.                                                     |
-| A Linux VPS doesn't answer on its own address                                                                           | Restart it from its page, at least 10 minutes after you assigned the address. Then check that the service listens on all addresses and that the VPS's firewall allows the port. |
+| A Linux VPS doesn't answer on its own address                                                                           | Restart it from its page if it hasn't restarted since you assigned the address. Then check that the service listens on all addresses and that the VPS firewall allows the port. |
 | A Windows VPS doesn't answer on its own address                                                                         | Make sure it's running and wait 10 minutes. Windows Firewall blocks incoming ports by default, so allow the ones you use, such as 80 and 443.                                   |
+| Remote Desktop doesn't connect to a Windows VPS's own address                                                           | Appbox blocks port `3389` there. [Connect to the VPS's host port](#use-remote-desktop-on-a-windows-vps) on `mybox.appboxes.co` instead.                                         |

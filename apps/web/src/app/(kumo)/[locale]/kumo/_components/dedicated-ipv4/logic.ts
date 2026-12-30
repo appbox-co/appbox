@@ -17,7 +17,7 @@ export const APP_KIND_KEYS = {
 
 /**
  * A Docker app takes an address at once, a Windows VPS within ten minutes
- * and a Linux VPS when it restarts after those ten minutes. The API keeps a
+ * and a Linux VPS when it restarts. The API keeps a
  * VM's image to itself, so a Windows VPS is told apart by the opt-in only
  * Windows VMs get, or else by its catalogue name.
  */
@@ -98,7 +98,7 @@ export function sortAddresses(addresses: readonly DedicatedIpv4Address[]) {
 }
 
 /** The most custom ports one address can have, as the API allows. */
-export const MAX_FORWARDS = 50
+export const MAX_FORWARDS = 200
 
 /** Custom ports work on an address shared by an Appbox, not on an app's own. */
 export function canForward(address: DedicatedIpv4Address) {

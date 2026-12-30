@@ -2,23 +2,15 @@
 
 import { useMemo, useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
-import {
-  Banner,
-  Button,
-  DropdownMenu,
-  Empty,
-  LinkButton
-} from "@cloudflare/kumo"
+import { Banner, Button, Empty, LinkButton } from "@cloudflare/kumo"
 import {
   ArrowSquareOutIcon,
-  CaretDownIcon,
   NetworkIcon,
   ShoppingCartIcon,
   WarningCircleIcon
 } from "@phosphor-icons/react"
 import { toast } from "sonner"
 import { ApiError } from "@/api/client"
-import type { CyloSummary } from "@/api/cylos/cylos"
 import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import {
   useAddDedicatedIpv4Forward,
@@ -31,9 +23,11 @@ import {
   type DedicatedIpv4Forward,
   type DedicatedIpv4ForwardRequest
 } from "@/api/dedicated-ipv4/hooks/use-dedicated-ipv4"
-import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
+import {
+  useInstalledApps,
+  useRestartApp
+} from "@/api/installed-apps/hooks/use-installed-apps"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
-import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { BILLING_BASE_URL, EMPTY_IN_CARD } from "../shared"
 import { ActionDialog } from "../ui/actions-dialog"
 import { Panel } from "../ui/panel"
@@ -43,20 +37,14 @@ import { AddressTraffic } from "./address-traffic"
 import { AssignDialog, type AssignRequest } from "./assign-dialog"
 import { CustomPortsDialog } from "./custom-ports-dialog"
 import { appKind, forwardPorts, primaryOf, sortAddresses } from "./logic"
-
-/** Billing lists the addons a customer can order, per service, here. */
-const ADDONS_URL = `${BILLING_BASE_URL}/cart.php?gid=addons`
-
-/** Billing's dedicated IPv4 addon. */
-const ADDON_ID = 2
+import { canRestart, noRestartKey, RestartOption } from "./restart-option"
 
 /**
- * Puts the dedicated IPv4 addon for one Appbox's service in billing's cart.
- * Billing refuses it while the addon is hidden, which it is until day 4.
+ * Billing's addons page, where the customer picks the Appbox an address is
+ * for. A link straight to the addon ends in an empty cart: the order form
+ * drops anything that wasn't added through its own page.
  */
-function addonUrl(appbox: CyloSummary) {
-  return `${BILLING_BASE_URL}/cart.php?a=add&aid=${ADDON_ID}&productid=${appbox.whmcs_serviceid}`
-}
+const ADDONS_URL = `${BILLING_BASE_URL}/cart.php?gid=addons`
 
 /** Which addresses a section shows: every one, one Appbox's, or one app's. */
 export type DedicatedIpv4Scope =
@@ -77,10 +65,8 @@ function failureMessage(error: unknown, generic: string) {
 }
 
 /**
- * Buys an address in billing, for one Appbox or, without `cyloId`, for one
- * the customer picks. From day 4 it goes straight to the addon for an
- * Appbox that can take an address, and hides when none can. Before then,
- * billing's addon page. Hidden while billing would refuse the order.
+ * Buys an address in billing. Hidden when the Appbox (or, without `cyloId`,
+ * every Appbox) can't take one, and while billing would refuse the order.
  */
 export function BuyAddressLink({
   size = "base",
@@ -92,59 +78,25 @@ export function BuyAddressLink({
   const t = useTranslations("kumo.ipv4")
   const { error } = useMyDedicatedIpv4()
   const { data: cylos } = useCylosSummary()
-  if (isClosed(error)) return null
-
-  const variant = size === "sm" ? "secondary" : "primary"
-  const link = (href: string) => (
-    <LinkButton
-      href={href}
-      external
-      size={size}
-      variant={variant}
-      icon={ShoppingCartIcon}
-    >
-      {t("buy")}
-      <ArrowSquareOutIcon aria-hidden="true" size={12} />
-    </LinkButton>
-  )
-
-  if (!isNextLaunchWeekEnabled("day_4")) return link(ADDONS_URL)
-
-  const appboxes = (cylos ?? []).filter(
+  const canBuy = (cylos ?? []).some(
     (cylo) =>
       cylo.dedicated_ipv4_available &&
       Number(cylo.whmcs_serviceid) > 0 &&
       (cyloId === undefined || cylo.id === cyloId)
   )
-  if (appboxes.length === 0) return null
-  if (appboxes.length === 1) return link(addonUrl(appboxes[0]))
+  if (isClosed(error) || !canBuy) return null
 
   return (
-    <DropdownMenu>
-      <DropdownMenu.Trigger
-        render={
-          <Button size={size} variant={variant} icon={ShoppingCartIcon}>
-            {t("buy")}
-            <CaretDownIcon aria-hidden="true" size={12} />
-          </Button>
-        }
-      />
-      <DropdownMenu.Content>
-        <DropdownMenu.Group>
-          <DropdownMenu.Label>{t("buyFor")}</DropdownMenu.Label>
-          {appboxes.map((appbox) => (
-            <DropdownMenu.LinkItem
-              key={appbox.id}
-              href={addonUrl(appbox)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {appbox.name}
-            </DropdownMenu.LinkItem>
-          ))}
-        </DropdownMenu.Group>
-      </DropdownMenu.Content>
-    </DropdownMenu>
+    <LinkButton
+      href={ADDONS_URL}
+      external
+      size={size}
+      variant={size === "sm" ? "secondary" : "primary"}
+      icon={ShoppingCartIcon}
+    >
+      {t("buy")}
+      <ArrowSquareOutIcon aria-hidden="true" size={12} />
+    </LinkButton>
   )
 }
 
@@ -164,6 +116,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const unassignMutation = useUnassignDedicatedIpv4()
   const addPortMutation = useAddDedicatedIpv4Forward()
   const removePortMutation = useRemoveDedicatedIpv4Forward()
+  const restartMutation = useRestartApp()
   const busy =
     assignMutation.isPending ||
     primaryMutation.isPending ||
@@ -177,6 +130,8 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
     address: DedicatedIpv4Address
   } | null>(null)
   const [actionOpen, setActionOpen] = useState(false)
+  // Whether to restart a Linux VPS that an address is unassigned from.
+  const [restart, setRestart] = useState(true)
   const [assignAddress, setAssignAddress] = useState<DedicatedIpv4Address>()
   const [assignOpen, setAssignOpen] = useState(false)
   // A new key mounts the assign dialog afresh, so each opening starts empty.
@@ -243,6 +198,7 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       return
     }
     setAction({ kind, address })
+    setRestart(true)
     setDialogError(undefined)
     setActionOpen(true)
   }
@@ -258,21 +214,69 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
   const failed = (err: unknown) =>
     setDialogError(failureMessage(err, t("actionFailed")))
 
-  const assign = (request: AssignRequest) => {
+  /**
+   * The app an address belongs to, when it is a Linux VPS. An app's own page
+   * already has it, even if the list of installed apps didn't load.
+   */
+  const linuxVps = (instanceId: number | null | undefined) => {
+    if (!instanceId) return undefined
+    const app =
+      scope.kind === "app" && scope.app.id === instanceId
+        ? scope.app
+        : apps.get(instanceId)
+    return app && appKind(app) === "linux-vps" ? app : undefined
+  }
+
+  const restartVps = (app: InstalledApp) =>
+    restartMutation.mutate(app.id, {
+      onSuccess: () =>
+        toast.success(t("linuxRestarting", { app: app.display_name })),
+      // useRestartApp has already shown why the restart was refused.
+      onError: () => toast.info(t("linuxRestartNote"))
+    })
+
+  /** How a Linux VPS gets a change when it isn't restarted along with it. */
+  const laterNote = (app: InstalledApp, applied: boolean | undefined) => {
+    const name = { app: app.display_name }
+    return t(applied === false ? "linuxRestartLater" : noRestartKey(app), name)
+  }
+
+  /**
+   * `done`, and then the restart of the Linux VPS whose addresses changed, if
+   * there is one and it was asked for. Not while its server doesn't know of
+   * the change yet: the restart would miss it.
+   */
+  const doneWithRestart =
+    (
+      message: string,
+      close: () => void,
+      app: InstalledApp | undefined,
+      restartNow: boolean
+    ) =>
+    (result: { applied?: boolean }) => {
+      const applied = result?.applied
+      const restarts =
+        restartNow && applied !== false && !!app && canRestart(app)
+      done(
+        message,
+        close,
+        app && !restarts ? laterNote(app, applied) : undefined
+      )(result)
+      if (restarts) restartVps(app)
+    }
+
+  const assign = (request: AssignRequest, restartNow: boolean) => {
     const address = all.find((a) => a.id === request.id)?.address ?? ""
     const target = {
       cylo_id: request.cyloId,
       instance_id: request.instanceId ?? null
     }
-    const app =
-      request.instanceId !== undefined
-        ? apps.get(request.instanceId)
-        : undefined
     assignMutation.mutate(request, {
-      onSuccess: done(
+      onSuccess: doneWithRestart(
         t("assigned", { address, target: targetName(target) }),
         () => setAssignOpen(false),
-        app && appKind(app) === "linux-vps" ? t("linuxRestartNote") : undefined
+        linuxVps(request.instanceId),
+        restartNow
       ),
       onError: failed
     })
@@ -289,7 +293,12 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
       })
     } else {
       unassignMutation.mutate(id, {
-        onSuccess: done(t("unassignedToast", { address }), close),
+        onSuccess: doneWithRestart(
+          t("unassignedToast", { address }),
+          close,
+          linuxVps(action.address.instance_id),
+          restart
+        ),
         onError: failed
       })
     }
@@ -376,8 +385,6 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         confirm: t("makePrimary")
       }
     } else {
-      const app =
-        subject.instance_id !== null ? apps.get(subject.instance_id) : undefined
       // Only a primary with nothing else beside it can be unassigned, so a
       // primary here is its target's last address.
       const last = subject.is_primary
@@ -402,15 +409,17 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
                 {subject.instance_id === null && <p>{t("unassignWebMove")}</p>}
               </>
             )}
-            {app && appKind(app) === "linux-vps" && (
-              <p>{t("linuxRestartNote")}</p>
-            )}
           </>
         ),
         confirm: t("unassign")
       }
     }
   }
+
+  const unassignedVps =
+    action?.kind === "unassign"
+      ? linuxVps(action.address.instance_id)
+      : undefined
 
   /* ---- The panel ---- */
 
@@ -447,16 +456,6 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
           <p className="border-b border-kumo-hairline px-4 py-3 text-kumo-subtle">
             {t("appboxDescription")}
           </p>
-        )}
-        {scope.kind === "app" && appKind(scope.app) === "linux-vps" && (
-          <div className="border-b border-kumo-hairline p-3">
-            <Banner
-              size="sm"
-              variant="alert"
-              icon={<WarningCircleIcon weight="fill" />}
-              text={t("linuxRestartNote")}
-            />
-          </div>
         )}
 
         {isLoading ? (
@@ -530,13 +529,22 @@ export function DedicatedIpv4Section({ scope }: { scope: DedicatedIpv4Scope }) {
         error={actionOpen ? dialogError : undefined}
         cancelLabel={tCommon("cancel")}
         cancelDisabled={busy}
+        cancelAutoFocus
         onCancel={() => setActionOpen(false)}
         confirmLabel={actionText.confirm}
         confirmLoading={busy}
         confirmDisabled={busy}
         destructive={action?.kind === "unassign"}
         onConfirm={confirmAction}
-      />
+      >
+        {unassignedVps && (
+          <RestartOption
+            app={unassignedVps}
+            checked={restart}
+            onCheckedChange={setRestart}
+          />
+        )}
+      </ActionDialog>
     </>
   )
 }

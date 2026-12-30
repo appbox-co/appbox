@@ -13,6 +13,7 @@ type PageLinkProps = Omit<
  * Preloading it while signed out requests /login, and the site's firewall
  * refuses that page after about 20 requests a minute from one address.
  * LinkButton passes `prefetch` on to our link, but its type leaves it out.
+ * For client components only: spread in a server component, it does nothing.
  */
 export const NO_PREFETCH = { prefetch: false }
 
