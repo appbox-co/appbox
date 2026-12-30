@@ -400,7 +400,9 @@ export function AppActions({
       {/* Update confirmation dialog */}
       <ActionDialog
         open={updateConfirmOpen}
-        onOpenChange={setUpdateConfirmOpen}
+        onOpenChange={(next) =>
+          !updateMutation.isPending && setUpdateConfirmOpen(next)
+        }
         wide={Boolean(updateText)}
         title={t("update")}
         description={
@@ -449,7 +451,9 @@ export function AppActions({
       {/* Freeze confirmation dialog */}
       <ActionDialog
         open={freezeConfirmOpen}
-        onOpenChange={setFreezeConfirmOpen}
+        onOpenChange={(next) =>
+          !freezeMutation.isPending && setFreezeConfirmOpen(next)
+        }
         title={tk("namedAction.freeze", { name: app.display_name })}
         description={t("confirmFreeze")}
         error={
@@ -474,7 +478,9 @@ export function AppActions({
       {/* Unfreeze confirmation dialog */}
       <ActionDialog
         open={unfreezeConfirmOpen}
-        onOpenChange={setUnfreezeConfirmOpen}
+        onOpenChange={(next) =>
+          !unfreezeMutation.isPending && setUnfreezeConfirmOpen(next)
+        }
         title={tk("namedAction.unfreeze", { name: app.display_name })}
         description={t("confirmUnfreeze")}
         error={
@@ -500,7 +506,9 @@ export function AppActions({
       <ActionDialog
         alert
         open={uninstallOpen}
-        onOpenChange={setUninstallOpen}
+        onOpenChange={(next) =>
+          !uninstallMutation.isPending && setUninstallOpen(next)
+        }
         title={tk("namedAction.uninstall", { name: app.display_name })}
         description={t("confirmUninstall")}
         error={
@@ -521,7 +529,9 @@ export function AppActions({
       {/* Switch version confirmation dialog */}
       <ActionDialog
         open={switchConfirmOpen}
-        onOpenChange={setSwitchConfirmOpen}
+        onOpenChange={(next) =>
+          !switchVersionMutation.isPending && setSwitchConfirmOpen(next)
+        }
         wide={Boolean(updateText)}
         title={t("switchVersion")}
         description={
