@@ -1630,6 +1630,8 @@
       "anotherAppbox": "alt Appbox",
       "paused": "În pauză",
       "expired": "Eliminat conform regulilor de păstrare",
+      "covers": "Doar {items}",
+      "coversGone": "{count, plural, one {# aplicație care nu mai este instalată} few {# aplicații care nu mai sunt instalate} other {# de aplicații care nu mai sunt instalate}}",
       "showMore": "Arată încă {count}",
       "destinations": "Destinații",
       "emptyTitle": "Nu există încă backupuri",
@@ -1705,6 +1707,20 @@
         "destination": "Appbox-ul pe care se face backupul",
         "destinationPlaceholder": "Alege un Appbox",
         "destinationHint": "Backupurile folosesc spațiu de stocare pe acel Appbox. Nu ocupă un slot de aplicații.",
+        "what": "Ce se include în backup",
+        "whatAll": "Întregul Appbox",
+        "whatAllHint": "Folderul tău personal și toate aplicațiile tale, inclusiv cele pe care le instalezi mai târziu.",
+        "whatSome": "Unele aplicații și foldere",
+        "whatSomeHint": "Doar aplicațiile și folderele pe care le alegi aici.",
+        "loadingApps": "Se încarcă aplicațiile tale…",
+        "apps": "Aplicații",
+        "appsHint": "Backupul include datele proprii ale aplicației. Dacă păstrează fișiere în alt folder, cum ar fi storage, alege și acel folder.",
+        "folders": "Foldere",
+        "openFolder": "Folderul curent",
+        "loadingFolders": "Se încarcă folderele…",
+        "foldersFailed": "Acest folder nu a putut fi deschis. Încearcă din nou peste puțin timp.",
+        "noFolders": "Nu există foldere aici.",
+        "tooMany": "Poți alege cel mult {max} aplicații și foldere.",
         "schedule": "Programare",
         "frequency": "Cât de des",
         "hourly": "În fiecare oră",
@@ -1743,6 +1759,7 @@
         "dialogTitle": "Restaurare",
         "dialogDescription": "Din backupul făcut la {time}, păstrat pe {destination}.",
         "chooseLabel": "Ce restaurezi",
+        "notWhole": "Acest backup conține doar unele dintre aplicațiile și folderele tale, așa că nu poți restaura întregul Appbox din el.",
         "mode": {
           "files": {
             "title": "Fișiere și foldere",
@@ -1859,6 +1876,7 @@
         "destination_full": "Appbox-ul de destinație avea puțin spațiu pe disc, așa că aplicațiile lui au fost oprite și nu a putut primi acest backup. Eliberează spațiu pe el, apoi rulează din nou backupul. Poți restaura de pe el când aplicațiile lui rulează.",
         "destination_too_small": "Pe Appbox-ul de destinație nu este suficient spațiu pentru un backup al acestui Appbox, așa că nu l-am pornit. Eliberează acolo suficient spațiu pentru toate datele plus 8 GiB sau mută Appbox-ul de destinație pe un plan mai mare, apoi rulează din nou backupul.",
         "destination_space_limit": "Am oprit acest backup pentru că Appbox-ul de destinație rămânea fără spațiu pe disc. Backupurile tale anterioare de acolo sunt în siguranță. Eliberează pe Appbox-ul de destinație suficient spațiu pentru datele noi plus 8 GiB, apoi rulează din nou backupul.",
+        "selection_incomplete": "Una sau mai multe aplicații sau foldere din această programare nu au fost incluse în backup, pentru că nu mai există sau sunt linkuri către alt folder. Editează programarea ca să schimbi ce se include în backup.",
         "other": "Cod de eroare {code}."
       }
     }

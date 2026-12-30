@@ -1630,6 +1630,8 @@
       "anotherAppbox": "otro Appbox",
       "paused": "En pausa",
       "expired": "Eliminado por las reglas de retención",
+      "covers": "Solo {items}",
+      "coversGone": "{count, plural, one {# app que ya no está instalada} other {# apps que ya no están instaladas}}",
       "showMore": "Mostrar {count} más",
       "destinations": "Destinos",
       "emptyTitle": "Aún no hay copias de seguridad",
@@ -1705,6 +1707,20 @@
         "destination": "Appbox de destino",
         "destinationPlaceholder": "Elige un Appbox",
         "destinationHint": "Las copias de seguridad usan almacenamiento de ese Appbox. No usan ningún App Slot.",
+        "what": "Qué incluir en la copia",
+        "whatAll": "Todo el Appbox",
+        "whatAllHint": "Tu carpeta Inicio y todas tus apps, incluidas las que instales más adelante.",
+        "whatSome": "Algunas apps y carpetas",
+        "whatSomeHint": "Solo las apps y carpetas que elijas aquí.",
+        "loadingApps": "Cargando tus apps…",
+        "apps": "Apps",
+        "appsHint": "Se copian los datos propios de la app. Si guarda archivos en otra carpeta, como storage, elige también esa carpeta.",
+        "folders": "Carpetas",
+        "openFolder": "Carpeta actual",
+        "loadingFolders": "Cargando carpetas…",
+        "foldersFailed": "No se pudo abrir esta carpeta. Inténtalo de nuevo en un momento.",
+        "noFolders": "Aquí no hay carpetas.",
+        "tooMany": "Puedes elegir hasta {max} apps y carpetas.",
         "schedule": "Programación",
         "frequency": "Frecuencia",
         "hourly": "Cada hora",
@@ -1743,6 +1759,7 @@
         "dialogTitle": "Restaurar",
         "dialogDescription": "Desde la copia de seguridad del {time}, guardada en {destination}.",
         "chooseLabel": "Qué restaurar",
+        "notWhole": "Esta copia de seguridad solo tiene algunas de tus apps y carpetas, así que no puedes restaurar todo el Appbox a partir de ella.",
         "mode": {
           "files": {
             "title": "Archivos y carpetas",
@@ -1859,6 +1876,7 @@
         "destination_full": "El Appbox de destino tenía poco espacio en disco, así que sus apps se detuvieron y no pudo recibir esta copia de seguridad. Libera algo de espacio en él y vuelve a ejecutar la copia de seguridad. Podrás restaurar desde él cuando sus apps estén en ejecución.",
         "destination_too_small": "En el Appbox de destino no hay espacio suficiente para una copia de seguridad de este Appbox, así que no la iniciamos. Libera allí espacio suficiente para todos los datos más 8 GiB, o pasa el Appbox de destino a un plan más grande, y vuelve a ejecutar la copia de seguridad.",
         "destination_space_limit": "Detuvimos esta copia de seguridad porque el Appbox de destino se estaba quedando sin espacio en disco. Tus copias de seguridad anteriores siguen a salvo allí. Libera en el Appbox de destino espacio suficiente para los datos nuevos más 8 GiB y vuelve a ejecutar la copia de seguridad.",
+        "selection_incomplete": "Una o más apps o carpetas de esta programación no se copiaron porque ya no existen o son enlaces a otra carpeta. Edita la programación para cambiar lo que se copia.",
         "other": "Código de error {code}."
       }
     }

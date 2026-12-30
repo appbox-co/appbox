@@ -1630,6 +1630,8 @@
       "anotherAppbox": "drugi Appbox",
       "paused": "Pauzirano",
       "expired": "Uklonjeno prema pravilima čuvanja",
+      "covers": "Samo {items}",
+      "coversGone": "{count, plural, one {# aplikacija koja više nije instalirana} few {# aplikacije koje više nisu instalirane} other {# aplikacija koje više nisu instalirane}}",
       "showMore": "Prikaži još {count}",
       "destinations": "Odredišta",
       "emptyTitle": "Još nema sigurnosnih kopija",
@@ -1705,6 +1707,20 @@
         "destination": "Appbox na koji se spremaju sigurnosne kopije",
         "destinationPlaceholder": "Odaberite Appbox",
         "destinationHint": "Sigurnosne kopije zauzimaju pohranu na tom Appboxu. Ne zauzimaju App slot.",
+        "what": "Što uključiti u sigurnosnu kopiju",
+        "whatAll": "Cijeli Appbox",
+        "whatAllHint": "Vaša početna mapa i sve vaše aplikacije, uključujući one koje instalirate kasnije.",
+        "whatSome": "Neke aplikacije i mape",
+        "whatSomeHint": "Samo aplikacije i mape koje ovdje odaberete.",
+        "loadingApps": "Učitavanje vaših aplikacija…",
+        "apps": "Aplikacije",
+        "appsHint": "Kopiraju se vlastiti podaci aplikacije. Ako datoteke čuva u drugoj mapi, kao što je storage, odaberite i tu mapu.",
+        "folders": "Mape",
+        "openFolder": "Trenutačna mapa",
+        "loadingFolders": "Učitavanje mapa…",
+        "foldersFailed": "Ovu mapu nije bilo moguće otvoriti. Pokušajte ponovno za koji trenutak.",
+        "noFolders": "Ovdje nema mapa.",
+        "tooMany": "Možete odabrati najviše {max} aplikacija i mapa.",
         "schedule": "Raspored",
         "frequency": "Koliko često",
         "hourly": "Svaki sat",
@@ -1743,6 +1759,7 @@
         "dialogTitle": "Vraćanje",
         "dialogDescription": "Iz sigurnosne kopije izrađene {time}, koja se čuva ovdje: {destination}.",
         "chooseLabel": "Što želite vratiti",
+        "notWhole": "Ova sigurnosna kopija sadrži samo neke vaše aplikacije i mape pa iz nje ne možete vratiti cijeli Appbox.",
         "mode": {
           "files": {
             "title": "Datoteke i mape",
@@ -1859,6 +1876,7 @@
         "destination_full": "Odredišnom Appboxu ponestajalo je prostora na disku pa su njegove aplikacije zaustavljene i nije mogao primiti ovu sigurnosnu kopiju. Oslobodite nešto prostora na njemu, a zatim ponovno pokrenite izradu sigurnosne kopije. Podatke s njega možete vratiti kad njegove aplikacije budu radile.",
         "destination_too_small": "Na odredišnom Appboxu nema dovoljno prostora za sigurnosnu kopiju ovog Appboxa, pa je nismo počeli izrađivati. Oslobodite ondje dovoljno prostora za sve podatke i još 8 GiB ili prebacite odredišni Appbox na veći paket, a zatim ponovno pokrenite izradu sigurnosne kopije.",
         "destination_space_limit": "Zaustavili smo izradu ove sigurnosne kopije jer je odredišnom Appboxu ponestajalo prostora na disku. Vaše ranije sigurnosne kopije ondje su netaknute. Na odredišnom Appboxu oslobodite dovoljno prostora za nove podatke i još 8 GiB, a zatim ponovno pokrenite izradu sigurnosne kopije.",
+        "selection_incomplete": "Jedna ili više aplikacija ili mapa u ovom rasporedu nije kopirana jer više ne postoje ili su poveznice na drugu mapu. Uredite raspored da biste promijenili što se kopira.",
         "other": "Kôd pogreške {code}."
       }
     }
