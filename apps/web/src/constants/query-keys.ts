@@ -36,9 +36,10 @@ export const queryKeys = {
   notifications: {
     all: ["notifications"] as const,
     infinite: (limit: number) => ["notifications", "infinite", limit] as const,
-    unread: ["notifications", "unread"] as const,
-    uiUpdate: ["notifications", "ui-update"] as const
+    unread: ["notifications", "unread"] as const
   },
+  // Outside "notifications", which is refetched on every notification.
+  uiUpdate: ["ui-update"] as const,
   backups: {
     byCylo: (cyloId: number) => ["backups", cyloId] as const,
     files: (cyloId: number, runId: string, path: string) =>
