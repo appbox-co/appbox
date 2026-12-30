@@ -36,7 +36,8 @@ export const queryKeys = {
   notifications: {
     all: ["notifications"] as const,
     infinite: (limit: number) => ["notifications", "infinite", limit] as const,
-    unread: ["notifications", "unread"] as const
+    unread: ["notifications", "unread"] as const,
+    uiUpdate: ["notifications", "ui-update"] as const
   },
   backups: {
     byCylo: (cyloId: number) => ["backups", cyloId] as const,
