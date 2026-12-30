@@ -1857,6 +1857,7 @@
         "overlapping_operation": "Sprunget over, fordi en anden backup eller gendannelse kørte.",
         "dispatch_failed": "Backuppen kunne ikke startes. Intet på din Appbox blev ændret. Prøv igen.",
         "destination_full": "Den Appbox, du valgte som destination, manglede diskplads, så dens apps blev stoppet, og den kunne ikke modtage denne backup. Frigør noget plads på den, og kør backuppen igen. Du kan gendanne fra destinationen, når dens apps kører.",
+        "destination_too_small": "Der er ikke plads nok på destinationen til en backup af denne Appbox, så vi startede den ikke. Frigør nok plads på destinationen til alle data plus 8 GiB, eller flyt den til en større plan, og kør så backuppen igen.",
         "destination_space_limit": "Vi stoppede denne backup, fordi den Appbox, du valgte som destination, var ved at løbe tør for diskplads. Dine tidligere backups på den er i sikkerhed. Frigør nok plads på destinationen til de nye data plus 8 GiB, og kør så backuppen igen.",
         "other": "Fejlkode {code}."
       }
