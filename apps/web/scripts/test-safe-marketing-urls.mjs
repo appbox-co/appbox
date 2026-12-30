@@ -59,6 +59,14 @@ try {
   assert.equal(new URL(internalPath, appboxUrl).origin, appboxUrl.origin)
 
   assert.equal(isSafeLinkUrl("https://docs.appbox.co"), true)
+  assert.equal(isSafeMarkdownHref("https://docs.appbox.co/@a?b=c@d.e"), true)
+  for (const value of [
+    "https://USERNAME:PASSWORD@YOUR-DOMAIN/REPOSITORY",
+    "https://USERNAME@YOUR-DOMAIN",
+    "https:USERNAME:PASSWORD@YOUR-DOMAIN"
+  ]) {
+    assert.equal(isSafeMarkdownHref(value), false)
+  }
   assert.equal(isSafeMarkdownHref("#installation"), true)
   assert.equal(isSafeMarkdownHref("mailto:security@appbox.co"), true)
   assert.equal(isSafeMarkdownHref("tel:+441234567890"), true)

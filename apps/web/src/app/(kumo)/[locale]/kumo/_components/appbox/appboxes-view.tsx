@@ -133,8 +133,7 @@ const SORT_PRESETS = [
 
 /**
  * Every app on the Appbox as one-click shortcuts, in the slider the home page
- * uses. The width is fixed so a long list cannot widen the table, and grows
- * once the table has room to spare.
+ * uses. The width is fixed so a long list cannot widen the table.
  */
 function AppShortcuts({ row }: { row: Row }) {
   const t = useTranslations("kumo.appbox")
@@ -143,7 +142,7 @@ function AppShortcuts({ row }: { row: Row }) {
   }
 
   return (
-    <div className="flex w-44 @min-[75rem]:w-52">
+    <div className="flex w-44">
       <AppStrip
         apps={row.apps}
         label={t("appsOn", { name: row.cylo.name })}
@@ -236,8 +235,9 @@ function AppboxRow({ row }: { row: Row }) {
 
   return (
     <Table.Row>
-      {/* Takes the slack and truncates; the column breakpoints keep it roomy. */}
-      <Table.Cell className="w-full max-w-0 overflow-hidden">
+      {/* Takes the slack, down to a width that fits most names. Each column's
+          breakpoint has to leave it that much, or the table scrolls. */}
+      <Table.Cell className="w-full max-w-0 min-w-48 overflow-hidden">
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-kumo-tint text-kumo-subtle ring ring-kumo-hairline">
             <HardDrivesIcon aria-hidden="true" size={16} />
@@ -250,7 +250,7 @@ function AppboxRow({ row }: { row: Row }) {
               {cylo.name}
             </Link>
             <span className="truncate text-kumo-subtle">
-              <span className="@min-[72rem]:hidden">
+              <span className="@min-[78rem]:hidden">
                 <span className="font-mono text-[0.9em]">
                   {cylo.server_name}
                 </span>
@@ -261,7 +261,7 @@ function AppboxRow({ row }: { row: Row }) {
           </span>
         </span>
       </Table.Cell>
-      <Table.Cell className="hidden font-mono text-[0.9em] whitespace-nowrap @min-[72rem]:table-cell">
+      <Table.Cell className="hidden font-mono text-[0.9em] whitespace-nowrap @min-[78rem]:table-cell">
         {cylo.server_name}
       </Table.Cell>
       <Table.Cell>
@@ -303,7 +303,7 @@ function AppboxRow({ row }: { row: Row }) {
       <Table.Cell className="hidden @min-[66rem]:table-cell">
         <Bandwidth row={row} />
       </Table.Cell>
-      <Table.Cell className="hidden @min-[86rem]:table-cell">
+      <Table.Cell className="hidden @min-[87rem]:table-cell">
         <DiskIo row={row} />
       </Table.Cell>
       <Table.Cell className="hidden @min-[54rem]:table-cell">
@@ -595,7 +595,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                       sortKey="server"
                       sort={sort}
                       onSort={sortBy}
-                      className="hidden @min-[72rem]:table-cell"
+                      className="hidden @min-[78rem]:table-cell"
                     />
                     <SortHead
                       label={tKumo("statusLabel")}
@@ -623,7 +623,7 @@ export function AppboxesView({ cylos, apps, boost }: AppboxesViewProps) {
                       onSort={sortBy}
                       className="hidden @min-[66rem]:table-cell"
                     />
-                    <Table.Head className="hidden whitespace-nowrap @min-[86rem]:table-cell">
+                    <Table.Head className="hidden whitespace-nowrap @min-[87rem]:table-cell">
                       {tKumo("diskIo")}
                     </Table.Head>
                     <Table.Head className="hidden @min-[54rem]:table-cell">

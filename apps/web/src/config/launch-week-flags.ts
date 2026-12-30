@@ -22,7 +22,8 @@ export const nextLaunchWeekFlags = {
   appbox_backups: true,
   day_1: false,
   day_2: false,
-  day_3: false,
+  // The Backups docs page. Turn it on with appbox_backups.
+  day_3: true,
   // Dedicated IPv4 and the Coolify VPS docs page. The two days were swapped:
   // this launches on day 2, and day_2 (base domains) on day 4. Three switches
   // come first: cylo-api's LaunchWeek::DEDICATED_IPV4_ENABLED, the

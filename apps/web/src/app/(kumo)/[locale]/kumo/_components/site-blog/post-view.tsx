@@ -49,7 +49,7 @@ export function SitePostView({
   const tNav = useTranslations("site.navigation")
   return (
     <>
-      <section className="ks-cell ks-blog-top">
+      <section className="ks-cell ks-blog-top" data-frame="blog">
         <div className="ks-blog-head">
           <nav aria-label={tCommon("breadcrumb")} className="ks-crumbs">
             <Link href={kumoRoutes.blog}>{tNav("blog")}</Link>

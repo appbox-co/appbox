@@ -6,9 +6,11 @@ import { Badge, LinkButton } from "@cloudflare/kumo"
 import {
   AppWindowIcon,
   ArrowRightIcon,
+  ClockCounterClockwiseIcon,
   GlobeIcon,
   HardDrivesIcon,
   LightningIcon,
+  NetworkIcon,
   RocketIcon,
   TerminalWindowIcon
 } from "@phosphor-icons/react"
@@ -16,16 +18,20 @@ import type { PlansData } from "@/components/ui/plans"
 import { Link } from "@/i18n/routing"
 import { kumoRoutes } from "../kumo-routes"
 import { QuestionBand, type BandQuestion } from "../site-apps/question-band"
+import { useQuestionFromLink } from "../site-apps/use-question-from-link"
 import { ClosingBand } from "../site/closing-band"
+import { BackupsScene } from "./backups-scene"
 import { BoostScene } from "./boost-scene"
-import type {
-  AppIcons,
-  CatalogueApp,
-  CategoryCount,
-  PlanFacts
+import {
+  DEDICATED_IPV4_PRICE,
+  type AppIcons,
+  type CatalogueApp,
+  type CategoryCount,
+  type PlanFacts
 } from "./catalogue"
 import { HeroScene } from "./hero-scene"
 import { InstallScene } from "./install-scene"
+import { Ipv4Scene } from "./ipv4-scene"
 import { AppsWall, InstallCounter } from "./live-parts"
 import { Fact, FeatureRow, Heading } from "./parts"
 import { Plans } from "./plans"
@@ -81,6 +87,8 @@ export function SiteHomeView({
   faq
 }: SiteHomeViewProps) {
   const t = useTranslations("kumo.home")
+  useQuestionFromLink()
+
   const ticker = [
     { icon: AppWindowIcon, text: t("tickerApps", { count: appCount }) },
     ...(boostEnabled ? [{ icon: LightningIcon, text: t("tickerBoost") }] : []),
@@ -188,6 +196,37 @@ export function SiteHomeView({
         ]}
         more={{ label: t("serversLink"), href: kumoRoutes.blog }}
         scene={<ServersScene icons={icons} />}
+      />
+      <FeatureRow
+        id="dedicated-ipv4"
+        icon={NetworkIcon}
+        heading={t.rich("ipv4Heading", { quiet })}
+        text={t("ipv4Text", { price: DEDICATED_IPV4_PRICE })}
+        points={[
+          { title: t("ipv4AppTitle"), text: t("ipv4AppText") },
+          { title: t("ipv4AllTitle"), text: t("ipv4AllText") }
+        ]}
+        more={{
+          label: t("ipv4Link"),
+          href: kumoRoutes.doc("platform/dedicated-ipv4")
+        }}
+        flip
+        scene={<Ipv4Scene icons={icons} />}
+      />
+      <FeatureRow
+        id="backups"
+        icon={ClockCounterClockwiseIcon}
+        heading={t.rich("backupsHeading", { quiet })}
+        text={t("backupsText")}
+        points={[
+          { title: t("backupsRestoreTitle"), text: t("backupsRestoreText") },
+          { title: t("backupsSpaceTitle"), text: t("backupsSpaceText") }
+        ]}
+        more={{
+          label: t("backupsLink"),
+          href: kumoRoutes.doc("platform/backups")
+        }}
+        scene={<BackupsScene />}
       />
 
       <section className="ks-cell ks-bento">

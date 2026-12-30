@@ -132,6 +132,7 @@ export function AppActions({
     isFrozen ||
     app.status === "restarting" ||
     app.status === "installing" ||
+    app.status === "failed" ||
     app.status === "updating" ||
     app.status === "deleting"
   const isRecoverableStopped = !app.enabled && app.state === 0
@@ -244,6 +245,7 @@ export function AppActions({
             disabled={
               startOnlyActionable ||
               isVmControlPending ||
+              app.status === "installing" ||
               app.power_only ||
               updateMutation.isPending
             }
@@ -480,6 +482,11 @@ export function AppActions({
         onOpenChange={setUninstallOpen}
         title={tk("namedAction.uninstall", { name: app.display_name })}
         description={t("confirmUninstall")}
+        error={
+          uninstallMutation.isError
+            ? uninstallMutation.error?.message || tk("uninstallFailed")
+            : undefined
+        }
         cancelLabel={tCommon("cancel")}
         cancelDisabled={uninstallMutation.isPending}
         onCancel={() => setUninstallOpen(false)}

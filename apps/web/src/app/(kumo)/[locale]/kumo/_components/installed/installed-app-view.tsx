@@ -26,12 +26,14 @@ import { Link } from "@/i18n/routing"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useAuth } from "@/providers/auth-provider"
 import { ShellBar } from "../app-shell"
+import { Markdown } from "../appstore/markdown"
 import { AppPortsWithDedicatedIpv4 } from "../dedicated-ipv4/app-ports"
 import { DedicatedIpv4Section } from "../dedicated-ipv4/dedicated-ipv4-section"
 import { canHoldAddress } from "../dedicated-ipv4/logic"
 import { useDedicatedIpv4ForAppbox } from "../dedicated-ipv4/use-dedicated-ipv4-enabled"
 import { kumoRoutes } from "../kumo-routes"
 import { EMPTY_IN_CARD, upgradeUrl, type Loadable } from "../shared"
+import { host } from "../site-apps/trust-row"
 import { AppIcon } from "../ui/app-icon"
 import { DetailRow } from "../ui/detail-row"
 import { Panel } from "../ui/panel"
@@ -67,6 +69,8 @@ export interface InstalledAppViewProps {
   catalogueVersions?: AppVersion[]
   /** The job running on the app right now, if any. */
   job?: JobProgressData
+  /** The install has run for so long that the app may be uninstalled. */
+  installStalled: boolean
   pinned: boolean
   pinPending: boolean
   onTogglePin: () => void
@@ -87,6 +91,7 @@ export function InstalledAppView({
   cylo,
   catalogueVersions,
   job,
+  installStalled,
   pinned,
   pinPending,
   onTogglePin,
@@ -149,6 +154,10 @@ export function InstalledAppView({
     !TRANSITIONAL_STATUSES.has(effectiveStatus) &&
     effectiveStatus !== "offline" &&
     isAppOperational
+  const isInstallRemovable =
+    installStalled &&
+    cylo?.status !== "suspended" &&
+    effectiveStatus === "installing"
   const appForActions = {
     ...effectiveApp,
     available_versions: availableVersions
@@ -238,7 +247,7 @@ export function InstalledAppView({
                   href={`https://${app.domain}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="max-w-full truncate font-mono text-[0.9em] text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
+                  className="font-mono text-[0.9em] break-all text-kumo-subtle no-underline hover:text-kumo-default hover:underline"
                 >
                   {app.domain}
                 </a>
@@ -263,7 +272,13 @@ export function InstalledAppView({
       </header>
 
       {/* Suspended Appbox, migration, low space, or a job in progress. */}
-      <AppAlerts app={app} cylo={cylo} job={job} showPayloadMessage={false} />
+      <AppAlerts
+        app={app}
+        cylo={cylo}
+        job={job}
+        installStalled={isInstallRemovable}
+        showPayloadMessage={false}
+      />
 
       {tab === "overview" && (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -284,7 +299,7 @@ export function InstalledAppView({
                 )
               }
             >
-              {actionsAvailable || isStartRecoverable ? (
+              {actionsAvailable || isStartRecoverable || isInstallRemovable ? (
                 <AppActions
                   app={appForActions}
                   startOnlyActionable={isStartRecoverable}
@@ -308,11 +323,11 @@ export function InstalledAppView({
             )}
 
             {customDescription && (
-              <div className="grid gap-1 rounded-lg bg-kumo-tint px-4 py-3">
+              <div className="grid grid-cols-1 gap-1 rounded-lg bg-kumo-tint px-4 py-3">
                 <p className="font-medium">{t("appNote")}</p>
-                <p className="break-words whitespace-pre-line text-kumo-subtle">
-                  {customDescription}
-                </p>
+                <div className="wrap-anywhere text-kumo-subtle [&_:is(code,pre)]:bg-kumo-base">
+                  <Markdown content={customDescription} keepLineBreaks />
+                </div>
               </div>
             )}
 
@@ -398,10 +413,10 @@ export function InstalledAppView({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {new URL(app.documentation_url).hostname.replace(
-                        /^www\./,
-                        ""
-                      )}
+                      {/* Our own guides are stored as a path, /docs/apps/... */}
+                      {app.documentation_url.startsWith("/")
+                        ? "appbox.co"
+                        : host(app.documentation_url)}
                       <KumoLink.ExternalIcon />
                     </KumoLink>
                   </DetailRow>

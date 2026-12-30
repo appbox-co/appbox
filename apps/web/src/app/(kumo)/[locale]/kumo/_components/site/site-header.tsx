@@ -22,9 +22,15 @@ import {
 } from "@phosphor-icons/react"
 import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Icons } from "@/components/shared/icons"
-import { Link, localeNames, supportedLocales } from "@/i18n/routing"
+import {
+  Link,
+  localeDirection,
+  localeNames,
+  supportedLocales
+} from "@/i18n/routing"
 import { ThemeToggle } from "../app-shell"
 import { kumoRoutes } from "../kumo-routes"
+import { NO_PREFETCH, PageLink } from "../page-link"
 import { useQuickSearch } from "../quick-search"
 import { useChangeLocale, type Locale } from "../use-change-locale"
 import {
@@ -38,11 +44,11 @@ import {
 /** One menu link. Takes extra props and a ref, so Radix's Link can wrap it. */
 const MenuItem = forwardRef<
   HTMLAnchorElement,
-  { link: MenuLink } & Omit<ComponentPropsWithoutRef<"a">, "href">
+  { link: MenuLink } & Omit<ComponentPropsWithoutRef<typeof PageLink>, "href">
 >(function MenuItem({ link, className, ...rest }, ref) {
   const Icon = link.icon
   return (
-    <Link
+    <PageLink
       ref={ref}
       href={link.href}
       className={cn("ks-item", className)}
@@ -53,7 +59,7 @@ const MenuItem = forwardRef<
         <span className="font-medium text-kumo-default">{link.title}</span>
         <span className="text-kumo-subtle">{link.text}</span>
       </span>
-    </Link>
+    </PageLink>
   )
 })
 
@@ -112,10 +118,15 @@ function LanguageMenu({ variant }: { variant: "code" | "name" }) {
  * Only the look lives in kumo-site.css.
  */
 function MainNav({ appCount }: { appCount: number }) {
+  const locale = useLocale()
   const t = useTranslations("kumo.site")
   const tSite = useTranslations("site")
   return (
-    <NavigationMenu.Root delayDuration={80}>
+    <NavigationMenu.Root
+      className="ks-nav-root"
+      dir={localeDirection(locale)}
+      delayDuration={80}
+    >
       <NavigationMenu.List className="ks-nav">
         {siteMenus(appCount, t, tSite).map((menu) => (
           <NavigationMenu.Item key={menu.key} value={menu.key}>
@@ -147,9 +158,9 @@ function MainNav({ appCount }: { appCount: number }) {
         {siteLinks(tSite).map((link) => (
           <NavigationMenu.Item key={link.href}>
             <NavigationMenu.Link asChild>
-              <Link href={link.href} className="ks-trigger">
+              <PageLink href={link.href} className="ks-trigger">
                 {link.title}
-              </Link>
+              </PageLink>
             </NavigationMenu.Link>
           </NavigationMenu.Item>
         ))}
@@ -181,7 +192,9 @@ function MenuSheet({
   useEffect(() => {
     if (!open) return
     const onClick = (event: MouseEvent) => {
-      const target = event.target as Node
+      const target = event.target as Element
+      // The language and theme menus open outside the sheet
+      if (target.closest("[role=menu]")) return
       if (
         !sheetRef.current?.contains(target) &&
         !burgerRef.current?.contains(target)
@@ -225,6 +238,7 @@ function MenuSheet({
             text: t("controlPanelText"),
             href: ACCOUNT_LINKS.controlPanel
           }}
+          prefetch={false}
         />
       </div>
       {siteMenus(appCount, t, tSite).flatMap((menu) =>
@@ -262,8 +276,9 @@ export function SiteHeader({ appCount }: { appCount: number }) {
 
   return (
     <header className="ks-head">
-      <Link href="/" aria-label={t("home")}>
-        <Icons.sitename className="h-6 w-auto text-kumo-default" />
+      <Link href="/" aria-label={t("home")} className="ks-home">
+        <Icons.sitename className="ks-home-name text-kumo-default" />
+        <Icons.emblem className="ks-home-emblem text-kumo-default" />
       </Link>
       <MainNav appCount={appCount} />
       <div className="ks-head-end">
@@ -283,11 +298,18 @@ export function SiteHeader({ appCount }: { appCount: number }) {
           href={ACCOUNT_LINKS.controlPanel}
           variant="secondary"
           className="ks-account"
+          {...NO_PREFETCH}
         >
           {t("controlPanel")}
         </LinkButton>
-        <LinkButton href={kumoRoutes.plans} variant="primary">
-          {tGuard("getAppbox")}
+        {/* Kumo wraps the text in a span of its own, which has to shrink too. The
+            line is as tall as the button, or `truncate` cuts tall Urdu letters. */}
+        <LinkButton
+          href={kumoRoutes.plans}
+          variant="primary"
+          className="min-w-0 shrink [&>span]:min-w-0"
+        >
+          <span className="truncate leading-9">{tGuard("getAppbox")}</span>
         </LinkButton>
         <Button
           variant="secondary"

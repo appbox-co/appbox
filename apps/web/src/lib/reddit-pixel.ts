@@ -84,9 +84,10 @@ export function trackRedditPageVisit() {
 
   if (typeof trackingWindow.rdt !== "function") return
 
-  const currentUrl = window.location.href
-  if (trackingWindow.__appboxRedditLastPageVisit === currentUrl) return
+  // Without the hash, because a link to a section of the page isn't a visit.
+  const currentPage = window.location.pathname + window.location.search
+  if (trackingWindow.__appboxRedditLastPageVisit === currentPage) return
 
   trackingWindow.rdt("track", "PageVisit")
-  trackingWindow.__appboxRedditLastPageVisit = currentUrl
+  trackingWindow.__appboxRedditLastPageVisit = currentPage
 }

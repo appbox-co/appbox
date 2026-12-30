@@ -15,65 +15,36 @@ import {
   Button,
   cn,
   DropdownMenu,
+  LinkButton,
   Sidebar,
-  Tooltip,
   useSidebar
 } from "@cloudflare/kumo"
 import {
   ArrowUpRightIcon,
-  BookOpenIcon,
-  HardDrivesIcon,
-  HouseIcon,
-  LifebuoyIcon,
+  CaretLeftIcon,
+  DesktopIcon,
   MagnifyingGlassIcon,
   MoonIcon,
-  PlusCircleIcon,
-  PulseIcon,
   ShieldCheckIcon,
   SignOutIcon,
-  StorefrontIcon,
   SunIcon,
   UserCircleIcon,
-  WrenchIcon,
-  type Icon
+  WrenchIcon
 } from "@phosphor-icons/react"
 import { createPortal } from "react-dom"
 import { Icons } from "@/components/shared/icons"
 import { ROUTES } from "@/constants/routes"
-import { useConnectedAppsEnabled } from "./account/use-connected-apps-enabled"
-import { useDedicatedIpv4Enabled } from "./dedicated-ipv4/use-dedicated-ipv4-enabled"
+import { useAuth } from "@/providers/auth-provider"
+import { isSection, useDashboardNav, type NavLink } from "./dashboard-nav"
+import { NotificationsMenu } from "./dashboard/notifications-menu"
 import { kumoRoutes } from "./kumo-routes"
+import { QuickSearchProvider, useQuickSearch } from "./quick-search"
 import {
-  QuickSearchProvider,
-  useQuickSearch,
-  type SearchGroup
-} from "./quick-search"
-import { BILLING_BASE_URL } from "./shared"
+  useSearchGroups,
+  useSiteSearch,
+  type AccountSearchData
+} from "./search-groups"
 import { usePublicPathname } from "./use-public-pathname"
-
-interface NavLink {
-  label: string
-  href: string
-  external?: boolean
-}
-
-type NavItem = NavLink & { icon: Icon }
-
-/** A parent that opens inline to show its pages, as in Cloudflare's sidebar. */
-interface NavSection {
-  label: string
-  icon: Icon
-  children: NavLink[]
-}
-
-interface NavGroup {
-  label?: string
-  items: (NavItem | NavSection)[]
-}
-
-function isSection(item: NavItem | NavSection): item is NavSection {
-  return "children" in item
-}
 
 export interface AppShellUser {
   name: string
@@ -123,8 +94,10 @@ interface AppShellProps {
    * the account home) or `wide` (1400px, as on catalogue and list pages).
    */
   width?: "narrow" | "wide"
-  /** Page-specific quick search entries (apps, Appboxes). Pages are added here. */
-  search?: SearchGroup[]
+  /** The account's Appboxes and apps, for the quick search. */
+  search: Omit<AccountSearchData, "isAdmin">
+  /** Shows the notifications menu, which asks the API for the user's own. */
+  showNotifications: boolean
   onSignOut?: () => void
   children: React.ReactNode
 }
@@ -185,28 +158,15 @@ function useIsMobile() {
   )
 }
 
-const subscribeNoop = () => () => {}
-
-/** False during SSR and hydration, true afterwards. */
-function useMounted() {
-  return useSyncExternalStore(
-    subscribeNoop,
-    () => true,
-    () => false
-  )
-}
-
 function Brand() {
   const { state } = useSidebar()
 
   if (state === "collapsed") {
     return (
-      <span
+      <Icons.emblem
         aria-label="Appbox"
-        className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-kumo-contrast text-sm font-semibold text-kumo-inverse"
-      >
-        A
-      </span>
+        className="size-8 shrink-0 p-[3px] text-kumo-default"
+      />
     )
   }
 
@@ -262,26 +222,85 @@ function MobileSidebarTrigger() {
   return isMobile ? <SidebarToggle /> : null
 }
 
-export function ThemeToggle() {
-  const t = useTranslations("dashboard.header")
-  const { resolvedTheme, setTheme } = useTheme()
-  const mounted = useMounted()
-  const isDark = !mounted || resolvedTheme === "dark"
-  const label = isDark ? t("theme_light") : t("theme_dark")
-
+/**
+ * Where the page sits: a link for each page above it, then its title. A phone
+ * has no room for them all, so there it is a way back and the title. Kumo's own
+ * phone version keeps the parent's name, which still squeezes the title.
+ */
+function Trail({
+  title,
+  parents
+}: {
+  title: string
+  parents: { label: string; href: string }[]
+}) {
+  const above = [{ label: "Appbox", href: kumoRoutes.home }, ...parents]
+  const back = above[above.length - 1]
   return (
-    <Tooltip
-      content={label}
-      render={
-        <Button
+    <>
+      <Breadcrumbs size="sm" className="mr-0 sm:hidden">
+        <LinkButton
+          href={back.href}
           variant="ghost"
           shape="square"
-          aria-label={label}
-          icon={isDark ? SunIcon : MoonIcon}
-          onClick={() => setTheme(isDark ? "light" : "dark")}
+          aria-label={back.label}
+          icon={<CaretLeftIcon className="rtl:rotate-180" />}
+          // The breadcrumbs cut off anything outside them, such as a focus ring.
+          className="focus-visible:ring-inset"
         />
-      }
-    />
+        <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
+      </Breadcrumbs>
+      <Breadcrumbs size="sm" className="hidden sm:flex">
+        {above.map((page) => (
+          <Fragment key={page.href}>
+            <Breadcrumbs.Link href={page.href}>{page.label}</Breadcrumbs.Link>
+            <Breadcrumbs.Separator />
+          </Fragment>
+        ))}
+        <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
+      </Breadcrumbs>
+    </>
+  )
+}
+
+const THEMES = [
+  { value: "light", icon: SunIcon },
+  { value: "dark", icon: MoonIcon },
+  { value: "system", icon: DesktopIcon }
+] as const
+
+/** Light, dark or the device's own setting. The button shows the look in use. */
+export function ThemeToggle() {
+  const t = useTranslations("site.themes")
+  const { theme, setTheme } = useTheme()
+
+  return (
+    <DropdownMenu>
+      <DropdownMenu.Trigger
+        render={
+          <Button variant="ghost" shape="square" aria-label={t("theme")}>
+            {/* Chosen in CSS, since the server doesn't know the theme */}
+            <SunIcon className="in-data-[mode=dark]:hidden" />
+            <MoonIcon className="hidden in-data-[mode=dark]:block" />
+          </Button>
+        }
+      />
+      <DropdownMenu.Content align="end">
+        <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
+          {THEMES.map(({ value, icon }) => (
+            <DropdownMenu.RadioItem
+              key={value}
+              value={value}
+              icon={icon}
+              closeOnClick
+            >
+              {t(value)}
+              <DropdownMenu.RadioItemIndicator className="ms-auto" />
+            </DropdownMenu.RadioItem>
+          ))}
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
+    </DropdownMenu>
   )
 }
 
@@ -345,115 +364,19 @@ export function AppShell({
   title,
   parents = [],
   width = "wide",
-  search = [],
+  search,
+  showNotifications,
   onSignOut,
   children
 }: AppShellProps) {
-  const t = useTranslations("dashboard.sidebar")
   const tShell = useTranslations("kumo.shell")
   const pathname = usePublicPathname()
-  const dedicatedIpv4 = useDedicatedIpv4Enabled()
-  const connectedApps = useConnectedAppsEnabled()
-
-  const groups: NavGroup[] = [
-    {
-      items: [
-        { label: t("dashboard"), href: kumoRoutes.home, icon: HouseIcon },
-        {
-          label: t("appstore"),
-          href: kumoRoutes.appStore,
-          icon: StorefrontIcon
-        }
-      ]
-    },
-    {
-      label: tShell("manage"),
-      items: [
-        {
-          label: t("appboxes"),
-          icon: HardDrivesIcon,
-          children: [
-            { label: t("appboxes"), href: kumoRoutes.appboxes },
-            { label: t("installed_apps"), href: kumoRoutes.installedApps },
-            { label: t("domains"), href: kumoRoutes.domains },
-            ...(dedicatedIpv4
-              ? [{ label: t("dedicated_ipv4"), href: kumoRoutes.dedicatedIpv4 }]
-              : [])
-          ]
-        },
-        {
-          label: t("account"),
-          icon: UserCircleIcon,
-          children: [
-            { label: t("profile"), href: kumoRoutes.profile },
-            { label: t("two_factor"), href: kumoRoutes.twoFactor },
-            { label: t("api_keys"), href: kumoRoutes.apiKeys },
-            ...(connectedApps
-              ? [{ label: t("connected_apps"), href: kumoRoutes.connectedApps }]
-              : []),
-            { label: t("abuse_reports"), href: kumoRoutes.abuseReports }
-          ]
-        },
-        { label: t("add_appbox"), href: "/", icon: PlusCircleIcon }
-      ]
-    },
-    {
-      label: tShell("help"),
-      items: [
-        {
-          label: t("service_status"),
-          href: "https://status.appbox.co/",
-          icon: PulseIcon,
-          external: true
-        },
-        {
-          label: t("support_billing"),
-          href: `${BILLING_BASE_URL}/`,
-          icon: LifebuoyIcon,
-          external: true
-        },
-        {
-          label: t("knowledgebase"),
-          href: `${BILLING_BASE_URL}/index.php?rp=/knowledgebase`,
-          icon: BookOpenIcon,
-          external: true
-        }
-      ]
-    }
-  ]
+  const { isAdmin } = useAuth()
+  const groups = useDashboardNav(isAdmin)
+  const searchGroups = useSearchGroups(useSiteSearch(), { ...search, isAdmin })
 
   const isActive = (link: NavLink) =>
     pathname === link.href || pathname.startsWith(`${link.href}/`)
-
-  const searchGroups: SearchGroup[] = [
-    ...search,
-    {
-      id: "pages",
-      label: tShell("goTo"),
-      items: groups.flatMap((group) =>
-        group.items.flatMap((item) =>
-          isSection(item)
-            ? item.children.map((child) => ({
-                id: `page-${child.href}`,
-                title: child.label,
-                context: item.label,
-                href: child.href,
-                external: child.external,
-                icon: <item.icon size={16} />
-              }))
-            : [
-                {
-                  id: `page-${item.href}`,
-                  title: item.label,
-                  href: item.href,
-                  external: item.external,
-                  icon: <item.icon size={16} />
-                }
-              ]
-        )
-      )
-    }
-  ]
 
   // The remembered state is for the desktop rail only. On small screens the
   // sidebar is a sheet that should start closed on every page.
@@ -464,7 +387,10 @@ export function AppShell({
   const [bar, setBar] = useState<HTMLElement | null>(null)
 
   return (
-    <QuickSearchProvider groups={searchGroups}>
+    <QuickSearchProvider
+      groups={searchGroups}
+      placeholder={tShell("searchPlaceholder")}
+    >
       {/*
         As on Cloudflare's dashboard: the sidebar sits on the page canvas, and
         when minimised it expands over the page while hovered or focused
@@ -554,26 +480,11 @@ export function AppShell({
           <header className="flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line px-3">
             <MobileSidebarTrigger />
             <div className="min-w-0 flex-1">
-              {title && (
-                <Breadcrumbs size="sm">
-                  <Breadcrumbs.Link href={kumoRoutes.home}>
-                    Appbox
-                  </Breadcrumbs.Link>
-                  <Breadcrumbs.Separator />
-                  {parents.map((parent) => (
-                    <Fragment key={parent.href}>
-                      <Breadcrumbs.Link href={parent.href}>
-                        {parent.label}
-                      </Breadcrumbs.Link>
-                      <Breadcrumbs.Separator />
-                    </Fragment>
-                  ))}
-                  <Breadcrumbs.Current>{title}</Breadcrumbs.Current>
-                </Breadcrumbs>
-              )}
+              {title && <Trail title={title} parents={parents} />}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <ThemeToggle />
+              {showNotifications && <NotificationsMenu />}
               <UserMenu user={user} onSignOut={onSignOut} />
             </div>
           </header>
@@ -587,7 +498,9 @@ export function AppShell({
           />
 
           <div className="@container/shell flex min-h-0 flex-1">
-            <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+            {/* The bottom padding here and on the right-hand column lets both
+                  scroll clear of the cookie button (consent-banner.css). */}
+            <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pt-6 pb-16 sm:px-8 sm:pt-8">
               {/* Padding sits outside the column so its max width is the content width. */}
               <div
                 className={cn(
@@ -608,7 +521,7 @@ export function AppShell({
                   that docking it does not squeeze the page. */}
             <aside
               ref={setRail}
-              className="hidden w-80 shrink-0 overflow-y-auto border-s border-kumo-line @min-[91rem]/shell:not-empty:block"
+              className="hidden w-80 shrink-0 overflow-y-auto border-s border-kumo-line pb-16 @min-[91rem]/shell:not-empty:block"
             />
           </div>
         </div>

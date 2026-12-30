@@ -7,10 +7,14 @@ import {
   ArrowsLeftRightIcon,
   ClockIcon,
   ProhibitIcon,
+  WarningCircleIcon,
   WarningIcon
 } from "@phosphor-icons/react"
 import type { CyloDetail } from "@/api/cylos/cylos"
-import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import {
+  INSTALL_DISPATCH_WINDOW_MS,
+  type InstalledApp
+} from "@/api/installed-apps/installed-apps"
 import type { JobProgressData } from "@/lib/websocket/types"
 import { useRelativeTime } from "../ui/short-date"
 
@@ -261,12 +265,15 @@ interface AppAlertsProps {
   app: InstalledApp
   cylo?: CyloDetail
   job?: JobProgressData
+  /** The install has run for so long that the app may be uninstalled. */
+  installStalled?: boolean
   showPayloadMessage?: boolean
 }
 
 /**
  * What is going on with the app or its Appbox right now: suspended, being
- * migrated, short of space, or in the middle of an install, update or removal.
+ * migrated, short of space, failed to install, in the middle of an install,
+ * update or removal, or stuck in an install.
  * Same states and wording as the older design, as plain notices in place of
  * its animated scenes.
  */
@@ -274,6 +281,7 @@ export function AppAlerts({
   app,
   cylo,
   job,
+  installStalled = false,
   showPayloadMessage = false
 }: AppAlertsProps) {
   const t = useTranslations("appboxmanager.appDetail")
@@ -358,6 +366,27 @@ export function AppAlerts({
     />
   ) : null
 
+  /* ── Failed install, with the API's reason, which is always in English ── */
+  const installFailedBanner =
+    app.status === "failed" ? (
+      <Banner
+        role="alert"
+        variant="error"
+        icon={<WarningCircleIcon weight="fill" />}
+        title={t("installFailedTitle")}
+        description={
+          <>
+            {app.install_failed_reason && (
+              <>
+                <bdi>{app.install_failed_reason}</bdi>{" "}
+              </>
+            )}
+            {t("installFailedDescription")}
+          </>
+        }
+      />
+    ) : null
+
   /* ── A live job takes priority over notices derived from the status ── */
   const config = STATE_CONFIG[app.status]
   let progressBanner: ReactNode = null
@@ -386,12 +415,33 @@ export function AppAlerts({
     )
   }
 
-  if (!lowQuotaBanner && !progressBanner) return null
+  const installStalledBanner = installStalled ? (
+    <Banner
+      role="status"
+      variant="alert"
+      icon={<ClockIcon weight="fill" />}
+      title={t("installStalledTitle")}
+      description={t("installStalledDescription", {
+        minutes: INSTALL_DISPATCH_WINDOW_MS / 60_000
+      })}
+    />
+  ) : null
+
+  if (
+    !lowQuotaBanner &&
+    !installFailedBanner &&
+    !progressBanner &&
+    !installStalledBanner
+  ) {
+    return null
+  }
 
   return (
     <div className="grid grid-cols-1 gap-3">
       {lowQuotaBanner}
+      {installFailedBanner}
       {progressBanner}
+      {installStalledBanner}
     </div>
   )
 }

@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2 第 2 天 - 你自己的 IPv4 地址，以及 Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Launch Week 2 第 2 天。你现在可以为 Appbox 购买专用 IPv4 地址，每月 €5，可用于全部应用，也可以只用于一个应用。我们还推出了 Coolify VPS，一款用来托管你自己的 Web 应用的应用。"
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2 第 2 天：你自己的 IPv4 地址，以及 Coolify
+
+现在每月支付 €5，你的 Appbox 就可以拥有一个专用 IPv4 地址。我们还推出了一款应用 Coolify VPS，让你可以托管自己的 Web 应用和数据库。
+
+## 专用 IPv4
+
+通常，你的 Appbox 会和同一台服务器上的其他 Appbox 共用服务器的 IPv4 地址。有了专用地址，这个地址就只供你自己使用：别人通过它连接你的应用，你的应用也通过它向外连接。
+
+我们去年[迁移到了自己的网络](/blog/network-upgrade-black-friday)，当时提到专用 IP 是我们接下来要做的事情之一。
+
+你可以决定这个地址用于 Appbox 上的全部应用，还是某一个应用：
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="为 Appbox 分配地址，可选择全部应用或单个应用" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### 全部应用
+
+你的应用仍然使用原来的端口，现在也可以通过这个地址访问。应用对应的网址（例如 `app.mybox.appboxes.co`）会改为指向这个地址，我们会相应地更新 DNS。
+
+你最多可以为这个地址设置 200 个自定义端口，并决定它们指向哪个应用。有些应用有自己通常使用的端口（例如 TeamSpeak 使用 UDP 端口 9987）。现在你可以把这个端口指向该应用，别人只用 IP 地址就能连接。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="将 UDP 端口 9987 转到 TeamSpeak 服务器" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### 单个应用
+
+这个地址由该应用独占，包括端口 80 和 443。
+
+这主要适合 VPS，因为你可以在这些标准端口上托管自己的 Web 服务器，再把域名的 `A` 记录指向该 IP 地址，就能通过域名访问。
+
+该应用使用的其他端口也都会对外公开，所以请确保所有管理页面和数据库页面都设有密码。
+
+## 如何获取
+
+1. 前往[附加项页面](https://billing.appbox.co/cart.php?gid=addons)，订购**Dedicated IPv4**，并选择要使用它的 Appbox。
+2. 付款后一分钟内，地址就会显示在仪表板的**专用 IPv4** 下。
+3. 点击**分配**，选择 Appbox，然后选择全部应用或某一个应用。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="仪表板中的两个地址，一个用于某个 Appbox 上的全部应用，另一个用于 Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+通常几秒钟内，你就可以通过这个地址访问应用。VPS 需要的时间更长：
+
+- **Linux VPS**：需要重启。你分配地址时，我们可以替你重启。
+- **Windows VPS**：最多需要 10 分钟，无需重启。但你需要在 Windows 防火墙中打开要使用的端口。
+
+首次分配地址时，你的应用当前所有传入和传出的连接都会断开，然后通过新地址重新连接。如果有大文件正在下载，或者有 IRC 会话，可以考虑等它们结束后再分配。
+
+## 订购之前
+
+- 现阶段，Appbox 必须位于阿姆斯特丹。
+- 目前还不能为这个地址设置反向 DNS。如果你需要用它来托管邮件服务器，请等我们加入这项功能。
+- 你可以通过工单取消这个地址。之后我们可能会把它分配给其他人，所以请先更新所有指向它的设置。
+
+关于端口、使用多个地址以及在 Appbox 之间移动地址的更多细节，请参阅[专用 IPv4 文档](/docs/platform/dedicated-ipv4)。
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) 是 Vercel、Netlify 和 Heroku 的开源替代品，由你自己托管。你可以在它的仪表板中让网站、Web 应用和数据库上线，Coolify 会负责部署和运行，并提供 HTTPS。
+
+你可以用它来：
+
+- 从 Git 仓库部署网站或应用。关联仓库后，Coolify 会构建并部署应用或网站。如果你通过 Coolify 的 GitHub App 关联仓库，每次推送时它都可以重新执行上述操作。它还可以从 Docker 镜像、Docker Compose 文件或 Dockerfile 部署。
+- 一键安装其他软件。你可以通过 Coolify 安装 360 多种服务，包括 WordPress、Ghost、n8n、Supabase 和 Umami。全部服务可以在 [Coolify 的目录](https://coolify.io/services)中查看。
+- 托管数据库（PostgreSQL、MySQL、MariaDB、MongoDB 和 Redis）。你还可以设置将它们备份到 S3（Redis 除外）。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Coolify 添加应用页面的一部分，上面有 Git 仓库、Dockerfile 和 Docker Compose 选项" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+只要 VPS 带得动（它有 8 GB RAM 和 4 个核心），以上这些你想托管多少都可以。每多托管一个应用或网站，都不会额外收费。
+
+我们会把它安装在一台单独的 Ubuntu VPS 上，这台 VPS 是你 Appbox 的一部分。你需要为它设置管理员邮箱和密码，并会获得 VPS 的 root SSH 访问权限。我们测试时，这个过程大约用了 4-8 分钟。
+
+它需要 8 个空闲的 App Slots，所以你至少需要 NG-3500 套餐。
+
+你托管的每个应用都有一个主机名，可以使用你的 Appbox 域名，也可以使用你自己的域名。你需要先在 Appbox 中把主机名添加到 VPS，然后在 Coolify 中设置。具体做法可以看我们的[示例指南](/docs/apps/coolify-deploying-web-apps)。
+
+默认只开放 SSH、HTTP 和 HTTPS。如果你想使用其他端口（例如托管游戏服务器），可以为 VPS 分配它自己的 IPv4 地址。这样一来，你的容器发布的任何端口都会对外公开，所以如果某个数据库只供你自己的应用使用，就不要发布它的端口。
+
+Coolify 会自动更新，你可以在它的设置中关闭自动更新。[Coolify VPS 文档](/docs/apps/coolify-vps)介绍了这一点，以及如何备份数据库。
+
+明天第 3 天，我们在这里再见。

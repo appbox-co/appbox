@@ -25,7 +25,7 @@
  *   violet.
  * - Cards sit on a soft shadow as well as their ring.
  *
- * The search bars keep Kumo's own look: see .kumo-search-surface below.
+ * The search bars keep some of Kumo's own look: see .kumo-search-surface below.
  */
 @theme {
   --radius-sm: 0.375rem;
@@ -182,34 +182,32 @@
 }
 
 /*
- * The search bars keep Kumo's own look, by request: the joined search and
- * filter bar with its tray, the sidebar's quick search and the home page's
- * search field. Their subtree gets Kumo's default tokens and corners back.
+ * The search bars keep Kumo's own corners and, in light mode, its neutral
+ * greys, by request: the joined search and filter bar with its tray, the
+ * sidebar's quick search and the home page's search field. In dark mode they
+ * take the theme's colours, because neutral greys look brown on blue-black.
  */
 .kumo-search-surface {
-  --color-kumo-brand: light-dark(
-    oklch(0.5772 0.2324 260),
-    color-mix(in oklch, oklch(0.5772 0.2324 260), black 10%)
-  );
-  --color-kumo-focus: light-dark(oklch(15% 0 0), oklch(93.5% 0 0));
-  --color-kumo-elevated: light-dark(oklch(98% 0 0), oklch(12% 0 0));
-  --color-kumo-base: light-dark(#fff, oklch(17% 0 0));
-  --color-kumo-control: light-dark(#fff, oklch(21% 0.006 285.885));
-  --color-kumo-line: light-dark(oklch(14.5% 0 0 / 0.1), oklch(32% 0 0));
-  --color-kumo-hairline: light-dark(oklch(93.5% 0 0), oklch(26.9% 0 0));
-  --color-kumo-fill: light-dark(oklch(92.2% 0 0), oklch(26.9% 0 0));
-  --color-kumo-tint: light-dark(oklch(97% 0 0), oklch(26.9% 0 0));
-  --text-color-kumo-default: light-dark(
-    oklch(21% 0.006 285.885),
-    oklch(97% 0 0)
-  );
-  --text-color-kumo-subtle: light-dark(oklch(55.6% 0 0), oklch(70.8% 0 0));
-  --text-color-kumo-placeholder: light-dark(oklch(70.8% 0 0), oklch(55.6% 0 0));
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
+}
+
+[data-mode="light"] .kumo-search-surface {
+  --color-kumo-brand: oklch(0.5772 0.2324 260);
+  --color-kumo-focus: oklch(15% 0 0);
+  --color-kumo-elevated: oklch(98% 0 0);
+  --color-kumo-base: #fff;
+  --color-kumo-control: #fff;
+  --color-kumo-line: oklch(14.5% 0 0 / 0.1);
+  --color-kumo-hairline: oklch(93.5% 0 0);
+  --color-kumo-fill: oklch(92.2% 0 0);
+  --color-kumo-tint: oklch(97% 0 0);
+  --text-color-kumo-default: oklch(21% 0.006 285.885);
+  --text-color-kumo-subtle: oklch(55.6% 0 0);
+  --text-color-kumo-placeholder: oklch(70.8% 0 0);
 }
 
 /*

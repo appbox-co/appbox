@@ -21,7 +21,7 @@ export interface StripApp {
 }
 
 /** Pinned apps first (in their saved order), then everything else installed. */
-export function toStripApps(
+function toStripApps(
   pinnedApps: PinnedApp[] = [],
   installedApps: InstalledApp[] = []
 ): StripApp[] {
@@ -53,19 +53,38 @@ export function toStripApps(
   return [...pinned, ...others]
 }
 
+/** Each Appbox's apps by its id. `pins` are in the same order as `cylos`. */
+export function stripAppsByCylo(
+  cylos: { id: number }[],
+  pins: (PinnedApp[] | undefined)[],
+  installedApps: InstalledApp[] = []
+): Map<number, StripApp[]> {
+  return new Map(
+    cylos.map((cylo, index) => [
+      cylo.id,
+      toStripApps(
+        pins[index],
+        installedApps.filter((app) => app.cylo_id === cylo.id)
+      )
+    ])
+  )
+}
+
 interface AppStripProps {
   apps: StripApp[]
   /** Accessible name for the list, e.g. "Apps on media-box". */
   label: string
   /** The page the strip is on, for the breadcrumbs of the app it opens. */
   from?: CrumbSource
+  /** False on a public page, where every preload loads the sign-in page. */
+  prefetch?: false
 }
 
 /**
  * One-click shortcuts to every app on an Appbox. Scrolls sideways when the
  * icons do not fit; the edge fade comes from Kumo's `data-overflowing` styles.
  */
-export function AppStrip({ apps, label, from }: AppStripProps) {
+export function AppStrip({ apps, label, from, prefetch }: AppStripProps) {
   const t = useTranslations("kumo.ui")
   const listRef = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState({ start: false, end: false })
@@ -155,6 +174,7 @@ export function AppStrip({ apps, label, from }: AppStripProps) {
                 render={
                   <Link
                     href={crumbHref(kumoRoutes.installedApp(app.id), from)}
+                    prefetch={prefetch}
                     aria-label={app.name}
                     className="flex size-7 cursor-pointer items-center justify-center overflow-hidden rounded-md bg-kumo-tint text-sm font-medium text-kumo-subtle no-underline ring ring-kumo-hairline outline-none hover:ring-2 hover:ring-kumo-brand focus-visible:ring-2 focus-visible:ring-kumo-brand"
                   />

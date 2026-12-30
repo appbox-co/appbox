@@ -5,9 +5,11 @@ import { useTranslations } from "next-intl"
 import { Badge, cn, LayerCard, LinkButton, Tabs } from "@cloudflare/kumo"
 import { CaretRightIcon } from "@phosphor-icons/react"
 import type { PlansData } from "@/components/ui/plans"
+import { Link } from "@/i18n/routing"
 import { trackBeginCheckout } from "@/lib/posthog"
+import { kumoRoutes } from "../kumo-routes"
 import { BILLING_BASE_URL } from "../shared"
-import { spaced } from "./catalogue"
+import { DEDICATED_IPV4_PRICE, spaced } from "./catalogue"
 
 type Group = PlansData["data"][number]
 type Plan = Group["plans"][number]
@@ -87,6 +89,8 @@ function PlanCard({
 }) {
   const t = useTranslations("kumo.home")
   const tPlans = useTranslations("plans")
+  const tIpv4 = useTranslations("kumo.ipv4")
+  const tBackups = useTranslations("appboxmanager.backups")
   const price = plan.pricing.EUR[cycle]
   const promotion =
     plan.promotion?.active && plan.promotion.applies_to.includes(cycle)
@@ -179,6 +183,10 @@ function PlanCard({
               ? tPlans("card.windows_vps_supported")
               : t("planAndUp", { plan: `NG-${WINDOWS_TIER}` })}
           </Spec>
+          <Spec label={tIpv4("title")}>
+            {t("addonPrice", { price: DEDICATED_IPV4_PRICE })}
+          </Spec>
+          <Spec label={tBackups("title")}>{t("backupsToSecond")}</Spec>
           {plan.raid && <Spec label="RAID">{plan.raid}</Spec>}
           {plan.number_of_disks ? (
             <Spec label={tPlans("card.disks")}>{plan.number_of_disks}</Spec>
@@ -188,9 +196,12 @@ function PlanCard({
           <div className="flex flex-wrap gap-1 border-t border-kumo-hairline pt-2 text-xs text-kumo-subtle">
             <span className="w-full">{t("notIncluded")}</span>
             {excluded.map((category) => (
-              <Badge key={category} variant="secondary">
-                {category}
-              </Badge>
+              <Link
+                key={category}
+                href={`${kumoRoutes.apps}?category=${encodeURIComponent(category)}`}
+              >
+                <Badge variant="secondary">{category}</Badge>
+              </Link>
             ))}
           </div>
         )}
