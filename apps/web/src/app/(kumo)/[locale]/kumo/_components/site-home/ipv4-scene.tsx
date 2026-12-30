@@ -86,8 +86,8 @@ export function Ipv4Scene({ icons }: { icons: AppIcons }) {
   const own = (index: number) => assigned && index === 0
 
   return (
-    <Stage width={620} height={570} sceneRef={sceneRef}>
-      <svg viewBox="0 0 620 570" className="ks-graph">
+    <Stage width={620} height={600} sceneRef={sceneRef}>
+      <svg viewBox="0 0 620 600" className="ks-graph">
         {APPS.map((app, index) => (
           <path
             key={app.name}

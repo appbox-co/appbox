@@ -132,8 +132,8 @@ export function BackupsScene() {
   }
 
   return (
-    <Stage width={620} height={640} sceneRef={sceneRef}>
-      <svg viewBox="0 0 620 640" className="ks-graph">
+    <Stage width={620} height={670} sceneRef={sceneRef}>
+      <svg viewBox="0 0 620 670" className="ks-graph">
         <path className="ks-wire ks-bridge" d={WIRE} />
         {(run.state === "uploading" || restore === "staging") && (
           <g className="ks-traffic">

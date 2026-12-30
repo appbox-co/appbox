@@ -156,7 +156,11 @@ export function Stage({
   )
 }
 
-/** A dialog open over the scene, laid out and sized as `ActionDialog` is. */
+/**
+ * A dialog open over the scene, laid out and sized as `ActionDialog` is, and
+ * near the top as Kumo places dialogs. There it stays clear of the fade at the
+ * bottom of the picture.
+ */
 export function SceneDialog({
   open,
   title,
@@ -173,7 +177,7 @@ export function SceneDialog({
   return (
     <div
       className={cn(
-        "ks-abs ks-dialog-pos inset-0 flex items-center justify-center",
+        "ks-abs ks-dialog-pos inset-0 flex items-start justify-center pt-5",
         !open && "ks-closed"
       )}
     >
