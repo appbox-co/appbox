@@ -7,6 +7,7 @@ import {
   type ReactNode,
   type RefObject
 } from "react"
+import { cn } from "@cloudflare/kumo"
 
 /** Waits, then keeps waiting while the scene is off screen. */
 export type Sleep = (ms: number) => Promise<void>
@@ -37,13 +38,16 @@ function watchVisibility(
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
+const pauseSvgs = (element: HTMLElement) =>
+  element.querySelectorAll("svg").forEach((svg) => svg.pauseAnimations())
+
 /** For animations that run by themselves (CSS, SVG): stop them off screen. */
 export function usePauseOffscreen(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const element = ref.current
     if (!element) return
     if (reducedMotion()) {
-      element.querySelectorAll("svg").forEach((svg) => svg.pauseAnimations())
+      pauseSvgs(element)
       return
     }
     return watchVisibility(element, () => {})
@@ -67,7 +71,11 @@ export function useSceneScript(
 
   useEffect(() => {
     const element = ref.current
-    if (!element || reducedMotion()) return
+    if (!element) return
+    if (reducedMotion()) {
+      pauseSvgs(element)
+      return
+    }
 
     let stopped = false
     let visible = false
@@ -145,5 +153,75 @@ export function Stage({
         {children}
       </div>
     </div>
+  )
+}
+
+/** A dialog open over the scene, laid out and sized as `ActionDialog` is. */
+export function SceneDialog({
+  open,
+  title,
+  description,
+  wide = false,
+  children
+}: {
+  open: boolean
+  title: string
+  description: string
+  wide?: boolean
+  children: ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        "ks-abs ks-dialog-pos inset-0 flex items-center justify-center",
+        !open && "ks-closed"
+      )}
+    >
+      <div
+        className={cn(
+          "ks-lift grid grid-cols-1 gap-5 rounded-xl bg-kumo-base px-6 py-5 text-kumo-default",
+          wide ? "w-[512px]" : "w-96"
+        )}
+      >
+        <div className="grid grid-cols-1 gap-1.5">
+          <h2 className="text-lg font-semibold">{title}</h2>
+          <p className="text-kumo-subtle">{description}</p>
+        </div>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+/** A dot that travels along `path`, or `back` from its end, over and over. */
+export function Packet({
+  path,
+  dur,
+  phase,
+  back = false,
+  r = 3.5,
+  className
+}: {
+  path: string
+  /** Seconds one trip takes. */
+  dur: number
+  /** Seconds into the trip at which it starts. */
+  phase: number
+  back?: boolean
+  r?: number
+  className?: string
+}) {
+  return (
+    <circle className={cn("ks-pkt", className)} r={r}>
+      <animateMotion
+        path={path}
+        dur={`${dur}s`}
+        begin={`${-phase}s`}
+        repeatCount="indefinite"
+        {...(back
+          ? { keyPoints: "1;0", keyTimes: "0;1", calcMode: "linear" }
+          : {})}
+      />
+    </circle>
   )
 }

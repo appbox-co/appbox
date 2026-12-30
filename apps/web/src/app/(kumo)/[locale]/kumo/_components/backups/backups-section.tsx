@@ -21,7 +21,6 @@ import {
   RUNNING_RESTORE_STATES,
   type BackupPlan,
   type BackupRun,
-  type BackupRunState,
   type RecoveryPoint
 } from "@/api/backups/backups"
 import {
@@ -45,6 +44,7 @@ import { LinesSkeleton } from "../ui/skeletons"
 import { PlanDialog, type PlanValues } from "./plan-dialog"
 import { RestoreDialog } from "./restore-dialog"
 import { RestoreStatus } from "./restore-status"
+import { RunStateBadge } from "./run-state-badge"
 
 /** A finished restore stays on the tab for a day. */
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -56,24 +56,6 @@ function useDateTime() {
       dateStyle: "medium",
       timeStyle: "short"
     })
-}
-
-function RunStateBadge({ state }: { state: BackupRunState }) {
-  const t = useTranslations("appboxmanager.backups")
-  // Running states are warnings, as Kumo shows an app that is changing.
-  const variant =
-    state === "complete"
-      ? "success"
-      : state === "failed"
-        ? "error"
-        : state === "skipped"
-          ? "neutral"
-          : "warning"
-  return (
-    <Badge variant={variant} appearance="dot">
-      {t(`runState.${state}`)}
-    </Badge>
-  )
 }
 
 function PlanRow({
