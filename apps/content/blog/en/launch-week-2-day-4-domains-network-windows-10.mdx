@@ -1,0 +1,72 @@
+---
+title: Launch Week 2 Day 4 - Main domains, Windows 10 VPS and network upgrades
+date: 2026-12-31 10:00:00
+excerpt: Day 4 of Launch Week 2. Host apps on your main domain, install a Windows 10 VPS, and read what we've upgraded on our network this year.
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2 Day 4: Main domains, Windows 10 VPS and network upgrades
+
+There are 3 updates for Day 4. You can now host apps on your main domain, there's a Windows 10 VPS you can install, and we've connected our network to 6 more internet exchanges and an additional provider.
+
+## Host apps on your main domain
+
+You can now host your site at `example.com` itself (previously this had to be at a subdomain, e.g. `blog.example.com` or `www.example.com`). This applies to any web app in the App Store that runs in a container, e.g. WordPress, Discourse, Nextcloud or a site you've built yourself using Nginx & PHP. It also works on an Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux or AlmaLinux VPS.
+
+When installing the app you select **Custom Domain**, your domain, and then **example.com itself** as the address. You then add an A record at your domain provider as prompted, and we provide the HTTPS certificate for this.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installing an app with Custom Domain selected and example.com itself as the address" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+For most apps you choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app. On a Linux VPS you can add it at any time under **Custom Domains** on the VPS's page. The VPS restarts once the certificate is ready, or you can untick the box and restart it yourself later from its page. We also show you the Nginx or Apache config to add to it.
+
+Redirects work for any domain you own, so you can use them for more than sending `www.example.com` to `example.com`. If you also have `example.net` you can send that to `example.com`, or send `photos.example.org` to an app you have at `immich.mybox.appboxes.co`. The rest of the URL is kept (`example.net/blog` opens `example.com/blog`), so if you've changed your domain name the old links still work.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Four redirects on an app: www.example.com to example.com, example.net to example.com, photos.example.org to immich.mybox.appboxes.co, and old.mybox.appboxes.co to new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+To add one, click **Add Redirect** on the app's page, choose the domain and where it should go, and add the A record it shows you. We provide the HTTPS certificate for these as well. You can add up to 10 per app, and they have to go to one of your own apps or domains on Appbox rather than a website hosted elsewhere. You can add them to a VPS as well (including Windows), and it doesn't restart for these.
+
+You can redirect your Appbox's addresses too, e.g. `old.mybox.appboxes.co` to `new.mybox.appboxes.co` if you've reinstalled an app under another name. We add the DNS record for these. It only works for addresses on the Appbox the app is on, and not for `mybox.appboxes.co` itself.
+
+If you host several small sites, you don't need an app and app slot for each of these any more. You can now add multiple domains to Nginx & PHP 8.3 (version 1.24 or later) and Lamp Stack. Click **Add Domain** on the app's page and add a subdomain or your main domain for each site (this can also be a subdomain of your Appbox, e.g. `blog.mybox.appboxes.co`). We provide the HTTPS certificates and the config to add for each one, and you then restart the app.
+
+There are [docs](/docs/platform/base-domains-and-redirects) for main domains and redirects, including what to do if the DNS check fails.
+
+## Windows 10 Pro VPS
+
+In March we launched a [Windows 11 VPS](/apps/windows-11-pro-vps). Some software still requires Windows 10, so you can now [install that](/apps/windows-10-pro-vps) as well and get a full desktop with admin rights, which you access via Remote Desktop (the details are on the app's page) or in your browser via the **Console** tab. Your Appbox files are on the `Z:` drive, so you can open the files from your other apps in Windows, and programs running on it continue when you turn off your own computer.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="The Windows 10 Pro desktop on an Appbox VPS" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+It has 6 CPUs and 12 GB of memory and takes up 10 app slots. If that isn't enough you can add boost slots (10% more CPU and memory for each).
+
+Some things to know before you install it:
+
+- Microsoft ended standard support for Windows 10 on 14 October 2025 and the image contains the last standard update, from that day. For security updates after that you need Microsoft's Extended Security Updates, which you'd have to arrange with them.
+- You also need your own Windows 10 Pro licence.
+- It requires an NG-18000 plan or larger, same as Windows 11.
+- The antivirus definitions in the image are old, so update those first in Windows Security.
+
+If your software works on Windows 11, use that VPS instead.
+
+## Network upgrades
+
+In November 2025 we moved to our own routers and connected to AMS-IX, one of the largest internet exchanges, at 100G. Since July this year we've connected to 6 others, one of which (Frys-IX) is also 100G.
+
+At an exchange, different networks connect to each other directly rather than via another network (and paying them to carry the traffic). If you stream or download content from your Appbox, or people access a website hosted on it, that traffic can go directly from us to the relevant network. Before we had our own network none of it did, as everything went through one provider. In early August it was 29% of the traffic leaving Appbox, and it's now 39%.
+
+The remainder goes via transit providers, who we pay to carry the traffic to any destination we don't connect to directly. In July we added an additional one, which is a Tier 1 network, so we now have 3 of these. Since then we've sent about 15% more traffic on average than in the months before. At peak we now send over 125% more than our old connection allowed.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Our highest outbound traffic is over 125% more than our old connection allowed. Appbox now has 7 internet exchanges and 3 transit providers." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Having our own network is also what allows us to do things like the [dedicated IPv4 addresses](/blog/launch-week-2-day-2-dedicated-ipv4) we launched on Tuesday. There's nothing you need to do for any of this as your apps already use it.
+
+Happy New Year from all of us at Appbox! See you back here tomorrow for Day 5.

@@ -1,7 +1,7 @@
 ---
 title: Install an app
 description: Install an app with the developer API, from choosing an Appbox to a running app.
-updated: 2026-11-03
+updated: 2027-01-01
 sort: 3
 ---
 
@@ -81,7 +81,7 @@ curl -s -X POST "$API/apps/install/validate" \
 
 Fix anything listed in `errors` until `valid` is `true`.
 
-Apps with `requires_domain` get a subdomain of the Appbox's own hostname, such as `jellyfin.mybox.appboxes.co`, unless you send a `domain`. To use your own domain instead, add `"domain": { "domain_id": ..., "subdomain": "media" }` and give the key `domains:read` and `domains:write`. Check the DNS first with `POST /apps/install/dns-check`.
+Apps with `requires_domain` get a subdomain of the Appbox's own hostname, such as `jellyfin.mybox.appboxes.co`, unless you send a `domain`. To use your own domain instead, add `"domain": { "domain_id": ..., "subdomain": "media" }`, or `"domain": { "domain_id": ..., "root_domain": true }` for the domain itself, and give the key `domains:read` and `domains:write`. Check the DNS first with `POST /apps/install/dns-check`.
 
 ## 5. Install
 

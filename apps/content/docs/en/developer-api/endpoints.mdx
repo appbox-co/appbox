@@ -1,7 +1,7 @@
 ---
 title: Endpoint reference
 description: Every developer API operation with the scopes it needs, its parameters and what it returns.
-updated: 2026-11-03
+updated: 2027-01-01
 sort: 4
 ---
 
@@ -13,7 +13,7 @@ Paths are relative to `https://api.appbox.co/developer/v1`. Every list takes `pa
 
 `GET /key` · no scope needed
 
-Returns the key's `id`, `name`, `key_prefix`, `scopes`, `created_at`, `expires_at` and `last_used_at`.
+Returns the key's `type` (`api_key`), `id`, `name`, `key_prefix`, `scopes`, `created_at`, `expires_at` and `last_used_at`.
 
 ## Appboxes
 
@@ -70,7 +70,9 @@ Each app has `id`, `name`, `publisher`, `short_description`, `type` (`docker` or
 
 `GET /catalog/apps/{id}` · `catalog:read`
 
-Adds `description`, `website_url`, `documentation_url`, `default_subdomain`, `supports_multiple_domains`, `preinstall_notes`, `postinstall_notes` and its `versions`. Each version has `id`, `version`, `is_default`, `deprecated`, `deprecation_message` and `app_slots`.
+Adds `description`, `website_url`, `documentation_url`, `default_subdomain`, `supports_multiple_domains`, `preinstall_notes`, `postinstall_notes` and its `versions`. Each version has `id`, `version`, `is_default`, `deprecated`, `deprecation_message`, `app_slots`, `memory_gb` and `cpus`.
+
+`memory_gb` and `cpus` are what the app gets on an Appbox with a `resource_multiplier` of 1. They're `null` when the app has no limit of its own.
 
 ### Get the fields an install needs
 
@@ -104,7 +106,12 @@ Defaults that Appbox fills in itself aren't listed.
   "data": [
     {
       "id": 5821,
-      "app": { "id": 87, "name": "Jellyfin", "icon_url": "https://..." },
+      "app": {
+        "id": 87,
+        "name": "Jellyfin",
+        "type": "docker",
+        "icon_url": "https://..."
+      },
       "appbox_id": 1234,
       "version": "10.11.2",
       "latest_version": "10.11.2",
@@ -130,7 +137,7 @@ Defaults that Appbox fills in itself aren't listed.
 }
 ```
 
-`status` is one of `installing`, `uninstalling`, `updating`, `frozen`, `running` or `stopped`. `app_slots` includes boost slots. `domain` and `url` are only included when the key has `domains:read`. `fields` holds the app's non-secret settings, as the dashboard shows them.
+`status` is one of `installing`, `uninstalling`, `updating`, `frozen`, `running` or `stopped`. `app.type` is `docker`, or `vm` for a VPS. `app_slots` includes boost slots. `domain` and `url` are only included when the key has `domains:read`. `fields` holds the app's non-secret settings, as the dashboard shows them.
 
 ### Get an installed app
 
@@ -142,14 +149,14 @@ Returns one app in the same shape. Poll this after installing or changing an app
 
 `POST /apps` · `apps:install` · accepts `Idempotency-Key`
 
-| Body field    | Required | Description                                                                                                              |
-| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `app_id`      | Yes      | The app's id from the catalog.                                                                                           |
-| `appbox_id`   | Yes      | The Appbox to install on.                                                                                                |
-| `version_id`  | No       | Defaults to the app's default version.                                                                                   |
-| `fields`      | No       | Install fields by `name`, from the install schema.                                                                       |
-| `domain`      | No       | `{ "domain_id": ..., "subdomain": "..." }`. Apps that need a domain default to a subdomain of the Appbox's own hostname. |
-| `boost_slots` | No       | Boost slots to add at install. Above 0 needs `apps:boost`.                                                               |
+| Body field    | Required | Description                                                                                                                                                                                                         |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app_id`      | Yes      | The app's id from the catalog.                                                                                                                                                                                      |
+| `appbox_id`   | Yes      | The Appbox to install on.                                                                                                                                                                                           |
+| `version_id`  | No       | Defaults to the app's default version.                                                                                                                                                                              |
+| `fields`      | No       | Install fields by `name`, from the install schema.                                                                                                                                                                  |
+| `domain`      | No       | `{ "domain_id": ..., "subdomain": "..." }`, or `{ "domain_id": ..., "root_domain": true }` for a domain itself, such as `example.com`. Apps that need a domain default to a subdomain of the Appbox's own hostname. |
+| `boost_slots` | No       | Boost slots to add at install. Above 0 needs `apps:boost`.                                                                                                                                                          |
 
 A `domain` under one of your own domains also needs `domains:read` and `domains:write`.
 
@@ -196,10 +203,10 @@ Takes the same body as `POST /apps`. Field problems come back as `"valid": false
 
 `POST /apps/install/dns-check` · `apps:install`, `domains:read`, `domains:write` · 60 checks per 5 minutes per account
 
-| Body field  | Description                                |
-| ----------- | ------------------------------------------ |
-| `appbox_id` | The Appbox you'll install on.              |
-| `domain`    | `{ "domain_id": ..., "subdomain": "..." }` |
+| Body field  | Description                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| `appbox_id` | The Appbox you'll install on.                                                              |
+| `domain`    | `{ "domain_id": ..., "subdomain": "..." }`, or `{ "domain_id": ..., "root_domain": true }` |
 
 ```json
 {
@@ -284,24 +291,83 @@ Each domain has `id`, `domain`, `type`, `parent_domain_id`, `platform_managed`, 
 
 `POST /apps/{id}/domains/dns-check` · `apps:update`, `domains:read`, `domains:write` · 60 checks per 5 minutes per account
 
-Takes `{ "domain_id": ..., "subdomain": "..." }` and returns the same result as the install DNS check.
+Takes `{ "domain_id": ..., "subdomain": "..." }` or `{ "domain_id": ..., "root_domain": true }`, and returns the same result as the install DNS check.
 
 ### Attach a domain
 
 `POST /apps/{id}/domains` · `apps:update`, `domains:read`, `domains:write`
 
-| Body field  | Description                                         |
-| ----------- | --------------------------------------------------- |
-| `domain_id` | One of your domains, or your Appbox's own hostname. |
-| `subdomain` | A single DNS label, such as `shop`.                 |
+| Body field    | Description                                                                          |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `domain_id`   | One of your domains, or your Appbox's own hostname.                                  |
+| `subdomain`   | A single DNS label, such as `shop`.                                                  |
+| `root_domain` | `true` to use the domain itself instead of a subdomain. Only for a domain you added. |
+| `restart_vps` | For a VPS, whether it may restart now. Defaults to `true`.                           |
 
-Creates the subdomain and points it at the app. Its DNS must already resolve to the app's server unless Appbox manages the domain's DNS; otherwise you get `400 dns_verification_failed`. Returns the new domain.
+Send either `subdomain` or `root_domain`. The name's DNS must already resolve to the app's server unless Appbox manages the domain's DNS; otherwise you get `400 dns_verification_failed`. Returns the new domain.
+
+Apps with `supports_multiple_domains` can have several domains. On a web server such as Nginx & PHP 8.3 or Lamp Stack, each one can be its own site.
+
+A VPS restarts to get the certificate for a name on a domain you added, and everything running on it stops until it's back up. It happens by itself once the certificate is ready. To choose the moment yourself, send `"restart_vps": false`, wait ten minutes, then restart the VPS with `POST /apps/{id}/restart`.
 
 ### Detach a domain
 
 `DELETE /apps/{id}/domains/{domain_id}` · `apps:update`, `domains:delete`
 
+| Query parameter | Description                                                |
+| --------------- | ---------------------------------------------------------- |
+| `restart_vps`   | For a VPS, whether it may restart now. Defaults to `true`. |
+
 Returns `{ "id": ..., "app_instance_id": ..., "detached": true }`. The primary domain can't be detached (`403 not_allowed`).
+
+A VPS also restarts when you detach a name on a domain you added. Take the name out of the web server's configuration inside the VPS first. Its certificate is removed too, and Nginx or Apache won't start while a site still points at it.
+
+## Redirects
+
+A redirect sends visitors of one name to another, over HTTPS and with the path kept. An app can have up to 10. Adding or removing one never restarts a VPS. See [Base domains and redirects](/docs/platform/base-domains-and-redirects).
+
+### List an app's redirects
+
+`GET /apps/{id}/redirects` · `apps:read`, `domains:read`
+
+```json
+{
+  "data": [
+    {
+      "id": 914,
+      "domain": "www.example.com",
+      "redirect_to": "example.com",
+      "created_at": "2027-01-01 10:12:31"
+    }
+  ],
+  "pagination": { "page": 1, "per_page": 25, "total": 1, "total_pages": 1 }
+}
+```
+
+### Check DNS before adding a redirect
+
+`POST /apps/{id}/redirects/dns-check` · `apps:update`, `domains:read`, `domains:write` · 60 checks per 5 minutes per account
+
+Takes `{ "domain_id": ..., "subdomain": "..." }` or `{ "domain_id": ..., "root_domain": true }`, and returns the same result as the install DNS check.
+
+### Add a redirect
+
+`POST /apps/{id}/redirects` · `apps:update`, `domains:read`, `domains:write`
+
+| Body field              | Description                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------- |
+| `domain_id`             | The domain of the name to redirect: one you added, or the hostname of the Appbox the app is on. |
+| `subdomain`             | A single DNS label, such as `www`.                                                              |
+| `root_domain`           | `true` to redirect the domain itself instead of a subdomain. Only for a domain you added.       |
+| `redirect_to_domain_id` | The `id` of the domain or app hostname to send visitors to.                                     |
+
+Send either `subdomain` or `root_domain`. Except for a name under your Appbox's own hostname, its DNS must already resolve to the app's server. Returns the new redirect.
+
+### Remove a redirect
+
+`DELETE /apps/{id}/redirects/{redirect_id}` · `apps:update`, `domains:delete`
+
+Returns `{ "id": ..., "app_instance_id": ..., "removed": true }`.
 
 ## Domains
 
@@ -315,7 +381,9 @@ Returns `{ "id": ..., "app_instance_id": ..., "detached": true }`. The primary d
 | `app_instance_id` | Only domains attached to this app. |
 | `search`          | Case-insensitive substring.        |
 
-`platform_managed` is `true` for domains under an Appbox platform domain, such as `mybox.appboxes.co`.
+`platform_managed` is `true` for domains under an Appbox platform domain, such as `mybox.appboxes.co`. `redirect_to` is set when the name is a redirect, and `null` otherwise.
+
+An app or redirect on a domain itself has its own entry in the list. Its `type` is `subdomain` and its `domain` is the same as the base domain's.
 
 ### Get a domain
 
@@ -342,6 +410,195 @@ Takes `{ "domain_id": ..., "subdomain": "..." }` and returns `domain`, `availabl
 `DELETE /domains/{id}` · `domains:delete`
 
 Only base domains with no subdomains and no attached app can be deleted. Detach and delete the subdomains first. Platform domains can't be deleted.
+
+## Dedicated IPv4
+
+You order and cancel addresses in the dashboard. With the API you choose what they serve. [Dedicated IPv4](/docs/platform/dedicated-ipv4) explains the difference between an address for a whole Appbox and one for a single app.
+
+### List your addresses
+
+`GET /dedicated-ips` · `dedicated_ips:read`
+
+| Query parameter | Description                             |
+| --------------- | --------------------------------------- |
+| `appbox_id`     | Only addresses assigned to this Appbox. |
+
+```json
+{
+  "data": [
+    {
+      "id": 41,
+      "address": "203.0.113.10",
+      "appbox_id": 1234,
+      "app_instance_id": null,
+      "is_primary": true,
+      "suspended": false,
+      "removal_pending": false,
+      "assigned_at": "2026-12-29 14:02:11",
+      "ports": [
+        {
+          "id": 7,
+          "protocol": "tcp",
+          "port_from": 25565,
+          "port_to": 25565,
+          "target_port": 25565,
+          "app_instance_id": 5821
+        }
+      ]
+    }
+  ],
+  "pagination": { "page": 1, "per_page": 25, "total": 1, "total_pages": 1 }
+}
+```
+
+- `appbox_id` is `null` when the address isn't assigned. `app_instance_id` is `null` when it serves the whole Appbox.
+- `suspended` means an invoice is overdue. You can't assign the address until it's paid.
+- `removal_pending` means the server it was on is still releasing it. Try again in a few minutes.
+
+### Assign an address
+
+`POST /dedicated-ips/{id}/assign` · `dedicated_ips:write`
+
+| Body field        | Required | Description                                                         |
+| ----------------- | -------- | ------------------------------------------------------------------- |
+| `appbox_id`       | Yes      | An Appbox in Amsterdam (AMS3).                                      |
+| `app_instance_id` | No       | Give the address to this app alone.                                 |
+| `primary`         | No       | `true` to make it the primary address. The first address always is. |
+
+Returns the address with two more fields, as do the primary and unassign requests:
+
+- `applied` is `false` when the server couldn't be told at once. It applies the change within ten minutes.
+- `vps_restart_needed` is `true` for a Linux VPS, which takes the change at its next restart. The API doesn't restart it for you. If `applied` is `false`, wait ten minutes before you do.
+
+A Docker app has the address within seconds, and a Windows VPS within about ten minutes.
+
+The first address of an Appbox or app becomes its primary one, and so does any address you assign with `primary`. New outbound connections then use it, and open ones are cut. A whole Appbox's web addresses move to its primary address. When it replaces another primary, they can be unreachable for up to ten minutes.
+
+### Make an address primary
+
+`POST /dedicated-ips/{id}/primary` · `dedicated_ips:write`
+
+New outbound connections use the primary address, and open connections are cut. When the address serves a whole Appbox, the Appbox's web addresses move to it too. They can be unreachable for up to ten minutes, until the DNS change reaches everyone.
+
+### Unassign an address
+
+`POST /dedicated-ips/{id}/unassign` · `dedicated_ips:delete`
+
+Anything that connects to the address stops working. The address stays yours, so you can assign it again. While other addresses serve the same Appbox or app, make one of those primary before you unassign the primary one.
+
+### Open a custom port
+
+`POST /dedicated-ips/{id}/ports` · `dedicated_ips:write`
+
+| Body field        | Required | Description                                                 |
+| ----------------- | -------- | ----------------------------------------------------------- |
+| `protocol`        | Yes      | `tcp` or `udp`.                                             |
+| `port_from`       | Yes      | The port, or the first port of a range.                     |
+| `port_to`         | No       | The last port of a range.                                   |
+| `app_instance_id` | Yes      | The app that gets the traffic.                              |
+| `target_port`     | No       | The app's port, when it's a different one. Not for a range. |
+
+This is for an address that serves a whole Appbox. An address assigned to one app already opens all of that app's ports. TCP ports 80 and 443 can't be forwarded. Returns the port with `applied`.
+
+### Close a custom port
+
+`DELETE /dedicated-ips/{id}/ports/{port_id}` · `dedicated_ips:delete`
+
+Returns `{ "id": ..., "dedicated_ip_id": ..., "removed": true, "applied": true }`.
+
+## Backups
+
+These manage the same backups as the **Backups** tab on an Appbox's page. [Backups](/docs/platform/backups) covers what is backed up and how much space the destination needs. `{id}` is always the Appbox being backed up.
+
+### List backup schedules
+
+`GET /appboxes/{id}/backup-schedules` · `backups:read`
+
+Each schedule has the fields you can set below, plus `id`, `appbox_id`, `paused` and `created_at`.
+
+### Create a backup schedule
+
+`POST /appboxes/{id}/backup-schedules` · `backups:write`
+
+| Body field                                  | Required | Description                                                                                                                                                                |
+| ------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                      | Yes      | A name for the schedule.                                                                                                                                                   |
+| `destination_appbox_id`                     | Yes      | Another of your Appboxes, which keeps the backups.                                                                                                                         |
+| `selection`                                 | No       | What to back up: `{ "app_instance_ids": [...], "paths": [...] }`, with 1 to 100 apps and paths in all. Paths start with `/home`. Leave it out to back up the whole Appbox. |
+| `frequency`                                 | No       | `hourly`, `daily` or `weekly`. Defaults to `daily`.                                                                                                                        |
+| `time`                                      | No       | `HH:MM`. Defaults to `03:00`. Hourly schedules only use the minutes.                                                                                                       |
+| `weekday`                                   | No       | For weekly schedules, `1` (Monday) to `7`. Defaults to `1`.                                                                                                                |
+| `timezone`                                  | No       | Such as `Europe/Amsterdam`. Defaults to `UTC`.                                                                                                                             |
+| `keep_daily`, `keep_weekly`, `keep_monthly` | No       | How many backups to keep. They default to `7`, `4` and `3`.                                                                                                                |
+
+The response also has `preparing_destination`, which is `true` while the destination is being set up. The first backup starts by itself after that.
+
+### Change a backup schedule
+
+`PATCH /appboxes/{id}/backup-schedules/{schedule_id}` · `backups:write`
+
+Takes the same fields, except `destination_appbox_id`, and `paused` to pause or resume the schedule. Fields you leave out keep their value.
+
+Lowering a `keep_` number, or changing an hourly schedule to daily or weekly, deletes the backups that no longer fit after the next one runs. That needs `backups:delete` too.
+
+### Delete a backup schedule
+
+`DELETE /appboxes/{id}/backup-schedules/{schedule_id}` · `backups:delete`
+
+Returns `{ "id": ..., "deleted": true, "backups_kept": true }`. The backups it made stay on the destination and can still be restored.
+
+### Back up now
+
+`POST /appboxes/{id}/backup-schedules/{schedule_id}/run` · `backups:write`
+
+Starts a backup and returns it. Its `state` is `skipped` when another backup or a restore was already running. For each day, the last backup is the one that's kept, so on a daily or weekly schedule this replaces an earlier backup from the same day.
+
+### List backups
+
+`GET /appboxes/{id}/backups` · `backups:read`
+
+| Query parameter | Description                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| `schedule_id`   | Only backups from this schedule.                                                                          |
+| `restorable`    | `true` lists every backup you can restore. Without it you get the latest 200, including ones that failed. |
+
+Newest first. Each backup has `id`, `appbox_id`, `schedule_id`, `schedule_name`, `state`, `restorable`, `selection`, `error_code`, `created_at` and `finished_at`. `state` is one of `queued`, `capturing`, `uploading`, `verifying`, `complete`, `failed`, `skipped` or `unknown`.
+
+### List a folder in a backup
+
+`GET /appboxes/{id}/backups/{backup_id}/files` · `backups:read`
+
+| Query parameter | Description                                                                       |
+| --------------- | --------------------------------------------------------------------------------- |
+| `path`          | The folder to list. Defaults to `/`, which also returns the `apps` in the backup. |
+
+When `pending` is `true`, the server is still reading the folder: repeat the request after a few seconds. Each of the `entries` has `name`, `path`, `type`, `size`, `modified_at` and `app_instance_id`. When `truncated` is `true`, the folder has more in it than the list shows.
+
+### Restore files or an app
+
+`POST /appboxes/{id}/restores` · `backups:restore`
+
+| Body field            | Description                                                              |
+| --------------------- | ------------------------------------------------------------------------ |
+| `backup_id`           | A backup with `restorable` set to `true`.                                |
+| `paths`               | Up to 100 files and folders, by the `path` they have in the folder list. |
+| `app_instance_id`     | The app to restore. It has to be installed still.                        |
+| `confirm_appbox_name` | The Appbox's `name`. Required with `app_instance_id`.                    |
+
+Send either `paths` or `app_instance_id`:
+
+- `paths` copies the files into a new folder on the Appbox and changes nothing else.
+- `app_instance_id` stops the app and puts it back as it was in the backup. What the app has now is replaced, and you can't undo that.
+
+While a backup or another restore of the Appbox runs, you get `409 not_ready`. You can only restore a whole Appbox in the dashboard.
+
+### Follow a restore
+
+`GET /appboxes/{id}/restores/{restore_id}` · `backups:read`
+
+`GET /appboxes/{id}/restores` lists the latest 50, newest first.
+
+`state` is one of `staging`, `ready`, `restoring`, `checking`, `complete`, `failed` or `unknown`. `progress` has the `phase`, `bytes_done` and `bytes_total` while the restore runs. For files, `folder` says where they are in the Appbox's home folder.
 
 ## Custom tables
 
