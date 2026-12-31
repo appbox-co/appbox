@@ -337,12 +337,15 @@ export function RedirectsCard({
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteTarget(null),
-      onError: (error) => {
-        toast.error(errorMessage(error, t("redirectsRemoveFailed")))
+    deleteMutation.mutate(
+      { id: deleteTarget.id },
+      {
+        onSuccess: () => setDeleteTarget(null),
+        onError: (error) => {
+          toast.error(errorMessage(error, t("redirectsRemoveFailed")))
+        }
       }
-    })
+    )
   }
 
   return (
