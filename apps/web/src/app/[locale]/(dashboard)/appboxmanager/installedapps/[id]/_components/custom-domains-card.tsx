@@ -368,12 +368,15 @@ export function CustomDomainsCard({
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteTarget(null),
-      onError: () => {
-        toast.error(t("customDomainsDeleteFailed"))
+    deleteMutation.mutate(
+      { id: deleteTarget.id },
+      {
+        onSuccess: () => setDeleteTarget(null),
+        onError: () => {
+          toast.error(t("customDomainsDeleteFailed"))
+        }
       }
-    })
+    )
   }
 
   const columns = useMemo<ColumnDef<InstanceDomain>[]>(
