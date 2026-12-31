@@ -34,6 +34,8 @@ export interface InstanceDomain {
 export type AddInstanceDomainPayload = DomainHostBody & {
   domain_id: number
   cylo_id: number
+  /** False leaves restarting a VPS to the customer. It restarts by default. */
+  restart_vm?: boolean
 }
 
 /**
@@ -155,11 +157,16 @@ export async function getInstanceDomainConfig(
   )
 }
 
+/** `restartVm` false leaves restarting a VPS to the customer. */
 export async function deleteInstanceDomain(
   instanceId: number,
-  domainId: number
+  domainId: number,
+  restartVm = true
 ): Promise<void> {
-  return apiDelete(`domains/instance/${instanceId}/${domainId}`)
+  return apiDelete(
+    `domains/instance/${instanceId}/${domainId}`,
+    restartVm ? {} : { params: { restart_vm: "0" } }
+  )
 }
 
 export async function listInstanceRedirects(

@@ -2,8 +2,8 @@
 
 import { useCallback, useMemo, useState, type KeyboardEvent } from "react"
 import { useTranslations } from "next-intl"
-import { Banner, Button, Dialog, InputGroup } from "@cloudflare/kumo"
-import { PlusIcon, WarningIcon, XIcon } from "@phosphor-icons/react"
+import { Button, Dialog, InputGroup } from "@cloudflare/kumo"
+import { PlusIcon, XIcon } from "@phosphor-icons/react"
 import { toast } from "sonner"
 import {
   checkSubdomainDns,
@@ -19,8 +19,10 @@ import {
   type InstanceDomain,
   type InstanceDomainConfigResponse
 } from "@/api/domains/hooks/use-domains"
+import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { useAuth } from "@/providers/auth-provider"
+import { canRestart, RestartOption } from "../dedicated-ipv4/restart-option"
 import { BaseDomainSelector } from "../install/base-domain-selector"
 import { DnsVerificationPanel } from "../install/dns-verification-panel"
 import { HostModeToggle } from "../install/host-mode-toggle"
@@ -46,18 +48,14 @@ function isCustomDomain(domain: string): boolean {
  * design unchanged; only what it renders differs.
  */
 export function CustomDomains({
-  appId,
-  cyloId,
-  appState,
-  appEnabled,
+  app,
   isVmApp
 }: {
-  appId: number
-  cyloId: number
-  appState: number
-  appEnabled: boolean
+  app: InstalledApp
   isVmApp: boolean
 }) {
+  const appId = app.id
+  const cyloId = app.cylo_id
   const t = useTranslations("appboxmanager.appDetail")
   const tCommon = useTranslations("kumo.common")
   const tAppstore = useTranslations("appstore")
@@ -76,6 +74,8 @@ export function CustomDomains({
   const [configData, setConfigData] =
     useState<InstanceDomainConfigResponse | null>(null)
   const [copiedItem, setCopiedItem] = useState<string | null>(null)
+  // Whether to restart a VPS along with the domain being added or removed.
+  const [restartVm, setRestartVm] = useState(true)
 
   const [subdomain, setSubdomain] = useState("")
   const [rootDomain, setRootDomain] = useState(false)
@@ -117,19 +117,20 @@ export function CustomDomains({
       : subdomain.trim()
         ? `${subdomain.trim()}.${selectedDomain.domain}`
         : ""
-  const addWillRestartVm =
+  const addNeedsVmRestart =
     isVmApp &&
     Boolean(userParentDomain && selectedParentDomain) &&
     selectedParentDomain !== userParentDomain
   const deleteDomainValue = deleteTarget?.domain.toLowerCase() ?? ""
-  const deleteWillRestartVm =
+  const deleteNeedsVmRestart =
     isVmApp &&
     Boolean(userParentDomain && deleteDomainValue) &&
     !(
       deleteDomainValue === userParentDomain ||
       deleteDomainValue.endsWith(`.${userParentDomain}`)
     )
-  const canManageDomains = appState === 1 && appEnabled
+  const canManageDomains = app.state === 1 && app.enabled
+  const restartNow = restartVm && canRestart(app)
 
   // The base domain picker reloads its list whenever these change identity,
   // so they are kept stable between renders.
@@ -249,7 +250,8 @@ export function CustomDomains({
       const created = await addMutation.mutateAsync({
         ...domainHostBody(trimmedSubdomain, { rootDomain: onRootDomain }),
         domain_id: parsedDomainId,
-        cylo_id: cyloId
+        cylo_id: cyloId,
+        restart_vm: restartNow
       })
 
       setAddOpen(false)
@@ -274,12 +276,15 @@ export function CustomDomains({
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteOpen(false),
-      onError: () => {
-        toast.error(t("customDomainsDeleteFailed"))
+    deleteMutation.mutate(
+      { id: deleteTarget.id, restartVm: restartNow },
+      {
+        onSuccess: () => setDeleteOpen(false),
+        onError: () => {
+          toast.error(t("customDomainsDeleteFailed"))
+        }
       }
-    })
+    )
   }
 
   /**
@@ -321,6 +326,7 @@ export function CustomDomains({
             disabled={!canManageDomains}
             onClick={() => {
               if (!canManageDomains) return
+              setRestartVm(true)
               setAddOpen(true)
             }}
           >
@@ -340,6 +346,7 @@ export function CustomDomains({
           }}
           onDelete={(domain) => {
             setDeleteTarget(domain)
+            setRestartVm(true)
             setDeleteOpen(true)
           }}
         />
@@ -443,11 +450,12 @@ export function CustomDomains({
                 {subdomainError && <FieldError>{subdomainError}</FieldError>}
               </div>
 
-              {addWillRestartVm && (
-                <Banner
-                  variant="alert"
-                  icon={<WarningIcon weight="fill" />}
-                  description={t("customDomainsVmRestartWarning")}
+              {addNeedsVmRestart && (
+                <RestartOption
+                  app={app}
+                  laterHint={t("customDomainsRestartLaterAdd")}
+                  checked={restartVm}
+                  onCheckedChange={setRestartVm}
                 />
               )}
 
@@ -522,11 +530,12 @@ export function CustomDomains({
               )}
             </Dialog.Description>
           </div>
-          {deleteWillRestartVm && (
-            <Banner
-              variant="alert"
-              icon={<WarningIcon weight="fill" />}
-              description={t("customDomainsVmRestartWarning")}
+          {deleteNeedsVmRestart && (
+            <RestartOption
+              app={app}
+              laterHint={t("customDomainsRestartLaterRemove")}
+              checked={restartVm}
+              onCheckedChange={setRestartVm}
             />
           )}
           <div className="flex justify-end gap-2">

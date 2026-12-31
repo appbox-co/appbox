@@ -350,12 +350,15 @@ function RedirectsPanel({
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
     setDeleteError(undefined)
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteOpen(false),
-      onError: (error) => {
-        setDeleteError(errorMessage(error, t("redirectsRemoveFailed")))
+    deleteMutation.mutate(
+      { id: deleteTarget.id },
+      {
+        onSuccess: () => setDeleteOpen(false),
+        onError: (error) => {
+          setDeleteError(errorMessage(error, t("redirectsRemoveFailed")))
+        }
       }
-    })
+    )
   }
 
   return (
