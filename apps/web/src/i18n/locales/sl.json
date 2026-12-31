@@ -1634,6 +1634,8 @@
       "anotherAppbox": "drug Appbox",
       "paused": "Začasno ustavljeno",
       "expired": "Odstranjeno po pravilih hrambe",
+      "covers": "Samo {items}",
+      "coversGone": "{count, plural, one {# aplikacija, ki ni več nameščena} two {# aplikaciji, ki nista več nameščeni} few {# aplikacije, ki niso več nameščene} other {# aplikacij, ki niso več nameščene}}",
       "showMore": "Prikaži še {count}",
       "destinations": "Cilji",
       "emptyTitle": "Varnostnih kopij še ni",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox, na katerega se shranjujejo varnostne kopije",
         "destinationPlaceholder": "Izberite Appbox",
         "destinationHint": "Varnostne kopije zasedejo prostor v shrambi ciljnega Appboxa. Ne zasedejo mesta za aplikacije.",
+        "what": "Kaj naj vsebuje varnostna kopija",
+        "whatAll": "Celoten Appbox",
+        "whatAllHint": "Vaša domača mapa in vse vaše aplikacije, tudi tiste, ki jih namestite pozneje.",
+        "whatSome": "Nekatere aplikacije in mape",
+        "whatSomeHint": "Samo aplikacije in mape, ki jih izberete tukaj.",
+        "loadingApps": "Nalaganje vaših aplikacij…",
+        "apps": "Aplikacije",
+        "appsHint": "Kopirajo se lastni podatki aplikacije. Če aplikacija hrani datoteke v drugi mapi, na primer storage, izberite tudi to mapo.",
+        "folders": "Mape",
+        "openFolder": "Trenutna mapa",
+        "loadingFolders": "Nalaganje map…",
+        "foldersFailed": "Te mape ni bilo mogoče odpreti. Čez trenutek poskusite znova.",
+        "noFolders": "Tukaj ni nobene mape.",
+        "tooMany": "Izberete lahko največ {max} aplikacij in map.",
         "schedule": "Urnik",
         "frequency": "Kako pogosto",
         "hourly": "Vsako uro",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Obnovitev",
         "dialogDescription": "Iz varnostne kopije, ustvarjene {time}, shranjene na Appboxu {destination}.",
         "chooseLabel": "Kaj želite obnoviti",
+        "notWhole": "Ta varnostna kopija vsebuje samo nekatere vaše aplikacije in mape, zato iz nje ne morete obnoviti celotnega Appboxa.",
         "mode": {
           "files": {
             "title": "Datoteke in mape",
@@ -1863,6 +1880,7 @@
         "destination_full": "Ciljnemu Appboxu je zmanjkovalo prostora na disku, zato so bile njegove aplikacije ustavljene in te varnostne kopije ni mogel sprejeti. Sprostite nekaj prostora na njem in nato znova zaženite varnostno kopiranje. Podatke z njega lahko obnovite, ko njegove aplikacije tečejo.",
         "destination_too_small": "Na ciljnem Appboxu ni dovolj prostora za varnostno kopijo tega Appboxa, zato je nismo začeli ustvarjati. Na njem sprostite dovolj prostora za vse podatke in še 8 GiB ali ga prestavite na večji paket, nato znova zaženite varnostno kopiranje.",
         "destination_space_limit": "To varnostno kopiranje smo ustavili, ker je ciljnemu Appboxu zmanjkovalo prostora na disku. Vaše prejšnje varnostne kopije na njem so varne. Na ciljnem Appboxu sprostite dovolj prostora za nove podatke in še 8 GiB, nato znova zaženite varnostno kopiranje.",
+        "selection_incomplete": "Ena ali več aplikacij ali map v tem urniku ni bila kopirana, ker ne obstajajo več ali pa so povezave do druge mape. Uredite urnik, če želite spremeniti, kaj se kopira.",
         "other": "Koda napake {code}."
       }
     }
@@ -2034,7 +2052,7 @@
     "connectedApps": {
       "title": "Povezane aplikacije",
       "description": "Aplikacije, ki ste jim dovolili upravljanje svojega Appboxa, na primer Claude, ChatGPT ali Cursor.",
-      "explainer": "Povezane aplikacije delujejo v vašem imenu prek API-ja za razvijalce, omejene na dovoljenja, ki ste jih odobrili. Odjava iz Appboxa jih ne prekine; prekinejo jih sprememba gesla ali sprememba nastavitev dvofaktorske avtentikacije.",
+      "explainer": "Povezane aplikacije delujejo v vašem imenu prek API-ja za razvijalce, omejene na dovoljenja, ki ste jih odobrili. Prekine jih ponastavitev pozabljenega gesla ali vklop oziroma izklop dvofaktorske avtentikacije. Odjava iz Appboxa ali sprememba gesla v nastavitvah računa jih ne prekine.",
       "notAvailable": "Povezane aplikacije še niso na voljo.",
       "loadFailed": "Povezanih aplikacij ni bilo mogoče naložiti.",
       "empty": "Ni še povezanih aplikacij.",

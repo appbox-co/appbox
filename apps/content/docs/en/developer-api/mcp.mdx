@@ -1,19 +1,19 @@
 ---
 title: Connect AI assistants (MCP)
-description: Connect Claude, ChatGPT, Claude Code, Cursor or VS Code to Appbox, and manage your apps and domains by asking.
-updated: 2026-11-04
+description: Connect Claude, ChatGPT, Claude Code, Cursor or VS Code to Appbox, and manage your apps, domains and backups by asking.
+updated: 2027-01-01
 sort: 5
 launch: day_5
 ---
 
 The Appbox MCP server lets AI assistants work with your Appbox for you. Ask Claude to install Jellyfin and wait until it's running, or ask Cursor which of your apps are stopped. The assistant uses the [developer API](/docs/developer-api) on your behalf, with only the scopes you approve. You sign in with your Appbox account, so there's no API key to copy.
 
-| What           | Value                                        |
-| -------------- | -------------------------------------------- |
-| Server URL     | `https://mcp.appbox.co/mcp`                  |
-| Transport      | Streamable HTTP                              |
-| Authentication | OAuth: you sign in and approve in Appbox     |
-| Reaches        | Your own Appboxes, apps and domains, no more |
+| What           | Value                                    |
+| -------------- | ---------------------------------------- |
+| Server URL     | `https://mcp.appbox.co/mcp`              |
+| Transport      | Streamable HTTP                          |
+| Authentication | OAuth: you sign in and approve in Appbox |
+| Reaches        | Only what's on your own account          |
 
 ## How connecting works
 
@@ -98,61 +98,102 @@ The server offers these tools. Each needs the scopes listed, the same ones the m
 
 ### Appboxes and the catalog
 
-| Tool                 | What it does                                              | Scopes                                          |
-| -------------------- | --------------------------------------------------------- | ----------------------------------------------- |
-| `list_appboxes`      | Lists your Appboxes and their free app slots.             | `apps:read`                                     |
-| `get_appbox`         | Shows one Appbox.                                         | `apps:read`                                     |
-| `search_catalog`     | Finds apps you can install.                               | `catalog:read`                                  |
-| `get_catalog_app`    | Shows an installable app and its versions.                | `catalog:read`                                  |
-| `get_install_schema` | Lists the fields an install needs.                        | `catalog:read`                                  |
-| `validate_install`   | Checks an install without installing anything.            | The same as `install_app`                       |
-| `check_install_dns`  | Checks that a domain points at the Appbox before install. | `apps:install`, `domains:read`, `domains:write` |
+| Tool                 | What it does                                                                                | Scopes                                          |
+| -------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `list_appboxes`      | Lists your Appboxes and their free app slots.                                               | `apps:read`                                     |
+| `get_appbox`         | Shows one Appbox.                                                                           | `apps:read`                                     |
+| `search_catalog`     | Finds apps you can install.                                                                 | `catalog:read`                                  |
+| `get_catalog_app`    | Shows an installable app, its versions, and the app slots, memory and CPU cores each needs. | `catalog:read`                                  |
+| `get_install_schema` | Lists the fields an install needs.                                                          | `catalog:read`                                  |
+| `validate_install`   | Checks an install without installing anything.                                              | The same as `install_app`                       |
+| `check_install_dns`  | Checks that a domain points at the Appbox before install.                                   | `apps:install`, `domains:read`, `domains:write` |
 
 ### Apps
 
-| Tool                 | What it does                                                   | Scopes           |
-| -------------------- | -------------------------------------------------------------- | ---------------- |
-| `list_apps`          | Lists your installed apps and their status.                    | `apps:read`      |
-| `get_app`            | Shows one installed app.                                       | `apps:read`      |
-| `wait_for_app`       | Waits up to 3 minutes for an install or change to finish.      | `apps:read`      |
-| `install_app`        | Installs an app. **Changes**                                   | `apps:install`   |
-| `start_app`          | Starts an app. **Changes**                                     | `apps:lifecycle` |
-| `stop_app`           | Stops an app. **Changes**                                      | `apps:lifecycle` |
-| `restart_app`        | Restarts an app. **Changes**                                   | `apps:lifecycle` |
-| `freeze_app`         | Freezes an app. **Changes**                                    | `apps:lifecycle` |
-| `unfreeze_app`       | Unfreezes an app. **Changes**                                  | `apps:lifecycle` |
-| `change_app_version` | Upgrades, downgrades or switches an app's version. **Changes** | `apps:version`   |
-| `set_app_boost`      | Sets an app's boost slots. **Changes**                         | `apps:boost`     |
-| `uninstall_app`      | Uninstalls an app and deletes its data. **Changes**            | `apps:uninstall` |
+| Tool                 | What it does                                                   | Scopes                         |
+| -------------------- | -------------------------------------------------------------- | ------------------------------ |
+| `list_apps`          | Lists your installed apps and their status.                    | `apps:read`                    |
+| `get_app`            | Shows one installed app.                                       | `apps:read`                    |
+| `wait_for_app`       | Waits up to 3 minutes for an install or change to finish.      | `apps:read`                    |
+| `install_app`        | Installs an app. **Changes**                                   | `apps:install`, `catalog:read` |
+| `start_app`          | Starts an app. **Changes**                                     | `apps:lifecycle`               |
+| `stop_app`           | Stops an app. **Changes**                                      | `apps:lifecycle`               |
+| `restart_app`        | Restarts an app. **Changes**                                   | `apps:lifecycle`               |
+| `freeze_app`         | Freezes an app. **Changes**                                    | `apps:lifecycle`               |
+| `unfreeze_app`       | Unfreezes an app. **Changes**                                  | `apps:lifecycle`               |
+| `change_app_version` | Upgrades, downgrades or switches an app's version. **Changes** | `apps:version`                 |
+| `set_app_boost`      | Sets an app's boost slots. **Changes**                         | `apps:boost`                   |
+| `uninstall_app`      | Uninstalls an app and deletes its data. **Changes**            | `apps:uninstall`               |
 
 ### Domains
 
-| Tool                           | What it does                                    | Scopes                                         |
-| ------------------------------ | ----------------------------------------------- | ---------------------------------------------- |
-| `list_domains`                 | Lists your domains.                             | `domains:read`                                 |
-| `get_domain`                   | Shows one domain.                               | `domains:read`                                 |
-| `list_app_domains`             | Lists the domains attached to an app.           | `apps:read`, `domains:read`                    |
-| `check_domain_dns`             | Checks a domain's DNS before attaching it.      | `apps:update`, `domains:read`, `domains:write` |
-| `check_subdomain_availability` | Checks whether a subdomain is free.             | `domains:write`                                |
-| `add_domain`                   | Adds a domain to your account. **Changes**      | `domains:write`                                |
-| `attach_domain`                | Attaches a domain to an app. **Changes**        | `apps:update`, `domains:read`, `domains:write` |
-| `detach_domain`                | Detaches a domain from an app. **Changes**      | `apps:update`, `domains:delete`                |
-| `delete_domain`                | Removes a domain from your account. **Changes** | `domains:delete`                               |
+| Tool                           | What it does                                                                                   | Scopes                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `list_domains`                 | Lists your domains.                                                                            | `domains:read`                                 |
+| `get_domain`                   | Shows one domain.                                                                              | `domains:read`                                 |
+| `list_app_domains`             | Lists the domains attached to an app.                                                          | `apps:read`, `domains:read`                    |
+| `check_domain_dns`             | Checks a domain's DNS before attaching it.                                                     | `apps:update`, `domains:read`, `domains:write` |
+| `check_subdomain_availability` | Checks whether a subdomain is free.                                                            | `domains:write`                                |
+| `add_domain`                   | Adds a domain to your account. **Changes**                                                     | `domains:write`                                |
+| `attach_domain`                | Attaches a domain to an app. **Changes**                                                       | `apps:update`, `domains:read`, `domains:write` |
+| `detach_domain`                | Detaches a domain from an app. **Changes**                                                     | `apps:update`, `domains:delete`                |
+| `delete_domain`                | Removes a domain from your account. **Changes**                                                | `domains:delete`                               |
+| `list_app_redirects`           | Lists an app's redirects.                                                                      | `apps:read`, `domains:read`                    |
+| `check_redirect_dns`           | Checks a name's DNS before redirecting it.                                                     | `apps:update`, `domains:read`, `domains:write` |
+| `add_app_redirect`             | Sends visitors of one name to another, such as `www.example.com` to `example.com`. **Changes** | `apps:update`, `domains:read`, `domains:write` |
+| `remove_app_redirect`          | Removes a redirect. **Changes**                                                                | `apps:update`, `domains:delete`                |
+
+An assistant can use a subdomain or the domain itself, such as `example.com`, and give a web server such as Nginx & PHP 8.3 or Lamp Stack several domains.
+
+A VPS has to restart when you attach or detach a name on a domain you added. The assistant is told to ask whether you want that now or later, and `attach_domain` and `detach_domain` change nothing until you've chosen.
+
+### Dedicated IPv4
+
+You order and cancel addresses in the dashboard. An assistant can choose what they serve.
+
+| Tool                       | What it does                                                  | Scopes                 |
+| -------------------------- | ------------------------------------------------------------- | ---------------------- |
+| `list_dedicated_ips`       | Lists your addresses, what they serve and their custom ports. | `dedicated_ips:read`   |
+| `assign_dedicated_ip`      | Gives an address to an Appbox, or to one app. **Changes**     | `dedicated_ips:write`  |
+| `set_primary_dedicated_ip` | Uses an address for new outbound connections. **Changes**     | `dedicated_ips:write`  |
+| `unassign_dedicated_ip`    | Takes an address off its Appbox or app. **Changes**           | `dedicated_ips:delete` |
+| `open_dedicated_ip_port`   | Forwards a custom port to an app. **Changes**                 | `dedicated_ips:write`  |
+| `close_dedicated_ip_port`  | Closes a custom port. **Changes**                             | `dedicated_ips:delete` |
+
+A Linux VPS takes an address change at its next restart. These tools never restart it, so ask the assistant to do that when it suits you.
+
+### Backups
+
+| Tool                      | What it does                                                                     | Scopes            |
+| ------------------------- | -------------------------------------------------------------------------------- | ----------------- |
+| `list_backup_schedules`   | Lists an Appbox's backup schedules.                                              | `backups:read`    |
+| `create_backup_schedule`  | Backs up an Appbox, or some of its apps and folders, to another one. **Changes** | `backups:write`   |
+| `update_backup_schedule`  | Changes, pauses or resumes a schedule. **Changes**                               | `backups:write`   |
+| `delete_backup_schedule`  | Deletes a schedule and keeps its backups. **Changes**                            | `backups:delete`  |
+| `run_backup`              | Starts a backup now. **Changes**                                                 | `backups:write`   |
+| `list_backups`            | Lists backups and how they went.                                                 | `backups:read`    |
+| `list_backup_files`       | Shows what's in a folder of a backup.                                            | `backups:read`    |
+| `restore_backup_files`    | Copies files from a backup into a new folder. **Changes**                        | `backups:restore` |
+| `restore_app_from_backup` | Replaces an app's data with the copy in a backup. **Changes**                    | `backups:restore` |
+| `list_restores`           | Lists an Appbox's restores.                                                      | `backups:read`    |
+| `get_restore`             | Shows how a restore is going.                                                    | `backups:read`    |
+
+`restore_app_from_backup` replaces everything the app has now, and you can't undo it. It needs the name of the Appbox as confirmation. To restore a whole Appbox, use the [Backups tab](/docs/platform/backups) in the dashboard.
 
 ### Custom tables and actions
 
 Some apps provide tables, such as mailboxes or users, and actions, such as rescanning a library. All of these tools also need `apps:read`.
 
-| Tool                      | What it does                               | Scopes                   |
-| ------------------------- | ------------------------------------------ | ------------------------ |
-| `list_custom_tables`      | Lists an app's tables.                     | `custom_tables:read`     |
-| `list_custom_table_rows`  | Lists a table's rows. Secrets stay hidden. | `custom_tables:read`     |
-| `add_custom_table_row`    | Adds a row. **Changes**                    | `custom_tables:write`    |
-| `update_custom_table_row` | Changes a row. **Changes**                 | `custom_tables:write`    |
-| `delete_custom_table_row` | Deletes a row. **Changes**                 | `custom_tables:delete`   |
-| `list_custom_actions`     | Lists the actions an app opens to the API. | `custom_actions:read`    |
-| `get_custom_action`       | Shows one action and its inputs.           | `custom_actions:read`    |
-| `run_custom_action`       | Runs an action. **Changes**                | `custom_actions:execute` |
+| Tool                      | What it does                               | Scopes                                      |
+| ------------------------- | ------------------------------------------ | ------------------------------------------- |
+| `list_custom_tables`      | Lists an app's tables.                     | `custom_tables:read`                        |
+| `list_custom_table_rows`  | Lists a table's rows. Secrets stay hidden. | `custom_tables:read`                        |
+| `add_custom_table_row`    | Adds a row. **Changes**                    | `custom_tables:read`, `custom_tables:write` |
+| `update_custom_table_row` | Changes a row. **Changes**                 | `custom_tables:write`                       |
+| `delete_custom_table_row` | Deletes a row. **Changes**                 | `custom_tables:delete`                      |
+| `list_custom_actions`     | Lists the actions an app opens to the API. | `custom_actions:read`                       |
+| `get_custom_action`       | Shows one action and its inputs.           | `custom_actions:read`                       |
+| `run_custom_action`       | Runs an action. **Changes**                | `custom_actions:execute`                    |
 
 ## Scopes and asking for more
 
@@ -160,11 +201,13 @@ When you first connect, most assistants ask for `catalog:read` and `apps:read`, 
 
 When the assistant tries something its scopes don't allow, the server asks it to request the missing scopes. Your browser opens the **Connect** page again with those scopes added to the ones you already approved, and you approve or deny them. Some tools need extra scopes depending on what you ask for:
 
-| Request                                          | Also needs                         |
-| ------------------------------------------------ | ---------------------------------- |
-| `install_app` on one of your own domains         | `domains:read` and `domains:write` |
-| `install_app` with boost slots                   | `apps:boost`                       |
-| `uninstall_app` when domains were attached later | `domains:delete`                   |
+| Request                                                                         | Also needs                         |
+| ------------------------------------------------------------------------------- | ---------------------------------- |
+| `install_app` on one of your own domains                                        | `domains:read` and `domains:write` |
+| `install_app` with boost slots                                                  | `apps:boost`                       |
+| `uninstall_app` when domains were attached later                                | `domains:delete`                   |
+| `attach_domain` or `detach_domain` before you've said whether a VPS may restart | `apps:read`                        |
+| `update_backup_schedule` to keep fewer backups                                  | `backups:delete`                   |
 
 No scope lets an assistant manage your API keys, account security, users or billing. Like an API key, a connection always acts as a normal customer account, even when an admin owns it.
 
@@ -174,8 +217,8 @@ No scope lets an assistant manage your API keys, account security, users or bill
 
 - To disconnect one, select **Revoke**. It loses access within 15 minutes. To use it again, connect it again from the assistant.
 - Connecting the same assistant again replaces its scopes with the ones you approve.
-- Changing your password or your two-factor settings disconnects every app.
-- Signing out of Appbox doesn't disconnect anything.
+- Resetting your password with the **Forgot password?** link on the Appbox sign-in page, or turning two-factor authentication on or off, disconnects every app.
+- Signing out of Appbox, or changing your password in your account settings, doesn't disconnect anything.
 
 ## Limits
 

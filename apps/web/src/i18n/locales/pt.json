@@ -1634,6 +1634,8 @@
       "anotherAppbox": "outra Appbox",
       "paused": "Pausado",
       "expired": "Removido pelas regras de retenção",
+      "covers": "Somente {items}",
+      "coversGone": "{count, plural, one {# app que não está mais instalado} other {# apps que não estão mais instalados}}",
       "showMore": "Mostrar mais {count}",
       "destinations": "Destinos",
       "emptyTitle": "Ainda não há backups",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox de destino",
         "destinationPlaceholder": "Escolha uma Appbox",
         "destinationHint": "Os backups usam armazenamento dessa Appbox. Eles não usam nenhum app slot.",
+        "what": "O que incluir no backup",
+        "whatAll": "Appbox inteira",
+        "whatAllHint": "Sua pasta Início e todos os seus apps, incluindo os que você instalar depois.",
+        "whatSome": "Alguns apps e pastas",
+        "whatSomeHint": "Somente os apps e as pastas que você escolher aqui.",
+        "loadingApps": "Carregando seus apps…",
+        "apps": "Apps",
+        "appsHint": "O backup inclui os dados do próprio app. Se ele guarda arquivos em outra pasta, como storage, escolha essa pasta também.",
+        "folders": "Pastas",
+        "openFolder": "Pasta atual",
+        "loadingFolders": "Carregando pastas…",
+        "foldersFailed": "Não foi possível abrir esta pasta. Tente novamente daqui a pouco.",
+        "noFolders": "Não há pastas aqui.",
+        "tooMany": "Você pode escolher até {max} apps e pastas.",
         "schedule": "Agendamento",
         "frequency": "Frequência",
         "hourly": "A cada hora",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Restaurar",
         "dialogDescription": "Do backup feito em {time}, guardado em {destination}.",
         "chooseLabel": "O que restaurar",
+        "notWhole": "Este backup tem somente alguns dos seus apps e pastas, então não é possível restaurar a Appbox inteira a partir dele.",
         "mode": {
           "files": {
             "title": "Arquivos e pastas",
@@ -1863,6 +1880,7 @@
         "destination_full": "A Appbox de destino estava com pouco espaço em disco, então os apps dela foram parados e ela não pôde receber este backup. Libere espaço nela e execute o backup novamente. Você poderá restaurar a partir dela quando os apps dela estiverem em execução.",
         "destination_too_small": "A Appbox de destino não tem espaço suficiente para um backup desta Appbox, por isso não o iniciamos. Libere nela espaço suficiente para todos os dados mais 8 GiB ou mude a Appbox de destino para um plano maior e execute o backup novamente.",
         "destination_space_limit": "Paramos este backup porque a Appbox de destino estava ficando sem espaço em disco. Seus backups anteriores nela estão seguros. Libere na Appbox de destino espaço suficiente para os novos dados mais 8 GiB e execute o backup novamente.",
+        "selection_incomplete": "Um ou mais apps ou pastas deste agendamento não entraram no backup, porque não existem mais ou são links para outra pasta. Edite o agendamento para mudar o que entra no backup.",
         "other": "Código de erro {code}."
       }
     }
@@ -2034,7 +2052,7 @@
     "connectedApps": {
       "title": "Apps conectados",
       "description": "Apps que você autorizou a gerenciar seu Appbox, como Claude, ChatGPT ou Cursor.",
-      "explainer": "Apps conectados agem como você por meio da API para desenvolvedores, limitados às permissões que você aprovou. Sair do Appbox não os desconecta; alterar sua senha ou as configurações de autenticação de dois fatores, sim.",
+      "explainer": "Apps conectados agem como você por meio da API para desenvolvedores, limitados às permissões que você aprovou. Redefinir uma senha esquecida ou ativar ou desativar a autenticação de dois fatores os desconecta. Sair do Appbox ou alterar sua senha nas configurações da conta, não.",
       "notAvailable": "Os apps conectados ainda não estão disponíveis.",
       "loadFailed": "Falha ao carregar apps conectados.",
       "empty": "Ainda não há apps conectados.",

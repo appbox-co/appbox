@@ -1,0 +1,90 @@
+---
+title: Launch Week 2 Day 5 - Connect Claude, ChatGPT and your editor to Appbox
+date: 2027-01-01 10:00:00
+excerpt: Day 5 of Launch Week 2. Ask Claude, ChatGPT or your code editor to install apps, set up domains and back up your Appbox, using only the access you approve. You can also now back up just the apps and folders you choose.
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 Day 5: Connect Claude, ChatGPT and your editor to Appbox
+
+Happy New Year! For the last day of Launch Week 2 you can connect an AI assistant to your Appbox and manage it by asking. You can also now back up only some of your apps and folders, rather than the entire Appbox.
+
+It works with Claude, ChatGPT, Claude Code, Cursor and VS Code. They connect to our new MCP server (MCP is how AI assistants use other services) at `https://mcp.appbox.co/mcp`.
+
+## What you can ask it to do
+
+You can ask for most of what you'd otherwise do in the dashboard, which includes the features we've launched this week. For example:
+
+- "Install Jellyfin and tell me when it's running."
+- "Which of my apps are stopped? Start them again."
+- "Install WordPress on example.com, and redirect www.example.com to it."
+- "Use my dedicated IPv4 address for Nextcloud only."
+- "Back up Immich to my other Appbox every night and keep the last 7."
+- "I deleted the Photos folder from my storage. Get it back from yesterday's backup."
+
+It can also restart, freeze, upgrade and uninstall apps, add boost slots, open custom ports on a dedicated IPv4 address, and edit the tables some apps have (e.g. mailboxes). When you want to use your own domain, it can check whether the DNS is set up correctly before it installs anything.
+
+If an app needs a password and you don't give one, we generate it and don't show it to the assistant. You'll find it on the app's page in your dashboard.
+
+There are a few things you still do yourself. Ordering anything (including a dedicated IPv4 address) is done in billing, restoring an entire Appbox is only in the dashboard, and an assistant can't touch your password, passkeys or 2FA.
+
+## You choose what it can access
+
+After you add our server to your assistant, it opens Appbox in your browser. You sign in there, so you don't need to create an API key or paste one into a chat. You then see what it has asked for:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude asking for five scopes: read the catalog, read apps, install apps, control apps and create backups, with buttons to deny or approve" width="560" height="571" className="mt-8 mb-10" />
+</p>
+
+Most assistants start by asking to see your apps and the App Store, and can't change anything with that. You can untick these or add others. If you later ask for something it doesn't have access to, e.g. to uninstall an app, this page opens again with that added and you approve or deny it.
+
+Deleting and restoring are separate from the rest. You can let an assistant set up backups without allowing it to delete a schedule or restore an old backup over an app.
+
+Assistants usually ask you before they change or delete something. Read what it's about to do before you agree, as they do get things wrong, and leave out anything you wouldn't want it to do by mistake. Uninstalling an app deletes its data, for example.
+
+Everything you've connected is listed under **Account > Connected apps**, along with when it last used your Appbox. Click **Revoke** and it loses access within 15 minutes.
+
+## Connect your assistant
+
+The [docs](/docs/developer-api/mcp) have the steps for each one. In Claude you add it as a custom connector using the address above, and in Claude Code it's one command:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Then run `/mcp` in Claude Code, select **appbox** and choose **Authenticate**.
+
+## Or write your own scripts
+
+The MCP server uses our [developer API](/docs/developer-api), and you can use that directly with an API key. As of today it covers main domains, redirects, dedicated IPv4 addresses and backups too, so you could run a backup from a deploy script before each release.
+
+If you already have an API key, it doesn't get access to your backups or dedicated IPv4 addresses until you add that to the key. One that can already add domains to your apps can add redirects as well.
+
+## Back up only some apps and folders
+
+The [backups we launched on Wednesday](/blog/launch-week-2-day-3-backups) always covered the entire Appbox, so the second Appbox needed space for all of it. You can now choose which apps and folders to back up, and leave out things like a media library that you could download again.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="What to back up set to Some apps and folders, with one app and the Documents and Photos folders ticked" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Open the Appbox, click **Backups**, and add a destination or edit a schedule you already have. Under **What to back up** select **Some apps and folders** and tick what you want.
+
+This only backs up the app's own data. If an app keeps its files elsewhere (e.g. your photos are in `storage/Photos`), tick that folder too. Apps you install later aren't added by themselves.
+
+You can have more than one schedule, such as one app every hour and the entire Appbox once a week. Each keeps its own copy, so anything in both takes up space twice. You can restore files or a single app from one of these backups, but not the entire Appbox. The [docs](/docs/platform/backups#back-up-only-some-apps-or-folders) cover this in more detail.
+
+You need a second Appbox for backups. If you only have the one, you can get 30% off the first 3 months of a second one with code [BACKUP30](/blog/launch-week-2-day-3-backups#30-off-a-second-appbox), which is valid until the end of Sunday 10 January.
+
+## That's Launch Week 2
+
+In case you missed any of it:
+
+- [Day 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): the new Appbox site, and signing in with a passkey
+- [Day 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedicated IPv4 addresses and Coolify
+- [Day 3](/blog/launch-week-2-day-3-backups): encrypted backups
+- [Day 4](/blog/launch-week-2-day-4-domains-network-windows-10): main domains, redirects, a Windows 10 VPS and network upgrades
+- Day 5: AI assistants, the developer API and choosing what to back up
+
+Thanks for following along this week. If there's something you'd like us to build next, or something here doesn't work how you'd expect, let us know on [GitHub Discussions](https://github.com/appbox-co/appbox/discussions).

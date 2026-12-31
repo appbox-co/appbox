@@ -2,13 +2,8 @@
 
 import { useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
-import { Banner, Button, Checkbox } from "@cloudflare/kumo"
-import {
-  CaretRightIcon,
-  HouseIcon,
-  WarningCircleIcon,
-  XIcon
-} from "@phosphor-icons/react"
+import { Banner, Checkbox } from "@cloudflare/kumo"
+import { HouseIcon, WarningCircleIcon } from "@phosphor-icons/react"
 import type { RecoveryPointApp, SnapshotEntry } from "@/api/backups/backups"
 import { useSnapshotFiles } from "@/api/backups/use-backups"
 import {
@@ -24,6 +19,7 @@ import {
 import { formatBytes } from "@/lib/utils"
 import { FileTypeIcon } from "../appbox/file-icon"
 import { LoadingRow } from "../ui/field-parts"
+import { Crumbs, SelectedPaths } from "./picker-parts"
 
 /**
  * Browse a recovery point and tick the files and folders to restore. The top
@@ -67,13 +63,13 @@ export function SnapshotFilePicker({
   const root = rootOf(dir)
   const crumbs = root
     ? [
-        root,
+        { id: root.path, label: root.label },
         ...dir
           .slice(root.path.length)
           .split("/")
           .filter(Boolean)
           .map((name, i, parts) => ({
-            path: joinPath(root.path, parts.slice(0, i + 1).join("/")),
+            id: joinPath(root.path, parts.slice(0, i + 1).join("/")),
             label: name
           }))
       ]
@@ -104,37 +100,11 @@ export function SnapshotFilePicker({
 
   return (
     <div className="grid grid-cols-1 gap-3">
-      <nav
-        aria-label={t("location")}
-        className="flex min-w-0 flex-wrap items-center gap-0.5"
-      >
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => setDir(SNAPSHOT_TOP)}
-          aria-current={dir === SNAPSHOT_TOP ? "location" : undefined}
-        >
-          {t("top")}
-        </Button>
-        {crumbs.map((c, i) => (
-          <span key={c.path} className="flex min-w-0 items-center gap-0.5">
-            <CaretRightIcon
-              aria-hidden="true"
-              size={12}
-              className="shrink-0 text-kumo-subtle"
-            />
-            <Button
-              size="sm"
-              variant="ghost"
-              className="max-w-48"
-              onClick={() => setDir(c.path)}
-              aria-current={i === crumbs.length - 1 ? "location" : undefined}
-            >
-              <span className="truncate">{c.label}</span>
-            </Button>
-          </span>
-        ))}
-      </nav>
+      <Crumbs
+        label={t("location")}
+        crumbs={[{ id: SNAPSHOT_TOP, label: t("top") }, ...crumbs]}
+        onOpen={setDir}
+      />
 
       <div className="max-h-80 min-h-40 overflow-y-auto rounded-lg ring ring-kumo-hairline">
         {pending ? (
@@ -229,40 +199,12 @@ export function SnapshotFilePicker({
         <p className="text-sm text-kumo-subtle">{t("truncated")}</p>
       )}
 
-      <div className="grid gap-2">
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-medium">
-            {t("selectedCount", { count: selected.length })}
-          </p>
-          {selected.length > 0 && (
-            <Button size="sm" variant="ghost" onClick={() => onChange([])}>
-              {t("clear")}
-            </Button>
-          )}
-        </div>
-        {selected.length > 0 && (
-          <ul className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
-            {selected.map((path) => (
-              <li
-                key={path}
-                className="flex max-w-full items-center gap-1 rounded-md bg-kumo-tint py-0.5 pr-1 pl-2 text-sm"
-              >
-                <span className="truncate font-mono text-[0.9em]">
-                  {label(path)}
-                </span>
-                <Button
-                  size="xs"
-                  variant="ghost"
-                  shape="square"
-                  icon={XIcon}
-                  aria-label={t("unselect", { name: label(path) })}
-                  onClick={() => toggle(path, false)}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <SelectedPaths
+        selected={selected}
+        label={label}
+        onRemove={(path) => toggle(path, false)}
+        onClear={() => onChange([])}
+      />
     </div>
   )
 }

@@ -1634,6 +1634,8 @@
       "anotherAppbox": "inny Appbox",
       "paused": "Wstrzymano",
       "expired": "Usunięto zgodnie z zasadami przechowywania",
+      "covers": "Tylko {items}",
+      "coversGone": "{count, plural, one {# aplikacja, która nie jest już zainstalowana} few {# aplikacje, które nie są już zainstalowane} many {# aplikacji, które nie są już zainstalowane} other {# aplikacji, które nie są już zainstalowane}}",
       "showMore": "Pokaż jeszcze {count}",
       "destinations": "Miejsca docelowe",
       "emptyTitle": "Nie ma jeszcze kopii zapasowych",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox, na którym mają być zapisywane kopie zapasowe",
         "destinationPlaceholder": "Wybierz Appbox",
         "destinationHint": "Kopie zapasowe zajmują miejsce w pamięci masowej docelowego Appboxa. Nie zajmują slotu aplikacji.",
+        "what": "Co ma obejmować kopia",
+        "whatAll": "Cały Appbox",
+        "whatAllHint": "Twój folder domowy i wszystkie aplikacje, także te zainstalowane później.",
+        "whatSome": "Wybrane aplikacje i foldery",
+        "whatSomeHint": "Tylko aplikacje i foldery, które tu wybierzesz.",
+        "loadingApps": "Wczytywanie Twoich aplikacji…",
+        "apps": "Aplikacje",
+        "appsHint": "Kopia obejmuje własne dane aplikacji. Jeśli aplikacja przechowuje pliki w innym folderze, na przykład storage, wybierz także ten folder.",
+        "folders": "Foldery",
+        "openFolder": "Bieżący folder",
+        "loadingFolders": "Wczytywanie folderów…",
+        "foldersFailed": "Nie udało się otworzyć tego folderu. Spróbuj ponownie za chwilę.",
+        "noFolders": "Nie ma tu żadnych folderów.",
+        "tooMany": "Możesz wybrać maksymalnie {max} aplikacji i folderów.",
         "schedule": "Harmonogram",
         "frequency": "Jak często",
         "hourly": "Co godzinę",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Przywracanie",
         "dialogDescription": "Z kopii zapasowej utworzonej {time}, przechowywanej na Appboxie {destination}.",
         "chooseLabel": "Co przywrócić",
+        "notWhole": "Ta kopia zapasowa zawiera tylko niektóre Twoje aplikacje i foldery, więc nie można z niej przywrócić całego Appboxa.",
         "mode": {
           "files": {
             "title": "Pliki i foldery",
@@ -1863,6 +1880,7 @@
         "destination_full": "Na docelowym Appboxie kończyło się miejsce na dysku, więc jego aplikacje zostały zatrzymane i nie mógł on przyjąć tej kopii zapasowej. Zwolnij na nim miejsce, a potem ponownie uruchom tworzenie kopii zapasowej. Przywracanie z niego będzie możliwe, gdy jego aplikacje będą działać.",
         "destination_too_small": "Na docelowym Appboxie nie ma dość miejsca na kopię zapasową tego Appboxa, dlatego nie zaczęliśmy jej tworzyć. Zwolnij tam tyle miejsca, ile potrzeba na wszystkie dane, plus 8 GiB, lub przenieś docelowy Appbox na większy plan, a potem ponownie uruchom tworzenie kopii zapasowej.",
         "destination_space_limit": "Zatrzymaliśmy tworzenie tej kopii zapasowej, ponieważ na docelowym Appboxie kończyło się miejsce na dysku. Twoje wcześniejsze kopie zapasowe są tam bezpieczne. Zwolnij na docelowym Appboxie tyle miejsca, ile potrzeba na nowe dane, plus 8 GiB, a potem ponownie uruchom tworzenie kopii zapasowej.",
+        "selection_incomplete": "Co najmniej jedna aplikacja lub jeden folder z tego harmonogramu nie trafiły do kopii, ponieważ już nie istnieją lub są linkami do innego folderu. Edytuj harmonogram, aby zmienić, co obejmuje kopia.",
         "other": "Kod błędu {code}."
       }
     }
@@ -2034,7 +2052,7 @@
     "connectedApps": {
       "title": "Połączone aplikacje",
       "description": "Aplikacje, którym pozwalasz zarządzać Twoim Appbox, takie jak Claude, ChatGPT czy Cursor.",
-      "explainer": "Połączone aplikacje działają w Twoim imieniu przez API dla deweloperów, w granicach zatwierdzonych przez Ciebie uprawnień. Wylogowanie z Appbox ich nie odłącza; odłącza je zmiana hasła lub ustawień uwierzytelniania dwuskładnikowego.",
+      "explainer": "Połączone aplikacje działają w Twoim imieniu przez API dla deweloperów, w granicach zatwierdzonych przez Ciebie uprawnień. Odłącza je zresetowanie zapomnianego hasła oraz włączenie lub wyłączenie uwierzytelniania dwuskładnikowego. Wylogowanie z Appbox ani zmiana hasła w ustawieniach konta ich nie odłącza.",
       "notAvailable": "Połączone aplikacje nie są jeszcze dostępne.",
       "loadFailed": "Nie udało się załadować połączonych aplikacji.",
       "empty": "Brak połączonych aplikacji.",
