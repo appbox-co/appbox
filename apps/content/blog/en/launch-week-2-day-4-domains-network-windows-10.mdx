@@ -1,63 +1,40 @@
 ---
-title: Launch Week 2 Day 4 - Your main domain, redirects and Windows 10
+title: Launch Week 2 Day 4 - Main domains, Windows 10 VPS and network upgrades
 date: 2026-12-31 10:00:00
-excerpt: Day 4 of Launch Week 2. Run an app on your main domain, redirect www and old addresses to it, and host several sites in one app. There's also a Windows 10 VPS, and an update on our network.
+excerpt: Day 4 of Launch Week 2. Host apps on your main domain, install a Windows 10 VPS, and read what we've upgraded on our network this year.
 author_id: rid
-tags: [appbox, launch-week, domains, redirects, windows, network]
+tags: [appbox, launch-week, domains, windows, network]
 ---
 
-# Launch Week 2 Day 4: Your main domain, redirects and Windows 10
+# Launch Week 2 Day 4: Main domains, Windows 10 VPS and network upgrades
 
-You can now host an app on your main domain. Your website can be at `example.com` itself (previously it had to be on a subdomain, e.g. `blog.example.com` or `www.example.com`). You can also redirect other addresses to your apps, and host multiple websites within one app.
+There are 3 updates for Day 4. You can now host apps on your main domain, there's a Windows 10 VPS you can install, and we've connected our network to 6 more internet exchanges.
 
-There is now a Windows 10 VPS too, and more about our network at the bottom of this post.
+## Host apps on your main domain
 
-## Use your main domain for an app
+You can now host your site at `example.com` itself (previously this had to be at a subdomain, e.g. `blog.example.com` or `www.example.com`). This applies to any web app in the App Store that runs in a container, e.g. WordPress, Discourse, Nextcloud or a site you've built yourself using Nginx & PHP. It doesn't apply to the VPS apps.
 
-If you host a website on your Appbox in WordPress, for example, people can now get to it by typing just your domain. This applies to any web app in the App Store that runs in a container, so it also works for Discourse, Nextcloud or a site you've built yourself using Nginx & PHP. It doesn't apply to the VPS apps.
-
-1. Install an app and choose **Custom Domain**.
-2. Pick your domain, or click **Add new domain** if it isn't there yet.
-3. Under **Address**, choose **example.com itself**. You'll see your own domain's name there.
-4. Add the A record we show you at your domain provider. Once we've verified it you can click **Install**.
+When installing the app you select **Custom Domain**, your domain, and then **example.com itself** as the address. You then add an A record at your domain provider as prompted, and we provide the HTTPS certificate for this.
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installing an app with Custom Domain selected and example.com itself as the address" width="640" height="419" className="mt-8 mb-10" />
 </p>
 
-We provision the HTTPS certificate for this. If there are other A or AAAA records for the domain itself (e.g. pointing to your registrar's parking page), remove these. Keep any MX records as your email needs them. If you use Cloudflare you should set the record to **DNS only**.
+You choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app. You can also use redirects to send `www.example.com` to `example.com`, or to keep the old links working for a site you've moved. You can add up to 10 of these per app.
 
-You pick the address when you install the app, so you can't later move an existing app to your main domain, but you can redirect your main domain to that app.
+If you host several small sites, you don't need an app and app slot for each of these any more. You can now add multiple domains to Nginx & PHP 8.3 (version 1.24 or later) and Lamp Stack. Click **Add Domain** on the app's page and add a subdomain for each site. We provide the HTTPS certificates and the config to add for each one, and you then restart the app.
 
-## Redirect www and old addresses
-
-An app at `example.com` doesn't respond at `www.example.com`. To have both work, go to the app's page and add a redirect from `www.example.com` to `example.com`.
-
-<p align="center">
-  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="The Redirects panel, with www.example.com going to example.com and old.example.com going to blog.example.com" width="778" height="272" className="mt-8 mb-10" />
-</p>
-
-This is also useful if you move something (e.g. your blog) from one address to another. Visitors to the old address end up at the new one, and links to specific pages still work as we keep the remainder of the URL.
-
-You can add up to 10 of these per app. They are permanent (301) redirects and each has its own HTTPS certificate. You need to add a DNS record for the address first (as when installing the app) and the dialog tells you what this is. You can redirect to one of your apps or to another domain you've added to Appbox, but not to a website hosted elsewhere.
-
-There are [docs](/docs/platform/base-domains-and-redirects) for both of these, including what to do if the DNS check doesn't pass.
-
-## Host several sites in one app
-
-If you host multiple small sites, you don't need a separate app and app slot for each of them any more. Nginx & PHP 8.3 and Lamp Stack can now have multiple domains, so you can have your main site, blog and shop all on one app install.
-
-On the app's page click **Add Domain** and add a subdomain for each site. We provide the HTTPS certificates and the config you need to add for each one (a server block for Nginx or a virtual host for Apache). You need to restart the app after adding it.
-
-<p align="center">
-  <img src="/blog-images/launch-week-2-day-4-sites.webp" alt="The Custom Domains panel of one app, listing example.com, shop.example.com and blog.example.com" width="778" height="418" className="mt-8 mb-10" />
-</p>
-
-At this stage you can only add subdomains this way. To use your main domain you need to select it when you install the app. Your Nginx & PHP app needs to be on version 1.24 or later for this, so please update it first if not.
+There are [docs](/docs/platform/base-domains-and-redirects) for main domains and redirects, including what to do if the DNS check fails.
 
 ## Windows 10 Pro VPS
 
-In March we launched a Windows 11 VPS. Some software still requires Windows 10, so you can now [install that](/apps/windows-10-pro-vps) as well and get a full desktop with admin rights, which you access via Remote Desktop or in your browser. Your Appbox files are on the `Z:` drive, and programs running on it continue when you turn off your own computer.
+In March we launched a [Windows 11 VPS](/apps/windows-11-pro-vps). Some software still requires Windows 10, so you can now [install that](/apps/windows-10-pro-vps) as well and get a full desktop with admin rights, which you access via Remote Desktop (the details are on the app's page) or in your browser via the **Console** tab. Your Appbox files are on the `Z:` drive, so you can open the files from your other apps in Windows, and programs running on it continue when you turn off your own computer.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="The Windows 10 Pro desktop on an Appbox VPS" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+It has 6 CPUs and 12 GB of memory and takes up 10 app slots. If that isn't enough you can add boost slots (10% more CPU and memory for each).
 
 Some things to know before you install it:
 
@@ -66,14 +43,20 @@ Some things to know before you install it:
 - It requires an NG-18000 plan or larger, same as Windows 11.
 - The antivirus definitions in the image are old, so update those first in Windows Security.
 
-If your software works on Windows 11, use [that VPS](/apps/windows-11-pro-vps) instead.
+If your software works on Windows 11, use that VPS instead.
 
-## What's changed on our network
+## Network upgrades
 
-In November 2025 we moved to our own routers and connected to AMS-IX, one of the largest internet exchanges, at 100G. Since July this year we've connected to 6 others and have added a second transit provider.
+In November 2025 we moved to our own routers and connected to AMS-IX, one of the largest internet exchanges, at 100G. Since July this year we've connected to 6 others, one of which (Frys-IX) is also 100G.
 
-At an exchange, different networks connect to each other directly rather than via another network (and paying them to carry the traffic). In early August 29% of the traffic leaving Appbox went directly to the destination network in this way, and it's now 38%.
+At an exchange, different networks connect to each other directly rather than via another network (and paying them to carry the traffic). If you stream or download content from your Appbox, or people access a website hosted on it, that traffic can go directly from us to the relevant network. In early August 29% of the traffic leaving Appbox did this, and it's now 38%.
 
-There's nothing you need to do for this as your apps already use it.
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Share of traffic leaving Appbox that goes directly to the destination network: 29% in early August 2026 and 38% in December 2026. Appbox is connected to 7 internet exchanges and 2 transit providers." width="640" height="341" className="mt-8 mb-10" />
+</p>
+
+The remainder goes via transit providers, who we pay to carry the traffic to any destination we don't connect to directly. We've added a second one of these, so we don't rely on one provider for this any more.
+
+Having our own network is also what allows us to do things like the [dedicated IPv4 addresses](/blog/launch-week-2-day-2-dedicated-ipv4) we launched on Tuesday. There's nothing you need to do for any of this as your apps already use it.
 
 Happy New Year from all of us at Appbox! See you back here tomorrow for Day 5.
