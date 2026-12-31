@@ -85,7 +85,26 @@ function AddRedirectDialog({
   const [dnsVerified, setDnsVerified] = useState(false)
   const [error, setError] = useState<string>()
 
-  const serverIp = cylos.find((c) => c.id === cyloId)?.server_ip ?? ""
+  const cylo = cylos.find((c) => c.id === cyloId)
+  const serverIp = cylo?.server_ip ?? ""
+
+  // The Appbox's own address is offered beside the customer's domains. Only
+  // names under it can redirect, and cylo-api sets their DNS.
+  const cyloDomain = cylo?.domain
+  const cyloDomainId = cylo?.domain_id
+  const appboxDomain = useMemo<DomainOption | null>(
+    () =>
+      cyloDomainId && cyloDomain
+        ? { id: cyloDomainId, domain: cyloDomain, type: "subdomain" }
+        : null,
+    [cyloDomainId, cyloDomain]
+  )
+  const allowedBlockedDomains = useMemo(
+    () => (cyloDomain ? [cyloDomain] : []),
+    [cyloDomain]
+  )
+  const onAppboxDomain =
+    baseDomain !== null && baseDomain.domain === cyloDomain
   const labelValid = DNS_LABEL_REGEX.test(label)
   const source = !baseDomain
     ? ""
@@ -126,6 +145,7 @@ function AddRedirectDialog({
     (id: string, domain: DomainOption | null) => {
       setDomainId(id)
       setBaseDomain(domain)
+      setRootDomain(false)
     },
     []
   )
@@ -154,7 +174,7 @@ function AddRedirectDialog({
   const canAdd =
     Boolean(source) &&
     Boolean(selectedTargetId) &&
-    dnsVerified &&
+    (dnsVerified || onAppboxDomain) &&
     !addMutation.isPending
 
   const handleAdd = async () => {
@@ -204,6 +224,8 @@ function AddRedirectDialog({
               value={domainId}
               enabled={open}
               disabled={addMutation.isPending}
+              fallbackDomain={appboxDomain}
+              allowedBlockedDomains={allowedBlockedDomains}
               ownerId={ownerId}
               onSelect={handleSelectDomain}
             />
@@ -212,12 +234,14 @@ function AddRedirectDialog({
 
         {baseDomain && (
           <FieldBlock label={fromLabel}>
-            <HostModeToggle
-              rootDomain={rootDomain}
-              domain={baseDomain.domain}
-              disabled={addMutation.isPending}
-              onChange={setRootDomain}
-            />
+            {!onAppboxDomain && (
+              <HostModeToggle
+                rootDomain={rootDomain}
+                domain={baseDomain.domain}
+                disabled={addMutation.isPending}
+                onChange={setRootDomain}
+              />
+            )}
             {!rootDomain && (
               <>
                 <InputGroup disabled={addMutation.isPending}>
@@ -285,7 +309,7 @@ function AddRedirectDialog({
           )}
         </Select>
 
-        {source && (
+        {source && !onAppboxDomain && (
           <DnsVerificationPanel
             subdomain={rootDomain ? "" : label}
             rootDomain={rootDomain}
