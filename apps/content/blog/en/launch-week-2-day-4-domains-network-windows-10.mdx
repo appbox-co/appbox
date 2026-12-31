@@ -20,7 +20,7 @@ When installing the app you select **Custom Domain**, your domain, and then **ex
   <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installing an app with Custom Domain selected and example.com itself as the address" width="640" height="419" className="mt-8 mb-10" />
 </p>
 
-For most apps you choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app. On a Linux VPS you can add it at any time under **Custom Domains** on the VPS's page. This restarts the VPS, and we then show you the Nginx or Apache config to add to it.
+For most apps you choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app. On a Linux VPS you can add it at any time under **Custom Domains** on the VPS's page. The VPS restarts once the certificate is ready, or you can untick the box and restart it yourself later from its page. We also show you the Nginx or Apache config to add to it.
 
 Redirects work for any domain you own, so you can use them for more than sending `www.example.com` to `example.com`. If you also have `example.net` you can send that to `example.com`, or send `photos.example.org` to an app you have at `gallery.example.com`. The rest of the URL is kept (`example.net/blog` opens `example.com/blog`), so if you've changed your domain name the old links still work.
 
