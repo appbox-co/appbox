@@ -10,7 +10,7 @@ tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
 
 Happy New Year! For the last day of Launch Week 2 you can connect an AI assistant to your Appbox and manage it by asking. You can also now back up only some of your apps and folders, rather than the entire Appbox.
 
-It works with Claude, ChatGPT, Claude Code, Cursor and VS Code. They connect to our new MCP server (MCP is how AI assistants use other services) at `https://mcp.appbox.co/mcp`.
+It works with Claude, ChatGPT, Claude Code, Cursor (now called Grok Build) and VS Code. They connect to our new MCP server (MCP is how AI assistants use other services) at `https://mcp.appbox.co/mcp`.
 
 ## What you can ask it to do
 
@@ -34,16 +34,18 @@ There are a few things you still do yourself. Ordering anything (including a ded
 After you add our server to your assistant, it opens Appbox in your browser. You sign in there, so you don't need to create an API key or paste one into a chat. You then see what it has asked for:
 
 <p align="center">
-  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude asking for five scopes: read the catalog, read apps, install apps, control apps and create backups, with buttons to deny or approve" width="560" height="571" className="mt-8 mb-10" />
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude asking for five scopes: read the catalog, read apps, install apps, control apps and create backups. Install apps is marked as higher risk, and there are buttons to deny or approve" width="560" height="622" className="mt-8 mb-10" />
 </p>
 
 Most assistants start by asking to see your apps and the App Store, and can't change anything with that. You can untick these or add others. If you later ask for something it doesn't have access to, e.g. to uninstall an app, this page opens again with that added and you approve or deny it.
 
 Deleting and restoring are separate from the rest. You can let an assistant set up backups without allowing it to delete a schedule or restore an old backup over an app.
 
+Anything marked **Higher risk** needs a closer look. Installing apps is one of these, because many apps can read and change all the files on your Appbox. So is editing an app's tables, which can add an FTP login. Only allow them for an assistant you trust with your files.
+
 Assistants usually ask you before they change or delete something. Read what it's about to do before you agree, as they do get things wrong, and leave out anything you wouldn't want it to do by mistake. Uninstalling an app deletes its data, for example.
 
-Everything you've connected is listed under **Account > Connected apps**, along with when it last used your Appbox. Click **Revoke** and it loses access within 15 minutes.
+Everything you've connected is listed under **Account > Connected apps**, along with when it last used your Appbox. Click **Revoke** and it loses access within 15 minutes. Any apps or logins it added are still there, so remove the ones you don't want.
 
 ## Connect your assistant
 
