@@ -72,7 +72,9 @@ A VPS can have several addresses. Open the VPS's page and use the **Custom Domai
 
 After you add a domain, Appbox shows snippets for configuring it in Nginx or Apache inside the VPS. You can open them again with **View Config**. Appbox gets the HTTPS certificate for a domain added this way in the background, so HTTPS can take a few minutes to start working.
 
-When you add or remove a domain that isn't under your Appbox's own domain, the VPS has to restart, and everything running on it stops until it's back up. The restart box is ticked, so this happens right away. To choose the moment yourself, untick the box and restart the VPS from its page later. After adding a domain, wait ten minutes before you restart, so that the certificate is ready. Don't use `reboot` inside the VPS for this, because it turns the VPS off.
+When you add or remove a domain that isn't under your Appbox's own domain, the VPS has to restart, and everything running on it stops until it's back up. By default that happens by itself. After you add a domain, it happens once the certificate is ready, usually within a few minutes.
+
+To choose the moment yourself, untick the restart box and restart the VPS from its page later. After adding a domain, wait ten minutes before you do, so that the certificate is ready. Don't use `reboot` inside the VPS for this, because it turns the VPS off.
 
 The domain the VPS was installed with can't be removed.
 
