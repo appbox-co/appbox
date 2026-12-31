@@ -179,6 +179,7 @@ export function CustomDomainsCard({
   isVmApp: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tAppstore = useTranslations("appstore")
   const { cylos, isAdmin } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
@@ -559,8 +560,9 @@ export function CustomDomainsCard({
               />
             </div>
 
-            <div className="space-y-2">
-              {allowRootDomain && (
+            {allowRootDomain && (
+              <div className="space-y-2">
+                <Label>{tAppstore("install.domain.hostMode")}</Label>
                 <HostModeToggle
                   rootDomain={rootDomain}
                   domain={selectedDomain.domain}
@@ -570,7 +572,10 @@ export function CustomDomainsCard({
                     setSubdomainError(null)
                   }}
                 />
-              )}
+              </div>
+            )}
+
+            <div className="space-y-2">
               {!onRootDomain && (
                 <>
                   <Label htmlFor="subdomain">
