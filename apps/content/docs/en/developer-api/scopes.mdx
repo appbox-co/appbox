@@ -11,33 +11,35 @@ Keys created before 3 November 2026 have no scopes and can't call the API until 
 
 ## Scopes
 
-| Scope                    | Allows                                                                                | Higher risk |
-| ------------------------ | ------------------------------------------------------------------------------------- | ----------- |
-| `catalog:read`           | List installable apps, their versions and install fields.                             |             |
-| `apps:read`              | List installed apps and read their details and status.                                |             |
-| `apps:install`           | Install new apps.                                                                     |             |
-| `apps:update`            | Change installed apps' settings, including attaching and detaching domains.           |             |
-| `apps:uninstall`         | Uninstall apps.                                                                       | Yes         |
-| `apps:lifecycle`         | Start, stop, restart, freeze and unfreeze apps.                                       |             |
-| `apps:version`           | Upgrade, downgrade or switch app versions.                                            |             |
-| `apps:boost`             | Change apps' boost slots. This can use more of your plan's resources.                 | Yes         |
-| `custom_tables:read`     | Read app-provided tables, such as mailboxes or users.                                 |             |
-| `custom_tables:write`    | Add and edit rows in app-provided tables.                                             |             |
-| `custom_tables:delete`   | Delete rows from app-provided tables.                                                 | Yes         |
-| `custom_actions:read`    | List the actions an app exposes to the API.                                           |             |
-| `custom_actions:execute` | Run app actions that are exposed to the API.                                          | Yes         |
-| `domains:read`           | List domains, the domains attached to apps, and redirects.                            |             |
-| `domains:write`          | Add domains, attach them to apps and add redirects.                                   |             |
-| `domains:delete`         | Remove domains and redirects, and detach domains from apps.                           | Yes         |
-| `dedicated_ips:read`     | List dedicated IPv4 addresses, what they serve and their custom ports.                |             |
-| `dedicated_ips:write`    | Assign dedicated IPv4 addresses, choose the primary one and open custom ports.        |             |
-| `dedicated_ips:delete`   | Unassign dedicated IPv4 addresses and close custom ports.                             | Yes         |
-| `backups:read`           | List backup schedules, backups and restores, and browse the names of backed-up files. |             |
-| `backups:write`          | Create, change, pause and run backup schedules.                                       |             |
-| `backups:delete`         | Delete backup schedules, and keep fewer backups than before.                          | Yes         |
-| `backups:restore`        | Restore files, or put an app back as it was in a backup.                              | Yes         |
+| Scope                    | Allows                                                                                                               | Higher risk |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `catalog:read`           | List installable apps, their versions and install fields.                                                            |             |
+| `apps:read`              | List installed apps and read their details and status.                                                               |             |
+| `apps:install`           | Install new apps. Many apps can read and change all the files on your Appbox.                                        | Yes         |
+| `apps:update`            | Change installed apps' settings, including attaching and detaching domains.                                          |             |
+| `apps:uninstall`         | Uninstall apps.                                                                                                      | Yes         |
+| `apps:lifecycle`         | Start, stop, restart, freeze and unfreeze apps.                                                                      |             |
+| `apps:version`           | Upgrade, downgrade or switch app versions.                                                                           |             |
+| `apps:boost`             | Change apps' boost slots. This can use more of your plan's resources.                                                | Yes         |
+| `custom_tables:read`     | Read app-provided tables, such as mailboxes or users.                                                                |             |
+| `custom_tables:write`    | Add and edit rows in app-provided tables. This can add logins, such as FTP users who can read and change your files. | Yes         |
+| `custom_tables:delete`   | Delete rows from app-provided tables.                                                                                | Yes         |
+| `custom_actions:read`    | List the actions an app exposes to the API.                                                                          |             |
+| `custom_actions:execute` | Run app actions that are exposed to the API.                                                                         | Yes         |
+| `domains:read`           | List domains, the domains attached to apps, and redirects.                                                           |             |
+| `domains:write`          | Add domains, attach them to apps and add redirects.                                                                  |             |
+| `domains:delete`         | Remove domains and redirects, and detach domains from apps.                                                          | Yes         |
+| `dedicated_ips:read`     | List dedicated IPv4 addresses, what they serve and their custom ports.                                               |             |
+| `dedicated_ips:write`    | Assign dedicated IPv4 addresses, choose the primary one and open custom ports.                                       |             |
+| `dedicated_ips:delete`   | Unassign dedicated IPv4 addresses and close custom ports.                                                            | Yes         |
+| `backups:read`           | List backup schedules, backups and restores, and browse the names of backed-up files.                                |             |
+| `backups:write`          | Create, change, pause and run backup schedules.                                                                      |             |
+| `backups:delete`         | Delete backup schedules, and keep fewer backups than before.                                                         | Yes         |
+| `backups:restore`        | Restore files, or put an app back as it was in a backup.                                                             | Yes         |
 
-Higher-risk scopes can delete or replace data, cut off an address, run commands inside apps or use more of your plan. Only give them to automation you trust.
+Higher-risk scopes can delete or replace data, reach all the files on your Appbox, cut off an address, run commands inside apps or use more of your plan. Only give them to automation you trust.
+
+Revoking a key or a connected app doesn't undo what it did. Apps it installed and logins it added, such as FTP users, stay until you remove them.
 
 Keys and connected apps keep the scopes they were given. When we add a scope, as we did for dedicated IPv4 and backups on 1 January 2027, a key only gets it if you add it.
 

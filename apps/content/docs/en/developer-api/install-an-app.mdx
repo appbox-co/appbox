@@ -7,6 +7,8 @@ sort: 3
 
 These steps install an app from the App Store onto one of your Appboxes. You need a key with the **Deployment automation** preset, or at least `catalog:read`, `apps:read` and `apps:install`.
 
+`apps:install` is a [higher-risk scope](/docs/developer-api/scopes), because many apps can read and change all the files on your Appbox. Only give the key to automation you trust.
+
 The examples use `curl` and [`jq`](https://jqlang.org/), with your key in the `APPBOX_API_KEY` environment variable:
 
 ```bash
