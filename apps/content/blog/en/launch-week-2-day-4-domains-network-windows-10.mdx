@@ -22,15 +22,17 @@ When installing the app you select **Custom Domain**, your domain, and then **ex
 
 For most apps you choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app. On a Linux VPS you can add it at any time under **Custom Domains** on the VPS's page. The VPS restarts once the certificate is ready, or you can untick the box and restart it yourself later from its page. We also show you the Nginx or Apache config to add to it.
 
-Redirects work for any domain you own, so you can use them for more than sending `www.example.com` to `example.com`. If you also have `example.net` you can send that to `example.com`, or send `photos.example.org` to an app you have at `gallery.example.com`. The rest of the URL is kept (`example.net/blog` opens `example.com/blog`), so if you've changed your domain name the old links still work.
+Redirects work for any domain you own, so you can use them for more than sending `www.example.com` to `example.com`. If you also have `example.net` you can send that to `example.com`, or send `photos.example.org` to an app you have at `immich.mybox.appboxes.co`. The rest of the URL is kept (`example.net/blog` opens `example.com/blog`), so if you've changed your domain name the old links still work.
 
 <p align="center">
-  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Three redirects on an app: www.example.com to example.com, example.net to example.com, and photos.example.org to gallery.example.com" width="612" height="257" className="mt-8 mb-10" />
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Four redirects on an app: www.example.com to example.com, example.net to example.com, photos.example.org to immich.mybox.appboxes.co, and old.mybox.appboxes.co to new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
 </p>
 
 To add one, click **Add Redirect** on the app's page, choose the domain and where it should go, and add the A record it shows you. We provide the HTTPS certificate for these as well. You can add up to 10 per app, and they have to go to one of your own apps or domains on Appbox rather than a website hosted elsewhere. You can add them to a VPS as well (including Windows), and it doesn't restart for these.
 
-If you host several small sites, you don't need an app and app slot for each of these any more. You can now add multiple domains to Nginx & PHP 8.3 (version 1.24 or later) and Lamp Stack. Click **Add Domain** on the app's page and add a subdomain or your main domain for each site. We provide the HTTPS certificates and the config to add for each one, and you then restart the app.
+You can redirect your Appbox's addresses too, e.g. `old.mybox.appboxes.co` to `new.mybox.appboxes.co` if you've reinstalled an app under another name. We add the DNS record for these. It only works for addresses on the Appbox the app is on, and not for `mybox.appboxes.co` itself.
+
+If you host several small sites, you don't need an app and app slot for each of these any more. You can now add multiple domains to Nginx & PHP 8.3 (version 1.24 or later) and Lamp Stack. Click **Add Domain** on the app's page and add a subdomain or your main domain for each site (this can also be a subdomain of your Appbox, e.g. `blog.mybox.appboxes.co`). We provide the HTTPS certificates and the config to add for each one, and you then restart the app.
 
 There are [docs](/docs/platform/base-domains-and-redirects) for main domains and redirects, including what to do if the DNS check fails.
 
