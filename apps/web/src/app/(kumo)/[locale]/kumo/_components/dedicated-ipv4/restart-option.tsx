@@ -54,17 +54,14 @@ export function noRestartKey(app: InstalledApp) {
 
 /**
  * A Linux VPS picks up an address change when it restarts. While it can be
- * restarted, this offers to do that along with the change. `laterHint` takes
- * the place of the usual hint while the box isn't ticked.
+ * restarted, this offers to do that along with the change.
  */
 export function RestartOption({
   app,
-  laterHint,
   checked,
   onCheckedChange
 }: {
   app: InstalledApp
-  laterHint?: string
   checked: boolean
   onCheckedChange: (checked: boolean) => void
 }) {
@@ -81,7 +78,7 @@ export function RestartOption({
   return (
     <CheckboxOption
       label={t("restartNow", { app: app.display_name })}
-      hint={checked || !laterHint ? t("restartNowHint") : laterHint}
+      hint={t("restartNowHint")}
       checked={checked}
       onCheckedChange={onCheckedChange}
     />

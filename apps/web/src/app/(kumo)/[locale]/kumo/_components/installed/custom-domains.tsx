@@ -2,8 +2,8 @@
 
 import { useCallback, useMemo, useState, type KeyboardEvent } from "react"
 import { useTranslations } from "next-intl"
-import { Button, Dialog, InputGroup } from "@cloudflare/kumo"
-import { PlusIcon, XIcon } from "@phosphor-icons/react"
+import { Banner, Button, Dialog, InputGroup } from "@cloudflare/kumo"
+import { InfoIcon, PlusIcon, XIcon } from "@phosphor-icons/react"
 import { toast } from "sonner"
 import {
   checkSubdomainDns,
@@ -22,7 +22,7 @@ import {
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
 import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { useAuth } from "@/providers/auth-provider"
-import { canRestart, RestartOption } from "../dedicated-ipv4/restart-option"
+import { canRestart, CheckboxOption } from "../dedicated-ipv4/restart-option"
 import { BaseDomainSelector } from "../install/base-domain-selector"
 import { DnsVerificationPanel } from "../install/dns-verification-panel"
 import { HostModeToggle } from "../install/host-mode-toggle"
@@ -38,6 +38,38 @@ function isCustomDomain(domain: string): boolean {
   const lower = domain.toLowerCase()
   return !PLATFORM_SUFFIXES.some(
     (suffix) => lower === suffix || lower.endsWith(`.${suffix}`)
+  )
+}
+
+/**
+ * Whether to restart a Linux VPS for a domain change or leave that to the
+ * customer. `later` says how the change is finished in the second case, which
+ * is also the only one while the VPS can't be restarted.
+ */
+function RestartChoice({
+  app,
+  label,
+  later,
+  checked,
+  onCheckedChange
+}: {
+  app: InstalledApp
+  label: string
+  later: string
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+}) {
+  const t = useTranslations("appboxmanager.appDetail")
+  if (!canRestart(app)) {
+    return <Banner size="sm" icon={<InfoIcon weight="fill" />} text={later} />
+  }
+  return (
+    <CheckboxOption
+      label={label}
+      hint={checked ? t("customDomainsRestartHint") : later}
+      checked={checked}
+      onCheckedChange={onCheckedChange}
+    />
   )
 }
 
@@ -59,6 +91,7 @@ export function CustomDomains({
   const t = useTranslations("appboxmanager.appDetail")
   const tCommon = useTranslations("kumo.common")
   const tAppstore = useTranslations("appstore")
+  const tIpv4 = useTranslations("kumo.ipv4")
   const { cylos, isAdmin } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
@@ -451,9 +484,12 @@ export function CustomDomains({
               </div>
 
               {addNeedsVmRestart && (
-                <RestartOption
+                <RestartChoice
                   app={app}
-                  laterHint={t("customDomainsRestartLaterAdd")}
+                  label={t("customDomainsRestartWhenReady", {
+                    app: app.display_name
+                  })}
+                  later={t("customDomainsRestartLaterAdd")}
                   checked={restartVm}
                   onCheckedChange={setRestartVm}
                 />
@@ -531,9 +567,10 @@ export function CustomDomains({
             </Dialog.Description>
           </div>
           {deleteNeedsVmRestart && (
-            <RestartOption
+            <RestartChoice
               app={app}
-              laterHint={t("customDomainsRestartLaterRemove")}
+              label={tIpv4("restartNow", { app: app.display_name })}
+              later={t("customDomainsRestartLaterRemove")}
               checked={restartVm}
               onCheckedChange={setRestartVm}
             />
