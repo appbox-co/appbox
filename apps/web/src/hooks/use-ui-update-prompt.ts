@@ -1,53 +1,49 @@
 "use client"
 
-import { useCallback, useRef, useState } from "react"
-import { deleteUiUpdateNotifications } from "@/api/notifications/notifications"
+import { useCallback, useEffect, useState } from "react"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { getLatestUiUpdateId } from "@/api/notifications/notifications"
 import { WS_EVENTS } from "@/constants/events"
+import { queryKeys } from "@/constants/query-keys"
 import { useWsEvent } from "@/lib/websocket/hooks"
-import type { NotificationCreatedData } from "@/lib/websocket/types"
 import { useWebSocket } from "@/providers/websocket-provider"
 
 /**
- * Whether to offer a reload because a new version of the site was announced.
- * Each design shows its own dialog.
+ * Whether to offer a reload because a new version of the site was announced
+ * after this page loaded. Each design shows its own dialog.
+ *
+ * The live event only reaches tabs that are connected when it is sent, so it
+ * just triggers a fetch of the newest announcement. The same fetch runs each
+ * time the connection opens, and when someone returns to the tab, because a
+ * connection can die without the browser noticing.
  */
 export function useUiUpdatePrompt() {
   const ws = useWebSocket()
-  const [open, setOpen] = useState(false)
-  const handledNotificationIds = useRef<Set<number>>(new Set())
+  const queryClient = useQueryClient()
+  const { data: latest } = useQuery({
+    queryKey: queryKeys.uiUpdate,
+    queryFn: getLatestUiUpdateId,
+    refetchOnWindowFocus: true
+  })
 
-  const handleUiUpdate = useCallback((notificationId?: number) => {
-    if (typeof notificationId === "number") {
-      if (handledNotificationIds.current.has(notificationId)) return
-      handledNotificationIds.current.add(notificationId)
-    }
+  // The page is newer than any announcement that was there when it loaded.
+  const [seen, setSeen] = useState<number>()
+  if (seen === undefined && latest !== undefined) setSeen(latest)
 
-    setOpen(true)
-    void deleteUiUpdateNotifications().catch(() => {
-      // Best-effort cleanup only; do not block the refresh prompt.
-    })
-  }, [])
+  const check = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: queryKeys.uiUpdate })
+  }, [queryClient])
 
-  useWsEvent<NotificationCreatedData>(
-    WS_EVENTS.NOTIFICATION_CREATED,
-    useCallback(
-      (data) => {
-        if (data.type === "UIUpdate") {
-          handleUiUpdate(data.id)
-        }
-      },
-      [handleUiUpdate]
-    ),
-    ws
-  )
+  useWsEvent(WS_EVENTS.UI_UPDATE, check, ws)
 
-  useWsEvent(
-    WS_EVENTS.UI_UPDATE,
-    useCallback(() => {
-      handleUiUpdate()
-    }, [handleUiUpdate]),
-    ws
-  )
+  // The refetch every query gets on a reconnect runs before the connection is
+  // open, so it misses an announcement made in between.
+  useEffect(() => {
+    if (ws.isConnected) check()
+  }, [ws.isConnected, check])
 
-  return { open, setOpen }
+  return {
+    open: seen !== undefined && latest !== undefined && latest > seen,
+    dismiss: () => setSeen(latest)
+  }
 }

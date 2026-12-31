@@ -1,4 +1,4 @@
-import { apiDelete, apiGet, apiPost } from "@/api/client"
+import { apiGet, apiPost } from "@/api/client"
 
 export interface Notification {
   id: number
@@ -70,6 +70,10 @@ export async function markAllNotificationsRead(): Promise<void> {
   return apiPost("notifications/all/read")
 }
 
-export async function deleteUiUpdateNotifications(): Promise<void> {
-  return apiDelete("notifications/UIUpdates")
+/** The id of the newest announcement of a new site version, or 0 if there is none. */
+export async function getLatestUiUpdateId(): Promise<number> {
+  const res = await apiGet<NotificationsRawResponse>("notifications", {
+    params: { type: "UIUpdate", orderby: "-id", limit: "1" }
+  })
+  return res.items?.[0]?.id ?? 0
 }

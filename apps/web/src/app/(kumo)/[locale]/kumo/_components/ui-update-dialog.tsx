@@ -10,16 +10,16 @@ import { ActionDialog } from "./ui/actions-dialog"
  */
 export function UiUpdateDialog() {
   const t = useTranslations("dashboard.notifications")
-  const { open, setOpen } = useUiUpdatePrompt()
+  const { open, dismiss } = useUiUpdatePrompt()
 
   return (
     <ActionDialog
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={dismiss}
       title={t("ui_update_title")}
       description={t("ui_update_description")}
       cancelLabel={t("refresh_later")}
-      onCancel={() => setOpen(false)}
+      onCancel={dismiss}
       confirmLabel={t("refresh_now")}
       onConfirm={() => window.location.reload()}
     />

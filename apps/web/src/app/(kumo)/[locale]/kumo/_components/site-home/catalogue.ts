@@ -5,6 +5,9 @@
 import type { App } from "@/api/appbox/hooks/use-apps"
 import type { PlansData } from "@/components/ui/plans"
 
+/** What one dedicated address costs a month. The plans feed has no addons. */
+export const DEDICATED_IPV4_PRICE = "€5"
+
 /** Catalogue icon file names by app name, for the illustrations. */
 export type AppIcons = Record<string, string>
 
