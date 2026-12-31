@@ -12,7 +12,7 @@ import {
 import { toast } from "sonner"
 import {
   domainHostBody,
-  isContainerWebApp,
+  supportsRedirects,
   type DnsCheckResult,
   type DomainOption
 } from "@/api/apps/app-store"
@@ -478,7 +478,7 @@ function RedirectsPanel({
   )
 }
 
-/** Redirects are offered on web apps that run in a container. */
+/** Redirects are offered on web apps, a VPS included. */
 export function Redirects({
   appId,
   appOwnerId,
@@ -497,7 +497,7 @@ export function Redirects({
   appEnabled: boolean
 }) {
   const { data: catalogueApp } = useAppDetail(catalogueAppId)
-  if (!catalogueApp || !isContainerWebApp(catalogueApp)) return null
+  if (!catalogueApp || !supportsRedirects(catalogueApp)) return null
   return (
     <RedirectsPanel
       appId={appId}

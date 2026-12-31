@@ -66,13 +66,15 @@ A VPS can have several addresses. Open the VPS's page and use the **Custom Domai
 
 1. Select **Add Domain**.
 2. Choose a **Parent Domain**: your own domain, or your Appbox's `mybox.appboxes.co`.
-3. Type a **Subdomain**.
+3. Type a **Subdomain**. To use the whole domain instead, select **example.com itself** under **Address**.
 4. Add the `A` record that the dialog shows, as above.
 5. Select **Add Domain**.
 
 After you add a domain, Appbox shows snippets for configuring it in Nginx or Apache inside the VPS. You can open them again with **View Config**. Appbox gets the HTTPS certificate for a domain added this way in the background, so HTTPS can take a few minutes to start working.
 
 Adding or removing a domain that isn't under your Appbox's own domain restarts the VPS. The domain the VPS was installed with can't be removed.
+
+To send visitors from one address to another, such as from `www.example.com` to `example.com`, add a [redirect](/docs/platform/base-domains-and-redirects#add-other-redirects). A redirect doesn't restart the VPS.
 
 ## Troubleshooting
 

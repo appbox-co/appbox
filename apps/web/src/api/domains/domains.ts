@@ -31,8 +31,7 @@ export interface InstanceDomain {
   created_at: string
 }
 
-export interface AddInstanceDomainPayload {
-  subdomain: string
+export type AddInstanceDomainPayload = DomainHostBody & {
   domain_id: number
   cylo_id: number
 }

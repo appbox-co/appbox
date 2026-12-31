@@ -1,13 +1,13 @@
 ---
 title: Base domains and redirects
 description: Open an app on your whole domain, such as example.com, and send visitors from other addresses, such as www.example.com, to it.
-updated: 2026-12-22
+updated: 2026-12-31
 launch: day_2
 ---
 
 An app can open on your whole domain, such as `example.com`, as well as on a subdomain like `myapp.example.com`. You can also add redirects, which send visitors from one address on your domain to another, for example from `www.example.com` to `example.com`.
 
-You need a domain you own and access to its DNS settings at your registrar or DNS provider. Both features work with web apps, which are most of the **App Store**. A VPS can't use them. For what it can use, see [Custom domains](/docs/platform/custom-domains).
+You need a domain you own and access to its DNS settings at your registrar or DNS provider. Both features work with web apps, which are most of the **App Store**, and with a VPS. A Windows VPS can have redirects, but it can't use a base domain.
 
 ## Install an app on your base domain
 
@@ -27,7 +27,20 @@ You need a domain you own and access to its DNS settings at your registrar or DN
 6. If a **DNS Setup** panel appears, set the record it shows at your DNS provider, as described in the next section.
 7. When you see **DNS verified** for `example.com`, select **Install**. **Install** stays unavailable until the record checks out.
 
-You can only choose the base domain when you install an app. To use it for an app you already have, [add a redirect](#add-other-redirects) from the base domain to that app's address.
+For most apps, you can only choose the base domain when you install them. To use it for an app you already have, [add a redirect](#add-other-redirects) from the base domain to that app's address.
+
+If the app's page has a **Custom Domains** panel, you can add the base domain there at any time. A Linux VPS has this panel, and so do the web server apps, such as **Nginx & PHP**. See [Add your base domain to a VPS](#add-your-base-domain-to-a-vps).
+
+## Add your base domain to a VPS
+
+1. Open **Appboxes > Installed Apps** and select the VPS.
+2. In the **Custom Domains** panel, select **Add Domain**.
+3. Under **Parent Domain**, choose your domain.
+4. Under **Address**, select **example.com itself**.
+5. Set the `A` record that the **DNS Setup** panel shows, as described in the next section.
+6. When you see **DNS verified** for `example.com`, select **Add Domain**.
+
+Adding the domain restarts the VPS, because its HTTPS certificate is placed inside the VPS at `/etc/ssl/domains/example.com`. Then set up your web server to answer for `example.com`. Appbox shows a configuration for Nginx and Apache after you add the domain, and you can open it again with **View Config**.
 
 ## Set the DNS record for your base domain
 
@@ -87,6 +100,8 @@ The same steps work for other addresses on your domain. In the **Add Redirect** 
 Each redirect is permanent (301) and keeps the rest of the URL. `www.example.com/blog?page=2` opens `example.com/blog?page=2`.
 
 A redirect belongs to the app you add it to, and each app can have up to 10. It keeps working while that app is stopped. If you uninstall the app, its redirects are removed too.
+
+On a VPS, Appbox answers the redirect before it reaches the VPS. You don't need to restart the VPS or change its web server when you add or remove one.
 
 **Appboxes > Custom Domains** lists your redirects with the type **Redirect** and the address each one leads to.
 
