@@ -60,6 +60,7 @@ export function CustomDomains({
 }) {
   const t = useTranslations("appboxmanager.appDetail")
   const tCommon = useTranslations("kumo.common")
+  const tAppstore = useTranslations("appstore")
   const { cylos, isAdmin } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
@@ -395,8 +396,8 @@ export function CustomDomains({
                 </div>
               </FieldBlock>
 
-              <div className="grid gap-2">
-                {allowRootDomain && (
+              {allowRootDomain && (
+                <FieldBlock label={tAppstore("install.domain.hostMode")}>
                   <HostModeToggle
                     rootDomain={rootDomain}
                     domain={selectedDomain.domain}
@@ -407,7 +408,10 @@ export function CustomDomains({
                       setSubdomainError(null)
                     }}
                   />
-                )}
+                </FieldBlock>
+              )}
+
+              <div className="grid gap-2">
                 {!onRootDomain && (
                   <InputGroup
                     label={subdomainLabel}
