@@ -1093,9 +1093,9 @@ paths:
 
         The first address of an Appbox or app becomes its primary one, and so
         does any address sent with `primary`. New outbound connections then use
-        it, and open ones are cut. With `primary`, an Appbox's web addresses
-        move to it too, and are unreachable for a few minutes until DNS catches
-        up.
+        it, and open ones are cut. A whole Appbox's web addresses move to its
+        primary address. When it replaces another primary, they are unreachable
+        for a few minutes until DNS catches up.
 
         A Docker app has the address within seconds and a Windows VPS within
         about ten minutes. A Linux VPS gets it at its next restart:

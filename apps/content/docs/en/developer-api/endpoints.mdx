@@ -472,7 +472,7 @@ Returns the address with two more fields, as do the primary and unassign request
 
 A Docker app has the address within seconds, and a Windows VPS within about ten minutes.
 
-The first address of an Appbox or app becomes its primary one. New outbound connections then use it, and open ones are cut. The same happens to any address you assign with `primary`, which also moves an Appbox's web addresses as described below.
+The first address of an Appbox or app becomes its primary one, and so does any address you assign with `primary`. New outbound connections then use it, and open ones are cut. A whole Appbox's web addresses move to its primary address. When it replaces another primary, they can be unreachable for up to ten minutes.
 
 ### Make an address primary
 
