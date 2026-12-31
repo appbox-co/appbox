@@ -1,6 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
+import { useTranslations } from "next-intl"
 import { cn, Loader } from "@cloudflare/kumo"
 import { ChartLineIcon } from "@phosphor-icons/react"
 import {
@@ -10,17 +11,8 @@ import {
   type StatsSeries
 } from "./stats-chart"
 
-/**
- * Prototype-only copy, in English and sentence case. The current pages have
- * these strings hard-coded too; none of them has a translation key yet.
- */
-const COPY = {
-  peak: "Peak",
-  average: "Average",
-  noValue: "—",
-  notEnoughData: "Not enough data",
-  loading: "Loading…"
-} as const
+/** Stands in for a figure there is no value for. */
+const NO_VALUE = "—"
 
 /** Tailwind `h-40`: the plot and its x axis. Placeholders keep the same height. */
 const CHART_HEIGHT = 160
@@ -68,11 +60,12 @@ function Figure({
   /** Without a chart there is no figure to quote either. */
   shown: boolean
 }) {
+  const t = useTranslations("kumo.ui")
   const current = shown ? line.current : null
   const peak = shown ? line.peak : null
   const average = shown ? line.average : null
   const [value, unit] =
-    current !== null ? splitUnit(format(current)) : [COPY.noValue, ""]
+    current !== null ? splitUnit(format(current)) : [NO_VALUE, ""]
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-1">
@@ -88,16 +81,16 @@ function Figure({
       </p>
       <p className="flex flex-wrap gap-x-3 text-xs text-kumo-subtle">
         <span className="whitespace-nowrap">
-          {COPY.peak}{" "}
+          {t("peak")}{" "}
           <span className="text-kumo-default">
-            {peak !== null ? format(peak) : COPY.noValue}
+            {peak !== null ? format(peak) : NO_VALUE}
           </span>
         </span>
         {line.average !== undefined && (
           <span className="whitespace-nowrap">
-            {COPY.average}{" "}
+            {t("average")}{" "}
             <span className="text-kumo-default">
-              {average != null ? format(average) : COPY.noValue}
+              {average != null ? format(average) : NO_VALUE}
             </span>
           </span>
         )}
@@ -108,14 +101,15 @@ function Figure({
 
 /** Stands in for a chart that is still loading or has nothing to draw. */
 function ChartPlaceholder({ state }: { state: "loading" | "empty" }) {
+  const t = useTranslations("kumo.ui")
   return (
     <div className="flex h-40 flex-col items-center justify-center gap-2 text-sm text-kumo-subtle">
       {state === "loading" ? (
-        <Loader aria-label={COPY.loading} />
+        <Loader aria-label={t("loading")} />
       ) : (
         <ChartLineIcon aria-hidden size={24} className="text-kumo-inactive" />
       )}
-      <span>{state === "loading" ? COPY.loading : COPY.notEnoughData}</span>
+      <span>{state === "loading" ? t("loading") : t("notEnoughData")}</span>
     </div>
   )
 }

@@ -7,7 +7,6 @@ import { toast } from "sonner"
 import type { Comment, CommentsPage } from "@/api/comments/comments"
 import type { CyloDetail, CyloDiskQuota, CyloSummary } from "@/api/cylos/cylos"
 import type { InstalledApp } from "@/api/installed-apps/installed-apps"
-import type { Notification } from "@/api/notifications/notifications"
 import { WS_EVENTS, WS_SERVER_EVENTS } from "@/constants/events"
 import { queryKeys } from "@/constants/query-keys"
 import type {
@@ -62,6 +61,9 @@ function notificationToastVariant(
   const errors = new Set([
     "hwfailure.newfailure",
     "criticalalert.newalert",
+    "instance.install_failed",
+    // A setup app that couldn't be installed for lack of free slots
+    "cylo.error",
     "cylo.userlowquota",
     "cylo.brokenmount",
     "abuse.abuse_unresolvable",
@@ -323,34 +325,11 @@ export function useWsQueryInvalidation(wsContext?: {
         case WS_EVENTS.NOTIFICATION_CREATED: {
           const notif = data as unknown as NotificationCreatedData
 
-          // Map raw backend shape → frontend Notification and prepend to all
-          // notification list queries (they share the queryKeys.notifications.all prefix).
-          const mapped: Notification = {
-            id: notif.id,
-            user_id: notif.user_id,
-            type: notif.type,
-            content: notif.content,
-            is_read: notif.unread === 0,
-            relid: notif.relid,
-            action: notif.action,
-            created_at: notif.created_at
-          }
-
-          const allQueries = queryClient.getQueriesData<Notification[]>({
+          // Refetches the notification lists and the unread count: their keys
+          // share this prefix.
+          queryClient.invalidateQueries({
             queryKey: queryKeys.notifications.all
           })
-          for (const [key, list] of allQueries) {
-            if (Array.isArray(list)) {
-              queryClient.setQueryData(key, [mapped, ...list])
-            }
-          }
-
-          // Set unread count directly from the event payload
-          if (typeof notif.unread_count === "number") {
-            queryClient.setQueryData(queryKeys.notifications.unread, {
-              count: notif.unread_count
-            })
-          }
 
           // Show a toast for the incoming notification
           showNotificationToast(notif)
@@ -376,9 +355,12 @@ export function useWsQueryInvalidation(wsContext?: {
               })
               // Slot usage is tracked on cylo summaries/details, not instance lists.
               queryClient.invalidateQueries({ queryKey: queryKeys.cylos.all })
-            } else if (notif.action === "add") {
-              // Install finished: refresh both instance metadata (e.g. installed date)
-              // and appbox slot counters.
+            } else if (
+              notif.action === "add" ||
+              notif.action === "install_failed"
+            ) {
+              // Install finished or failed: refresh both instance metadata (e.g.
+              // installed date, status) and appbox slot counters.
               queryClient.invalidateQueries({
                 queryKey: queryKeys.installedApps.all
               })
@@ -706,6 +688,7 @@ export function useWsQueryInvalidation(wsContext?: {
             const cyloId = asCyloId(data.cylo_id)
             if (cyloId === null) break
             const migration = data as unknown as MigrationProgressData
+            const isCopyingLive = migration.copying_live === true
             queryClient.setQueryData(
               queryKeys.migration.status(cyloId),
               migration
@@ -768,6 +751,7 @@ export function useWsQueryInvalidation(wsContext?: {
                   ...prev,
                   status: "migrating",
                   is_migrating: true,
+                  is_copying_live: isCopyingLive,
                   migration_progress: nextProgress
                 }
               }
@@ -775,33 +759,55 @@ export function useWsQueryInvalidation(wsContext?: {
             queryClient.setQueriesData<CyloSummary[]>(
               { queryKey: queryKeys.cylos.all },
               (prev) =>
-                prev?.map((cylo) =>
-                  cylo.id === cyloId
-                    ? { ...cylo, status: "migrating", is_migrating: true }
-                    : cylo
-                )
-            )
-            // Keep app status chips in sync as soon as progress starts.
-            queryClient.setQueryData<InstalledApp[]>(
-              queryKeys.installedApps.byCylo(cyloId),
-              (prev) => prev?.map((app) => ({ ...app, status: "migrating" }))
-            )
-            queryClient.setQueriesData<InstalledApp[] | InstalledApp>(
-              { queryKey: queryKeys.installedApps.all },
-              (prev) => {
-                if (!prev) return prev
-                if (Array.isArray(prev)) {
-                  return prev.map((app) =>
-                    app.cylo_id === cyloId
-                      ? { ...app, status: "migrating" }
-                      : app
-                  )
-                }
-                return (prev as InstalledApp).cylo_id === cyloId
-                  ? { ...(prev as InstalledApp), status: "migrating" }
+                // The key also matches the details of one Appbox.
+                Array.isArray(prev)
+                  ? prev.map((cylo) =>
+                      cylo.id === cyloId
+                        ? {
+                            ...cylo,
+                            status: "migrating",
+                            is_migrating: true,
+                            is_copying_live: isCopyingLive
+                          }
+                        : cylo
+                    )
                   : prev
-              }
             )
+            if (isCopyingLive) {
+              // The apps are up. Any that were marked as migrating before the
+              // copy started need their own status back.
+              const isMarked = (app?: InstalledApp) =>
+                app?.cylo_id === cyloId && app.status === "migrating"
+              queryClient.invalidateQueries({
+                queryKey: queryKeys.installedApps.all,
+                predicate: ({ state }) =>
+                  Array.isArray(state.data)
+                    ? state.data.some(isMarked)
+                    : isMarked(state.data as InstalledApp | undefined)
+              })
+            } else {
+              // Keep app status chips in sync as soon as progress starts.
+              queryClient.setQueryData<InstalledApp[]>(
+                queryKeys.installedApps.byCylo(cyloId),
+                (prev) => prev?.map((app) => ({ ...app, status: "migrating" }))
+              )
+              queryClient.setQueriesData<InstalledApp[] | InstalledApp>(
+                { queryKey: queryKeys.installedApps.all },
+                (prev) => {
+                  if (!prev) return prev
+                  if (Array.isArray(prev)) {
+                    return prev.map((app) =>
+                      app.cylo_id === cyloId
+                        ? { ...app, status: "migrating" }
+                        : app
+                    )
+                  }
+                  return (prev as InstalledApp).cylo_id === cyloId
+                    ? { ...(prev as InstalledApp), status: "migrating" }
+                    : prev
+                }
+              )
+            }
             // Admin module uses a separate query-key namespace
             queryClient.invalidateQueries({
               queryKey: ["admin", "cylos", cyloId]

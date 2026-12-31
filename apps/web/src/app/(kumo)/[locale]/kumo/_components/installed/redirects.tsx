@@ -12,7 +12,7 @@ import {
 import { toast } from "sonner"
 import {
   domainHostBody,
-  isContainerWebApp,
+  supportsRedirects,
   type DnsCheckResult,
   type DomainOption
 } from "@/api/apps/app-store"
@@ -38,9 +38,9 @@ import { LinesSkeleton } from "../ui/skeletons"
 
 /*
  * The rules here (the limit, the source name, which targets are offered, the
- * default target and the source check) are taken from the current design's
+ * default target and the source check) are taken from the older design's
  * app/[locale]/(dashboard)/appboxmanager/installedapps/[id]/_components/
- * redirects-card.tsx. Until the current design is removed, change that file
+ * redirects-card.tsx. Until the older design is removed, change that file
  * and this one together.
  */
 
@@ -71,6 +71,7 @@ function AddRedirectDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   const { cylos } = useAuth()
   const { data: domains = [] } = useDomains(ownerId)
   const { data: appDomains = [] } = useInstanceDomains(appId)
@@ -84,7 +85,26 @@ function AddRedirectDialog({
   const [dnsVerified, setDnsVerified] = useState(false)
   const [error, setError] = useState<string>()
 
-  const serverIp = cylos.find((c) => c.id === cyloId)?.server_ip ?? ""
+  const cylo = cylos.find((c) => c.id === cyloId)
+  const serverIp = cylo?.server_ip ?? ""
+
+  // The Appbox's own address is offered beside the customer's domains. Only
+  // names under it can redirect, and cylo-api sets their DNS.
+  const cyloDomain = cylo?.domain
+  const cyloDomainId = cylo?.domain_id
+  const appboxDomain = useMemo<DomainOption | null>(
+    () =>
+      cyloDomainId && cyloDomain
+        ? { id: cyloDomainId, domain: cyloDomain, type: "subdomain" }
+        : null,
+    [cyloDomainId, cyloDomain]
+  )
+  const allowedBlockedDomains = useMemo(
+    () => (cyloDomain ? [cyloDomain] : []),
+    [cyloDomain]
+  )
+  const onAppboxDomain =
+    baseDomain !== null && baseDomain.domain === cyloDomain
   const labelValid = DNS_LABEL_REGEX.test(label)
   const source = !baseDomain
     ? ""
@@ -125,6 +145,7 @@ function AddRedirectDialog({
     (id: string, domain: DomainOption | null) => {
       setDomainId(id)
       setBaseDomain(domain)
+      setRootDomain(false)
     },
     []
   )
@@ -153,7 +174,7 @@ function AddRedirectDialog({
   const canAdd =
     Boolean(source) &&
     Boolean(selectedTargetId) &&
-    dnsVerified &&
+    (dnsVerified || onAppboxDomain) &&
     !addMutation.isPending
 
   const handleAdd = async () => {
@@ -182,7 +203,7 @@ function AddRedirectDialog({
       title={t("redirectsAdd")}
       description={t("redirectsAddDescription")}
       error={error}
-      cancelLabel={t("customDomainsCancel")}
+      cancelLabel={tCommon("cancel")}
       cancelDisabled={addMutation.isPending}
       onCancel={() => onOpenChange(false)}
       confirmLabel={t("redirectsAdd")}
@@ -203,6 +224,8 @@ function AddRedirectDialog({
               value={domainId}
               enabled={open}
               disabled={addMutation.isPending}
+              fallbackDomain={appboxDomain}
+              allowedBlockedDomains={allowedBlockedDomains}
               ownerId={ownerId}
               onSelect={handleSelectDomain}
             />
@@ -211,12 +234,14 @@ function AddRedirectDialog({
 
         {baseDomain && (
           <FieldBlock label={fromLabel}>
-            <HostModeToggle
-              rootDomain={rootDomain}
-              domain={baseDomain.domain}
-              disabled={addMutation.isPending}
-              onChange={setRootDomain}
-            />
+            {!onAppboxDomain && (
+              <HostModeToggle
+                rootDomain={rootDomain}
+                domain={baseDomain.domain}
+                disabled={addMutation.isPending}
+                onChange={setRootDomain}
+              />
+            )}
             {!rootDomain && (
               <>
                 <InputGroup disabled={addMutation.isPending}>
@@ -284,7 +309,7 @@ function AddRedirectDialog({
           )}
         </Select>
 
-        {source && (
+        {source && !onAppboxDomain && (
           <DnsVerificationPanel
             subdomain={rootDomain ? "" : label}
             rootDomain={rootDomain}
@@ -321,6 +346,7 @@ function RedirectsPanel({
   appEnabled: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
+  const tCommon = useTranslations("kumo.common")
   const { user, isAdmin } = useAuth()
   // The source and target must be the app owner's (cylo-api checks), so an
   // admin on another user's app picks from that user's domains.
@@ -348,12 +374,15 @@ function RedirectsPanel({
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
     setDeleteError(undefined)
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteOpen(false),
-      onError: (error) => {
-        setDeleteError(errorMessage(error, t("redirectsRemoveFailed")))
+    deleteMutation.mutate(
+      { id: deleteTarget.id },
+      {
+        onSuccess: () => setDeleteOpen(false),
+        onError: (error) => {
+          setDeleteError(errorMessage(error, t("redirectsRemoveFailed")))
+        }
       }
-    })
+    )
   }
 
   return (
@@ -463,7 +492,7 @@ function RedirectsPanel({
           </>
         }
         error={deleteError}
-        cancelLabel={t("customDomainsCancel")}
+        cancelLabel={tCommon("cancel")}
         cancelDisabled={deleteMutation.isPending}
         cancelAutoFocus
         onCancel={() => setDeleteOpen(false)}
@@ -476,7 +505,7 @@ function RedirectsPanel({
   )
 }
 
-/** Redirects are offered on web apps that run in a container. */
+/** Redirects are offered on web apps, a VPS included. */
 export function Redirects({
   appId,
   appOwnerId,
@@ -495,7 +524,7 @@ export function Redirects({
   appEnabled: boolean
 }) {
   const { data: catalogueApp } = useAppDetail(catalogueAppId)
-  if (!catalogueApp || !isContainerWebApp(catalogueApp)) return null
+  if (!catalogueApp || !supportsRedirects(catalogueApp)) return null
   return (
     <RedirectsPanel
       appId={appId}

@@ -23,7 +23,7 @@ export default async function DashboardLayout({
   const { locale } = await params
   const session = await getServerSession()
 
-  if (!session) {
+  if (!session || session === "unchecked") {
     redirect(`/${locale}/login`)
   }
 

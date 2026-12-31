@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, Dzień 2 - Własny adres IPv4 i Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Dzień 2 Launch Week 2. Za 5 € miesięcznie możesz teraz mieć dedykowany adres IPv4 dla swojego Appboxa, dla wszystkich aplikacji albo tylko dla jednej. Uruchomiliśmy też Coolify VPS, aplikację do hostowania własnych aplikacji webowych."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, Dzień 2: Własny adres IPv4 i Coolify
+
+Za 5 € miesięcznie możesz teraz mieć dedykowany adres IPv4 dla swojego Appboxa. Uruchomiliśmy też aplikację Coolify VPS, która pozwala hostować własne aplikacje webowe i bazy danych.
+
+## Dedykowany IPv4
+
+Zwykle Twój Appbox dzieli adres IPv4 serwera z innymi Appboxami na tym serwerze. Z dedykowanym IPv4 masz adres tylko do własnego użytku: inni łączą się przez niego z Twoimi aplikacjami, a Twoje aplikacje używają go do połączeń wychodzących.
+
+W zeszłym roku [przeszliśmy na własną sieć](/blog/network-upgrade-black-friday) i wspomnieliśmy o dedykowanych adresach IP jako o jednej z kolejnych rzeczy, którymi się zajmiemy.
+
+Możesz zdecydować, czy ten adres ma być dla wszystkich aplikacji na Appboxie, czy dla jednej konkretnej:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Przypisywanie adresu do Appboxa z wyborem wszystkich aplikacji lub jednej aplikacji" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Wszystkie aplikacje
+
+Twoje aplikacje zachowują te same porty, a teraz możesz się z nimi łączyć także przez ten adres. Ich adresy WWW (np. `app.mybox.appboxes.co`) prowadzą teraz do niego, a my odpowiednio aktualizujemy DNS.
+
+Możesz przypisać do tego adresu maksymalnie 200 portów niestandardowych i zdecydować, do której aplikacji prowadzą. Niektóre aplikacje mają port, którego zwykle używają (np. TeamSpeak używa portu UDP 9987). Możesz teraz skierować ten port do aplikacji, a inni połączą się, używając samego adresu IP.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="Kierowanie portu UDP 9987 do serwera TeamSpeak" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Jedna aplikacja
+
+Aplikacja dostaje adres na wyłączność, razem z portami 80 i 443.
+
+Przydaje się to głównie w przypadku VPS, bo możesz wtedy hostować własny serwer WWW na tych standardowych portach i skierować rekord `A` swojej domeny na ten adres IP, żeby mieć do niego dostęp.
+
+Wszystkie inne porty, których używa aplikacja, też są publiczne, więc upewnij się, że wszystkie strony administracyjne i strony baz danych są zabezpieczone hasłem.
+
+## Jak go dostać
+
+1. Wejdź na [stronę dodatków](https://billing.appbox.co/cart.php?gid=addons), zamów **Dedicated IPv4** i wybierz Appbox, dla którego go chcesz.
+2. W ciągu minuty od płatności adres pojawi się w panelu w sekcji **Dedykowany IPv4**.
+3. Kliknij **Przypisz** i wybierz Appbox, a potem wszystkie aplikacje albo jedną konkretną.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Dwa adresy w panelu, jeden dla wszystkich aplikacji na Appboxie i jeden dla Coolify VPS" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Zwykle aplikacje są dostępne pod tym adresem w ciągu kilku sekund. W przypadku VPS trwa to dłużej:
+
+- **VPS z systemem Linux:** wymaga restartu, który możemy wykonać za Ciebie, gdy przypisujesz adres.
+- **VPS z systemem Windows:** trwa to do 10 minut i restart nie jest potrzebny. Musisz jednak otworzyć w Zaporze systemu Windows porty, których chcesz używać.
+
+Gdy przypiszesz adres po raz pierwszy, wszystkie aktywne połączenia z Twoimi aplikacjami, przychodzące i wychodzące, zostaną zerwane i nawiązane ponownie na nowym adresie. Może warto z tym poczekać, aż skończy się duże pobieranie albo sesja IRC.
+
+## Zanim zamówisz
+
+- Na tym etapie Appbox musi być w Amsterdamie.
+- Dla tego adresu nie można jeszcze ustawić reverse DNS. Jeśli potrzebujesz tego do hostowania serwera poczty, poczekaj, aż to dodamy.
+- Z adresu możesz zrezygnować, wysyłając zgłoszenie. Później możemy przydzielić go komuś innemu, więc najpierw zaktualizuj wszystko, co na niego wskazuje.
+
+Więcej szczegółów o portach, używaniu kilku adresów i przenoszeniu ich między Appboxami znajdziesz w [dokumentacji dedykowanego IPv4](/docs/platform/dedicated-ipv4).
+
+## Coolify VPS
+
+[Coolify](https://coolify.io) to alternatywa open source dla Vercel, Netlify i Heroku, którą hostujesz samodzielnie. W jej panelu umieszczasz w sieci swoje strony, aplikacje webowe i bazy danych. Coolify zajmuje się potem ich wdrażaniem i działaniem oraz zapewnia HTTPS.
+
+Z Coolify możesz:
+
+- Wdrożyć stronę lub aplikację z repozytorium Git. Podłączasz repozytorium, a Coolify buduje i wdraża aplikację lub stronę. Jeśli podłączysz je przez GitHub App od Coolify, może to powtarzać po każdym pushu. Może też wdrażać z obrazu Docker, pliku Docker Compose lub Dockerfile.
+- Zainstalować inne oprogramowanie jednym kliknięciem. Przez Coolify możesz zainstalować ponad 360 usług, w tym WordPress, Ghost, n8n, Supabase i Umami. Wszystkie zobaczysz w [katalogu Coolify](https://coolify.io/services).
+- Hostować bazy danych (PostgreSQL, MySQL, MariaDB, MongoDB i Redis). Możesz też ustawić tworzenie ich kopii zapasowych w S3 (oprócz Redis).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="Fragment strony Coolify do dodawania aplikacji, z opcjami dla repozytorium Git, Dockerfile i Docker Compose" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+Możesz hostować tego tyle, ile udźwignie VPS (ma 8 GB RAM i 4 rdzenie). Nie ma dodatkowych opłat za każdą hostowaną aplikację czy stronę.
+
+Instalujemy Coolify na osobnym VPS z Ubuntu w ramach Twojego Appboxa. Ustawiasz e-mail i hasło administratora i dostajesz dostęp root do VPS przez SSH. Gdy to testowaliśmy, trwało to mniej więcej 4-8 minut.
+
+Wymaga 8 wolnych slotów aplikacji, więc potrzebujesz co najmniej planu NG-3500.
+
+Każda hostowana aplikacja dostaje nazwę hosta. Może być w Twojej domenie Appbox albo w domenie, która należy do Ciebie. Najpierw musisz dodać nazwę hosta do VPS w Appbox, a potem ustawić ją w Coolify. Mamy do tego [poradnik z przykładem](/docs/apps/coolify-deploying-web-apps).
+
+Domyślnie otwarte są tylko SSH, HTTP i HTTPS. Jeśli chcesz używać innych portów (np. do hostowania serwera gry), możesz dać VPS własny adres IPv4. Każdy port publikowany przez Twoje kontenery jest wtedy publiczny, więc nie publikuj portu bazy danych, z której korzystają tylko Twoje własne aplikacje.
+
+Coolify aktualizuje się automatycznie, a w jego ustawieniach możesz to wyłączyć. [Dokumentacja Coolify VPS](/docs/apps/coolify-vps) opisuje to oraz tworzenie kopii zapasowych baz danych.
+
+Do zobaczenia tutaj jutro, w Dniu 3.

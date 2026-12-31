@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { Badge, Button, Table, Tooltip } from "@cloudflare/kumo"
 import { CheckIcon, CopyIcon, HardDrivesIcon } from "@phosphor-icons/react"
 import { toast } from "sonner"
@@ -10,8 +11,7 @@ import { Link } from "@/i18n/routing"
 import { crumbHref } from "../breadcrumb-flow"
 import { kumoRoutes } from "../kumo-routes"
 import { AppIcon } from "../ui/app-icon"
-import { COPY } from "./copy"
-import { appKind, canForward, isPrimaryLocked } from "./logic"
+import { APP_KIND_KEYS, appKind, canForward, isPrimaryLocked } from "./logic"
 
 export type AddressAction = "assign" | "ports" | "primary" | "unassign"
 
@@ -37,13 +37,14 @@ const LINK =
   "truncate font-medium text-kumo-default no-underline hover:underline"
 
 function CopyButton({ address }: { address: string }) {
+  const t = useTranslations("kumo.ipv4")
   const [copied, setCopied] = useState(false)
   return (
     <Button
       size="sm"
       shape="square"
       variant="ghost"
-      aria-label={COPY.copy(address)}
+      aria-label={t("copy", { address })}
       icon={copied ? <CheckIcon className="text-kumo-success" /> : CopyIcon}
       onClick={() => {
         navigator.clipboard.writeText(address).then(
@@ -51,7 +52,7 @@ function CopyButton({ address }: { address: string }) {
             setCopied(true)
             setTimeout(() => setCopied(false), 1500)
           },
-          () => toast.error(COPY.actionFailed)
+          () => toast.error(t("actionFailed"))
         )
       }}
     />
@@ -68,27 +69,28 @@ function AppboxMark() {
 }
 
 function Status({ address }: { address: DedicatedIpv4Address }) {
+  const t = useTranslations("kumo.ipv4")
   if (address.cylo_id === null) {
     return address.removal_pending ? (
       <Badge variant="warning" appearance="dot">
-        {COPY.removing}
+        {t("removing")}
       </Badge>
     ) : address.suspended ? (
       <Badge variant="error" appearance="dot">
-        {COPY.suspended}
+        {t("suspended")}
       </Badge>
     ) : (
       <Badge variant="neutral" appearance="dot">
-        {COPY.unassigned}
+        {t("unassigned")}
       </Badge>
     )
   }
   return (
     <span className="flex flex-wrap items-center gap-1.5">
       <Badge variant="success" appearance="dot">
-        {COPY.active}
+        {t("active")}
       </Badge>
-      {address.is_primary && <Badge variant="secondary">{COPY.primary}</Badge>}
+      {address.is_primary && <Badge variant="secondary">{t("primary")}</Badge>}
     </span>
   )
 }
@@ -103,6 +105,8 @@ export function AddressTable({
   busy,
   onAction
 }: AddressTableProps) {
+  const t = useTranslations("kumo.ipv4")
+  const tCommon = useTranslations("kumo.common")
   const appboxName = (id: number) => appboxNames.get(id) ?? `#${id}`
   // The app pages it links to show where they were opened from
   const from =
@@ -118,10 +122,10 @@ export function AddressTable({
       return (
         <span className="text-kumo-subtle">
           {address.removal_pending
-            ? COPY.removingHint
+            ? t("removingHint")
             : address.suspended
-              ? COPY.suspendedHint
-              : COPY.notOnAppbox}
+              ? t("suspendedHint")
+              : t("notOnAppbox")}
         </span>
       )
     }
@@ -134,16 +138,17 @@ export function AddressTable({
               <Link href={kumoRoutes.appbox(address.cylo_id)} className={LINK}>
                 {appboxName(address.cylo_id)}
               </Link>
-              <span className="truncate text-kumo-subtle">{COPY.allApps}</span>
+              <span className="truncate text-kumo-subtle">{t("allApps")}</span>
             </span>
           ) : (
-            <span className="truncate font-medium">{COPY.allApps}</span>
+            <span className="truncate font-medium">{t("allApps")}</span>
           )}
         </span>
       )
     }
     const app = apps.get(address.instance_id)
-    const name = app?.display_name || COPY.unknownApp(address.instance_id)
+    const name =
+      app?.display_name || t("unknownApp", { id: address.instance_id })
     return (
       <span className="flex min-w-0 items-center gap-2.5">
         <AppIcon icon={app?.icon_image ?? ""} name={name} className="size-7" />
@@ -156,8 +161,8 @@ export function AddressTable({
           </Link>
           <span className="truncate text-kumo-subtle">
             {context === "account"
-              ? COPY.oneAppOn(appboxName(address.cylo_id))
-              : app && COPY.kind[appKind(app)]}
+              ? t("oneAppOn", { appbox: appboxName(address.cylo_id) })
+              : app && t(APP_KIND_KEYS[appKind(app)])}
           </span>
         </span>
       </span>
@@ -174,7 +179,7 @@ export function AddressTable({
           disabled={busy || address.removal_pending}
           onClick={() => onAction("assign", address)}
         >
-          {context === "appbox" ? COPY.assignHere : COPY.assign}
+          {context === "appbox" ? t("assignHere") : t("assign")}
         </Button>
       )
     }
@@ -185,7 +190,7 @@ export function AddressTable({
         disabled={busy || locked}
         onClick={() => onAction("unassign", address)}
       >
-        {COPY.unassign}
+        {t("unassign")}
       </Button>
     )
     return (
@@ -196,7 +201,9 @@ export function AddressTable({
             disabled={busy}
             onClick={() => onAction("ports", address)}
           >
-            {COPY.customPorts(address.forwards?.length ?? 0)}
+            {address.forwards?.length
+              ? t("customPortsCount", { count: address.forwards.length })
+              : t("customPorts")}
           </Button>
         )}
         {!address.is_primary && (
@@ -205,14 +212,14 @@ export function AddressTable({
             disabled={busy}
             onClick={() => onAction("primary", address)}
           >
-            {COPY.makePrimary}
+            {t("makePrimary")}
           </Button>
         )}
         {locked ? (
           // A disabled button takes no pointer or focus, so the reason is on
           // a focusable wrapper.
           <Tooltip
-            content={COPY.primaryLocked}
+            content={t("primaryLocked")}
             render={<span tabIndex={0} className="inline-flex rounded-md" />}
           >
             {unassign}
@@ -229,18 +236,18 @@ export function AddressTable({
       <Table>
         <Table.Header>
           <Table.Row>
-            <Table.Head>{COPY.address}</Table.Head>
+            <Table.Head>{t("address")}</Table.Head>
             {context !== "app" && (
               <Table.Head>
-                {context === "account" ? COPY.assignedTo : COPY.usedBy}
+                {context === "account" ? t("assignedTo") : t("usedBy")}
               </Table.Head>
             )}
             <Table.Head className={context === "app" ? "w-full" : undefined}>
-              {COPY.traffic}
+              {t("traffic")}
             </Table.Head>
-            {context !== "app" && <Table.Head>{COPY.status}</Table.Head>}
+            {context !== "app" && <Table.Head>{t("status")}</Table.Head>}
             <Table.Head>
-              <span className="sr-only">{COPY.actions}</span>
+              <span className="sr-only">{tCommon("actions")}</span>
             </Table.Head>
           </Table.Row>
         </Table.Header>
@@ -254,7 +261,7 @@ export function AddressTable({
                   </span>
                   <CopyButton address={address.address} />
                   {context === "app" && address.is_primary && (
-                    <Badge variant="secondary">{COPY.primary}</Badge>
+                    <Badge variant="secondary">{t("primary")}</Badge>
                   )}
                 </span>
               </Table.Cell>
@@ -273,8 +280,8 @@ export function AddressTable({
                 {address.cylo_id === null
                   ? "—"
                   : address.is_primary
-                    ? COPY.inOut
-                    : COPY.inOnly}
+                    ? t("inOut")
+                    : t("inOnly")}
               </Table.Cell>
               {context !== "app" && (
                 <Table.Cell>

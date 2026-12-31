@@ -15,7 +15,7 @@ import { getFieldActivity } from "@/lib/install-validation"
 import { Panel } from "../ui/panel"
 
 /* -------------------------------------------------------------------------- */
-/*  Field rules, unchanged from the current design                             */
+/*  Field rules, unchanged from the older design                             */
 /* -------------------------------------------------------------------------- */
 
 const HIDDEN_TYPES = new Set(["hidden", "spacer"])

@@ -22,7 +22,7 @@ import {
   Star
 } from "lucide-react"
 import { toast } from "sonner"
-import { isContainerWebApp, type CustomField } from "@/api/apps/app-store"
+import { supportsRedirects, type CustomField } from "@/api/apps/app-store"
 import { useAppDetail, useAppVersions } from "@/api/apps/hooks/use-app-store"
 import { useCylo } from "@/api/cylos/hooks/use-cylos"
 import {
@@ -33,6 +33,7 @@ import {
   INSTALL_DISPATCH_WINDOW_MS,
   installRemovableAt
 } from "@/api/installed-apps/installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import {
   usePinApp,
   usePinnedApps,
@@ -636,7 +637,8 @@ export default function InstalledAppDetailPage({
             created_at: v.created_at
           }))
           .filter((v) => v.id > 0 && v.version.length > 0)
-  const effectiveStatus = cylo?.is_migrating ? "migrating" : app.status
+  const effectiveApp = withMigrationStatus(app, cylo)
+  const effectiveStatus = effectiveApp.status
   const isAppOperational = app.enabled && app.state === 1
   const isStartRecoverable =
     cylo?.status !== "suspended" &&
@@ -654,8 +656,7 @@ export default function InstalledAppDetailPage({
     removableAt !== null &&
     now >= removableAt
   const appForActions = {
-    ...app,
-    status: effectiveStatus,
+    ...effectiveApp,
     available_versions: availableVersions
   }
   const upgradeUrl = cylo?.whmcs_serviceid
@@ -811,6 +812,7 @@ export default function InstalledAppDetailPage({
             !app.enabled ||
             app.state !== 1 ||
             cylo?.status === "suspended" ||
+            cylo?.is_migrating ||
             TRANSITIONAL_STATUSES.has(effectiveStatus) ||
             effectiveStatus === "offline"
           }
@@ -1009,10 +1011,11 @@ export default function InstalledAppDetailPage({
                 cyloId={app.cylo_id}
                 appState={app.state}
                 appEnabled={app.enabled}
+                isVmApp={isVmApp}
               />
             )}
 
-          {redirectsEnabled && catalogApp && isContainerWebApp(catalogApp) && (
+          {redirectsEnabled && catalogApp && supportsRedirects(catalogApp) && (
             <RedirectsCard
               appId={app.id}
               appOwnerId={app.user_id}

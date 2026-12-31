@@ -5,9 +5,8 @@ import { useCylosSummary } from "@/api/cylos/hooks/use-cylos"
 import { useInstalledApps } from "@/api/installed-apps/hooks/use-installed-apps"
 import { getPinnedApps } from "@/api/pinned-apps/pinned-apps"
 import { queryKeys } from "@/constants/query-keys"
-import { buildSearchGroups } from "../../_components/quick-search"
 import type { Loadable } from "../../_components/shared"
-import { toStripApps, type StripApp } from "../../_components/ui/app-strip"
+import { stripAppsByCylo, type StripApp } from "../../_components/ui/app-strip"
 
 export function toLoadable<TData, TItem>(
   query: UseQueryResult<TData>,
@@ -19,16 +18,18 @@ export function toLoadable<TData, TItem>(
 }
 
 /**
- * The signed-in user's Appboxes and installed apps (pinned first), plus the
- * matching quick search entries, so every prototype page offers the same ⌘K
- * results. Pages that show VM power controls pass `watchVmControl`.
+ * The signed-in user's Appboxes and installed apps (pinned first), plus what
+ * the quick search needs of them, so every page offers the same ⌘K results. Pages that show VM power controls pass `watchVmControl`. With
+ * `enabled` off it asks the API for nothing, for a page whose session has ended.
  */
 export function useAccountApps({
-  watchVmControl = false
-}: { watchVmControl?: boolean } = {}) {
-  const cylosSummary = useCylosSummary()
+  watchVmControl = false,
+  enabled = true
+}: { watchVmControl?: boolean; enabled?: boolean } = {}) {
+  const cylosSummary = useCylosSummary(enabled)
   const installedApps = useInstalledApps(undefined, undefined, {
-    watchVmControl
+    watchVmControl,
+    enabled
   })
   const cylos = cylosSummary.data ?? []
 
@@ -37,17 +38,14 @@ export function useAccountApps({
   const pinnedApps = useQueries({
     queries: cylos.map((cylo) => ({
       queryKey: queryKeys.pinnedApps.byCylo(cylo.id),
-      queryFn: () => getPinnedApps(cylo.id)
+      queryFn: () => getPinnedApps(cylo.id),
+      enabled
     }))
   })
-  const appsByCylo = new Map<number, StripApp[]>(
-    cylos.map((cylo, index) => [
-      cylo.id,
-      toStripApps(
-        pinnedApps[index]?.data,
-        installedApps.data?.filter((app) => app.cylo_id === cylo.id)
-      )
-    ])
+  const appsByCylo = stripAppsByCylo(
+    cylos,
+    pinnedApps.map((query) => query.data),
+    installedApps.data
   )
 
   /** Install id → saved pin order, across every Appbox. */
@@ -69,6 +67,6 @@ export function useAccountApps({
     installedApps,
     pinnedOrder,
     apps,
-    searchGroups: buildSearchGroups(cylos, appsByCylo)
+    search: { cylos, appsByCylo }
   }
 }

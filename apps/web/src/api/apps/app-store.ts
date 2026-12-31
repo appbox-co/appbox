@@ -72,6 +72,7 @@ export interface AppStoreItem {
   marketing_content?: unknown
   RequiresDomain: number
   IsWebApp?: number
+  multiple_domains?: number
 }
 
 export function getEffectiveAppSlots(
@@ -425,24 +426,34 @@ export function domainHostBody(
 }
 
 /**
- * A web app in a container, not a VM. Only these can use the root of a
- * customer's own domain or answer for redirects; cylo-api's
- * DomainMutationService::appSupportsRootDomain is the same rule.
+ * Web apps can have redirects, a VPS included: the server's proxy answers
+ * them. cylo-api's DomainMutationService::assertAppSupportsRedirects is the
+ * same rule.
  */
-export function isContainerWebApp(
-  app: Pick<AppStoreItem, "IsWebApp" | "type">
+export function supportsRedirects(
+  app: Pick<AppStoreItem, "IsWebApp">
 ): boolean {
-  return Number(app.IsWebApp) === 1 && (app.type ?? "").toLowerCase() !== "vm"
+  return Number(app.IsWebApp) === 1
 }
 
 /**
- * Web apps in a container can be installed on the root of a customer's own
- * domain (example.com). cylo-api enforces the same rule.
+ * Apps that can be installed on the root of a customer's own domain
+ * (example.com): web apps in a container, and the VPS apps that take extra
+ * domains. cylo-api's DomainMutationService::appSupportsRootDomain is the same
+ * rule.
  */
 export function supportsRootDomain(
-  app: Pick<AppStoreItem, "RequiresDomain" | "IsWebApp" | "type">
+  app: Pick<
+    AppStoreItem,
+    "RequiresDomain" | "IsWebApp" | "type" | "multiple_domains"
+  >
 ): boolean {
-  return Number(app.RequiresDomain) === 1 && isContainerWebApp(app)
+  const isVm = (app.type ?? "").toLowerCase() === "vm"
+  return (
+    Number(app.RequiresDomain) === 1 &&
+    Number(app.IsWebApp) === 1 &&
+    (!isVm || Number(app.multiple_domains) === 1)
+  )
 }
 
 /**
@@ -466,10 +477,7 @@ export interface DnsCheckResult {
   verified: boolean
   expected_ip?: string
   resolved_ip?: string
-  /**
-   * Root domains and redirect sources: what is wrong with the records, when
-   * not verified.
-   */
+  /** What is wrong with the records, when not verified. */
   problem?: string | null
 }
 

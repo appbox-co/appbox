@@ -67,6 +67,7 @@ export interface MigrationProgressData {
   pre_migration_space_used?: number
   reason?: string
   live_migration?: number
+  copying_live?: boolean
 }
 
 export interface MigrationCompletedData {

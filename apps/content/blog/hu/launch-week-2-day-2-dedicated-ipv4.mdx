@@ -1,0 +1,94 @@
+---
+title: "Launch Week 2, 2. nap - Saját IPv4-cím és Coolify"
+date: 2026-12-29 10:00:00
+excerpt: "Launch Week 2, 2. nap. Mostantól havi 5 €-ért dedikált IPv4-címet kaphatsz az Appboxodhoz, az összes appodhoz vagy csak egyhez. Elindítottuk a Coolify VPS-t is, egy appot a saját webappjaid hosztolásához."
+author_id: rid
+tags: [appbox, launch-week, dedicated-ip, ipv4, networking, coolify, vps]
+---
+
+# Launch Week 2, 2. nap: Saját IPv4-cím és Coolify
+
+Mostantól havi 5 €-ért dedikált IPv4-címed lehet az Appboxodhoz. Elindítottunk egy appot is, a Coolify VPS-t, amellyel a saját webappjaidat és adatbázisaidat hosztolhatod.
+
+## Dedikált IPv4
+
+Az Appboxod alapesetben a szerver IPv4-címén osztozik a szerveren lévő többi Appboxszal. Ezzel viszont kapsz egy címet, amelyet csak te használsz. Az emberek ezen csatlakoznak az appjaidhoz, és az appjaid is erről csatlakoznak kifelé.
+
+Tavaly [átköltöztünk a saját hálózatunkra](/blog/network-upgrade-black-friday), és a dedikált IP-ket a következő terveink között említettük.
+
+Eldöntheted, hogy ez a cím az Appbox összes appjához vagy egy adott apphoz tartozzon:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-assign.webp" alt="Cím hozzárendelése egy Appboxhoz, választható az összes alkalmazás vagy egy alkalmazás" width="900" height="374" className="mt-8 mb-10" />
+</p>
+
+### Összes alkalmazás
+
+Az appjaidhoz továbbra is ugyanazok a portok tartoznak, és mostantól ezen a címen is elérheted őket. A hozzájuk tartozó webcímek (pl. `app.mybox.appboxes.co`) mostantól ide mutatnak, és ennek megfelelően frissítjük a DNS-t.
+
+Legfeljebb 200 egyéni portot rendelhetsz ehhez a címhez, és eldöntheted, melyik appra mutassanak. Néhány appnak van egy szokásos portja (pl. a TeamSpeak a 9987-es UDP portot használja). Ezt a portot most már az appra irányíthatod, és az emberek pusztán az IP-címmel csatlakozhatnak.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-custom-ports.webp" alt="A 9987-es UDP port átirányítása egy TeamSpeak szerverre" width="900" height="565" className="mt-8 mb-10" />
+</p>
+
+### Egy alkalmazás
+
+Az app egyedül használja a címet, a 80-as és a 443-as portot is beleértve.
+
+Ez elsősorban VPS-nél hasznos, mert így ezeken a szabványos portokon hosztolhatod a saját webszerveredet, és a domained `A` rekordját az IP-címre irányíthatod, hogy azon keresztül elérd.
+
+Az app által használt összes többi port is nyilvános, ezért gondoskodj róla, hogy minden admin- és adatbázisoldalt jelszó védjen.
+
+## Hogyan szerezhetsz egyet
+
+1. Menj a [kiegészítők oldalára](https://billing.appbox.co/cart.php?gid=addons), rendeld meg a **Dedicated IPv4** kiegészítőt, és válaszd ki, melyik Appboxhoz szeretnéd.
+2. A cím a fizetés után egy percen belül megjelenik a dashboardodon a **Dedikált IPv4** alatt.
+3. Kattints a **Hozzárendelés** gombra, és válaszd ki az Appboxot, majd az összes alkalmazást vagy egy adott alkalmazást.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-addresses.webp" alt="Két cím a dashboardon, az egyik egy Appbox összes appjához, a másik egy Coolify VPS-hez" width="866" height="186" className="mt-8 mb-10" />
+</p>
+
+Az appjaidat általában másodperceken belül elérheted a címen. VPS-nél ez tovább tart:
+
+- **Linux VPS:** újra kell indítani, amit a cím hozzárendelésekor elvégezhetünk helyetted.
+- **Windows VPS:** legfeljebb 10 percig tart, és nincs szükség újraindításra. A használni kívánt portokat viszont meg kell nyitnod a Windows tűzfalban.
+
+Amikor először rendelsz hozzá címet, az appjaid minden aktív bejövő és kimenő kapcsolata megszakad, majd az új címen csatlakozik újra. Érdemes lehet megvárni, amíg a nagy letöltések vagy IRC-munkamenetek befejeződnek.
+
+## Mielőtt rendelsz
+
+- Az Appboxnak egyelőre Amszterdamban kell lennie.
+- Reverse DNS-t egyelőre nem állíthatsz be a címhez. Ha levelezőszerver hosztolásához van rá szükséged, várj, amíg hozzáadjuk.
+- A címet támogatási jegy nyitásával mondhatod le. Később odaadhatjuk valaki másnak, ezért először frissíts mindent, ami erre a címre mutat.
+
+A portokról, több cím használatáról és a címek Appboxok közötti áthelyezéséről bővebben a [dedikált IPv4 dokumentációjában](/docs/platform/dedicated-ipv4) olvashatsz.
+
+## Coolify VPS
+
+A [Coolify](https://coolify.io) a Vercel, a Netlify és a Heroku nyílt forráskódú alternatívája, amelyet te magad hosztolsz. A dashboardján keresztül teszed elérhetővé a neten a weboldalaidat, a webappjaidat és az adatbázisaidat. A Coolify ezután intézi ezek telepítését és futtatását, és HTTPS-t is biztosít.
+
+Ezekre használhatod:
+
+- Weboldal vagy app telepítése Git repóból. Összekapcsolod a repót, a Coolify pedig buildeli és telepíti az appot vagy az oldalt. Ha a Coolify GitHub Appján keresztül kapcsolod össze, ezt minden pusholáskor újra el tudja végezni. Docker image-ből, Docker Compose fájlból vagy Dockerfile-ból is tud telepíteni.
+- Más szoftverek telepítése egy kattintással. A Coolifyon keresztül több mint 360 szolgáltatást telepíthetsz, köztük a WordPresst, a Ghostot, az n8n-t, a Supabase-t és az Umamit. Mindet megnézheted a [Coolify katalógusában](https://coolify.io/services).
+- Adatbázisok hosztolása (PostgreSQL, MySQL, MariaDB, MongoDB és Redis). Azt is beállíthatod, hogy S3-ra készüljön róluk biztonsági mentés (a Redis kivételével).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-2-coolify.webp" alt="A Coolify app hozzáadására szolgáló oldalának egy része, Git repó, Dockerfile és Docker Compose lehetőséggel" width="1070" height="418" className="mt-8 mb-10" />
+</p>
+
+A fentiekből annyit hosztolhatsz, amennyit a VPS elbír (8 GB RAM-ja és 4 magja van). A hosztolt appokért vagy oldalakért nem kell külön fizetni.
+
+Ezt egy külön Ubuntu VPS-re telepítjük az Appboxod részeként. Megadsz hozzá egy admin e-mail-címet és jelszót, és root SSH-hozzáférést kapsz a VPS-hez. Amikor teszteltük, ez nagyjából 4-8 percig tartott.
+
+8 szabad app slot kell hozzá, így legalább NG-3500 csomagra van szükséged.
+
+Minden hosztolt app kap egy hostnevet. Ez lehet az Appbox domaineden vagy egy saját domaineden. Először az Appboxban kell hozzáadnod a hostnevet a VPS-hez, majd be kell állítanod a Coolifyban. Erről van egy [útmutatónk példával](/docs/apps/coolify-deploying-web-apps).
+
+Alapértelmezés szerint csak az SSH, a HTTP és a HTTPS van nyitva. Adhatsz a VPS-nek saját IPv4-címet, ha más portokat is használni szeretnél (pl. játékszerver hosztolásához). Ekkor minden port, amelyet a konténereid közzétesznek, nyilvános, ezért ne tegyél közzé portot olyan adatbázishoz, amelyet csak a saját appjaid használnak.
+
+A Coolify automatikusan frissül, de ezt a beállításaiban kikapcsolhatod. Erről és az adatbázisaid biztonsági mentéséről a [Coolify VPS dokumentációjában](/docs/apps/coolify-vps) olvashatsz.
+
+Találkozunk itt holnap, a 3. napon.

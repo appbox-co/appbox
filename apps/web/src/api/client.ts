@@ -90,6 +90,8 @@ async function handleResponse<T>(response: Response): Promise<T> {
   return response.json()
 }
 
+// These calls set no User-Agent: Safari and Firefox would send it to the API,
+// whose CORS list doesn't allow it, and block the call.
 export async function apiGet<T>(
   endpoint: string,
   options: FetchOptions = {}
@@ -106,7 +108,6 @@ export async function apiGet<T>(
     credentials: "include",
     headers: {
       Accept: "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     }
   })
@@ -132,7 +133,6 @@ export async function apiPost<T>(
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     },
     body: body ? JSON.stringify(body) : undefined
@@ -159,7 +159,6 @@ export async function apiPut<T>(
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     },
     body: body ? JSON.stringify(body) : undefined
@@ -184,7 +183,6 @@ export async function apiDelete<T>(
     credentials: "include",
     headers: {
       Accept: "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     }
   })
@@ -222,7 +220,6 @@ export async function serverApiGet<T>(
     credentials: "include",
     headers: {
       Accept: "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     }
   })
@@ -249,7 +246,6 @@ export async function serverApiPost<T>(
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     },
     body: body ? JSON.stringify(body) : undefined
@@ -275,7 +271,6 @@ export async function serverApiDelete<T>(
     credentials: "include",
     headers: {
       Accept: "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     }
   })
@@ -302,7 +297,6 @@ export async function serverApiPatch<T>(
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     },
     body: body ? JSON.stringify(body) : undefined
@@ -333,7 +327,6 @@ export async function serverApiUpload<T>(
     credentials: "include",
     headers: {
       Accept: "application/json",
-      "User-Agent": "Appbox-Web/2.0",
       ...fetchOptions.headers
     },
     body: formData

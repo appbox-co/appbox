@@ -1,27 +1,25 @@
 "use client"
 
-import { useRef, useState, type FormEvent } from "react"
+import { useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Banner, Button, Dialog, Input, Label } from "@cloudflare/kumo"
 import { WarningCircleIcon } from "@phosphor-icons/react"
 import { postReauth } from "@/api/account/reauth"
-import { CodeInput } from "../ui/code-input"
-
-const RECOVERY_CODE_LENGTH = 8
+import { CODE_LENGTH, CodeInput } from "../ui/code-input"
 
 interface RecentAuthDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   /** Runs once the sign-in is accepted; the dialog closes when it settles. */
-  onVerified: () => void | Promise<void>
+  onVerified: (usedRecoveryCode: boolean) => void | Promise<void>
   description?: string
   idPrefix?: string
 }
 
 /**
  * Asks for the password again (and a two-factor code, if the account uses
- * one) before a sensitive change. The steps and what is sent are the current
- * design's recent-auth-dialog.tsx, unchanged; only what it renders differs.
+ * one) before a sensitive change. The steps and what is sent are the older
+ * design's recent-auth-dialog.tsx; a complete code is sent without a click.
  */
 export function RecentAuthDialog({
   open,
@@ -31,6 +29,7 @@ export function RecentAuthDialog({
   idPrefix = "recent-auth"
 }: RecentAuthDialogProps) {
   const t = useTranslations("account.apiKeys")
+  const tCommon = useTranslations("kumo.common")
   const [password, setPassword] = useState("")
   const [code, setCode] = useState("")
   const [useRecovery, setUseRecovery] = useState(false)
@@ -38,9 +37,12 @@ export function RecentAuthDialog({
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState("")
   const submissionIdRef = useRef(0)
+  // Some password managers fill in the code and then submit the form as well.
+  const busyRef = useRef(false)
 
   function reset() {
     submissionIdRef.current += 1
+    busyRef.current = false
     setPassword("")
     setCode("")
     setUseRecovery(false)
@@ -58,8 +60,9 @@ export function RecentAuthDialog({
     onOpenChange(false)
   }
 
-  async function submitReauth(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  async function submitReauth(code: string) {
+    if (busyRef.current) return
+    busyRef.current = true
     const submissionId = submissionIdRef.current + 1
     submissionIdRef.current = submissionId
     setIsPending(true)
@@ -81,6 +84,7 @@ export function RecentAuthDialog({
         setError(
           typeof result.error === "string" ? result.error : t("reauthFailed")
         )
+        setCode("")
         return
       }
 
@@ -90,7 +94,7 @@ export function RecentAuthDialog({
         return
       }
 
-      await onVerified()
+      await onVerified(useRecovery)
       if (!isCurrentSubmission(submissionId)) return
 
       reset()
@@ -98,10 +102,20 @@ export function RecentAuthDialog({
     } catch {
       if (!isCurrentSubmission(submissionId)) return
       setError(t("reauthFailed"))
+      setCode("")
     } finally {
       if (isCurrentSubmission(submissionId)) {
+        busyRef.current = false
         setIsPending(false)
       }
+    }
+  }
+
+  function changeCode(value: string) {
+    setCode(value)
+    // A complete code is sent straight away, as on the sign-in page.
+    if (value.length === CODE_LENGTH[useRecovery ? "recovery" : "totp"]) {
+      void submitReauth(value)
     }
   }
 
@@ -116,7 +130,13 @@ export function RecentAuthDialog({
       }}
     >
       <Dialog className="px-6 py-5">
-        <form onSubmit={submitReauth} className="grid grid-cols-1 gap-5">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            void submitReauth(code)
+          }}
+          className="grid grid-cols-1 gap-5"
+        >
           <div className="grid gap-1.5">
             <Dialog.Title className="text-lg font-semibold">
               {t("reauthTitle")}
@@ -131,37 +151,17 @@ export function RecentAuthDialog({
           {twoFactorToken ? (
             <div className="grid justify-items-start gap-2">
               <Label htmlFor={`${idPrefix}-code`}>{codeLabel}</Label>
-              {useRecovery ? (
-                <CodeInput
-                  key="recovery"
-                  kind="recovery"
-                  id={`${idPrefix}-code`}
-                  label={codeLabel}
-                  value={code}
-                  onChange={(value) =>
-                    setCode(
-                      value
-                        .replace(/[^A-Z0-9]/gi, "")
-                        .toUpperCase()
-                        .slice(0, RECOVERY_CODE_LENGTH)
-                    )
-                  }
-                  disabled={isPending}
-                  required
-                  autoFocus
-                />
-              ) : (
-                <CodeInput
-                  key="totp"
-                  id={`${idPrefix}-code`}
-                  label={codeLabel}
-                  value={code}
-                  onChange={setCode}
-                  disabled={isPending}
-                  required
-                  autoFocus
-                />
-              )}
+              <CodeInput
+                key={useRecovery ? "recovery" : "totp"}
+                kind={useRecovery ? "recovery" : "totp"}
+                id={`${idPrefix}-code`}
+                label={codeLabel}
+                value={code}
+                onChange={changeCode}
+                disabled={isPending}
+                required
+                autoFocus
+              />
               <Button
                 type="button"
                 size="sm"
@@ -198,7 +198,7 @@ export function RecentAuthDialog({
 
           <div className="flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={close}>
-              {t("cancel")}
+              {tCommon("cancel")}
             </Button>
             <Button
               type="submit"

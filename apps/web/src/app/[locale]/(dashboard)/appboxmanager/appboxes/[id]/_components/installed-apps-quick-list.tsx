@@ -23,6 +23,7 @@ import {
   useUnfreezeApp,
   type InstalledApp
 } from "@/api/installed-apps/hooks/use-installed-apps"
+import { withMigrationStatus } from "@/api/installed-apps/migration-status"
 import {
   usePinApp,
   usePinnedApps,
@@ -217,6 +218,7 @@ function RowActions({
               className="size-7"
               disabled={
                 isTransitioning ||
+                app.power_only ||
                 freezeMutation.isPending ||
                 unfreezeMutation.isPending
               }
@@ -459,16 +461,12 @@ export function InstalledAppsQuickList({
   const { data: pinnedApps } = usePinnedApps(cyloId)
   const appsWithEffectiveStatus = useMemo(
     () =>
-      (apps ?? []).map((app) => ({
-        ...app,
-        status:
-          cylo?.status === "restarting"
-            ? "restarting"
-            : cylo?.is_migrating
-              ? "migrating"
-              : app.status
-      })),
-    [apps, cylo?.is_migrating, cylo?.status]
+      (apps ?? []).map((app) =>
+        cylo?.status === "restarting"
+          ? { ...app, status: "restarting" }
+          : withMigrationStatus(app, cylo)
+      ),
+    [apps, cylo]
   )
   const columns = useColumns(cyloId, pinnedApps ?? [])
 
@@ -523,6 +521,7 @@ export function InstalledAppsQuickList({
           return !isTransitioning && !isFrozen && app.status === "online"
         if (action === "restart")
           return !isTransitioning && !isFrozen && !isStopped
+        if (app.power_only) return false
         if (action === "freeze") return !isTransitioning && !isFrozen
         return isFrozen
       })
@@ -706,7 +705,7 @@ export function InstalledAppsQuickList({
                           app.status === "failed" ||
                           app.status === "updating" ||
                           app.status === "deleting"
-                        return !isTransitioning && !isFrozen
+                        return !isTransitioning && !isFrozen && !app.power_only
                       })
                     }
                     onClick={() =>
@@ -726,7 +725,9 @@ export function InstalledAppsQuickList({
                     className="h-auto min-h-9 min-w-0 break-all whitespace-normal"
                     disabled={
                       bulkAction !== null ||
-                      !selectedRows.some((app) => app.status === "frozen")
+                      !selectedRows.some(
+                        (app) => app.status === "frozen" && !app.power_only
+                      )
                     }
                     onClick={() =>
                       runBulkAction("unfreeze", selectedRows, clearSelection)
