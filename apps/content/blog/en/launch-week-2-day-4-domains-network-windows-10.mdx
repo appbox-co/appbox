@@ -20,7 +20,15 @@ When installing the app you select **Custom Domain**, your domain, and then **ex
   <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installing an app with Custom Domain selected and example.com itself as the address" width="640" height="419" className="mt-8 mb-10" />
 </p>
 
-You choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app. You can also use redirects to send `www.example.com` to `example.com`, or to keep the old links working for a site you've moved. You can add up to 10 of these per app.
+You choose this at install, so you can't move an existing app to your main domain, but you can redirect your main domain to that app.
+
+Redirects work for any domain you own, so you can use them for more than sending `www.example.com` to `example.com`. If you also have `example.net` you can send that to `example.com`, or send `photos.example.org` to an app you have at `gallery.example.com`. The rest of the URL is kept (`example.net/blog` opens `example.com/blog`), so if you've changed your domain name the old links still work.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Three redirects on an app: www.example.com to example.com, example.net to example.com, and photos.example.org to gallery.example.com" width="612" height="257" className="mt-8 mb-10" />
+</p>
+
+To add one, click **Add Redirect** on the app's page, choose the domain and where it should go, and add the A record it shows you. We provide the HTTPS certificate for these as well. You can add up to 10 per app, and they have to go to one of your own apps or domains on Appbox rather than a website hosted elsewhere.
 
 If you host several small sites, you don't need an app and app slot for each of these any more. You can now add multiple domains to Nginx & PHP 8.3 (version 1.24 or later) and Lamp Stack. Click **Add Domain** on the app's page and add a subdomain for each site. We provide the HTTPS certificates and the config to add for each one, and you then restart the app.
 
