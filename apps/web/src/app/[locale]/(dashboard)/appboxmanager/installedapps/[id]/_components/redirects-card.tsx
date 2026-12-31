@@ -84,7 +84,26 @@ function AddRedirectForm({
   const [targetId, setTargetId] = useState<string | null>(null)
   const [dnsVerified, setDnsVerified] = useState(false)
 
-  const serverIp = cylos.find((c) => c.id === cyloId)?.server_ip ?? ""
+  const cylo = cylos.find((c) => c.id === cyloId)
+  const serverIp = cylo?.server_ip ?? ""
+
+  // The Appbox's own address is offered beside the customer's domains. Only
+  // names under it can redirect, and cylo-api sets their DNS.
+  const cyloDomain = cylo?.domain
+  const cyloDomainId = cylo?.domain_id
+  const appboxDomain = useMemo<DomainOption | null>(
+    () =>
+      cyloDomainId && cyloDomain
+        ? { id: cyloDomainId, domain: cyloDomain, type: "subdomain" }
+        : null,
+    [cyloDomainId, cyloDomain]
+  )
+  const allowedBlockedDomains = useMemo(
+    () => (cyloDomain ? [cyloDomain] : []),
+    [cyloDomain]
+  )
+  const onAppboxDomain =
+    baseDomain !== null && baseDomain.domain === cyloDomain
   const labelValid = DNS_LABEL_REGEX.test(label)
   const source = !baseDomain
     ? ""
@@ -145,7 +164,7 @@ function AddRedirectForm({
   const canAdd =
     Boolean(source) &&
     Boolean(selectedTargetId) &&
-    dnsVerified &&
+    (dnsVerified || onAppboxDomain) &&
     !addMutation.isPending
 
   const handleAdd = async () => {
@@ -176,9 +195,12 @@ function AddRedirectForm({
             value={domainId}
             disabled={addMutation.isPending}
             ownerId={ownerId}
+            fallbackDomain={appboxDomain}
+            allowedBlockedDomains={allowedBlockedDomains}
             onSelect={(id, domain) => {
               setDomainId(id)
               setBaseDomain(domain)
+              setRootDomain(false)
             }}
           />
         </div>
@@ -186,11 +208,13 @@ function AddRedirectForm({
         {baseDomain && (
           <div className="space-y-2">
             <Label htmlFor="redirect-subdomain">{t("redirectsFrom")}</Label>
-            <HostModeToggle
-              rootDomain={rootDomain}
-              domain={baseDomain.domain}
-              onChange={setRootDomain}
-            />
+            {!onAppboxDomain && (
+              <HostModeToggle
+                rootDomain={rootDomain}
+                domain={baseDomain.domain}
+                onChange={setRootDomain}
+              />
+            )}
             {!rootDomain && (
               <>
                 <div className="flex items-center gap-0">
@@ -265,7 +289,7 @@ function AddRedirectForm({
           </Select>
         </div>
 
-        {source && (
+        {source && !onAppboxDomain && (
           <DnsVerificationPanel
             subdomain={rootDomain ? "" : label}
             rootDomain={rootDomain}
