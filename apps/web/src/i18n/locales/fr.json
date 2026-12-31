@@ -1857,6 +1857,7 @@
         "overlapping_operation": "Ignorée, car une autre sauvegarde ou restauration était en cours.",
         "dispatch_failed": "La sauvegarde n'a pas pu démarrer. Rien n'a été modifié sur votre Appbox. Réessayez.",
         "destination_full": "Comme l'Appbox de destination manquait d'espace disque, ses apps ont été arrêtées et elle n'a pas pu recevoir cette sauvegarde. Libérez de l'espace sur cette Appbox, puis relancez la sauvegarde. Vous pourrez restaurer à partir de l'Appbox de destination quand ses apps seront en cours d'exécution.",
+        "destination_too_small": "L'Appbox de destination n'a pas assez d'espace pour une sauvegarde de cette Appbox, nous ne l'avons donc pas lancée. Libérez-y assez d'espace pour toutes les données, plus 8 GiB, ou passez l'Appbox de destination à une offre supérieure, puis relancez la sauvegarde.",
         "destination_space_limit": "Nous avons arrêté cette sauvegarde, car l'Appbox de destination allait manquer d'espace disque. Vos sauvegardes précédentes y sont intactes. Libérez sur l'Appbox de destination assez d'espace pour les nouvelles données, plus 8 GiB, puis relancez la sauvegarde.",
         "other": "Code d'erreur {code}."
       }

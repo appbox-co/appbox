@@ -15,21 +15,21 @@ import { useUiUpdatePrompt } from "@/hooks/use-ui-update-prompt"
 
 export function UiUpdateRefreshDialog() {
   const t = useTranslations("dashboard.notifications")
-  const { open, setOpen } = useUiUpdatePrompt()
+  const { open, dismiss } = useUiUpdatePrompt()
 
   const handleRefreshNow = useCallback(() => {
     window.location.reload()
   }, [])
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={dismiss}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("ui_update_title")}</DialogTitle>
           <DialogDescription>{t("ui_update_description")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>
+          <Button variant="outline" onClick={dismiss}>
             {t("refresh_later")}
           </Button>
           <Button variant="primary" onClick={handleRefreshNow}>
