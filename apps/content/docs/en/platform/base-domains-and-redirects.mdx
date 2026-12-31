@@ -33,6 +33,8 @@ If the app's page has a **Custom Domains** panel, you can add the base domain th
 
 ## Add your base domain to a VPS
 
+You can do this on an Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux or AlmaLinux VPS.
+
 1. Open **Appboxes > Installed Apps** and select the VPS.
 2. In the **Custom Domains** panel, select **Add Domain**.
 3. Under **Parent Domain**, choose your domain.
@@ -40,7 +42,9 @@ If the app's page has a **Custom Domains** panel, you can add the base domain th
 5. Set the `A` record that the **DNS Setup** panel shows, as described in the next section.
 6. When you see **DNS verified** for `example.com`, select **Add Domain**.
 
-Adding the domain restarts the VPS, because its HTTPS certificate is placed inside the VPS at `/etc/ssl/domains/example.com`. Then set up your web server to answer for `example.com`. Appbox shows a configuration for Nginx and Apache after you add the domain, and you can open it again with **View Config**.
+Adding the domain restarts the VPS, because its HTTPS certificate is placed inside the VPS at `/etc/ssl/domains/example.com`. Then set up your web server to answer for `example.com`. Appbox shows a configuration for Nginx and Apache after you add the domain, and you can open it again with **View Config**. If you remove the domain later, [take it out of that configuration first](/docs/platform/custom-domains#more-than-one-domain-on-a-vps).
+
+The `A` record points to your server's shared address, even if the VPS has a [dedicated IPv4 address](/docs/platform/dedicated-ipv4). To use the dedicated address for your domain, don't add the domain here. Follow [Use ports 80 and 443 on a VPS](/docs/platform/dedicated-ipv4#use-ports-80-and-443-on-a-vps) instead.
 
 ## Set the DNS record for your base domain
 
