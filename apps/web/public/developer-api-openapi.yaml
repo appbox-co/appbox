@@ -1091,6 +1091,12 @@ paths:
         `app_instance_id` to one app on it. Only Appboxes in Amsterdam (AMS3) can
         use one.
 
+        The first address of an Appbox or app becomes its primary one, and so
+        does any address sent with `primary`. New outbound connections then use
+        it, and open ones are cut. With `primary`, an Appbox's web addresses
+        move to it too, and are unreachable for a few minutes until DNS catches
+        up.
+
         A Docker app has the address within seconds and a Windows VPS within
         about ten minutes. A Linux VPS gets it at its next restart:
         `vps_restart_needed` is then true, and this call does not restart it.
@@ -1111,7 +1117,6 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
         '429': { $ref: '#/components/responses/RateLimited' }
   /dedicated-ips/{id}/primary:
     post:
@@ -1182,7 +1187,6 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
         '429': { $ref: '#/components/responses/RateLimited' }
   /dedicated-ips/{id}/ports/{port_id}:
     delete:

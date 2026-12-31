@@ -472,6 +472,8 @@ Returns the address with two more fields, as do the primary and unassign request
 
 A Docker app has the address within seconds, and a Windows VPS within about ten minutes.
 
+The first address of an Appbox or app becomes its primary one. New outbound connections then use it, and open ones are cut. The same happens to any address you assign with `primary`, which also moves an Appbox's web addresses as described below.
+
 ### Make an address primary
 
 `POST /dedicated-ips/{id}/primary` · `dedicated_ips:write`
