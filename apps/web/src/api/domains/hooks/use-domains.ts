@@ -72,7 +72,8 @@ export function useDeleteDomain() {
 export function useDeleteInstanceDomain(instanceId: number) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: number) => deleteInstanceDomain(instanceId, id),
+    mutationFn: ({ id, restartVm }: { id: number; restartVm?: boolean }) =>
+      deleteInstanceDomain(instanceId, id, restartVm),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.domains.byInstance(instanceId)

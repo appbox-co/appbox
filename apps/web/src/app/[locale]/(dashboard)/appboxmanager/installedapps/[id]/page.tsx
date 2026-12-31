@@ -22,7 +22,7 @@ import {
   Star
 } from "lucide-react"
 import { toast } from "sonner"
-import { isContainerWebApp, type CustomField } from "@/api/apps/app-store"
+import { supportsRedirects, type CustomField } from "@/api/apps/app-store"
 import { useAppDetail, useAppVersions } from "@/api/apps/hooks/use-app-store"
 import { useCylo } from "@/api/cylos/hooks/use-cylos"
 import {
@@ -1015,7 +1015,7 @@ export default function InstalledAppDetailPage({
               />
             )}
 
-          {redirectsEnabled && catalogApp && isContainerWebApp(catalogApp) && (
+          {redirectsEnabled && catalogApp && supportsRedirects(catalogApp) && (
             <RedirectsCard
               appId={app.id}
               appOwnerId={app.user_id}

@@ -1,10 +1,12 @@
 ---
 title: Custom domains
 description: Open an app on a domain you own instead of an appboxes.co address, and add the DNS record Appbox asks for.
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 Every app you install gets an address on your Appbox's domain, such as `myapp.mybox.appboxes.co`. You can give an app an address on a domain you own instead, such as `myapp.example.com`. You choose this when you install the app, and Appbox shows you the DNS record to add.
+
+To open an app on the whole domain, `example.com`, or to send visitors from one address to another, see [Base domains and redirects](/docs/platform/base-domains-and-redirects).
 
 You need a domain you own and access to its DNS settings at your registrar or DNS provider.
 
@@ -14,13 +16,13 @@ You need a domain you own and access to its DNS settings at your registrar or DN
 2. Choose your Appbox and fill in the app's fields as usual.
 3. Under **Domain Type**, select **Custom Domain**.
 4. Open **Base Domain** and pick your domain. If it isn't listed yet, select **Add new domain**, type the domain, for example `example.com`, and select **Add**.
-5. In **Subdomain**, type the name the app should open on, for example `myapp`. A green tick and the full address show when the name is free.
+5. If the dialog shows **Address**, keep **Subdomain** selected. In the **Subdomain** field, type the name the app should open on, for example `myapp`. A green tick and the full address show when the name is free.
 
 <img
   src="/docs-images/custom-domains/install-custom-domain.webp"
-  alt="Install dialog with Custom Domain selected, example.com as the base domain and myapp as the subdomain"
+  alt="Install dialog with Custom Domain selected, example.com as the base domain, Subdomain as the address and myapp as the subdomain"
   width="512"
-  height="325"
+  height="396"
 />
 
 6. Add the record from the **DNS Setup** panel at your DNS provider, as described in the next section.
@@ -40,23 +42,23 @@ The **DNS Setup** panel shows one `A` record:
 
 <img
   src="/docs-images/custom-domains/dns-setup.webp"
-  alt="DNS Setup panel with an A record for myapp.example.com pointing to the Appbox server's IP address, and a Verify Again button"
+  alt="DNS Setup panel with an A record for myapp.example.com, a message that no A record was found, and a Verify Again button"
   width="492"
-  height="286"
+  height="307"
 />
 
 Select **Need help adding this record?** for steps at Cloudflare, Namecheap, GoDaddy, Squarespace, AWS Route 53 and DigitalOcean.
 
-Appbox checks the record as soon as the panel appears. Until your provider publishes it, the panel says **DNS is not pointing to the correct IP yet.** Save the record at your provider, wait a few minutes and select **Verify Again**.
+Appbox checks the record as soon as the panel appears. If something is wrong, the panel says what to change. Until your provider publishes the record, it says "No A record was found for `myapp.example.com`". Save the record at your provider, wait a few minutes and select **Verify Again**.
 
 If your domain uses Cloudflare, set the record's proxy status to **DNS only** (grey cloud). A proxied record points to Cloudflare instead of your Appbox, so the check fails.
 
 ## Manage your domains
 
-**Appboxes > Custom Domains** lists the domains you've added as **Base**, and the app addresses on them as **Managed**, each with the app it opens.
+**Appboxes > Custom Domains** lists the domains you've added as **Base**, the app addresses on them as **Managed**, each with the app it opens, and your redirects as **Redirect**, each with the address it leads to.
 
 - Uninstalling an app removes its address.
-- To remove a domain you no longer use, select the **Delete domain** icon on its **Base** row. The icon is unavailable while an app still has an address on that domain.
+- To remove a domain you no longer use, select the **Delete domain** icon on its **Base** row. The icon is unavailable while an app or a redirect still has an address on that domain.
 
 ## More than one domain on a VPS
 
@@ -64,19 +66,29 @@ A VPS can have several addresses. Open the VPS's page and use the **Custom Domai
 
 1. Select **Add Domain**.
 2. Choose a **Parent Domain**: your own domain, or your Appbox's `mybox.appboxes.co`.
-3. Type a **Subdomain**.
+3. Type a **Subdomain**. To use the whole domain instead, select **example.com itself** under **Address**.
 4. Add the `A` record that the dialog shows, as above.
 5. Select **Add Domain**.
 
 After you add a domain, Appbox shows snippets for configuring it in Nginx or Apache inside the VPS. You can open them again with **View Config**. Appbox gets the HTTPS certificate for a domain added this way in the background, so HTTPS can take a few minutes to start working.
 
-Adding or removing a domain that isn't under your Appbox's own domain restarts the VPS. The domain the VPS was installed with can't be removed.
+When you add or remove a domain that isn't under your Appbox's own domain, the VPS has to restart, and everything running on it stops until it's back up. By default that happens by itself. After you add a domain, it happens once the certificate is ready, usually within a few minutes.
+
+To choose the moment yourself, untick the restart box and restart the VPS from its page later. After adding a domain, wait ten minutes before you do, so that the certificate is ready. Don't use `reboot` inside the VPS for this, because it turns the VPS off.
+
+The domain the VPS was installed with can't be removed.
+
+Before you remove a domain, take it out of your web server's configuration inside the VPS. The certificate is removed with the domain, even if you restart the VPS later, and Nginx or Apache won't start while a site still points at the missing file.
+
+To send visitors from one address to another, such as from `www.example.com` to `example.com`, add a [redirect](/docs/platform/base-domains-and-redirects#add-other-redirects). A redirect doesn't restart the VPS.
 
 ## Troubleshooting
 
-| What you see                                              | What to check                                                                                                                                                                   |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DNS is not pointing to the correct IP yet.**            | The record is missing or has a different IP, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**. |
-| The check keeps failing on a Cloudflare domain            | Set the record to **DNS only** instead of proxied.                                                                                                                              |
-| **This domain is reserved and cannot be used.**           | Domains under `appboxes.co`, `appbox.co`, `abx.bz`, `cylo.io` and `cylo.net` belong to Appbox. Choose **Appbox Domain** to use your Appbox's own address.                       |
-| **This subdomain is already in use, please try another.** | Another app already uses that address. Choose another subdomain, or uninstall the app that uses it.                                                                             |
+| What you see                                              | What to check                                                                                                                                             |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "No A record was found for `myapp.example.com`"           | The record is missing, or your provider hasn't published it yet. Compare it with the **DNS Setup** panel, wait a few minutes and select **Verify Again**. |
+| "`myapp.example.com` points to ... It needs one A record" | The name has a different or an extra `A` record. Correct it or delete the extra one.                                                                      |
+| "Remove the AAAA record for `myapp.example.com`"          | Appbox serves apps over IPv4. Delete the `AAAA` record at your DNS provider, then select **Verify Again**.                                                |
+| The check keeps failing on a Cloudflare domain            | Set the record to **DNS only** instead of proxied.                                                                                                        |
+| **This domain is reserved and cannot be used.**           | Domains under `appboxes.co`, `appbox.co`, `abx.bz`, `cylo.io` and `cylo.net` belong to Appbox. Choose **Appbox Domain** to use your Appbox's own address. |
+| **This subdomain is already in use, please try another.** | Another app or a redirect already uses that address. Choose another subdomain, uninstall that app or remove the redirect.                                 |

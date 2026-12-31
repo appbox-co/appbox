@@ -7,6 +7,7 @@ import { Check, Copy, Loader2, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import {
   checkSubdomainDns,
+  domainHostBody,
   validateSubdomain,
   type DomainOption
 } from "@/api/apps/app-store"
@@ -25,6 +26,7 @@ import {
 } from "@/components/dashboard/data-table"
 import { DataTable } from "@/components/dashboard/data-table/data-table"
 import { DnsVerificationPanel } from "@/components/dashboard/domain/dns-verification-panel"
+import { HostModeToggle } from "@/components/dashboard/domain/host-mode-toggle"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -38,6 +40,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { useAuth } from "@/providers/auth-provider"
 
 const DOMAIN_SUBDOMAIN_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
@@ -176,7 +179,8 @@ export function CustomDomainsCard({
   isVmApp: boolean
 }) {
   const t = useTranslations("appboxmanager.appDetail")
-  const { cylos } = useAuth()
+  const tAppstore = useTranslations("appstore")
+  const { cylos, isAdmin } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
   const deleteMutation = useDeleteInstanceDomain(appId)
@@ -190,6 +194,7 @@ export function CustomDomainsCard({
   const [copiedItem, setCopiedItem] = useState<string | null>(null)
 
   const [subdomain, setSubdomain] = useState("")
+  const [rootDomain, setRootDomain] = useState(false)
   const [domainId, setDomainId] = useState("")
   const [selectedDomain, setSelectedDomain] = useState<DomainOption | null>(
     null
@@ -205,6 +210,7 @@ export function CustomDomainsCard({
 
   const resetAddForm = () => {
     setSubdomain("")
+    setRootDomain(false)
     setDomainId("")
     setSelectedDomain(null)
     setSubdomainError(null)
@@ -212,12 +218,21 @@ export function CustomDomainsCard({
     setDnsVerified(false)
   }
 
-  const fullDomainPreview =
-    selectedDomain && subdomain.trim()
-      ? `${subdomain.trim()}.${selectedDomain.domain}`
-      : ""
   const userParentDomain = currentCylo?.domain?.toLowerCase() ?? ""
   const selectedParentDomain = selectedDomain?.domain?.toLowerCase() ?? ""
+  // The Appbox's own domain only takes subdomains; cylo-api checks both.
+  const allowRootDomain =
+    isNextLaunchWeekEnabled("day_2", isAdmin) &&
+    selectedDomain !== null &&
+    selectedParentDomain !== userParentDomain
+  const onRootDomain = allowRootDomain && rootDomain
+  const fullDomainPreview = !selectedDomain
+    ? ""
+    : onRootDomain
+      ? selectedDomain.domain
+      : subdomain.trim()
+        ? `${subdomain.trim()}.${selectedDomain.domain}`
+        : ""
   const addWillRestartVm =
     isVmApp &&
     Boolean(userParentDomain && selectedParentDomain) &&
@@ -263,17 +278,19 @@ export function CustomDomainsCard({
     setSubdomainError(null)
     setDomainError(null)
 
-    if (!trimmedSubdomain) {
-      setSubdomainError(t("customDomainsSubdomainRequired"))
-      return
-    }
-    if (!DOMAIN_SUBDOMAIN_REGEX.test(trimmedSubdomain)) {
-      setSubdomainError(t("customDomainsSubdomainInvalid"))
-      return
-    }
-    if (trimmedSubdomain.length < 2 || trimmedSubdomain.length > 30) {
-      setSubdomainError(t("customDomainsSubdomainLength"))
-      return
+    if (!onRootDomain) {
+      if (!trimmedSubdomain) {
+        setSubdomainError(t("customDomainsSubdomainRequired"))
+        return
+      }
+      if (!DOMAIN_SUBDOMAIN_REGEX.test(trimmedSubdomain)) {
+        setSubdomainError(t("customDomainsSubdomainInvalid"))
+        return
+      }
+      if (trimmedSubdomain.length < 2 || trimmedSubdomain.length > 30) {
+        setSubdomainError(t("customDomainsSubdomainLength"))
+        return
+      }
     }
     if (!parsedDomainId) {
       setDomainError(t("customDomainsParentDomainRequired"))
@@ -283,10 +300,15 @@ export function CustomDomainsCard({
     try {
       const available = await validateSubdomain(
         trimmedSubdomain,
-        parsedDomainId
+        parsedDomainId,
+        { rootDomain: onRootDomain }
       )
       if (!available) {
-        setSubdomainError(t("customDomainsSubdomainInUse"))
+        setSubdomainError(
+          onRootDomain
+            ? t("redirectsSourceInUse", { domain: fullDomainPreview })
+            : t("customDomainsSubdomainInUse")
+        )
         return
       }
     } catch {
@@ -298,7 +320,8 @@ export function CustomDomainsCard({
       const dnsCheck = await checkSubdomainDns(
         trimmedSubdomain,
         parsedDomainId,
-        cyloId
+        cyloId,
+        { rootDomain: onRootDomain }
       )
       if (!dnsCheck.verified) {
         setSubdomainError(
@@ -318,7 +341,7 @@ export function CustomDomainsCard({
 
     try {
       const created = await addMutation.mutateAsync({
-        subdomain: trimmedSubdomain,
+        ...domainHostBody(trimmedSubdomain, { rootDomain: onRootDomain }),
         domain_id: parsedDomainId,
         cylo_id: cyloId
       })
@@ -345,12 +368,15 @@ export function CustomDomainsCard({
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteTarget(null),
-      onError: () => {
-        toast.error(t("customDomainsDeleteFailed"))
+    deleteMutation.mutate(
+      { id: deleteTarget.id },
+      {
+        onSuccess: () => setDeleteTarget(null),
+        onError: () => {
+          toast.error(t("customDomainsDeleteFailed"))
+        }
       }
-    })
+    )
   }
 
   const columns = useMemo<ColumnDef<InstanceDomain>[]>(
@@ -537,31 +563,52 @@ export function CustomDomainsCard({
               />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="subdomain">{t("customDomainsSubdomain")}</Label>
-              <div className="flex items-center gap-0">
-                <Input
-                  id="subdomain"
-                  value={subdomain}
-                  onChange={(event) => {
-                    const normalized = event.target.value
-                      .toLowerCase()
-                      .replace(/[^a-z0-9-]/g, "")
-                      .slice(0, 30)
-                    setSubdomain(normalized)
+            {allowRootDomain && (
+              <div className="space-y-2">
+                <Label>{tAppstore("install.domain.hostMode")}</Label>
+                <HostModeToggle
+                  rootDomain={rootDomain}
+                  domain={selectedDomain.domain}
+                  onChange={(root) => {
+                    setRootDomain(root)
                     setDnsVerified(false)
                     setSubdomainError(null)
                   }}
-                  placeholder="myapp"
-                  className="rounded-r-none"
-                  disabled={addMutation.isPending}
                 />
-                <div className="flex h-9 items-center rounded-r-md border border-l-0 bg-muted px-3 text-sm text-muted-foreground">
-                  {selectedDomain
-                    ? `.${selectedDomain.domain}`
-                    : t("customDomainsDomainSuffix")}
-                </div>
               </div>
+            )}
+
+            <div className="space-y-2">
+              {!onRootDomain && (
+                <>
+                  <Label htmlFor="subdomain">
+                    {t("customDomainsSubdomain")}
+                  </Label>
+                  <div className="flex items-center gap-0">
+                    <Input
+                      id="subdomain"
+                      value={subdomain}
+                      onChange={(event) => {
+                        const normalized = event.target.value
+                          .toLowerCase()
+                          .replace(/[^a-z0-9-]/g, "")
+                          .slice(0, 30)
+                        setSubdomain(normalized)
+                        setDnsVerified(false)
+                        setSubdomainError(null)
+                      }}
+                      placeholder="myapp"
+                      className="rounded-r-none"
+                      disabled={addMutation.isPending}
+                    />
+                    <div className="flex h-9 items-center rounded-r-md border border-l-0 bg-muted px-3 text-sm text-muted-foreground">
+                      {selectedDomain
+                        ? `.${selectedDomain.domain}`
+                        : t("customDomainsDomainSuffix")}
+                    </div>
+                  </div>
+                </>
+              )}
               {subdomainError && (
                 <p className="text-xs text-destructive">{subdomainError}</p>
               )}
@@ -573,9 +620,10 @@ export function CustomDomainsCard({
               </div>
             )}
 
-            {selectedDomain && subdomain.trim() && (
+            {fullDomainPreview && (
               <DnsVerificationPanel
-                subdomain={subdomain.trim()}
+                subdomain={onRootDomain ? "" : subdomain.trim()}
+                rootDomain={onRootDomain}
                 domainId={Number(domainId)}
                 cyloId={cyloId}
                 fullDomain={fullDomainPreview}

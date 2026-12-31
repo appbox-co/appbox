@@ -351,13 +351,7 @@ export function InstalledAppView({
 
             {isLaunchWeekEnabled("day_4", isAdmin) &&
               app.multiple_domains === 1 && (
-                <CustomDomains
-                  appId={app.id}
-                  cyloId={app.cylo_id}
-                  appState={app.state}
-                  appEnabled={app.enabled}
-                  isVmApp={isVmApp}
-                />
+                <CustomDomains app={app} isVmApp={isVmApp} />
               )}
 
             {isNextLaunchWeekEnabled("day_2", isAdmin) && (
