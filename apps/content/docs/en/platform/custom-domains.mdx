@@ -74,6 +74,8 @@ After you add a domain, Appbox shows snippets for configuring it in Nginx or Apa
 
 Adding or removing a domain that isn't under your Appbox's own domain restarts the VPS. The domain the VPS was installed with can't be removed.
 
+Before you remove a domain, take it out of your web server's configuration inside the VPS. The certificate is removed with the domain, and Nginx or Apache won't start while a site still points at the missing file.
+
 To send visitors from one address to another, such as from `www.example.com` to `example.com`, add a [redirect](/docs/platform/base-domains-and-redirects#add-other-redirects). A redirect doesn't restart the VPS.
 
 ## Troubleshooting
