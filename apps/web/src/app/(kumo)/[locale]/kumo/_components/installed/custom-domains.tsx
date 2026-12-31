@@ -3,10 +3,11 @@
 import { useCallback, useMemo, useState, type KeyboardEvent } from "react"
 import { useTranslations } from "next-intl"
 import { Banner, Button, Dialog, InputGroup } from "@cloudflare/kumo"
-import { PlusIcon, WarningIcon, XIcon } from "@phosphor-icons/react"
+import { InfoIcon, PlusIcon, XIcon } from "@phosphor-icons/react"
 import { toast } from "sonner"
 import {
   checkSubdomainDns,
+  domainHostBody,
   validateSubdomain,
   type DomainOption
 } from "@/api/apps/app-store"
@@ -18,9 +19,13 @@ import {
   type InstanceDomain,
   type InstanceDomainConfigResponse
 } from "@/api/domains/hooks/use-domains"
+import type { InstalledApp } from "@/api/installed-apps/installed-apps"
+import { isNextLaunchWeekEnabled } from "@/config/launch-week-flags"
 import { useAuth } from "@/providers/auth-provider"
+import { canRestart, CheckboxOption } from "../dedicated-ipv4/restart-option"
 import { BaseDomainSelector } from "../install/base-domain-selector"
 import { DnsVerificationPanel } from "../install/dns-verification-panel"
+import { HostModeToggle } from "../install/host-mode-toggle"
 import { FieldBlock, FieldError } from "../ui/field-parts"
 import { Panel } from "../ui/panel"
 import { CustomDomainConfigDialog } from "./custom-domains-config"
@@ -37,27 +42,57 @@ function isCustomDomain(domain: string): boolean {
 }
 
 /**
+ * Whether to restart a Linux VPS for a domain change or leave that to the
+ * customer. `later` says how the change is finished in the second case, which
+ * is also the only one while the VPS can't be restarted.
+ */
+function RestartChoice({
+  app,
+  label,
+  later,
+  checked,
+  onCheckedChange
+}: {
+  app: InstalledApp
+  label: string
+  later: string
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+}) {
+  const t = useTranslations("appboxmanager.appDetail")
+  if (!canRestart(app)) {
+    return <Banner size="sm" icon={<InfoIcon weight="fill" />} text={later} />
+  }
+  return (
+    <CheckboxOption
+      label={label}
+      hint={checked ? t("customDomainsRestartHint") : later}
+      checked={checked}
+      onCheckedChange={onCheckedChange}
+    />
+  )
+}
+
+/**
  * The domains attached to one installed app: the list, adding one once its
  * DNS record checks out, removing one, and the web server snippets for each.
  * Everything that decides what is allowed is carried over from the current
  * design unchanged; only what it renders differs.
  */
 export function CustomDomains({
-  appId,
-  cyloId,
-  appState,
-  appEnabled,
+  app,
   isVmApp
 }: {
-  appId: number
-  cyloId: number
-  appState: number
-  appEnabled: boolean
+  app: InstalledApp
   isVmApp: boolean
 }) {
+  const appId = app.id
+  const cyloId = app.cylo_id
   const t = useTranslations("appboxmanager.appDetail")
   const tCommon = useTranslations("kumo.common")
-  const { cylos } = useAuth()
+  const tAppstore = useTranslations("appstore")
+  const tIpv4 = useTranslations("kumo.ipv4")
+  const { cylos, isAdmin } = useAuth()
   const { data: domains = [], isLoading } = useInstanceDomains(appId)
   const addMutation = useAddInstanceDomain(appId)
   const deleteMutation = useDeleteInstanceDomain(appId)
@@ -72,8 +107,11 @@ export function CustomDomains({
   const [configData, setConfigData] =
     useState<InstanceDomainConfigResponse | null>(null)
   const [copiedItem, setCopiedItem] = useState<string | null>(null)
+  // Whether to restart a VPS along with the domain being added or removed.
+  const [restartVm, setRestartVm] = useState(true)
 
   const [subdomain, setSubdomain] = useState("")
+  const [rootDomain, setRootDomain] = useState(false)
   const [domainId, setDomainId] = useState("")
   const [selectedDomain, setSelectedDomain] = useState<DomainOption | null>(
     null
@@ -89,6 +127,7 @@ export function CustomDomains({
 
   const resetAddForm = () => {
     setSubdomain("")
+    setRootDomain(false)
     setDomainId("")
     setSelectedDomain(null)
     setSubdomainError(null)
@@ -96,25 +135,35 @@ export function CustomDomains({
     setDnsVerified(false)
   }
 
-  const fullDomainPreview =
-    selectedDomain && subdomain.trim()
-      ? `${subdomain.trim()}.${selectedDomain.domain}`
-      : ""
   const userParentDomain = currentCylo?.domain?.toLowerCase() ?? ""
   const selectedParentDomain = selectedDomain?.domain?.toLowerCase() ?? ""
-  const addWillRestartVm =
+  // The Appbox's own domain only takes subdomains; cylo-api checks both.
+  const allowRootDomain =
+    isNextLaunchWeekEnabled("day_2", isAdmin) &&
+    selectedDomain !== null &&
+    selectedParentDomain !== userParentDomain
+  const onRootDomain = allowRootDomain && rootDomain
+  const fullDomainPreview = !selectedDomain
+    ? ""
+    : onRootDomain
+      ? selectedDomain.domain
+      : subdomain.trim()
+        ? `${subdomain.trim()}.${selectedDomain.domain}`
+        : ""
+  const addNeedsVmRestart =
     isVmApp &&
     Boolean(userParentDomain && selectedParentDomain) &&
     selectedParentDomain !== userParentDomain
   const deleteDomainValue = deleteTarget?.domain.toLowerCase() ?? ""
-  const deleteWillRestartVm =
+  const deleteNeedsVmRestart =
     isVmApp &&
     Boolean(userParentDomain && deleteDomainValue) &&
     !(
       deleteDomainValue === userParentDomain ||
       deleteDomainValue.endsWith(`.${userParentDomain}`)
     )
-  const canManageDomains = appState === 1 && appEnabled
+  const canManageDomains = app.state === 1 && app.enabled
+  const restartNow = restartVm && canRestart(app)
 
   // The base domain picker reloads its list whenever these change identity,
   // so they are kept stable between renders.
@@ -169,17 +218,19 @@ export function CustomDomains({
     setSubdomainError(null)
     setDomainError(null)
 
-    if (!trimmedSubdomain) {
-      setSubdomainError(t("customDomainsSubdomainRequired"))
-      return
-    }
-    if (!DOMAIN_SUBDOMAIN_REGEX.test(trimmedSubdomain)) {
-      setSubdomainError(t("customDomainsSubdomainInvalid"))
-      return
-    }
-    if (trimmedSubdomain.length < 2 || trimmedSubdomain.length > 30) {
-      setSubdomainError(t("customDomainsSubdomainLength"))
-      return
+    if (!onRootDomain) {
+      if (!trimmedSubdomain) {
+        setSubdomainError(t("customDomainsSubdomainRequired"))
+        return
+      }
+      if (!DOMAIN_SUBDOMAIN_REGEX.test(trimmedSubdomain)) {
+        setSubdomainError(t("customDomainsSubdomainInvalid"))
+        return
+      }
+      if (trimmedSubdomain.length < 2 || trimmedSubdomain.length > 30) {
+        setSubdomainError(t("customDomainsSubdomainLength"))
+        return
+      }
     }
     if (!parsedDomainId) {
       setDomainError(t("customDomainsParentDomainRequired"))
@@ -189,10 +240,15 @@ export function CustomDomains({
     try {
       const available = await validateSubdomain(
         trimmedSubdomain,
-        parsedDomainId
+        parsedDomainId,
+        { rootDomain: onRootDomain }
       )
       if (!available) {
-        setSubdomainError(t("customDomainsSubdomainInUse"))
+        setSubdomainError(
+          onRootDomain
+            ? t("redirectsSourceInUse", { domain: fullDomainPreview })
+            : t("customDomainsSubdomainInUse")
+        )
         return
       }
     } catch {
@@ -204,7 +260,8 @@ export function CustomDomains({
       const dnsCheck = await checkSubdomainDns(
         trimmedSubdomain,
         parsedDomainId,
-        cyloId
+        cyloId,
+        { rootDomain: onRootDomain }
       )
       if (!dnsCheck.verified) {
         setSubdomainError(
@@ -224,9 +281,10 @@ export function CustomDomains({
 
     try {
       const created = await addMutation.mutateAsync({
-        subdomain: trimmedSubdomain,
+        ...domainHostBody(trimmedSubdomain, { rootDomain: onRootDomain }),
         domain_id: parsedDomainId,
-        cylo_id: cyloId
+        cylo_id: cyloId,
+        restart_vm: restartNow
       })
 
       setAddOpen(false)
@@ -251,12 +309,15 @@ export function CustomDomains({
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return
-    deleteMutation.mutate(deleteTarget.id, {
-      onSuccess: () => setDeleteOpen(false),
-      onError: () => {
-        toast.error(t("customDomainsDeleteFailed"))
+    deleteMutation.mutate(
+      { id: deleteTarget.id, restartVm: restartNow },
+      {
+        onSuccess: () => setDeleteOpen(false),
+        onError: () => {
+          toast.error(t("customDomainsDeleteFailed"))
+        }
       }
-    })
+    )
   }
 
   /**
@@ -298,6 +359,7 @@ export function CustomDomains({
             disabled={!canManageDomains}
             onClick={() => {
               if (!canManageDomains) return
+              setRestartVm(true)
               setAddOpen(true)
             }}
           >
@@ -317,6 +379,7 @@ export function CustomDomains({
           }}
           onDelete={(domain) => {
             setDeleteTarget(domain)
+            setRestartVm(true)
             setDeleteOpen(true)
           }}
         />
@@ -373,47 +436,69 @@ export function CustomDomains({
                 </div>
               </FieldBlock>
 
-              <div className="grid gap-2">
-                <InputGroup
-                  label={subdomainLabel}
-                  disabled={addMutation.isPending}
-                >
-                  <InputGroup.Input
-                    aria-label={subdomainLabel}
-                    // Turns the group's ring red; the message is rendered below.
-                    aria-invalid={Boolean(subdomainError) || undefined}
-                    value={subdomain}
-                    onChange={(event) => {
-                      const normalized = event.target.value
-                        .toLowerCase()
-                        .replace(/[^a-z0-9-]/g, "")
-                        .slice(0, 30)
-                      setSubdomain(normalized)
+              {allowRootDomain && (
+                <FieldBlock label={tAppstore("install.domain.hostMode")}>
+                  <HostModeToggle
+                    rootDomain={rootDomain}
+                    domain={selectedDomain.domain}
+                    disabled={addMutation.isPending}
+                    onChange={(root) => {
+                      setRootDomain(root)
                       setDnsVerified(false)
                       setSubdomainError(null)
                     }}
-                    placeholder="myapp"
                   />
-                  <InputGroup.Suffix>
-                    {selectedDomain
-                      ? `.${selectedDomain.domain}`
-                      : t("customDomainsDomainSuffix")}
-                  </InputGroup.Suffix>
-                </InputGroup>
+                </FieldBlock>
+              )}
+
+              <div className="grid gap-2">
+                {!onRootDomain && (
+                  <InputGroup
+                    label={subdomainLabel}
+                    disabled={addMutation.isPending}
+                  >
+                    <InputGroup.Input
+                      aria-label={subdomainLabel}
+                      // Turns the group's ring red; the message is rendered below.
+                      aria-invalid={Boolean(subdomainError) || undefined}
+                      value={subdomain}
+                      onChange={(event) => {
+                        const normalized = event.target.value
+                          .toLowerCase()
+                          .replace(/[^a-z0-9-]/g, "")
+                          .slice(0, 30)
+                        setSubdomain(normalized)
+                        setDnsVerified(false)
+                        setSubdomainError(null)
+                      }}
+                      placeholder="myapp"
+                    />
+                    <InputGroup.Suffix>
+                      {selectedDomain
+                        ? `.${selectedDomain.domain}`
+                        : t("customDomainsDomainSuffix")}
+                    </InputGroup.Suffix>
+                  </InputGroup>
+                )}
                 {subdomainError && <FieldError>{subdomainError}</FieldError>}
               </div>
 
-              {addWillRestartVm && (
-                <Banner
-                  variant="alert"
-                  icon={<WarningIcon weight="fill" />}
-                  description={t("customDomainsVmRestartWarning")}
+              {addNeedsVmRestart && (
+                <RestartChoice
+                  app={app}
+                  label={t("customDomainsRestartWhenReady", {
+                    app: app.display_name
+                  })}
+                  later={t("customDomainsRestartLaterAdd")}
+                  checked={restartVm}
+                  onCheckedChange={setRestartVm}
                 />
               )}
 
-              {selectedDomain && subdomain.trim() && (
+              {fullDomainPreview && (
                 <DnsVerificationPanel
-                  subdomain={subdomain.trim()}
+                  subdomain={onRootDomain ? "" : subdomain.trim()}
+                  rootDomain={onRootDomain}
                   domainId={Number(domainId)}
                   cyloId={cyloId}
                   fullDomain={fullDomainPreview}
@@ -481,11 +566,13 @@ export function CustomDomains({
               )}
             </Dialog.Description>
           </div>
-          {deleteWillRestartVm && (
-            <Banner
-              variant="alert"
-              icon={<WarningIcon weight="fill" />}
-              description={t("customDomainsVmRestartWarning")}
+          {deleteNeedsVmRestart && (
+            <RestartChoice
+              app={app}
+              label={tIpv4("restartNow", { app: app.display_name })}
+              later={t("customDomainsRestartLaterRemove")}
+              checked={restartVm}
+              onCheckedChange={setRestartVm}
             />
           )}
           <div className="flex justify-end gap-2">
