@@ -32,7 +32,7 @@ export const nextLaunchWeekFlags = {
   // come first: cylo-api's LaunchWeek::DEDICATED_IPV4_ENABLED, the
   // WHMCS addon, and the catalogue migrations that make Coolify VPS public.
   day_4: true,
-  day_5: false
+  day_5: true
 } as const
 
 export type NextLaunchWeekFlag = keyof typeof nextLaunchWeekFlags

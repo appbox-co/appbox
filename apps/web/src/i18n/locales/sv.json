@@ -2052,7 +2052,7 @@
     "connectedApps": {
       "title": "Anslutna appar",
       "description": "Appar som du har tillåtit att hantera din Appbox, till exempel Claude, ChatGPT eller Cursor.",
-      "explainer": "Anslutna appar agerar som du via utvecklar-API:et, begränsade till de behörigheter du har godkänt. Att logga ut från Appbox kopplar inte från dem; att byta lösenord eller tvåfaktorsinställningar gör det.",
+      "explainer": "Anslutna appar agerar som du via utvecklar-API:et, begränsade till de behörigheter du har godkänt. Att återställa ett glömt lösenord eller slå på eller av tvåfaktorsautentisering kopplar från dem. Att logga ut från Appbox eller byta lösenord i kontoinställningarna gör det inte.",
       "notAvailable": "Anslutna appar är inte tillgängliga ännu.",
       "loadFailed": "Det gick inte att läsa in anslutna appar.",
       "empty": "Inga anslutna appar än.",
@@ -2092,7 +2092,7 @@
       "redirectLabel": "Återvänder till",
       "clientIdLabel": "Klient-ID",
       "loopbackWarning": "Den här appen återvänder bara till din egen dator ({host}). Det är normalt för redigerare och skrivbordsappar, men se till att du startade anslutningen på den här datorn.",
-      "scopesHelp": "{client} har bett om behörigheterna som är markerade nedan. Avmarkera allt som inte behövs. Om fler behövs senare frågar Appbox dig igen.",
+      "scopesHelp": "{client} har bett om behörigheterna som är markerade nedan. Avmarkera allt som inte behövs.",
       "scopesRequired": "Välj minst en behörighet för att ansluta den här appen.",
       "higherRiskNotice": "Det här urvalet innehåller behörigheter med högre risk. Godkänn dem bara för en app du litar på.",
       "neverAllowed": "Ingen app kan hantera dina API-nycklar, kontosäkerhet, användare eller fakturering.",
