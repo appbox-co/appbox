@@ -10,6 +10,7 @@ import {
   type ReactNode
 } from "react"
 import { useQueryClient } from "@tanstack/react-query"
+import { getServerToken } from "@/api/client"
 import { WsClient, type WsEventHandler } from "@/lib/websocket/client"
 import type { WsMessage } from "@/lib/websocket/types"
 
@@ -86,7 +87,7 @@ export function WebSocketProvider({
     const wsUrl = wsBaseUrl.replace(/\/+$/, "") + "/ws-api"
 
     const client = new WsClient({
-      url: wsUrl,
+      url: () => wsUrl,
       onConnect: () => {
         setIsConnected(true)
         setIsHealthy(true)
@@ -112,7 +113,7 @@ export function WebSocketProvider({
 
     centralRef.current = client
     queueMicrotask(() => setCentralClient(client))
-    client.connect()
+    void client.connect()
 
     return () => {
       client.disconnect()
@@ -128,7 +129,8 @@ export function WebSocketProvider({
 
       // nginx proxies /ws to the cylo-serverapi ws-gateway (port 9090)
       const client = new WsClient({
-        url: `wss://${serverName}.${domain}/ws`,
+        url: async () =>
+          `wss://${serverName}.${domain}/ws?token=${await getServerToken(serverName)}`,
         onConnect: () => {
           // Re-subscribe to all tracked channels on this client
           channelSubsRef.current.forEach((ch) => client.subscribe(ch))
@@ -151,7 +153,7 @@ export function WebSocketProvider({
         handlers.forEach((handler) => client.on(event, handler))
       })
 
-      client.connect()
+      void client.connect()
       return client
     },
     [queryClient]

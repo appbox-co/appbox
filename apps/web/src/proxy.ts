@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware"
 import { NextRequest, NextResponse } from "next/server"
 import { routing } from "@/i18n/routing-config"
 import { REQUESTED_PATH_HEADER } from "@/lib/auth/requested-path"
+import { sessionToken } from "@/lib/auth/session-cookie"
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -72,7 +73,7 @@ function serveKumo(request: NextRequest, response: NextResponse) {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  const token = request.cookies.get("authorization_token")?.value
+  const token = sessionToken(request.cookies)
 
   // Check if this is a protected route
   if (isProtectedRoute(pathname)) {

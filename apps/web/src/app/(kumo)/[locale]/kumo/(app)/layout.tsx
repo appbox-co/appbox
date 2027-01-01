@@ -38,7 +38,7 @@ export default async function KumoAppLayout({
 
   return (
     <TanstackQueryProvider>
-      <AuthProvider user={session.user} cylos={session.cylos}>
+      <AuthProvider {...session}>
         <WebSocketProvider>
           <WsEventBridge />
           <UiUpdateDialog />
