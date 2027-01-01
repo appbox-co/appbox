@@ -36,10 +36,10 @@ function ClientId({ grant }: { grant: OAuthGrant }) {
   )
 }
 
-/** Every app but Appbox's own names itself, so its name is not checked. */
+/** Shown unless the app is Appbox's own or certain to be the one it names. */
 function Unverified({ grant }: { grant: OAuthGrant }) {
   const t = useTranslations("account.connectedApps")
-  if (grant.client_kind === "first_party") return null
+  if (grant.client_kind === "first_party" || grant.client_verified) return null
   return (
     <Badge variant="neutral" className="shrink-0">
       {t("unverified")}

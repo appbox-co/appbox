@@ -219,6 +219,7 @@ function ConsentForm({
           </h1>
           <p className="text-kumo-subtle text-pretty">
             {t("description", { client: client.name })}
+            {client.verified && ` ${t("onlyIfStarted")}`}
           </p>
         </div>
       </div>

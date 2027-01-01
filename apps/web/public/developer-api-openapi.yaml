@@ -4,8 +4,8 @@ info:
   version: 1.0.0
   description: |
     Automate your Appbox account: discover apps, install and manage app
-    instances, manage domains, and work with app-provided custom tables and
-    actions.
+    instances, manage domains, redirects, dedicated IPv4 addresses and
+    backups, and work with app-provided custom tables and actions.
 
     **Authentication.** Create an API key in the dashboard under
     Account → API keys and send it on every request:
@@ -17,6 +17,16 @@ info:
     manage API keys, account security, users or billing. A key always acts as
     a normal customer account, even when an admin owns it: it only reaches the
     owner's own Appboxes, apps and domains.
+
+    **OAuth.** MCP clients (Claude, ChatGPT, Cursor...) connect through the
+    Appbox MCP server at https://mcp.appbox.co/mcp with OAuth; the user picks
+    the scopes on a consent page. api.appbox.co is the authorization server
+    (metadata at /.well-known/oauth-authorization-server). Its tokens are for
+    the MCP server, which exchanges each one for a short-lived developer API
+    token (`Bearer abxo_at_...`). This API accepts only those exchanged tokens,
+    with the same scopes and rules as API keys. Other apps can't get developer
+    API tokens through OAuth, so there is no oauth2 security scheme here: use
+    an API key.
 
     **Scopes.** Each operation lists the scopes it needs. Some operations need
     extra scopes depending on the request (for example installing an app with
@@ -57,16 +67,19 @@ tags:
   - name: Apps
   - name: App operations
   - name: App domains
+  - name: Redirects
   - name: Custom tables
   - name: Custom actions
   - name: Domains
+  - name: Dedicated IPv4
+  - name: Backups
 paths:
   /key:
     get:
       tags: [Key]
       operationId: getKey
       summary: Show the calling API key
-      description: Name, prefix, scopes and expiry of the key making the request. Needs no scope.
+      description: Name, prefix, scopes and expiry of the API key making the request, or the connected app, scopes and expiry of an OAuth token. Needs no scope.
       x-required-scopes: []
       responses:
         '200':
@@ -514,14 +527,24 @@ paths:
       tags: [App domains]
       operationId: attachAppDomain
       summary: Attach a domain to an app
-      description: Creates `subdomain` under one of your domains and points it at the app. DNS must already resolve to the app's server unless the domain's DNS is managed by Appbox.
+      description: |
+        Points a subdomain of one of your domains, or with `root_domain` the
+        domain itself, at the app. DNS must already resolve to the app's
+        server unless Appbox manages the domain's DNS. Apps with
+        `supports_multiple_domains` can have several domains; on web servers
+        such as Nginx & PHP 8.3 and Lamp Stack each one can be its own site.
+
+        A VPS (`app.type` is `vm`) restarts to get the certificate for a name
+        on a domain you added, and everything running on it stops while it
+        does. Send `"restart_vps": false` to leave that for later: HTTPS on
+        the new name works after the VPS's next restart.
       x-required-scopes: ['apps:update', 'domains:read', 'domains:write']
       parameters: [ { $ref: '#/components/parameters/Id' } ]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/DomainChoice' }
+            schema: { $ref: '#/components/schemas/AttachDomainRequest' }
       responses:
         '200':
           description: The attached domain.
@@ -561,11 +584,15 @@ paths:
       tags: [App domains]
       operationId: detachAppDomain
       summary: Detach a domain from an app
-      description: The app's primary domain cannot be detached (`not_allowed`).
+      description: |
+        The app's primary domain cannot be detached (`not_allowed`). A VPS
+        restarts to drop the certificate of a name on a domain you added,
+        unless you send `restart_vps=false`.
       x-required-scopes: ['apps:update', 'domains:delete']
       parameters:
         - $ref: '#/components/parameters/Id'
         - { name: domain_id, in: path, required: true, schema: { type: integer } }
+        - { name: restart_vps, in: query, schema: { type: boolean, default: true } }
       responses:
         '200':
           description: Detached.
@@ -582,6 +609,102 @@ paths:
                       id: { type: integer }
                       app_instance_id: { type: integer }
                       detached: { type: boolean, const: true }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /apps/{id}/redirects:
+    get:
+      tags: [Redirects]
+      operationId: listAppRedirects
+      summary: List an app's redirects
+      x-required-scopes: ['apps:read', 'domains:read']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: One page of redirects.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Redirect' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Redirects]
+      operationId: addAppRedirect
+      summary: Add a redirect
+      description: |
+        Sends visitors of one hostname to another, over HTTPS and with the path
+        kept. The source is a name on a domain you added, that domain itself
+        (`root_domain`), or a name under the address of the Appbox the app is on.
+        The target is another of your domains or a hostname one of your apps has.
+
+        DNS for the source must already resolve to the app's server, except for a
+        name under the Appbox's address: Appbox creates that record. An app can
+        have up to 10 redirects. Adding one never restarts a VPS.
+      x-required-scopes: ['apps:update', 'domains:read', 'domains:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddRedirectRequest' }
+      responses:
+        '200':
+          description: The new redirect.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/Redirect' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /apps/{id}/redirects/dns-check:
+    post:
+      tags: [Redirects]
+      operationId: checkRedirectDns
+      summary: Check DNS before adding a redirect
+      description: Rate limited to 60 checks per 5 minutes per account.
+      x-required-scopes: ['apps:update', 'domains:read', 'domains:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DomainChoice' }
+      responses:
+        '200':
+          description: DNS check result.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/DnsCheckResult' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /apps/{id}/redirects/{redirect_id}:
+    delete:
+      tags: [Redirects]
+      operationId: removeAppRedirect
+      summary: Remove a redirect
+      x-required-scopes: ['apps:update', 'domains:delete']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: redirect_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { type: object, required: [id, app_instance_id, removed], properties: { id: { type: integer }, app_instance_id: { type: integer }, removed: { type: boolean, const: true } } } } }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
   /apps/{id}/custom-tables:
@@ -866,7 +989,13 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/DomainChoice' }
+            schema:
+              type: object
+              required: [domain_id, subdomain]
+              additionalProperties: false
+              properties:
+                domain_id: { type: integer }
+                subdomain: { type: string, description: 'Single DNS label, e.g. `shop`.' }
       responses:
         '200':
           description: Availability.
@@ -927,6 +1056,403 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /dedicated-ips:
+    get:
+      tags: [Dedicated IPv4]
+      operationId: listDedicatedIps
+      summary: List your dedicated IPv4 addresses
+      description: Includes addresses that aren't assigned. You order and cancel addresses in the dashboard.
+      x-required-scopes: ['dedicated_ips:read']
+      parameters:
+        - { name: appbox_id, in: query, schema: { type: integer }, description: Only addresses assigned to this Appbox. }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: One page of addresses.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/DedicatedIp' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /dedicated-ips/{id}/assign:
+    post:
+      tags: [Dedicated IPv4]
+      operationId: assignDedicatedIp
+      summary: Assign an address
+      description: |
+        Gives an unassigned address to a whole Appbox, or with
+        `app_instance_id` to one app on it. Only Appboxes in Amsterdam (AMS3) can
+        use one.
+
+        The first address of an Appbox or app becomes its primary one, and so
+        does any address sent with `primary`. New outbound connections then use
+        it, and open ones are cut. A whole Appbox's web addresses move to its
+        primary address. When it replaces another primary, they are unreachable
+        for a few minutes until DNS catches up.
+
+        A Docker app has the address within seconds and a Windows VPS within
+        about ten minutes. A Linux VPS gets it at its next restart:
+        `vps_restart_needed` is then true, and this call does not restart it.
+      x-required-scopes: ['dedicated_ips:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AssignDedicatedIpRequest' }
+      responses:
+        '200':
+          description: The address.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/DedicatedIpChange' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /dedicated-ips/{id}/primary:
+    post:
+      tags: [Dedicated IPv4]
+      operationId: makeDedicatedIpPrimary
+      summary: Make an address primary
+      description: |
+        New outbound connections use the primary address. When the address serves
+        a whole Appbox, its web addresses move to it too, and are unreachable for
+        a few minutes until DNS catches up. Open connections are cut.
+      x-required-scopes: ['dedicated_ips:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: The address.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/DedicatedIpChange' } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /dedicated-ips/{id}/unassign:
+    post:
+      tags: [Dedicated IPv4]
+      operationId: unassignDedicatedIp
+      summary: Unassign an address
+      description: |
+        Anything that connects to the address stops working. The address stays
+        yours and can be assigned again. A primary address can only be unassigned
+        when no other address serves the same Appbox or app. A Linux VPS drops the
+        address at its next restart (`vps_restart_needed`).
+      x-required-scopes: ['dedicated_ips:delete']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: The address.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/DedicatedIpChange' } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /dedicated-ips/{id}/ports:
+    post:
+      tags: [Dedicated IPv4]
+      operationId: addDedicatedIpPort
+      summary: Open a custom port
+      description: |
+        Forwards a port, or a range, of an address that serves a whole Appbox to
+        one app on it. An address assigned to one app already opens all of that
+        app's ports. TCP ports 80 and 443 can't be forwarded.
+      x-required-scopes: ['dedicated_ips:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddDedicatedIpPortRequest' }
+      responses:
+        '200':
+          description: The custom port.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { allOf: [ { $ref: '#/components/schemas/DedicatedIpPort' }, { type: object, required: [applied], properties: { applied: { $ref: '#/components/schemas/Applied' } } } ] } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /dedicated-ips/{id}/ports/{port_id}:
+    delete:
+      tags: [Dedicated IPv4]
+      operationId: removeDedicatedIpPort
+      summary: Close a custom port
+      x-required-scopes: ['dedicated_ips:delete']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: port_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: Closed.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { type: object, required: [id, dedicated_ip_id, removed, applied], properties: { id: { type: integer }, dedicated_ip_id: { type: integer }, removed: { type: boolean, const: true }, applied: { $ref: '#/components/schemas/Applied' } } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /appboxes/{id}/backup-schedules:
+    get:
+      tags: [Backups]
+      operationId: listBackupSchedules
+      summary: List an Appbox's backup schedules
+      x-required-scopes: ['backups:read']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: One page of schedules.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/BackupSchedule' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Backups]
+      operationId: createBackupSchedule
+      summary: Create a backup schedule
+      description: |
+        Backs up the Appbox, or the apps and folders in `selection`, to another of
+        your Appboxes. The first backup starts by itself once the destination is
+        ready.
+      x-required-scopes: ['backups:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateBackupScheduleRequest' }
+      responses:
+        '200':
+          description: The new schedule.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { allOf: [ { $ref: '#/components/schemas/BackupSchedule' }, { type: object, required: [preparing_destination], properties: { preparing_destination: { type: boolean, description: 'Backup storage is still being set up on the destination Appbox.' } } } ] } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /appboxes/{id}/backup-schedules/{schedule_id}:
+    patch:
+      tags: [Backups]
+      operationId: updateBackupSchedule
+      summary: Change a backup schedule
+      description: |
+        Fields you leave out keep their value. Lowering `keep_daily`,
+        `keep_weekly` or `keep_monthly`, or changing an hourly schedule to daily or
+        weekly, deletes the backups that no longer fit after the next one runs, so
+        it also needs `backups:delete`.
+      x-required-scopes: ['backups:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: schedule_id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateBackupScheduleRequest' }
+      responses:
+        '200':
+          description: The changed schedule.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/BackupSchedule' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+    delete:
+      tags: [Backups]
+      operationId: deleteBackupSchedule
+      summary: Delete a backup schedule
+      description: Stops the schedule. The backups it made stay, and can still be restored.
+      x-required-scopes: ['backups:delete']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: schedule_id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Deleted.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { type: object, required: [id, deleted, backups_kept], properties: { id: { type: string, format: uuid }, deleted: { type: boolean, const: true }, backups_kept: { type: boolean, const: true } } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /appboxes/{id}/backup-schedules/{schedule_id}/run:
+    post:
+      tags: [Backups]
+      operationId: runBackupSchedule
+      summary: Back up now
+      description: |
+        Starts a backup and returns it. Its `state` is `skipped` when another
+        backup or a restore of the Appbox was already running. A schedule keeps
+        the last backup of a day, so on a daily or weekly one this replaces an
+        earlier backup from the same day.
+      x-required-scopes: ['backups:write']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: schedule_id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The backup.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/Backup' } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /appboxes/{id}/backups:
+    get:
+      tags: [Backups]
+      operationId: listBackups
+      summary: List an Appbox's backups
+      description: Newest first. Follow a running backup by its `state`.
+      x-required-scopes: ['backups:read']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: schedule_id, in: query, schema: { type: string, format: uuid } }
+        - { name: restorable, in: query, schema: { type: boolean, default: false }, description: Every backup that can be restored instead of the latest 200 of any state. }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: One page of backups.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Backup' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /appboxes/{id}/backups/{backup_id}/files:
+    get:
+      tags: [Backups]
+      operationId: listBackupFiles
+      summary: List a folder in a backup
+      description: |
+        `/` also lists the apps in the backup. For any other folder `pending` is
+        true until the server has listed it: repeat the request after a few
+        seconds.
+      x-required-scopes: ['backups:read']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: backup_id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: path, in: query, schema: { type: string, default: / } }
+      responses:
+        '200':
+          description: The folder.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/BackupFolder' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /appboxes/{id}/restores:
+    get:
+      tags: [Backups]
+      operationId: listRestores
+      summary: List an Appbox's restores
+      description: The latest 50, newest first.
+      x-required-scopes: ['backups:read']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: One page of restores.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Restore' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Backups]
+      operationId: startRestore
+      summary: Restore files or one app
+      description: |
+        With `paths`, copies files and folders from the backup into a new folder on
+        the Appbox and changes nothing else.
+
+        With `app_instance_id`, stops that app and puts it back as it was in the
+        backup. **What the app has now is replaced and can't be brought back**, so
+        `confirm_appbox_name` must be the Appbox's name. The app must still be
+        installed.
+
+        Restoring a whole Appbox is only possible in the dashboard. Returns
+        `409 not_ready` while a backup or another restore of the Appbox runs.
+      x-required-scopes: ['backups:restore']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StartRestoreRequest' }
+      responses:
+        '200':
+          description: The restore, just started.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/Restore' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /appboxes/{id}/restores/{restore_id}:
+    get:
+      tags: [Backups]
+      operationId: getRestore
+      summary: Get a restore
+      x-required-scopes: ['backups:read']
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - { name: restore_id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The restore.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { $ref: '#/components/schemas/Restore' } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
 components:
   securitySchemes:
     apiKey:
@@ -1083,19 +1609,34 @@ components:
         - domains:read
         - domains:write
         - domains:delete
+        - dedicated_ips:read
+        - dedicated_ips:write
+        - dedicated_ips:delete
+        - backups:read
+        - backups:write
+        - backups:delete
+        - backups:restore
     ApiKey:
       type: object
-      required: [id, name, key_prefix, scopes, created_at]
+      description: The calling credential. API keys return `type` api_key with the key's fields; OAuth tokens return `type` oauth with `client`, `scopes` and `expires_at`.
+      required: [type, scopes]
       properties:
-        id: { type: integer }
-        name: { type: string }
-        key_prefix: { type: string, description: 'First characters of the key, for identification.' }
+        type: { type: string, enum: [api_key, oauth] }
+        id: { type: integer, description: 'API keys only.' }
+        name: { type: string, description: 'API keys only.' }
+        key_prefix: { type: string, description: 'API keys only. First characters of the key, for identification.' }
+        client:
+          type: object
+          description: OAuth only. The connected app.
+          properties:
+            client_id: { type: string }
+            name: { type: string }
         scopes:
           type: array
           items: { $ref: '#/components/schemas/Scope' }
-        created_at: { type: string, format: date-time }
+        created_at: { type: string, format: date-time, description: 'API keys only.' }
         expires_at: { type: [string, 'null'], format: date-time }
-        last_used_at: { type: [string, 'null'], format: date-time }
+        last_used_at: { type: [string, 'null'], format: date-time, description: 'API keys only.' }
     Appbox:
       type: object
       required: [id, name, status, enabled, app_slots, used_slots, free_slots, created_at]
@@ -1161,7 +1702,9 @@ components:
                   is_default: { type: boolean }
                   deprecated: { type: boolean }
                   deprecation_message: { type: [string, 'null'] }
-                  app_slots: { type: [integer, 'null'] }
+                  app_slots: { type: [integer, 'null'], description: 'Free app slots the install needs.' }
+                  memory_gb: { type: [integer, 'null'], description: 'Memory the app gets, before the Appbox''s `resource_multiplier`. Null means no limit of its own.' }
+                  cpus: { type: [number, 'null'], description: 'CPU cores the app gets, before the Appbox''s `resource_multiplier`. Null means no limit of its own.' }
                   created_at: { type: [string, 'null'] }
     InstallSchema:
       type: object
@@ -1214,6 +1757,7 @@ components:
           properties:
             id: { type: integer }
             name: { type: string }
+            type: { type: string, description: '`docker`, or `vm` for a VPS.' }
             icon_url: { type: [string, 'null'] }
         appbox_id: { type: integer }
         version: { type: string }
@@ -1245,11 +1789,41 @@ components:
               value: {}
     DomainChoice:
       type: object
-      required: [domain_id, subdomain]
+      description: 'A subdomain of a domain, or with `root_domain` the domain itself. Send one of the two.'
+      required: [domain_id]
       additionalProperties: false
       properties:
         domain_id: { type: integer, description: 'One of your domains, or your Appbox''s own hostname.' }
         subdomain: { type: string, description: 'Single DNS label, e.g. `shop`.' }
+        root_domain: { type: boolean, default: false, description: 'Use the domain itself, e.g. `example.com`. Only for a domain you added, not your Appbox''s own hostname.' }
+    AttachDomainRequest:
+      type: object
+      description: 'Send either `subdomain` or `root_domain`.'
+      required: [domain_id]
+      additionalProperties: false
+      properties:
+        domain_id: { type: integer, description: 'One of your domains, or your Appbox''s own hostname.' }
+        subdomain: { type: string, description: 'Single DNS label, e.g. `shop`.' }
+        root_domain: { type: boolean, default: false, description: 'Use the domain itself, e.g. `example.com`.' }
+        restart_vps: { type: boolean, default: true, description: 'Whether a VPS may restart now to get the certificate.' }
+    AddRedirectRequest:
+      type: object
+      description: 'Send either `subdomain` or `root_domain`.'
+      required: [domain_id, redirect_to_domain_id]
+      additionalProperties: false
+      properties:
+        domain_id: { type: integer, description: 'A domain you added, or the hostname of the Appbox the app is on.' }
+        subdomain: { type: string, description: 'Single DNS label, e.g. `www`.' }
+        root_domain: { type: boolean, default: false, description: 'Redirect the domain itself. Only for a domain you added.' }
+        redirect_to_domain_id: { type: integer, description: 'The `id` of the domain or app hostname to send visitors to.' }
+    Redirect:
+      type: object
+      required: [id, domain, redirect_to, created_at]
+      properties:
+        id: { type: integer }
+        domain: { type: string, examples: [www.example.com] }
+        redirect_to: { type: string, examples: [example.com] }
+        created_at: { type: [string, 'null'] }
     InstallRequest:
       type: object
       required: [app_id, appbox_id]
@@ -1313,15 +1887,16 @@ components:
         resource_multiplier: { type: [number, 'null'], description: 'Boost only.' }
     Domain:
       type: object
-      required: [id, domain, type, platform_managed, has_ssl]
+      required: [id, domain, type, platform_managed, has_ssl, redirect_to]
       properties:
         id: { type: integer }
         domain: { type: string }
-        type: { type: string, enum: [base, subdomain] }
+        type: { type: string, enum: [base, subdomain], description: 'An app or redirect on a domain itself has an entry of its own, with type `subdomain` and the same name as the base domain.' }
         parent_domain_id: { type: [integer, 'null'] }
         platform_managed: { type: boolean, description: 'Under an Appbox platform domain such as appboxes.co.' }
         has_ssl: { type: boolean }
         app_instance_id: { type: [integer, 'null'] }
+        redirect_to: { type: [string, 'null'], description: 'Set when this name is a redirect on that app. Remove it with `DELETE /apps/{id}/redirects/{redirect_id}`.' }
         created_at: { type: [string, 'null'] }
         updated_at: { type: [string, 'null'] }
     AppDomain:
@@ -1448,3 +2023,189 @@ components:
               minimum: { type: integer }
               maximum: { type: integer }
               pattern: { type: string }
+    Applied:
+      type: boolean
+      description: 'False when the server could not be told at once. It then applies the change within ten minutes.'
+    DedicatedIp:
+      type: object
+      required: [id, address, appbox_id, app_instance_id, is_primary, suspended, removal_pending, assigned_at, ports]
+      properties:
+        id: { type: integer }
+        address: { type: string, examples: [203.0.113.10] }
+        appbox_id: { type: [integer, 'null'], description: 'Null when the address is not assigned.' }
+        app_instance_id: { type: [integer, 'null'], description: 'The one app it serves; null when it serves the whole Appbox.' }
+        is_primary: { type: boolean }
+        suspended: { type: boolean, description: 'An invoice is overdue. It can''t be assigned.' }
+        removal_pending: { type: boolean, description: 'Its previous server is still releasing it. Assign it again in a few minutes.' }
+        assigned_at: { type: [string, 'null'] }
+        ports: { type: array, items: { $ref: '#/components/schemas/DedicatedIpPort' } }
+    DedicatedIpChange:
+      allOf:
+        - $ref: '#/components/schemas/DedicatedIp'
+        - type: object
+          required: [applied, vps_restart_needed]
+          properties:
+            applied: { $ref: '#/components/schemas/Applied' }
+            vps_restart_needed: { type: boolean, description: 'The app is a Linux VPS, which takes the change at its next restart. Restart it with `POST /apps/{id}/restart` when that suits.' }
+    DedicatedIpPort:
+      type: object
+      required: [id, protocol, port_from, port_to, target_port, app_instance_id]
+      properties:
+        id: { type: integer }
+        protocol: { type: string, enum: [tcp, udp] }
+        port_from: { type: integer }
+        port_to: { type: integer, description: 'Same as `port_from` for a single port.' }
+        target_port: { type: integer, description: 'The app''s port. A range keeps its port numbers.' }
+        app_instance_id: { type: integer }
+    AssignDedicatedIpRequest:
+      type: object
+      required: [appbox_id]
+      additionalProperties: false
+      properties:
+        appbox_id: { type: integer }
+        app_instance_id: { type: [integer, 'null'], description: 'Give the address to this app alone.' }
+        primary: { type: boolean, default: false, description: 'Make it primary. The first address always is.' }
+    AddDedicatedIpPortRequest:
+      type: object
+      required: [protocol, port_from, app_instance_id]
+      additionalProperties: false
+      properties:
+        protocol: { type: string, enum: [tcp, udp] }
+        port_from: { type: integer, minimum: 1, maximum: 65535 }
+        port_to: { type: integer, minimum: 1, maximum: 65535, description: 'Last port of a range.' }
+        app_instance_id: { type: integer }
+        target_port: { type: integer, minimum: 1, maximum: 65535, description: 'The app''s port when it differs. Not for a range.' }
+    BackupSelection:
+      type: [object, 'null']
+      description: 'The apps and folders to back up, 1 to 100 in all. Null backs up the whole Appbox.'
+      additionalProperties: false
+      properties:
+        app_instance_ids: { type: array, items: { type: integer } }
+        paths: { type: array, items: { type: string }, description: 'Folders or files under `/home`.' }
+    BackupSchedule:
+      type: object
+      required: [id, appbox_id, name, destination_appbox_id, paused, selection, frequency, time, weekday, timezone, keep_daily, keep_weekly, keep_monthly, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        appbox_id: { type: integer }
+        name: { type: string }
+        destination_appbox_id: { type: [integer, 'null'] }
+        paused: { type: boolean }
+        selection: { $ref: '#/components/schemas/BackupSelection' }
+        frequency: { type: string, enum: [hourly, daily, weekly] }
+        time: { type: string, description: '`HH:MM`. Hourly schedules use only the minutes.' }
+        weekday: { type: integer, description: '1 (Monday) to 7. Only for weekly schedules.' }
+        timezone: { type: string, examples: [Europe/Amsterdam] }
+        keep_daily: { type: integer }
+        keep_weekly: { type: integer }
+        keep_monthly: { type: integer }
+        created_at: { type: string }
+    CreateBackupScheduleRequest:
+      type: object
+      required: [name, destination_appbox_id]
+      additionalProperties: false
+      properties:
+        name: { type: string, maxLength: 100 }
+        destination_appbox_id: { type: integer, description: 'Another of your Appboxes, with free disk space.' }
+        selection: { $ref: '#/components/schemas/BackupSelection' }
+        frequency: { type: string, enum: [hourly, daily, weekly], default: daily }
+        time: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', default: '03:00' }
+        weekday: { type: integer, minimum: 1, maximum: 7, default: 1 }
+        timezone: { type: string, default: UTC }
+        keep_daily: { type: integer, minimum: 0, maximum: 365, default: 7 }
+        keep_weekly: { type: integer, minimum: 0, maximum: 520, default: 4 }
+        keep_monthly: { type: integer, minimum: 0, maximum: 120, default: 3 }
+    UpdateBackupScheduleRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name: { type: string, maxLength: 100 }
+        paused: { type: boolean }
+        selection: { $ref: '#/components/schemas/BackupSelection' }
+        frequency: { type: string, enum: [hourly, daily, weekly] }
+        time: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        weekday: { type: integer, minimum: 1, maximum: 7 }
+        timezone: { type: string }
+        keep_daily: { type: integer, minimum: 0, maximum: 365 }
+        keep_weekly: { type: integer, minimum: 0, maximum: 520 }
+        keep_monthly: { type: integer, minimum: 0, maximum: 120 }
+    Backup:
+      type: object
+      required: [id, appbox_id, schedule_id, schedule_name, state, restorable, selection, error_code, created_at, finished_at]
+      properties:
+        id: { type: string, format: uuid }
+        appbox_id: { type: integer }
+        schedule_id: { type: string, format: uuid }
+        schedule_name: { type: string }
+        state: { type: string, enum: [queued, capturing, uploading, verifying, complete, failed, skipped, unknown] }
+        restorable: { type: boolean, description: 'False while it runs, when it failed, and once it was deleted to make room for newer ones.' }
+        selection:
+          allOf: [ { $ref: '#/components/schemas/BackupSelection' } ]
+          description: 'What a restorable backup holds. Null is the whole Appbox.'
+        error_code: { type: [string, 'null'], description: 'Can also be set on a complete backup that left something out.' }
+        created_at: { type: string }
+        finished_at: { type: [string, 'null'] }
+    BackupFolder:
+      type: object
+      required: [path, pending, entries, truncated, error_code, apps]
+      properties:
+        path: { type: string }
+        pending: { type: boolean }
+        entries:
+          type: array
+          items:
+            type: object
+            required: [name, path, type, size, modified_at, app_instance_id]
+            properties:
+              name: { type: string }
+              path: { type: string, description: 'Use it in `paths` to restore this file or folder.' }
+              type: { type: string, examples: [dir, file] }
+              size: { type: [integer, 'null'] }
+              modified_at: { type: [string, 'null'] }
+              app_instance_id: { type: [integer, 'null'], description: 'Set on the folder of a VPS.' }
+        truncated: { type: boolean, description: 'The folder has more entries than are listed.' }
+        error_code: { type: [string, 'null'] }
+        apps:
+          type: array
+          description: The apps in the backup. Only for `/`.
+          items:
+            type: object
+            required: [app_instance_id, name, type, installed]
+            properties:
+              app_instance_id: { type: integer }
+              name: { type: [string, 'null'] }
+              type: { type: [string, 'null'] }
+              installed: { type: boolean, description: 'Only an app that is still installed can be restored.' }
+    StartRestoreRequest:
+      type: object
+      description: 'Send either `paths`, or `app_instance_id` with `confirm_appbox_name`.'
+      required: [backup_id]
+      additionalProperties: false
+      properties:
+        backup_id: { type: string, format: uuid }
+        paths: { type: array, minItems: 1, maxItems: 100, items: { type: string } }
+        app_instance_id: { type: integer }
+        confirm_appbox_name: { type: string, description: 'The `name` of the Appbox.' }
+    Restore:
+      type: object
+      required: [id, appbox_id, backup_id, backup_created_at, type, paths, app_instance_id, state, progress, folder, error_code, created_at, finished_at]
+      properties:
+        id: { type: string, format: uuid }
+        appbox_id: { type: integer }
+        backup_id: { type: string, format: uuid }
+        backup_created_at: { type: [string, 'null'] }
+        type: { type: string, enum: [files, app, full], description: '`full` is a whole Appbox, restored in the dashboard.' }
+        paths: { type: [array, 'null'], items: { type: string } }
+        app_instance_id: { type: [integer, 'null'] }
+        state: { type: string, enum: [staging, ready, restoring, checking, complete, failed, unknown], description: '`unknown` means our team has to check it.' }
+        progress:
+          type: [object, 'null']
+          description: Only while it runs.
+          properties:
+            phase: { type: string, enum: [downloading, restoring, checking] }
+            bytes_done: { type: integer }
+            bytes_total: { type: [integer, 'null'] }
+        folder: { type: [string, 'null'], description: 'Where restored files are, in the Appbox''s home folder.' }
+        error_code: { type: [string, 'null'] }
+        created_at: { type: string }
+        finished_at: { type: [string, 'null'] }

@@ -1,11 +1,13 @@
 ---
 title: Install an app
 description: Install an app with the developer API, from choosing an Appbox to a running app.
-updated: 2026-11-03
+updated: 2027-01-01
 sort: 3
 ---
 
 These steps install an app from the App Store onto one of your Appboxes. You need a key with the **Deployment automation** preset, or at least `catalog:read`, `apps:read` and `apps:install`.
+
+`apps:install` is a [higher-risk scope](/docs/developer-api/scopes), because many apps can read and change all the files on your Appbox. Only give the key to automation you trust.
 
 The examples use `curl` and [`jq`](https://jqlang.org/), with your key in the `APPBOX_API_KEY` environment variable:
 
@@ -81,7 +83,7 @@ curl -s -X POST "$API/apps/install/validate" \
 
 Fix anything listed in `errors` until `valid` is `true`.
 
-Apps with `requires_domain` get a subdomain of the Appbox's own hostname, such as `jellyfin.mybox.appboxes.co`, unless you send a `domain`. To use your own domain instead, add `"domain": { "domain_id": ..., "subdomain": "media" }` and give the key `domains:read` and `domains:write`. Check the DNS first with `POST /apps/install/dns-check`.
+Apps with `requires_domain` get a subdomain of the Appbox's own hostname, such as `jellyfin.mybox.appboxes.co`, unless you send a `domain`. To use your own domain instead, add `"domain": { "domain_id": ..., "subdomain": "media" }`, or `"domain": { "domain_id": ..., "root_domain": true }` for the domain itself, and give the key `domains:read` and `domains:write`. Check the DNS first with `POST /apps/install/dns-check`.
 
 ## 5. Install
 
