@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, 3. dan - Šifrirane sigurnosne kopije za vaš Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "3. dan Launch Weeka 2. Sada možete zakazati izradu šifriranih sigurnosnih kopija s jednog Appboxa na drugi, a zatim vratiti nekoliko datoteka, jednu aplikaciju ili sve. Do 10. siječnja drugi Appbox možete dobiti uz 30% popusta na 3 mjeseca."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, 3. dan: Šifrirane sigurnosne kopije
+
+Sada možete zakazati izradu šifriranih sigurnosnih kopija s jednog Appboxa na drugi i sami vraćati podatke iz njih, bez otvaranja ticketa. Obuhvaćaju vaše aplikacije i datoteke, kao i svaki VPS na Appboxu. Ako imate više od jednog Appboxa, to ne naplaćujemo dodatno, a sigurnosne kopije ne zauzimaju app slot. Zauzimaju, međutim, prostor na tom drugom Appboxu.
+
+Za sada sigurnosne kopije možete spremati samo na drugi Appbox, a u budućnosti ćemo dodati i opcije za spremanje na vanjsku pohranu. Ako imate samo jedan, za vas imamo kod za [30% popusta na drugi Appbox](#30-popusta-na-drugi-appbox) tijekom prva 3 mjeseca.
+
+## Vaše su sigurnosne kopije šifrirane
+
+Sve u sigurnosnoj kopiji šifrira se prije slanja na drugi Appbox i ondje ostaje šifrirano, uključujući nazive vaših datoteka. Datoteke koje su ondje pohranjene ne mogu se same po sebi pročitati. Za to koristimo open source alat [Restic](https://restic.net/), koji šifrira svaku sigurnosnu kopiju, pa ne morate ništa uključivati.
+
+## Za što ih možete koristiti
+
+Ako nešto slučajno izbrišete (npr. mapu), možete otvoriti najnoviju sigurnosnu kopiju i odabrati tu mapu, a mi ćemo njezinu kopiju staviti u vašu pohranu.
+
+Slično tome, ako nešto promijenite u aplikaciji pa požalite, njezine podatke možete vratiti na jučerašnje stanje. To možete napraviti i s VPS-om, a tada vraćamo cijeli disk, uključujući sve što ste na njemu instalirali. U krajnjem slučaju možete vratiti cijeli Appbox.
+
+## Postavite raspored
+
+1. Otvorite Appbox za koji to želite postaviti i kliknite **Sigurnosne kopije**.
+2. Kliknite **Dodaj odredište** i odaberite drugi Appbox na kojem će se čuvati sigurnosne kopije.
+3. Odaberite želite li kopije izrađivati svaki sat, svaki dan ili svaki tjedan.
+4. Odlučite koliko dnevnih, tjednih i mjesečnih sigurnosnih kopija želite čuvati.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Odabir Appboxa na koji se spremaju sigurnosne kopije i dnevnog rasporeda" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+U bilo kojem trenutku možete i kliknuti **Izradi kopiju sada** (npr. prije veće promjene u aplikaciji).
+
+Prva sigurnosna kopija obuhvaća sve, a sljedeće samo promjene, pa su manje i brže se izrađuju.
+
+## Vratite ono što vam treba
+
+Svaka dovršena sigurnosna kopija točka je iz koje možete vratiti podatke. Kliknite **Vrati** pokraj nje i odlučite što želite vratiti.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Izbor između vraćanja datoteka i mapa, jedne aplikacije ili cijelog Appboxa" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Datoteke i mape: kopiju stavljamo u novu mapu u vašoj pohrani. To ne utječe ni na što što je trenutačno na Appboxu i ništa ne zamjenjuje, a vaše aplikacije nastavljaju raditi.
+- Jedna aplikacija: zaustavljamo aplikaciju, vraćamo njezine podatke i ponovno je pokrećemo ako je radila. Ovu opciju koristite i za VPS.
+- Cijeli Appbox: vaša početna mapa i aplikacije iz sigurnosne kopije vraćaju se u stanje u kojem su bile.
+
+Posljednje dvije opcije zamjenjuju trenutačne podatke aplikacije ili Appboxa i ne mogu se poništiti. Aplikacije ostaju na verziji koju imaju sada. Ako vam treba samo jedna datoteka, koristite prvu opciju. Ako se aplikacije nakon vraćanja ne pokrenu ispravno, sve vraćamo u prethodno stanje.
+
+## 30% popusta na drugi Appbox
+
+Za [svoj drugi Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) možete iskoristiti kod **BACKUP30** i dobiti 30% popusta na prva 3 mjeseca bilo kojeg plana s mjesečnom naplatom, a nakon toga vrijedi puna cijena. Možete otkazati u bilo kojem trenutku prije toga.
+
+Svaki korisnik može iskoristiti kod jednom, a kod vrijedi do kraja nedjelje, 10. siječnja 2027. Da biste ga iskoristili, morate biti [prijavljeni u sustav naplate](https://billing.appbox.co/clientarea.php) jer je namijenjen postojećim korisnicima.
+
+Odaberite plan koji ima mjesta za potpunu kopiju i sve starije sigurnosne kopije koje želite zadržati, uz još barem 8 GiB slobodnog prostora. Izrada sigurnosnih kopija prestaje kad na drugom Appboxu ostane samo 8 GiB slobodnog prostora.
+
+Novi drugi Appbox smještamo na drugi server kad god na nekom ima mjesta.
+
+## Prije nego što se oslonite na njih
+
+Aplikacije za to vrijeme nastavljaju raditi, pa se može dogoditi da se baza podataka koja se puno koristi kopira usred neke promjene. Ako je ta baza važna, pobrinite se i za njezin izvoz, pa će sigurnosna kopija sadržavati i tu datoteku. Sigurnosna kopija VPS-a snimka je njegova diska u tom trenutku, a nakon vraćanja VPS se pokreće kao da ste mu isključili struju i ponovno je uključili.
+
+Ako već imate dva Appboxa, možda su na istom serveru ili u istom podatkovnom centru. Trebali biste i negdje drugdje imati kopiju svega bitnog što inače ne biste mogli vratiti.
+
+Isprobajte vraćanje neke datoteke prije nego što vam zatreba, to ne mijenja ništa drugo na Appboxu.
+
+Sve o tome opisano je u [dokumentaciji](/docs/platform/backups), kao i što učiniti ako sigurnosna kopija ne uspije.
+
+Vidimo se ovdje sutra za 4. dan.

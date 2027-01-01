@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 Dia 5 - Gerencie sua Appbox via MCP pelo Claude, ChatGPT e outros"
+date: 2027-01-01 10:00:00
+excerpt: "Dia 5 da Launch Week 2. Peça ao Claude, ao ChatGPT ou ao seu editor de código para instalar apps, configurar domínios e fazer backup da sua Appbox, usando só o acesso que você aprovar. Você também pode fazer isso pelos seus próprios scripts com nossa API para desenvolvedores, e fazer backup só dos apps e pastas que escolher."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 Dia 5: gerencie sua Appbox via MCP pelo Claude, ChatGPT e outros
+
+Feliz Ano Novo! A partir de hoje, último dia da Launch Week 2, você pode conectar um assistente de IA à sua Appbox e pedir que ele realize tarefas para você. Você pode fazer isso pelo Claude, ChatGPT, Claude Code, Cursor (agora Grok Build), VS Code e outros, que se conectam a um servidor MCP que configuramos em `https://mcp.appbox.co/mcp` (os assistentes de IA usam esses servidores para interagir com outros serviços).
+
+Também estamos lançando nossa API para desenvolvedores, para que você possa fazer o mesmo pelos seus próprios scripts. E agora você pode selecionar de quais apps e pastas da sua Appbox quer fazer backup (antes, o backup era sempre da Appbox inteira).
+
+## O que você pode pedir
+
+Você pode pedir a maioria das coisas que faria no dashboard da Appbox, incluindo os novos recursos que lançamos esta semana. Por exemplo:
+
+- “Instale o Jellyfin e me avise quando terminar.”
+- “Quais dos meus apps estão parados? Inicie todos, por favor.”
+- “Instale o WordPress em `example.com` e configure um redirecionamento de `www.example.com` para lá.”
+- “Quero usar meu endereço IPv4 dedicado só para o Nextcloud.”
+- “Toda noite, faça backup do Immich para minha segunda Appbox e mantenha os últimos 7.”
+- “Excluí a pasta Photos do meu armazenamento. Restaure essa pasta a partir do backup de ontem, por favor.”
+
+Ele também pode reiniciar, congelar, atualizar ou desinstalar apps, adicionar mais boost slots, abrir portas específicas no seu endereço IPv4 dedicado e editar as tabelas que alguns apps têm (por exemplo, a de caixas de e-mail). Se você quiser usar seu próprio domínio, ele pode verificar antes se o DNS está configurado.
+
+Os arquivos que ele restaurar ficam em uma nova pasta, então nada do que você tem agora é sobrescrito. Restaurar um app é diferente, porque isso substitui os dados atuais do app.
+
+Se um app exigir uma senha, você pode fornecer uma. Caso contrário, nós criamos uma e não a mostramos ao assistente. Ela aparece na página do app no dashboard.
+
+Algumas coisas ainda ficam por sua conta. Os pedidos são feitos na área de cobrança (incluindo o de um endereço IPv4 dedicado), e só é possível restaurar uma Appbox inteira pelo dashboard. O assistente não pode fazer nada com sua senha, suas chaves de acesso ou a 2FA.
+
+## Você escolhe o que ele pode acessar
+
+Depois que você adiciona nosso servidor ao assistente, ele leva você à Appbox no navegador. Você entra na sua conta por lá, então não precisa gerar uma chave de API e passá-la ao assistente. Em seguida, aparece uma lista do que ele está pedindo:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="O Claude pedindo cinco permissões: ler o catálogo, ler os apps, instalar apps, controlar os apps e criar backups. Instalar apps está marcado como de risco maior, e há botões para negar ou aprovar" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+No começo, a maioria dos assistentes pede para ver seus apps e a App Store, e nada mais. Você pode remover essas permissões ou adicionar outras. Se depois você pedir algo a que ele não tem acesso (por exemplo, desinstalar um app), vai precisar aprovar isso nesta página também. Alguns assistentes trazem você de volta aqui por conta própria. Com outros, você precisa reconectar a Appbox. Confira se o acesso extra está marcado antes de aprová-lo.
+
+Restaurar e excluir são permissões separadas. Você pode permitir que um assistente configure backups sem deixar que ele exclua um agendamento ou restaure um backup antigo por cima de um app.
+
+Os itens marcados como **Risco maior** exigem mais atenção. Instalar apps é um deles, porque muitos apps podem ler e alterar todos os arquivos da sua Appbox. Editar as tabelas de um app também é (isso permite adicionar um login de FTP). Só permita esses itens para um assistente a quem você confiaria seus arquivos.
+
+Em geral, os assistentes perguntam antes de mudar alguma coisa. Confira o que eles propõem fazer antes de concordar, porque eles erram às vezes, e não dê a eles nenhum acesso que permita fazer algo que você não gostaria que acontecesse por engano (por exemplo, desinstalar um app também exclui todos os dados dele).
+
+Você pode ver tudo o que conectou em **Conta > Apps conectados**, incluindo quando o assistente usou sua Appbox pela última vez. Você pode clicar em **Revogar** para interromper o acesso (leva até 15 minutos). Os apps e logins que ele criou continuam lá, então remova os que você não quiser.
+
+## Conecte seu assistente
+
+Há instruções para cada assistente na [documentação](/docs/developer-api/mcp). No Claude, você adiciona nosso servidor como um conector personalizado apontando para a URL acima. No Claude Code, basta executar:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Depois digite `/mcp` no Claude Code, selecione **appbox** e escolha **Authenticate**.
+
+## Nossa API para desenvolvedores
+
+Hoje também estamos lançando oficialmente nossa [API para desenvolvedores](/docs/developer-api). Ela existe desde novembro, mas nunca a tínhamos anunciado de fato. Você pode usá-la para gerenciar sua Appbox por código, ou seja, por um script, um pipeline de CI/CD ou qualquer outra coisa que possa fazer uma requisição HTTP (o servidor MCP também é construído sobre ela).
+
+Por exemplo, como parte de uma implantação, você pode reiniciar um app ou passá-lo para uma nova versão. Também pode fazer um backup antes de uma mudança grande, criar um login de FTP e uma caixa de e-mail para um novo funcionário ou exibir o status dos seus apps em algum dashboard externo que você mantenha. A partir de hoje, ela também abrange domínios principais, redirecionamentos, endereços IPv4 dedicados e backups.
+
+Você pode criar chaves para a API em **Conta > Chaves de API**. Selecione um dos conjuntos predefinidos de permissões (por exemplo, **Deployment automation**) ou escolha as permissões uma a uma:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Criando uma chave de API chamada Deploy pipeline com o modelo Deployment automation, que seleciona seis permissões e avisa que algumas são de risco maior" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Você só vai ver a chave uma vez, ao criá-la, então não deixe de salvá-la em algum lugar. Este comando lista seus apps:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+E este reinicia um deles, usando um ID dessa lista:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Você pode ter chaves diferentes para scripts diferentes, ver quando foram usadas (ou se foram) e revogá-las separadamente se uma delas for comprometida:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="A página Chaves de API listando três chaves: Deploy pipeline, Nightly backup script e Status dashboard, cada uma com suas permissões, o último uso e botões para editá-la ou revogá-la" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Assim como os assistentes, elas não podem fazer nada relacionado à cobrança ou à segurança da sua conta.
+
+Na documentação, há um [guia para instalar um app](/docs/developer-api/install-an-app) e uma lista de [todos os endpoints](/docs/developer-api/endpoints), além de uma [especificação OpenAPI](/developer-api-openapi.yaml) para gerar um cliente. As chaves existentes precisam ser atualizadas antes de poderem acessar backups e endereços IPv4 dedicados (se uma chave pode vincular domínios aos seus apps, ela também pode adicionar redirecionamentos). As que você criou antes de 3 de novembro não podem fazer nada até que você as edite e selecione algumas permissões.
+
+## Faça backup só de alguns apps e pastas
+
+[Nossos backups](/blog/launch-week-2-day-3-backups) (que lançamos na quarta-feira) sempre abrangiam a Appbox inteira, então a segunda Appbox precisava de espaço para tudo. Agora você pode especificar de quais apps e pastas quer fazer backup e excluir o que poderia simplesmente baixar de novo (por exemplo, uma biblioteca de mídia).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="O que incluir no backup definido como Alguns apps e pastas, com um app e as pastas Documents e Photos marcados" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Entre na Appbox, selecione **Backups** e adicione um destino ou edite um agendamento que você já tem. Selecione **Alguns apps e pastas** em **O que incluir no backup** e escolha os apps e pastas desejados.
+
+Isso só faz backup dos dados do próprio app. Se um app armazena os arquivos em outro lugar (por exemplo, suas fotos estão em `storage/Photos`), você também precisa selecionar essa pasta. Os apps que você instalar depois precisam ser adicionados manualmente ao agendamento.
+
+Você pode ter vários agendamentos (por exemplo, um app a cada hora e a Appbox inteira toda semana). Cada um mantém sua própria cópia, então, se algo estiver nos dois, vai ocupar o dobro do espaço. Quando você só fez backup de alguns apps e pastas, pode restaurar arquivos individuais ou um app inteiro, mas não a Appbox inteira. Há mais informações na [documentação](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Você precisa de uma segunda Appbox para isso. Se não tiver uma, pode conseguir 30% de desconto nos primeiros 3 meses com o código [BACKUP30](/blog/launch-week-2-day-3-backups#30-de-desconto-em-uma-segunda-appbox) (a oferta vale até o fim de domingo, 10 de janeiro).
+
+## Essa foi a Launch Week 2
+
+Caso você tenha perdido alguma coisa:
+
+- [Dia 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): o novo site da Appbox e o login com chave de acesso
+- [Dia 2](/blog/launch-week-2-day-2-dedicated-ipv4): endereços IPv4 dedicados e Coolify
+- [Dia 3](/blog/launch-week-2-day-3-backups): backups criptografados
+- [Dia 4](/blog/launch-week-2-day-4-domains-network-windows-10): domínios principais e redirecionamentos, um VPS Windows 10 e melhorias na rede
+- Dia 5: assistentes de IA, a API para desenvolvedores e a escolha do que incluir no backup
+
+Obrigado por acompanhar esta semana. Conte para nós no [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) se há algo que você gostaria que criássemos, ou se alguma das novidades acima não faz o que você acha que deveria.
+
+Tudo de bom no ano que começa, de todos nós da Appbox!

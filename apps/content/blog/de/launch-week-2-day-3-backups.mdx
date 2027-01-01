@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 Tag 3 - Verschlüsselte Backups für deine Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Tag 3 der Launch Week 2. Du kannst jetzt verschlüsselte Backups von einer Appbox auf eine andere planen und daraus ein paar Dateien, eine App oder alles wiederherstellen. Bis zum 10. Januar gibt es auf eine zweite Appbox 3 Monate lang 30 % Rabatt."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 Tag 3: Verschlüsselte Backups
+
+Du kannst jetzt verschlüsselte Backups von einer Appbox auf eine andere planen und sie selbst wiederherstellen, ganz ohne Ticket. Sie umfassen deine Apps und Dateien sowie jeden VPS auf der Appbox. Wenn du mehr als eine Appbox hast, kostet das nichts extra. Die Backups belegen keinen App-Slot, brauchen aber Speicherplatz auf der anderen Appbox.
+
+Im Moment kannst du Backups nur auf einer anderen Appbox speichern. In Zukunft werden wir aber Möglichkeiten hinzufügen, sie auf externem Speicher abzulegen. Wenn du nur eine Appbox hast, haben wir einen Code für [30 % Rabatt auf eine zweite Appbox](#30--rabatt-auf-eine-zweite-appbox) in den ersten 3 Monaten.
+
+## Deine Backups sind verschlüsselt
+
+Alles in einem Backup wird verschlüsselt, bevor es an die andere Appbox gesendet wird, und bleibt auch dort verschlüsselt, einschließlich der Namen deiner Dateien. Die dort gespeicherten Dateien lassen sich für sich allein nicht lesen. Wir verwenden dafür ein Open-Source-Tool namens [Restic](https://restic.net/). Es verschlüsselt jedes Backup, du musst also nichts tun, um das zu aktivieren.
+
+## Wofür du sie nutzen kannst
+
+Wenn du aus Versehen etwas löschst (z. B. einen Ordner), kannst du im letzten Backup nachsehen und diesen Ordner auswählen. Wir legen dann eine Kopie davon in deinem Speicher ab.
+
+Ähnlich geht es, wenn du etwas in einer App änderst und es bereust: Du kannst ihre Daten so wiederherstellen, wie sie gestern waren. Das geht auch bei einem VPS. Dabei stellen wir die gesamte Festplatte wieder her, mit allem, was du darauf installiert hast. Als letzten Ausweg kannst du die ganze Appbox wiederherstellen.
+
+## Einen Zeitplan einrichten
+
+1. Öffne die Appbox, für die du das einrichten möchtest, und klicke auf **Backups**.
+2. Klicke auf **Ziel hinzufügen** und wähle die andere Appbox aus, auf der die Backups gespeichert werden sollen.
+3. Wähle, ob die Backups stündlich, täglich oder wöchentlich laufen sollen.
+4. Lege fest, wie viele tägliche, wöchentliche und monatliche Backups aufbewahrt werden sollen.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Auswahl der Appbox, auf der die Backups gespeichert werden, und eines täglichen Zeitplans" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Du kannst auch jederzeit auf **Backup jetzt starten** klicken (z. B. bevor du an einer App etwas Größeres änderst).
+
+Das erste Backup kopiert alles. Die folgenden sichern nur noch Änderungen, deshalb sind sie kleiner und schneller.
+
+## Wiederherstellen, was du brauchst
+
+Jedes abgeschlossene Backup ist ein Punkt, von dem aus du wiederherstellen kannst. Klicke daneben auf **Wiederherstellen** und entscheide, was wiederhergestellt werden soll.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Auswahl, ob Dateien und Ordner, eine App oder die ganze Appbox wiederhergestellt werden sollen" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Dateien und Ordner: Wir legen eine Kopie in einem neuen Ordner in deinem Speicher ab. An dem, was gerade auf der Appbox liegt, wird dabei nichts verändert oder ersetzt, und deine Apps laufen weiter.
+- Eine App: Wir stoppen die App, stellen ihre Daten wieder her und starten sie wieder, falls sie vorher lief. Nutze diese Option auch für einen VPS.
+- Ganze Appbox: Dein Home-Ordner und die Apps im Backup werden so wiederhergestellt, wie sie waren.
+
+Die letzten beiden Optionen ersetzen die aktuellen Daten der App oder der Appbox und lassen sich nicht rückgängig machen. Die Apps bleiben auf der Version, die sie jetzt haben. Wenn du nur eine Datei brauchst, nimm die erste Option. Falls die Apps nach einer Wiederherstellung nicht richtig starten, setzen wir alles auf den Stand von vorher zurück.
+
+## 30 % Rabatt auf eine zweite Appbox
+
+Für [deine zweite Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) kannst du den Code **BACKUP30** verwenden. Damit bekommst du bei jedem monatlich abgerechneten Tarif 30 % Rabatt auf die ersten 3 Monate, danach gilt der volle Preis. Bis dahin kannst du jederzeit kündigen.
+
+Der Code gilt einmal pro Kunde und bis einschließlich Sonntag, 10. Januar 2027. Du musst dafür [im Abrechnungsbereich angemeldet](https://billing.appbox.co/clientarea.php) sein, denn er ist für Bestandskunden.
+
+Wähle einen Tarif mit genug Platz für eine vollständige Kopie, für ältere Backups, die du behalten möchtest, und für mindestens 8 GiB freien Speicher. Backups stoppen, sobald auf der zweiten Appbox nur noch 8 GiB frei sind.
+
+Eine neue zweite Appbox richten wir auf einem anderen Server ein, sofern dort Platz ist.
+
+## Bevor du dich darauf verlässt
+
+Die Apps laufen während eines Backups weiter. Es kann also passieren, dass eine stark genutzte Datenbank mitten in einer Änderung gesichert wird. Wenn es eine wichtige Datenbank ist, sorge zusätzlich für einen Export davon. Das Backup enthält dann auch diese Datei. Ein VPS-Backup ist ein Snapshot der Festplatte, so wie sie zu diesem Zeitpunkt war. Nach der Wiederherstellung startet der VPS so, als hättest du den Strom abgeschaltet und wieder eingeschaltet.
+
+Wenn du schon zwei Appboxes hast, liegen sie möglicherweise auf demselben Server oder im selben Rechenzentrum. Von allem Wichtigen, das du sonst nicht wiederherstellen könntest, solltest du eine Kopie an einem anderen Ort haben.
+
+Probiere die Wiederherstellung einmal mit einer Datei aus, bevor du sie brauchst. An der Appbox ändert sich dadurch sonst nichts.
+
+In der [Doku](/docs/platform/backups) findest du alles dazu, auch was du tun kannst, wenn ein Backup nicht funktioniert.
+
+Wir sehen uns morgen hier zu Tag 4.

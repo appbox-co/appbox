@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 Jour 3 - Des sauvegardes chiffrées pour votre Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Jour 3 de la Launch Week 2. Vous pouvez maintenant planifier des sauvegardes chiffrées d'une Appbox vers une autre, puis restaurer quelques fichiers, une app ou l'ensemble. Jusqu'au 10 janvier, vous avez 30 % de réduction sur une deuxième Appbox pendant 3 mois."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 Jour 3 : des sauvegardes chiffrées
+
+Vous pouvez maintenant planifier des sauvegardes chiffrées d'une Appbox vers une autre et les restaurer vous-même, sans ouvrir de ticket. Elles couvrent vos apps et vos fichiers, ainsi que tous les VPS de l'Appbox. Si vous avez plusieurs Appboxes, cela ne coûte rien de plus, et les sauvegardes n'utilisent pas d'app slot. Elles prennent en revanche de la place sur l'autre Appbox.
+
+Pour l'instant, vous ne pouvez sauvegarder que vers une autre Appbox, mais nous ajouterons plus tard des options pour sauvegarder vers un stockage externe. Si vous n'avez qu'une seule Appbox, nous avons un code qui donne [30 % de réduction sur une deuxième Appbox](#30-de-réduction-sur-une-deuxième-appbox) pendant ses 3 premiers mois.
+
+## Vos sauvegardes sont chiffrées
+
+Tout le contenu d'une sauvegarde est chiffré avant d'être envoyé vers l'autre Appbox, y compris les noms de vos fichiers, et reste chiffré une fois là-bas. Les fichiers qui y sont stockés ne peuvent pas être lus tels quels. Nous utilisons pour cela un outil open source appelé [Restic](https://restic.net/), qui chiffre chaque sauvegarde. Vous n'avez donc rien à faire pour activer le chiffrement.
+
+## À quoi cela peut vous servir
+
+Si vous supprimez quelque chose par erreur (un dossier, par exemple), vous pouvez consulter la dernière sauvegarde et sélectionner ce dossier, et nous en mettrons une copie dans votre stockage.
+
+De la même façon, si vous changez quelque chose dans une app et que vous le regrettez, vous pouvez remettre ses données dans l'état où elles étaient la veille. C'est aussi possible pour un VPS. Dans ce cas, nous restaurons le disque entier, y compris tout ce que vous y avez installé. En dernier recours, vous pouvez restaurer l'Appbox entière.
+
+## Configurer une planification
+
+1. Ouvrez l'Appbox que vous voulez sauvegarder et cliquez sur **Sauvegardes**.
+2. Cliquez sur **Ajouter une destination** et sélectionnez l'autre Appbox, celle qui contiendra les sauvegardes.
+3. Choisissez une sauvegarde toutes les heures, tous les jours ou toutes les semaines.
+4. Décidez combien de sauvegardes quotidiennes, hebdomadaires et mensuelles vous voulez garder.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Choix de l'Appbox vers laquelle sauvegarder et d'une planification quotidienne" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Vous pouvez aussi cliquer à tout moment sur **Sauvegarder maintenant** (par exemple avant de faire un gros changement dans une app).
+
+La première sauvegarde copie tout. Les suivantes ne copient que les changements, elles sont donc plus légères et plus rapides.
+
+## Restaurez ce dont vous avez besoin
+
+Chaque sauvegarde terminée est un point à partir duquel vous pouvez faire une restauration. Cliquez sur **Restaurer** à côté de ce point et décidez ce que vous voulez restaurer.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Choix entre restaurer des fichiers et dossiers, une app ou toute l'Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Fichiers et dossiers : nous en mettons une copie dans un nouveau dossier de votre stockage. Cela ne modifie et ne remplace rien de ce qui se trouve actuellement sur l'Appbox, et vos apps continuent de tourner.
+- Une app : nous arrêtons l'app, nous restaurons ses données et nous la redémarrons si elle tournait. Utilisez aussi cette option pour un VPS.
+- Toute l'Appbox : votre dossier Accueil et les apps présentes dans la sauvegarde reviennent à l'état dans lequel ils étaient.
+
+Les deux dernières options remplacent les données actuelles de l'app ou de l'Appbox et ne peuvent pas être annulées. Les apps restent à la version qu'elles ont maintenant. Si vous n'avez besoin que d'un fichier, utilisez la première option. Si les apps ne démarrent pas correctement après une restauration, nous remettons tout comme c'était avant.
+
+## 30 % de réduction sur une deuxième Appbox
+
+Pour [votre deuxième Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages), vous pouvez utiliser le code **BACKUP30** et obtenir 30 % de réduction sur les 3 premiers mois de n'importe quelle formule facturée au mois. Elle passe ensuite au plein tarif. Vous pouvez résilier à tout moment avant cela.
+
+Le code est utilisable une fois par client et valable jusqu'au dimanche 10 janvier 2027 inclus. Vous devez être [connecté à l'espace de facturation](https://billing.appbox.co/clientarea.php) pour l'utiliser, car il est réservé aux clients existants.
+
+Choisissez une formule avec assez de place pour une copie complète, pour les anciennes sauvegardes que vous voulez garder et pour au moins 8 GiB d'espace libre. Les sauvegardes s'arrêtent dès qu'il ne reste que 8 GiB libres sur la deuxième Appbox.
+
+Quand un autre serveur a de la place, c'est là que nous plaçons votre nouvelle deuxième Appbox.
+
+## Avant de compter dessus
+
+Les apps continuent de tourner pendant la sauvegarde. Une base de données très active peut donc être sauvegardée au beau milieu d'une modification. Si c'est une base de données importante, prévoyez aussi d'en faire un export, et la sauvegarde inclura ce fichier. La sauvegarde d'un VPS est un instantané de son disque tel qu'il était à ce moment-là. Une fois restauré, le VPS démarre comme si vous aviez coupé puis rétabli le courant.
+
+Si vous avez déjà deux Appboxes, elles se trouvent peut-être sur le même serveur ou dans le même centre de données. Gardez une copie ailleurs de tout ce qui est essentiel et que vous ne pourriez pas récupérer autrement.
+
+Essayez de restaurer un fichier avant d'en avoir vraiment besoin, cela ne change rien d'autre sur l'Appbox.
+
+La [documentation](/docs/platform/backups) couvre tous les aspects des sauvegardes et explique quoi faire si l'une d'elles ne fonctionne pas.
+
+Rendez-vous ici demain pour le jour 4.

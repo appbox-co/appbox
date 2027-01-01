@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 dag 5 - Hantera din Appbox via MCP från Claude, ChatGPT med flera"
+date: 2027-01-01 10:00:00
+excerpt: "Dag 5 av Launch Week 2. Be Claude, ChatGPT eller din kodredigerare att installera appar, ställa in domäner och säkerhetskopiera din Appbox, med bara den åtkomst du godkänner. Du kan också göra det från dina egna skript med vårt utvecklar-API, och säkerhetskopiera bara de appar och mappar du väljer."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 dag 5: Hantera din Appbox via MCP från Claude, ChatGPT med flera
+
+Gott nytt år! Från och med i dag, den sista dagen av Launch Week 2, kan du ansluta en AI-assistent till din Appbox och be den göra saker åt dig. Det går med Claude, ChatGPT, Claude Code, Cursor (numera Grok Build), VS Code med flera, som ansluter till en MCP-server som vi har satt upp på `https://mcp.appbox.co/mcp` (AI-assistenter använder sådana för att samverka med andra tjänster).
+
+Vi lanserar också vårt utvecklar-API, så att du kan göra samma sak från dina egna skript. Och nu kan du välja vilka appar och mappar på din Appbox som ska säkerhetskopieras (tidigare var det allt).
+
+## Vad du kan be den göra
+
+Du kan be den göra det mesta som du annars skulle göra i Appbox-dashboarden, även med de nya funktionerna vi har släppt den här veckan. Till exempel:
+
+- ”Installera Jellyfin och säg till när det är klart.”
+- ”Vilka av mina appar är stoppade? Starta dem, tack.”
+- ”Installera WordPress på `example.com` och ställ in en omdirigering dit från `www.example.com`.”
+- ”Jag vill att min dedikerade IPv4-adress bara ska användas för Nextcloud.”
+- ”Säkerhetskopiera Immich till min andra Appbox varje natt och behåll de 7 senaste.”
+- ”Jag har raderat mappen Photos från min lagring. Återställ den från gårdagens säkerhetskopia, tack.”
+
+Den kan också starta om, frysa, uppgradera eller avinstallera appar, lägga till fler boostplatser, öppna specifika portar på din dedikerade IPv4-adress och redigera de tabeller som vissa appar har (t.ex. med e-postlådor). Om du vill använda en egen domän kan den först kontrollera att DNS är på plats.
+
+Filer som den återställer hamnar i en ny mapp, så inget du har nu skrivs över. Att återställa en app är annorlunda, eftersom det ersätter appens nuvarande data.
+
+Om en app kräver ett lösenord kan du ange ett, annars skapar vi ett och visar det inte för assistenten. Du hittar det på appens sida i dashboarden.
+
+En del saker gör du fortfarande själv. Du beställer i faktureringsportalen (även en dedikerad IPv4-adress), och en hel Appbox kan du bara återställa från dashboarden. Assistenten kan inte göra något med ditt lösenord, dina lösennycklar eller din 2FA.
+
+## Du väljer vad den får åtkomst till
+
+När du har lagt till vår server i assistenten skickar den dig till Appbox i webbläsaren. Där loggar du in, så du behöver inte skapa en API-nyckel och ge den till assistenten. Sedan ser du en lista över vad den ber om:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude ber om fem behörigheter: läsa katalogen, läsa appar, installera appar, styra appar och skapa säkerhetskopior. Installera appar är markerad med högre risk, och det finns knappar för att neka eller godkänna" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+De flesta assistenter ber till en början om att få se dina appar och App Store, och inget mer. Du kan ta bort de behörigheterna eller lägga till andra. Om du sedan ber om något som den inte har åtkomst till (t.ex. att avinstallera en app) måste du godkänna det på den här sidan också. Vissa assistenter tar dig tillbaka hit själva. Med andra måste du ansluta Appbox på nytt. Kontrollera att den extra åtkomsten är markerad innan du godkänner den.
+
+Att återställa och ta bort är separata behörigheter. Du kan låta en assistent ställa in säkerhetskopior utan att den får ta bort ett schema eller återställa en gammal säkerhetskopia över en app.
+
+Det som är märkt **Högre risk** behöver du tänka igenom lite extra. Att installera appar hör dit, eftersom många appar kan läsa och ändra alla filer på din Appbox. Detsamma gäller att redigera en apps tabeller (det kan lägga till en FTP-inloggning). Tillåt bara sådant för en assistent som du kan anförtro dina filer.
+
+Assistenter frågar oftast innan de ändrar något. Kontrollera vad den tänker göra innan du säger ja, för det händer att de gör fel, och ge den ingen åtkomst som skulle låta den göra något som du inte vill ska hända av misstag (om en app avinstalleras raderas t.ex. också alla appens data).
+
+Under **Konto > Anslutna appar** ser du allt du har anslutit, och även när det senast använde din Appbox. Du kan klicka på **Återkalla** för att stoppa åtkomsten (det tar upp till 15 minuter). Appar och inloggningar som den har skapat finns kvar, så ta bort dem du inte vill ha.
+
+## Anslut din assistent
+
+Det finns instruktioner för varje assistent i [dokumentationen](/docs/developer-api/mcp). I Claude lägger du till servern som en egen anslutning (custom connector) som pekar på URL:en ovan. I Claude Code kör du bara:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Kör sedan `/mcp` i Claude Code, välj **appbox** och därefter **Authenticate**.
+
+## Vårt utvecklar-API
+
+I dag lanserar vi också officiellt vårt [utvecklar-API](/docs/developer-api). Det har funnits sedan november, men vi har faktiskt aldrig gått ut med det. Du kan använda det för att hantera din Appbox programmatiskt, alltså via ett skript, en CI/CD-pipeline eller något annat som kan göra en HTTP-förfrågan (MCP-servern bygger också på det).
+
+Som en del av en driftsättning kan du till exempel starta om en app eller flytta den till en ny version. Du kan också köra en säkerhetskopiering innan du gör en större ändring, skapa en FTP-inloggning och en e-postlåda till en ny medarbetare eller visa dina appars status i någon extern dashboard som du driver. Från och med i dag omfattar det också huvuddomäner, omdirigeringar, dedikerade IPv4-adresser och säkerhetskopior.
+
+Du kan skapa nycklar för det under **Konto > API-nycklar**. Välj antingen en av de färdiga uppsättningarna med behörigheter (t.ex. **Deployment automation**) eller välj dem en och en:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="En API-nyckel med namnet Deploy pipeline skapas med mallen Deployment automation, som väljer sex behörigheter och varnar för att vissa har högre risk" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Du ser nyckeln bara en gång, när du skapar den, så se till att spara den någonstans. Det här listar dina appar:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Och det här startar om en av dem, med ett ID från den listan:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Du kan ha olika nycklar för olika skript, se när (eller om) de har använts och återkalla dem var för sig om någon av dem har hamnat i orätta händer:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Sidan API-nycklar med tre nycklar: Deploy pipeline, Nightly backup script och Status dashboard, var och en med sina behörigheter, när den senast användes och knappar för att redigera eller återkalla den" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Precis som assistenterna kan de inte göra något som rör fakturering eller säkerheten för ditt konto.
+
+I dokumentationen finns en [guide för att installera en app](/docs/developer-api/install-an-app) och en lista över [alla endpoints](/docs/developer-api/endpoints), samt en [OpenAPI-specifikation](/developer-api-openapi.yaml) för att generera en klient. Befintliga nycklar måste uppdateras innan de kan komma åt säkerhetskopior och dedikerade IPv4-adresser (om en nyckel kan koppla domäner till dina appar kan den också lägga till omdirigeringar). Nycklar som du skapade före den 3 november kan inte göra något alls förrän du har redigerat dem och valt några behörigheter.
+
+## Säkerhetskopiera bara vissa appar och mappar
+
+[Våra säkerhetskopior](/blog/launch-week-2-day-3-backups) (som vi lanserade i onsdags) omfattade alltid hela din Appbox, så den andra Appboxen behövde ha plats för allt. Nu kan du ange vilka appar och mappar du vill säkerhetskopiera och utesluta sådant som du ändå skulle kunna ladda ner igen (t.ex. ett mediebibliotek).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Vad som ska säkerhetskopieras är inställt på Vissa appar och mappar, med en app och mapparna Documents och Photos markerade" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Gå till din Appbox, välj **Säkerhetskopior** och lägg antingen till en destination eller redigera ett schema du redan har. Välj **Vissa appar och mappar** under **Vad som ska säkerhetskopieras** och markera sedan de appar och mappar det gäller.
+
+Då säkerhetskopieras bara appens egna data. Om en app sparar sina filer någon annanstans (t.ex. om dina foton ligger i `storage/Photos`) måste du också välja den mappen. Appar som du installerar senare måste du sedan själv lägga till i schemat.
+
+Du kan ha flera scheman (t.ex. en app varje timme och hela din Appbox varje vecka). Vart och ett sparar sin egen kopia, så om något ingår i båda tar det upp plats två gånger. När du bara har säkerhetskopierat vissa appar och mappar kan du återställa enskilda filer eller en hel app, men inte hela din Appbox. Det finns mer om det här i [dokumentationen](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Du behöver en andra Appbox för det här. Om du inte har någon kan du få 30 % rabatt de första 3 månaderna med koden [BACKUP30](/blog/launch-week-2-day-3-backups#30--rabatt-på-en-andra-appbox) (erbjudandet gäller till och med söndagen den 10 januari).
+
+## Det var Launch Week 2
+
+Om du har missat något:
+
+- [Dag 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): nya Appbox-sajten och inloggning med lösennyckel
+- [Dag 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedikerade IPv4-adresser och Coolify
+- [Dag 3](/blog/launch-week-2-day-3-backups): krypterade säkerhetskopior
+- [Dag 4](/blog/launch-week-2-day-4-domains-network-windows-10): huvuddomäner och omdirigeringar, en Windows 10-VPS och nätverksuppgraderingar
+- Dag 5: AI-assistenter, utvecklar-API:et och att välja vad som ska säkerhetskopieras
+
+Tack för att du har följt med den här veckan. Hör gärna av dig på [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) om det är något du skulle vilja att vi byggde, eller om något av det här inte fungerar som du tycker att det borde.
+
+Alla vi på Appbox önskar dig lycka till under året som kommer!

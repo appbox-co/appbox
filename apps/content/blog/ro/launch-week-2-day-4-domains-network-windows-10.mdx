@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, ziua 4 - Domenii principale, VPS cu Windows 10 și îmbunătățiri de rețea"
+date: 2026-12-31 10:00:00
+excerpt: "Ziua 4 din Launch Week 2. Găzduiește aplicații pe domeniul tău principal, instalează un VPS cu Windows 10 și citește ce am îmbunătățit anul acesta la rețeaua noastră."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, ziua 4: Domenii principale, VPS cu Windows 10 și îmbunătățiri de rețea
+
+Avem 3 noutăți pentru Ziua 4. Acum poți găzdui aplicații pe domeniul tău principal, poți instala un VPS cu Windows 10, iar noi ne-am conectat rețeaua la încă 6 exchange-uri de internet și la un furnizor în plus.
+
+## Găzduiește aplicații pe domeniul tău principal
+
+Acum îți poți găzdui site-ul direct pe `example.com` (până acum trebuia să fie pe un subdomeniu, de exemplu `blog.example.com` sau `www.example.com`). Asta este valabil pentru orice aplicație web din Magazinul de aplicații care rulează într-un container, de exemplu WordPress, Discourse, Nextcloud sau un site făcut de tine cu Nginx & PHP. Funcționează și pe un VPS cu Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux sau AlmaLinux.
+
+Când instalezi aplicația, selectezi **Domeniu personalizat**, domeniul tău și apoi **Direct pe example.com** ca adresă. După aceea adaugi o înregistrare A la furnizorul domeniului, așa cum ți se indică, iar noi asigurăm certificatul HTTPS.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Instalarea unei aplicații, cu Domeniu personalizat selectat și Direct pe example.com ca adresă" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+La majoritatea aplicațiilor alegi asta la instalare, așa că nu poți muta o aplicație existentă pe domeniul principal, dar poți redirecționa domeniul principal către ea. La un VPS Linux îl poți adăuga oricând, la **Domenii personalizate**, pe pagina VPS-ului. VPS-ul repornește când certificatul este gata sau poți să debifezi caseta și să îl repornești tu mai târziu, din pagina lui. Îți arătăm și configurația Nginx sau Apache pe care trebuie să o adaugi pe el.
+
+Redirecționările funcționează pentru orice domeniu care îți aparține, așa că le poți folosi la mai mult decât să trimiți `www.example.com` către `example.com`. Dacă ai și `example.net`, îl poți trimite către `example.com` sau poți trimite `photos.example.org` către o aplicație pe care o ai la `immich.mybox.appboxes.co`. Restul URL-ului se păstrează (`example.net/blog` deschide `example.com/blog`), așa că, dacă ți-ai schimbat numele de domeniu, linkurile vechi funcționează în continuare.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Patru redirecționări la o aplicație: www.example.com către example.com, example.net către example.com, photos.example.org către immich.mybox.appboxes.co și old.mybox.appboxes.co către new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Ca să adaugi una, apasă **Adaugă redirecționare** pe pagina aplicației, alege domeniul și adresa la care trebuie să ducă, apoi adaugă înregistrarea A care îți este arătată. Asigurăm certificatul HTTPS și pentru redirecționări. Poți adăuga până la 10 pentru fiecare aplicație, iar ele trebuie să ducă la una dintre aplicațiile sau domeniile tale de pe Appbox, nu la un site găzduit în altă parte. Le poți adăuga și la un VPS (inclusiv Windows), iar VPS-ul nu repornește pentru ele.
+
+Poți redirecționa și adresele Appbox-ului tău, de exemplu `old.mybox.appboxes.co` către `new.mybox.appboxes.co`, dacă ai reinstalat o aplicație sub alt nume. Pentru acestea adăugăm noi înregistrarea DNS. Merge doar pentru adresele de pe Appbox-ul pe care se află aplicația, nu și pentru `mybox.appboxes.co` în sine.
+
+Dacă găzduiești mai multe site-uri mici, nu mai ai nevoie de câte o aplicație și de un slot de aplicații pentru fiecare. Acum poți adăuga mai multe domenii la Nginx & PHP 8.3 (versiunea 1.24 sau mai nouă) și la Lamp Stack. Apasă **Adaugă domeniu** pe pagina aplicației și adaugă pentru fiecare site un subdomeniu sau domeniul tău principal (poate fi și un subdomeniu al Appbox-ului tău, de exemplu `blog.mybox.appboxes.co`). Îți dăm certificatele HTTPS și configurația de adăugat pentru fiecare, apoi tu repornești aplicația.
+
+Găsești în [documentație](/docs/platform/base-domains-and-redirects) informații despre domeniile principale și redirecționări, inclusiv ce să faci dacă verificarea DNS eșuează.
+
+## VPS cu Windows 10 Pro
+
+În martie am lansat un [VPS cu Windows 11](/apps/windows-11-pro-vps). Unele programe au nevoie în continuare de Windows 10, așa că acum îl poți [instala și pe acesta](/apps/windows-10-pro-vps). Primești un desktop complet cu drepturi de administrator, pe care îl accesezi prin Desktop la distanță (detaliile sunt pe pagina aplicației) sau în browser, din fila **Consolă**. Fișierele din Appbox sunt pe unitatea `Z:`, așa că poți deschide în Windows fișierele din celelalte aplicații ale tale, iar programele care rulează pe el continuă și când îți închizi calculatorul.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Desktopul Windows 10 Pro pe un VPS Appbox" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Are 6 CPU-uri și 12 GB de memorie și ocupă 10 sloturi de aplicații. Dacă nu îți ajunge, poți adăuga sloturi de boost (fiecare adaugă 10% la CPU și la memorie).
+
+Câteva lucruri de știut înainte să îl instalezi:
+
+- Microsoft a încheiat suportul standard pentru Windows 10 pe 14 octombrie 2025, iar imaginea conține ultima actualizare standard, din acea zi. Pentru actualizările de securitate de după această dată ai nevoie de Actualizările extinse de securitate de la Microsoft, pe care trebuie să le obții direct de la ei.
+- Ai nevoie și de propria ta licență Windows 10 Pro.
+- Necesită un plan NG-18000 sau mai mare, la fel ca Windows 11.
+- Definițiile antivirus din imagine sunt vechi, așa că mai întâi actualizează-le în Securitate Windows.
+
+Dacă programul tău funcționează pe Windows 11, folosește mai bine acel VPS.
+
+## Îmbunătățiri de rețea
+
+În noiembrie 2025 am trecut la propriile noastre routere și ne-am conectat la AMS-IX, unul dintre cele mai mari exchange-uri de internet, la 100G. Din iulie anul acesta ne-am conectat la încă 6, dintre care unul (Frys-IX) tot la 100G.
+
+Într-un exchange, rețelele se conectează direct între ele, în loc să treacă printr-o altă rețea (pe care să o plătească pentru transportul traficului). Dacă faci streaming sau descarci conținut de pe Appbox ori dacă cineva accesează un site găzduit pe el, acel trafic poate merge direct de la noi la rețeaua respectivă. Înainte să avem propria rețea, nicio parte din trafic nu mergea așa, pentru că totul trecea printr-un singur furnizor. La începutul lui august era vorba de 29% din traficul care pleacă din Appbox, iar acum de 39%.
+
+Restul trece prin furnizori de tranzit, pe care îi plătim să transporte traficul către orice destinație la care nu ne conectăm direct. În iulie am adăugat încă unul, care este o rețea Tier 1, așa că acum avem 3. De atunci am trimis în medie cu aproximativ 15% mai mult trafic decât în lunile dinainte. La vârf, trimitem acum cu peste 125% mai mult decât permitea vechea noastră conexiune.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Cel mai mare trafic de ieșire al nostru este cu peste 125% mai mare decât permitea vechea noastră conexiune. Appbox are acum 7 exchange-uri de internet și 3 furnizori de tranzit." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Tot pentru că avem propria rețea putem face lucruri precum [adresele IPv4 dedicate](/blog/launch-week-2-day-2-dedicated-ipv4), pe care le-am lansat marți. Nu trebuie să faci nimic pentru toate acestea, pentru că aplicațiile tale folosesc deja rețeaua.
+
+Un An Nou fericit din partea tuturor celor de la Appbox! Ne vedem mâine tot aici, pentru Ziua 5.
