@@ -2046,7 +2046,7 @@
     "connectedApps": {
       "title": "已连接应用",
       "description": "你已允许管理 Appbox 的应用，例如 Claude、ChatGPT 或 Cursor。",
-      "explainer": "已连接的应用通过开发者 API 以你的身份操作，仅限于你批准的权限范围。退出登录 Appbox 不会断开它们；更改密码或双因素认证设置才会。",
+      "explainer": "已连接的应用通过开发者 API 以你的身份操作，仅限于你批准的权限范围。重置忘记的密码，或者启用或禁用双因素认证，都会断开它们。退出登录 Appbox 或在账户设置中更改密码不会断开它们。",
       "notAvailable": "已连接应用暂不可用。",
       "loadFailed": "加载已连接应用失败。",
       "empty": "还没有已连接应用。",
@@ -2086,7 +2086,7 @@
       "redirectLabel": "返回到",
       "clientIdLabel": "客户端 ID",
       "loopbackWarning": "此应用只会返回到你自己的电脑（{host}）。这对编辑器和桌面应用来说很正常，但请确认你是在这台电脑上发起的此连接。",
-      "scopesHelp": "{client} 请求了下方勾选的权限范围。请取消勾选它不需要的项。如果之后需要更多权限范围，Appbox 会再次询问你。",
+      "scopesHelp": "{client} 请求了下方勾选的权限范围。请取消勾选它不需要的项。",
       "scopesRequired": "请至少选择一个权限范围，才能连接此应用。",
       "higherRiskNotice": "所选内容包含较高风险的权限范围。请只对你信任的应用批准这些权限范围。",
       "neverAllowed": "任何应用都无法管理你的 API keys、账号安全、用户或账单。",

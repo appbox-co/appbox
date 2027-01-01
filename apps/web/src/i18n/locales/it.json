@@ -2052,7 +2052,7 @@
     "connectedApps": {
       "title": "App collegate",
       "description": "App a cui hai consentito di gestire il tuo Appbox, come Claude, ChatGPT o Cursor.",
-      "explainer": "Le app collegate agiscono a tuo nome tramite l'API per sviluppatori, limitate alle autorizzazioni che hai approvato. Uscire da Appbox non le scollega; cambiare la password o le impostazioni dell'autenticazione a due fattori sì.",
+      "explainer": "Le app collegate agiscono a tuo nome tramite l'API per sviluppatori, limitate alle autorizzazioni che hai approvato. Reimpostare una password dimenticata, oppure attivare o disattivare l'autenticazione a due fattori, le scollega. Uscire da Appbox o cambiare la password nelle impostazioni dell'account no.",
       "notAvailable": "Le app collegate non sono ancora disponibili.",
       "loadFailed": "Impossibile caricare le app collegate.",
       "empty": "Ancora nessuna app collegata.",
@@ -2092,7 +2092,7 @@
       "redirectLabel": "Torna a",
       "clientIdLabel": "ID client",
       "loopbackWarning": "Questa app torna solo al tuo computer ({host}). È normale per editor e app desktop, ma assicurati di aver avviato questo collegamento su questo computer.",
-      "scopesHelp": "{client} ha richiesto le autorizzazioni selezionate qui sotto. Deseleziona quelle non necessarie. Se più avanti ne servissero altre, Appbox te lo chiederà di nuovo.",
+      "scopesHelp": "{client} ha richiesto le autorizzazioni selezionate qui sotto. Deseleziona quelle non necessarie.",
       "scopesRequired": "Seleziona almeno un'autorizzazione per collegare questa app.",
       "higherRiskNotice": "Questa selezione include autorizzazioni a rischio maggiore. Approvale solo per un'app di cui ti fidi.",
       "neverAllowed": "Nessuna app può gestire le tue chiavi API, la sicurezza dell'account, gli utenti o la fatturazione.",

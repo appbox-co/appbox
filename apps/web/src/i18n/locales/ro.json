@@ -2052,7 +2052,7 @@
     "connectedApps": {
       "title": "Aplicații conectate",
       "description": "Aplicațiile cărora le-ai permis să-ți gestioneze Appbox-ul, precum Claude, ChatGPT sau Cursor.",
-      "explainer": "Aplicațiile conectate acționează în numele tău prin API-ul pentru dezvoltatori, limitate la permisiunile pe care le-ai aprobat. Dacă te deconectezi din Appbox, aplicațiile rămân conectate; schimbarea parolei sau a setărilor de autentificare cu doi factori le deconectează.",
+      "explainer": "Aplicațiile conectate acționează în numele tău prin API-ul pentru dezvoltatori, limitate la permisiunile pe care le-ai aprobat. Resetarea unei parole uitate sau activarea ori dezactivarea autentificării cu doi factori le deconectează. Dacă te deconectezi din Appbox sau îți schimbi parola din setările contului, aplicațiile rămân conectate.",
       "notAvailable": "Aplicațiile conectate nu sunt încă disponibile.",
       "loadFailed": "Aplicațiile conectate nu au putut fi încărcate.",
       "empty": "Încă nu există aplicații conectate.",
@@ -2092,7 +2092,7 @@
       "redirectLabel": "Revine la",
       "clientIdLabel": "ID client",
       "loopbackWarning": "Această aplicație revine doar la propriul tău computer ({host}). Este normal pentru editoare și aplicații desktop, dar asigură-te că ai inițiat această conectare de pe acest computer.",
-      "scopesHelp": "{client} a cerut permisiunile bifate mai jos. Debifează-le pe cele de care nu are nevoie. Dacă are nevoie de mai multe mai târziu, Appbox te întreabă din nou.",
+      "scopesHelp": "{client} a cerut permisiunile bifate mai jos. Debifează-le pe cele de care nu are nevoie.",
       "scopesRequired": "Selectează cel puțin o permisiune pentru a conecta această aplicație.",
       "higherRiskNotice": "Această selecție include permisiuni cu risc mai mare. Aprobă-le doar pentru o aplicație în care ai încredere.",
       "neverAllowed": "Nicio aplicație nu poate gestiona cheile tale API, securitatea contului, utilizatorii sau facturarea.",

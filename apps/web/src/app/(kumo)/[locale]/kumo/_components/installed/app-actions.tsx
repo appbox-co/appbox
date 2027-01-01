@@ -53,14 +53,6 @@ import {
   type ButtonField
 } from "./actions-logic"
 
-/**
- * Drops the error of an earlier try, so that a dialog doesn't open with it.
- * Only after an error: a reset would also let go of a request still running.
- */
-function clearError(mutation: { isError: boolean; reset: () => void }) {
-  if (mutation.isError) mutation.reset()
-}
-
 interface AppActionsProps {
   app: InstalledApp
   startOnlyActionable?: boolean
@@ -257,10 +249,7 @@ export function AppActions({
               app.power_only ||
               updateMutation.isPending
             }
-            onClick={() => {
-              clearError(updateMutation)
-              setUpdateConfirmOpen(true)
-            }}
+            onClick={() => setUpdateConfirmOpen(true)}
           >
             {t("update")} ({defaultVersion})
           </Button>
@@ -277,7 +266,6 @@ export function AppActions({
             onValueChange={(val) => {
               if (val === null) return
               setSelectedSwitchVersionId(val)
-              clearError(switchVersionMutation)
               setSwitchConfirmOpen(true)
             }}
             renderValue={(val) =>
@@ -310,10 +298,7 @@ export function AppActions({
               app.power_only ||
               freezeMutation.isPending
             }
-            onClick={() => {
-              clearError(freezeMutation)
-              setFreezeConfirmOpen(true)
-            }}
+            onClick={() => setFreezeConfirmOpen(true)}
           >
             {t("freeze")}
           </Button>
@@ -325,10 +310,7 @@ export function AppActions({
             disabled={
               isVmControlPending || app.power_only || unfreezeMutation.isPending
             }
-            onClick={() => {
-              clearError(unfreezeMutation)
-              setUnfreezeConfirmOpen(true)
-            }}
+            onClick={() => setUnfreezeConfirmOpen(true)}
           >
             {t("unfreeze")}
           </Button>
@@ -343,10 +325,7 @@ export function AppActions({
             app.power_only ||
             (startOnlyActionable && !isRecoverableStopped)
           }
-          onClick={() => {
-            clearError(uninstallMutation)
-            setUninstallOpen(true)
-          }}
+          onClick={() => setUninstallOpen(true)}
         >
           {t("uninstall")}
         </Button>
@@ -400,9 +379,7 @@ export function AppActions({
       {/* Update confirmation dialog */}
       <ActionDialog
         open={updateConfirmOpen}
-        onOpenChange={(next) =>
-          !updateMutation.isPending && setUpdateConfirmOpen(next)
-        }
+        onOpenChange={setUpdateConfirmOpen}
         wide={Boolean(updateText)}
         title={t("update")}
         description={
@@ -451,9 +428,7 @@ export function AppActions({
       {/* Freeze confirmation dialog */}
       <ActionDialog
         open={freezeConfirmOpen}
-        onOpenChange={(next) =>
-          !freezeMutation.isPending && setFreezeConfirmOpen(next)
-        }
+        onOpenChange={setFreezeConfirmOpen}
         title={tk("namedAction.freeze", { name: app.display_name })}
         description={t("confirmFreeze")}
         error={
@@ -478,9 +453,7 @@ export function AppActions({
       {/* Unfreeze confirmation dialog */}
       <ActionDialog
         open={unfreezeConfirmOpen}
-        onOpenChange={(next) =>
-          !unfreezeMutation.isPending && setUnfreezeConfirmOpen(next)
-        }
+        onOpenChange={setUnfreezeConfirmOpen}
         title={tk("namedAction.unfreeze", { name: app.display_name })}
         description={t("confirmUnfreeze")}
         error={
@@ -506,9 +479,7 @@ export function AppActions({
       <ActionDialog
         alert
         open={uninstallOpen}
-        onOpenChange={(next) =>
-          !uninstallMutation.isPending && setUninstallOpen(next)
-        }
+        onOpenChange={setUninstallOpen}
         title={tk("namedAction.uninstall", { name: app.display_name })}
         description={t("confirmUninstall")}
         error={
@@ -529,9 +500,7 @@ export function AppActions({
       {/* Switch version confirmation dialog */}
       <ActionDialog
         open={switchConfirmOpen}
-        onOpenChange={(next) =>
-          !switchVersionMutation.isPending && setSwitchConfirmOpen(next)
-        }
+        onOpenChange={setSwitchConfirmOpen}
         wide={Boolean(updateText)}
         title={t("switchVersion")}
         description={
