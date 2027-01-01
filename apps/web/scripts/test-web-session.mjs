@@ -30,6 +30,7 @@ await build({
       export { endSession, startWebSession } from "./src/api/account/web-session"
       export { postReauth } from "./src/api/account/reauth"
       export { proxy } from "./src/proxy"
+      export { getDownloadUrl } from "./src/api/files/files"
     `,
     resolveDir: webRoot
   },
@@ -148,7 +149,7 @@ try {
   const out = await app.logout(
     post("/api/auth/logout", { cookie: `${own}=a.b.c` })
   )
-  assert.equal(calls[0].headers.Cookie, "authorization_token=a.b.c")
+  assert.equal(calls[0].headers.Authorization, "Bearer a.b.c")
   assert.match(
     out.headers.getSetCookie()[0],
     /^__Host-appbox_web=; .*Max-Age=0/
@@ -186,6 +187,11 @@ try {
   Date.now = () => now() + 901_000
   assert.equal(await app.getServerToken("s1"), "t2")
   Date.now = now
+
+  // A download is a plain link. The file explorer reads this parameter.
+  const link = new URL(await app.getDownloadUrl("s1", 2, "L2E="))
+  assert.equal(link.host, "fileexplorer.s1.appbox.co")
+  assert.match(link.searchParams.get("authorization_token"), /^t\d+$/)
 
   // A server that refuses the token gets one new one, and only one.
   let refusals = 0

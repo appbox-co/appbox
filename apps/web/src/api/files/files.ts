@@ -160,7 +160,7 @@ export async function deleteItem(
   return serverApiDelete<boolean>(serverName, filesEndpoint(cyloId, itemId))
 }
 
-/** Build the download URL for a file, which works for a few minutes (for window.open) */
+/** Build the download URL for a file, for window.open. Its token works for up to 30 minutes, on all of this server */
 export async function getDownloadUrl(
   serverName: string,
   cyloId: number,
@@ -168,5 +168,5 @@ export async function getDownloadUrl(
 ): Promise<string> {
   const token = await getServerToken(serverName)
   const domain = process.env.NEXT_PUBLIC_DOMAIN || "appbox.co"
-  return `https://fileexplorer.${serverName}.${domain}/v1/${filesEndpoint(cyloId, fileId, "download")}?token=${token}`
+  return `https://fileexplorer.${serverName}.${domain}/v1/${filesEndpoint(cyloId, fileId, "download")}?authorization_token=${token}`
 }

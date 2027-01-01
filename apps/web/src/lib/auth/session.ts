@@ -74,7 +74,7 @@ async function validateSession(
           headers: {
             Accept: "application/json",
             "User-Agent": "Appbox-Web/2.0",
-            Cookie: `authorization_token=${token}`
+            Authorization: `Bearer ${token}`
           },
           cache: "no-store"
         }

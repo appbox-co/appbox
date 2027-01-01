@@ -164,7 +164,10 @@ export function FileExplorer({ cyloId, serverName }: FileExplorerProps) {
     async (item: FileItem) => {
       if (!serverName) return
       try {
-        window.open(await getDownloadUrl(serverName, cyloId, item.id), "_blank")
+        const url = await getDownloadUrl(serverName, cyloId, item.id)
+        // Waiting for a new token can make a browser block this as a pop-up.
+        // The next click has the token, so it isn't blocked.
+        if (!window.open(url, "_blank")) throw new Error("Pop-up blocked")
       } catch {
         toast.error(tErrors("error_generic"))
       }
