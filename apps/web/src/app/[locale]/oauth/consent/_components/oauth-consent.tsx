@@ -221,6 +221,7 @@ export function OAuthConsent() {
         </h1>
         <p className="text-sm text-muted-foreground">
           {t("description", { client: client.name })}
+          {client.verified && ` ${t("onlyIfStarted")}`}
         </p>
       </div>
 
