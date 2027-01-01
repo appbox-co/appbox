@@ -257,9 +257,16 @@ export function RestoreDialog({
                   <Radio.Item
                     key={value}
                     value={value}
-                    disabled={value !== "files" && !apps}
+                    disabled={
+                      (value !== "files" && !apps) ||
+                      (value === "full" && !!point.selection)
+                    }
                     label={t(`mode.${value}.title`)}
-                    description={t(`mode.${value}.description`)}
+                    description={
+                      value === "full" && point.selection
+                        ? t("notWhole")
+                        : t(`mode.${value}.description`)
+                    }
                   />
                 ))}
               </Radio.Group>

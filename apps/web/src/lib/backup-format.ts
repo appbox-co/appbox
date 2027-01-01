@@ -77,7 +77,8 @@ export const RUN_ERROR_CODES = [
   "dispatch_failed",
   "destination_full",
   "destination_too_small",
-  "destination_space_limit"
+  "destination_space_limit",
+  "selection_incomplete"
 ] as const
 
 /** Restore error codes that have their own message under `restore.errors`. */
@@ -103,6 +104,9 @@ export const RESTORE_STEPS: Record<RestoreMode, RestoreState[]> = {
 
 /** The API takes at most this many paths in one files restore. */
 export const MAX_RESTORE_PATHS = 100
+
+/** The API takes at most this many apps and folders in one schedule. */
+export const MAX_SELECTED = 100
 
 /* Paths in a recovery point, as the file listing names them. */
 
