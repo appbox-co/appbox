@@ -168,5 +168,5 @@ export async function getDownloadUrl(
 ): Promise<string> {
   const token = await getServerToken(serverName)
   const domain = process.env.NEXT_PUBLIC_DOMAIN || "appbox.co"
-  return `https://fileexplorer.${serverName}.${domain}/v1/${filesEndpoint(cyloId, fileId, "download")}?token=${token}`
+  return `https://fileexplorer.${serverName}.${domain}/v1/${filesEndpoint(cyloId, fileId, "download")}?authorization_token=${token}`
 }
