@@ -1,7 +1,7 @@
 ---
 title: Service Level Agreement
 description: Our dedication to service consistency and dependability
-updated: 2025-06-26
+updated: 2027-01-01
 ---
 
 This Service Level Agreement ("SLA") is a document governing the Terms and usage of the Services furnished by Appbox. By utilizing our Services, you acknowledge and consent to the terms laid out below.
@@ -43,23 +43,16 @@ Appbox may, without prior notice, halt any applications or processes that negati
 
 ### Disk I/O Fair Use Policy
 
-This policy applies only to plans NG-8000 and smaller (non-dedicated disk plans).
+This policy applies only to BG-series plans, such as BG-2000 and BG-3000. We don't throttle disk I/O on any other plan.
 
-To ensure optimal performance for all users, Appbox employs an automated Disk I/O monitoring system that:
+On BG-series plans, an automated system looks for applications that use an excessive amount of disk I/O for long periods. If it finds one of yours:
 
-1. Continuously monitors disk utilization across all shared resources
-2. Identifies applications consuming excessive disk I/O resources for extended periods of time
-3. Automatically applies throttling measures when necessary
-
-If your application is detected as consuming excessive disk I/O:
 - You may receive a warning notification
-- Persistent high usage will result in automatic throttling of your disk I/O speed
-- Repeated violations will lead to increasingly strict throttling limits
-- Throttling is temporary and will be automatically removed once usage returns to normal levels
+- If the high usage continues, the system throttles your disk I/O speed
+- Repeated violations lead to stricter throttling limits
+- Throttling is temporary and is removed automatically once usage returns to normal
 
-Please note that resource-intensive applications may trigger these measures if run without consideration for other users.
-
-We enforce this policy to guarantee that all users have a satisfying experience on our platform.
+Resource-intensive applications can trigger these measures if you run them without regard for other users.
 
 ## Support Response Times
 
