@@ -1,12 +1,13 @@
 import { ApiError, apiPost } from "@/api/client"
-import { startWebSession } from "./web-session"
 
 /*
  * Signing in with a password goes from the browser straight to the API, not
  * through a route handler: the API records and limits sign-ins per IP
  * address, and behind a route handler every visitor would share the web
- * server's. The API's answer sets the session cookie itself, and the website's
- * server then gets its own.
+ * server's. The API's answer sets the session cookie itself.
+ *
+ * Confirming a password while signed in (/api/auth/reauth) does go through a
+ * route handler, so those sign-ins are recorded with the web server's address.
  */
 
 export type SignInResult =
@@ -40,11 +41,9 @@ export async function postPassword(
       firstname: "",
       lastname: ""
     })
-    if (data.requires_2fa) {
-      return { kind: "two-factor", token: data.two_factor_token ?? "" }
-    }
-    await startWebSession()
-    return { kind: "signed-in" }
+    return data.requires_2fa
+      ? { kind: "two-factor", token: data.two_factor_token ?? "" }
+      : { kind: "signed-in" }
   } catch (error) {
     return refusal(error)
   }
@@ -62,7 +61,6 @@ export async function postTwoFactor(
         : "users/2fa/authenticate",
       { two_factor_token: token, code }
     )
-    await startWebSession()
     return {
       kind: "signed-in",
       recoveryCodesExhausted: Boolean(data.recovery_codes_exhausted)

@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { cookies } from "next/headers"
 import { notFound } from "next/navigation"
 import { getApps } from "@/api/appbox/apps"
-import { sessionToken } from "@/lib/auth/session-cookie"
 import { markdownToPlainText } from "@/lib/marketing/marketing-content"
 import { absoluteUrl } from "@/lib/utils"
 import { kumoRoutes } from "../../../_components/kumo-routes"
@@ -141,7 +140,7 @@ export default async function KumoAppPage({ params }: KumoAppPageProps) {
         alternatives={alternatives}
         related={related}
         icons={appIcons(apps)}
-        signedIn={sessionToken(cookieStore) !== undefined}
+        signedIn={cookieStore.has("authorization_token")}
       />
     </>
   )

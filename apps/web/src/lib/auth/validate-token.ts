@@ -27,7 +27,7 @@ export async function fetchTokenUser(token: string): Promise<TokenUser | null> {
     headers: {
       Accept: "application/json",
       "User-Agent": "Appbox-Web/2.0",
-      Authorization: `Bearer ${token}`
+      Cookie: `authorization_token=${token}`
     },
     cache: "no-store"
   })

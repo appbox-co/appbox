@@ -1,5 +1,4 @@
-import { ApiError, apiGet } from "@/api/client"
-import { postPassword, postTwoFactor } from "./sign-in"
+import { ApiError } from "@/api/client"
 
 /**
  * Sensitive account changes need a sign-in from the last few minutes. The API
@@ -24,6 +23,7 @@ export type ReauthRequest =
   | { password: string }
   | { code: string; two_factor_token: string; use_recovery: boolean }
 
+/** The answer, in the shape `/api/auth/reauth` gives it. */
 export interface ReauthResult {
   ok: boolean
   error?: string
@@ -31,25 +31,23 @@ export interface ReauthResult {
   two_factor_token?: string
 }
 
-/** Signs in again, to the account that is signed in. */
+/** Signs in again through the app's own route, with the browser's cookies. */
 export async function postReauth(
   request: ReauthRequest
 ): Promise<ReauthResult> {
-  if ("code" in request) {
-    const result = await postTwoFactor(
-      request.two_factor_token,
-      request.code,
-      request.use_recovery
-    )
-    return result.kind === "error"
-      ? { ok: false, error: result.message }
-      : { ok: true }
-  }
+  const response = await fetch("/api/auth/reauth", {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json"
+    },
+    body: JSON.stringify(request)
+  })
 
-  const { email } = await apiGet<{ email: string }>("users/validate_token")
-  const result = await postPassword(email, request.password)
-  if (result.kind === "error") return { ok: false, error: result.message }
-  return result.kind === "two-factor"
-    ? { ok: true, two_factor_required: true, two_factor_token: result.token }
-    : { ok: true }
+  const data = (await response.json().catch(() => ({}))) as Omit<
+    ReauthResult,
+    "ok"
+  >
+  return { ...data, ok: response.ok }
 }

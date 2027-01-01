@@ -1,6 +1,5 @@
 import { cache } from "react"
 import { cookies } from "next/headers"
-import { hasOnlyWideSession, sessionToken } from "./session-cookie"
 import { fetchTokenUser } from "./validate-token"
 
 const API_BASE_URL =
@@ -44,8 +43,7 @@ export interface Cylo {
 export interface SessionData {
   user: User
   cylos: Cylo[]
-  /** The browser still has the old cookie: see AuthProvider. */
-  needsWebSession: boolean
+  token: string
 }
 
 /**
@@ -54,10 +52,7 @@ export interface SessionData {
  */
 export type SessionCheck = SessionData | "unchecked" | null
 
-async function validateSession(
-  token: string,
-  needsWebSession: boolean
-): Promise<SessionCheck> {
+export async function validateSession(token: string): Promise<SessionCheck> {
   try {
     const userData = await fetchTokenUser(token)
     if (!userData) {
@@ -74,7 +69,7 @@ async function validateSession(
           headers: {
             Accept: "application/json",
             "User-Agent": "Appbox-Web/2.0",
-            Authorization: `Bearer ${token}`
+            Cookie: `authorization_token=${token}`
           },
           cache: "no-store"
         }
@@ -125,7 +120,7 @@ async function validateSession(
         created_at: userData.created_at
       },
       cylos,
-      needsWebSession
+      token
     }
   } catch (error) {
     console.error("The session couldn't be checked:", error)
@@ -136,11 +131,11 @@ async function validateSession(
 /** The signed-in session, asked of the API once per request however many layouts read it. */
 export const getServerSession = cache(async (): Promise<SessionCheck> => {
   const cookieStore = await cookies()
-  const token = sessionToken(cookieStore)
+  const token = cookieStore.get("authorization_token")?.value
 
   if (!token) {
     return null
   }
 
-  return validateSession(token, hasOnlyWideSession(cookieStore))
+  return validateSession(token)
 })
