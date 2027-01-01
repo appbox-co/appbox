@@ -1,13 +1,13 @@
 ---
 title: Base domains and redirects
 description: Open an app on your whole domain, such as example.com, and send visitors from other addresses, such as www.example.com, to it.
-updated: 2026-12-22
+updated: 2026-12-31
 launch: day_2
 ---
 
-An app can open on your whole domain, such as `example.com`, as well as on a subdomain like `myapp.example.com`. You can also add redirects, which send visitors from one address on your domain to another, for example from `www.example.com` to `example.com`.
+An app can open on your whole domain, such as `example.com`, as well as on a subdomain like `myapp.example.com`. You can also add redirects, which send visitors from one address to another, for example from `www.example.com` to `example.com`.
 
-You need a domain you own and access to its DNS settings at your registrar or DNS provider. Both features work with web apps, which are most of the **App Store**. A VPS can't use them. For what it can use, see [Custom domains](/docs/platform/custom-domains).
+To use your own domain, you need access to its DNS settings at your registrar or DNS provider. You can also [redirect an address under your Appbox](#redirect-an-appbox-address), such as `old.mybox.appboxes.co`, without a domain of your own. Both features work with web apps, which are most of the **App Store**, and with a VPS. A Windows VPS can have redirects, but it can't use a base domain.
 
 ## Install an app on your base domain
 
@@ -27,7 +27,24 @@ You need a domain you own and access to its DNS settings at your registrar or DN
 6. If a **DNS Setup** panel appears, set the record it shows at your DNS provider, as described in the next section.
 7. When you see **DNS verified** for `example.com`, select **Install**. **Install** stays unavailable until the record checks out.
 
-You can only choose the base domain when you install an app. To use it for an app you already have, [add a redirect](#add-other-redirects) from the base domain to that app's address.
+For most apps, you can only choose the base domain when you install them. To use it for an app you already have, [add a redirect](#add-other-redirects) from the base domain to that app's address.
+
+If the app's page has a **Custom Domains** panel, you can add the base domain there at any time. A Linux VPS has this panel, and so do the web server apps, such as **Nginx & PHP**. See [Add your base domain to a VPS](#add-your-base-domain-to-a-vps).
+
+## Add your base domain to a VPS
+
+You can do this on an Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux or AlmaLinux VPS.
+
+1. Open **Appboxes > Installed Apps** and select the VPS.
+2. In the **Custom Domains** panel, select **Add Domain**.
+3. Under **Parent Domain**, choose your domain.
+4. Under **Address**, select **example.com itself**.
+5. Set the `A` record that the **DNS Setup** panel shows, as described in the next section.
+6. When you see **DNS verified** for `example.com`, select **Add Domain**.
+
+The VPS restarts once the domain's HTTPS certificate is ready, usually within a few minutes, because the certificate is placed inside the VPS at `/etc/ssl/domains/example.com`. If you'd rather [restart it yourself later](/docs/platform/custom-domains#more-than-one-domain-on-a-vps), untick the restart box before you select **Add Domain**. Once the VPS has restarted, set up your web server to answer for `example.com`. Appbox shows a configuration for Nginx and Apache after you add the domain, and you can open it again with **View Config**. If you remove the domain later, [take it out of that configuration first](/docs/platform/custom-domains#more-than-one-domain-on-a-vps).
+
+The `A` record points to your server's shared address, even if the VPS has a [dedicated IPv4 address](/docs/platform/dedicated-ipv4). To use the dedicated address for your domain, don't add the domain here. Follow [Use ports 80 and 443 on a VPS](/docs/platform/dedicated-ipv4#use-ports-80-and-443-on-a-vps) instead.
 
 ## Set the DNS record for your base domain
 
@@ -82,17 +99,36 @@ An app on `example.com` doesn't answer on `www.example.com` by itself. Add a red
 The same steps work for other addresses on your domain. In the **Add Redirect** dialog:
 
 - **Redirect from** can be a subdomain or the base domain itself.
-- **Redirect to** can be the address of any of your apps, or another base domain you've added. It can't be a website outside Appbox, or an address that is itself a redirect.
+- **Redirect to** can be the address of any of your apps, or a base domain you've added. It can't be a website outside Appbox, or an address that is itself a redirect.
 
 Each redirect is permanent (301) and keeps the rest of the URL. `www.example.com/blog?page=2` opens `example.com/blog?page=2`.
 
 A redirect belongs to the app you add it to, and each app can have up to 10. It keeps working while that app is stopped. If you uninstall the app, its redirects are removed too.
 
-**Appboxes > Custom Domains** lists your redirects with the type **Redirect** and the address each one leads to.
+On a VPS, Appbox answers the redirect before it reaches the VPS. You don't need to restart the VPS or change its web server when you add or remove one.
+
+## Redirect an Appbox address
+
+A redirect can also start from an address under your Appbox, such as `old.mybox.appboxes.co`. This keeps old links working after you reinstall an app under a new name.
+
+1. Open the page of the app that should answer for the old address, and select **Add Redirect** in the **Redirects** panel.
+2. Under **Your domain**, choose your Appbox's address, for example `mybox.appboxes.co`.
+3. Under **Redirect from**, type the name, for example `old`.
+4. Under **Redirect to**, choose where the address leads, then select **Add Redirect**.
+
+There's no DNS to set up: Appbox adds the DNS record for you and deletes it when you remove the redirect. The new address can take a few minutes to start working.
+
+You can only use the address of the Appbox the app is on, and an app can't already have that name. The Appbox's address itself, `mybox.appboxes.co`, can't be a redirect.
+
+## Find your redirects
+
+The **Redirects** panel on an app's page lists every redirect you added to that app.
+
+**Appboxes > Custom Domains** lists the redirects on your own domains, with the type **Redirect** and the address each one leads to. It leaves out redirects from an Appbox address.
 
 ## While the certificate is issued
 
-Appbox gets an HTTPS certificate for each new address. That usually takes a few minutes at most.
+Appbox gets an HTTPS certificate for each new address on your own domain. That usually takes a few minutes at most.
 
 - **A new app** shows **Installing** until its certificate is ready. The address doesn't open the app before then.
 - **A new redirect** works straight away for `http://` links. An `https://` link shows a security warning in the browser until the certificate is ready, so wait a few minutes before you share the address.
@@ -102,13 +138,13 @@ Appbox gets an HTTPS certificate for each new address. That usually takes a few 
 1. Open the page of the app the redirect belongs to.
 2. In the **Redirects** panel, select the bin icon next to the redirect.
 3. Select **Remove Redirect**.
-4. Delete the address's `A` record at your DNS provider.
+4. If the address is on your own domain, delete its `A` record at your DNS provider.
 
 Browsers remember permanent redirects, so yours may keep following the old one until you clear its cache.
 
 ## If your Appbox moves to another server
 
-When your Appbox moves to another server, its IP address changes. We email you the new IP address and a list of the addresses to update. Change the `A` record for your base domain and for each redirect.
+When your Appbox moves to another server, its IP address changes. We email you the new IP address and a list of the addresses to update. Change the `A` record for your base domain and for each redirect on your own domain. Appbox updates redirects under your Appbox's address for you.
 
 ## Troubleshooting
 

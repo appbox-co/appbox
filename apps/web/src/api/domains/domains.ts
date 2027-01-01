@@ -31,15 +31,16 @@ export interface InstanceDomain {
   created_at: string
 }
 
-export interface AddInstanceDomainPayload {
-  subdomain: string
+export type AddInstanceDomainPayload = DomainHostBody & {
   domain_id: number
   cylo_id: number
+  /** False leaves restarting a VPS to the customer. It restarts by default. */
+  restart_vm?: boolean
 }
 
 /**
- * A hostname on the customer's own domain that the app's server answers with
- * a 301 to redirect_to. It is attached to the app only for placement, and is
+ * A hostname on the customer's own domain, or under their Appbox's address,
+ * that the app's server answers with a 301 to redirect_to. It is attached to the app only for placement, and is
  * removed with deleteInstanceDomain(instanceId, id).
  */
 export interface InstanceRedirect {
@@ -156,11 +157,16 @@ export async function getInstanceDomainConfig(
   )
 }
 
+/** `restartVm` false leaves restarting a VPS to the customer. */
 export async function deleteInstanceDomain(
   instanceId: number,
-  domainId: number
+  domainId: number,
+  restartVm = true
 ): Promise<void> {
-  return apiDelete(`domains/instance/${instanceId}/${domainId}`)
+  return apiDelete(
+    `domains/instance/${instanceId}/${domainId}`,
+    restartVm ? {} : { params: { restart_vm: "0" } }
+  )
 }
 
 export async function listInstanceRedirects(

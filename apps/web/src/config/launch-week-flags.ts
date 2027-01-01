@@ -21,7 +21,10 @@ export const nextLaunchWeekFlags = {
   // (LaunchWeek::APPBOX_BACKUPS_ENABLED); turn both on together.
   appbox_backups: true,
   day_1: false,
-  day_2: false,
+  // Base domains and redirects, launching on day 4. cylo-api has its own
+  // switches (LaunchWeek::ROOT_DOMAINS_ENABLED, REDIRECTS_ENABLED and
+  // WEB_APP_MULTI_DOMAINS_ENABLED); turn those on first and off last.
+  day_2: true,
   // The Backups docs page. Turn it on with appbox_backups.
   day_3: true,
   // Dedicated IPv4 and the Coolify VPS docs page. The two days were swapped:

@@ -4,6 +4,7 @@ import {
   type SignInResult,
   type TwoFactorResult
 } from "@/api/account/sign-in"
+import { startWebSession } from "@/api/account/web-session"
 import { ApiError, apiPost } from "@/api/client"
 import { getSafeAuthRedirect } from "@/lib/auth/safe-redirect"
 import { localiseDestination } from "./localise-destination"
@@ -148,6 +149,7 @@ async function passkeySignIn(
       challenge_token: challenge.challenge_token,
       credential
     })
+    await startWebSession()
     return { kind: "signed-in" }
   } catch (error) {
     if (error instanceof PasskeyCancelled) return { kind: "cancelled" }

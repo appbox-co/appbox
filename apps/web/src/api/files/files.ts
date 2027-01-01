@@ -1,4 +1,5 @@
 import {
+  getServerToken,
   serverApiDelete,
   serverApiGet,
   serverApiPost,
@@ -159,12 +160,13 @@ export async function deleteItem(
   return serverApiDelete<boolean>(serverName, filesEndpoint(cyloId, itemId))
 }
 
-/** Build the download URL for a file (used for anchor href or window.open) */
-export function getDownloadUrl(
+/** Build the download URL for a file, which works for a few minutes (for window.open) */
+export async function getDownloadUrl(
   serverName: string,
   cyloId: number,
   fileId: string
-): string {
+): Promise<string> {
+  const token = await getServerToken(serverName)
   const domain = process.env.NEXT_PUBLIC_DOMAIN || "appbox.co"
-  return `https://fileexplorer.${serverName}.${domain}/v1/${filesEndpoint(cyloId, fileId, "download")}`
+  return `https://fileexplorer.${serverName}.${domain}/v1/${filesEndpoint(cyloId, fileId, "download")}?token=${token}`
 }
