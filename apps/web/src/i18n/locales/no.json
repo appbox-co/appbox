@@ -1634,6 +1634,8 @@
       "anotherAppbox": "en annen Appbox",
       "paused": "Satt på pause",
       "expired": "Fjernet av oppbevaringsreglene",
+      "covers": "Bare {items}",
+      "coversGone": "{count, plural, one {# app som ikke er installert lenger} other {# apper som ikke er installert lenger}}",
       "showMore": "Vis {count} til",
       "destinations": "Destinasjoner",
       "emptyTitle": "Ingen sikkerhetskopier ennå",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox det skal sikkerhetskopieres til",
         "destinationPlaceholder": "Velg en Appbox",
         "destinationHint": "Sikkerhetskopiene bruker lagringsplass på den Appboxen. De bruker ingen app-plass.",
+        "what": "Hva som skal sikkerhetskopieres",
+        "whatAll": "Hele Appboxen",
+        "whatAllHint": "Hjem-mappen din og alle appene dine, også de du installerer senere.",
+        "whatSome": "Noen apper og mapper",
+        "whatSomeHint": "Bare appene og mappene du velger her.",
+        "loadingApps": "Laster inn appene dine…",
+        "apps": "Apper",
+        "appsHint": "Appens egne data blir sikkerhetskopiert. Hvis den lagrer filer i en annen mappe, for eksempel storage, må du velge den mappen også.",
+        "folders": "Mapper",
+        "openFolder": "Gjeldende mappe",
+        "loadingFolders": "Laster inn mapper…",
+        "foldersFailed": "Denne mappen kunne ikke åpnes. Prøv igjen om litt.",
+        "noFolders": "Det er ingen mapper her.",
+        "tooMany": "Du kan velge opptil {max} apper og mapper.",
         "schedule": "Tidsplan",
         "frequency": "Hvor ofte",
         "hourly": "Hver time",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Gjenopprett",
         "dialogDescription": "Fra sikkerhetskopien som ble tatt {time}, lagret på {destination}.",
         "chooseLabel": "Hva som skal gjenopprettes",
+        "notWhole": "Denne sikkerhetskopien har bare noen av appene og mappene dine, så du kan ikke gjenopprette hele Appboxen fra den.",
         "mode": {
           "files": {
             "title": "Filer og mapper",
@@ -1863,6 +1880,7 @@
         "destination_full": "Destinasjons-Appboxen hadde lite diskplass, så appene på den ble stoppet, og den kunne ikke ta imot denne sikkerhetskopien. Frigjør litt plass der, og kjør sikkerhetskopieringen igjen. Du kan gjenopprette fra destinasjonen når appene på den kjører.",
         "destination_too_small": "Det er ikke nok plass på destinasjons-Appboxen til en sikkerhetskopi av denne Appboxen, så vi startet den ikke. Frigjør nok plass der til alle dataene pluss 8 GiB, eller flytt destinasjons-Appboxen til en større plan, og kjør sikkerhetskopieringen igjen.",
         "destination_space_limit": "Vi stoppet denne sikkerhetskopieringen fordi destinasjons-Appboxen holdt på å gå tom for diskplass. De tidligere sikkerhetskopiene dine der er trygge. Frigjør nok plass på destinasjons-Appboxen til de nye dataene pluss 8 GiB, og kjør sikkerhetskopieringen igjen.",
+        "selection_incomplete": "Én eller flere apper eller mapper i denne tidsplanen ble ikke sikkerhetskopiert, fordi de ikke finnes lenger eller er lenker til en annen mappe. Rediger tidsplanen for å endre hva som sikkerhetskopieres.",
         "other": "Feilkode {code}."
       }
     }
@@ -2070,6 +2088,7 @@
       "description": "{client} vil administrere Appbox-en din via utvikler-API-et. Velg hva appen kan gjøre.",
       "unverifiedTitle": "Ikke verifisert av Appbox",
       "unverifiedDescription": "Navnet kommer fra selve appen. Fortsett bare hvis du startet denne tilkoblingen selv.",
+      "onlyIfStarted": "Fortsett bare hvis du startet denne tilkoblingen selv.",
       "redirectLabel": "Går tilbake til",
       "clientIdLabel": "Klient-ID",
       "loopbackWarning": "Denne appen går bare tilbake til din egen datamaskin ({host}). Det er normalt for redigeringsprogrammer og skrivebordsapper, men sørg for at du startet denne tilkoblingen på denne datamaskinen.",

@@ -173,11 +173,12 @@ function ConnectedAppsList() {
                     >
                       {grant.client_id}
                     </div>
-                    {grant.client_kind !== "first_party" && (
-                      <div className="text-xs text-muted-foreground">
-                        {t("unverified")}
-                      </div>
-                    )}
+                    {grant.client_kind !== "first_party" &&
+                      !grant.client_verified && (
+                        <div className="text-xs text-muted-foreground">
+                          {t("unverified")}
+                        </div>
+                      )}
                   </TableCell>
                   <TableCell>
                     <ApiKeyScopeSummary

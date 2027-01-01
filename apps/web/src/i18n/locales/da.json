@@ -1634,6 +1634,8 @@
       "anotherAppbox": "en anden Appbox",
       "paused": "Sat på pause",
       "expired": "Fjernet efter opbevaringsreglerne",
+      "covers": "Kun {items}",
+      "coversGone": "{count, plural, one {# app, der ikke længere er installeret} other {# apps, der ikke længere er installeret}}",
       "showMore": "Vis {count} til",
       "destinations": "Destinationer",
       "emptyTitle": "Ingen backups endnu",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox, som backups gemmes på",
         "destinationPlaceholder": "Vælg en Appbox",
         "destinationHint": "Backups bruger lager på den Appbox, du vælger. De bruger ingen app slots.",
+        "what": "Hvad der skal sikkerhedskopieres",
+        "whatAll": "Hele din Appbox",
+        "whatAllHint": "Din hjemmemappe og alle dine apps, også dem du installerer senere.",
+        "whatSome": "Nogle apps og mapper",
+        "whatSomeHint": "Kun de apps og mapper, du vælger her.",
+        "loadingApps": "Indlæser dine apps…",
+        "apps": "Apps",
+        "appsHint": "Appens egne data kommer med i backuppen. Hvis den gemmer filer i en anden mappe, f.eks. storage, skal du også vælge den mappe.",
+        "folders": "Mapper",
+        "openFolder": "Aktuel mappe",
+        "loadingFolders": "Indlæser mapper…",
+        "foldersFailed": "Denne mappe kunne ikke åbnes. Prøv igen om lidt.",
+        "noFolders": "Der er ingen mapper her.",
+        "tooMany": "Du kan vælge op til {max} apps og mapper.",
         "schedule": "Tidsplan",
         "frequency": "Hvor ofte",
         "hourly": "Hver time",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Gendan",
         "dialogDescription": "Fra backuppen taget {time}, gemt på {destination}.",
         "chooseLabel": "Hvad der skal gendannes",
+        "notWhole": "Denne backup indeholder kun nogle af dine apps og mapper, så du kan ikke gendanne hele din Appbox fra den.",
         "mode": {
           "files": {
             "title": "Filer og mapper",
@@ -1863,6 +1880,7 @@
         "destination_full": "Den Appbox, du valgte som destination, manglede diskplads, så dens apps blev stoppet, og den kunne ikke modtage denne backup. Frigør noget plads på den, og kør backuppen igen. Du kan gendanne fra destinationen, når dens apps kører.",
         "destination_too_small": "Der er ikke plads nok på destinationen til en backup af denne Appbox, så vi startede den ikke. Frigør nok plads på destinationen til alle data plus 8 GiB, eller flyt den til en større plan, og kør så backuppen igen.",
         "destination_space_limit": "Vi stoppede denne backup, fordi den Appbox, du valgte som destination, var ved at løbe tør for diskplads. Dine tidligere backups på den er i sikkerhed. Frigør nok plads på destinationen til de nye data plus 8 GiB, og kør så backuppen igen.",
+        "selection_incomplete": "En eller flere apps eller mapper i denne tidsplan kom ikke med i backuppen, fordi de ikke længere findes eller er links til en anden mappe. Rediger tidsplanen for at ændre, hvad der tages backup af.",
         "other": "Fejlkode {code}."
       }
     }
@@ -2070,6 +2088,7 @@
       "description": "{client} vil administrere din Appbox via udvikler-API'et. Vælg, hvad appen må gøre.",
       "unverifiedTitle": "Ikke verificeret af Appbox",
       "unverifiedDescription": "Navnet kommer fra selve appen. Fortsæt kun, hvis du selv startede denne forbindelse.",
+      "onlyIfStarted": "Fortsæt kun, hvis du selv startede denne forbindelse.",
       "redirectLabel": "Vender tilbage til",
       "clientIdLabel": "Klient-id",
       "loopbackWarning": "Denne app vender kun tilbage til din egen computer ({host}). Det er normalt for editorer og desktop-apps, men sørg for, at du startede denne forbindelse på denne computer.",
