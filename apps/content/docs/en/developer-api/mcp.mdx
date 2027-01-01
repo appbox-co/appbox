@@ -201,7 +201,11 @@ When you first connect, most assistants ask for `catalog:read` and `apps:read`, 
 
 The **Connect** page marks some scopes as higher risk. These include `apps:install`, because many apps can read and change all the files on your Appbox, and `custom_tables:write`, because it can add logins such as FTP users. Only approve them for an assistant you trust.
 
-When the assistant tries something its scopes don't allow, the server asks it to request the missing scopes. Your browser opens the **Connect** page again with those scopes added to the ones you already approved, and you approve or deny them. Some tools need extra scopes depending on what you ask for:
+When the assistant tries something its scopes don't allow, Appbox tells it which ones are missing. Some assistants then open the **Connect** page again with those scopes added to the ones you already approved, and you approve or deny them.
+
+Others only tell you to reconnect, as the Code tab in Claude's desktop app does. Reconnect Appbox in the assistant's connector settings, then open **Choose from all scopes** on the **Connect** page and tick what it needs. Your new choice replaces the old one, so keep the scopes it already had ticked too.
+
+Some tools need extra scopes depending on what you ask for:
 
 | Request                                                                         | Also needs                         |
 | ------------------------------------------------------------------------------- | ---------------------------------- |
