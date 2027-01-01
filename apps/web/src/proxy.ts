@@ -2,6 +2,11 @@ import createMiddleware from "next-intl/middleware"
 import { NextRequest, NextResponse } from "next/server"
 import { routing } from "@/i18n/routing-config"
 import { REQUESTED_PATH_HEADER } from "@/lib/auth/requested-path"
+import {
+  clearWideSession,
+  hasLeftoverWideSession,
+  sessionToken
+} from "@/lib/auth/session-cookie"
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -72,7 +77,7 @@ function serveKumo(request: NextRequest, response: NextResponse) {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  const token = request.cookies.get("authorization_token")?.value
+  const token = sessionToken(request.cookies)
 
   // Check if this is a protected route
   if (isProtectedRoute(pathname)) {
@@ -99,9 +104,17 @@ export function proxy(request: NextRequest) {
   // Run the intl middleware for all requests
   const response = intlMiddleware(request)
   const redirects = response.headers.has("location")
-  return !redirects && KUMO_PAGES.test(withoutLocale(pathname))
-    ? serveKumo(request, response)
-    : response
+  const answer =
+    !redirects && KUMO_PAGES.test(withoutLocale(pathname))
+      ? serveKumo(request, response)
+      : response
+
+  // An answer from the API that was already on its way when the browser swapped
+  // its cookies can bring the old one back.
+  if (hasLeftoverWideSession(request.cookies)) {
+    clearWideSession(answer.headers, request)
+  }
+  return answer
 }
 
 export const config = {
