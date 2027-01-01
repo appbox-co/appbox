@@ -29,6 +29,7 @@ await build({
       export * from "./src/api/client"
       export { endSession, startWebSession } from "./src/api/account/web-session"
       export { postReauth } from "./src/api/account/reauth"
+      export { proxy } from "./src/proxy"
     `,
     resolveDir: webRoot
   },
@@ -118,6 +119,28 @@ try {
     const refused = await app.keepSession(post("/api/auth/session", { body }))
     assert.equal(refused.status, 400, JSON.stringify(body))
     assert.deepEqual(refused.headers.getSetCookie(), [])
+  }
+
+  // A page visit clears a leftover old cookie, and never the only one there is.
+  const wide = "authorization_token=a.b.c"
+  for (const [cookie, clears] of [
+    [`${own}=a.b.c; ${wide}`, true],
+    [`${own}=a.b.c`, false],
+    [wide, false]
+  ]) {
+    for (const path of ["/dashboard", "/appboxmanager/installedapps/9"]) {
+      const page = app.proxy(
+        new NextRequest(`${ORIGIN}${path}`, { headers: { cookie } })
+      )
+      assert.equal(page.headers.get("location"), null, `${path} ${cookie}`)
+      assert.equal(
+        page.headers
+          .getSetCookie()
+          .some((c) => /^authorization_token=;.*Domain=\.appbox\.co/.test(c)),
+        clears,
+        `${path} ${cookie}`
+      )
+    }
   }
 
   // Signing out with the website's own session.

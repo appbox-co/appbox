@@ -41,6 +41,14 @@ export function hasOnlyWideSession(cookies: CookieReader): boolean {
   )
 }
 
+/** Whether the cookie for all of appbox.co is still there beside our own. */
+export function hasLeftoverWideSession(cookies: CookieReader): boolean {
+  return (
+    !!cookies.get(WEB_SESSION_COOKIE)?.value &&
+    !!cookies.get(WIDE_SESSION_COOKIE)?.value
+  )
+}
+
 /** Stores the website's own session, or clears it with an empty token. */
 export function setWebSession(
   headers: Headers,
