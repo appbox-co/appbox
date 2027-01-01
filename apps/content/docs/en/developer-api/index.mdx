@@ -25,7 +25,9 @@ All paths in these docs are relative to the base URL. For example, `GET /apps` m
 5. Optionally set **Expires at**.
 6. Select **Create API Key**, then copy the key. It starts with `abx_` and is shown only once.
 
-Store the key like a password, for example in your CI system's secret store. If it leaks, select **Revoke** next to it on the same page. Revoked keys stop working immediately.
+Store the key like a password, for example in your CI system's secret store. If it leaks, select **Revoke** next to it on the same page. Revoked keys stop working immediately. Apps they installed and logins they added to apps stay, so check for any you don't recognize.
+
+Resetting your password with the **Forgot password?** link on the Appbox sign-in page, or turning two-factor authentication on or off, revokes all your keys. Create new ones afterwards. Changing your password in your account settings doesn't affect your keys.
 
 To change a key's scopes later, select **Edit** next to it. Changes apply to the key's next request.
 
@@ -41,6 +43,7 @@ curl https://api.appbox.co/developer/v1/key \
 ```json
 {
   "data": {
+    "type": "api_key",
     "id": 42,
     "name": "Deploy pipeline",
     "key_prefix": "abx_sk_live_3f9a",
@@ -160,10 +163,10 @@ The API doesn't repeat the original response, so read the resource's current sta
 
 ## Rate limits
 
-| Limit                                 | Reads per minute | Writes per minute |
-| ------------------------------------- | ---------------- | ----------------- |
-| Each API key                          | 600              | 60                |
-| All of an account's API keys together | 1200             | 120               |
+| Limit                                                    | Reads per minute | Writes per minute |
+| -------------------------------------------------------- | ---------------- | ----------------- |
+| Each API key or connected app                            | 600              | 60                |
+| All of an account's API keys and connected apps together | 1200             | 120               |
 
 Some operations have their own, tighter limits, listed in the [endpoint reference](/docs/developer-api/endpoints). Starting, stopping, restarting and unfreezing an app also has a 30-second cooldown per app, shared with the dashboard.
 
@@ -174,3 +177,4 @@ Responses include `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-
 - [Scopes and presets](/docs/developer-api/scopes): what each scope allows and which presets to start from.
 - [Install an app](/docs/developer-api/install-an-app): a walkthrough from finding an app to a running install.
 - [Endpoint reference](/docs/developer-api/endpoints): every operation, its scopes and its parameters.
+- [Connect AI assistants (MCP)](/docs/developer-api/mcp): manage your Appbox from Claude, ChatGPT and other assistants.

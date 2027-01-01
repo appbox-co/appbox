@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, päivä 5 - Hallitse Appboxiasi MCP:n kautta Claudella, ChatGPT:llä ja muilla"
+date: 2027-01-01 10:00:00
+excerpt: "Launch Week 2, päivä 5. Pyydä Claudea, ChatGPT:tä tai koodieditoriasi asentamaan sovelluksia, määrittämään verkkotunnuksia ja varmuuskopioimaan Appboxisi vain niillä oikeuksilla, jotka hyväksyt. Voit tehdä saman myös omista skripteistäsi kehittäjä-API:llamme ja varmuuskopioida vain valitsemasi sovellukset ja kansiot."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, päivä 5: Hallitse Appboxiasi MCP:n kautta Claudella, ChatGPT:llä ja muilla
+
+Hyvää uutta vuotta! Launch Week 2:n viimeisestä päivästä alkaen voit yhdistää Appboxiisi tekoälyavustajan ja pyytää sitä tekemään asioita puolestasi. Tämä onnistuu Claudella, ChatGPT:llä, Claude Codella, Cursorilla (nykyään Grok Build), VS Codella ja muilla, jotka yhdistävät pystyttämäämme MCP-palvelimeen osoitteessa `https://mcp.appbox.co/mcp` (tekoälyavustajat käyttävät näitä toimiakseen muiden palvelujen kanssa).
+
+Julkaisemme myös kehittäjä-API:mme, joten voit tehdä saman omista skripteistäsi. Lisäksi voit nyt valita, mitkä Appboxisi sovellukset ja kansiot varmuuskopioidaan (aiemmin varmuuskopioitiin kaikki).
+
+## Mitä voit pyytää sitä tekemään
+
+Voit pyytää sitä tekemään useimmat asiat, jotka muuten tekisit Appboxin dashboardissa, ja mukana ovat myös tällä viikolla julkaisemamme uudet ominaisuudet. Esimerkiksi:
+
+- ”Asenna Jellyfin ja kerro, kun se on valmis.”
+- ”Mitkä sovellukseni on pysäytetty? Käynnistä ne, kiitos.”
+- ”Asenna WordPress osoitteeseen `example.com` ja tee sinne uudelleenohjaus osoitteesta `www.example.com`.”
+- ”Haluan käyttää omaa IPv4-osoitettani vain Nextcloudille.”
+- ”Varmuuskopioi Immich joka yö toiseen Appboxiini ja säilytä 7 viimeisintä.”
+- ”Poistin Photos-kansion tallennustilastani. Palauta se eilisestä varmuuskopiosta, kiitos.”
+
+Se voi myös käynnistää uudelleen, jäädyttää, päivittää tai poistaa sovelluksia, lisätä Boost-slotteja, avata tiettyjä portteja omassa IPv4-osoitteessasi ja muokata joidenkin sovellusten tauluja (esim. postilaatikoita). Jos haluat käyttää omaa verkkotunnustasi, se voi ensin tarkistaa, että DNS on kunnossa.
+
+Sen palauttamat tiedostot tallennetaan uuteen kansioon, joten mitään, mitä sinulla nyt on, ei ylikirjoiteta. Sovelluksen palauttaminen on eri asia, sillä se korvaa sovelluksen nykyiset tiedot.
+
+Jos sovellus vaatii salasanan, voit antaa sellaisen. Muuten luomme sen itse emmekä näytä sitä avustajalle. Löydät sen sovelluksen sivulta dashboardista.
+
+Jotkin asiat teet edelleen itse. Tilaukset teet laskutusportaalissa (myös oman IPv4-osoitteen), ja koko Appboxin voit palauttaa vain dashboardista. Avustaja ei voi tehdä mitään salasanallesi, pääsyavaimillesi tai kaksivaiheiselle tunnistautumisellesi.
+
+## Sinä valitset, mihin sillä on pääsy
+
+Kun olet lisännyt palvelimemme avustajaan, se vie sinut selaimessasi Appboxiin. Kirjaudut sisään siellä, joten sinun ei tarvitse luoda API-avainta ja antaa sitä avustajalle. Sen jälkeen näet luettelon siitä, mitä se pyytää:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude pyytää viittä käyttöoikeutta: luettelon lukeminen, sovellusten lukeminen, sovellusten asentaminen, sovellusten ohjaaminen ja varmuuskopioiden luominen. Sovellusten asentamiseen on merkitty suurempi riski, ja sivulla on painikkeet hylkäämiseen ja hyväksymiseen" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Useimmat avustajat pyytävät aluksi oikeuden nähdä sovelluksesi ja App Storen, eivätkä muuta. Voit poistaa nämä tai lisätä muita. Jos pyydät sitten jotain, mihin sillä ei ole oikeutta (esim. sovelluksen poistamista), sinun on hyväksyttävä sekin tällä sivulla. Jotkin avustajat tuovat sinut takaisin tänne itse. Toisten kohdalla sinun on yhdistettävä Appbox uudelleen. Tarkista ennen hyväksymistä, että lisäoikeus on valittuna.
+
+Palauttaminen ja poistaminen ovat erillisiä oikeuksia. Voit antaa avustajan määrittää varmuuskopioita ilman, että se saa poistaa aikataulun tai palauttaa vanhan varmuuskopion sovelluksen päälle.
+
+Kohdat, joissa on merkintä **Suurempi riski**, vaativat tarkempaa harkintaa. Sovellusten asentaminen on yksi niistä, koska monet sovellukset voivat lukea ja muuttaa kaikkia Appboxisi tiedostoja. Toinen on sovelluksen taulujen muokkaaminen (sillä voi lisätä FTP-tunnuksen). Salli nämä vain avustajalle, jolle voit uskoa tiedostosi.
+
+Avustajat kysyvät yleensä sinulta, ennen kuin ne muuttavat jotain. Tarkista, mitä avustaja aikoo tehdä, ennen kuin suostut, sillä ne kyllä tekevät virheitä. Älä myöskään anna sille sellaisia oikeuksia, joilla se voisi tehdä vahingossa jotain, mitä et haluaisi tapahtuvan (esim. sovelluksen poistaminen poistaa myös kaikki sen tiedot).
+
+Näet kaiken yhdistämäsi kohdassa **Tili > Yhdistetyt sovellukset**, myös sen, milloin se on viimeksi käyttänyt Appboxiasi. Voit lopettaa käytön klikkaamalla **Peru** (siinä kestää enintään 15 minuuttia). Avustajan luomat sovellukset ja tunnukset säilyvät, joten poista ne, joita et halua.
+
+## Yhdistä avustajasi
+
+[Dokumentaatiossa](/docs/developer-api/mcp) on ohjeet jokaiselle avustajalle. Claudessa lisäät palvelimen mukautettuna liittimenä (custom connector), joka osoittaa yllä olevaan URL-osoitteeseen. Claude Codessa suoritat vain tämän:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Suorita sitten Claude Codessa `/mcp`, valitse **appbox** ja sen jälkeen **Authenticate**.
+
+## Kehittäjä-API:mme
+
+Julkaisemme tänään virallisesti myös [kehittäjä-API:mme](/docs/developer-api). Se on ollut olemassa marraskuusta lähtien, mutta emme ole oikeastaan koskaan ilmoittaneet siitä. Voit hallita sillä Appboxiasi ohjelmallisesti eli skriptillä, CI/CD-putkella tai millä tahansa muulla, mikä pystyy tekemään HTTP-pyynnön (myös MCP-palvelin on rakennettu sen päälle).
+
+Voit esimerkiksi osana julkaisua käynnistää sovelluksen uudelleen tai siirtää sen uuteen versioon. Voit myös tehdä varmuuskopion ennen isoa muutosta, luoda FTP-tunnuksen ja postilaatikon uudelle työntekijälle tai näyttää sovellustesi tilan jossakin ulkoisessa dashboardissa, jota ylläpidät. Tästä päivästä alkaen se kattaa myös pääverkkotunnukset, uudelleenohjaukset, omat IPv4-osoitteet ja varmuuskopiot.
+
+Voit luoda sille avaimia kohdassa **Tili > API-avaimet**. Valitse joko jokin valmiista käyttöoikeusyhdistelmistä (esim. **Deployment automation**) tai valitse käyttöoikeudet yksitellen:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="API-avaimen Deploy pipeline luominen Deployment automation -esiasetuksella, joka valitsee kuusi käyttöoikeutta ja varoittaa, että joihinkin niistä liittyy suurempi riski" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Näet avaimen vain kerran, kun luot sen, joten muista tallentaa se jonnekin. Tämä listaa sovelluksesi:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Ja tämä käynnistää yhden niistä uudelleen kyseisestä luettelosta otetulla ID:llä:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Voit käyttää eri skripteille eri avaimia, katsoa, milloin niitä on käytetty (tai onko lainkaan), ja perua ne toisistaan riippumatta, jos jokin niistä on vaarantunut:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="API-avaimet-sivu, jolla on kolme avainta: Deploy pipeline, Nightly backup script ja Status dashboard. Kunkin kohdalla näkyvät sen käyttöoikeudet, viimeisin käyttöaika ja painikkeet muokkaamiseen ja perumiseen" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Avustajien tavoin ne eivät voi tehdä mitään laskutukseen tai tilisi suojaukseen liittyvää.
+
+Dokumentaatiossa on [opas sovelluksen asentamiseen](/docs/developer-api/install-an-app) ja luettelo [kaikista päätepisteistä](/docs/developer-api/endpoints) sekä [OpenAPI-määrittely](/developer-api-openapi.yaml) asiakaskirjaston generointiin. Nykyiset avaimet on päivitettävä, ennen kuin niillä pääsee varmuuskopioihin ja omiin IPv4-osoitteisiin (jos avain voi liittää verkkotunnuksia sovelluksiisi, se voi myös lisätä uudelleenohjauksia). Ennen 3. marraskuuta luomasi avaimet eivät voi tehdä mitään, ennen kuin olet muokannut niitä ja valinnut niille joitakin käyttöoikeuksia.
+
+## Varmuuskopioi vain osa sovelluksista ja kansioista
+
+[Varmuuskopiomme](/blog/launch-week-2-day-3-backups) (julkaisimme ne keskiviikkona) kattoivat aina koko Appboxin, joten toisessa Appboxissa täytyi olla tilaa kaikelle. Nyt voit määrittää, mitkä sovellukset ja kansiot varmuuskopioidaan, ja jättää pois sellaisen, minkä voisit muutenkin ladata uudelleen (esim. mediakirjaston).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Mitä varmuuskopioidaan -kohdassa on valittuna Osa sovelluksista ja kansioista, ja yksi sovellus sekä Documents- ja Photos-kansiot on rastitettu" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Avaa Appbox, valitse **Varmuuskopiot** ja joko lisää tallennuskohde tai muokkaa aikataulua, joka sinulla jo on. Valitse **Osa sovelluksista ja kansioista** kohdassa **Mitä varmuuskopioidaan** ja valitse sitten haluamasi sovellukset ja kansiot.
+
+Tämä varmuuskopioi vain sovelluksen omat tiedot. Jos sovellus tallentaa tiedostonsa muualle (esim. kuvasi ovat kansiossa `storage/Photos`), sinun täytyy valita myös se kansio. Myöhemmin asentamasi sovellukset sinun täytyy sitten lisätä aikatauluun käsin.
+
+Sinulla voi olla useita aikatauluja (esim. yksi sovellus joka tunti ja koko Appbox joka viikko). Kukin säilyttää oman kopionsa, joten jos jokin kuuluu molempiin, se vie tilaa kahteen kertaan. Kun olet varmuuskopioinut vain osan sovelluksista ja kansioista, voit palauttaa yksittäisiä tiedostoja tai kokonaisen sovelluksen, mutta et koko Appboxia. Tästä kerrotaan lisää [dokumentaatiossa](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Tarvitset tähän toisen Appboxin. Jos sinulla ei ole sellaista, saat 30 % alennusta ensimmäisistä 3 kuukaudesta koodilla [BACKUP30](/blog/launch-week-2-day-3-backups#30--alennusta-toisesta-appboxista) (tarjous on voimassa sunnuntain 10. tammikuuta loppuun asti).
+
+## Se oli Launch Week 2
+
+Jos jokin meni sinulta ohi:
+
+- [Päivä 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): uusi Appbox-sivusto ja kirjautuminen pääsyavaimella
+- [Päivä 2](/blog/launch-week-2-day-2-dedicated-ipv4): omat IPv4-osoitteet ja Coolify
+- [Päivä 3](/blog/launch-week-2-day-3-backups): salatut varmuuskopiot
+- [Päivä 4](/blog/launch-week-2-day-4-domains-network-windows-10): pääverkkotunnukset ja uudelleenohjaukset, Windows 10 -VPS ja verkon päivitykset
+- Päivä 5: tekoälyavustajat, kehittäjä-API ja varmuuskopioitavien kohteiden valinta
+
+Kiitos, että olit mukana tällä viikolla. Kerro meille [GitHub Discussionsissa](https://github.com/appbox-co/appbox/discussions), jos haluaisit meidän rakentavan jotain tai jos jokin yllä mainituista ei toimi niin kuin sen mielestäsi pitäisi.
+
+Onnea tulevaan vuoteen koko Appboxin väeltä!

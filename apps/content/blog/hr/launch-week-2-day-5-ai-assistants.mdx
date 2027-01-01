@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, 5. dan - Upravljajte svojim Appboxom putem MCP-a iz Claudea, ChatGPT-a i drugih"
+date: 2027-01-01 10:00:00
+excerpt: "5. dan Launch Weeka 2. Zatražite od Claudea, ChatGPT-a ili svojeg uređivača koda da instalira aplikacije, postavi domene i izradi sigurnosnu kopiju vašeg Appboxa, uz samo onaj pristup koji odobrite. To možete raditi i iz vlastitih skripti pomoću našeg API-ja za programere, a možete napraviti i sigurnosnu kopiju samo odabranih aplikacija i mapa."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, 5. dan: Upravljajte svojim Appboxom putem MCP-a iz Claudea, ChatGPT-a i drugih
+
+Sretna Nova godina! Sada, posljednjeg dana Launch Weeka 2, možete povezati AI asistenta sa svojim Appboxom i tražiti od njega da za vas obavlja zadatke. To možete činiti putem Claudea, ChatGPT-a, Claude Codea, Cursora (sada Grok Build), VS Codea i drugih, koji se povezuju na MCP server koji smo postavili na `https://mcp.appbox.co/mcp` (preko takvih servera AI asistenti komuniciraju s drugim uslugama).
+
+Pokrećemo i svoj API za programere, pa isto možete raditi i iz vlastitih skripti. Osim toga, sada možete odabrati koje aplikacije i mape svojeg Appboxa želite uključiti u sigurnosnu kopiju (dosad je uključivala sve).
+
+## Što možete tražiti od njega
+
+Od njega možete tražiti većinu stvari koje biste inače radili na nadzornoj ploči Appboxa, uključujući nove značajke koje smo objavili ovaj tjedan. Na primjer:
+
+- „Instaliraj Jellyfin i javi mi kad bude gotovo.”
+- „Koje su mi aplikacije zaustavljene? Molim te, pokreni ih.”
+- „Instaliraj WordPress na `example.com` i postavi preusmjeravanje s `www.example.com` na tu adresu.”
+- „Svoju namjensku IPv4 adresu želim koristiti samo za Nextcloud.”
+- „Svake noći šalji sigurnosnu kopiju Immicha na moj drugi Appbox i čuvaj zadnjih 7.”
+- „Mapa Photos izbrisana je iz moje pohrane. Molim te, vrati je iz jučerašnje sigurnosne kopije.”
+
+Može i ponovno pokrenuti, zamrznuti, nadograditi ili deinstalirati aplikacije, dodati boost slotove, otvoriti određene portove na vašoj namjenskoj IPv4 adresi i uređivati tablice koje neke aplikacije imaju (npr. poštanske sandučiće). Ako želite koristiti vlastitu domenu, može prvo provjeriti je li DNS postavljen.
+
+Sve datoteke koje vrati stavljaju se u novu mapu, pa se ništa od onoga što sada imate ne prebrisuje. Vraćanje aplikacije je drukčije jer zamjenjuje njezine trenutačne podatke.
+
+Ako aplikacija zahtijeva lozinku, možete je sami zadati, a inače je izrađujemo mi i ne pokazujemo je asistentu. Navedena je na stranici aplikacije na nadzornoj ploči.
+
+Neke stvari i dalje radite sami. Sve naručujete u sustavu naplate (uključujući namjensku IPv4 adresu), a cijeli Appbox možete vratiti samo s nadzorne ploče. Asistent ne može ništa raditi s vašom lozinkom, pristupnim ključevima ni 2FA.
+
+## Vi birate čemu može pristupiti
+
+Kad asistentu dodate naš server, on vas u pregledniku odvede na Appbox. Ondje se prijavite, pa ne morate generirati API ključ i davati ga asistentu. Zatim vidite popis onoga što traži:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude traži pet ovlasti: čitanje kataloga, čitanje aplikacija, instaliranje aplikacija, upravljanje aplikacijama i izradu sigurnosnih kopija. Instaliranje aplikacija označeno je kao veći rizik, a tu su i gumbi za odbijanje i odobravanje" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Većina asistenata u početku traži samo uvid u vaše aplikacije i Trgovinu aplikacija i ništa više. Te ovlasti možete ukloniti ili dodati druge. Ako zatim zatražite nešto čemu asistent nema pristup (npr. da deinstalira aplikaciju), i to trebate odobriti na ovoj stranici. Neki će vas asistenti sami vratiti ovamo. Kod drugih morate ponovno povezati Appbox. Prije odobravanja provjerite je li dodatni pristup označen.
+
+Vraćanje i brisanje dopuštaju se zasebno. Asistentu možete dopustiti da postavlja izradu sigurnosnih kopija, a da mu ne dopustite brisanje rasporeda ni vraćanje stare sigurnosne kopije preko aplikacije.
+
+Stavke s oznakom **Veći rizik** treba dodatno razmotriti. Instaliranje aplikacija jedna je od njih jer mnoge aplikacije mogu čitati i mijenjati sve datoteke na vašem Appboxu. Isto vrijedi i za uređivanje tablica aplikacije (time se može dodati FTP račun). To dopustite samo asistentu kojem biste povjerili svoje datoteke.
+
+Asistenti će vas uglavnom pitati prije nego što nešto promijene. Prije nego što pristanete, provjerite što predlažu jer znaju pogriješiti, i ne dajte im pristup s kojim bi greškom mogli napraviti nešto što ne želite (npr. deinstaliranjem aplikacije brišu se i svi njezini podaci).
+
+Sve što ste povezali, i kad je zadnji put koristilo vaš Appbox, možete vidjeti pod **Račun > Povezane aplikacije**. Pristup možete prekinuti klikom na **Opozovi** (za to treba do 15 minuta). Sve aplikacije i računi koje je asistent izradio ostaju, pa uklonite one koje ne želite.
+
+## Povežite svojeg asistenta
+
+Upute za svakog asistenta nalaze se u [dokumentaciji](/docs/developer-api/mcp). U Claudeu naš server dodajete kao prilagođeni konektor koji vodi na gore navedeni URL. U Claude Codeu samo pokrenite:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Zatim u Claude Codeu upišite `/mcp`, odaberite **appbox**, a potom **Authenticate**.
+
+## Naš API za programere
+
+Danas službeno pokrećemo i svoj [API za programere](/docs/developer-api). Postoji od studenog, ali ga zapravo nikad nismo najavili. Pomoću njega možete programski upravljati svojim Appboxom, dakle iz skripte, CI/CD pipelinea ili bilo čega drugog što može poslati HTTP zahtjev (na njemu je izgrađen i MCP server).
+
+Na primjer, u sklopu deploymenta možete ponovno pokrenuti aplikaciju ili je prebaciti na novu verziju. Možete i izraditi sigurnosnu kopiju prije veće promjene, otvoriti FTP račun i poštanski sandučić za novog zaposlenika ili prikazati status svojih aplikacija na nekoj vanjskoj nadzornoj ploči koju imate. Od danas obuhvaća i glavne domene, preusmjeravanja, namjenske IPv4 adrese i sigurnosne kopije.
+
+Ključeve za to možete izraditi pod **Račun > API ključevi**. Odaberite jedan od unaprijed definiranih skupova ovlasti (npr. **Deployment automation**) ili ih birajte pojedinačno:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Izrada API ključa pod nazivom Deploy pipeline s predloškom Deployment automation, koji odabire šest ovlasti i upozorava da su neke većeg rizika" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Ključ ćete vidjeti samo jednom, kad ga izradite, pa ga svakako negdje spremite. Ovo ispisuje vaše aplikacije:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+A ovo ponovno pokreće jednu od njih, pomoću ID-a s tog popisa:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Možete imati različite ključeve za različite skripte, vidjeti kad su korišteni (i jesu li uopće) te ih opozvati neovisno jedan o drugome ako je neki kompromitiran:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Stranica API ključevi s tri ključa: Deploy pipeline, Nightly backup script i Status dashboard, a za svaki se vide njegove ovlasti, kad je zadnji put korišten te gumbi za uređivanje i opoziv" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Kao ni asistenti, ni ključevi ne mogu ništa raditi s naplatom ni sa sigurnošću vašeg računa.
+
+U dokumentaciji su [vodič za instalaciju aplikacije](/docs/developer-api/install-an-app) i popis [svih endpointa](/docs/developer-api/endpoints), kao i [OpenAPI specifikacija](/developer-api-openapi.yaml) za generiranje klijenta. Postojeće ključeve treba ažurirati da bi mogli pristupiti sigurnosnim kopijama i namjenskim IPv4 adresama (ako ključ može povezivati domene s vašim aplikacijama, može i dodavati preusmjeravanja). Ključevi koje ste izradili prije 3. studenog ne mogu raditi ništa dok ih ne uredite i ne odaberete neke ovlasti.
+
+## Sigurnosna kopija samo nekih aplikacija i mapa
+
+[Naše sigurnosne kopije](/blog/launch-week-2-day-3-backups) (pokrenuli smo ih u srijedu) uvijek su obuhvaćale cijeli Appbox, pa je na drugom Appboxu trebalo biti mjesta za sve. Sada možete odrediti koje aplikacije i mape želite uključiti, a izostaviti ono što inače možete ponovno preuzeti (npr. biblioteku medija).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Pod „Što uključiti u sigurnosnu kopiju” odabrano je „Neke aplikacije i mape”, a označene su jedna aplikacija i mape Documents i Photos" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Otvorite Appbox, odaberite **Sigurnosne kopije** pa dodajte odredište ili uredite raspored koji već imate. Pod **Što uključiti u sigurnosnu kopiju** odaberite **Neke aplikacije i mape**, a zatim željene aplikacije i mape.
+
+Tako se kopiraju samo vlastiti podaci aplikacije. Ako aplikacija svoje datoteke sprema drugdje (npr. vaše su fotografije u `storage/Photos`), trebate odabrati i tu mapu. Aplikacije koje instalirate kasnije morate zatim ručno dodati u raspored.
+
+Možete imati više rasporeda (npr. jednu aplikaciju svaki sat, a cijeli Appbox svaki tjedan). Svaki čuva vlastitu kopiju, pa ono što je u oba rasporeda dvaput zauzima prostor. Kad ste kopirali samo neke aplikacije i mape, možete vratiti pojedinačne datoteke ili cijelu aplikaciju, ali ne i cijeli Appbox. Više o tome piše u [dokumentaciji](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Za ovo vam ipak treba drugi Appbox. Ako ga nemate, kodom [BACKUP30](/blog/launch-week-2-day-3-backups#30-popusta-na-drugi-appbox) možete dobiti 30% popusta na prva 3 mjeseca (ponuda istječe krajem nedjelje, 10. siječnja).
+
+## To je bio Launch Week 2
+
+Ako ste nešto propustili:
+
+- [1. dan](/blog/launch-week-2-day-1-new-appbox-and-passkeys): nova web stranica Appboxa i prijava pristupnim ključem
+- [2. dan](/blog/launch-week-2-day-2-dedicated-ipv4): namjenske IPv4 adrese i Coolify
+- [3. dan](/blog/launch-week-2-day-3-backups): šifrirane sigurnosne kopije
+- [4. dan](/blog/launch-week-2-day-4-domains-network-windows-10): glavne domene i preusmjeravanja, Windows 10 VPS i nadogradnje mreže
+- 5\. dan: AI asistenti, API za programere i odabir onoga što ide u sigurnosnu kopiju
+
+Hvala vam što ste nas pratili ovaj tjedan. Javite nam na [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) ako biste htjeli da nešto napravimo ili ako nešto od navedenog ne radi onako kako mislite da bi trebalo.
+
+Puno sreće u godini pred vama žele vam svi iz Appboxa!

@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 dag 3 - Versleutelde back-ups voor je Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Dag 3 van Launch Week 2. Je kunt nu versleutelde back-ups van de ene Appbox naar de andere inplannen en daarna een paar bestanden, één app of alles herstellen. Tot en met 10 januari krijg je 3 maanden lang 30% korting op een tweede Appbox."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 dag 3: versleutelde back-ups
+
+Je kunt nu versleutelde back-ups van de ene Appbox naar de andere inplannen en ze zelf herstellen, zonder dat er een ticket aan te pas komt. Ze bevatten je apps en bestanden en ook elke VPS op de Appbox. Als je meer dan één Appbox hebt, kost dit niets extra. De back-ups gebruiken geen appslot, maar nemen wel ruimte in op die andere Appbox.
+
+Op dit moment kun je alleen een back-up maken naar een andere Appbox, maar in de toekomst voegen we opties toe om back-ups naar externe opslag te maken. Heb je er maar één, dan hebben we een code voor [30% korting op een tweede Appbox](#30-korting-op-een-tweede-appbox) in de eerste 3 maanden.
+
+## Je back-ups zijn versleuteld
+
+Alles in een back-up wordt versleuteld voordat het naar de andere Appbox wordt gestuurd en blijft daar ook versleuteld, inclusief de namen van je bestanden. De bestanden die daar staan, zijn op zichzelf niet te lezen. We gebruiken hiervoor een opensourcetool, [Restic](https://restic.net/), die elke back-up versleutelt. Je hoeft dus niets te doen om dit aan te zetten.
+
+## Waar je ze voor kunt gebruiken
+
+Als je per ongeluk iets verwijdert (bijv. een map), kun je in de laatste back-up kijken en die map selecteren. Wij zetten er dan een kopie van in je opslag.
+
+Zoiets kan ook als je iets in een app verandert en daar spijt van krijgt: je herstelt de gegevens van de app dan zoals ze gisteren waren. Dit kan ook met een VPS. We herstellen dan de hele schijf, inclusief alles wat je erop hebt geïnstalleerd. Als laatste redmiddel kun je de hele Appbox herstellen.
+
+## Een schema instellen
+
+1. Open de Appbox waarvoor je dit wilt doen en klik op **Back-ups**.
+2. Klik op **Bestemming toevoegen** en selecteer de andere Appbox, waar de back-ups worden bewaard.
+3. Kies of je elk uur, elke dag of elke week een back-up wilt maken.
+4. Bepaal hoeveel dagelijkse, wekelijkse en maandelijkse back-ups je wilt bewaren.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="De Appbox kiezen waar de back-ups naartoe gaan, met een dagelijks schema" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Je kunt ook op elk moment op **Nu een back-up maken** klikken (bijv. voordat je iets groots verandert aan een app).
+
+De eerste back-up kopieert alles. De volgende bevatten alleen de wijzigingen, dus die zijn kleiner en sneller klaar.
+
+## Herstellen wat je nodig hebt
+
+Elke voltooide back-up is een punt van waaruit je kunt herstellen. Klik ernaast op **Herstellen** en bepaal wat je wilt herstellen.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Kiezen of je bestanden en mappen, één app of de hele Appbox wilt herstellen" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Bestanden en mappen: we zetten een kopie in een nieuwe map in je opslag. Er verandert niets aan wat er nu op de Appbox staat, er wordt niets vervangen en je apps blijven draaien.
+- Eén app: we stoppen de app, herstellen de gegevens en starten de app weer als die draaide. Gebruik dit ook voor een VPS.
+- Hele Appbox: je Home-map en de apps in de back-up worden teruggezet zoals ze waren.
+
+De laatste twee vervangen de huidige gegevens van de app of de Appbox en kunnen niet ongedaan worden gemaakt. Apps blijven op de versie die ze nu hebben. Heb je maar één bestand nodig, gebruik dan de eerste optie. Als de apps na het herstellen niet goed starten, zetten we alles terug naar hoe het daarvoor was.
+
+## 30% korting op een tweede Appbox
+
+Voor [je tweede Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) kun je de code **BACKUP30** gebruiken. Daarmee krijg je 30% korting op de eerste 3 maanden van elk plan dat je per maand betaalt. Daarna betaal je de volle prijs. Tot die tijd kun je op elk moment opzeggen.
+
+De code is één keer per klant te gebruiken en geldig tot en met zondag 10 januari 2027. Je moet [ingelogd zijn in het factureringsportaal](https://billing.appbox.co/clientarea.php) om hem te gebruiken, want hij is voor bestaande klanten.
+
+Kies een plan met ruimte voor een volledige kopie, eventuele oudere back-ups die je wilt bewaren en minstens 8 GiB vrij. Back-ups stoppen zodra er nog maar 8 GiB vrij is op de tweede Appbox.
+
+Een nieuwe tweede Appbox zetten we op een andere server als daar plek is.
+
+## Voordat je erop vertrouwt
+
+Apps blijven tijdens een back-up gewoon draaien, dus het kan gebeuren dat er een back-up van een druk gebruikte database wordt gemaakt terwijl er net iets in verandert. Is het een belangrijke database, zorg dan ook voor een export ervan. Dat bestand komt dan ook in de back-up. Een back-up van een VPS is een snapshot van de schijf zoals die op dat moment was. Na het herstellen start de VPS alsof je de stroom eraf had gehaald en weer had aangezet.
+
+Als je al twee Appboxes hebt, staan die misschien op dezelfde server of in hetzelfde datacenter. Zorg dat je ergens anders een kopie hebt van alles wat belangrijk is en wat je anders niet zou kunnen herstellen.
+
+Probeer eens een bestand te herstellen voordat je het echt nodig hebt. Verder verandert er dan niets aan de Appbox.
+
+In de [documentatie](/docs/platform/backups) lees je hier alles over, en ook wat je kunt doen als een back-up niet werkt.
+
+Tot morgen, voor dag 4.

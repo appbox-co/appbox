@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 dag 3 - Krypterede backups af din Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Dag 3 af Launch Week 2. Du kan nu planlægge krypterede backups fra én Appbox til en anden og derefter gendanne nogle få filer, én app eller det hele. Til og med den 10. januar får du 30 % rabat på Appbox nummer to i 3 måneder."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 dag 3: Krypterede backups
+
+Du kan nu planlægge krypterede backups fra én Appbox til en anden og selv gendanne dem uden at skulle oprette en ticket. De omfatter dine apps og filer samt alle VPS'er på din Appbox. Det koster ikke ekstra, hvis du har mere end én Appbox. Dine backups bruger ingen app-slots, men de optager plads på den anden Appbox.
+
+Lige nu kan du kun tage backup til en anden Appbox, men vi tilføjer muligheder for at tage backup til ekstern lagerplads i fremtiden. Hvis du kun har den ene, har vi en kode til [30 % rabat på Appbox nummer to](#30--rabat-på-appbox-nummer-to) i de første 3 måneder.
+
+## Dine backups er krypterede
+
+Alt i en backup bliver krypteret, før det sendes til den anden Appbox, og det forbliver krypteret der, også navnene på dine filer. De filer, der er gemt der, kan ikke læses, som de ligger. Til krypteringen bruger vi et open source-værktøj, der hedder [Restic](https://restic.net/). Det krypterer alle backups, så du skal ikke gøre noget for at slå det til.
+
+## Hvad du kan bruge dem til
+
+Hvis du kommer til at slette noget (f.eks. en mappe), kan du kigge i den seneste backup og vælge mappen, så lægger vi en kopi af den i dit lager.
+
+På samme måde kan du gendanne en apps data, som de var i går, hvis du ændrer noget i appen og fortryder det. Det kan du også gøre med en VPS. Så gendanner vi hele disken, inklusive alt det, du har installeret på den. Som sidste udvej kan du gendanne hele din Appbox.
+
+## Sæt en tidsplan op
+
+1. Åbn den Appbox, du vil gøre det for, og klik på **Backups**.
+2. Klik på **Tilføj en destination**, og vælg den anden Appbox, som skal gemme dine backups.
+3. Vælg, om der skal tages backup hver time, hver dag eller hver uge.
+4. Bestem, hvor mange daglige, ugentlige og månedlige backups du vil beholde.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Valg af den Appbox, der skal tages backup til, og en daglig tidsplan" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Du kan også når som helst klikke på **Tag backup nu** (f.eks. før du laver en større ændring i en app).
+
+Den første backup kopierer alt. De næste tager kun ændringerne med, så de er mindre og hurtigere.
+
+## Gendan det, du har brug for
+
+Hver færdig backup er et punkt, du kan gendanne fra. Klik på **Gendan** ud for den, og bestem, hvad du vil have gendannet.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Valg mellem at gendanne filer og mapper, én app eller hele din Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Filer og mapper: Vi lægger en kopi i en ny mappe i dit lager. Det ændrer eller erstatter ikke noget af det, der ligger på din Appbox nu, og dine apps kører videre.
+- Én app: Vi stopper appen, gendanner dens data og starter den igen, hvis den kørte. Brug også den her mulighed til en VPS.
+- Hele din Appbox: Din hjemmemappe og de apps, der er i backuppen, bliver gendannet, som de var.
+
+De to sidste erstatter de nuværende data i appen eller på din Appbox og kan ikke fortrydes. Dine apps bliver på den version, de har nu. Hvis du kun har brug for en enkelt fil, så brug den første mulighed. Hvis dine apps ikke starter korrekt efter en gendannelse, fører vi alt tilbage til, hvordan det var før.
+
+## 30 % rabat på Appbox nummer to
+
+Til [din Appbox nummer to](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) kan du bruge koden **BACKUP30** og få 30 % rabat på de første 3 måneder af enhver plan, der betales månedligt. Derefter er det fuld pris. Du kan opsige planen når som helst inden da.
+
+Koden kan bruges én gang pr. kunde og gælder til og med søndag den 10. januar 2027. Du skal være [logget ind på faktureringsportalen](https://billing.appbox.co/clientarea.php) for at bruge den, da den er til eksisterende kunder.
+
+Vælg en plan med plads til en fuld kopi, eventuelle ældre backups, du vil beholde, og mindst 8 GiB ledig plads. Backups stopper, når der kun er 8 GiB ledig plads på Appbox nummer to.
+
+Vi lægger en ny Appbox nummer to på en anden server, når der er plads på en.
+
+## Før du forlader dig på det
+
+Dine apps kører videre imens, så du kan komme til at tage backup af en database i fuld brug midt i en ændring. Hvis det er en vigtig database, så sørg også for at få den eksporteret, så kommer den fil med i backuppen. En backup af en VPS er et snapshot af dens disk, som den så ud på det tidspunkt. Når den bliver gendannet, starter VPS'en, som om du havde afbrudt strømmen og tændt for den igen.
+
+Hvis du allerede har to Appboxes, kan de ligge på den samme server eller i det samme datacenter. Du bør have en kopi et andet sted af alt vigtigt, som du ellers ikke ville kunne gendanne.
+
+Prøv at gendanne en fil, før du får brug for det. Det gør ikke andet ved din Appbox.
+
+Der er [dokumentation](/docs/platform/backups) om det hele, også om, hvad du skal gøre, hvis en backup ikke virker.
+
+Vi ses her igen i morgen til dag 4.

@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 Hari 3 - Cadangan terenkripsi untuk Appbox Anda"
+date: 2026-12-30 10:00:00
+excerpt: "Hari 3 Launch Week 2. Sekarang Anda bisa menjadwalkan pencadangan terenkripsi dari satu Appbox ke Appbox lain, lalu memulihkan beberapa file, satu aplikasi, atau semuanya. Sampai 10 Januari, Appbox kedua diskon 30% selama 3 bulan."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 Hari 3: Cadangan terenkripsi
+
+Sekarang Anda bisa menjadwalkan pencadangan terenkripsi dari satu Appbox ke Appbox lain dan memulihkannya sendiri, tanpa perlu membuka tiket. Cadangannya mencakup aplikasi dan file Anda, juga semua VPS di Appbox tersebut. Tidak ada biaya tambahan jika Anda punya lebih dari satu Appbox, dan cadangan tidak memakai app slot. Namun, cadangan memakai ruang di Appbox tujuannya.
+
+Untuk saat ini Anda hanya bisa mencadangkan ke Appbox lain, tetapi nanti kami akan menambahkan pilihan untuk mencadangkan ke penyimpanan eksternal. Jika Anda baru punya satu, kami punya kode [diskon 30% untuk Appbox kedua](#diskon-30-untuk-appbox-kedua) yang berlaku selama 3 bulan pertama.
+
+## Cadangan Anda dienkripsi
+
+Semua isi cadangan, termasuk nama file Anda, dienkripsi sebelum dikirim ke Appbox tujuan dan tetap terenkripsi di sana. File yang tersimpan di sana tidak bisa dibaca begitu saja. Untuk ini kami memakai alat open source bernama [Restic](https://restic.net/) yang mengenkripsi setiap cadangan, jadi Anda tidak perlu melakukan apa pun untuk mengaktifkannya.
+
+## Untuk apa saja ini bisa dipakai
+
+Jika Anda tidak sengaja menghapus sesuatu (misalnya sebuah folder), Anda bisa membuka cadangan terbaru, memilih folder itu, dan kami akan menaruh salinannya di penyimpanan Anda.
+
+Begitu juga jika Anda mengubah sesuatu di sebuah aplikasi lalu menyesalinya, Anda bisa memulihkan datanya ke keadaan kemarin. Anda juga bisa melakukannya untuk VPS, dan kami memulihkan seluruh disknya, termasuk semua yang sudah Anda instal di sana. Sebagai jalan terakhir, Anda bisa memulihkan seluruh Appbox.
+
+## Membuat jadwal
+
+1. Buka Appbox yang ingin Anda cadangkan dan klik **Cadangan**.
+2. Klik **Tambahkan tujuan** dan pilih Appbox lain yang akan menyimpan cadangannya.
+3. Pilih apakah ingin mencadangkan setiap jam, setiap hari, atau setiap minggu.
+4. Tentukan berapa banyak cadangan harian, mingguan, dan bulanan yang disimpan.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Memilih Appbox tujuan pencadangan dan jadwal harian" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Anda juga bisa mengeklik **Cadangkan sekarang** kapan saja (misalnya sebelum membuat perubahan besar pada aplikasi).
+
+Pencadangan pertama menyalin semuanya. Pencadangan berikutnya hanya mencakup perubahannya, jadi lebih kecil dan lebih cepat.
+
+## Pulihkan yang Anda perlukan
+
+Setiap cadangan yang sudah selesai adalah titik yang bisa Anda pakai untuk pemulihan. Klik **Pulihkan** di sebelahnya dan tentukan apa yang ingin Anda pulihkan.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Memilih untuk memulihkan file dan folder, satu aplikasi, atau seluruh Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- File dan folder: kami menaruh salinannya di folder baru di penyimpanan Anda. Ini tidak memengaruhi atau mengganti apa pun yang saat ini ada di Appbox, dan aplikasi Anda tetap berjalan.
+- Satu aplikasi: kami menghentikan aplikasinya, memulihkan datanya, lalu menjalankannya lagi jika sebelumnya memang berjalan. Gunakan ini juga untuk VPS.
+- Seluruh Appbox: folder Home Anda dan aplikasi yang ada di cadangan kembali ke keadaan saat dicadangkan.
+
+Dua pilihan terakhir mengganti data aplikasi atau Appbox yang sekarang dan tidak bisa dibatalkan. Versi aplikasi tetap seperti yang sekarang. Jika Anda hanya butuh satu file, gunakan pilihan pertama. Jika aplikasi tidak berjalan dengan benar setelah pemulihan, kami mengembalikan semuanya ke keadaan sebelumnya.
+
+## Diskon 30% untuk Appbox kedua
+
+Untuk [Appbox kedua Anda](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages), Anda bisa memakai kode **BACKUP30** untuk mendapat diskon 30% selama 3 bulan pertama pada paket bulanan apa pun. Setelah itu berlaku harga penuh. Anda bisa membatalkannya kapan saja sebelum itu.
+
+Kode ini hanya bisa dipakai sekali per pelanggan dan berlaku sampai akhir hari Minggu, 10 Januari 2027. Anda harus [masuk ke billing](https://billing.appbox.co/clientarea.php) untuk memakainya, karena kode ini untuk pelanggan yang sudah ada.
+
+Pilih paket yang ruangnya cukup untuk satu salinan penuh dan cadangan lama yang ingin Anda simpan, dengan sisa setidaknya 8 GiB ruang kosong. Pencadangan berhenti begitu ruang kosong di Appbox kedua tinggal 8 GiB.
+
+Kami menempatkan Appbox kedua yang baru di server lain setiap kali ada server lain yang punya ruang.
+
+## Sebelum Anda mengandalkannya
+
+Aplikasi tetap berjalan selama pencadangan, jadi database yang sibuk bisa saja dicadangkan saat perubahannya belum selesai. Jika database itu penting, atur juga ekspornya, dan file ekspor itu akan ikut tercadangkan. Cadangan VPS adalah snapshot disknya pada saat itu, dan setelah dipulihkan, VPS akan menyala seolah-olah listriknya diputus lalu dinyalakan lagi.
+
+Jika Anda sudah punya dua Appbox, keduanya mungkin berada di server yang sama atau di data center yang sama. Sebaiknya Anda punya salinan di tempat lain untuk semua hal penting yang tidak bisa dipulihkan dengan cara lain.
+
+Coba pulihkan satu file sebelum Anda benar-benar membutuhkannya. Ini tidak berpengaruh apa-apa lagi pada Appbox.
+
+Ada [dokumentasi](/docs/platform/backups) yang membahas semua aspeknya dan apa yang harus dilakukan jika pencadangan tidak berhasil.
+
+Sampai jumpa lagi di sini besok untuk Hari 4.

@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2 Jour 4 - Domaines principaux, VPS Windows 10 et améliorations du réseau"
+date: 2026-12-31 10:00:00
+excerpt: "Jour 4 de la Launch Week 2. Hébergez des apps sur votre domaine principal, installez un VPS Windows 10 et découvrez ce que nous avons amélioré sur notre réseau cette année."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2 Jour 4 : domaines principaux, VPS Windows 10 et améliorations du réseau
+
+Il y a 3 nouveautés pour le jour 4. Vous pouvez maintenant héberger des apps sur votre domaine principal, vous pouvez installer un VPS Windows 10, et nous avons connecté notre réseau à 6 points d'échange Internet de plus et à un fournisseur supplémentaire.
+
+## Hébergez des apps sur votre domaine principal
+
+Vous pouvez maintenant héberger votre site directement sur `example.com` (avant, il fallait passer par un sous-domaine, par exemple `blog.example.com` ou `www.example.com`). Cela vaut pour toutes les apps web de l'App Store qui tournent dans un conteneur, par exemple WordPress, Discourse, Nextcloud ou un site que vous avez créé vous-même avec Nginx & PHP. Cela fonctionne aussi sur un VPS Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux ou AlmaLinux.
+
+Quand vous installez l'app, vous sélectionnez **Domaine personnalisé**, votre domaine, puis **example.com lui-même** comme adresse. Vous ajoutez ensuite un enregistrement A chez votre fournisseur de domaine en suivant les indications, et nous fournissons le certificat HTTPS.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installation d'une app avec Domaine personnalisé sélectionné et example.com lui-même comme adresse" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Pour la plupart des apps, ce choix se fait à l'installation. Vous ne pouvez donc pas déplacer une app existante vers votre domaine principal, mais vous pouvez rediriger votre domaine principal vers cette app. Sur un VPS Linux, vous pouvez ajouter votre domaine principal à tout moment sous **Domaines personnalisés** sur la page du VPS. Le VPS redémarre une fois le certificat prêt, ou vous pouvez décocher la case et le redémarrer vous-même plus tard depuis sa page. Nous vous montrons aussi la configuration Nginx ou Apache à y ajouter.
+
+Les redirections fonctionnent pour tous les domaines qui vous appartiennent, elles ne servent donc pas qu'à renvoyer `www.example.com` vers `example.com`. Si vous avez aussi `example.net`, vous pouvez le renvoyer vers `example.com`, ou renvoyer `photos.example.org` vers une app que vous avez sur `immich.mybox.appboxes.co`. Le reste de l'URL est conservé (`example.net/blog` ouvre `example.com/blog`). Si vous avez changé de nom de domaine, les anciens liens fonctionnent donc toujours.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Quatre redirections sur une app : www.example.com vers example.com, example.net vers example.com, photos.example.org vers immich.mybox.appboxes.co et old.mybox.appboxes.co vers new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Pour en ajouter une, cliquez sur **Ajouter une redirection** sur la page de l'app, choisissez le domaine et l'adresse vers laquelle il doit renvoyer, puis ajoutez l'enregistrement A qui s'affiche. Là aussi, nous fournissons le certificat HTTPS. Vous pouvez en ajouter jusqu'à 10 par app, et elles doivent renvoyer vers une de vos apps ou un de vos domaines sur Appbox, pas vers un site hébergé ailleurs. Vous pouvez aussi en ajouter à un VPS (même sous Windows), et il ne redémarre pas pour cela.
+
+Vous pouvez également rediriger les adresses de votre Appbox, par exemple `old.mybox.appboxes.co` vers `new.mybox.appboxes.co` si vous avez réinstallé une app sous un autre nom. Dans ce cas, c'est nous qui ajoutons l'enregistrement DNS. Cela ne fonctionne que pour les adresses de l'Appbox sur laquelle se trouve l'app, et pas pour `mybox.appboxes.co` lui-même.
+
+Si vous hébergez plusieurs petits sites, vous n'avez plus besoin d'une app et d'un app slot pour chacun. Vous pouvez maintenant ajouter plusieurs domaines à Nginx & PHP 8.3 (version 1.24 ou ultérieure) et à Lamp Stack. Cliquez sur **Ajouter un domaine** sur la page de l'app et ajoutez un sous-domaine ou votre domaine principal pour chaque site (cela peut aussi être un sous-domaine de votre Appbox, par exemple `blog.mybox.appboxes.co`). Nous fournissons les certificats HTTPS et la configuration à ajouter pour chaque domaine, puis vous redémarrez l'app.
+
+La [documentation](/docs/platform/base-domains-and-redirects) couvre les domaines principaux et les redirections, et explique aussi quoi faire si la vérification DNS échoue.
+
+## VPS Windows 10 Pro
+
+En mars, nous avons lancé un [VPS Windows 11](/apps/windows-11-pro-vps). Certains logiciels exigent encore Windows 10. Vous pouvez donc maintenant [l'installer](/apps/windows-10-pro-vps) aussi et avoir un bureau complet avec les droits d'administrateur. Vous y accédez avec le Bureau à distance (les informations de connexion sont sur la page de l'app) ou dans votre navigateur, dans l'onglet **Console**. Les fichiers de votre Appbox sont sur le lecteur `Z:`, vous pouvez donc ouvrir dans Windows les fichiers de vos autres apps, et les programmes qui tournent sur le VPS continuent quand vous éteignez votre propre ordinateur.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Le bureau de Windows 10 Pro sur un VPS Appbox" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Il a 6 CPU et 12 Go de mémoire, et il occupe 10 app slots. Si cela ne suffit pas, vous pouvez ajouter des slots de boost (10 % de CPU et de mémoire en plus pour chacun).
+
+Quelques points à connaître avant de l'installer :
+
+- Microsoft a mis fin au support standard de Windows 10 le 14 octobre 2025, et l'image contient la dernière mise à jour standard, qui date de ce jour-là. Pour recevoir des mises à jour de sécurité au-delà, il vous faut les mises à jour de sécurité étendues de Microsoft, à voir directement avec eux.
+- Il vous faut aussi votre propre licence Windows 10 Pro.
+- Le VPS nécessite une formule NG-18000 ou supérieure, comme Windows 11.
+- Les définitions de l'antivirus dans l'image sont anciennes, commencez donc par les mettre à jour dans Sécurité Windows.
+
+Si votre logiciel fonctionne sous Windows 11, utilisez plutôt ce VPS-là.
+
+## Améliorations du réseau
+
+En novembre 2025, nous sommes passés à nos propres routeurs et nous nous sommes connectés en 100G à l'AMS-IX, l'un des plus grands points d'échange Internet. Depuis juillet de cette année, nous nous sommes connectés à 6 autres, dont un (Frys-IX) également en 100G.
+
+Sur un point d'échange, différents réseaux se connectent directement entre eux, sans passer par un autre réseau (qu'il faudrait payer pour transporter le trafic). Si vous streamez ou téléchargez du contenu depuis votre Appbox, ou si des gens consultent un site que vous y hébergez, ce trafic peut aller directement de chez nous au réseau concerné. Avant d'avoir notre propre réseau, ce n'était jamais le cas, car tout passait par un seul fournisseur. Début août, cela représentait 29 % du trafic sortant d'Appbox, et c'est maintenant 39 %.
+
+Le reste passe par des fournisseurs de transit, que nous payons pour acheminer le trafic vers toutes les destinations auxquelles nous ne sommes pas directement connectés. En juillet, nous en avons ajouté un, qui est un réseau Tier 1, et nous en avons donc maintenant 3. Depuis, nous envoyons en moyenne environ 15 % de trafic de plus que dans les mois précédents. Aux heures de pointe, notre trafic sortant dépasse maintenant de plus de 125 % ce que permettait notre ancienne connexion.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Notre trafic sortant le plus élevé dépasse de plus de 125 % ce que permettait notre ancienne connexion. Appbox compte maintenant 7 points d'échange Internet et 3 fournisseurs de transit." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+C'est aussi grâce à notre propre réseau que nous pouvons proposer des choses comme les [adresses IPv4 dédiées](/blog/launch-week-2-day-2-dedicated-ipv4) lancées mardi. Vous n'avez rien à faire pour en profiter, vos apps l'utilisent déjà.
+
+Bonne année de la part de toute l'équipe d'Appbox ! Rendez-vous ici demain pour le jour 5.

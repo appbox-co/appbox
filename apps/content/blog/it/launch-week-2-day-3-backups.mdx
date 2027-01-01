@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 Giorno 3 - Backup cifrati per la tua Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Giorno 3 della Launch Week 2. Ora puoi pianificare backup cifrati da un'Appbox a un'altra e poi ripristinare alcuni file, un'app o tutto quanto. Fino al 10 gennaio, una seconda Appbox è scontata del 30% per 3 mesi."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 Giorno 3: backup cifrati
+
+Ora puoi pianificare backup cifrati da un'Appbox a un'altra e ripristinarli in autonomia, senza aprire un ticket. Comprendono le tue app e i tuoi file, e anche le eventuali VPS sull'Appbox. Se hai più di un'Appbox non ci sono costi aggiuntivi, e i backup non occupano un App Slot. Occupano però spazio sull'altra Appbox.
+
+Per ora puoi fare il backup solo su un'altra Appbox, ma in futuro aggiungeremo opzioni per farlo su uno spazio di archiviazione esterno. Se ne hai soltanto una, abbiamo un codice per avere il [30% di sconto su una seconda Appbox](#30-di-sconto-su-una-seconda-appbox) per i primi 3 mesi.
+
+## I tuoi backup sono cifrati
+
+Tutto il contenuto di un backup viene cifrato prima di essere inviato all'altra Appbox e lì rimane cifrato, compresi i nomi dei tuoi file. I file salvati lì non si possono leggere così come sono. Per la cifratura usiamo uno strumento open source chiamato [Restic](https://restic.net/), che cifra ogni backup, quindi non devi fare nulla per attivare la cifratura.
+
+## A cosa ti può servire
+
+Se elimini qualcosa per errore (ad esempio una cartella), puoi aprire l'ultimo backup e selezionare quella cartella, e noi ne mettiamo una copia nel tuo spazio di archiviazione.
+
+Allo stesso modo, se modifichi qualcosa in un'app e te ne penti, puoi riportare i suoi dati a com'erano ieri. Puoi farlo anche per una VPS, e in quel caso ripristiniamo l'intero disco, compreso tutto ciò che ci hai installato. Come ultima risorsa puoi ripristinare l'intera Appbox.
+
+## Imposta una pianificazione
+
+1. Apri l'Appbox di cui vuoi fare il backup e fai clic su **Backup**.
+2. Fai clic su **Aggiungi una destinazione** e seleziona l'altra Appbox, quella che conterrà i backup.
+3. Scegli se fare il backup ogni ora, ogni giorno o ogni settimana.
+4. Decidi quanti backup giornalieri, settimanali e mensili conservare.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Scelta dell'Appbox su cui fare il backup e di una pianificazione giornaliera" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+In qualsiasi momento puoi anche fare clic su **Esegui backup ora** (ad esempio prima di una modifica importante a un'app).
+
+Il primo backup copia tutto, quelli successivi copiano solo le modifiche, quindi sono più piccoli e più veloci.
+
+## Ripristina quello che ti serve
+
+Ogni backup completato è un punto da cui puoi eseguire un ripristino. Fai clic su **Ripristina** accanto al backup e decidi cosa vuoi ripristinare.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Scelta tra il ripristino di file e cartelle, di un'app o dell'intera Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- File e cartelle: ne mettiamo una copia in una nuova cartella nel tuo spazio di archiviazione. Questo non modifica e non sostituisce nulla di ciò che si trova ora sull'Appbox, e le tue app restano in esecuzione.
+- Un'app: arrestiamo l'app, ripristiniamo i suoi dati e la riavviamo se era in esecuzione. Usa questa opzione anche per una VPS.
+- Intera Appbox: la tua cartella Home e le app presenti nel backup tornano com'erano.
+
+Le ultime due opzioni sostituiscono i dati attuali dell'app o dell'Appbox e non si possono annullare. Le app restano alla versione che hanno adesso. Se ti serve un solo file, usa la prima opzione. Se dopo un ripristino le app non si avviano correttamente, riportiamo tutto a com'era prima.
+
+## 30% di sconto su una seconda Appbox
+
+Per [la tua seconda Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) puoi usare il codice **BACKUP30** e avere il 30% di sconto sui primi 3 mesi di qualsiasi piano con fatturazione mensile. Dopo si paga il prezzo pieno. Puoi disdire in qualsiasi momento prima di allora.
+
+Il codice si può usare una volta per cliente ed è valido fino a tutta domenica 10 gennaio 2027. Per usarlo devi aver [effettuato l'accesso alla fatturazione](https://billing.appbox.co/clientarea.php), perché è riservato a chi è già cliente.
+
+Scegli un piano che abbia spazio per una copia completa, per i backup meno recenti che vuoi conservare e per almeno 8 GiB liberi. I backup si fermano quando sulla seconda Appbox restano solo 8 GiB liberi.
+
+Mettiamo la tua nuova seconda Appbox su un altro server ogni volta che ce n'è uno con spazio disponibile.
+
+## Prima di farci affidamento
+
+Durante il backup le app restano in esecuzione, quindi può capitare che un database molto attivo venga copiato nel mezzo di una modifica. Se è un database importante, organizzati anche per esportarlo, e il backup includerà quel file. Il backup di una VPS è un'istantanea del suo disco così com'era in quel momento. Dopo il ripristino la VPS si avvia come se avessi staccato e riattaccato la corrente.
+
+Se hai già due Appbox, potrebbero trovarsi sullo stesso server o nello stesso data center. Dovresti avere una copia altrove di tutto ciò che è essenziale e che non potresti recuperare in altro modo.
+
+Prova a ripristinare un file prima di averne bisogno. Non cambia nient'altro sull'Appbox.
+
+Nella [documentazione](/docs/platform/backups) trovi tutti i dettagli e cosa fare se un backup non funziona.
+
+Ci vediamo qui domani per il Giorno 4.

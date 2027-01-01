@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, ziua 3 - Backupuri criptate pentru Appbox-ul tău"
+date: 2026-12-30 10:00:00
+excerpt: "Ziua 3 din Launch Week 2. Acum poți programa backupuri criptate de pe un Appbox pe altul, apoi poți restaura câteva fișiere, o aplicație sau totul. Până pe 10 ianuarie, al doilea Appbox are 30% reducere timp de 3 luni."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, ziua 3: Backupuri criptate
+
+Acum poți programa backupuri criptate de pe un Appbox pe altul și le poți restaura chiar tu, fără să deschizi un tichet. Ele includ aplicațiile și fișierele tale, precum și orice VPS de pe Appbox. Nu plătești nimic în plus pentru asta dacă ai mai multe Appbox-uri, iar backupurile nu ocupă niciun slot de aplicații. Ocupă însă spațiu pe celălalt Appbox.
+
+Deocamdată poți face backup doar pe un alt Appbox, dar în viitor vom adăuga opțiuni pentru backup pe un spațiu de stocare extern. Dacă ai un singur Appbox, avem un cod pentru [30% reducere la al doilea Appbox](#30-reducere-la-al-doilea-appbox) în primele lui 3 luni.
+
+## Backupurile tale sunt criptate
+
+Tot ce intră într-un backup este criptat înainte de a fi trimis pe celălalt Appbox și rămâne criptat acolo, inclusiv numele fișierelor. Fișierele stocate acolo nu pot fi citite ca atare. Pentru criptare folosim un instrument open source numit [Restic](https://restic.net/), care criptează fiecare backup, așa că nu trebuie să faci nimic ca să activezi criptarea.
+
+## La ce le poți folosi
+
+Dacă ștergi ceva din greșeală (de exemplu, un folder), poți să te uiți în cel mai recent backup și să selectezi acel folder, iar noi punem o copie a lui în spațiul tău de stocare.
+
+La fel, dacă schimbi ceva într-o aplicație și îți pare rău, îi poți restaura datele așa cum erau ieri. Poți face asta și pentru un VPS, caz în care restaurăm întregul disc, inclusiv tot ce ai instalat pe el. Ca ultimă soluție, poți restaura întregul Appbox.
+
+## Programează backupurile
+
+1. Deschide Appbox-ul pentru care vrei să faci asta și apasă **Backupuri**.
+2. Apasă **Adaugă o destinație** și selectează celălalt Appbox, pe care se vor păstra backupurile.
+3. Alege dacă backupul se face din oră în oră, zilnic sau săptămânal.
+4. Stabilește câte backupuri zilnice, săptămânale și lunare se păstrează.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Alegerea Appbox-ului pe care se face backupul și a unei programări zilnice" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Poți și să apeși oricând **Fă backup acum** (de exemplu, înainte de o modificare mare la o aplicație).
+
+Primul backup copiază tot, iar următoarele salvează doar modificările, așa că sunt mai mici și mai rapide.
+
+## Restaurează ce îți trebuie
+
+Fiecare backup finalizat este un punct din care poți restaura. Apasă **Restaurează** lângă el și alege ce vrei să restaurezi.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Alegerea între restaurarea unor fișiere și foldere, a unei aplicații sau a întregului Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Fișiere și foldere: punem o copie într-un folder nou din spațiul tău de stocare. Asta nu afectează și nu înlocuiește nimic din ce se află acum pe Appbox, iar aplicațiile tale rulează în continuare.
+- O aplicație: oprim aplicația, îi restaurăm datele și o repornim dacă rula. Folosește opțiunea aceasta și pentru un VPS.
+- Întregul Appbox: folderul tău personal și aplicațiile din backup revin la starea în care erau.
+
+Ultimele două înlocuiesc datele actuale ale aplicației sau ale Appbox-ului, iar acest lucru nu poate fi anulat. Aplicațiile rămân la versiunea pe care o au acum. Dacă ai nevoie de un singur fișier, folosește prima opțiune. Dacă aplicațiile nu pornesc corect după o restaurare, readucem totul la starea dinainte.
+
+## 30% reducere la al doilea Appbox
+
+La [al doilea Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) poți folosi codul **BACKUP30** ca să primești 30% reducere în primele 3 luni la orice plan cu facturare lunară, după care plătești prețul întreg. Poți anula oricând înainte de asta.
+
+Fiecare client poate folosi codul o singură dată, până la sfârșitul zilei de duminică, 10 ianuarie 2027. Trebuie să te [autentifici în contul de facturare](https://billing.appbox.co/clientarea.php) ca să îl folosești, pentru că este destinat clienților existenți.
+
+Alege un plan care are loc pentru o copie completă, pentru backupurile mai vechi pe care vrei să le păstrezi și pentru cel puțin 8 GiB liberi. Backupurile se opresc când pe al doilea Appbox mai sunt liberi doar 8 GiB.
+
+Un al doilea Appbox nou îl punem pe alt server ori de câte ori există unul cu loc liber.
+
+## Înainte să te bazezi pe ele
+
+Aplicațiile rulează în continuare în timpul backupului, așa că se poate întâmpla să copiezi o bază de date foarte activă chiar în mijlocul unei modificări. Dacă este o bază de date importantă, fă și un export al ei, iar backupul va include acel fișier. Backupul unui VPS este un snapshot al discului, așa cum era în acel moment, iar după restaurare VPS-ul pornește ca și cum i-ai fi tăiat curentul și l-ai fi pornit la loc.
+
+Dacă ai deja două Appbox-uri, este posibil să fie pe același server sau în același centru de date. Ar trebui să ai o copie în altă parte pentru orice lucru esențial pe care altfel nu l-ai putea recupera.
+
+Încearcă să restaurezi un fișier înainte să ai nevoie de asta. Nu schimbă nimic altceva pe Appbox.
+
+Găsești în [documentație](/docs/platform/backups) toate aspectele legate de backupuri și ce să faci dacă un backup nu funcționează.
+
+Ne vedem mâine tot aici, pentru Ziua 4.

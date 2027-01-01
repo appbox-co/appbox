@@ -6,7 +6,7 @@ sort: 5
 launch: day_5
 ---
 
-The Appbox MCP server lets AI assistants work with your Appbox for you. Ask Claude to install Jellyfin and wait until it's running, or ask Cursor which of your apps are stopped. The assistant uses the [developer API](/docs/developer-api) on your behalf, with only the scopes you approve. You sign in with your Appbox account, so there's no API key to copy.
+The Appbox MCP server lets AI assistants work with your Appbox for you. Ask Claude to install Jellyfin and wait until it's running, or ask Cursor (now called Grok Build) which of your apps are stopped. The assistant uses the [developer API](/docs/developer-api) on your behalf, with only the scopes you approve. You sign in with your Appbox account, so there's no API key to copy.
 
 | What           | Value                                    |
 | -------------- | ---------------------------------------- |
@@ -25,7 +25,7 @@ Every assistant follows the same steps after you add the server:
 4. Select **Approve**. If you haven't signed in recently, Appbox asks for your password, and your two-factor code if you use one.
 5. Your browser goes back to the assistant, which can now use Appbox.
 
-The app's name on the **Connect** page comes from the app itself, and Appbox doesn't verify it. Only approve a connection you started yourself, and check that the address it returns to belongs to the assistant you're using.
+If the **Connect** page says **Not verified by Appbox**, only the app itself vouches for its name. Apps that send you back to your own computer, such as Claude Code, always show this. In every case, only approve a connection you started yourself, and check that the address it returns to belongs to the assistant you're using.
 
 ## Claude
 
@@ -61,7 +61,7 @@ Then start Claude Code, run `/mcp`, select **appbox** and choose **Authenticate*
 
 ## Cursor
 
-Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
+Grok Build still uses Cursor's file names. Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 
 ```json
 {
@@ -73,7 +73,7 @@ Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 }
 ```
 
-Open **Cursor Settings > Tools & MCP** and select **Connect** next to **appbox**. If Cursor's own browser doesn't show the Appbox sign-in page, copy the address into your usual browser.
+Open **Customize** in the sidebar, then **MCPs**, and connect **appbox** where it says it needs authentication. Older versions have the list under **Cursor Settings > Tools & MCP**. If Cursor's own browser doesn't show the Appbox sign-in page, copy the address into your usual browser. The **Connect** page still shows the app as Cursor.
 
 ## VS Code
 
@@ -94,7 +94,7 @@ Start the server from the file or from **MCP: List Servers**. VS Code asks wheth
 
 ## What the assistant can do
 
-The server offers these tools. Each needs the scopes listed, the same ones the matching [endpoint](/docs/developer-api/endpoints) needs. Assistants usually ask you before running a tool that changes or deletes something; the ones marked **Changes** below do.
+The server offers these tools. Each needs the scopes listed: the ones the matching [endpoint](/docs/developer-api/endpoints) needs, plus any for what the tool looks up itself. Assistants usually ask you before running a tool that changes or deletes something; the ones marked **Changes** below do.
 
 ### Appboxes and the catalog
 
@@ -199,7 +199,13 @@ Some apps provide tables, such as mailboxes or users, and actions, such as resca
 
 When you first connect, most assistants ask for `catalog:read` and `apps:read`, which let them look but not change anything. You can tick more scopes on the **Connect** page if you already know what you want the assistant to do. [Scopes and presets](/docs/developer-api/scopes) explains each one.
 
-When the assistant tries something its scopes don't allow, the server asks it to request the missing scopes. Your browser opens the **Connect** page again with those scopes added to the ones you already approved, and you approve or deny them. Some tools need extra scopes depending on what you ask for:
+The **Connect** page marks some scopes as higher risk. These include `apps:install`, because many apps can read and change all the files on your Appbox, and `custom_tables:write`, because it can add logins such as FTP users. Only approve them for an assistant you trust.
+
+When the assistant tries something its scopes don't allow, Appbox tells it which ones are missing. Some assistants then open the **Connect** page again with those scopes added to the ones you already approved, and you approve or deny them.
+
+Others only tell you to reconnect, as the Code tab in Claude's desktop app does, or say that your Appbox connection has expired, as ChatGPT does. Reconnect Appbox from that message or in the assistant's connector settings. If you do it within an hour, the **Connect** page already has the missing scopes ticked, along with the ones you approved before. After that, open **Choose from all scopes** there and tick the missing ones yourself.
+
+Some tools need extra scopes depending on what you ask for:
 
 | Request                                                                         | Also needs                         |
 | ------------------------------------------------------------------------------- | ---------------------------------- |
@@ -216,6 +222,7 @@ No scope lets an assistant manage your API keys, account security, users or bill
 **Account > Connected apps** lists every assistant you've connected, with its scopes, when you connected it and when it last used Appbox.
 
 - To disconnect one, select **Revoke**. It loses access within 15 minutes. To use it again, connect it again from the assistant.
+- Revoking doesn't undo what the assistant did. Apps it installed and logins it added, such as FTP users, stay until you remove them.
 - Connecting the same assistant again replaces its scopes with the ones you approve.
 - Resetting your password with the **Forgot password?** link on the Appbox sign-in page, or turning two-factor authentication on or off, disconnects every app.
 - Signing out of Appbox, or changing your password in your account settings, doesn't disconnect anything.

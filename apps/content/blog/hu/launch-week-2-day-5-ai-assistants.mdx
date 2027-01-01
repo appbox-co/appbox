@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, 5. nap - Kezeld az Appboxodat MCP-n keresztül a Claude-ból, a ChatGPT-ből és máshonnan"
+date: 2027-01-01 10:00:00
+excerpt: "Launch Week 2, 5. nap. Kérd meg a Claude-ot, a ChatGPT-t vagy a kódszerkesztődet, hogy telepítsen appokat, állítson be domaineket, és készítsen biztonsági mentést az Appboxodról, csak az általad jóváhagyott hozzáféréssel. Ezt a saját szkriptjeidből is megteheted a fejlesztői API-nkkal, és csak az általad kiválasztott appokról és mappákról is készíthetsz mentést."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, 5. nap: Kezeld az Appboxodat MCP-n keresztül a Claude-ból, a ChatGPT-ből és máshonnan
+
+Boldog új évet! A Launch Week 2 utolsó napjától AI-asszisztenst is csatlakoztathatsz az Appboxodhoz, és megkérheted, hogy végezzen el feladatokat helyetted. Ezt a Claude-ból, a ChatGPT-ből, a Claude Code-ból, a Cursorból (új nevén Grok Build), a VS Code-ból és máshonnan is megteheted. Ezek egy általunk beállított MCP-szerverhez csatlakoznak a `https://mcp.appbox.co/mcp` címen (az AI-asszisztensek ilyeneken keresztül kommunikálnak más szolgáltatásokkal).
+
+Elindítjuk a fejlesztői API-nkat is, így ugyanezt a saját szkriptjeidből is megteheted. Azt is kiválaszthatod mostantól, hogy az Appboxod mely appjairól és mappáiról készüljön mentés (korábban mindenről készült).
+
+## Mire kérheted meg
+
+A legtöbb dologra megkérheted, amit egyébként az Appbox dashboardján végeznél el, a héten megjelent új funkciókat is beleértve. Például:
+
+- „Telepítsd a Jellyfint, és szólj, ha kész.”
+- „Melyik appjaim vannak leállítva? Indítsd el őket, kérlek.”
+- „Telepítsd a WordPresst az `example.com` címre, és állíts be rá átirányítást a `www.example.com` címről.”
+- „A dedikált IPv4-címemet csak a Nextcloudhoz szeretném használni.”
+- „Minden éjjel készíts mentést az Immichről a második Appboxomra, és az utolsó 7-et tartsd meg.”
+- „Kitöröltem a Photos mappát a tárhelyemről. Állítsd vissza a tegnapi mentésből, kérlek.”
+
+Appokat is újraindíthat, befagyaszthat, frissíthet vagy eltávolíthat, további boost slotokat adhat hozzájuk, megnyithat bizonyos portokat a dedikált IPv4-címeden, és szerkesztheti az egyes appokhoz tartozó táblákat (pl. a postafiókokat). Ha saját domaint szeretnél használni, előbb ellenőrizni tudja, hogy a DNS már be van-e állítva.
+
+Az általa visszaállított fájlok új mappába kerülnek, így semmi sem íródik felül abból, ami most megvan. Egy app visszaállítása más, mert az lecseréli az app jelenlegi adatait.
+
+Ha egy apphoz jelszó kell, megadhatsz egyet, különben mi hozunk létre egyet, és nem mutatjuk meg az asszisztensnek. A dashboardon, az app oldalán találod meg.
+
+Néhány dolgot továbbra is neked kell elvégezned. Rendelni a számlázási portálon tudsz (dedikált IPv4-címet is), és a teljes Appboxot csak a dashboardról állíthatod vissza. Az asszisztens semmit sem tehet a jelszavaddal, az azonosítókulcsaiddal vagy a kétfaktoros hitelesítéseddel.
+
+## Te döntöd el, mihez fér hozzá
+
+Miután hozzáadtad a szerverünket az asszisztenshez, az átvisz az Appboxra a böngésződben. Ott jelentkezel be, így nem kell API-kulcsot létrehoznod és odaadnod az asszisztensnek. Ezután megjelenik egy lista arról, mit kér:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="A Claude öt jogosultságot kér: a katalógus olvasása, appok olvasása, appok telepítése, appok vezérlése és biztonsági mentések készítése. Az appok telepítése magasabb kockázatúként van megjelölve, és van gomb az elutasításhoz és a jóváhagyáshoz is" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+A legtöbb asszisztens eleinte csak az appjaid és az App Store megtekintésére kér engedélyt, semmi többre. Ezeket eltávolíthatod, vagy másokat is hozzáadhatsz. Ha ezután olyasmit kérsz, amihez nincs hozzáférése (pl. egy app eltávolítását), azt is ezen az oldalon kell jóváhagynod. Egyes asszisztensek maguktól visszahoznak ide. Másoknál újra kell csatlakoztatnod az Appboxot. Jóváhagyás előtt ellenőrizd, hogy be van-e jelölve a plusz hozzáférés.
+
+A visszaállítás és a törlés ettől külön jogosultság. Engedélyezheted egy asszisztensnek a mentések beállítását anélkül, hogy törölhetne egy ütemezést, vagy egy régi mentéssel felülírhatna egy appot.
+
+A **Magasabb kockázat** jelölésű tételeket alaposabban át kell gondolni. Ilyen az appok telepítése, mert sok app az Appboxod összes fájlját olvasni és módosítani tudja. Ilyen egy app tábláinak szerkesztése is (ezzel FTP-fiókot lehet létrehozni). Ezeket csak olyan asszisztensnek engedélyezd, amelyre rábíznád a fájljaidat.
+
+Az asszisztensek általában megkérdeznek, mielőtt módosítanak valamit. Mielőtt beleegyezel, ellenőrizd, mit készül tenni, mert előfordul, hogy tévednek, és ne adj neki olyan hozzáférést, amellyel tévedésből olyasmit tehetne, amit nem szeretnél (pl. egy app eltávolítása az app összes adatát is törli).
+
+Mindent, amit csatlakoztattál, a **Fiók > Csatlakoztatott alkalmazások** alatt látsz, azt is, hogy mikor használta utoljára az Appboxodat. A **Visszavonás** gombra kattintva megszüntetheted a hozzáférést (ez legfeljebb 15 percet vesz igénybe). Az általa létrehozott appok és belépési fiókok megmaradnak, ezért távolítsd el azokat, amelyeket nem szeretnél.
+
+## Csatlakoztasd az asszisztensedet
+
+A [dokumentációban](/docs/developer-api/mcp) minden asszisztenshez van útmutató. A Claude-ban egyéni csatlakozóként (custom connector) adod hozzá, amely a fenti URL-re mutat. A Claude Code-ban csak ennyit kell futtatnod:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Ezután a Claude Code-ban futtasd a `/mcp` parancsot, válaszd az **appbox** elemet, majd az **Authenticate** lehetőséget.
+
+## A fejlesztői API-nk
+
+Ma a [fejlesztői API-nkat](/docs/developer-api) is hivatalosan elindítjuk. November óta létezik, de valójában sosem jelentettük be. Programozottan kezelheted vele az Appboxodat, vagyis szkriptből, CI/CD pipeline-ból vagy bármi másból, ami HTTP-kérést tud küldeni (az MCP-szerver is erre épül).
+
+Egy deploy részeként például újraindíthatsz egy appot, vagy új verzióra állíthatod át. Nagyobb módosítás előtt mentést is készíthetsz, létrehozhatsz FTP-fiókot és postafiókot egy új munkatársnak, vagy megjelenítheted az appjaid állapotát valamilyen külső dashboardon, amelyet te üzemeltetsz. Mától a fődomaineket, az átirányításokat, a dedikált IPv4-címeket és a biztonsági mentéseket is lefedi.
+
+Kulcsokat a **Fiók > API kulcsok** alatt hozhatsz létre hozzá. Válaszd ki valamelyik előre összeállított jogosultságcsomagot (pl. **Deployment automation**), vagy válaszd ki a jogosultságokat egyenként:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Deploy pipeline nevű API-kulcs létrehozása a Deployment automation sablonnal, amely hat jogosultságot jelöl ki, és figyelmeztet, hogy ezek egy része magasabb kockázatú" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+A kulcsot csak egyszer, a létrehozásakor látod, ezért mindenképp mentsd el valahová. Ez kilistázza az appjaidat:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Ez pedig újraindít egyet közülük, a listában szereplő azonosítóval:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Különböző szkriptekhez különböző kulcsaid lehetnek, láthatod, mikor használták őket (ha egyáltalán használták), és külön-külön visszavonhatod őket, ha valamelyik illetéktelen kezekbe került:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Az API kulcsok oldal három kulccsal: Deploy pipeline, Nightly backup script és Status dashboard. Mindegyiknél láthatók a jogosultságai, az utolsó használata, valamint a szerkesztés és a visszavonás gombja" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Az asszisztensekhez hasonlóan ezek sem tehetnek semmit a számlázással vagy a fiókod biztonságával kapcsolatban.
+
+A dokumentációban van egy [útmutató az appok telepítéséhez](/docs/developer-api/install-an-app) és egy lista [az összes végpontról](/docs/developer-api/endpoints), valamint egy [OpenAPI-specifikáció](/developer-api-openapi.yaml) kliens generálásához. A meglévő kulcsokat frissíteni kell, mielőtt hozzáférhetnek a biztonsági mentésekhez és a dedikált IPv4-címekhez (ha egy kulcs domaineket rendelhet az appjaidhoz, átirányításokat is hozzáadhat). A november 3. előtt létrehozott kulcsaid semmit sem tudnak csinálni, amíg nem szerkeszted őket, és nem választasz ki hozzájuk néhány jogosultságot.
+
+## Mentés csak egyes appokról és mappákról
+
+A [biztonsági mentéseink](/blog/launch-week-2-day-3-backups) (szerdán indítottuk el őket) mindig a teljes Appboxról készültek, így a második Appboxon mindennek el kellett férnie. Mostantól megadhatod, mely appokról és mappákról szeretnél mentést, és kihagyhatod azt, amit egyébként újra le tudnál tölteni (pl. egy médiatárat).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="A Miről készüljön mentés beállításnál az Egyes alkalmazások és mappák van kiválasztva, és be van jelölve egy app, valamint a Documents és a Photos mappa" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Nyisd meg az Appboxot, válaszd a **Biztonsági mentések** fület, és adj hozzá egy célhelyet, vagy szerkessz egy már meglévő ütemezést. Válaszd az **Egyes alkalmazások és mappák** lehetőséget a **Miről készüljön mentés** alatt, és jelöld ki a kívánt appokat és mappákat.
+
+Ez csak az app saját adatait menti. Ha egy app máshol tárolja a fájljait (pl. a fotóid a `storage/Photos` mappában vannak), azt a mappát is ki kell választanod. A később telepített appokat ezután neked kell kézzel hozzáadnod az ütemezéshez.
+
+Több ütemezésed is lehet (pl. egy app óránként, a teljes Appbox pedig hetente). Mindegyik saját másolatot tárol, így ha valami mindkettőben benne van, kétszer foglal helyet. Ha csak egyes appokról és mappákról készült mentésed, egyes fájlokat vagy egy teljes appot visszaállíthatsz, a teljes Appboxot viszont nem. Erről bővebben a [dokumentációban](/docs/platform/backups#back-up-only-some-apps-or-folders) olvashatsz.
+
+Ehhez mindenképp szükséged van egy második Appboxra. Ha nincs, a [BACKUP30](/blog/launch-week-2-day-3-backups#30-kedvezmény-egy-második-appboxra) kóddal 30% kedvezményt kaphatsz az első 3 hónapra (az ajánlat január 10-én, vasárnap éjfélig érvényes).
+
+## Ez volt a Launch Week 2
+
+Ha valamelyikről lemaradtál volna:
+
+- [1. nap](/blog/launch-week-2-day-1-new-appbox-and-passkeys): az új Appbox weboldal és bejelentkezés azonosítókulccsal
+- [2. nap](/blog/launch-week-2-day-2-dedicated-ipv4): dedikált IPv4-címek és a Coolify
+- [3. nap](/blog/launch-week-2-day-3-backups): titkosított biztonsági mentések
+- [4. nap](/blog/launch-week-2-day-4-domains-network-windows-10): fődomainek és átirányítások, Windows 10 VPS és hálózati fejlesztések
+- 5\. nap: AI-asszisztensek, a fejlesztői API és annak eldöntése, miről készüljön mentés
+
+Köszönjük, hogy velünk tartottál a héten. Írd meg nekünk a [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) oldalán, ha van valami, amit szeretnél, hogy megcsináljunk, vagy ha a fentiek közül valami nem úgy működik, ahogy szerinted kellene.
+
+Sok sikert kíván az új évhez az Appbox teljes csapata!

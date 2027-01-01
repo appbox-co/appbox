@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, Dzień 5 - Zarządzaj Appboxem przez MCP z Claude, ChatGPT i innych narzędzi"
+date: 2027-01-01 10:00:00
+excerpt: "Dzień 5 Launch Week 2. Poproś Claude, ChatGPT lub swój edytor kodu o instalowanie aplikacji, konfigurowanie domen i tworzenie kopii zapasowych Appboxa, tylko z tym dostępem, który zatwierdzisz. Możesz to też robić z własnych skryptów przez nasze API dla deweloperów, a kopią zapasową objąć tylko te aplikacje i foldery, które wybierzesz."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, Dzień 5: Zarządzaj Appboxem przez MCP z Claude, ChatGPT i innych narzędzi
+
+Szczęśliwego Nowego Roku! To ostatni dzień Launch Week 2 i możesz teraz podłączyć do swojego Appboxa asystenta AI, a potem prosić go o wykonywanie różnych zadań. Możesz to robić przez Claude, ChatGPT, Claude Code, Cursor (teraz Grok Build), VS Code i inne narzędzia, które łączą się z serwerem MCP uruchomionym przez nas pod adresem `https://mcp.appbox.co/mcp` (asystenci AI używają takich serwerów do komunikacji z innymi usługami).
+
+Uruchamiamy też nasze API dla deweloperów, więc to samo możesz robić z własnych skryptów. Możesz też teraz wybrać, które aplikacje i foldery z Appboxa ma obejmować kopia zapasowa (wcześniej obejmowała wszystko).
+
+## O co możesz go poprosić
+
+Możesz go poprosić o większość rzeczy, które normalnie robisz w panelu Appbox, także tych związanych z nowymi funkcjami, które wydaliśmy w tym tygodniu. Na przykład:
+
+- „Zainstaluj Jellyfin i daj mi znać, gdy skończysz.”
+- „Które aplikacje mam zatrzymane? Uruchom je, proszę.”
+- „Zainstaluj WordPress na `example.com` i ustaw na niego przekierowanie z `www.example.com`.”
+- „Chcę używać mojego dedykowanego adresu IPv4 tylko dla Nextcloud.”
+- „Co noc twórz kopię zapasową Immich na moim drugim Appboxie i zachowuj 7 ostatnich.”
+- „Z mojej pamięci masowej usunął mi się folder Photos. Przywróć go, proszę, z wczorajszej kopii zapasowej.”
+
+Może też restartować, zamrażać, aktualizować do nowszej wersji i odinstalowywać aplikacje, dodawać kolejne sloty boostu, otwierać wybrane porty na Twoim dedykowanym adresie IPv4 i edytować tabele, które mają niektóre aplikacje (np. skrzynki pocztowe). Jeśli chcesz użyć własnej domeny, może najpierw sprawdzić, czy DNS jest już ustawiony.
+
+Wszystkie pliki, które przywraca, trafiają do nowego folderu, więc nic, co masz teraz, nie zostaje nadpisane. Z przywracaniem aplikacji jest inaczej, bo zastępuje ono jej obecne dane.
+
+Jeśli aplikacja wymaga hasła, możesz je podać, a w przeciwnym razie utworzymy je my i nie pokażemy go asystentowi. Znajdziesz je na stronie aplikacji w panelu.
+
+Niektóre rzeczy nadal robisz samodzielnie. Zamówienia składasz w portalu rozliczeniowym (także na dedykowany adres IPv4), a cały Appbox można przywrócić tylko z panelu Appbox. Asystent nie może nic zrobić z Twoim hasłem, kluczami dostępu ani uwierzytelnianiem 2FA.
+
+## Ty wybierasz, do czego ma dostęp
+
+Gdy dodasz nasz serwer do asystenta, asystent otworzy w przeglądarce stronę Appbox. Logujesz się tam, więc nie musisz generować klucza API i podawać go asystentowi. Potem widzisz listę tego, o co prosi:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude prosi o pięć uprawnień: odczyt katalogu, odczyt aplikacji, instalowanie aplikacji, sterowanie aplikacjami i tworzenie kopii zapasowych. Instalowanie aplikacji jest oznaczone jako wyższe ryzyko, są też przyciski odmowy i zatwierdzenia" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Większość asystentów na początku prosi tylko o wgląd w Twoje aplikacje i Sklep z aplikacjami, o nic więcej. Możesz usunąć te uprawnienia albo dodać inne. Jeśli potem poprosisz o coś, do czego asystent nie ma dostępu (np. o odinstalowanie aplikacji), to też musisz zatwierdzić na tej stronie. Niektórzy asystenci sami Cię tu z powrotem przenoszą. W przypadku innych musisz ponownie połączyć Appbox. Zanim zatwierdzisz dodatkowy dostęp, sprawdź, czy jest zaznaczony.
+
+Przywracanie i usuwanie zatwierdza się osobno. Możesz pozwolić asystentowi konfigurować kopie zapasowe, nie pozwalając mu usunąć harmonogramu ani nadpisać aplikacji starą kopią.
+
+Pozycje oznaczone jako **Wyższe ryzyko** trzeba lepiej przemyśleć. Należy do nich instalowanie aplikacji, bo wiele aplikacji może odczytywać i zmieniać wszystkie pliki na Twoim Appboxie. Należy do nich też edytowanie tabel aplikacji (można w ten sposób dodać konto FTP). Zezwalaj na nie tylko asystentowi, któremu powierzasz swoje pliki.
+
+Asystenci zwykle pytają, zanim coś zmienią. Zanim się zgodzisz, sprawdź, co chcą zrobić, bo zdarza im się mylić, i nie dawaj im żadnego dostępu, który pozwoliłby im zrobić przez pomyłkę coś, czego nie chcesz (np. odinstalowanie aplikacji usuwa też wszystkie jej dane).
+
+Wszystko, co masz połączone, zobaczysz w sekcji **Konto > Połączone aplikacje**, razem z informacją, kiedy ostatnio korzystało z Twojego Appboxa. Możesz kliknąć **Unieważnij**, aby odebrać dostęp (trwa to do 15 minut). Aplikacje i konta dostępowe, które asystent utworzył, pozostają, więc usuń te, których nie chcesz.
+
+## Połącz swojego asystenta
+
+Instrukcje dla każdego asystenta są w [dokumentacji](/docs/developer-api/mcp). W Claude dodajesz nasz serwer jako niestandardowy konektor wskazujący na powyższy adres URL. W Claude Code wystarczy polecenie:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Potem wpisz `/mcp` w Claude Code, wybierz **appbox**, a następnie **Authenticate**.
+
+## Nasze API dla deweloperów
+
+Dziś oficjalnie uruchamiamy też nasze [API dla deweloperów](/docs/developer-api). Istnieje od listopada, ale tak naprawdę nigdy go nie ogłosiliśmy. Możesz przez nie zarządzać Appboxem programowo, czyli ze skryptu, pipeline'u CI/CD lub czegokolwiek innego, co potrafi wysłać żądanie HTTP (opiera się na nim także serwer MCP).
+
+Na przykład w ramach wdrożenia możesz zrestartować aplikację lub przenieść ją na nową wersję. Możesz też utworzyć kopię zapasową przed dużą zmianą, założyć konto FTP i skrzynkę pocztową dla nowego pracownika albo wyświetlać stan swoich aplikacji w jakimś zewnętrznym panelu, który prowadzisz. Od dziś API obejmuje też domeny główne, przekierowania, dedykowane adresy IPv4 i kopie zapasowe.
+
+Klucze do niego tworzysz w sekcji **Konto > Klucze API**. Wybierz jeden z gotowych zestawów uprawnień (np. **Deployment automation**) albo zaznacz uprawnienia pojedynczo:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Tworzenie klucza API o nazwie Deploy pipeline z szablonem Deployment automation, który wybiera sześć uprawnień i ostrzega, że niektóre wiążą się z wyższym ryzykiem" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Klucz zobaczysz tylko raz, podczas tworzenia, więc koniecznie go gdzieś zapisz. To polecenie wyświetla listę Twoich aplikacji:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+A to restartuje jedną z nich, używając ID z tej listy:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Możesz mieć różne klucze do różnych skryptów i sprawdzać, kiedy (i czy w ogóle) były używane, a jeśli któryś wpadnie w niepowołane ręce, unieważnić tylko ten jeden:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Strona kluczy API z trzema kluczami: Deploy pipeline, Nightly backup script i Status dashboard. Przy każdym są jego uprawnienia, data ostatniego użycia oraz przyciski edycji i unieważnienia" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Podobnie jak asystenci, klucze nie mogą zrobić nic związanego z rozliczeniami ani bezpieczeństwem Twojego konta.
+
+W dokumentacji jest [poradnik instalowania aplikacji](/docs/developer-api/install-an-app) i lista [wszystkich endpointów](/docs/developer-api/endpoints), a do tego [specyfikacja OpenAPI](/developer-api-openapi.yaml) do wygenerowania klienta. Istniejące klucze trzeba zaktualizować, zanim uzyskają dostęp do kopii zapasowych i dedykowanych adresów IPv4 (jeśli klucz może podłączać domeny do Twoich aplikacji, może też dodawać przekierowania). Klucze utworzone przed 3 listopada nie mogą nic zrobić, dopóki ich nie edytujesz i nie wybierzesz dla nich jakichś uprawnień.
+
+## Twórz kopie tylko niektórych aplikacji i folderów
+
+[Nasze kopie zapasowe](/blog/launch-week-2-day-3-backups) (uruchomiliśmy je w środę) zawsze obejmowały cały Appbox, więc drugi Appbox potrzebował miejsca na wszystko. Teraz możesz określić, które aplikacje i foldery ma obejmować kopia, i wykluczyć rzeczy, które możesz po prostu pobrać ponownie (np. bibliotekę multimediów).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Opcja Co ma obejmować kopia ustawiona na Wybrane aplikacje i foldery, z zaznaczoną jedną aplikacją oraz folderami Documents i Photos" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Wejdź do Appboxa, otwórz **Kopie zapasowe** i dodaj miejsce docelowe albo edytuj harmonogram, który już masz. Zaznacz **Wybrane aplikacje i foldery** w sekcji **Co ma obejmować kopia**, a potem wskaż odpowiednie aplikacje i foldery.
+
+Kopia obejmuje wtedy tylko własne dane aplikacji. Jeśli aplikacja przechowuje pliki gdzie indziej (np. Twoje zdjęcia są w `storage/Photos`), musisz wybrać także ten folder. Aplikacje zainstalowane później trzeba potem dodać ręcznie.
+
+Możesz mieć kilka harmonogramów (np. jedna aplikacja co godzinę i cały Appbox co tydzień). Każdy przechowuje własną kopię, więc jeśli coś obejmują oba, zajmie miejsce dwa razy. Jeśli kopia obejmuje tylko niektóre aplikacje i foldery, możesz przywrócić pojedyncze pliki albo całą aplikację, ale nie cały Appbox. Więcej na ten temat jest w [dokumentacji](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Potrzebujesz do tego drugiego Appboxa. Jeśli go nie masz, z kodem [BACKUP30](/blog/launch-week-2-day-3-backups#30-zniżki-na-drugi-appbox) dostaniesz 30% zniżki przez pierwsze 3 miesiące (oferta wygasa z końcem niedzieli 10 stycznia).
+
+## To już cały Launch Week 2
+
+Jeśli coś Ci umknęło:
+
+- [Dzień 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): nowa strona Appbox i logowanie kluczem dostępu
+- [Dzień 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedykowane adresy IPv4 i Coolify
+- [Dzień 3](/blog/launch-week-2-day-3-backups): szyfrowane kopie zapasowe
+- [Dzień 4](/blog/launch-week-2-day-4-domains-network-windows-10): domeny główne i przekierowania, VPS z Windows 10 i ulepszenia sieci
+- Dzień 5: asystenci AI, API dla deweloperów i wybór tego, co obejmuje kopia zapasowa
+
+Dziękujemy, że jesteś z nami w tym tygodniu. Daj nam znać na [GitHub Discussions](https://github.com/appbox-co/appbox/discussions), jeśli chcesz, żebyśmy coś zbudowali, albo jeśli coś z powyższego nie działa tak, jak Twoim zdaniem powinno.
+
+Powodzenia w nowym roku od nas wszystkich w Appbox!

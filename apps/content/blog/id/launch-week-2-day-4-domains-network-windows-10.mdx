@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2 Hari 4 - Domain utama, VPS Windows 10, dan upgrade jaringan"
+date: 2026-12-31 10:00:00
+excerpt: "Hari 4 Launch Week 2. Host aplikasi di domain utama Anda, instal VPS Windows 10, dan baca apa saja yang sudah kami upgrade di jaringan kami tahun ini."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2 Hari 4: Domain utama, VPS Windows 10, dan upgrade jaringan
+
+Ada 3 hal baru untuk Hari 4. Sekarang Anda bisa meng-host aplikasi di domain utama Anda, ada VPS Windows 10 yang bisa Anda instal, dan kami sudah menghubungkan jaringan kami ke 6 internet exchange lagi serta satu penyedia tambahan.
+
+## Host aplikasi di domain utama Anda
+
+Sekarang Anda bisa meng-host situs Anda langsung di `example.com` (sebelumnya harus di subdomain, misalnya `blog.example.com` atau `www.example.com`). Ini berlaku untuk semua web app di App Store yang berjalan di container, misalnya WordPress, Discourse, Nextcloud, atau situs yang Anda buat sendiri dengan Nginx & PHP. Ini juga bisa dipakai di VPS Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux, atau AlmaLinux.
+
+Saat menginstal aplikasi, pilih **Domain Custom**, domain Anda, lalu **Langsung di example.com** sebagai alamatnya. Setelah itu, tambahkan record A di penyedia domain Anda sesuai petunjuk. Sertifikat HTTPS-nya kami yang sediakan.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Menginstal aplikasi dengan “Domain Custom” terpilih dan “Langsung di example.com” sebagai alamatnya" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Untuk sebagian besar aplikasi, Anda memilih ini saat menginstal. Jadi, Anda tidak bisa memindahkan aplikasi yang sudah ada ke domain utama, tetapi Anda bisa mengalihkan domain utama ke aplikasi itu. Di VPS Linux, Anda bisa menambahkannya kapan saja di bawah **Domain Custom** di halaman VPS. VPS di-restart begitu sertifikatnya siap, atau Anda bisa menghapus centangnya dan me-restart sendiri nanti dari halaman VPS. Kami juga menampilkan konfigurasi Nginx atau Apache yang perlu ditambahkan ke VPS itu.
+
+Pengalihan bisa dipakai untuk domain apa pun milik Anda, jadi kegunaannya lebih dari sekadar mengarahkan `www.example.com` ke `example.com`. Jika Anda juga punya `example.net`, Anda bisa mengarahkannya ke `example.com`, atau mengarahkan `photos.example.org` ke aplikasi Anda di `immich.mybox.appboxes.co`. Bagian URL selebihnya dipertahankan (`example.net/blog` membuka `example.com/blog`), jadi jika Anda sudah berganti nama domain, tautan lama tetap berfungsi.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Empat pengalihan di sebuah aplikasi: www.example.com ke example.com, example.net ke example.com, photos.example.org ke immich.mybox.appboxes.co, dan old.mybox.appboxes.co ke new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Untuk menambahkannya, klik **Tambah Pengalihan** di halaman aplikasi, pilih domain dan tujuannya, lalu tambahkan record A yang ditampilkan. Kami juga menyediakan sertifikat HTTPS untuk pengalihan. Anda bisa menambahkan hingga 10 per aplikasi, dan tujuannya harus aplikasi atau domain Anda sendiri di Appbox, bukan situs web yang di-host di tempat lain. Anda juga bisa menambahkannya ke VPS (termasuk Windows), dan VPS tidak di-restart karenanya.
+
+Anda juga bisa mengalihkan alamat Appbox Anda, misalnya `old.mybox.appboxes.co` ke `new.mybox.appboxes.co` jika Anda menginstal ulang aplikasi dengan nama lain. Untuk ini, kami yang menambahkan record DNS-nya. Ini hanya berlaku untuk alamat di Appbox tempat aplikasi itu berada, dan tidak untuk `mybox.appboxes.co` itu sendiri.
+
+Jika Anda meng-host beberapa situs kecil, Anda tidak lagi memerlukan satu aplikasi dan app slot untuk setiap situs. Sekarang Anda bisa menambahkan beberapa domain ke Nginx & PHP 8.3 (versi 1.24 atau lebih baru) dan Lamp Stack. Klik **Tambah Domain** di halaman aplikasi, lalu tambahkan subdomain atau domain utama Anda untuk setiap situs (bisa juga subdomain dari Appbox Anda, misalnya `blog.mybox.appboxes.co`). Kami menyediakan sertifikat HTTPS dan konfigurasi yang perlu ditambahkan untuk masing-masing domain, lalu Anda me-restart aplikasinya.
+
+Ada [dokumentasi](/docs/platform/base-domains-and-redirects) tentang domain utama dan pengalihan, termasuk apa yang harus dilakukan jika pemeriksaan DNS gagal.
+
+## Windows 10 Pro VPS
+
+Pada bulan Maret kami meluncurkan [VPS Windows 11](/apps/windows-11-pro-vps). Beberapa software masih memerlukan Windows 10, jadi sekarang Anda juga bisa [menginstal Windows 10](/apps/windows-10-pro-vps) dan mendapat desktop lengkap dengan hak admin. Anda mengaksesnya lewat Remote Desktop (detailnya ada di halaman aplikasi) atau di browser lewat tab **Console**. File Appbox Anda ada di drive `Z:`, jadi Anda bisa membuka file dari aplikasi lain di Windows, dan program yang berjalan di sana tetap berjalan saat Anda mematikan komputer sendiri.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Desktop Windows 10 Pro di VPS Appbox" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+VPS ini punya 6 CPU dan memori 12 GB serta memakai 10 app slot. Jika itu tidak cukup, Anda bisa menambahkan slot boost (CPU dan memori bertambah 10% untuk setiap slot).
+
+Beberapa hal yang perlu diketahui sebelum menginstalnya:
+
+- Microsoft mengakhiri dukungan standar untuk Windows 10 pada 14 Oktober 2025, dan image ini berisi pembaruan standar terakhir, yang dirilis pada hari itu. Untuk pembaruan keamanan setelahnya, Anda memerlukan Extended Security Updates dari Microsoft, yang harus Anda urus sendiri dengan mereka.
+- Anda juga memerlukan lisensi Windows 10 Pro sendiri.
+- VPS ini memerlukan paket NG-18000 atau yang lebih besar, sama seperti Windows 11.
+- Definisi antivirus di image ini sudah lama, jadi perbarui itu dulu di Keamanan Windows.
+
+Jika software Anda bisa berjalan di Windows 11, gunakan VPS Windows 11 saja.
+
+## Upgrade jaringan
+
+Pada November 2025 kami beralih ke router kami sendiri dan terhubung ke AMS-IX, salah satu internet exchange terbesar, dengan koneksi 100G. Sejak Juli tahun ini kami sudah terhubung ke 6 internet exchange lain, dan salah satunya (Frys-IX) juga 100G.
+
+Di internet exchange, berbagai jaringan saling terhubung secara langsung, tidak lewat jaringan lain (yang harus dibayar untuk membawa traffic-nya). Jika Anda melakukan streaming atau mengunduh konten dari Appbox Anda, atau orang lain mengakses situs web yang di-host di sana, traffic itu bisa langsung mengalir dari kami ke jaringan yang dituju. Sebelum kami punya jaringan sendiri, tidak ada traffic yang mengalir seperti itu, karena semuanya lewat satu penyedia. Pada awal Agustus, 29% traffic yang keluar dari Appbox mengalir langsung, dan sekarang 39%.
+
+Sisanya lewat penyedia transit, yang kami bayar untuk membawa traffic ke tujuan mana pun yang tidak terhubung langsung dengan kami. Pada bulan Juli kami menambah satu lagi, yaitu sebuah jaringan Tier 1, jadi sekarang kami punya 3. Sejak itu, rata-rata kami mengirim sekitar 15% lebih banyak traffic daripada bulan-bulan sebelumnya. Pada saat puncak, traffic yang kami kirim sekarang lebih dari 125% di atas batas koneksi lama kami.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Traffic keluar tertinggi kami lebih dari 125% di atas batas koneksi lama kami. Appbox sekarang punya 7 internet exchange dan 3 penyedia transit." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Memiliki jaringan sendiri juga yang memungkinkan kami membuat hal seperti [alamat IPv4 dedicated](/blog/launch-week-2-day-2-dedicated-ipv4) yang kami luncurkan hari Selasa. Anda tidak perlu melakukan apa pun untuk semua ini, karena aplikasi Anda sudah memakainya.
+
+Selamat Tahun Baru dari kami semua di Appbox! Sampai jumpa lagi di sini besok untuk Hari 5.

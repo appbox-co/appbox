@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2 Día 3 - Copias de seguridad cifradas para tu Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Día 3 de Launch Week 2. Ahora puedes programar copias de seguridad cifradas de un Appbox a otro y después restaurar unos pocos archivos, una app o todo. Hasta el 10 de enero, un segundo Appbox tiene un 30 % de descuento durante 3 meses."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2 Día 3: Copias de seguridad cifradas
+
+Ahora puedes programar copias de seguridad cifradas de un Appbox a otro y restaurarlas por tu cuenta, sin abrir ningún ticket. Incluyen tus apps y tus archivos, y también cualquier VPS que tengas en el Appbox. Si tienes más de un Appbox, no tienen ningún coste adicional, y tampoco ocupan un App Slot. Lo que sí ocupan es espacio en ese otro Appbox.
+
+Por ahora solo puedes hacer las copias en otro Appbox, pero en el futuro añadiremos opciones para hacerlas en un almacenamiento externo. Si solo tienes uno, tenemos un código con un [30 % de descuento en un segundo Appbox](#30-de-descuento-en-un-segundo-appbox) durante sus 3 primeros meses.
+
+## Tus copias de seguridad están cifradas
+
+Todo el contenido de una copia se cifra antes de enviarse al otro Appbox y sigue cifrado allí, incluidos los nombres de tus archivos. Los archivos que se guardan allí no se pueden leer por sí solos. Para esto usamos una herramienta de código abierto llamada [Restic](https://restic.net/), que cifra todas las copias, así que no tienes que hacer nada para activarlo.
+
+## Para qué puedes usarlas
+
+Si borras algo por error (p. ej., una carpeta), puedes mirar la última copia, seleccionar esa carpeta y nosotros pondremos una copia de ella en tu almacenamiento.
+
+Del mismo modo, si cambias algo en una app y te arrepientes, puedes restaurar sus datos tal y como estaban ayer. También puedes hacerlo con un VPS, y en ese caso restauramos el disco entero, incluido todo lo que hayas instalado en él. Como último recurso, puedes restaurar el Appbox entero.
+
+## Configura una programación
+
+1. Abre el Appbox del que quieras hacer copias y haz clic en **Copias de seguridad**.
+2. Haz clic en **Añadir un destino** y selecciona el otro Appbox, el que guardará las copias.
+3. Elige si quieres hacer la copia cada hora, cada día o cada semana.
+4. Decide cuántas copias diarias, semanales y mensuales quieres conservar.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Elección del Appbox en el que se hará la copia y de una programación diaria" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+También puedes hacer clic en **Hacer copia ahora** en cualquier momento (p. ej., antes de hacer un cambio grande en una app).
+
+La primera copia lo incluye todo. Las siguientes solo guardan los cambios, así que son más pequeñas y rápidas.
+
+## Restaura lo que necesites
+
+Cada copia completada es un punto desde el que puedes restaurar. Haz clic en **Restaurar** junto a ella y decide qué quieres restaurar.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Elección entre restaurar archivos y carpetas, una app o todo el Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Archivos y carpetas: ponemos una copia en una carpeta nueva de tu almacenamiento. Esto no afecta a nada de lo que hay ahora en el Appbox ni lo reemplaza, y tus apps siguen funcionando.
+- Una app: detenemos la app, restauramos sus datos y la reiniciamos si estaba en marcha. Usa esta opción también para un VPS.
+- Todo el Appbox: tu carpeta Inicio y las apps incluidas en la copia vuelven a estar como estaban.
+
+Las dos últimas opciones reemplazan los datos actuales de la app o del Appbox y no se pueden deshacer. Las apps se quedan en la versión que tienen ahora. Si solo necesitas un archivo, usa la primera opción. Si las apps no arrancan bien después de una restauración, volvemos a dejarlo todo como estaba antes.
+
+## 30 % de descuento en un segundo Appbox
+
+En [tu segundo Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) puedes usar el código **BACKUP30** para tener un 30 % de descuento durante los 3 primeros meses de cualquier plan con facturación mensual. Después pagas el precio completo. Puedes cancelar en cualquier momento antes de eso.
+
+Solo se puede usar una vez por cliente y es válido hasta el domingo 10 de enero de 2027 inclusive. Tienes que haber [iniciado sesión en facturación](https://billing.appbox.co/clientarea.php) para usarlo, ya que es para clientes existentes.
+
+Elige un plan que tenga espacio para una copia completa, para las copias más antiguas que quieras conservar y para al menos 8 GiB libres. Las copias se detienen cuando solo quedan 8 GiB libres en el segundo Appbox.
+
+Ponemos tu nuevo segundo Appbox en otro servidor siempre que haya alguno con espacio.
+
+## Antes de depender de ellas
+
+Las apps siguen funcionando mientras se hace la copia, así que puede que una base de datos con mucha actividad se copie en mitad de un cambio. Si es una base de datos importante, prepara también una exportación, y la copia incluirá ese archivo. La copia de un VPS es una instantánea de su disco tal y como estaba en ese momento. Al restaurarla, el VPS arranca como si hubieras cortado la corriente y la hubieras vuelto a dar.
+
+Si ya tienes dos Appboxes, puede que estén en el mismo servidor o en el mismo centro de datos. Deberías tener una copia en otro sitio de todo lo que sea esencial y no puedas recuperar de otra forma.
+
+Prueba a restaurar un archivo antes de que te haga falta. No afecta a nada más del Appbox.
+
+En la [documentación](/docs/platform/backups) se explican todos los detalles y qué hacer si una copia no funciona.
+
+Nos vemos aquí mañana para el Día 4.
