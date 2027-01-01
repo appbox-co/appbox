@@ -203,90 +203,27 @@ function getServerDirectUrl(serverName: string, endpoint: string): string {
   return `https://${host}/v1`
 }
 
-const serverTokens = new Map<
-  string,
-  { token: Promise<string>; renewAt: number }
->()
-
-/**
- * The token this browser shows one server. Servers don't get the session
- * cookie: customers' apps answer on the same host names, and the browser would
- * send it to them too.
- *
- * It is renewed halfway through its life, because a server only looks at it
- * once it has the whole request, and an upload can take minutes.
- */
-export function getServerToken(serverName: string): Promise<string> {
-  const known = serverTokens.get(serverName)
-  if (known && Date.now() < known.renewAt) return known.token
-
-  const entry = {
-    renewAt: Infinity,
-    token: apiPost<{ token: string; expires_in: number }>(
-      "users/session/server",
-      { server: serverName }
-    ).then(
-      ({ token, expires_in }) => {
-        entry.renewAt = Date.now() + (expires_in * 1000) / 2
-        return token
-      },
-      (error: unknown) => {
-        serverTokens.delete(serverName)
-        throw error
-      }
-    )
-  }
-  serverTokens.set(serverName, entry)
-  return entry.token
-}
-
-async function serverFetch<T>(
+export async function serverApiGet<T>(
   serverName: string,
   endpoint: string,
-  { params, ...fetchOptions }: FetchOptions
+  options: FetchOptions = {}
 ): Promise<T> {
+  const { params, ...fetchOptions } = options
   const url = new URL(`${getServerDirectUrl(serverName, endpoint)}/${endpoint}`)
   if (params) {
     Object.entries(params).forEach(([key, value]) =>
       url.searchParams.append(key, value)
     )
   }
-  const send = async () =>
-    fetch(url.toString(), {
-      ...fetchOptions,
-      credentials: "omit",
-      headers: {
-        Accept: "application/json",
-        ...fetchOptions.headers,
-        Authorization: `Bearer ${await getServerToken(serverName)}`
-      }
-    })
-
-  let response = await send()
-  if (response.status === 401) {
-    // The token ran out or the session ended. If it ended, the API refuses to
-    // give out another token.
-    serverTokens.delete(serverName)
-    response = await send()
-    if (response.status === 401) {
-      // The API just gave out this token, so the session is fine. Passing the
-      // server's 401 on would sign the user out (see TanstackQueryProvider).
-      throw new ApiError(
-        502,
-        "Bad Gateway",
-        "This server didn't accept your session. Please try again later."
-      )
+  const response = await fetch(url.toString(), {
+    ...fetchOptions,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      ...fetchOptions.headers
     }
-  }
+  })
   return handleResponse<T>(response)
-}
-
-export async function serverApiGet<T>(
-  serverName: string,
-  endpoint: string,
-  options: FetchOptions = {}
-): Promise<T> {
-  return serverFetch<T>(serverName, endpoint, options)
 }
 
 export async function serverApiPost<T>(
@@ -295,12 +232,25 @@ export async function serverApiPost<T>(
   body?: unknown,
   options: FetchOptions = {}
 ): Promise<T> {
-  return serverFetch<T>(serverName, endpoint, {
+  const { params, ...fetchOptions } = options
+  const url = new URL(`${getServerDirectUrl(serverName, endpoint)}/${endpoint}`)
+  if (params) {
+    Object.entries(params).forEach(([key, value]) =>
+      url.searchParams.append(key, value)
+    )
+  }
+  const response = await fetch(url.toString(), {
     method: "POST",
-    ...options,
-    headers: { "Content-Type": "application/json", ...options.headers },
+    ...fetchOptions,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...fetchOptions.headers
+    },
     body: body ? JSON.stringify(body) : undefined
   })
+  return handleResponse<T>(response)
 }
 
 export async function serverApiDelete<T>(
@@ -308,7 +258,50 @@ export async function serverApiDelete<T>(
   endpoint: string,
   options: FetchOptions = {}
 ): Promise<T> {
-  return serverFetch<T>(serverName, endpoint, { method: "DELETE", ...options })
+  const { params, ...fetchOptions } = options
+  const url = new URL(`${getServerDirectUrl(serverName, endpoint)}/${endpoint}`)
+  if (params) {
+    Object.entries(params).forEach(([key, value]) =>
+      url.searchParams.append(key, value)
+    )
+  }
+  const response = await fetch(url.toString(), {
+    method: "DELETE",
+    ...fetchOptions,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      ...fetchOptions.headers
+    }
+  })
+  return handleResponse<T>(response)
+}
+
+export async function serverApiPatch<T>(
+  serverName: string,
+  endpoint: string,
+  body?: unknown,
+  options: FetchOptions = {}
+): Promise<T> {
+  const { params, ...fetchOptions } = options
+  const url = new URL(`${getServerDirectUrl(serverName, endpoint)}/${endpoint}`)
+  if (params) {
+    Object.entries(params).forEach(([key, value]) =>
+      url.searchParams.append(key, value)
+    )
+  }
+  const response = await fetch(url.toString(), {
+    method: "PATCH",
+    ...fetchOptions,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...fetchOptions.headers
+    },
+    body: body ? JSON.stringify(body) : undefined
+  })
+  return handleResponse<T>(response)
 }
 
 /**
@@ -321,11 +314,24 @@ export async function serverApiUpload<T>(
   formData: FormData,
   options: FetchOptions = {}
 ): Promise<T> {
-  return serverFetch<T>(serverName, endpoint, {
+  const { params, ...fetchOptions } = options
+  const url = new URL(`${getServerDirectUrl(serverName, endpoint)}/${endpoint}`)
+  if (params) {
+    Object.entries(params).forEach(([key, value]) =>
+      url.searchParams.append(key, value)
+    )
+  }
+  const response = await fetch(url.toString(), {
     method: "POST",
-    ...options,
+    ...fetchOptions,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      ...fetchOptions.headers
+    },
     body: formData
   })
+  return handleResponse<T>(response)
 }
 
 export { ApiError }

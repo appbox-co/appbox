@@ -3,8 +3,7 @@ import type { WsMessage } from "./types"
 export type WsEventHandler = (message: WsMessage) => void
 
 interface WsClientOptions {
-  /** Asked for again on every connection, for a token in it that expires. */
-  url: () => string | Promise<string>
+  url: string
   onMessage?: WsEventHandler
   onConnect?: () => void
   onDisconnect?: () => void
@@ -13,6 +12,7 @@ interface WsClientOptions {
 
 export class WsClient {
   private ws: WebSocket | null = null
+  private url: string
   private handlers: Map<string, Set<WsEventHandler>> = new Map()
   private globalHandlers: Set<WsEventHandler> = new Set()
   private reconnectAttempts = 0
@@ -25,20 +25,19 @@ export class WsClient {
 
   constructor(options: WsClientOptions) {
     this.options = options
+    this.url = options.url
   }
 
   get isConnected(): boolean {
     return this._isConnected
   }
 
-  async connect(): Promise<void> {
+  connect(): void {
     if (this.ws?.readyState === WebSocket.OPEN) return
     this.isIntentionallyClosed = false
 
     try {
-      const url = await this.options.url()
-      if (this.isIntentionallyClosed) return
-      this.ws = new WebSocket(url)
+      this.ws = new WebSocket(this.url)
 
       this.ws.onopen = () => {
         this._isConnected = true
@@ -69,7 +68,7 @@ export class WsClient {
         // onclose will fire after onerror
       }
     } catch {
-      if (!this.isIntentionallyClosed) this.scheduleReconnect()
+      this.scheduleReconnect()
     }
   }
 
@@ -141,7 +140,7 @@ export class WsClient {
     this.reconnectAttempts++
     this.reconnectTimer = setTimeout(() => {
       this.options.onReconnect?.()
-      void this.connect()
+      this.connect()
     }, delay)
   }
 
