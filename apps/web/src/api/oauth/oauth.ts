@@ -12,9 +12,10 @@ export interface OAuthConsentRequest {
   id: string
   client: {
     client_id: string
-    /** Comes from the client itself, so it is never verified. */
+    /** Comes from the client itself. Only trust it when `verified` is true. */
     name: string
     kind: OAuthClientKind
+    /** The client is certain to be the app it names. */
     verified: boolean
     /** Host the browser returns to, or `scheme:` for a custom URL scheme. */
     redirect_host: string
@@ -47,6 +48,8 @@ export interface OAuthGrant {
   client_id: string
   client_name: string
   client_kind: OAuthClientKind
+  /** The client is certain to be the app it names. */
+  client_verified: boolean
   resource: string
   scopes: string[]
   created_at: string
