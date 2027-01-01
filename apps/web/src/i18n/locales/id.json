@@ -1634,6 +1634,8 @@
       "anotherAppbox": "Appbox lain",
       "paused": "Dijeda",
       "expired": "Dihapus sesuai aturan retensi",
+      "covers": "Hanya {items}",
+      "coversGone": "{count, plural, other {# aplikasi yang tidak lagi terinstal}}",
       "showMore": "Tampilkan {count} lagi",
       "destinations": "Tujuan",
       "emptyTitle": "Belum ada cadangan",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox tujuan pencadangan",
         "destinationPlaceholder": "Pilih Appbox",
         "destinationHint": "Cadangan memakai penyimpanan di Appbox itu. Cadangan tidak memakai app slot.",
+        "what": "Yang dicadangkan",
+        "whatAll": "Seluruh Appbox",
+        "whatAllHint": "Folder Home dan semua aplikasi Anda, termasuk aplikasi yang Anda instal nanti.",
+        "whatSome": "Sebagian aplikasi dan folder",
+        "whatSomeHint": "Hanya aplikasi dan folder yang Anda pilih di sini.",
+        "loadingApps": "Memuat aplikasi Anda…",
+        "apps": "Aplikasi",
+        "appsHint": "Data milik aplikasi itu sendiri dicadangkan. Jika aplikasi menyimpan file di folder lain, seperti storage, pilih juga folder tersebut.",
+        "folders": "Folder",
+        "openFolder": "Folder saat ini",
+        "loadingFolders": "Memuat folder…",
+        "foldersFailed": "Folder ini tidak dapat dibuka. Coba lagi sebentar lagi.",
+        "noFolders": "Tidak ada folder di sini.",
+        "tooMany": "Anda dapat memilih hingga {max} aplikasi dan folder.",
         "schedule": "Jadwal",
         "frequency": "Seberapa sering",
         "hourly": "Setiap jam",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Pulihkan",
         "dialogDescription": "Dari cadangan yang dibuat pada {time} dan disimpan di {destination}.",
         "chooseLabel": "Yang akan dipulihkan",
+        "notWhole": "Cadangan ini hanya berisi sebagian aplikasi dan folder Anda, jadi Anda tidak dapat memulihkan seluruh Appbox darinya.",
         "mode": {
           "files": {
             "title": "File dan folder",
@@ -1863,6 +1880,7 @@
         "destination_full": "Ruang disk di Appbox tujuan hampir habis, sehingga aplikasinya dihentikan dan Appbox itu tidak dapat menerima cadangan ini. Bebaskan sebagian ruang di sana, lalu jalankan pencadangan lagi. Anda dapat memulihkan dari Appbox itu setelah aplikasinya berjalan.",
         "destination_too_small": "Ruang di Appbox tujuan tidak cukup untuk cadangan Appbox ini, jadi kami tidak memulainya. Bebaskan ruang yang cukup di sana untuk semua data ditambah 8 GiB, atau pindahkan Appbox tujuan ke paket yang lebih besar, lalu jalankan pencadangan lagi.",
         "destination_space_limit": "Kami menghentikan pencadangan ini karena ruang disk di Appbox tujuan hampir habis. Cadangan Anda sebelumnya di sana aman. Bebaskan ruang yang cukup di Appbox tujuan untuk data baru ditambah 8 GiB, lalu jalankan pencadangan lagi.",
+        "selection_incomplete": "Satu atau beberapa aplikasi atau folder dalam jadwal ini tidak dicadangkan karena sudah tidak ada atau merupakan tautan ke folder lain. Edit jadwal untuk mengubah apa yang dicadangkan.",
         "other": "Kode kesalahan {code}."
       }
     }

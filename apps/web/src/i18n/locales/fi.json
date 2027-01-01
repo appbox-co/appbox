@@ -1634,6 +1634,8 @@
       "anotherAppbox": "toinen Appbox",
       "paused": "Tauolla",
       "expired": "Poistettu säilytyssääntöjen mukaan",
+      "covers": "Vain {items}",
+      "coversGone": "{count, plural, one {# sovellus, joka ei ole enää asennettuna} other {# sovellusta, jotka eivät ole enää asennettuina}}",
       "showMore": "Näytä {count} lisää",
       "destinations": "Tallennuskohteet",
       "emptyTitle": "Ei vielä varmuuskopioita",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox, johon varmuuskopioidaan",
         "destinationPlaceholder": "Valitse Appbox",
         "destinationHint": "Varmuuskopiot käyttävät kyseisen Appboxin tallennustilaa. Ne eivät käytä sovellusslottia.",
+        "what": "Mitä varmuuskopioidaan",
+        "whatAll": "Koko Appbox",
+        "whatAllHint": "Kotikansiosi ja kaikki sovelluksesi, myös ne, jotka asennat myöhemmin.",
+        "whatSome": "Osa sovelluksista ja kansioista",
+        "whatSomeHint": "Vain tässä valitsemasi sovellukset ja kansiot.",
+        "loadingApps": "Ladataan sovelluksiasi…",
+        "apps": "Sovellukset",
+        "appsHint": "Sovelluksen omat tiedot varmuuskopioidaan. Jos se säilyttää tiedostoja muussa kansiossa, kuten storage, valitse myös se kansio.",
+        "folders": "Kansiot",
+        "openFolder": "Nykyinen kansio",
+        "loadingFolders": "Ladataan kansioita…",
+        "foldersFailed": "Tätä kansiota ei voitu avata. Yritä hetken päästä uudelleen.",
+        "noFolders": "Täällä ei ole kansioita.",
+        "tooMany": "Voit valita enintään {max} sovellusta ja kansiota.",
         "schedule": "Aikataulu",
         "frequency": "Kuinka usein",
         "hourly": "Joka tunti",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Palauta",
         "dialogDescription": "Varmuuskopiosta, joka on otettu {time}. Tallennuskohde: {destination}.",
         "chooseLabel": "Mitä palautetaan",
+        "notWhole": "Tässä varmuuskopiossa on vain osa sovelluksistasi ja kansioistasi, joten siitä ei voi palauttaa koko Appboxia.",
         "mode": {
           "files": {
             "title": "Tiedostot ja kansiot",
@@ -1863,6 +1880,7 @@
         "destination_full": "Tallennuskohteena olevan Appboxin levytila oli vähissä, joten sen sovellukset pysäytettiin eikä se voinut ottaa vastaan tätä varmuuskopiota. Vapauta siitä tilaa ja suorita varmuuskopiointi sitten uudelleen. Voit palauttaa tallennuskohteesta, kun sen sovellukset ovat käynnissä.",
         "destination_too_small": "Tallennuskohteena olevassa Appboxissa ei ole tarpeeksi tilaa tämän Appboxin varmuuskopiolle, joten emme aloittaneet varmuuskopiointia. Vapauta tallennuskohteesta tarpeeksi tilaa kaikille tiedoille ja lisäksi 8 GiB tai vaihda se suurempaan pakettiin, ja suorita varmuuskopiointi sitten uudelleen.",
         "destination_space_limit": "Pysäytimme tämän varmuuskopioinnin, koska tallennuskohteena olevan Appboxin levytila oli loppumassa. Aiemmat varmuuskopiosi siellä ovat tallessa. Vapauta tallennuskohteesta tarpeeksi tilaa uusille tiedoille ja lisäksi 8 GiB, ja suorita varmuuskopiointi sitten uudelleen.",
+        "selection_incomplete": "Yhtä tai useampaa tämän aikataulun sovellusta tai kansiota ei varmuuskopioitu, koska niitä ei enää ole tai ne ovat linkkejä toiseen kansioon. Muokkaa aikataulua, jos haluat muuttaa varmuuskopioitavia kohteita.",
         "other": "Virhekoodi {code}."
       }
     }

@@ -1634,6 +1634,8 @@
       "anotherAppbox": "een andere Appbox",
       "paused": "Gepauzeerd",
       "expired": "Verwijderd volgens de bewaarregels",
+      "covers": "Alleen {items}",
+      "coversGone": "{count, plural, one {# app die niet meer is geïnstalleerd} other {# apps die niet meer zijn geïnstalleerd}}",
       "showMore": "Nog {count} tonen",
       "destinations": "Bestemmingen",
       "emptyTitle": "Nog geen back-ups",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox waar de back-ups naartoe gaan",
         "destinationPlaceholder": "Kies een Appbox",
         "destinationHint": "Back-ups gebruiken opslag op die Appbox. Ze gebruiken geen appslot.",
+        "what": "Wat er in de back-up komt",
+        "whatAll": "Hele Appbox",
+        "whatAllHint": "Je Home-map en al je apps, ook de apps die je later installeert.",
+        "whatSome": "Sommige apps en mappen",
+        "whatSomeHint": "Alleen de apps en mappen die je hier kiest.",
+        "loadingApps": "Je apps worden geladen…",
+        "apps": "Apps",
+        "appsHint": "De eigen gegevens van een app komen in de back-up. Bewaart de app ook bestanden in een andere map, zoals storage, kies die map dan ook.",
+        "folders": "Mappen",
+        "openFolder": "Huidige map",
+        "loadingFolders": "Mappen worden geladen…",
+        "foldersFailed": "Deze map kon niet worden geopend. Probeer het zo nog eens.",
+        "noFolders": "Er staan hier geen mappen.",
+        "tooMany": "Je kunt maximaal {max} apps en mappen kiezen.",
         "schedule": "Schema",
         "frequency": "Hoe vaak",
         "hourly": "Elk uur",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Herstellen",
         "dialogDescription": "Uit de back-up van {time}, bewaard op {destination}.",
         "chooseLabel": "Wat je wilt herstellen",
+        "notWhole": "Deze back-up bevat maar een deel van je apps en mappen. Je kunt er dus niet je hele Appbox mee herstellen.",
         "mode": {
           "files": {
             "title": "Bestanden en mappen",
@@ -1863,6 +1880,7 @@
         "destination_full": "De Appbox die je als bestemming hebt gekozen, had weinig schijfruimte over. Daarom zijn de apps daarop gestopt en kon de Appbox deze back-up niet ontvangen. Maak daar ruimte vrij en voer de back-up dan opnieuw uit. Je kunt gegevens vanaf die Appbox herstellen zodra de apps daarop draaien.",
         "destination_too_small": "Op de Appbox die je als bestemming hebt gekozen, is niet genoeg ruimte voor een back-up van deze Appbox, dus we zijn er niet aan begonnen. Maak daar genoeg ruimte vrij voor alle gegevens plus 8 GiB of zet die Appbox over naar een groter pakket en voer de back-up dan opnieuw uit.",
         "destination_space_limit": "We hebben deze back-up gestopt omdat de Appbox die je als bestemming hebt gekozen, bijna geen schijfruimte meer had. Je eerdere back-ups daar zijn veilig. Maak op die Appbox genoeg ruimte vrij voor de nieuwe gegevens plus 8 GiB en voer de back-up dan opnieuw uit.",
+        "selection_incomplete": "Een of meer apps of mappen in dit schema zijn niet in de back-up opgenomen, omdat ze niet meer bestaan of links naar een andere map zijn. Bewerk het schema om te wijzigen wat er in de back-up komt.",
         "other": "Foutcode {code}."
       }
     }

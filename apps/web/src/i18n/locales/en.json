@@ -1633,6 +1633,8 @@
       "anotherAppbox": "another Appbox",
       "paused": "Paused",
       "expired": "Removed by retention",
+      "covers": "Only {items}",
+      "coversGone": "{count, plural, one {# app that isn't installed any more} other {# apps that aren't installed any more}}",
       "showMore": "Show {count} more",
       "destinations": "Destinations",
       "emptyTitle": "No backups yet",
@@ -1708,6 +1710,20 @@
         "destination": "Appbox to back up to",
         "destinationPlaceholder": "Choose an Appbox",
         "destinationHint": "Backups use storage on that Appbox. They don't use an app slot.",
+        "what": "What to back up",
+        "whatAll": "Whole Appbox",
+        "whatAllHint": "Your Home folder and all your apps, including apps you install later.",
+        "whatSome": "Some apps and folders",
+        "whatSomeHint": "Only the apps and folders you choose here.",
+        "loadingApps": "Loading your apps…",
+        "apps": "Apps",
+        "appsHint": "An app's own data is backed up. If it keeps files in another folder, such as storage, choose that folder too.",
+        "folders": "Folders",
+        "openFolder": "Current folder",
+        "loadingFolders": "Loading folders…",
+        "foldersFailed": "This folder couldn't be opened. Try again in a moment.",
+        "noFolders": "There are no folders in here.",
+        "tooMany": "You can choose up to {max} apps and folders.",
         "schedule": "Schedule",
         "frequency": "How often",
         "hourly": "Every hour",
@@ -1746,6 +1762,7 @@
         "dialogTitle": "Restore",
         "dialogDescription": "From the backup taken {time}, kept on {destination}.",
         "chooseLabel": "What to restore",
+        "notWhole": "This backup only has some of your apps and folders, so you can't restore the whole Appbox from it.",
         "mode": {
           "files": {
             "title": "Files and folders",
@@ -1862,6 +1879,7 @@
         "destination_full": "The destination Appbox was low on disk space, so its apps were stopped and it couldn't take this backup. Free up some space there, then run the backup again. You can restore from it once its apps are running.",
         "destination_too_small": "There isn't enough room on the destination Appbox for a backup of this Appbox, so we didn't start it. Free up enough space there for all the data plus 8 GiB, or move the destination to a bigger plan, then run the backup again.",
         "destination_space_limit": "We stopped this backup because the destination Appbox was running out of disk space. Your earlier backups there are safe. Free up enough space on it for the new data plus 8 GiB, then run the backup again.",
+        "selection_incomplete": "One or more apps or folders in this schedule weren't backed up, because they no longer exist or they're links to another folder. Edit the schedule to change what it backs up.",
         "other": "Error code {code}."
       }
     }

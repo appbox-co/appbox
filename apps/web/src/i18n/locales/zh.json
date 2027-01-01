@@ -1628,6 +1628,8 @@
       "anotherAppbox": "另一个 Appbox",
       "paused": "已暂停",
       "expired": "已按保留规则移除",
+      "covers": "仅 {items}",
+      "coversGone": "{count, plural, other {# 个已不再安装的应用}}",
       "showMore": "再显示 {count} 个",
       "destinations": "目的地",
       "emptyTitle": "还没有备份",
@@ -1703,6 +1705,20 @@
         "destination": "用于保存备份的 Appbox",
         "destinationPlaceholder": "选择 Appbox",
         "destinationHint": "备份会占用该 Appbox 的存储空间，但不占用 App Slot。",
+        "what": "备份内容",
+        "whatAll": "整个 Appbox",
+        "whatAllHint": "你的主目录和所有应用，包括以后安装的应用。",
+        "whatSome": "部分应用和文件夹",
+        "whatSomeHint": "仅备份你在这里选择的应用和文件夹。",
+        "loadingApps": "正在加载你的应用…",
+        "apps": "应用",
+        "appsHint": "会备份应用自身的数据。如果应用还在其他文件夹（例如 storage）中存放文件，请一并选择该文件夹。",
+        "folders": "文件夹",
+        "openFolder": "当前文件夹",
+        "loadingFolders": "正在加载文件夹…",
+        "foldersFailed": "无法打开此文件夹。请稍后重试。",
+        "noFolders": "这里没有文件夹。",
+        "tooMany": "最多可选择 {max} 个应用和文件夹。",
         "schedule": "备份计划",
         "frequency": "频率",
         "hourly": "每小时",
@@ -1741,6 +1757,7 @@
         "dialogTitle": "恢复",
         "dialogDescription": "来自 {time} 的备份，保存在 {destination} 上。",
         "chooseLabel": "要恢复的内容",
+        "notWhole": "此备份只包含你的部分应用和文件夹，因此无法用它恢复整个 Appbox。",
         "mode": {
           "files": {
             "title": "文件和文件夹",
@@ -1857,6 +1874,7 @@
         "destination_full": "目的地 Appbox 的磁盘空间不足，因此它的应用已被停止，它也无法接收此备份。请在该 Appbox 上释放一些空间，然后重新运行备份。该 Appbox 上的应用运行后，你就可以从那里恢复。",
         "destination_too_small": "目的地 Appbox 上没有足够的空间存放这台 Appbox 的备份，因此我们没有开始备份。请在目的地 Appbox 上释放足够存放所有数据的空间，再加上 8 GiB，或将它升级到更大的套餐，然后重新运行备份。",
         "destination_space_limit": "由于目的地 Appbox 的磁盘空间即将用完，我们停止了这次备份。你之前保存在那里的备份不受影响。请在目的地 Appbox 上释放足够存放新数据的空间，再加上 8 GiB，然后重新运行备份。",
+        "selection_incomplete": "此备份计划中有一个或多个应用或文件夹未备份，因为它们已不存在，或者是指向其他文件夹的链接。如需更改备份内容，请编辑此计划。",
         "other": "错误代码 {code}。"
       }
     }

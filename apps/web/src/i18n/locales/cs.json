@@ -1634,6 +1634,8 @@
       "anotherAppbox": "jiný Appbox",
       "paused": "Pozastaveno",
       "expired": "Odebráno podle pravidel uchovávání",
+      "covers": "Jen {items}",
+      "coversGone": "{count, plural, one {# aplikace, která už není nainstalovaná} few {# aplikace, které už nejsou nainstalované} many {# aplikace, které už nejsou nainstalované} other {# aplikací, které už nejsou nainstalované}}",
       "showMore": "Zobrazit ještě {count}",
       "destinations": "Cíle",
       "emptyTitle": "Zatím žádné zálohy",
@@ -1709,6 +1711,20 @@
         "destination": "Appbox, na který se má zálohovat",
         "destinationPlaceholder": "Vyberte Appbox",
         "destinationHint": "Zálohy využívají úložiště na cílovém Appboxu. App slot nezabírají.",
+        "what": "Co zálohovat",
+        "whatAll": "Celý Appbox",
+        "whatAllHint": "Vaše domovská složka a všechny aplikace, včetně těch, které nainstalujete později.",
+        "whatSome": "Některé aplikace a složky",
+        "whatSomeHint": "Jen aplikace a složky, které zde vyberete.",
+        "loadingApps": "Načítají se vaše aplikace…",
+        "apps": "Aplikace",
+        "appsHint": "Zálohují se vlastní data aplikace. Pokud ukládá soubory do jiné složky, například storage, vyberte i tuto složku.",
+        "folders": "Složky",
+        "openFolder": "Aktuální složka",
+        "loadingFolders": "Načítají se složky…",
+        "foldersFailed": "Tuto složku se nepodařilo otevřít. Zkuste to za chvíli znovu.",
+        "noFolders": "Nejsou tu žádné složky.",
+        "tooMany": "Můžete vybrat nejvýše {max} aplikací a složek.",
         "schedule": "Plán",
         "frequency": "Jak často",
         "hourly": "Každou hodinu",
@@ -1747,6 +1763,7 @@
         "dialogTitle": "Obnovení",
         "dialogDescription": "Ze zálohy vytvořené {time}, uložené na Appboxu {destination}.",
         "chooseLabel": "Co obnovit",
+        "notWhole": "Tato záloha obsahuje jen některé vaše aplikace a složky, takže z ní nelze obnovit celý Appbox.",
         "mode": {
           "files": {
             "title": "Soubory a složky",
@@ -1863,6 +1880,7 @@
         "destination_full": "Cílovému Appboxu docházelo místo na disku, takže jeho aplikace byly zastaveny a tuto zálohu nemohl přijmout. Uvolněte na něm místo a pak zálohu spusťte znovu. Obnovovat z něj můžete, až jeho aplikace poběží.",
         "destination_too_small": "Na cílovém Appboxu není dost místa pro zálohu tohoto Appboxu, proto jsme ji nespustili. Uvolněte na něm dost místa pro všechna data a k tomu 8 GiB, nebo ho převeďte na větší tarif, a pak zálohu spusťte znovu.",
         "destination_space_limit": "Tuto zálohu jsme zastavili, protože na cílovém Appboxu docházelo místo na disku. Vaše dřívější zálohy na něm jsou v bezpečí. Uvolněte na cílovém Appboxu dost místa pro nová data a k tomu 8 GiB a pak zálohu spusťte znovu.",
+        "selection_incomplete": "Některé aplikace nebo složky v tomto plánu se nezálohovaly, protože už neexistují nebo jsou to odkazy na jinou složku. Upravte plán a změňte, co se zálohuje.",
         "other": "Kód chyby {code}."
       }
     }
