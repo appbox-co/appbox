@@ -6,7 +6,7 @@ sort: 5
 launch: day_5
 ---
 
-The Appbox MCP server lets AI assistants work with your Appbox for you. Ask Claude to install Jellyfin and wait until it's running, or ask Cursor which of your apps are stopped. The assistant uses the [developer API](/docs/developer-api) on your behalf, with only the scopes you approve. You sign in with your Appbox account, so there's no API key to copy.
+The Appbox MCP server lets AI assistants work with your Appbox for you. Ask Claude to install Jellyfin and wait until it's running, or ask Cursor (now called Grok Build) which of your apps are stopped. The assistant uses the [developer API](/docs/developer-api) on your behalf, with only the scopes you approve. You sign in with your Appbox account, so there's no API key to copy.
 
 | What           | Value                                    |
 | -------------- | ---------------------------------------- |
@@ -61,7 +61,7 @@ Then start Claude Code, run `/mcp`, select **appbox** and choose **Authenticate*
 
 ## Cursor
 
-Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
+Grok Build still uses Cursor's file names. Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 
 ```json
 {
@@ -73,7 +73,7 @@ Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 }
 ```
 
-Open **Cursor Settings > Tools & MCP** and select **Connect** next to **appbox**. If Cursor's own browser doesn't show the Appbox sign-in page, copy the address into your usual browser.
+Open **Customize** in the sidebar, then **MCPs**, and connect **appbox** where it says it needs authentication. Older versions have the list under **Cursor Settings > Tools & MCP**. If Cursor's own browser doesn't show the Appbox sign-in page, copy the address into your usual browser. The **Connect** page still shows the app as Cursor.
 
 ## VS Code
 
