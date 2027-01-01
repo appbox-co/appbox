@@ -149,7 +149,7 @@ try {
   const out = await app.logout(
     post("/api/auth/logout", { cookie: `${own}=a.b.c` })
   )
-  assert.equal(calls[0].headers.Cookie, "authorization_token=a.b.c")
+  assert.equal(calls[0].headers.Authorization, "Bearer a.b.c")
   assert.match(
     out.headers.getSetCookie()[0],
     /^__Host-appbox_web=; .*Max-Age=0/

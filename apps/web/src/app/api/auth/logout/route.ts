@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
       await fetch(`${API_BASE_URL}/users/signout`, {
         method: "DELETE",
         headers: {
-          Cookie: `authorization_token=${incomingToken}`,
+          Authorization: `Bearer ${incomingToken}`,
           Accept: "application/json",
           "User-Agent": "Appbox-Web/2.0"
         }

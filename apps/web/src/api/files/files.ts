@@ -160,7 +160,7 @@ export async function deleteItem(
   return serverApiDelete<boolean>(serverName, filesEndpoint(cyloId, itemId))
 }
 
-/** Build the download URL for a file, which works for a few minutes (for window.open) */
+/** Build the download URL for a file, for window.open. Its token works for up to 30 minutes, on all of this server */
 export async function getDownloadUrl(
   serverName: string,
   cyloId: number,
