@@ -409,7 +409,7 @@ Takes `{ "domain_id": ..., "subdomain": "..." }` and returns `domain`, `availabl
 
 `DELETE /domains/{id}` · `domains:delete`
 
-Only base domains with no subdomains and no attached app can be deleted. Detach and delete the subdomains first. Platform domains can't be deleted.
+Only base domains with no app, subdomains or redirects on them can be deleted. Detach the subdomains from their apps and remove the redirects first. Platform domains can't be deleted.
 
 ## Dedicated IPv4
 
@@ -459,6 +459,8 @@ You order and cancel addresses in the dashboard. With the API you choose what th
 
 `POST /dedicated-ips/{id}/assign` · `dedicated_ips:write`
 
+The address must be unassigned. To move one that's in use, unassign it first, which needs `dedicated_ips:delete`.
+
 | Body field        | Required | Description                                                         |
 | ----------------- | -------- | ------------------------------------------------------------------- |
 | `appbox_id`       | Yes      | An Appbox in Amsterdam (AMS3).                                      |
@@ -468,7 +470,7 @@ You order and cancel addresses in the dashboard. With the API you choose what th
 Returns the address with two more fields, as do the primary and unassign requests:
 
 - `applied` is `false` when the server couldn't be told at once. It applies the change within ten minutes.
-- `vps_restart_needed` is `true` for a Linux VPS, which takes the change at its next restart. The API doesn't restart it for you. If `applied` is `false`, wait ten minutes before you do.
+- `vps_restart_needed` is `true` when a Linux VPS gains or loses an address of its own. It takes the change at its next restart, and the API doesn't restart it for you. Making an address primary never needs a restart. If `applied` is `false`, wait ten minutes before you do.
 
 A Docker app has the address within seconds, and a Windows VPS within about ten minutes.
 
