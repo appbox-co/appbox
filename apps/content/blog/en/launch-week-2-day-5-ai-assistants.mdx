@@ -1,94 +1,94 @@
 ---
-title: Launch Week 2 Day 5 - Connect Claude, ChatGPT and your editor to Appbox
+title: Launch Week 2 Day 5 - Manage your Appbox from Claude or ChatGPT
 date: 2027-01-01 10:00:00
 excerpt: Day 5 of Launch Week 2. Ask Claude, ChatGPT or your code editor to install apps, set up domains and back up your Appbox, using only the access you approve. You can also now back up just the apps and folders you choose.
 author_id: rid
 tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
 ---
 
-# Launch Week 2 Day 5: Connect Claude, ChatGPT and your editor to Appbox
+# Launch Week 2 Day 5: Manage your Appbox from Claude or ChatGPT
 
-Happy New Year! For the last day of Launch Week 2 you can connect an AI assistant to your Appbox and manage it by asking. You can also now back up only some of your apps and folders, rather than the entire Appbox.
+Happy New Year! On the final day of Launch Week 2 you can now connect an AI assistant to your Appbox and ask it to perform tasks for you. You can do this via Claude, ChatGPT, Claude Code, Cursor (now Grok Build) and VS Code, which connect to an MCP server we've set up at `https://mcp.appbox.co/mcp` (AI assistants use these to interact with other services).
 
-It works with Claude, ChatGPT, Claude Code, Cursor (now called Grok Build) and VS Code. They connect to our new MCP server (MCP is how AI assistants use other services) at `https://mcp.appbox.co/mcp`.
+You can also select which apps and folders of your Appbox you want backed up (previously it was all of it).
 
 ## What you can ask it to do
 
-You can ask for most of what you'd otherwise do in the dashboard, which includes the features we've launched this week. For example:
+You can ask it to do most things you'd otherwise do in the Appbox dashboard, including the new features we've released this week. E.g.
 
-- "Install Jellyfin and tell me when it's running."
-- "Which of my apps are stopped? Start them again."
-- "Install WordPress on `example.com`, and redirect `www.example.com` to it."
-- "Use my dedicated IPv4 address for Nextcloud only."
-- "Back up Immich to my other Appbox every night and keep the last 7."
-- "I deleted the Photos folder from my storage. Get it back from yesterday's backup."
+- "Install Jellyfin and let me know when that's done."
+- "What apps do I have stopped? Please start them."
+- "Install WordPress on `example.com` and set up a redirect from `www.example.com` to that."
+- "I only want to use my dedicated IPv4 address for Nextcloud."
+- "Every night, back up Immich to my second Appbox and keep the last 7."
+- "I've deleted the Photos folder from my storage. Please restore it from yesterday's backup."
 
-It can also restart, freeze, upgrade and uninstall apps, add boost slots, open custom ports on a dedicated IPv4 address, and edit the tables some apps have (e.g. mailboxes). When you want to use your own domain, it can check whether the DNS is set up correctly before it installs anything.
+It can also restart, freeze, upgrade or uninstall apps, add extra boost slots, open specific ports on your dedicated IPv4 address, and edit the tables some apps have (e.g. mailboxes). It can check that the DNS is in place first if you want to use your own domain.
 
-Files it gets back from a backup go into a new folder, so nothing you have now is overwritten.
+Any files it restores will be placed in a new folder so nothing you have now is overwritten. Restoring an app is different, as that replaces the app's current data.
 
-If an app needs a password and you don't give one, we generate it and don't show it to the assistant. You'll find it on the app's page in your dashboard.
+If an app requires a password you can provide one, otherwise we create one and don't show it to the assistant. It's listed on the app's page in the dashboard.
 
-There are a few things you still do yourself. Ordering anything (including a dedicated IPv4 address) is done in billing, restoring an entire Appbox is only in the dashboard, and an assistant can't touch your password, passkeys or 2FA.
+There are some things you still do yourself. You order things in billing (including a dedicated IPv4 address), and you can only restore an entire Appbox from the dashboard. It can't do anything with your password, passkeys or 2FA.
 
 ## You choose what it can access
 
-After you add our server to your assistant, it opens Appbox in your browser. You sign in there, so you don't need to create an API key or paste one into a chat. You then see what it has asked for:
+Once you've added our server to the assistant it takes you to Appbox in your browser. You sign in there, so you don't need to generate an API key and give it to the assistant. You then see a list of what it's asking for:
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude asking for five scopes: read the catalog, read apps, install apps, control apps and create backups. Install apps is marked as higher risk, and there are buttons to deny or approve" width="560" height="622" className="mt-8 mb-10" />
 </p>
 
-Most assistants start by asking to see your apps and the App Store, and can't change anything with that. You can untick these or add others. If you later ask for something it doesn't have access to, e.g. to uninstall an app, this page opens again with that added and you approve or deny it.
+Most assistants initially ask to see your apps and the App Store and nothing more. You can remove these or add others. If you then ask for something it doesn't have access to (e.g. to uninstall an app) it will take you back to this page and you can approve or deny it.
 
-Deleting and restoring are separate from the rest. You can let an assistant set up backups without allowing it to delete a schedule or restore an old backup over an app.
+Restoring and deleting are separate from this. You can allow an assistant to set up backups without letting it delete a schedule or restore an old backup over an app.
 
-Anything marked **Higher risk** needs a closer look. Installing apps is one of these, because many apps can read and change all the files on your Appbox. So is editing an app's tables, which can add an FTP login. Only allow them for an assistant you trust with your files.
+Items marked **Higher risk** need further consideration. Installing apps is one of these, as many apps can read and change all the files on your Appbox. So is editing an app's tables (this can add an FTP login). Only allow these for an assistant you trust with your files.
 
-Assistants usually ask you before they change or delete something. Read what it's about to do before you agree, as they do get things wrong, and leave out anything you wouldn't want it to do by mistake. Uninstalling an app deletes its data, for example.
+Assistants will generally ask you before they change something. Check what it's proposing to do before you agree, as they do get things wrong, and don't give it access to anything you wouldn't want done by mistake (e.g. uninstalling an app also deletes all of that app's data).
 
-Everything you've connected is listed under **Account > Connected apps**, along with when it last used your Appbox. Click **Revoke** and it loses access within 15 minutes. Any apps or logins it added are still there, so remove the ones you don't want.
+You can see everything you've connected under **Account > Connected apps**, including when it last used your Appbox. You can click **Revoke** to stop this (it takes up to 15 minutes). Any apps or logins it has created remain, so remove those you don't want.
 
 ## Connect your assistant
 
-The [docs](/docs/developer-api/mcp) have the steps for each one. In Claude you add it as a custom connector using the address above, and in Claude Code it's one command:
+There are instructions for each assistant in the [docs](/docs/developer-api/mcp). You add it in Claude as a custom connector pointing at the URL above. In Claude Code you just do:
 
 ```bash
 claude mcp add --transport http appbox https://mcp.appbox.co/mcp
 ```
 
-Then run `/mcp` in Claude Code, select **appbox** and choose **Authenticate**.
+Then do `/mcp` in Claude Code, select **appbox** and choose **Authenticate**.
 
 ## Or write your own scripts
 
-The MCP server uses our [developer API](/docs/developer-api), and you can use that directly with an API key. As of today it covers main domains, redirects, dedicated IPv4 addresses and backups too, so you could run a backup from a deploy script before each release.
+The MCP server is based on our [developer API](/docs/developer-api), and you can use that directly with an API key. As of today that also covers main domains, redirects, dedicated IPv4 addresses and backups (so you could run a backup as part of a deploy script).
 
-If you already have an API key, it doesn't get access to your backups or dedicated IPv4 addresses until you add that to the key. One that can already add domains to your apps can add redirects as well.
+If you already have a key, you need to add access to backups and dedicated IPv4 addresses before it can use them. A key that can add domains to an app can also add redirects.
 
 ## Back up only some apps and folders
 
-The [backups we launched on Wednesday](/blog/launch-week-2-day-3-backups) always covered the entire Appbox, so the second Appbox needed space for all of it. You can now choose which apps and folders to back up, and leave out things like a media library that you could download again.
+[Our backups](/blog/launch-week-2-day-3-backups) (we launched these on Wednesday) always backed up the full Appbox, so the second Appbox needed space for all of it. You can now specify which apps and folders you want backed up and exclude things you could otherwise re-download (e.g. a media library).
 
 <p align="center">
   <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="What to back up set to Some apps and folders, with one app and the Documents and Photos folders ticked" width="480" height="612" className="mt-8 mb-10" />
 </p>
 
-Open the Appbox, click **Backups**, and add a destination or edit a schedule you already have. Under **What to back up** select **Some apps and folders** and tick what you want.
+Go into the Appbox, select **Backups** and either add a destination or edit a schedule you already have. Select **Some apps and folders** under **What to back up** and choose the relevant apps and folders.
 
-This only backs up the app's own data. If an app keeps its files elsewhere (e.g. your photos are in `storage/Photos`), tick that folder too. Apps you install later aren't added by themselves.
+This only backs up the app's own data. Where an app stores its files elsewhere (e.g. your photos are in `storage/Photos`) you also need to select that folder. You then have to manually add any apps you install at a later date.
 
-You can have more than one schedule, such as one app every hour and the entire Appbox once a week. Each keeps its own copy, so anything in both takes up space twice. You can restore files or a single app from one of these backups, but not the entire Appbox. The [docs](/docs/platform/backups#back-up-only-some-apps-or-folders) cover this in more detail.
+You can have multiple schedules (e.g. one app hourly and the full Appbox weekly). Each keeps its own copy, so if something is covered by both it will take up space twice. When you've only backed up some apps and folders you can restore individual files or an entire app, but not the whole Appbox. There's more on this in the [docs](/docs/platform/backups#back-up-only-some-apps-or-folders).
 
-You need a second Appbox for backups. If you only have the one, you can get 30% off the first 3 months of a second one with code [BACKUP30](/blog/launch-week-2-day-3-backups#30-off-a-second-appbox), which is valid until the end of Sunday 10 January.
+You do need a second Appbox for this. If you don't have one, you can get 30% off the first 3 months using code [BACKUP30](/blog/launch-week-2-day-3-backups#30-off-a-second-appbox) (this offer expires at the end of Sunday 10 January).
 
 ## That's Launch Week 2
 
 In case you missed any of it:
 
-- [Day 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): the new Appbox site, and signing in with a passkey
+- [Day 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): the new Appbox site and signing in with a passkey
 - [Day 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedicated IPv4 addresses and Coolify
 - [Day 3](/blog/launch-week-2-day-3-backups): encrypted backups
-- [Day 4](/blog/launch-week-2-day-4-domains-network-windows-10): main domains, redirects, a Windows 10 VPS and network upgrades
-- Day 5: AI assistants, the developer API and choosing what to back up
+- [Day 4](/blog/launch-week-2-day-4-domains-network-windows-10): main domains and redirects, a Windows 10 VPS and network upgrades
+- Day 5: AI assistants, the developer API and deciding what to back up
 
-Thanks for following along this week. If there's something you'd like us to build next, or something here doesn't work how you'd expect, let us know on [GitHub Discussions](https://github.com/appbox-co/appbox/discussions).
+Thanks for following along this week. Please let us know on [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) if there's something you'd like to see us build, or if any of the above doesn't do what you think it should.
