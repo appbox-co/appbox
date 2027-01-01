@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, 4. gün - Ana domainler, Windows 10 VPS ve ağ yükseltmeleri"
+date: 2026-12-31 10:00:00
+excerpt: "Launch Week 2'nin 4. günü. Uygulamaları ana domaininizde barındırın, Windows 10 VPS kurun ve bu yıl ağımızda neleri yükselttiğimizi okuyun."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, 4. gün: Ana domainler, Windows 10 VPS ve ağ yükseltmeleri
+
+Launch Week 2'nin 4. gününde 3 yeniliğimiz var. Artık uygulamaları ana domaininizde barındırabilirsiniz, kurabileceğiniz bir Windows 10 VPS var ve ağımızı 6 internet değişim noktasına ve bir sağlayıcıya daha bağladık.
+
+## Uygulamaları ana domaininizde barındırın
+
+Artık sitenizi doğrudan `example.com` adresinde barındırabilirsiniz (önceden bir subdomainde olması gerekiyordu, ör. `blog.example.com` veya `www.example.com`). Bu, Uygulama Mağazası'nda container içinde çalışan tüm web uygulamaları için geçerlidir, ör. WordPress, Discourse, Nextcloud veya Nginx & PHP kullanarak kendi yaptığınız bir site. Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux veya AlmaLinux VPS'te de çalışır.
+
+Uygulamayı kurarken **Özel Domain** seçeneğini, domaininizi ve ardından adres olarak **Doğrudan example.com** seçeneğini seçersiniz. Sonra domain sağlayıcınızda, size belirtildiği şekilde bir A kaydı eklersiniz. Bunun HTTPS sertifikasını biz sağlarız.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Özel Domain ve adres olarak Doğrudan example.com seçiliyken bir uygulamanın kurulması" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Çoğu uygulamada bunu kurulum sırasında seçersiniz, bu yüzden mevcut bir uygulamayı ana domaininize taşıyamazsınız, ancak ana domaininizi o uygulamaya yönlendirebilirsiniz. Linux VPS'te bunu istediğiniz zaman VPS'in sayfasındaki **Özel Domainler** altından ekleyebilirsiniz. VPS, sertifika hazır olduğunda yeniden başlar. Dilerseniz kutunun işaretini kaldırıp VPS'i daha sonra sayfasından kendiniz de yeniden başlatabilirsiniz. Ayrıca VPS'e eklemeniz gereken Nginx veya Apache yapılandırmasını da gösteririz.
+
+Yönlendirmeler size ait tüm domainlerde çalışır, yani bunları `www.example.com` adresini `example.com` adresine göndermekten fazlası için kullanabilirsiniz. `example.net` de sizinse onu `example.com` adresine veya `photos.example.org` adresini `immich.mybox.appboxes.co` adresindeki bir uygulamanıza gönderebilirsiniz. URL'nin geri kalanı korunur (`example.net/blog`, `example.com/blog` sayfasını açar), yani domain adınızı değiştirdiyseniz eski bağlantılar çalışmaya devam eder.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Bir uygulamadaki dört yönlendirme: www.example.com adresinden example.com adresine, example.net adresinden example.com adresine, photos.example.org adresinden immich.mybox.appboxes.co adresine ve old.mybox.appboxes.co adresinden new.mybox.appboxes.co adresine" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Yönlendirme eklemek için uygulamanın sayfasında **Yönlendirme Ekle** düğmesine tıklayın, domaini ve nereye gideceğini seçin, ardından size gösterilen A kaydını ekleyin. Bunların HTTPS sertifikasını da biz sağlarız. Uygulama başına en fazla 10 tane ekleyebilirsiniz ve bunların başka yerde barındırılan bir web sitesine değil, Appbox'taki kendi uygulamalarınızdan veya domainlerinizden birine gitmesi gerekir. Bunları VPS'e de ekleyebilirsiniz (Windows dahil) ve VPS bunlar için yeniden başlamaz.
+
+Appbox'ınızın adreslerini de yönlendirebilirsiniz. Örneğin bir uygulamayı başka bir adla yeniden kurduysanız `old.mybox.appboxes.co` adresini `new.mybox.appboxes.co` adresine yönlendirebilirsiniz. Bunların DNS kaydını biz ekleriz. Bu yalnızca uygulamanın bulunduğu Appbox'taki adreslerde çalışır, `mybox.appboxes.co` adresinin kendisinde çalışmaz.
+
+Birkaç küçük site barındırıyorsanız her biri için ayrı bir uygulamaya ve app slotuna ihtiyacınız kalmadı. Artık Nginx & PHP 8.3 (sürüm 1.24 veya üzeri) ve Lamp Stack'e birden fazla domain ekleyebilirsiniz. Uygulamanın sayfasında **Domain Ekle** düğmesine tıklayın ve her site için bir subdomain veya ana domaininizi ekleyin (bu, Appbox'ınızın bir subdomaini de olabilir, ör. `blog.mybox.appboxes.co`). HTTPS sertifikalarını ve her biri için eklenecek yapılandırmayı biz sağlarız, ardından siz uygulamayı yeniden başlatırsınız.
+
+Ana domainler ve yönlendirmeler hakkındaki bilgileri, DNS kontrolü başarısız olursa ne yapacağınız dahil, [dokümantasyonda](/docs/platform/base-domains-and-redirects) bulabilirsiniz.
+
+## Windows 10 Pro VPS
+
+Mart ayında bir [Windows 11 VPS](/apps/windows-11-pro-vps) yayınlamıştık. Bazı yazılımlar hâlâ Windows 10 gerektiriyor, bu yüzden artık [onu da kurabilir](/apps/windows-10-pro-vps) ve yönetici haklarına sahip tam bir masaüstü edinebilirsiniz. Buna Uzak Masaüstü ile (bilgiler uygulamanın sayfasındadır) veya tarayıcınızdan **Konsol** sekmesi üzerinden erişirsiniz. Appbox dosyalarınız `Z:` sürücüsündedir, yani diğer uygulamalarınızın dosyalarını Windows'ta açabilirsiniz. Üzerinde çalışan programlar, kendi bilgisayarınızı kapattığınızda da çalışmaya devam eder.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Bir Appbox VPS'inde Windows 10 Pro masaüstü" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+6 CPU'su ve 12 GB belleği var ve 10 app slotu kullanır. Bu yetmezse boost slotları ekleyebilirsiniz (her biri %10 daha fazla CPU ve bellek sağlar).
+
+Kurmadan önce bilmeniz gereken bazı şeyler:
+
+- Microsoft, Windows 10'un standart desteğini 14 Ekim 2025'te sonlandırdı ve imaj, o gün yayınlanan son standart güncellemeyi içeriyor. Bundan sonraki güvenlik güncellemeleri için Microsoft'un Genişletilmiş Güvenlik Güncelleştirmeleri (ESU) programına ihtiyacınız var ve bunu Microsoft ile sizin ayarlamanız gerekir.
+- Kendi Windows 10 Pro lisansınıza da ihtiyacınız var.
+- Windows 11'de olduğu gibi NG-18000 veya daha büyük bir plan gerektirir.
+- İmajdaki virüsten koruma tanımları eskidir, bu yüzden önce bunları Windows Güvenliği'nde güncelleyin.
+
+Yazılımınız Windows 11'de çalışıyorsa bunun yerine o VPS'i kullanın.
+
+## Ağ yükseltmeleri
+
+Kasım 2025'te kendi router'larımıza geçtik ve en büyük internet değişim noktalarından biri olan AMS-IX'e 100G ile bağlandık. Bu yılın temmuz ayından beri 6 değişim noktasına daha bağlandık. Bunlardan biri (Frys-IX) de 100G.
+
+Değişim noktalarında farklı ağlar, başka bir ağ üzerinden (ve trafiği taşıması için ona ödeme yaparak) değil, doğrudan birbirine bağlanır. Appbox'ınızdan içerik indiriyor veya çevrimiçi izliyorsanız ya da insanlar üzerinde barındırılan bir web sitesine erişiyorsa bu trafik bizden doğrudan ilgili ağa gidebilir. Kendi ağımız olmadan önce hiçbir trafik böyle gitmiyordu, çünkü her şey tek bir sağlayıcıdan geçiyordu. Ağustos başında Appbox'tan çıkan trafiğin %29'u böyle gidiyordu, şimdi bu oran %39.
+
+Geri kalanı, doğrudan bağlı olmadığımız tüm hedeflere trafiği taşımaları için ödeme yaptığımız transit sağlayıcılar üzerinden gider. Temmuzda bir sağlayıcı daha ekledik. Bu sağlayıcı bir Tier 1 ağ ve böylece artık 3 transit sağlayıcımız var. O zamandan beri, önceki aylara kıyasla ortalama yaklaşık %15 daha fazla trafik gönderdik. Artık en yoğun anlarda, eski bağlantımızın izin verdiğinden %125'i aşan oranda daha fazla trafik gönderiyoruz.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="En yüksek giden trafiğimiz, eski bağlantımızın izin verdiğinden %125'i aşan oranda daha fazla. Appbox'ın artık 7 internet değişim noktası ve 3 transit sağlayıcısı var." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Salı günü yayınladığımız [özel IPv4 adresleri](/blog/launch-week-2-day-2-dedicated-ipv4) gibi şeyleri yapabilmemizi sağlayan da kendi ağımızın olması. Bunların hiçbiri için bir şey yapmanız gerekmez, çünkü uygulamalarınız zaten bu ağı kullanıyor.
+
+Tüm Appbox ekibinden mutlu yıllar! Yarın 5. gün için yine burada görüşürüz.

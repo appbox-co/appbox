@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, ziua 5 - Administrează-ți Appbox-ul prin MCP din Claude, ChatGPT și altele"
+date: 2027-01-01 10:00:00
+excerpt: "Ziua 5 din Launch Week 2. Cere-i lui Claude, lui ChatGPT sau editorului tău de cod să instaleze aplicații, să configureze domenii și să facă backup la Appbox-ul tău, folosind doar accesul pe care îl aprobi. Poți face asta și din propriile scripturi, cu API-ul nostru pentru dezvoltatori, și poți face backup doar pentru aplicațiile și folderele pe care le alegi."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, ziua 5: Administrează-ți Appbox-ul prin MCP din Claude, ChatGPT și altele
+
+La mulți ani! Este ultima zi din Launch Week 2, iar acum poți conecta un asistent AI la Appbox-ul tău și îi poți cere să facă diverse lucruri pentru tine. Poți face asta din Claude, ChatGPT, Claude Code, Cursor (acum Grok Build), VS Code și altele, care se conectează la un server MCP pe care l-am pus la dispoziție la `https://mcp.appbox.co/mcp` (asistenții AI folosesc astfel de servere ca să interacționeze cu alte servicii).
+
+Lansăm și API-ul nostru pentru dezvoltatori, așa că poți face aceleași lucruri din propriile scripturi. Iar acum poți selecta aplicațiile și folderele din Appbox pentru care vrei să se facă backup (până acum se făcea pentru tot).
+
+## Ce îi poți cere să facă
+
+Îi poți cere să facă aproape tot ce ai face altfel în dashboardul Appbox, inclusiv cu noutățile pe care le-am lansat săptămâna aceasta. De exemplu:
+
+- „Instalează Jellyfin și anunță-mă când e gata.”
+- „Ce aplicații am oprite? Te rog să le pornești.”
+- „Instalează WordPress pe `example.com` și setează o redirecționare de la `www.example.com` către el.”
+- „Vreau să folosesc adresa mea IPv4 dedicată doar pentru Nextcloud.”
+- „Fă backup la Immich în fiecare noapte pe al doilea meu Appbox și păstrează ultimele 7.”
+- „Am șters folderul Photos din spațiul meu de stocare. Te rog să îl restaurezi din backupul de ieri.”
+
+Poate și să repornească, să înghețe, să actualizeze sau să dezinstaleze aplicații, să adauge sloturi de boost suplimentare, să deschidă anumite porturi pe adresa ta IPv4 dedicată și să editeze tabelele pe care le au unele aplicații (de exemplu, căsuțele poștale). Dacă vrei să folosești propriul domeniu, poate verifica mai întâi dacă DNS-ul este configurat.
+
+Fișierele pe care le restaurează ajung într-un folder nou, așa că nimic din ce ai acum nu este suprascris. Restaurarea unei aplicații este diferită, pentru că înlocuiește datele actuale ale aplicației.
+
+Dacă o aplicație are nevoie de o parolă, poți da una tu, altfel creăm noi una și nu i-o arătăm asistentului. O găsești pe pagina aplicației din dashboard.
+
+Unele lucruri le faci în continuare tu. Comenzile le dai în portalul de facturare (inclusiv pentru o adresă IPv4 dedicată), iar un Appbox întreg poate fi restaurat doar din dashboard. Asistentul nu poate face nimic cu parola, cheile de acces sau autentificarea ta cu doi factori.
+
+## Tu alegi ce poate accesa
+
+După ce adaugi serverul nostru în asistent, acesta te duce la Appbox în browser. Te autentifici acolo, așa că nu trebuie să generezi o cheie API și să i-o dai asistentului. Vezi apoi o listă cu ce cere:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude cere cinci permisiuni: citirea catalogului, citirea aplicațiilor, instalarea aplicațiilor, controlul aplicațiilor și crearea backupurilor. Instalarea aplicațiilor este marcată cu risc mai mare și există butoane pentru a refuza sau a aproba" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+La început, majoritatea asistenților cer doar să vadă aplicațiile tale și Magazinul de aplicații, nimic mai mult. Poți să le elimini pe acestea sau să adaugi altele. Dacă îi ceri apoi ceva la care nu are acces (de exemplu, să dezinstaleze o aplicație), trebuie să aprobi și asta pe această pagină. Unii asistenți te aduc singuri înapoi aici. La alții trebuie să reconectezi Appbox. Verifică dacă accesul suplimentar este bifat înainte să îl aprobi.
+
+Restaurarea și ștergerea se aprobă separat. Îi poți permite unui asistent să configureze backupuri fără să îl lași să șteargă o programare sau să restaureze un backup vechi peste o aplicație.
+
+La elementele marcate cu **Risc mai mare** trebuie să te gândești mai bine. Instalarea aplicațiilor este unul dintre ele, pentru că multe aplicații pot citi și modifica toate fișierele de pe Appbox. La fel este și editarea tabelelor unei aplicații (așa se poate adăuga un cont FTP). Acordă aceste permisiuni doar unui asistent căruia îi încredințezi fișierele tale.
+
+În general, asistenții te întreabă înainte să schimbe ceva. Verifică ce își propun să facă înainte să fii de acord, pentru că mai și greșesc, și nu le da niciun acces care le-ar permite să facă din greșeală ceva ce nu vrei să se întâmple (de exemplu, dezinstalarea unei aplicații șterge și toate datele ei).
+
+La **Cont > Aplicații conectate** poți vedea tot ce ai conectat, inclusiv când ți-a folosit ultima dată Appbox-ul. Poți apăsa **Revocă** ca să oprești accesul (durează până la 15 minute). Aplicațiile sau conturile de acces pe care le-a creat rămân, așa că elimină-le pe cele pe care nu le vrei.
+
+## Conectează-ți asistentul
+
+Găsești instrucțiuni pentru fiecare asistent în [documentație](/docs/developer-api/mcp). În Claude îl adaugi ca un conector personalizat care duce la URL-ul de mai sus. În Claude Code rulezi doar:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Apoi rulează `/mcp` în Claude Code, selectează **appbox** și alege **Authenticate**.
+
+## API-ul nostru pentru dezvoltatori
+
+Astăzi lansăm oficial și [API-ul nostru pentru dezvoltatori](/docs/developer-api). Există din noiembrie, dar nu l-am anunțat niciodată. Îl poți folosi ca să îți administrezi Appbox-ul programatic, adică dintr-un script, dintr-un pipeline CI/CD sau din orice altceva care poate face o cerere HTTP (și serverul MCP este construit pe el).
+
+De exemplu, într-un deployment poți reporni o aplicație sau o poți trece la o versiune nouă. Poți și să faci un backup înainte de o modificare majoră, să creezi un cont FTP și o căsuță poștală pentru un angajat nou sau să afișezi starea aplicațiilor tale într-un dashboard extern pe care îl folosești. De astăzi acoperă și domeniile principale, redirecționările, adresele IPv4 dedicate și backupurile.
+
+Poți crea chei pentru el la **Cont > Chei API**. Selectează unul dintre seturile predefinite de permisiuni (de exemplu, **Deployment automation**) sau alege permisiunile una câte una:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Crearea unei chei API numite Deploy pipeline cu șablonul Deployment automation, care selectează șase permisiuni și avertizează că unele au un risc mai mare" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Vezi cheia o singură dată, când o creezi, așa că ai grijă să o salvezi undeva. Comanda aceasta îți listează aplicațiile:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Iar aceasta repornește una, folosind un ID din acea listă:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Poți avea chei diferite pentru scripturi diferite, poți vedea când (sau dacă) au fost folosite și poți revoca separat o cheie compromisă:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Pagina Chei API cu trei chei: Deploy pipeline, Nightly backup script și Status dashboard, fiecare cu permisiunile ei, data ultimei folosiri și butoane pentru editare sau revocare" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+La fel ca asistenții, cheile nu pot face nimic legat de facturare sau de securitatea contului tău.
+
+În documentație găsești un [ghid pentru instalarea unei aplicații](/docs/developer-api/install-an-app) și o listă cu [toate endpointurile](/docs/developer-api/endpoints), plus o [specificație OpenAPI](/developer-api-openapi.yaml) pentru generarea unui client. Cheile existente trebuie actualizate înainte să poată accesa backupurile și adresele IPv4 dedicate (dacă o cheie poate asocia domenii cu aplicațiile tale, poate adăuga și redirecționări). Cheile create înainte de 3 noiembrie nu pot face nimic până când nu le editezi și nu selectezi câteva permisiuni pentru ele.
+
+## Fă backup doar pentru unele aplicații și foldere
+
+[Backupurile noastre](/blog/launch-week-2-day-3-backups) (le-am lansat miercuri) includeau întotdeauna întregul Appbox, așa că al doilea Appbox avea nevoie de spațiu pentru tot. Acum poți alege ce aplicații și foldere să intre în backup și poți exclude lucrurile pe care le-ai putea descărca din nou (de exemplu, o bibliotecă media).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Opțiunea Ce se include în backup setată la Unele aplicații și foldere, cu o aplicație și folderele Documents și Photos bifate" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Intră în Appbox, selectează **Backupuri** și adaugă o destinație sau editează o programare pe care o ai deja. Selectează **Unele aplicații și foldere** la **Ce se include în backup** și alege aplicațiile și folderele dorite.
+
+Astfel se salvează doar datele proprii ale aplicației. Dacă o aplicație își păstrează fișierele în altă parte (de exemplu, pozele tale sunt în `storage/Photos`), trebuie să selectezi și acel folder. Trebuie apoi să adaugi manual aplicațiile pe care le instalezi mai târziu.
+
+Poți avea mai multe programări (de exemplu, o aplicație din oră în oră și întregul Appbox săptămânal). Fiecare își păstrează propria copie, așa că, dacă ceva este inclus în ambele, va ocupa spațiu de două ori. Dacă ai făcut backup doar pentru unele aplicații și foldere, poți restaura fișiere individuale sau o aplicație întreagă, dar nu și întregul Appbox. Găsești mai multe despre asta în [documentație](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Pentru asta ai nevoie de un al doilea Appbox. Dacă nu ai unul, poți primi 30% reducere în primele 3 luni cu codul [BACKUP30](/blog/launch-week-2-day-3-backups#30-reducere-la-al-doilea-appbox) (oferta expiră la sfârșitul zilei de duminică, 10 ianuarie).
+
+## Asta a fost Launch Week 2
+
+Dacă ți-a scăpat ceva:
+
+- [Ziua 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): noul site Appbox și autentificarea cu o cheie de acces
+- [Ziua 2](/blog/launch-week-2-day-2-dedicated-ipv4): adrese IPv4 dedicate și Coolify
+- [Ziua 3](/blog/launch-week-2-day-3-backups): backupuri criptate
+- [Ziua 4](/blog/launch-week-2-day-4-domains-network-windows-10): domenii principale și redirecționări, un VPS cu Windows 10 și îmbunătățiri de rețea
+- Ziua 5: asistenți AI, API-ul pentru dezvoltatori și alegerea conținutului backupurilor
+
+Mulțumim că ai fost alături de noi săptămâna aceasta. Spune-ne pe [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) dacă ai vrea să construim ceva anume sau dacă ceva din cele de mai sus nu face ce crezi că ar trebui să facă.
+
+Mult succes în anul care începe, din partea tuturor celor de la Appbox!

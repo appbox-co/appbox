@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 dag 5 - Administrer din Appbox via MCP fra Claude, ChatGPT og andre"
+date: 2027-01-01 10:00:00
+excerpt: "Dag 5 af Launch Week 2. Få Claude, ChatGPT eller din kodeeditor til at installere apps, sætte domæner op og tage backup af din Appbox, kun med den adgang, du godkender. Du kan også gøre det fra dine egne scripts med vores udvikler-API, og du kan nøjes med at tage backup af de apps og mapper, du vælger."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 dag 5: Administrer din Appbox via MCP fra Claude, ChatGPT og andre
+
+Godt nytår! Fra i dag, den sidste dag i Launch Week 2, kan du forbinde en AI-assistent med din Appbox og bede den om at udføre opgaver for dig. Det kan du gøre via Claude, ChatGPT, Claude Code, Cursor (hedder nu Grok Build), VS Code og andre. De opretter forbindelse til en MCP-server, vi har sat op på `https://mcp.appbox.co/mcp` (AI-assistenter bruger den slags servere til at arbejde sammen med andre tjenester).
+
+Vi lancerer også vores udvikler-API, så du kan gøre det samme fra dine egne scripts. Og du kan nu vælge, hvilke apps og mapper på din Appbox der skal tages backup af (før var det altid det hele).
+
+## Hvad du kan bede den om
+
+Du kan bede den om at gøre det meste af det, du ellers ville gøre i Appbox-dashboardet, også med de nye funktioner, vi har lanceret i denne uge. For eksempel:
+
+- ”Installer Jellyfin, og giv mig besked, når det er gjort.”
+- ”Hvilke af mine apps er stoppet? Vil du starte dem?”
+- ”Installer WordPress på `example.com`, og sæt en omdirigering op fra `www.example.com` til det.”
+- ”Jeg vil kun bruge min dedikerede IPv4-adresse til Nextcloud.”
+- ”Tag backup af Immich til min anden Appbox hver nat, og behold de seneste 7.”
+- ”Jeg har slettet mappen Photos fra mit lager. Vil du gendanne den fra backuppen fra i går?”
+
+Den kan også genstarte, fryse, opgradere eller afinstallere apps, tilføje ekstra boost-slots, åbne bestemte porte på din dedikerede IPv4-adresse og redigere de tabeller, som nogle apps har (f.eks. postkasser). Den kan tjekke, at DNS er på plads først, hvis du vil bruge dit eget domæne.
+
+Filer, den gendanner, bliver lagt i en ny mappe, så intet af det, du har nu, bliver overskrevet. Det er anderledes at gendanne en app, for det erstatter appens nuværende data.
+
+Hvis en app kræver en adgangskode, kan du angive en. Ellers opretter vi en og viser den ikke til assistenten. Den står på appens side i dashboardet.
+
+Der er nogle ting, du stadig selv gør. Du bestiller ting på faktureringsportalen (også en dedikeret IPv4-adresse), og du kan kun gendanne en hel Appbox fra dashboardet. Assistenten kan ikke gøre noget med din adgangskode, dine adgangsnøgler eller 2FA.
+
+## Du vælger, hvad den har adgang til
+
+Når du har tilføjet vores server i assistenten, sender den dig til Appbox i din browser. Du logger ind der, så du behøver ikke at oprette en API-nøgle og give den til assistenten. Derefter ser du en liste over, hvad den beder om:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude beder om fem tilladelser: læse kataloget, læse apps, installere apps, styre apps og oprette backups. Installation af apps er markeret med højere risiko, og der er knapper til at afvise eller godkende" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+De fleste assistenter beder i første omgang om at se dine apps og App Store og ikke andet. Du kan fjerne de tilladelser eller tilføje andre. Hvis du så beder om noget, den ikke har adgang til (f.eks. at afinstallere en app), skal du også godkende det på denne side. Nogle assistenter fører dig automatisk tilbage hertil. Med andre skal du forbinde Appbox igen. Tjek, at der er sat flueben ved den ekstra adgang, før du godkender den.
+
+Gendannelse og sletning er adskilt fra det her. Du kan give en assistent lov til at sætte backups op uden at lade den slette en tidsplan eller gendanne en gammel backup oven i en app.
+
+Punkter, der er markeret med **Højere risiko**, kræver ekstra omtanke. Installation af apps er et af dem, fordi mange apps kan læse og ændre alle filer på din Appbox. Det samme gælder redigering af en apps tabeller (på den måde kan der tilføjes et FTP-login). Giv kun de tilladelser til en assistent, du tør betro dine filer.
+
+Assistenter spørger dig som regel, før de ændrer noget. Tjek, hvad den har tænkt sig at gøre, før du siger ja, for det sker, at de laver fejl. Giv den heller ikke en adgang, der gør, at der ved en fejl kan ske noget, du ikke ønsker (hvis en app f.eks. bliver afinstalleret, bliver alle appens data også slettet).
+
+Du kan se alt det, du har forbundet, under **Konto > Forbundne apps**, også hvornår det sidst brugte din Appbox. Du kan klikke på **Tilbagekald** for at stoppe det (det tager op til 15 minutter). Apps eller logins, den har oprettet, bliver liggende, så fjern dem, du ikke vil have.
+
+## Forbind din assistent
+
+Der er vejledninger til hver assistent i [dokumentationen](/docs/developer-api/mcp). I Claude tilføjer du vores server som en brugerdefineret connector, der peger på URL'en ovenfor. I Claude Code gør du bare sådan her:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Skriv derefter `/mcp` i Claude Code, vælg **appbox**, og vælg **Authenticate**.
+
+## Vores udvikler-API
+
+I dag lancerer vi også officielt vores [udvikler-API](/docs/developer-api). Det har eksisteret siden november, men vi har faktisk aldrig annonceret det. Du kan bruge det til at administrere din Appbox programmatisk, altså via et script, en CI/CD-pipeline eller alt muligt andet, der kan sende en HTTP-forespørgsel (MCP-serveren er også bygget på det).
+
+Som en del af en deployment kan du f.eks. genstarte en app eller flytte den til en ny version. Du kan også køre en backup, før du laver en større ændring, oprette et FTP-login og en postkasse til en ny medarbejder eller vise status for dine apps i et eksternt dashboard, du selv driver. Fra og med i dag dækker det også hoveddomæner, omdirigeringer, dedikerede IPv4-adresser og backups.
+
+Du kan oprette nøgler til det under **Konto > API-nøgler**. Vælg enten et af de foruddefinerede sæt tilladelser (f.eks. **Deployment automation**), eller vælg dem enkeltvis:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Oprettelse af en API-nøgle med navnet Deploy pipeline og skabelonen Deployment automation, som vælger seks tilladelser og advarer om, at nogle har højere risiko" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Du ser kun nøglen én gang, nemlig når du opretter den, så sørg for at gemme den et sted. Det her viser en liste over dine apps:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Og det her genstarter en af dem med et id fra listen:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Du kan have forskellige nøgler til forskellige scripts, se, hvornår (eller om) de er blevet brugt, og tilbagekalde dem hver for sig, hvis en er blevet kompromitteret:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Siden API-nøgler med tre nøgler: Deploy pipeline, Nightly backup script og Status dashboard, hver med sine tilladelser, hvornår den sidst blev brugt, og knapper til at redigere eller tilbagekalde den" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Ligesom assistenterne kan de ikke gøre noget med faktureringen eller sikkerheden på din konto.
+
+I dokumentationen er der en [guide til at installere en app](/docs/developer-api/install-an-app) og en liste over [alle endpoints](/docs/developer-api/endpoints), og der er også en [OpenAPI-specifikation](/developer-api-openapi.yaml), du kan generere en klient ud fra. Eksisterende nøgler skal opdateres, før de kan få adgang til backups og dedikerede IPv4-adresser (hvis en nøgle kan knytte domæner til dine apps, kan den også tilføje omdirigeringer). Nøgler, du har oprettet før den 3. november, kan ikke noget, før du har redigeret dem og valgt nogle tilladelser.
+
+## Tag kun backup af nogle apps og mapper
+
+[Vores backups](/blog/launch-week-2-day-3-backups) (som vi lancerede i onsdags) omfattede altid hele din Appbox, så Appbox nummer to skulle have plads til det hele. Du kan nu angive, hvilke apps og mapper der skal tages backup af, og udelade ting, du ellers kan downloade igen (f.eks. et mediebibliotek).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Hvad der skal sikkerhedskopieres er sat til Nogle apps og mapper, og der er flueben ved én app og mapperne Documents og Photos" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Gå ind på din Appbox, vælg **Backups**, og tilføj en destination, eller rediger en tidsplan, du allerede har. Vælg **Nogle apps og mapper** under **Hvad der skal sikkerhedskopieres**, og vælg de relevante apps og mapper.
+
+Det tager kun backup af appens egne data. Hvis en app gemmer sine filer et andet sted (f.eks. dine billeder i `storage/Photos`), skal du også vælge den mappe. Apps, du installerer senere, skal du så selv tilføje til tidsplanen.
+
+Du kan have flere tidsplaner (f.eks. én app hver time og hele din Appbox hver uge). Hver tidsplan beholder sin egen kopi, så hvis noget er med i begge, optager det plads to gange. Når du kun har taget backup af nogle apps og mapper, kan du gendanne enkelte filer eller en hel app, men ikke hele din Appbox. Der står mere om det i [dokumentationen](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Du skal dog have en Appbox nummer to for at kunne bruge det. Hvis du ikke har en, kan du få 30 % rabat på de første 3 måneder med koden [BACKUP30](/blog/launch-week-2-day-3-backups#30--rabat-på-appbox-nummer-to) (tilbuddet gælder til og med søndag den 10. januar).
+
+## Det var Launch Week 2
+
+Hvis du gik glip af noget:
+
+- [Dag 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): det nye Appbox-site og login med adgangsnøgle
+- [Dag 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedikerede IPv4-adresser og Coolify
+- [Dag 3](/blog/launch-week-2-day-3-backups): krypterede backups
+- [Dag 4](/blog/launch-week-2-day-4-domains-network-windows-10): hoveddomæner og omdirigeringer, en Windows 10-VPS og netværksopgraderinger
+- Dag 5: AI-assistenter, udvikler-API'et og valg af, hvad der skal tages backup af
+
+Tak, fordi du har fulgt med i denne uge. Skriv til os på [GitHub Discussions](https://github.com/appbox-co/appbox/discussions), hvis der er noget, du gerne vil have os til at bygge, eller hvis noget af det her ikke gør det, du mener, det burde.
+
+Held og lykke i det nye år fra os alle sammen hos Appbox!

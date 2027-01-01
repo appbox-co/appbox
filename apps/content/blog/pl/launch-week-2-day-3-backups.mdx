@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, Dzień 3 - Szyfrowane kopie zapasowe Twojego Appboxa"
+date: 2026-12-30 10:00:00
+excerpt: "Dzień 3 Launch Week 2. Możesz teraz zaplanować szyfrowane kopie zapasowe jednego Appboxa na drugim, a potem przywrócić kilka plików, jedną aplikację albo wszystko. Do 10 stycznia drugi Appbox jest o 30% tańszy przez 3 miesiące."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, Dzień 3: Szyfrowane kopie zapasowe
+
+Możesz teraz zaplanować szyfrowane kopie zapasowe jednego Appboxa na drugim i samodzielnie je przywracać, bez wysyłania zgłoszenia. Obejmują Twoje aplikacje i pliki, a także każdy VPS na Appboxie. Jeśli masz więcej niż jeden Appbox, nic za to nie dopłacasz, a kopie nie zajmują slotu aplikacji. Zajmują za to miejsce na tym drugim Appboxie.
+
+Na tym etapie kopie zapasowe można tworzyć tylko na innym Appboxie, ale w przyszłości dodamy możliwość zapisywania ich w zewnętrznej pamięci masowej. Jeśli masz tylko jeden Appbox, mamy kod na [30% zniżki na drugi Appbox](#30-zniżki-na-drugi-appbox) przez jego pierwsze 3 miesiące.
+
+## Twoje kopie zapasowe są szyfrowane
+
+Wszystko, co trafia do kopii zapasowej, jest szyfrowane przed wysłaniem na drugi Appbox i pozostaje tam zaszyfrowane, łącznie z nazwami plików. Zapisane tam pliki same w sobie są nie do odczytania. Do szyfrowania używamy narzędzia open source o nazwie [Restic](https://restic.net/), które szyfruje każdą kopię, więc nie musisz nic robić, żeby to włączyć.
+
+## Do czego możesz ich użyć
+
+Jeśli usuniesz coś przez pomyłkę (np. folder), możesz zajrzeć do najnowszej kopii i wybrać ten folder, a my umieścimy jego kopię w Twojej pamięci masowej.
+
+Podobnie jest, gdy zmienisz coś w aplikacji i tego pożałujesz: możesz przywrócić jej dane do stanu z wczoraj. Możesz to zrobić także w przypadku VPS. Przywracamy wtedy cały dysk, razem ze wszystkim, co masz na nim zainstalowane. W ostateczności możesz przywrócić cały Appbox.
+
+## Ustaw harmonogram
+
+1. Otwórz Appbox, dla którego chcesz to zrobić, i kliknij **Kopie zapasowe**.
+2. Kliknij **Dodaj miejsce docelowe** i wybierz drugi Appbox, na którym będą przechowywane kopie.
+3. Wybierz, czy kopie mają powstawać co godzinę, codziennie czy co tydzień.
+4. Zdecyduj, ile kopii dziennych, tygodniowych i miesięcznych chcesz zachować.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Wybór Appboxa, na którym mają być zapisywane kopie zapasowe, i harmonogramu dziennego" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+W dowolnym momencie możesz też kliknąć **Utwórz kopię zapasową teraz** (np. przed dużą zmianą w aplikacji).
+
+Pierwsza kopia obejmuje wszystko, a kolejne tylko zmiany, więc są mniejsze i powstają szybciej.
+
+## Przywróć to, czego potrzebujesz
+
+Każda ukończona kopia zapasowa to punkt, z którego możesz przywrócić dane. Kliknij obok niej **Przywróć** i zdecyduj, co chcesz przywrócić.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Wybór, czy przywrócić pliki i foldery, jedną aplikację, czy cały Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Pliki i foldery: umieszczamy kopię w nowym folderze w Twojej pamięci masowej. Nie wpływa to na nic, co jest teraz na Appboxie, i niczego nie zastępuje, a Twoje aplikacje działają dalej.
+- Jedną aplikację: zatrzymujemy aplikację, przywracamy jej dane i uruchamiamy ją ponownie, jeśli wcześniej działała. Użyj tej opcji także w przypadku VPS.
+- Cały Appbox: Twój folder domowy i aplikacje z kopii zapasowej wracają do stanu, w jakim były.
+
+Dwie ostatnie opcje zastępują obecne dane aplikacji lub Appboxa i nie można ich cofnąć. Aplikacje zostają w wersji, którą mają teraz. Jeśli potrzebujesz tylko jednego pliku, użyj pierwszej opcji. Jeśli po przywróceniu aplikacje nie uruchomią się poprawnie, cofamy wszystko do poprzedniego stanu.
+
+## 30% zniżki na drugi Appbox
+
+Przy zamawianiu [drugiego Appboxa](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) możesz użyć kodu **BACKUP30**, aby dostać 30% zniżki przez pierwsze 3 miesiące na dowolny plan rozliczany miesięcznie. Potem obowiązuje pełna cena. Wcześniej możesz w każdej chwili zrezygnować.
+
+Każdy klient może użyć kodu raz, a kod jest ważny do końca niedzieli 10 stycznia 2027 roku. Aby z niego skorzystać, musisz [zalogować się na konto rozliczeniowe](https://billing.appbox.co/clientarea.php), bo jest przeznaczony dla obecnych klientów.
+
+Wybierz plan, na którym zmieści się pełna kopia i wszystkie starsze kopie, które chcesz zachować, a oprócz tego zostanie co najmniej 8 GiB wolnego miejsca. Gdy na drugim Appboxie zostaje już tylko 8 GiB wolnego miejsca, kopie przestają być tworzone.
+
+Nowy drugi Appbox umieszczamy na innym serwerze, jeśli tylko na którymś jest miejsce.
+
+## Zanim zaczniesz na nich polegać
+
+Podczas tworzenia kopii aplikacje działają dalej, więc może się zdarzyć, że mocno obciążona baza danych zostanie skopiowana w trakcie zmiany. Jeśli to ważna baza danych, zadbaj też o jej eksport, a kopia zapasowa obejmie również ten plik. Kopia zapasowa VPS to migawka jego dysku z danej chwili, a po przywróceniu VPS uruchamia się tak, jakby odcięto mu prąd i włączono go z powrotem.
+
+Jeśli masz już dwa Appboxy, mogą one być na tym samym serwerze lub w tym samym centrum danych. Wszystko, co niezbędne i czego inaczej nie da się odtworzyć, powinno mieć kopię także w innym miejscu.
+
+Spróbuj przywrócić jakiś plik, zanim naprawdę będzie Ci to potrzebne. Nic innego na Appboxie się przez to nie zmienia.
+
+W [dokumentacji](/docs/platform/backups) opisaliśmy wszystko, co dotyczy kopii zapasowych, a także to, co zrobić, gdy kopia nie działa.
+
+Do zobaczenia tutaj jutro, w Dniu 4.

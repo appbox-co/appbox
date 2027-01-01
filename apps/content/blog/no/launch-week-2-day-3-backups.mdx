@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, dag 3 - Krypterte sikkerhetskopier av Appboxen din"
+date: 2026-12-30 10:00:00
+excerpt: "Dag 3 av Launch Week 2. Du kan nå planlegge krypterte sikkerhetskopier fra én Appbox til en annen, og deretter gjenopprette noen få filer, én app eller alt. Til og med 10. januar får du 30 % rabatt på Appbox nummer to i 3 måneder."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, dag 3: Krypterte sikkerhetskopier
+
+Du kan nå planlegge krypterte sikkerhetskopier fra én Appbox til en annen og gjenopprette dem selv, uten å måtte åpne en supportsak. De omfatter appene og filene dine, i tillegg til alle VPS-er på Appboxen. Det koster ikke noe ekstra hvis du har mer enn én Appbox. Sikkerhetskopiene bruker ingen app-plass, men de tar opp lagringsplass på den andre Appboxen.
+
+Foreløpig kan du bare sikkerhetskopiere til en annen Appbox, men i fremtiden kommer vi til å legge til muligheter for å sikkerhetskopiere til ekstern lagring. Hvis du bare har den ene, har vi en kode som gir [30 % rabatt på Appbox nummer to](#30--rabatt-på-appbox-nummer-to) de første 3 månedene.
+
+## Sikkerhetskopiene dine er kryptert
+
+Alt i en sikkerhetskopi blir kryptert før det sendes til den andre Appboxen, og det forblir kryptert der, også navnene på filene dine. Filene som er lagret der, kan ikke leses slik de ligger. Til krypteringen bruker vi et verktøy med åpen kildekode som heter [Restic](https://restic.net/). Det krypterer alle sikkerhetskopier, så du trenger ikke å gjøre noe for å slå det på.
+
+## Hva du kan bruke dem til
+
+Hvis du sletter noe ved en feil (f.eks. en mappe), kan du se i den siste sikkerhetskopien og velge mappen, så legger vi en kopi av den i lagringen din.
+
+På samme måte kan du gjenopprette dataene i en app slik de var i går, hvis du endrer noe i appen og angrer. Du kan gjøre dette med en VPS også. Da gjenoppretter vi hele disken, inkludert alt du har installert på den. Som en siste utvei kan du gjenopprette hele Appboxen.
+
+## Sett opp en tidsplan
+
+1. Åpne Appboxen du vil gjøre dette for, og klikk på **Sikkerhetskopier**.
+2. Klikk på **Legg til en destinasjon** og velg den andre Appboxen, som skal lagre sikkerhetskopiene.
+3. Velg om du vil sikkerhetskopiere hver time, hver dag eller hver uke.
+4. Bestem hvor mange daglige, ukentlige og månedlige sikkerhetskopier du vil beholde.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Valg av Appboxen det skal sikkerhetskopieres til, og en daglig tidsplan" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Du kan også når som helst klikke på **Sikkerhetskopier nå** (f.eks. før du gjør en stor endring i en app).
+
+Den første sikkerhetskopien kopierer alt. De neste tar bare med endringene, så de er mindre og går raskere.
+
+## Gjenopprett det du trenger
+
+Hver fullført sikkerhetskopi er et punkt du kan gjenopprette fra. Klikk på **Gjenopprett** ved siden av den og bestem hva du vil gjenopprette.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Valg mellom å gjenopprette filer og mapper, én app eller hele Appboxen" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Filer og mapper: Vi legger en kopi i en ny mappe i lagringen din. Dette påvirker eller erstatter ikke noe av det som ligger på Appboxen nå, og appene dine fortsetter å kjøre.
+- Én app: Vi stopper appen, gjenoppretter dataene og starter den igjen hvis den kjørte. Bruk dette alternativet for en VPS også.
+- Hele Appboxen: Hjem-mappen din og appene i sikkerhetskopien blir gjenopprettet slik de var.
+
+De to siste erstatter de nåværende dataene i appen eller på Appboxen og kan ikke angres. Appene blir værende på versjonen de har nå. Hvis du bare trenger én fil, bruker du det første alternativet. Hvis appene ikke starter som de skal etter en gjenoppretting, setter vi alt tilbake til slik det var før.
+
+## 30 % rabatt på Appbox nummer to
+
+På [Appbox nummer to](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) kan du bruke koden **BACKUP30** og få 30 % rabatt de første 3 månedene på alle planer som betales månedlig. Etter det er det full pris. Du kan si opp når som helst før det.
+
+Koden kan brukes én gang per kunde og gjelder til og med søndag 10. januar 2027. Du må være [logget inn på faktureringsportalen](https://billing.appbox.co/clientarea.php) for å bruke den, siden den er for eksisterende kunder.
+
+Velg en plan med plass til en full kopi, eventuelle eldre sikkerhetskopier du vil beholde, og minst 8 GiB ledig plass. Sikkerhetskopieringen stopper når det bare er 8 GiB ledig på Appbox nummer to.
+
+Vi legger en ny Appbox nummer to på en annen server når det er plass på en.
+
+## Før du stoler på det
+
+Appene fortsetter å kjøre imens, så du kan ende opp med å sikkerhetskopiere en database i full bruk midt i en endring. Hvis det er en viktig database, bør du også sørge for en eksport av den, så kommer den filen med i sikkerhetskopien. En sikkerhetskopi av en VPS er et øyeblikksbilde av disken slik den var på det tidspunktet. Når den blir gjenopprettet, starter VPS-en som om du hadde kuttet strømmen og slått den på igjen.
+
+Hvis du allerede har to Appboxer, kan de ligge på samme server eller i samme datasenter. Du bør ha en kopi et annet sted av alt viktig som du ellers ikke ville kunne gjenopprette.
+
+Prøv å gjenopprette en fil før du får bruk for det. Det gjør ikke noe annet med Appboxen.
+
+Det finnes [dokumentasjon](/docs/platform/backups) om alt dette, også om hva du gjør hvis en sikkerhetskopi ikke fungerer.
+
+Vi ses her igjen i morgen til dag 4.

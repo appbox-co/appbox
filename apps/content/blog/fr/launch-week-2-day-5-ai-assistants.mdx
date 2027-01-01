@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 Jour 5 - Gérez votre Appbox via MCP depuis Claude, ChatGPT et d'autres outils"
+date: 2027-01-01 10:00:00
+excerpt: "Jour 5 de la Launch Week 2. Demandez à Claude, à ChatGPT ou à votre éditeur de code d'installer des apps, de configurer des domaines et de sauvegarder votre Appbox, avec uniquement les accès que vous approuvez. Vous pouvez aussi le faire depuis vos propres scripts avec notre API développeur, et ne sauvegarder que les apps et les dossiers que vous choisissez."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 Jour 5 : gérez votre Appbox via MCP depuis Claude, ChatGPT et d'autres outils
+
+Bonne année ! En ce dernier jour de la Launch Week 2, vous pouvez maintenant connecter un assistant IA à votre Appbox et lui demander d'effectuer des tâches pour vous. Vous pouvez le faire avec Claude, ChatGPT, Claude Code, Cursor (désormais Grok Build), VS Code et d'autres, qui se connectent à un serveur MCP que nous avons mis en place à l'adresse `https://mcp.appbox.co/mcp` (les assistants IA passent par ce type de serveur pour interagir avec d'autres services).
+
+Nous lançons aussi notre API développeur, pour que vous puissiez faire la même chose depuis vos propres scripts. Et vous pouvez maintenant sélectionner les apps et les dossiers de votre Appbox que vous voulez sauvegarder (avant, c'était l'Appbox entière).
+
+## Ce que vous pouvez lui demander
+
+Vous pouvez lui demander presque tout ce que vous feriez sinon dans le tableau de bord Appbox, y compris avec les nouveautés que nous avons sorties cette semaine. Par exemple :
+
+- « Installe Jellyfin et préviens-moi quand c'est fait. »
+- « Quelles sont mes apps arrêtées ? Démarre-les, s'il te plaît. »
+- « Installe WordPress sur `example.com` et configure une redirection de `www.example.com` vers cette adresse. »
+- « Je veux que mon adresse IPv4 dédiée serve uniquement à Nextcloud. »
+- « Toutes les nuits, sauvegarde Immich sur ma deuxième Appbox et garde les 7 dernières sauvegardes. »
+- « J'ai supprimé le dossier Photos de mon stockage. Restaure-le à partir de la sauvegarde d'hier, s'il te plaît. »
+
+Il peut aussi redémarrer, geler, mettre à jour ou désinstaller des apps, ajouter des slots de boost supplémentaires, ouvrir des ports précis sur votre adresse IPv4 dédiée et modifier les tables que proposent certaines apps (celle des boîtes mail, par exemple). Il peut d'abord vérifier que le DNS est en place si vous voulez utiliser votre propre domaine.
+
+Les fichiers qu'il restaure sont placés dans un nouveau dossier, donc rien de ce que vous avez maintenant n'est écrasé. Pour une app, c'est différent, car la restauration remplace ses données actuelles.
+
+Si une app a besoin d'un mot de passe, vous pouvez en fournir un. Sinon, nous en créons un et nous ne le montrons pas à l'assistant. Vous le trouverez sur la page de l'app dans le tableau de bord.
+
+Il reste des choses que vous devez faire vous-même. Les commandes se passent dans l'espace de facturation (y compris pour une adresse IPv4 dédiée), et vous ne pouvez restaurer une Appbox entière que depuis le tableau de bord. L'assistant ne peut pas toucher à votre mot de passe, à vos clés d'accès ou à la 2FA.
+
+## Vous choisissez ce à quoi il a accès
+
+Une fois que vous avez ajouté notre serveur à l'assistant, il vous amène sur Appbox dans votre navigateur. C'est là que vous vous connectez, vous n'avez donc pas besoin de générer une clé API et de la donner à l'assistant. Vous voyez ensuite la liste de ce qu'il demande :
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude demande cinq autorisations : lire le catalogue, lire les apps, installer des apps, contrôler les apps et créer des sauvegardes. L'installation d'apps est signalée comme présentant un risque plus élevé, et des boutons permettent de refuser ou d'approuver" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Au départ, la plupart des assistants demandent à voir vos apps et l'App Store, et rien de plus. Vous pouvez retirer ces autorisations ou en ajouter d'autres. Si vous demandez ensuite à l'assistant quelque chose à quoi il n'a pas accès (désinstaller une app, par exemple), vous devez aussi l'approuver sur cette page. Certains assistants vous y ramènent d'eux-mêmes. Avec d'autres, vous devez reconnecter Appbox. Vérifiez que l'accès supplémentaire est bien coché avant de l'approuver.
+
+La restauration et la suppression sont des autorisations à part. Vous pouvez permettre à un assistant de configurer des sauvegardes sans le laisser supprimer une planification ou restaurer une ancienne sauvegarde par-dessus une app.
+
+Les éléments marqués **Risque plus élevé** demandent plus de réflexion. L'installation d'apps en fait partie, car beaucoup d'apps peuvent lire et modifier tous les fichiers de votre Appbox. C'est aussi le cas de la modification des tables d'une app (elle permet d'ajouter un compte FTP). N'accordez ces autorisations qu'à un assistant à qui vous confieriez vos fichiers.
+
+En général, les assistants vous demandent votre accord avant de modifier quelque chose. Vérifiez ce qu'ils proposent de faire avant d'accepter, car il leur arrive de se tromper, et ne leur donnez aucun accès qui permettrait une action que vous ne voudriez pas voir exécutée par erreur (par exemple, désinstaller une app supprime aussi toutes ses données).
+
+Vous pouvez voir tout ce que vous avez connecté sous **Compte > Apps connectées**, y compris la dernière fois que l'assistant a utilisé votre Appbox. Vous pouvez cliquer sur **Révoquer** pour couper l'accès (cela prend jusqu'à 15 minutes). Les apps et les identifiants créés par l'assistant restent en place, supprimez donc ceux dont vous ne voulez pas.
+
+## Connectez votre assistant
+
+Il y a des instructions pour chaque assistant dans la [documentation](/docs/developer-api/mcp). Dans Claude, vous ajoutez notre serveur comme connecteur personnalisé, avec l'URL ci-dessus. Dans Claude Code, il suffit de faire :
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Tapez ensuite `/mcp` dans Claude Code, sélectionnez **appbox** et choisissez **Authenticate**.
+
+## Notre API développeur
+
+Aujourd'hui, nous lançons aussi officiellement notre [API développeur](/docs/developer-api). Elle existe depuis novembre, mais nous ne l'avions jamais vraiment annoncée. Vous pouvez l'utiliser pour gérer votre Appbox par programmation, donc depuis un script, un pipeline CI/CD ou tout ce qui peut envoyer une requête HTTP (le serveur MCP repose aussi dessus).
+
+Par exemple, lors d'un déploiement, vous pouvez redémarrer une app ou la passer à une nouvelle version. Vous pouvez aussi lancer une sauvegarde avant un changement important, créer un compte FTP et une boîte mail pour un nouvel employé, ou afficher l'état de vos apps dans un tableau de bord externe que vous gérez. Depuis aujourd'hui, elle couvre aussi les domaines principaux, les redirections, les adresses IPv4 dédiées et les sauvegardes.
+
+Vous pouvez créer des clés pour l'API sous **Compte > Clés API**. Sélectionnez l'un des ensembles d'autorisations prédéfinis (par exemple **Deployment automation**) ou choisissez les autorisations une par une :
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Création d'une clé API appelée Deploy pipeline avec le modèle Deployment automation, qui sélectionne six autorisations et avertit que certaines présentent un risque plus élevé" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Vous ne verrez la clé qu'une seule fois, au moment de sa création, alors pensez à l'enregistrer quelque part. Cette commande liste vos apps :
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Et celle-ci en redémarre une, à l'aide d'un ID de cette liste :
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Vous pouvez avoir des clés différentes pour différents scripts, voir quand elles ont été utilisées (ou si elles l'ont été), et les révoquer indépendamment si l'une d'elles est compromise :
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="La page Clés API avec trois clés : Deploy pipeline, Nightly backup script et Status dashboard, chacune avec ses autorisations, sa dernière utilisation et des boutons pour la modifier ou la révoquer" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Comme les assistants, elles ne peuvent rien faire qui touche à la facturation ou à la sécurité de votre compte.
+
+La documentation contient un [guide pour installer une app](/docs/developer-api/install-an-app) et une liste de [tous les endpoints](/docs/developer-api/endpoints), ainsi qu'une [spécification OpenAPI](/developer-api-openapi.yaml) pour générer un client. Les clés existantes doivent être mises à jour avant de pouvoir accéder aux sauvegardes et aux adresses IPv4 dédiées (si une clé peut associer des domaines à vos apps, elle peut aussi ajouter des redirections). Les clés créées avant le 3 novembre ne peuvent rien faire tant que vous ne les avez pas modifiées et que vous n'avez pas sélectionné d'autorisations.
+
+## Sauvegardez seulement certaines apps et certains dossiers
+
+[Nos sauvegardes](/blog/launch-week-2-day-3-backups) (lancées mercredi) couvraient toujours l'Appbox entière, et la deuxième Appbox devait donc avoir assez de place pour tout. Vous pouvez maintenant préciser les apps et les dossiers à sauvegarder, et exclure ce que vous pourriez simplement retélécharger (une médiathèque, par exemple).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Éléments à sauvegarder réglé sur Certaines apps et certains dossiers, avec une app et les dossiers Documents et Photos cochés" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Ouvrez l'Appbox, sélectionnez **Sauvegardes**, puis ajoutez une destination ou modifiez une planification que vous avez déjà. Sélectionnez **Certaines apps et certains dossiers** sous **Éléments à sauvegarder** et choisissez les apps et les dossiers voulus.
+
+Seules les données propres à l'app sont sauvegardées. Si une app stocke ses fichiers ailleurs (par exemple, si vos photos sont dans `storage/Photos`), vous devez aussi sélectionner ce dossier. Si vous installez d'autres apps plus tard, vous devrez les ajouter vous-même à la planification.
+
+Vous pouvez avoir plusieurs planifications (par exemple une app toutes les heures et l'Appbox entière toutes les semaines). Chacune garde sa propre copie, donc ce qui est couvert par les deux prend deux fois la place. Quand vous n'avez sauvegardé que certaines apps et certains dossiers, vous pouvez restaurer des fichiers individuels ou une app entière, mais pas toute l'Appbox. Vous trouverez plus de détails dans la [documentation](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Il vous faut une deuxième Appbox pour cela. Si vous n'en avez pas, vous pouvez obtenir 30 % de réduction sur les 3 premiers mois avec le code [BACKUP30](/blog/launch-week-2-day-3-backups#30-de-réduction-sur-une-deuxième-appbox) (cette offre est valable jusqu'au dimanche 10 janvier inclus).
+
+## C'était la Launch Week 2
+
+Si vous avez manqué quelque chose :
+
+- [Jour 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys) : le nouveau site Appbox et la connexion avec une clé d'accès
+- [Jour 2](/blog/launch-week-2-day-2-dedicated-ipv4) : les adresses IPv4 dédiées et Coolify
+- [Jour 3](/blog/launch-week-2-day-3-backups) : les sauvegardes chiffrées
+- [Jour 4](/blog/launch-week-2-day-4-domains-network-windows-10) : les domaines principaux et les redirections, un VPS Windows 10 et les améliorations du réseau
+- Jour 5 : les assistants IA, l'API développeur et le choix de ce que vous sauvegardez
+
+Merci de nous avoir suivis cette semaine. Dites-nous sur [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) s'il y a quelque chose que vous aimeriez nous voir créer, ou si l'une des nouveautés ci-dessus ne fait pas ce qu'elle devrait faire selon vous.
+
+Toute l'équipe d'Appbox vous souhaite le meilleur pour l'année à venir !

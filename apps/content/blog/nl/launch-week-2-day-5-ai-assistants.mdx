@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 dag 5 - Beheer je Appbox via MCP vanuit Claude, ChatGPT en meer"
+date: 2027-01-01 10:00:00
+excerpt: "Dag 5 van Launch Week 2. Laat Claude, ChatGPT of je code-editor apps installeren, domeinen instellen en een back-up van je Appbox maken, met alleen de toegang die jij goedkeurt. Met onze developer-API kan dit ook vanuit je eigen scripts, en je kunt een back-up maken van alleen de apps en mappen die je kiest."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 dag 5: beheer je Appbox via MCP vanuit Claude, ChatGPT en meer
+
+Gelukkig nieuwjaar! Vanaf vandaag, de laatste dag van Launch Week 2, kun je een AI-assistent aan je Appbox koppelen en die vragen om taken voor je uit te voeren. Dit kan met Claude, ChatGPT, Claude Code, Cursor (heet nu Grok Build), VS Code en meer. Die maken verbinding met een MCP-server die we op `https://mcp.appbox.co/mcp` hebben opgezet (AI-assistenten gebruiken zulke servers om met andere diensten te werken).
+
+We lanceren ook onze developer-API, zodat je hetzelfde vanuit je eigen scripts kunt doen. En je kunt nu kiezen van welke apps en mappen van je Appbox je een back-up wilt (voorheen was dat alles).
+
+## Wat je kunt vragen
+
+Je kunt de assistent de meeste dingen laten doen die je anders in het Appbox-dashboard zou doen, ook met de nieuwe functies die we deze week hebben uitgebracht. Bijvoorbeeld:
+
+- “Installeer Jellyfin en laat me weten wanneer dat klaar is.”
+- “Welke van mijn apps zijn gestopt? Start ze alsjeblieft.”
+- “Installeer WordPress op `example.com` en stel een doorverwijzing van `www.example.com` daarnaartoe in.”
+- “Ik wil mijn dedicated IPv4-adres alleen voor Nextcloud gebruiken.”
+- “Maak elke nacht een back-up van Immich naar mijn tweede Appbox en bewaar de laatste 7.”
+- “Ik heb de map Photos uit mijn opslag verwijderd. Herstel die alsjeblieft uit de back-up van gisteren.”
+
+De assistent kan ook apps herstarten, freezen, upgraden of verwijderen, extra boost-slots toevoegen, specifieke poorten openen op je dedicated IPv4-adres en de tabellen bewerken die sommige apps hebben (bijv. mailboxen). Als je je eigen domein wilt gebruiken, kan de assistent eerst controleren of de DNS goed staat.
+
+Bestanden die de assistent herstelt, komen in een nieuwe map, zodat er niets wordt overschreven van wat je nu hebt. Een app herstellen is anders, want daarbij worden de huidige gegevens van de app vervangen.
+
+Als een app een wachtwoord nodig heeft, kun je er een opgeven. Doe je dat niet, dan maken wij er een en laten we dat niet aan de assistent zien. Je vindt het op de pagina van de app in het dashboard.
+
+Sommige dingen doe je nog steeds zelf. Bestellen doe je in het factureringsportaal (ook een dedicated IPv4-adres), en een hele Appbox kun je alleen vanuit het dashboard herstellen. De assistent kan niets doen met je wachtwoord, passkeys of 2FA.
+
+## Jij kiest waar de assistent bij kan
+
+Zodra je onze server aan de assistent hebt toegevoegd, brengt die je in je browser naar Appbox. Daar log je in, dus je hoeft geen API key aan te maken en aan de assistent te geven. Daarna zie je een lijst met de rechten waar de assistent om vraagt:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude vraagt om vijf rechten: de catalogus lezen, apps lezen, apps installeren, apps bedienen en back-ups maken. Apps installeren is gemarkeerd als hoger risico, en er zijn knoppen om te weigeren of goed te keuren" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+De meeste assistenten vragen eerst alleen of ze je apps en de App Store mogen zien, en verder niets. Je kunt deze rechten weghalen of andere toevoegen. Vraag je daarna iets waar de assistent geen toegang toe heeft (bijv. een app verwijderen), dan moet je dat ook op deze pagina goedkeuren. Sommige assistenten brengen je hier vanzelf naar terug. Bij andere moet je Appbox opnieuw koppelen. Controleer of de extra toegang is aangevinkt voordat je die goedkeurt.
+
+Herstellen en verwijderen staan hier los van. Je kunt een assistent back-ups laten instellen zonder dat die een schema mag verwijderen of een oude back-up over een app heen mag terugzetten.
+
+Over onderdelen met de markering **Hoger risico** moet je extra goed nadenken. Apps installeren hoort daarbij, want veel apps kunnen alle bestanden op je Appbox lezen en wijzigen. Ook de tabellen van een app bewerken hoort erbij (daarmee kan een FTP-login worden toegevoegd). Sta deze alleen toe voor een assistent die je je bestanden toevertrouwt.
+
+Assistenten vragen het je meestal voordat ze iets veranderen. Controleer wat de assistent van plan is voordat je akkoord gaat, want ze maken weleens fouten. Geef ook geen toegang waarmee per ongeluk iets kan gebeuren wat je niet wilt (als je bijv. een app verwijdert, worden ook alle gegevens van die app verwijderd).
+
+Onder **Account > Gekoppelde apps** zie je alles wat je hebt gekoppeld, en ook wanneer het je Appbox voor het laatst heeft gebruikt. Klik op **Intrekken** om dit te stoppen (het duurt maximaal 15 minuten). Apps of logins die de assistent heeft aangemaakt, blijven bestaan, dus verwijder wat je niet wilt houden.
+
+## Je assistent koppelen
+
+In de [documentatie](/docs/developer-api/mcp) staan instructies voor elke assistent. In Claude voeg je onze server toe als aangepaste connector die naar de URL hierboven verwijst. In Claude Code doe je gewoon dit:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Typ daarna `/mcp` in Claude Code, selecteer **appbox** en kies **Authenticate**.
+
+## Onze developer-API
+
+Vandaag lanceren we ook officieel onze [developer-API](/docs/developer-api). Die bestaat al sinds november, maar we hebben hem nooit echt aangekondigd. Je kunt er je Appbox programmatisch mee beheren, dus via een script, een CI/CD-pipeline of iets anders wat een HTTP-request kan doen (de MCP-server is er ook op gebouwd).
+
+Je kunt bijvoorbeeld als onderdeel van een deployment een app herstarten of naar een nieuwe versie brengen. Je kunt ook een back-up maken voordat je iets groots verandert, een FTP-login en mailbox aanmaken voor een nieuwe medewerker, of de status van je apps laten zien in een extern dashboard dat je zelf draait. Vanaf vandaag kun je er ook hoofddomeinen, doorverwijzingen, dedicated IPv4-adressen en back-ups mee beheren.
+
+Keys hiervoor maak je aan onder **Account > API Keys**. Kies een van de vooraf ingestelde sets met rechten (bijv. **Deployment automation**) of kies de rechten afzonderlijk:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Een API key met de naam Deploy pipeline aanmaken met de voorinstelling Deployment automation, die zes rechten selecteert en waarschuwt dat sommige een hoger risico hebben" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Je ziet de key maar één keer, op het moment dat je hem aanmaakt, dus zorg dat je hem ergens opslaat. Hiermee krijg je een lijst van je apps:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+En hiermee herstart je er een, met een ID uit die lijst:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Je kunt verschillende keys voor verschillende scripts hebben, zien wanneer (of óf) ze zijn gebruikt, en ze los van elkaar intrekken als er een is gecompromitteerd:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="De pagina API Keys met drie keys: Deploy pipeline, Nightly backup script en Status dashboard, elk met de rechten, wanneer de key voor het laatst is gebruikt en knoppen om de key te bewerken of in te trekken" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Net als de assistenten kunnen ze niets doen met facturering of de beveiliging van je account.
+
+In de documentatie vind je een [handleiding om een app te installeren](/docs/developer-api/install-an-app) en een lijst met [alle endpoints](/docs/developer-api/endpoints), en er is een [OpenAPI-specificatie](/developer-api-openapi.yaml) waarmee je een client kunt genereren. Bestaande keys moet je bijwerken voordat ze bij back-ups en dedicated IPv4-adressen kunnen (als een key domeinen aan je apps kan koppelen, kan die ook doorverwijzingen toevoegen). Keys die je vóór 3 november hebt aangemaakt, kunnen niets totdat je ze hebt bewerkt en rechten hebt geselecteerd.
+
+## Een back-up van alleen sommige apps en mappen
+
+[Onze back-ups](/blog/launch-week-2-day-3-backups) (die we woensdag hebben gelanceerd) bevatten altijd de hele Appbox, dus de tweede Appbox moest ruimte hebben voor alles. Je kunt nu aangeven van welke apps en mappen je een back-up wilt, en dingen uitsluiten die je ook opnieuw kunt downloaden (bijv. een mediabibliotheek).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Wat er in de back-up komt staat op Sommige apps en mappen, met één app en de mappen Documents en Photos aangevinkt" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Ga naar de Appbox, selecteer **Back-ups** en voeg een bestemming toe of bewerk een schema dat je al hebt. Selecteer **Sommige apps en mappen** onder **Wat er in de back-up komt** en kies de gewenste apps en mappen.
+
+Hiermee maak je alleen een back-up van de eigen gegevens van de app. Als een app zijn bestanden ergens anders opslaat (bijv. je foto's in `storage/Photos`), moet je ook die map selecteren. Apps die je later installeert, moet je dan handmatig aan het schema toevoegen.
+
+Je kunt meerdere schema's hebben (bijv. elk uur één app en elke week de hele Appbox). Elk schema bewaart zijn eigen kopie, dus wat in allebei zit, neemt twee keer ruimte in. Als je alleen van sommige apps en mappen een back-up hebt gemaakt, kun je losse bestanden of een hele app herstellen, maar niet de hele Appbox. Meer hierover lees je in de [documentatie](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Je hebt hier wel een tweede Appbox voor nodig. Heb je die niet, dan krijg je met de code [BACKUP30](/blog/launch-week-2-day-3-backups#30-korting-op-een-tweede-appbox) 30% korting op de eerste 3 maanden (deze aanbieding geldt tot en met zondag 10 januari).
+
+## Dat was Launch Week 2
+
+Voor als je iets hebt gemist:
+
+- [Dag 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): de nieuwe Appbox-site en inloggen met een passkey
+- [Dag 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedicated IPv4-adressen en Coolify
+- [Dag 3](/blog/launch-week-2-day-3-backups): versleutelde back-ups
+- [Dag 4](/blog/launch-week-2-day-4-domains-network-windows-10): hoofddomeinen en doorverwijzingen, een Windows 10-VPS en netwerkupgrades
+- Dag 5: AI-assistenten, de developer-API en kiezen waarvan je een back-up maakt
+
+Bedankt dat je ons deze week hebt gevolgd. Laat het ons weten op [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) als er iets is wat je ons graag ziet bouwen, of als iets hiervan niet doet wat het volgens jou zou moeten doen.
+
+Veel geluk in het nieuwe jaar, namens iedereen bij Appbox!

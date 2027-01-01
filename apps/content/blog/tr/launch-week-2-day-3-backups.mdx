@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, 3. gün - Appbox'ınız için şifreli yedekler"
+date: 2026-12-30 10:00:00
+excerpt: "Launch Week 2'nin 3. günü. Artık bir Appbox'tan diğerine şifreli yedeklemeler zamanlayabilir, ardından birkaç dosyayı, tek bir uygulamayı veya her şeyi geri yükleyebilirsiniz. 10 Ocak sonuna kadar ikinci bir Appbox 3 ay boyunca %30 indirimli."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, 3. gün: Şifreli yedekler
+
+Artık bir Appbox'tan diğerine şifreli yedeklemeler zamanlayabilir ve bunları destek talebi açmadan kendiniz geri yükleyebilirsiniz. Yedekler uygulamalarınızı ve dosyalarınızı, ayrıca Appbox'taki tüm VPS'leri kapsar. Birden fazla Appbox'ınız varsa bunun için ek ücret ödemezsiniz ve yedekler app slotu kullanmaz. Ancak diğer Appbox'ta yer kaplarlar.
+
+Şu aşamada yalnızca başka bir Appbox'a yedekleme yapabilirsiniz, ancak ileride harici depolamaya yedekleme seçenekleri de ekleyeceğiz. Tek bir Appbox'ınız varsa ilk 3 ay için [%30 indirimle ikinci bir Appbox](#30-indirimle-ikinci-bir-appbox) almanızı sağlayan bir kodumuz var.
+
+## Yedekleriniz şifrelidir
+
+Bir yedekteki her şey, dosyalarınızın adları dahil, diğer Appbox'a gönderilmeden önce şifrelenir ve orada da şifreli kalır. Orada saklanan dosyalar tek başlarına okunamaz. Bunu, her yedeği şifreleyen [Restic](https://restic.net/) adlı açık kaynaklı bir araçla yapıyoruz, yani şifrelemeyi etkinleştirmek için bir şey yapmanız gerekmez.
+
+## Ne için kullanabilirsiniz
+
+Yanlışlıkla bir şeyi silerseniz (ör. bir klasörü) en son yedeğe bakıp o klasörü seçebilirsiniz, biz de bir kopyasını depolama alanınıza koyarız.
+
+Benzer şekilde, bir uygulamada bir şeyi değiştirip pişman olursanız uygulamanın verilerini dünkü hâline döndürebilirsiniz. Bunu bir VPS için de yapabilirsiniz. Bu durumda, üzerine kurduğunuz her şey dahil diskin tamamını geri yükleriz. Son çare olarak Appbox'ın tamamını geri yükleyebilirsiniz.
+
+## Zamanlama ayarlayın
+
+1. Bunu yapmak istediğiniz Appbox'ı açın ve **Yedekler** sekmesine tıklayın.
+2. **Hedef ekle** düğmesine tıklayın ve yedekleri saklayacak diğer Appbox'ı seçin.
+3. Yedeklemenin saatlik, günlük veya haftalık olmasını seçin.
+4. Günlük, haftalık ve aylık yedeklerden kaçar tane saklanacağına karar verin.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Yedeklerin saklanacağı Appbox'ı ve günlük bir zamanlamayı seçme" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+İstediğiniz zaman **Şimdi yedekle** düğmesine de tıklayabilirsiniz (ör. bir uygulamada büyük bir değişiklik yapmadan önce).
+
+İlk yedekleme her şeyi kopyalar, sonrakiler yalnızca değişiklikleri yedekler. Bu yüzden sonrakiler daha küçük ve daha hızlıdır.
+
+## İhtiyacınız olanı geri yükleyin
+
+Tamamlanan her yedek, geri yükleme yapabileceğiniz bir noktadır. Yanındaki **Geri yükle** düğmesine tıklayın ve neyin geri yüklenmesini istediğinize karar verin.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Dosyaları ve klasörleri, tek uygulamayı veya Appbox'ın tamamını geri yükleme arasında seçim yapma" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Dosyalar ve klasörler: depolama alanınızdaki yeni bir klasöre bir kopya koyarız. Bu, şu anda Appbox'ta bulunan hiçbir şeyi etkilemez veya değiştirmez ve uygulamalarınız çalışmaya devam eder.
+- Tek uygulama: uygulamayı durdurur, verilerini geri yükler ve çalışıyorduysa yeniden başlatırız. VPS için de bunu kullanın.
+- Appbox'ın tamamı: Ana dizininiz ve yedekteki uygulamalar eski hâllerine döner.
+
+Son ikisi, uygulamanın veya Appbox'ın mevcut verilerinin yerine geçer ve geri alınamaz. Uygulamalar şu anki sürümlerinde kalır. Yalnızca bir dosyaya ihtiyacınız varsa ilk seçeneği kullanın. Geri yüklemeden sonra uygulamalar düzgün başlamazsa her şeyi önceki hâline döndürürüz.
+
+## %30 indirimle ikinci bir Appbox
+
+[İkinci Appbox'ınızda](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) **BACKUP30** kodunu kullanarak aylık faturalandırılan herhangi bir planın ilk 3 ayında %30 indirim alabilirsiniz. Sonrasında tam fiyat geçerli olur. Bundan önce istediğiniz zaman iptal edebilirsiniz.
+
+Kod, müşteri başına bir kez kullanılabilir ve 10 Ocak 2027 Pazar gününün sonuna kadar geçerlidir. Mevcut müşterilere yönelik olduğu için kullanırken [faturalandırma portalında oturum açmış](https://billing.appbox.co/clientarea.php) olmanız gerekir.
+
+Tam bir kopyaya ve saklamak istediğiniz eski yedeklere yetecek, ayrıca en az 8 GiB boş alan bırakacak bir plan seçin. İkinci Appbox'ta yalnızca 8 GiB boş alan kaldığında yedeklemeler durur.
+
+Yeri olan başka bir sunucu bulunduğunda, yeni ikinci Appbox'ı o sunucuya kurarız.
+
+## Yedeklere güvenmeden önce
+
+Yedekleme sırasında uygulamalar çalışmaya devam eder, bu yüzden yoğun kullanılan bir veritabanı tam bir değişikliğin ortasındayken yedeklenebilir. Önemli bir veritabanıysa dışa aktarılmasını da ayarlayın, böylece yedek bu dosyayı da içerir. VPS yedeği, diskin o andaki anlık görüntüsüdür ve geri yüklendiğinde VPS, elektriği kesip yeniden vermişsiniz gibi başlar.
+
+Zaten iki Appbox'ınız varsa bunlar aynı sunucuda veya aynı veri merkezinde olabilir. Başka türlü geri getiremeyeceğiniz önemli her şeyin başka bir yerde bir kopyası olmalı.
+
+İhtiyacınız olmadan önce bir dosyayı geri yüklemeyi deneyin. Bunun Appbox'a başka hiçbir etkisi olmaz.
+
+Tüm bunlarla ilgili ayrıntıları ve bir yedekleme çalışmazsa ne yapacağınızı [dokümantasyonda](/docs/platform/backups) bulabilirsiniz.
+
+Yarın 4. gün için yine burada görüşürüz.

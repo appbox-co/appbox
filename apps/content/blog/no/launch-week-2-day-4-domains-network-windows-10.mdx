@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, dag 4 - Hoveddomener, Windows 10-VPS og nettverksoppgraderinger"
+date: 2026-12-31 10:00:00
+excerpt: "Dag 4 av Launch Week 2. Host apper på hoveddomenet ditt, installer en Windows 10-VPS og les hva vi har oppgradert i nettverket vårt i år."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, dag 4: Hoveddomener, Windows 10-VPS og nettverksoppgraderinger
+
+Det er 3 nyheter på dag 4. Du kan nå hoste apper på hoveddomenet ditt, det finnes en Windows 10-VPS du kan installere, og vi har koblet nettverket vårt til ytterligere 6 internettknutepunkter og enda en leverandør.
+
+## Host apper på hoveddomenet ditt
+
+Du kan nå hoste nettstedet ditt på selve `example.com` (før måtte det være på et subdomene, f.eks. `blog.example.com` eller `www.example.com`). Dette gjelder alle webapper i Appbutikken som kjører i en container, f.eks. WordPress, Discourse, Nextcloud eller et nettsted du har laget selv med Nginx & PHP. Det fungerer også på en VPS med Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux eller AlmaLinux.
+
+Når du installerer appen, velger du **Egendefinert domene**, domenet ditt og deretter **Selve example.com** som adresse. Så legger du til A-oppføringen du får se, hos domeneleverandøren din, og vi ordner HTTPS-sertifikatet for det.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installasjon av en app med Egendefinert domene valgt og Selve example.com som adresse" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+For de fleste apper velger du dette under installasjonen, så du kan ikke flytte en eksisterende app til hoveddomenet ditt, men du kan omdirigere hoveddomenet til den appen. På en Linux-VPS kan du legge det til når som helst under **Egendefinerte domener** på siden til VPS-en. VPS-en starter på nytt når sertifikatet er klart, eller du kan fjerne avmerkingen og starte den på nytt selv senere fra siden dens. Vi viser deg også Nginx- eller Apache-konfigurasjonen du skal legge til på den.
+
+Omdirigeringer fungerer for alle domener du eier, så du kan bruke dem til mer enn å sende `www.example.com` til `example.com`. Hvis du også har `example.net`, kan du sende det til `example.com`, eller du kan sende `photos.example.org` til en app du har på `immich.mybox.appboxes.co`. Resten av URL-en beholdes (`example.net/blog` åpner `example.com/blog`), så hvis du har byttet domenenavn, fungerer de gamle lenkene fortsatt.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Fire omdirigeringer på en app: www.example.com til example.com, example.net til example.com, photos.example.org til immich.mybox.appboxes.co og old.mybox.appboxes.co til new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+For å legge til en klikker du på **Legg til omdirigering** på siden til appen, velger domenet og hvor det skal føre, og legger til A-oppføringen du får se. Vi ordner HTTPS-sertifikatet for disse også. Du kan legge til opptil 10 per app, og de må føre til en av dine egne apper eller et av dine egne domener på Appbox, ikke til et nettsted som hostes et annet sted. Du kan legge dem til på en VPS også (inkludert Windows), og den starter ikke på nytt når du gjør det.
+
+Du kan også omdirigere adressene til Appboxen din, f.eks. `old.mybox.appboxes.co` til `new.mybox.appboxes.co` hvis du har installert en app på nytt under et annet navn. Vi legger til DNS-oppføringen for disse. Det fungerer bare for adresser på Appboxen som appen ligger på, og ikke for selve `mybox.appboxes.co`.
+
+Hvis du hoster flere små nettsteder, trenger du ikke lenger en app og en app-plass for hvert av dem. Du kan nå legge til flere domener i Nginx & PHP 8.3 (versjon 1.24 eller nyere) og Lamp Stack. Klikk på **Legg til domene** på siden til appen, og legg til et subdomene eller hoveddomenet ditt for hvert nettsted (det kan også være et subdomene av Appboxen din, f.eks. `blog.mybox.appboxes.co`). Vi ordner HTTPS-sertifikatene og gir deg konfigurasjonen du skal legge til for hvert av dem. Deretter starter du appen på nytt.
+
+Det finnes [dokumentasjon](/docs/platform/base-domains-and-redirects) for hoveddomener og omdirigeringer, også om hva du gjør hvis DNS-sjekken mislykkes.
+
+## Windows 10 Pro VPS
+
+I mars lanserte vi en [Windows 11-VPS](/apps/windows-11-pro-vps). Noe programvare krever fortsatt Windows 10, så nå kan du [installere det](/apps/windows-10-pro-vps) også og få et fullverdig skrivebord med administratorrettigheter. Du får tilgang til det via Eksternt skrivebord (detaljene står på siden til appen) eller i nettleseren via fanen **Konsoll**. Appbox-filene dine ligger på `Z:`-stasjonen, så du kan åpne filene fra de andre appene dine i Windows, og programmer som kjører på VPS-en, fortsetter når du slår av din egen datamaskin.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Skrivebordet i Windows 10 Pro på en Appbox-VPS" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Den har 6 CPU-er og 12 GB minne og bruker 10 app-plasser. Hvis det ikke er nok, kan du legge til boost-plasser (10 % mer CPU og minne for hver).
+
+Noen ting du bør vite før du installerer den:
+
+- Microsoft avsluttet standardstøtten for Windows 10 den 14. oktober 2025, og imaget inneholder den siste standardoppdateringen, som er fra den dagen. For sikkerhetsoppdateringer etter det trenger du Microsofts utvidede sikkerhetsoppdateringer (ESU), og dem må du selv ordne med Microsoft.
+- Du trenger også din egen lisens for Windows 10 Pro.
+- Den krever en NG-18000-plan eller større, akkurat som Windows 11.
+- Antivirusdefinisjonene i imaget er gamle, så oppdater dem først i Windows Sikkerhet.
+
+Fungerer programvaren din på Windows 11, så bruk heller Windows 11-VPS-en.
+
+## Nettverksoppgraderinger
+
+I november 2025 gikk vi over til våre egne rutere og koblet oss til AMS-IX, et av de største internettknutepunktene, med 100G. Siden juli i år har vi koblet oss til 6 andre, og ett av dem (Frys-IX) er også på 100G.
+
+På et internettknutepunkt er ulike nettverk koblet direkte til hverandre i stedet for via et annet nettverk (som de da må betale for å frakte trafikken). Hvis du strømmer eller laster ned innhold fra Appboxen din, eller folk besøker et nettsted som hostes på den, kan den trafikken gå direkte fra oss til det aktuelle nettverket. Før vi fikk vårt eget nettverk, gikk ingenting av den direkte, siden alt gikk gjennom én leverandør. Tidlig i august var det 29 % av trafikken ut fra Appbox, og nå er det 39 %.
+
+Resten går via transittleverandører, som vi betaler for å frakte trafikken til alle steder vi ikke er direkte koblet til. I juli la vi til enda en, som er et Tier 1-nettverk, så nå har vi 3 av dem. Siden da har vi i gjennomsnitt sendt rundt 15 % mer trafikk enn i månedene før. Når trafikken er på topp, sender vi nå over 125 % mer enn den gamle tilkoblingen vår tillot.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Den høyeste utgående trafikken vår er over 125 % høyere enn den gamle tilkoblingen vår tillot. Appbox har nå 7 internettknutepunkter og 3 transittleverandører." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Det er også vårt eget nettverk som gjør at vi kan lage ting som de [dedikerte IPv4-adressene](/blog/launch-week-2-day-2-dedicated-ipv4) vi lanserte på tirsdag. Du trenger ikke å gjøre noe som helst, for appene dine bruker det allerede.
+
+Godt nytt år fra alle oss i Appbox! Vi ses her igjen i morgen til dag 5.

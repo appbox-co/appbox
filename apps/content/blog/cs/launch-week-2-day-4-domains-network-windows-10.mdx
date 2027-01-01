@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, Den 4 - Hlavní domény, VPS s Windows 10 a vylepšení sítě"
+date: 2026-12-31 10:00:00
+excerpt: "Den 4 Launch Week 2. Hostujte aplikace na své hlavní doméně, nainstalujte si VPS s Windows 10 a přečtěte si, co jsme letos vylepšili na naší síti."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, Den 4: Hlavní domény, VPS s Windows 10 a vylepšení sítě
+
+Pro Den 4 máme 3 novinky. Nově můžete hostovat aplikace na své hlavní doméně, můžete si nainstalovat VPS s Windows 10 a naši síť jsme připojili k dalším 6 peeringovým uzlům a k dalšímu poskytovateli.
+
+## Hostujte aplikace na své hlavní doméně
+
+Svůj web teď můžete hostovat přímo na `example.com` (dřív to musela být subdoména, např. `blog.example.com` nebo `www.example.com`). Platí to pro každou webovou aplikaci v Obchodě s aplikacemi, která běží v kontejneru, např. WordPress, Discourse, Nextcloud nebo web, který jste si sami vytvořili v Nginx & PHP. Funguje to i na VPS s Ubuntu, Debianem, Arch Linuxem, Fedorou, Rocky Linuxem nebo AlmaLinuxem.
+
+Při instalaci aplikace vyberete možnost **Vlastní doména**, svou doménu a potom jako adresu **Přímo example.com**. Pak podle pokynů přidáte u poskytovatele domény A záznam a my k tomu zajistíme HTTPS certifikát.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Instalace aplikace s vybranou možností Vlastní doména a adresou Přímo example.com" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+U většiny aplikací se to volí při instalaci, takže existující aplikaci na hlavní doménu přesunout nemůžete, ale můžete na ni hlavní doménu přesměrovat. Na VPS s Linuxem ji můžete přidat kdykoli v části **Vlastní domény** na stránce VPS. Jakmile je certifikát připravený, VPS se restartuje. Můžete ale také zrušit zaškrtnutí políčka a restartovat ho později sami z jeho stránky. Ukážeme vám i konfiguraci pro Nginx nebo Apache, kterou do něj máte přidat.
+
+Přesměrování fungují pro každou doménu, kterou vlastníte, takže se nehodí jen k tomu, aby `www.example.com` vedla na `example.com`. Pokud máte i `example.net`, můžete ji nasměrovat na `example.com`, nebo můžete `photos.example.org` nasměrovat na aplikaci, kterou máte na `immich.mybox.appboxes.co`. Zbytek URL se zachová (`example.net/blog` otevře `example.com/blog`), takže pokud jste změnili název domény, staré odkazy fungují dál.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Čtyři přesměrování u aplikace: www.example.com na example.com, example.net na example.com, photos.example.org na immich.mybox.appboxes.co a old.mybox.appboxes.co na new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Přesměrování přidáte tak, že na stránce aplikace kliknete na **Přidat přesměrování**, vyberete doménu a cíl, na který má vést, a přidáte zobrazený A záznam. HTTPS certifikát zajišťujeme i pro přesměrování. U každé aplikace jich můžete přidat až 10 a musí vést na některou z vašich vlastních aplikací nebo domén na Appboxu, ne na web hostovaný jinde. Můžete je přidat i k VPS (včetně Windows) a VPS se kvůli nim nerestartuje.
+
+Přesměrovat můžete i adresy svého Appboxu, např. `old.mybox.appboxes.co` na `new.mybox.appboxes.co`, pokud jste aplikaci přeinstalovali pod jiným názvem. DNS záznam pro ně přidáme my. Funguje to jen pro adresy na Appboxu, na kterém aplikace je, a ne pro samotnou adresu `mybox.appboxes.co`.
+
+Pokud hostujete několik malých webů, už nepotřebujete pro každý z nich vlastní aplikaci a app slot. Do Nginx & PHP 8.3 (verze 1.24 nebo novější) a Lamp Stack teď můžete přidat víc domén. Na stránce aplikace klikněte na **Přidat doménu** a pro každý web přidejte subdoménu nebo svou hlavní doménu (může to být i subdoména vašeho Appboxu, např. `blog.mybox.appboxes.co`). Ke každé dodáme HTTPS certifikát i konfiguraci, kterou máte přidat, a vy potom aplikaci restartujete.
+
+V [dokumentaci](/docs/platform/base-domains-and-redirects) najdete informace o hlavních doménách a přesměrováních, včetně toho, co dělat, když kontrola DNS selže.
+
+## VPS s Windows 10 Pro
+
+V březnu jsme spustili [VPS s Windows 11](/apps/windows-11-pro-vps). Některý software ale pořád vyžaduje Windows 10, takže si teď můžete [nainstalovat i takový VPS](/apps/windows-10-pro-vps) a získat plnohodnotnou plochu s administrátorskými právy. Dostanete se k ní přes Vzdálenou plochu (údaje jsou na stránce aplikace) nebo v prohlížeči na kartě **Konzole**. Soubory z vašeho Appboxu jsou na disku `Z:`, takže ve Windows můžete otevírat soubory ze svých ostatních aplikací, a programy, které na VPS běží, pokračují, i když svůj počítač vypnete.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Plocha Windows 10 Pro na VPS v Appboxu" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Má 6 CPU a 12 GB paměti a zabere 10 app slotů. Pokud to nestačí, můžete přidat boost sloty (každý znamená o 10 % víc CPU a paměti).
+
+Co je dobré vědět, než si ho nainstalujete:
+
+- Microsoft 14. října 2025 ukončil standardní podporu Windows 10 a image obsahuje poslední standardní aktualizaci, která je z toho dne. Pokud chcete i pozdější aktualizace zabezpečení, potřebujete Rozšířené aktualizace zabezpečení od Microsoftu, které si musíte zařídit přímo u něj.
+- Potřebujete také vlastní licenci Windows 10 Pro.
+- Vyžaduje tarif NG-18000 nebo větší, stejně jako Windows 11.
+- Antivirové definice v image jsou staré, takže je nejdřív aktualizujte v aplikaci Zabezpečení Windows.
+
+Pokud váš software funguje ve Windows 11, použijte raději VPS s Windows 11.
+
+## Vylepšení sítě
+
+V listopadu 2025 jsme přešli na vlastní routery a připojili se rychlostí 100G k AMS-IX, jednomu z největších internetových peeringových uzlů. Od letošního července jsme se připojili k dalším 6, z toho k jednomu (Frys-IX) také rychlostí 100G.
+
+V peeringovém uzlu se různé sítě propojují přímo, a ne přes jinou síť (které by za přenos provozu platily). Když ze svého Appboxu streamujete nebo stahujete obsah nebo když lidé navštíví web, který na něm hostujete, může tento provoz jít od nás přímo do příslušné sítě. Než jsme měli vlastní síť, nešlo takhle nic, protože všechno procházelo přes jednoho poskytovatele. Na začátku srpna to bylo 29 % provozu odcházejícího z Appboxu a teď je to 39 %.
+
+Zbytek jde přes poskytovatele tranzitu, kterým platíme za přenos provozu do všech cílů, ke kterým nejsme připojeni přímo. V červenci jsme přidali dalšího, kterým je síť Tier 1, takže teď máme 3. Od té doby posíláme v průměru asi o 15 % víc dat než v předchozích měsících. Ve špičce teď posíláme o více než 125 % víc, než umožňovalo naše staré připojení.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Náš nejvyšší odchozí provoz je o více než 125 % vyšší, než umožňovalo naše staré připojení. Appbox má teď 7 peeringových uzlů a 3 poskytovatele tranzitu." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Díky vlastní síti můžeme také nabízet věci, jako jsou [vyhrazené adresy IPv4](/blog/launch-week-2-day-2-dedicated-ipv4), které jsme spustili v úterý. Kvůli ničemu z toho nemusíte nic dělat, vaše aplikace už síť používají.
+
+Šťastný nový rok od nás všech z Appboxu! Zítra se tu uvidíme u Dne 5.

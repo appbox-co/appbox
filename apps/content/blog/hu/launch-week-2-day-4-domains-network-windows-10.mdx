@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, 4. nap - Fődomainek, Windows 10 VPS és hálózati fejlesztések"
+date: 2026-12-31 10:00:00
+excerpt: "Launch Week 2, 4. nap. Hosztolj appokat a fődomaineden, telepíts Windows 10 VPS-t, és olvasd el, mit fejlesztettünk idén a hálózatunkon."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, 4. nap: Fődomainek, Windows 10 VPS és hálózati fejlesztések
+
+A 4. napra 3 újdonságunk van. Mostantól a fődomaineden is hosztolhatsz appokat, telepíthetsz Windows 10 VPS-t, a hálózatunkat pedig további 6 internetes adatkicserélő központhoz és még egy szolgáltatóhoz csatlakoztattuk.
+
+## Hosztolj appokat a fődomaineden
+
+Mostantól közvetlenül az `example.com` címen hosztolhatod az oldaladat (korábban ennek aldomainen kellett lennie, pl. a `blog.example.com` vagy a `www.example.com` címen). Ez az App Store minden olyan webappjára vonatkozik, amely konténerben fut, pl. a WordPressre, a Discourse-ra, a Nextcloudra vagy egy olyan oldalra, amelyet te magad készítettél az Nginx & PHP használatával. Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux és AlmaLinux VPS-en is működik.
+
+Az app telepítésekor válaszd az **Egyéni domain** lehetőséget, a domainedet, majd címként a **Maga a(z) example.com** lehetőséget. Ezután az utasítás szerint adj hozzá egy A rekordot a domainszolgáltatódnál, mi pedig biztosítjuk hozzá a HTTPS-tanúsítványt.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Egy app telepítése, az Egyéni domain van kiválasztva, címként pedig a Maga a(z) example.com" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+A legtöbb appnál ezt telepítéskor kell kiválasztani, így meglévő appot nem tudsz átköltöztetni a fődomainedre, a fődomainedet viszont átirányíthatod arra az appra. Linux VPS-nél bármikor hozzáadhatod a VPS oldalán, az **Egyéni domainek** alatt. A VPS újraindul, amint a tanúsítvány elkészült, de ki is veheted a pipát a jelölőnégyzetből, és később te magad is újraindíthatod az oldaláról. Azt is megmutatjuk, milyen Nginx- vagy Apache-konfigurációt kell hozzáadnod a VPS-hez.
+
+Az átirányítások minden saját domaineddel működnek, így nemcsak arra használhatod őket, hogy a `www.example.com` címet az `example.com` címre irányítsd. Ha az `example.net` is a tiéd, azt is átirányíthatod az `example.com` címre, vagy a `photos.example.org` címet egy appodra, amely az `immich.mybox.appboxes.co` címen van. Az URL többi része megmarad (az `example.net/blog` az `example.com/blog` oldalt nyitja meg), így ha domainnevet váltottál, a régi linkek továbbra is működnek.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Négy átirányítás egy appon: www.example.com az example.com címre, example.net az example.com címre, photos.example.org az immich.mybox.appboxes.co címre, old.mybox.appboxes.co pedig a new.mybox.appboxes.co címre" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Ha szeretnél hozzáadni egyet, kattints az **Átirányítás hozzáadása** gombra az app oldalán, válaszd ki a domaint és azt, hogy hová mutasson, majd add hozzá a megjelenő A rekordot. Ezekhez is biztosítjuk a HTTPS-tanúsítványt. Apponként legfeljebb 10-et adhatsz hozzá, és mindegyiknek valamelyik Appboxon lévő saját appodra vagy domainedre kell mutatnia, nem pedig egy máshol hosztolt weboldalra. VPS-hez is hozzáadhatod őket (Windowshoz is), és a VPS emiatt nem indul újra.
+
+Az Appboxod címeit is átirányíthatod, pl. az `old.mybox.appboxes.co` címet a `new.mybox.appboxes.co` címre, ha egy appot más néven telepítettél újra. Ezekhez mi adjuk hozzá a DNS-rekordot. Ez csak azon Appbox címeivel működik, amelyen az app van, magával a `mybox.appboxes.co` címmel viszont nem.
+
+Ha több kis oldalt hosztolsz, már nem kell mindegyikhez külön app és app slot. Mostantól több domaint is hozzáadhatsz az Nginx & PHP 8.3-hoz (1.24-es vagy újabb verzió) és a Lamp Stackhez. Kattints a **Domain hozzáadása** gombra az app oldalán, és minden oldalhoz adj hozzá egy aldomaint vagy a fődomainedet (ez az Appboxod aldomainje is lehet, pl. `blog.mybox.appboxes.co`). A HTTPS-tanúsítványokat és az egyes domainekhez hozzáadandó konfigurációt mi biztosítjuk, ezután te újraindítod az appot.
+
+A [dokumentációban](/docs/platform/base-domains-and-redirects) olvashatsz a fődomainekről és az átirányításokról, és arról is, mit tegyél, ha a DNS-ellenőrzés nem sikerül.
+
+## Windows 10 Pro VPS
+
+Márciusban elindítottunk egy [Windows 11 VPS-t](/apps/windows-11-pro-vps). Néhány szoftverhez még mindig Windows 10 kell, ezért mostantól [azt is telepítheted](/apps/windows-10-pro-vps), és teljes értékű asztalt kapsz rendszergazdai jogokkal, amelyet a Távoli asztallal (az adatok az app oldalán vannak) vagy a böngésződben, a **Konzol** fülön érsz el. Az Appboxod fájljai a `Z:` meghajtón vannak, így a többi appod fájljait is megnyithatod a Windowsban, a rajta futó programok pedig akkor is tovább futnak, ha kikapcsolod a saját számítógépedet.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="A Windows 10 Pro asztala egy Appbox VPS-en" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+6 CPU-ja és 12 GB memóriája van, és 10 app slotot foglal el. Ha ez nem elég, boost slotokat is hozzáadhatsz (mindegyik 10%-kal több CPU-t és memóriát ad).
+
+Néhány dolog, amit érdemes tudni a telepítés előtt:
+
+- A Microsoft 2025. október 14-én megszüntette a Windows 10 normál támogatását, és a lemezkép az utolsó normál frissítést tartalmazza, amely aznap jelent meg. Az ezutáni biztonsági frissítésekhez a Microsoft Kiterjesztett Biztonsági Frissítések (ESU) programjára van szükséged, amelyet velük kell elintézned.
+- Saját Windows 10 Pro licencre is szükséged van.
+- NG-18000 vagy nagyobb csomag kell hozzá, akárcsak a Windows 11-hez.
+- A lemezképben lévő vírusdefiníciók régiek, ezért először ezeket frissítsd a Windows biztonság alkalmazásban.
+
+Ha a szoftvered működik Windows 11-en, használd inkább azt a VPS-t.
+
+## Hálózati fejlesztések
+
+2025 novemberében saját routerekre váltottunk, és 100G-vel csatlakoztunk az AMS-IX-hez, az egyik legnagyobb internetes adatkicserélő központhoz. Idén július óta további 6-hoz csatlakoztunk, ezek közül az egyik (a Frys-IX) szintén 100G-s.
+
+Egy adatkicserélő központban a különböző hálózatok közvetlenül csatlakoznak egymáshoz, nem pedig egy másik hálózaton keresztül (amelynek fizetnének a forgalom továbbításáért). Ha tartalmat streamelsz vagy töltesz le az Appboxodról, vagy mások megnyitnak egy rajta hosztolt weboldalt, ez a forgalom közvetlenül tőlünk mehet az adott hálózatba. Amíg nem volt saját hálózatunk, semmi sem ment így, mert minden egyetlen szolgáltatón haladt keresztül. Augusztus elején az Appboxról kimenő forgalom 29%-a ment közvetlenül, most pedig már a 39%-a.
+
+A többi tranzitszolgáltatókon keresztül megy, akiknek azért fizetünk, hogy elvigyék a forgalmat minden olyan célhoz, amelyhez nem csatlakozunk közvetlenül. Júliusban még egyet hozzáadtunk, amely Tier 1 hálózat, így most 3 ilyen szolgáltatónk van. Azóta átlagosan nagyjából 15%-kal több forgalmat küldtünk, mint az azt megelőző hónapokban. Csúcsidőben most több mint 125%-kal többet küldünk, mint amennyit a régi kapcsolatunk megengedett.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="A legnagyobb kimenő forgalmunk több mint 125%-kal több, mint amennyit a régi kapcsolatunk megengedett. Az Appbox most 7 internetes adatkicserélő központhoz és 3 tranzitszolgáltatóhoz csatlakozik." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+A saját hálózatunk teszi lehetővé az olyan dolgokat is, mint a kedden elindított [dedikált IPv4-címek](/blog/launch-week-2-day-2-dedicated-ipv4). Mindehhez semmit sem kell tenned, mert az appjaid már ezt használják.
+
+Boldog új évet kíván az Appbox teljes csapata! Találkozunk itt holnap, az 5. napon.

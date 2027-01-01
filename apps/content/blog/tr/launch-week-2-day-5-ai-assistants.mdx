@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, 5. gün - Appbox'ınızı Claude, ChatGPT ve diğer araçlardan MCP ile yönetin"
+date: 2027-01-01 10:00:00
+excerpt: "Launch Week 2'nin 5. günü. Claude'dan, ChatGPT'den veya kod editörünüzden, yalnızca onayladığınız erişimi kullanarak uygulama kurmasını, domain ayarlamasını ve Appbox'ınızı yedeklemesini isteyin. Bunu geliştirici API'mizle kendi script'lerinizden de yapabilir ve yalnızca seçtiğiniz uygulamaları ve klasörleri yedekleyebilirsiniz."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, 5. gün: Appbox'ınızı Claude, ChatGPT ve diğer araçlardan MCP ile yönetin
+
+Mutlu yıllar! Launch Week 2'nin son gününde, artık Appbox'ınıza bir yapay zekâ asistanı bağlayabilir ve ondan sizin için işler yapmasını isteyebilirsiniz. Bunu Claude, ChatGPT, Claude Code, Cursor (yeni adıyla Grok Build), VS Code ve diğer araçlarla yapabilirsiniz. Bunlar, `https://mcp.appbox.co/mcp` adresinde kurduğumuz bir MCP sunucusuna bağlanır (yapay zekâ asistanları diğer servislerle etkileşim kurmak için bu sunucuları kullanır).
+
+Geliştirici API'mizi de yayınlıyoruz, yani aynısını kendi script'lerinizden de yapabilirsiniz. Ayrıca artık Appbox'ınızdaki hangi uygulamaların ve klasörlerin yedekleneceğini seçebilirsiniz (önceden hepsi yedekleniyordu).
+
+## Ondan neler isteyebilirsiniz
+
+Bu hafta yayınladığımız yeni özellikler dahil, normalde Appbox dashboard'unda yapacağınız çoğu şeyi ondan isteyebilirsiniz. Örneğin:
+
+- “Jellyfin'i kur ve bitince bana haber ver.”
+- “Hangi uygulamalarım durdurulmuş durumda? Lütfen onları başlat.”
+- “`example.com` adresine WordPress kur ve `www.example.com` adresinden oraya bir yönlendirme ayarla.”
+- “Özel IPv4 adresimi yalnızca Nextcloud için kullanmak istiyorum.”
+- “Her gece Immich'i ikinci Appbox'ıma yedekle ve son 7 yedeği sakla.”
+- “Depolama alanımdaki Photos klasörünü sildim. Lütfen dünkü yedekten geri yükle.”
+
+Asistan ayrıca uygulamaları yeniden başlatabilir, dondurabilir, yükseltebilir veya kaldırabilir, ek boost slotları ekleyebilir, özel IPv4 adresinizde belirli portları açabilir ve bazı uygulamalarda bulunan tabloları (ör. posta kutuları) düzenleyebilir. Kendi domaininizi kullanmak isterseniz önce DNS'in hazır olup olmadığını kontrol edebilir.
+
+Geri yüklediği dosyalar yeni bir klasöre konur, böylece şu anda sahip olduğunuz hiçbir şeyin üzerine yazılmaz. Bir uygulamayı geri yüklemek ise farklıdır, çünkü uygulamanın mevcut verilerinin yerine yedektekiler geçer.
+
+Bir uygulama parola gerektiriyorsa siz bir parola verebilirsiniz. Vermezseniz biz bir tane oluştururuz ve bunu asistana göstermeyiz. Parolayı dashboard'da uygulamanın sayfasında bulabilirsiniz.
+
+Hâlâ kendinizin yapacağı bazı şeyler var. Siparişleri faturalandırma portalından verirsiniz (özel IPv4 adresi dahil) ve bir Appbox'ın tamamını yalnızca dashboard'dan geri yükleyebilirsiniz. Asistan parolanız, geçiş anahtarlarınız veya 2FA'nızla ilgili hiçbir şey yapamaz.
+
+## Nelere erişebileceğini siz seçersiniz
+
+Sunucumuzu asistana ekledikten sonra asistan sizi tarayıcınızda Appbox'a götürür. Orada oturum açarsınız, yani API anahtarı oluşturup asistana vermeniz gerekmez. Ardından istediği izinlerin bir listesini görürsünüz:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude beş izin istiyor: kataloğu okuma, uygulamaları okuma, uygulama kurma, uygulamaları kontrol etme ve yedek oluşturma. Uygulama kurma daha yüksek riskli olarak işaretli ve reddetme ile onaylama düğmeleri var" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Çoğu asistan başlangıçta yalnızca uygulamalarınızı ve Uygulama Mağazası'nı görmek için izin ister, daha fazlasını istemez. Bunları kaldırabilir veya başkalarını ekleyebilirsiniz. Daha sonra erişimi olmayan bir şey isterseniz (ör. bir uygulamayı kaldırmasını) bunu da bu sayfada onaylamanız gerekir. Bazı asistanlar sizi buraya kendileri geri getirir. Diğerlerinde Appbox'ı yeniden bağlamanız gerekir. Onaylamadan önce ek erişimin işaretli olduğunu kontrol edin.
+
+Geri yükleme ve silme izinleri bundan ayrıdır. Bir asistanın yedekleme ayarlamasına izin verirken zamanlama silmesine veya eski bir yedeği bir uygulamanın üzerine geri yüklemesine izin vermeyebilirsiniz.
+
+**Daha yüksek risk** olarak işaretlenen öğeler üzerinde daha dikkatli düşünmeniz gerekir. Uygulama kurmak bunlardan biridir, çünkü birçok uygulama Appbox'ınızdaki tüm dosyaları okuyabilir ve değiştirebilir. Bir uygulamanın tablolarını düzenlemek de öyledir (bununla bir FTP hesabı eklenebilir). Bunlara yalnızca dosyalarınızı emanet edebileceğiniz bir asistan için izin verin.
+
+Asistanlar genellikle bir şeyi değiştirmeden önce size sorar. Kabul etmeden önce ne yapmayı önerdiğini kontrol edin, çünkü hata yaptıkları oluyor. Yanlışlıkla yapılmasını istemeyeceğiniz hiçbir şey için de ona erişim vermeyin (ör. bir uygulamayı kaldırmak o uygulamanın tüm verilerini de siler).
+
+Bağladığınız her şeyi, Appbox'ınızı en son ne zaman kullandığı bilgisiyle birlikte **Hesap > Bağlı Uygulamalar** altında görebilirsiniz. Erişimi durdurmak için **İptal Et** düğmesine tıklayabilirsiniz (bu en fazla 15 dakika sürer). Oluşturduğu uygulamalar ve giriş hesapları kalır, bu yüzden istemediklerinizi kaldırın.
+
+## Asistanınızı bağlayın
+
+[Dokümantasyonda](/docs/developer-api/mcp) her asistan için talimatlar var. Claude'da sunucuyu, yukarıdaki URL'yi gösteren özel bir bağlayıcı (custom connector) olarak eklersiniz. Claude Code'da ise yalnızca şunu çalıştırırsınız:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Ardından Claude Code'da `/mcp` komutunu çalıştırın, **appbox** öğesini ve sonra **Authenticate** seçeneğini seçin.
+
+## Geliştirici API'miz
+
+Bugün [geliştirici API'mizi](/docs/developer-api) de resmî olarak yayınlıyoruz. Kasım ayından beri var ama aslında hiç duyurmamıştık. Bununla Appbox'ınızı programatik olarak, yani bir script, CI/CD pipeline'ı veya HTTP isteği gönderebilen başka herhangi bir şey üzerinden yönetebilirsiniz (MCP sunucusu da bunun üzerine kurulu).
+
+Örneğin bir dağıtımın parçası olarak bir uygulamayı yeniden başlatabilir veya yeni bir sürüme geçirebilirsiniz. Büyük bir değişiklikten önce yedekleme çalıştırabilir, yeni bir çalışan için FTP hesabı ve posta kutusu oluşturabilir ya da uygulamalarınızın durumunu kendi işlettiğiniz harici bir dashboard'da gösterebilirsiniz. Bugünden itibaren ana domainleri, yönlendirmeleri, özel IPv4 adreslerini ve yedekleri de kapsıyor.
+
+Bunun için **Hesap > API Anahtarları** altında anahtar oluşturabilirsiniz. Hazır izin gruplarından birini seçin (ör. **Deployment automation**) veya izinleri tek tek seçin:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Altı izin seçen ve bazılarının daha yüksek riskli olduğu konusunda uyaran Deployment automation hazır ayarıyla Deploy pipeline adlı bir API anahtarı oluşturma" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Anahtarı yalnızca bir kez, oluşturduğunuzda görürsünüz, bu yüzden bir yere kaydetmeyi unutmayın. Bu komut uygulamalarınızı listeler:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Bu da o listedeki bir ID'yi kullanarak uygulamalardan birini yeniden başlatır:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Farklı script'ler için farklı anahtarlarınız olabilir, ne zaman kullanıldıklarını (veya hiç kullanılıp kullanılmadıklarını) görebilir ve biri ele geçirilirse onu diğerlerinden bağımsız olarak iptal edebilirsiniz:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Üç anahtarın listelendiği API Anahtarları sayfası: Deploy pipeline, Nightly backup script ve Status dashboard. Her birinin izinleri, en son ne zaman kullanıldığı ve düzenleme ile iptal etme düğmeleri görünüyor" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Asistanlar gibi anahtarlar da faturalandırma veya hesabınızın güvenliğiyle ilgili hiçbir şey yapamaz.
+
+Dokümantasyonda bir [uygulama kurma rehberi](/docs/developer-api/install-an-app) ve [tüm uç noktaların](/docs/developer-api/endpoints) listesi, ayrıca istemci oluşturmak için bir [OpenAPI spesifikasyonu](/developer-api-openapi.yaml) var. Mevcut anahtarların yedeklere ve özel IPv4 adreslerine erişebilmesi için güncellenmesi gerekir (bir anahtar uygulamalarınıza domain bağlayabiliyorsa yönlendirme de ekleyebilir). 3 Kasım'dan önce oluşturduğunuz anahtarlar, siz onları düzenleyip bazı izinler seçene kadar hiçbir şey yapamaz.
+
+## Yalnızca bazı uygulamaları ve klasörleri yedekleyin
+
+[Yedeklerimiz](/blog/launch-week-2-day-3-backups) (bunları çarşamba günü yayınladık) her zaman Appbox'ın tamamını kapsıyordu, bu yüzden ikinci Appbox'ta hepsi için yer olması gerekiyordu. Artık hangi uygulamaların ve klasörlerin yedeklenmesini istediğinizi belirtebilir ve zaten yeniden indirebileceğiniz şeyleri (ör. bir medya kitaplığını) hariç tutabilirsiniz.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Yedeklenecekler için Bazı uygulamalar ve klasörler seçilmiş, bir uygulama ile Documents ve Photos klasörleri işaretlenmiş" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Appbox'a girin, **Yedekler** sekmesini seçin ve bir hedef ekleyin ya da mevcut bir zamanlamayı düzenleyin. **Yedeklenecekler** altında **Bazı uygulamalar ve klasörler** seçeneğini seçin, ardından ilgili uygulamaları ve klasörleri belirleyin.
+
+Bu, yalnızca uygulamanın kendi verilerini yedekler. Bir uygulama dosyalarını başka bir yerde saklıyorsa (ör. fotoğraflarınız `storage/Photos` içindeyse) o klasörü de seçmeniz gerekir. Daha sonra kuracağınız uygulamaları da zamanlamaya elle eklemeniz gerekir.
+
+Birden fazla zamanlamanız olabilir (ör. tek bir uygulama saatlik, Appbox'ın tamamı haftalık). Her biri kendi kopyasını saklar, yani bir şey ikisinin de kapsamındaysa iki kat yer kaplar. Yalnızca bazı uygulamaları ve klasörleri yedeklediyseniz tek tek dosyaları veya bir uygulamanın tamamını geri yükleyebilirsiniz, ancak Appbox'ın tamamını geri yükleyemezsiniz. Bu konuda daha fazla bilgiyi [dokümantasyonda](/docs/platform/backups#back-up-only-some-apps-or-folders) bulabilirsiniz.
+
+Bunun için ikinci bir Appbox'a ihtiyacınız var. İkinci bir Appbox'ınız yoksa [BACKUP30](/blog/launch-week-2-day-3-backups#30-indirimle-ikinci-bir-appbox) koduyla ilk 3 ayda %30 indirim alabilirsiniz (bu teklif 10 Ocak Pazar gününün sonunda sona erer).
+
+## Launch Week 2 bu kadar
+
+Kaçırdığınız bir şey olduysa:
+
+- [1. gün](/blog/launch-week-2-day-1-new-appbox-and-passkeys): yeni Appbox sitesi ve geçiş anahtarıyla oturum açma
+- [2. gün](/blog/launch-week-2-day-2-dedicated-ipv4): özel IPv4 adresleri ve Coolify
+- [3. gün](/blog/launch-week-2-day-3-backups): şifreli yedekler
+- [4. gün](/blog/launch-week-2-day-4-domains-network-windows-10): ana domainler ve yönlendirmeler, Windows 10 VPS ve ağ yükseltmeleri
+- 5\. gün: yapay zekâ asistanları, geliştirici API'si ve neyin yedekleneceğini seçme
+
+Bu hafta bizi takip ettiğiniz için teşekkürler. Geliştirmemizi istediğiniz bir şey varsa veya yukarıdakilerden herhangi biri olması gerektiğini düşündüğünüz gibi çalışmıyorsa lütfen [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) üzerinden bize bildirin.
+
+Appbox ekibi olarak önümüzdeki yılda hepinize bol şans dileriz!

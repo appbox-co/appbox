@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, 3. nap - Titkosított biztonsági mentések az Appboxodhoz"
+date: 2026-12-30 10:00:00
+excerpt: "Launch Week 2, 3. nap. Mostantól titkosított biztonsági mentéseket ütemezhetsz az egyik Appboxodról a másikra, majd visszaállíthatsz néhány fájlt, egy appot vagy mindent. Ha január 10-ig rendelsz egy második Appboxot, 3 hónapig 30% kedvezményt kapsz rá."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, 3. nap: Titkosított biztonsági mentések
+
+Mostantól titkosított biztonsági mentéseket ütemezhetsz az egyik Appboxodról a másikra, és te magad állíthatod vissza őket, támogatási jegy nélkül. A mentésekben benne vannak az appjaid és a fájljaid, valamint az Appboxon lévő VPS-ek is. Ha egynél több Appboxod van, ez nem kerül külön pénzbe, és a mentések nem foglalnak app slotot. Helyet viszont foglalnak a másik Appboxon.
+
+Egyelőre csak egy másik Appboxra készíthetsz mentést, de a jövőben lehetőséget adunk majd a külső tárhelyre való mentésre is. Ha csak egy Appboxod van, adunk egy kódot, amellyel [30% kedvezményt kapsz egy második Appboxra](#30-kedvezmény-egy-második-appboxra) az első 3 hónapban.
+
+## A mentéseid titkosítva vannak
+
+A mentés teljes tartalmát titkosítjuk, mielőtt átkerülne a másik Appboxra, és ott is titkosítva marad, a fájljaid nevét is beleértve. Az ott tárolt fájlok önmagukban nem olvashatók. Ehhez egy nyílt forráskódú eszközt, a [Resticet](https://restic.net/) használjuk, amely minden mentést titkosít, így semmit sem kell tenned a bekapcsolásához.
+
+## Mire használhatod
+
+Ha véletlenül törölsz valamit (pl. egy mappát), megnézheted a legutóbbi mentést, és kiválaszthatod benne azt a mappát, mi pedig egy másolatot teszünk belőle a tárhelyedre.
+
+Hasonlóképpen, ha módosítasz valamit egy appban, és megbánod, visszaállíthatod az adatait a tegnapi állapotra. Ezt VPS-sel is megteheted, ilyenkor a teljes lemezt visszaállítjuk, mindennel együtt, amit telepítettél rá. Végső esetben a teljes Appboxot is visszaállíthatod.
+
+## Ütemezés beállítása
+
+1. Nyisd meg az Appboxot, amelynél ezt be szeretnéd állítani, és kattints a **Biztonsági mentések** fülre.
+2. Kattints a **Célhely hozzáadása** gombra, és válaszd ki a másik Appboxot, amely a mentéseket tárolja majd.
+3. Válaszd ki, hogy óránként, naponta vagy hetente készüljön mentés.
+4. Döntsd el, hány napi, heti és havi mentés maradjon meg.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="A mentéseket tároló Appbox és egy napi ütemezés kiválasztása" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Bármikor rákattinthatsz a **Biztonsági mentés most** gombra is (pl. mielőtt nagyobb módosítást végzel egy appon).
+
+Az első mentés mindent átmásol, a későbbiek csak a változásokat mentik, ezért kisebbek és gyorsabbak.
+
+## Állítsd vissza, amire szükséged van
+
+Minden befejezett mentés egy pont, amelyből visszaállíthatsz. Kattints mellette a **Visszaállítás** gombra, és döntsd el, mit szeretnél visszaállítani.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Választás a fájlok és mappák, egy alkalmazás vagy a teljes Appbox visszaállítása között" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Fájlok és mappák: egy másolatot teszünk belőlük egy új mappába a tárhelyeden. Ez semmit sem érint vagy ír felül, ami most az Appboxon van, és az appjaid tovább futnak.
+- Egy alkalmazás: leállítjuk az appot, visszaállítjuk az adatait, és újraindítjuk, ha előtte futott. VPS-hez is ezt használd.
+- Teljes Appbox: a saját mappád és a mentésben lévő appok visszakerülnek a korábbi állapotukba.
+
+Az utóbbi kettő lecseréli az app vagy az Appbox jelenlegi adatait, és nem vonható vissza. Az appok azon a verzión maradnak, amelyen most vannak. Ha csak egy fájlra van szükséged, az első lehetőséget használd. Ha az appok nem indulnak el rendesen a visszaállítás után, mindent visszaállítunk a korábbi állapotába.
+
+## 30% kedvezmény egy második Appboxra
+
+A [második Appboxodnál](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) a **BACKUP30** kóddal 30% kedvezményt kapsz bármelyik havi számlázású csomag első 3 hónapjára, utána a teljes árat fizeted. Addig bármikor lemondhatod.
+
+A kód ügyfelenként egyszer használható fel, és 2027. január 10-én, vasárnap éjfélig érvényes. A használatához [be kell jelentkezned a számlázási portálra](https://billing.appbox.co/clientarea.php), mert meglévő ügyfeleknek szól.
+
+Olyan csomagot válassz, amelyen elfér egy teljes másolat és a megtartani kívánt régebbi mentések, és marad legalább 8 GiB szabad hely. A mentések leállnak, amikor már csak 8 GiB szabad hely van a második Appboxon.
+
+Az új második Appboxot másik szerverre tesszük, amikor csak van olyan, amelyen akad hely.
+
+## Mielőtt a mentésekre hagyatkozol
+
+Az appok mentés közben is futnak, így előfordulhat, hogy egy sokat használt adatbázisról éppen egy módosítás közepén készül mentés. Ha fontos adatbázisról van szó, gondoskodj az exportálásáról is, és a mentés ezt a fájlt is tartalmazni fogja. A VPS mentése a lemez adott pillanatban készült pillanatképe, és visszaállítás után a VPS úgy indul el, mintha lekapcsoltad, majd visszakapcsoltad volna az áramot.
+
+Ha már van két Appboxod, lehet, hogy ezek ugyanazon a szerveren vagy ugyanabban az adatközpontban vannak. Minden fontos dologról, amelyet máshogy nem tudnál helyreállítani, legyen máshol is másolatod.
+
+Próbáld ki egy fájl visszaállítását, mielőtt szükséged lenne rá. Ez semmi mást nem változtat meg az Appboxon.
+
+A [dokumentációban](/docs/platform/backups) ennek minden részletéről olvashatsz, és arról is, mit tegyél, ha egy mentés nem sikerül.
+
+Találkozunk itt holnap, a 4. napon.

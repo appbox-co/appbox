@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, päivä 3 - Salatut varmuuskopiot Appboxillesi"
+date: 2026-12-30 10:00:00
+excerpt: "Launch Week 2, päivä 3. Voit nyt ajastaa salattuja varmuuskopioita Appboxista toiseen ja palauttaa sitten muutaman tiedoston, yhden sovelluksen tai kaiken. Saat toisesta Appboxista 30 % alennusta 3 kuukauden ajan, kun tilaat sen viimeistään 10. tammikuuta."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, päivä 3: Salatut varmuuskopiot
+
+Voit nyt ajastaa salattuja varmuuskopioita Appboxista toiseen ja palauttaa ne itse, ilman tukipyyntöä. Ne kattavat sovelluksesi ja tiedostosi sekä kaikki Appboxissa olevat VPS:t. Tästä ei tule lisäkuluja, jos sinulla on useampi kuin yksi Appbox, eivätkä varmuuskopiot vie sovellusslottia. Ne vievät kuitenkin tilaa siitä toisesta Appboxista.
+
+Tässä vaiheessa voit varmuuskopioida vain toiseen Appboxiin, mutta lisäämme tulevaisuudessa vaihtoehtoja, joilla voit varmuuskopioida ulkoiseen tallennustilaan. Jos sinulla on vain yksi Appbox, meillä on koodi, jolla saat [30 % alennusta toisesta Appboxista](#30--alennusta-toisesta-appboxista) ensimmäisten 3 kuukauden ajan.
+
+## Varmuuskopiosi on salattu
+
+Kaikki varmuuskopion sisältö salataan, ennen kuin se lähetetään toiseen Appboxiin, ja se pysyy siellä salattuna, tiedostojesi nimet mukaan lukien. Sinne tallennettuja tiedostoja ei voi lukea sellaisinaan. Käytämme tähän avoimen lähdekoodin työkalua nimeltä [Restic](https://restic.net/), joka salaa jokaisen varmuuskopion, joten sinun ei tarvitse tehdä mitään ottaaksesi salauksen käyttöön.
+
+## Mihin voit käyttää niitä
+
+Jos poistat jotain vahingossa (esim. kansion), voit avata viimeisimmän varmuuskopion ja valita kansion, niin laitamme siitä kopion tallennustilaasi.
+
+Jos taas muutat jotain sovelluksessa ja kadut sitä, voit samaan tapaan palauttaa sen tiedot sellaisiksi kuin ne olivat eilen. Voit tehdä tämän myös VPS:lle, ja silloin palautamme koko levyn ja kaiken, mitä olet sille asentanut. Viimeisenä keinona voit palauttaa koko Appboxin.
+
+## Määritä aikataulu
+
+1. Avaa Appbox, jolle haluat tehdä tämän, ja klikkaa **Varmuuskopiot**.
+2. Klikkaa **Lisää tallennuskohde** ja valitse toinen Appbox, jossa varmuuskopiot säilytetään.
+3. Valitse, varmuuskopioidaanko joka tunti, joka päivä vai joka viikko.
+4. Päätä, montako päivittäistä, viikoittaista ja kuukausittaista varmuuskopiota säilytetään.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Varmuuskopiot säilyttävän Appboxin ja päivittäisen aikataulun valinta" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Voit myös milloin tahansa klikata **Varmuuskopioi nyt** (esim. ennen kuin teet sovellukseen ison muutoksen).
+
+Ensimmäinen varmuuskopio sisältää kaiken, seuraavat vain muutokset, joten ne ovat pienempiä ja valmistuvat nopeammin.
+
+## Palauta se, mitä tarvitset
+
+Jokainen valmis varmuuskopio on piste, josta voit palauttaa tietoja. Klikkaa sen vierestä **Palauta** ja päätä, mitä haluat palauttaa.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Palautettavan valinta: tiedostot ja kansiot, yksi sovellus tai koko Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Tiedostot ja kansiot: laitamme kopion uuteen kansioon tallennustilaasi. Tämä ei vaikuta mihinkään, mitä Appboxissa nyt on, eikä korvaa mitään, ja sovelluksesi pysyvät käynnissä.
+- Yksi sovellus: pysäytämme sovelluksen, palautamme sen tiedot ja käynnistämme sen uudelleen, jos se oli käynnissä. Käytä tätä myös VPS:lle.
+- Koko Appbox: kotikansiosi ja varmuuskopiossa olevat sovellukset palaavat sellaisiksi kuin ne olivat.
+
+Kaksi viimeistä korvaavat sovelluksen tai Appboxin nykyiset tiedot, eikä niitä voi kumota. Sovellukset pysyvät siinä versiossa, joka niissä on nyt. Jos tarvitset vain yhden tiedoston, käytä ensimmäistä vaihtoehtoa. Jos sovellukset eivät käynnisty kunnolla palautuksen jälkeen, palautamme kaiken siihen tilaan, jossa se oli aiemmin.
+
+## 30 % alennusta toisesta Appboxista
+
+Kun tilaat [toisen Appboxin](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages), voit käyttää koodia **BACKUP30** ja saada 30 % alennusta minkä tahansa kuukausittain laskutettavan paketin ensimmäisistä 3 kuukaudesta. Sen jälkeen maksat täyden hinnan. Voit perua paketin milloin tahansa ennen sitä.
+
+Koodin voi käyttää kerran asiakasta kohti, ja se on voimassa sunnuntain 10. tammikuuta 2027 loppuun asti. Sinun täytyy olla [kirjautuneena laskutusportaaliin](https://billing.appbox.co/clientarea.php), jotta voit käyttää sitä, sillä se on tarkoitettu nykyisille asiakkaille.
+
+Valitse paketti, jossa on tilaa täydelle kopiolle ja vanhemmille varmuuskopioille, jotka haluat säilyttää, sekä vähintään 8 GiB vapaata tilaa. Varmuuskopiointi pysähtyy, kun toisessa Appboxissa on enää 8 GiB vapaana.
+
+Sijoitamme uuden toisen Appboxin eri palvelimelle aina, kun sellaisella on tilaa.
+
+## Ennen kuin luotat varmuuskopioihin
+
+Sovellukset pysyvät käynnissä varmuuskopioinnin aikana, joten ahkerassa käytössä oleva tietokanta saattaa tulla varmuuskopioiduksi kesken muutoksen. Jos tietokanta on tärkeä, järjestä myös sen vienti tiedostoon, niin varmuuskopio sisältää tämänkin tiedoston. VPS:n varmuuskopio on tilannevedos sen levystä sellaisena kuin se oli sillä hetkellä, ja palautuksen jälkeen VPS käynnistyy kuin olisit katkaissut siitä virran ja kytkenyt sen takaisin.
+
+Jos sinulla on jo kaksi Appboxia, ne voivat olla samalla palvelimella tai samassa datakeskuksessa. Sinulla pitäisi olla jossain muualla kopio kaikesta tärkeästä, mitä et voisi muuten palauttaa.
+
+Kokeile yhden tiedoston palauttamista jo ennen kuin tarvitset sitä. Se ei tee Appboxille mitään muuta.
+
+[Dokumentaatiossa](/docs/platform/backups) kerrotaan kaikesta tähän liittyvästä ja siitä, mitä tehdä, jos varmuuskopiointi ei onnistu.
+
+Nähdään täällä taas huomenna, kun on päivä 4.
