@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2 dag 4 - Hoofddomeinen, een Windows 10-VPS en netwerkupgrades"
+date: 2026-12-31 10:00:00
+excerpt: "Dag 4 van Launch Week 2. Host apps op je hoofddomein, installeer een Windows 10-VPS en lees wat we dit jaar aan ons netwerk hebben verbeterd."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2 dag 4: hoofddomeinen, een Windows 10-VPS en netwerkupgrades
+
+Op dag 4 hebben we 3 updates. Je kunt nu apps hosten op je hoofddomein, er is een Windows 10-VPS die je kunt installeren, en we hebben ons netwerk aangesloten op 6 extra internetknooppunten en een extra provider.
+
+## Apps hosten op je hoofddomein
+
+Je kunt je site nu rechtstreeks op `example.com` hosten (voorheen moest dit op een subdomein, bijv. `blog.example.com` of `www.example.com`). Dit geldt voor elke webapp in de App Store die in een container draait, bijv. WordPress, Discourse, Nextcloud of een site die je zelf hebt gebouwd met Nginx & PHP. Het werkt ook op een VPS met Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux of AlmaLinux.
+
+Bij het installeren van de app kies je **Eigen domein**, je domein en daarna **example.com zelf** als adres. Vervolgens voeg je bij je domeinprovider het A-record toe dat je te zien krijgt, en wij regelen het HTTPS-certificaat ervoor.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Een app installeren met Eigen domein geselecteerd en example.com zelf als adres" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Bij de meeste apps kies je dit tijdens de installatie. Je kunt een bestaande app dus niet naar je hoofddomein verplaatsen, maar je kunt je hoofddomein wel naar die app doorverwijzen. Op een Linux-VPS kun je je hoofddomein op elk moment toevoegen onder **Eigen domeinen** op de pagina van de VPS. De VPS start opnieuw op zodra het certificaat klaar is. Je kunt het vakje ook uitvinken en de VPS later zelf herstarten vanaf de bijbehorende pagina. We laten je ook de configuratie voor Nginx of Apache zien die je aan de VPS moet toevoegen.
+
+Doorverwijzingen werken voor elk domein dat van jou is, dus je kunt ze voor meer gebruiken dan alleen `www.example.com` doorsturen naar `example.com`. Heb je ook `example.net`, dan kun je dat doorsturen naar `example.com`. Of stuur `photos.example.org` door naar een app die je op `immich.mybox.appboxes.co` hebt. De rest van de URL blijft behouden (`example.net/blog` opent `example.com/blog`), dus als je een andere domeinnaam hebt genomen, werken de oude links nog steeds.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Vier doorverwijzingen bij een app: www.example.com naar example.com, example.net naar example.com, photos.example.org naar immich.mybox.appboxes.co en old.mybox.appboxes.co naar new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Om er een toe te voegen, klik je op de pagina van de app op **Doorverwijzing toevoegen**, kies je het domein en waar het naartoe moet, en voeg je het A-record toe dat je te zien krijgt. Ook hiervoor regelen wij het HTTPS-certificaat. Je kunt er maximaal 10 per app toevoegen, en ze moeten naar een van je eigen apps of domeinen op Appbox gaan, niet naar een website die ergens anders wordt gehost. Je kunt ze ook aan een VPS toevoegen (ook met Windows), en die start hiervoor niet opnieuw op.
+
+Je kunt ook de adressen van je Appbox doorverwijzen, bijv. `old.mybox.appboxes.co` naar `new.mybox.appboxes.co` als je een app onder een andere naam opnieuw hebt geïnstalleerd. Het DNS-record hiervoor voegen wij toe. Dit werkt alleen voor adressen op de Appbox waar de app op staat, en niet voor `mybox.appboxes.co` zelf.
+
+Als je meerdere kleine sites host, heb je niet meer voor elke site een app en een appslot nodig. Je kunt nu meerdere domeinen toevoegen aan Nginx & PHP 8.3 (versie 1.24 of nieuwer) en Lamp Stack. Klik op de pagina van de app op **Domein toevoegen** en voeg voor elke site een subdomein of je hoofddomein toe (dit kan ook een subdomein van je Appbox zijn, bijv. `blog.mybox.appboxes.co`). Wij regelen de HTTPS-certificaten en geven je voor elk domein de configuratie die je moet toevoegen. Daarna herstart je de app.
+
+In de [documentatie](/docs/platform/base-domains-and-redirects) lees je meer over hoofddomeinen en doorverwijzingen, en ook wat je kunt doen als de DNS-controle mislukt.
+
+## Windows 10 Pro VPS
+
+In maart lanceerden we een [Windows 11-VPS](/apps/windows-11-pro-vps). Voor sommige software heb je nog steeds Windows 10 nodig, dus je kunt nu ook [die versie installeren](/apps/windows-10-pro-vps). Je krijgt een volledig bureaublad met beheerdersrechten, dat je opent via Extern bureaublad (de gegevens staan op de pagina van de app) of in je browser via het tabblad **Console**. Je Appbox-bestanden staan op de `Z:`-schijf, dus je kunt de bestanden van je andere apps in Windows openen. Programma's die erop draaien, gaan door als je je eigen computer uitzet.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Het bureaublad van Windows 10 Pro op een Appbox-VPS" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+De VPS heeft 6 CPU's en 12 GB geheugen en gebruikt 10 appslots. Is dat niet genoeg, dan kun je boost-slots toevoegen (10% meer CPU en geheugen per slot).
+
+Een paar dingen om te weten voordat je hem installeert:
+
+- Microsoft is op 14 oktober 2025 gestopt met de standaardondersteuning voor Windows 10, en de image bevat de laatste standaardupdate, van die dag. Voor beveiligingsupdates daarna heb je de Extended Security Updates van Microsoft nodig, en die moet je zelf bij Microsoft regelen.
+- Je hebt ook je eigen licentie voor Windows 10 Pro nodig.
+- Je hebt een NG-18000-plan of groter nodig, net als voor Windows 11.
+- De antivirusdefinities in de image zijn oud, dus werk die eerst bij in Windows-beveiliging.
+
+Werkt je software op Windows 11, gebruik dan de Windows 11-VPS.
+
+## Netwerkupgrades
+
+In november 2025 zijn we overgestapt op onze eigen routers en hebben we ons met 100G aangesloten op AMS-IX, een van de grootste internetknooppunten. Sinds juli van dit jaar hebben we ons op 6 andere aangesloten, waarvan er één (Frys-IX) ook 100G is.
+
+Op een internetknooppunt zijn verschillende netwerken rechtstreeks met elkaar verbonden, in plaats van via een ander netwerk (dat ze dan betalen om het verkeer te vervoeren). Als je content vanaf je Appbox streamt of downloadt, of als mensen een website bezoeken die erop wordt gehost, kan dat verkeer rechtstreeks van ons naar het betreffende netwerk gaan. Voordat we ons eigen netwerk hadden, ging er niets rechtstreeks, omdat alles via één provider liep. Begin augustus ging het om 29% van het verkeer dat Appbox verlaat, en nu is het 39%.
+
+De rest gaat via transitproviders, die we betalen om het verkeer te vervoeren naar elke bestemming waarmee we niet rechtstreeks verbonden zijn. In juli hebben we er een extra toegevoegd, een Tier 1-netwerk, dus we hebben er nu 3. Sindsdien versturen we gemiddeld ongeveer 15% meer verkeer dan in de maanden ervoor. Op piekmomenten versturen we nu ruim 125% meer dan onze oude verbinding toeliet.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Ons hoogste uitgaande verkeer ligt ruim 125% hoger dan onze oude verbinding toeliet. Appbox heeft nu 7 internetknooppunten en 3 transitproviders." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Dankzij ons eigen netwerk kunnen we ook dingen aanbieden als de [dedicated IPv4-adressen](/blog/launch-week-2-day-2-dedicated-ipv4) die we dinsdag hebben gelanceerd. Je hoeft hier niets voor te doen, want je apps maken er al gebruik van.
+
+Een gelukkig nieuwjaar van iedereen bij Appbox! Tot morgen, voor dag 5.

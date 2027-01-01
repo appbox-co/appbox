@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2 第 4 天 - 主域名、Windows 10 VPS 和网络升级"
+date: 2026-12-31 10:00:00
+excerpt: "Launch Week 2 第 4 天。在主域名上托管应用，安装 Windows 10 VPS，看看我们今年对网络做了哪些升级。"
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2 第 4 天：主域名、Windows 10 VPS 和网络升级
+
+第 4 天有 3 项更新。你现在可以在主域名上托管应用，可以安装 Windows 10 VPS，我们的网络也新接入了 6 个互联网交换中心，并增加了一家提供商。
+
+## 在主域名上托管应用
+
+你现在可以把网站直接托管在 `example.com` 上（以前只能放在子域名上，例如 `blog.example.com` 或 `www.example.com`）。App Store 中所有在容器里运行的 Web 应用都支持，例如 WordPress、Discourse、Nextcloud，或者你用 Nginx & PHP 自己搭建的网站。Ubuntu、Debian、Arch Linux、Fedora、Rocky Linux 和 AlmaLinux VPS 也支持。
+
+安装应用时，选择**自定义域名**，选择你的域名，然后把地址选为 **example.com 本身**。接着按照提示，在你的域名提供商处添加一条 A 记录，HTTPS 证书由我们提供。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="安装应用时选择了“自定义域名”，并把地址选为“example.com 本身”" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+对大多数应用来说，这一项是在安装时选择的，所以你不能把已有的应用移到主域名上，但可以把主域名重定向到那个应用。如果是 Linux VPS，你可以随时在 VPS 页面的**自定义域名**下添加主域名。证书准备好后，VPS 会重启；你也可以取消勾选这个选项，之后自己在 VPS 页面上重启。我们还会显示需要添加到 VPS 中的 Nginx 或 Apache 配置。
+
+重定向适用于你拥有的任何域名，所以除了把 `www.example.com` 转到 `example.com`，还有别的用法。如果你还有 `example.net`，可以把它转到 `example.com`，也可以把 `photos.example.org` 转到你在 `immich.mybox.appboxes.co` 上的应用。URL 的其余部分会保留（访问 `example.net/blog` 会打开 `example.com/blog`），所以如果你换了域名，旧链接仍然能用。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="一个应用上的四个重定向：www.example.com 到 example.com，example.net 到 example.com，photos.example.org 到 immich.mybox.appboxes.co，old.mybox.appboxes.co 到 new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+要添加重定向，请在应用页面上点击**添加重定向**，选择域名和要转到的地址，然后添加页面上显示的 A 记录。重定向的 HTTPS 证书同样由我们提供。每个应用最多可以添加 10 个重定向，而且只能转到你自己在 Appbox 上的应用或域名，不能转到托管在别处的网站。VPS（包括 Windows）也可以添加重定向，而且不会因此重启。
+
+你的 Appbox 自带的地址也可以重定向。例如，你用另一个名称重新安装了某个应用，就可以把 `old.mybox.appboxes.co` 转到 `new.mybox.appboxes.co`。这类重定向的 DNS 记录由我们添加。它只适用于该应用所在 Appbox 的地址，不适用于 `mybox.appboxes.co` 本身。
+
+如果你托管了好几个小网站，现在不必再为每个网站各准备一个应用和 App Slot。你现在可以为 Nginx & PHP 8.3（1.24 或更高版本）和 Lamp Stack 添加多个域名。在应用页面上点击**添加域名**，为每个网站添加一个子域名或你的主域名（也可以是你 Appbox 的子域名，例如 `blog.mybox.appboxes.co`）。我们会为每个域名提供 HTTPS 证书和需要添加的配置，之后你重启应用即可。
+
+关于主域名和重定向，包括 DNS 检查失败时该怎么办，请参阅[文档](/docs/platform/base-domains-and-redirects)。
+
+## Windows 10 Pro VPS
+
+三月份，我们推出了 [Windows 11 VPS](/apps/windows-11-pro-vps)。有些软件仍然需要 Windows 10，所以你现在也可以[安装 Windows 10](/apps/windows-10-pro-vps)，获得一个拥有管理员权限的完整桌面。你可以通过远程桌面访问它（详细信息在应用页面上），也可以在浏览器中通过**控制台**标签页访问。你的 Appbox 文件在 `Z:` 盘上，所以你可以在 Windows 中打开其他应用的文件。你关掉自己的电脑后，在 VPS 上运行的程序也会继续运行。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Appbox VPS 上的 Windows 10 Pro 桌面" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+它有 6 个 CPU 和 12 GB 内存，占用 10 个 App Slots。如果不够用，你可以添加 Boost Slots（每个可增加 10% 的 CPU 和内存）。
+
+安装之前，有几点需要了解：
+
+- Microsoft 已于 2025 年 10 月 14 日终止对 Windows 10 的标准支持，镜像中包含的是当天发布的最后一个标准更新。如果需要之后的安全更新，你要使用 Microsoft 的扩展安全更新，并自行向 Microsoft 办理。
+- 你还需要有自己的 Windows 10 Pro 许可证。
+- 它需要 NG-18000 或更大的套餐，和 Windows 11 一样。
+- 镜像中的病毒定义比较旧，所以请先在 Windows 安全中心更新。
+
+如果你的软件能在 Windows 11 上运行，请改用 Windows 11 VPS。
+
+## 网络升级
+
+2025 年 11 月，我们改用自己的路由器，并以 100G 接入了 AMS-IX，它是最大的互联网交换中心之一。今年七月以来，我们又接入了另外 6 个，其中一个（Frys-IX）也是 100G。
+
+在交换中心，不同的网络直接互联，不需要经过另一个网络（也不用付费让它传输流量）。如果你从 Appbox 流式播放或下载内容，或者有人访问托管在上面的网站，这些流量就可以从我们这里直接到达对应的网络。在我们有自己的网络之前，没有任何流量是这样走的，因为全部都要经过同一家提供商。八月初，从 Appbox 发出的流量中有 29% 是直接到达的，现在是 39%。
+
+其余流量通过转接（transit）提供商传输。对于没有和我们直接互联的目的地，我们付费请它们把流量送过去。七月份，我们又增加了一家，它是一个 Tier 1 网络，所以现在一共有 3 家。从那以后，我们的平均发送流量比之前几个月多了约 15%。高峰时段，我们现在发送的流量比旧连接允许的上限高出 125% 以上。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="我们的最高出站流量比旧连接允许的上限高出 125% 以上。Appbox 现在有 7 个互联网交换中心和 3 家转接提供商。" width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+我们能推出像周二发布的[专用 IPv4 地址](/blog/launch-week-2-day-2-dedicated-ipv4)这样的功能，也是因为有了自己的网络。以上这些都不需要你做任何操作，你的应用已经在使用了。
+
+Appbox 全体成员祝你新年快乐！明天第 5 天，我们在这里再见。

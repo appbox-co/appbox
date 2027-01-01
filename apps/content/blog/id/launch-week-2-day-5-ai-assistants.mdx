@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 Hari 5 - Kelola Appbox Anda lewat MCP dari Claude, ChatGPT, dan lainnya"
+date: 2027-01-01 10:00:00
+excerpt: "Hari 5 Launch Week 2. Minta Claude, ChatGPT, atau editor kode Anda menginstal aplikasi, menyiapkan domain, dan mencadangkan Appbox Anda, hanya dengan akses yang Anda setujui. Anda juga bisa melakukannya dari skrip Anda sendiri dengan API developer kami, dan mencadangkan hanya aplikasi dan folder yang Anda pilih."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 Hari 5: Kelola Appbox Anda lewat MCP dari Claude, ChatGPT, dan lainnya
+
+Selamat Tahun Baru! Di hari terakhir Launch Week 2, sekarang Anda bisa menghubungkan asisten AI ke Appbox Anda dan memintanya mengerjakan tugas untuk Anda. Anda bisa melakukannya lewat Claude, ChatGPT, Claude Code, Cursor (sekarang bernama Grok Build), VS Code, dan lainnya, yang terhubung ke server MCP yang kami siapkan di `https://mcp.appbox.co/mcp` (asisten AI memakai server seperti ini untuk berinteraksi dengan layanan lain).
+
+Kami juga meluncurkan API developer, jadi Anda bisa melakukan hal yang sama dari skrip Anda sendiri. Selain itu, sekarang Anda bisa memilih aplikasi dan folder mana di Appbox yang ingin dicadangkan (sebelumnya semuanya ikut dicadangkan).
+
+## Apa yang bisa Anda minta
+
+Anda bisa memintanya melakukan sebagian besar hal yang biasanya Anda lakukan di dashboard Appbox, termasuk fitur baru yang kami rilis minggu ini. Misalnya:
+
+- “Instal Jellyfin dan kabari saya kalau sudah selesai.”
+- “Aplikasi saya yang mana yang sedang berhenti? Tolong jalankan.”
+- “Instal WordPress di `example.com` dan buat pengalihan dari `www.example.com` ke sana.”
+- “Saya ingin memakai alamat IPv4 dedicated saya untuk Nextcloud saja.”
+- “Setiap malam, cadangkan Immich ke Appbox kedua saya dan simpan 7 cadangan terakhir.”
+- “Saya sudah menghapus folder Photos dari penyimpanan saya. Tolong pulihkan dari cadangan kemarin.”
+
+Asisten juga bisa me-restart, membekukan, meng-upgrade, atau menghapus instalasi aplikasi, menambahkan slot boost, membuka port tertentu di alamat IPv4 dedicated Anda, dan mengedit tabel yang ada di beberapa aplikasi (misalnya mailbox). Jika Anda ingin memakai domain sendiri, asisten bisa memeriksa dulu apakah DNS-nya sudah siap.
+
+File yang dipulihkannya ditaruh di folder baru, jadi tidak ada data Anda saat ini yang tertimpa. Memulihkan aplikasi berbeda, karena data aplikasi yang sekarang akan diganti.
+
+Jika aplikasi memerlukan kata sandi, Anda bisa memberikannya sendiri. Kalau tidak, kami membuatkannya dan tidak menampilkannya kepada asisten. Kata sandi itu tercantum di halaman aplikasi di dashboard.
+
+Ada beberapa hal yang tetap Anda lakukan sendiri. Pemesanan dilakukan di billing (termasuk alamat IPv4 dedicated), dan seluruh Appbox hanya bisa dipulihkan dari dashboard. Asisten tidak bisa melakukan apa pun pada kata sandi, passkey, atau autentikasi dua faktor Anda.
+
+## Anda yang memilih aksesnya
+
+Setelah Anda menambahkan server kami ke asisten, asisten membawa Anda ke Appbox di browser. Anda masuk di sana, jadi tidak perlu membuat API key dan memberikannya kepada asisten. Lalu Anda melihat daftar akses yang dimintanya:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude meminta lima izin: membaca katalog, membaca aplikasi, menginstal aplikasi, mengontrol aplikasi, dan membuat cadangan. Izin menginstal aplikasi ditandai “Risiko lebih tinggi”, dan ada tombol untuk menolak atau menyetujui" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Awalnya, sebagian besar asisten hanya meminta akses untuk melihat aplikasi Anda dan App Store, tidak lebih. Anda bisa menghapus akses ini atau menambahkan yang lain. Jika kemudian Anda meminta sesuatu yang belum bisa diaksesnya (misalnya menghapus instalasi aplikasi), Anda perlu menyetujuinya di halaman ini juga. Beberapa asisten membawa Anda kembali ke sini dengan sendirinya. Untuk asisten lain, Anda harus menghubungkan ulang Appbox. Pastikan akses tambahannya sudah dicentang sebelum Anda menyetujuinya.
+
+Memulihkan dan menghapus adalah izin yang terpisah. Anda bisa mengizinkan asisten menyiapkan pencadangan tanpa mengizinkannya menghapus jadwal atau menimpa aplikasi dengan cadangan lama.
+
+Izin yang ditandai **Risiko lebih tinggi** perlu dipertimbangkan lebih matang. Menginstal aplikasi adalah salah satunya, karena banyak aplikasi bisa membaca dan mengubah semua file di Appbox Anda. Begitu juga mengedit tabel aplikasi (izin ini bisa dipakai untuk menambahkan login FTP). Berikan izin ini hanya kepada asisten yang Anda percayai untuk memegang file Anda.
+
+Asisten umumnya bertanya dulu sebelum mengubah sesuatu. Periksa apa yang akan dilakukannya sebelum Anda setuju, karena asisten memang bisa salah. Jangan beri akses yang memungkinkan asisten melakukan sesuatu yang tidak Anda inginkan terjadi karena kesalahan (misalnya, menghapus instalasi aplikasi juga menghapus semua data aplikasi itu).
+
+Anda bisa melihat semua yang sudah Anda hubungkan di bawah **Akun > Aplikasi Terhubung**, termasuk kapan masing-masing terakhir kali memakai Appbox Anda. Klik **Cabut** untuk menghentikan aksesnya (butuh waktu hingga 15 menit). Aplikasi atau login yang sudah dibuatnya tetap ada, jadi hapus yang tidak Anda inginkan.
+
+## Hubungkan asisten Anda
+
+Petunjuk untuk setiap asisten ada di [dokumentasi](/docs/developer-api/mcp). Di Claude, tambahkan sebagai connector kustom yang mengarah ke URL di atas. Di Claude Code, cukup jalankan:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Lalu jalankan `/mcp` di Claude Code, pilih **appbox**, dan pilih **Authenticate**.
+
+## API developer kami
+
+Hari ini kami juga resmi meluncurkan [API developer](/docs/developer-api) kami. API ini sudah ada sejak November, tetapi kami belum pernah benar-benar mengumumkannya. Anda bisa memakainya untuk mengelola Appbox lewat kode, misalnya dengan skrip, pipeline CI/CD, atau apa pun yang bisa mengirim permintaan HTTP (server MCP juga dibangun di atasnya).
+
+Misalnya, sebagai bagian dari deployment, Anda bisa me-restart aplikasi atau memindahkannya ke versi baru. Anda juga bisa menjalankan pencadangan sebelum melakukan perubahan besar, membuat login FTP dan mailbox untuk staf baru, atau menampilkan status aplikasi Anda di dashboard eksternal yang Anda kelola. Mulai hari ini, API ini juga mencakup domain utama, pengalihan, alamat IPv4 dedicated, dan pencadangan.
+
+Anda bisa membuat key untuk API ini di bawah **Akun > API Key**. Pilih salah satu set izin yang sudah disediakan (misalnya **Deployment automation**) atau pilih izinnya satu per satu:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Membuat API key bernama Deploy pipeline dengan preset Deployment automation, yang memilih enam izin dan memperingatkan bahwa beberapa di antaranya berisiko lebih tinggi" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Anda hanya melihat key itu sekali, saat membuatnya, jadi pastikan Anda menyimpannya. Perintah ini menampilkan daftar aplikasi Anda:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Dan perintah ini me-restart salah satunya, memakai ID dari daftar tersebut:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Anda bisa punya key yang berbeda untuk skrip yang berbeda, melihat kapan key itu dipakai (atau apakah pernah dipakai), dan mencabutnya satu per satu jika ada yang bocor:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Halaman API Key yang menampilkan tiga key: Deploy pipeline, Nightly backup script, dan Status dashboard, masing-masing dengan izinnya, kapan terakhir dipakai, dan tombol untuk mengedit atau mencabutnya" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Seperti asisten, key tidak bisa melakukan apa pun yang berkaitan dengan billing atau keamanan akun Anda.
+
+Di dokumentasi ada [panduan menginstal aplikasi](/docs/developer-api/install-an-app) dan daftar [semua endpoint](/docs/developer-api/endpoints), serta [spesifikasi OpenAPI](/developer-api-openapi.yaml) untuk membuat client. Key yang sudah ada perlu diperbarui sebelum bisa mengakses cadangan dan alamat IPv4 dedicated (jika sebuah key bisa memasang domain ke aplikasi Anda, key itu juga bisa menambahkan pengalihan). Key yang Anda buat sebelum 3 November tidak bisa melakukan apa pun sampai Anda mengeditnya dan memilih beberapa izin.
+
+## Cadangkan hanya sebagian aplikasi dan folder
+
+[Pencadangan kami](/blog/launch-week-2-day-3-backups) (kami luncurkan hari Rabu) sebelumnya selalu mencadangkan seluruh Appbox, jadi Appbox kedua butuh ruang untuk semuanya. Sekarang Anda bisa menentukan aplikasi dan folder mana yang ingin dicadangkan, dan mengecualikan hal-hal yang bisa diunduh ulang (misalnya pustaka media).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="“Yang dicadangkan” diatur ke “Sebagian aplikasi dan folder”, dengan satu aplikasi serta folder Documents dan Photos dicentang" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Buka Appbox Anda, pilih **Cadangan**, lalu tambahkan tujuan atau edit jadwal yang sudah ada. Pilih **Sebagian aplikasi dan folder** di bawah **Yang dicadangkan**, lalu pilih aplikasi dan folder yang Anda inginkan.
+
+Ini hanya mencadangkan data aplikasi itu sendiri. Jika aplikasi menyimpan filenya di tempat lain (misalnya foto Anda ada di `storage/Photos`), Anda juga perlu memilih folder itu. Aplikasi yang Anda instal di kemudian hari harus Anda tambahkan sendiri ke jadwal.
+
+Anda bisa punya beberapa jadwal (misalnya satu aplikasi setiap jam dan seluruh Appbox setiap minggu). Masing-masing menyimpan salinannya sendiri, jadi apa pun yang tercakup di keduanya akan memakai ruang dua kali lipat. Jika Anda hanya mencadangkan sebagian aplikasi dan folder, Anda bisa memulihkan file satu per satu atau satu aplikasi utuh, tetapi tidak seluruh Appbox. Penjelasan lebih lanjut ada di [dokumentasi](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Anda memang memerlukan Appbox kedua untuk ini. Jika belum punya, Anda bisa mendapat diskon 30% selama 3 bulan pertama dengan kode [BACKUP30](/blog/launch-week-2-day-3-backups#diskon-30-untuk-appbox-kedua) (penawaran ini berakhir pada akhir hari Minggu, 10 Januari).
+
+## Itulah Launch Week 2
+
+Kalau ada yang terlewat:
+
+- [Hari 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): situs Appbox yang baru dan masuk dengan passkey
+- [Hari 2](/blog/launch-week-2-day-2-dedicated-ipv4): alamat IPv4 dedicated dan Coolify
+- [Hari 3](/blog/launch-week-2-day-3-backups): cadangan terenkripsi
+- [Hari 4](/blog/launch-week-2-day-4-domains-network-windows-10): domain utama dan pengalihan, VPS Windows 10, dan upgrade jaringan
+- Hari 5: asisten AI, API developer, dan memilih apa yang dicadangkan
+
+Terima kasih sudah mengikuti kami minggu ini. Beri tahu kami di [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) jika ada sesuatu yang Anda ingin kami buat, atau jika ada bagian di atas yang tidak bekerja seperti yang seharusnya menurut Anda.
+
+Semoga tahun ini berjalan baik untuk Anda, dari kami semua di Appbox!

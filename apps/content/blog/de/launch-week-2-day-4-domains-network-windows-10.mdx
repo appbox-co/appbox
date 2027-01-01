@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2 Tag 4 - Hauptdomains, Windows-10-VPS und Netzwerk-Upgrades"
+date: 2026-12-31 10:00:00
+excerpt: "Tag 4 der Launch Week 2. Hoste Apps auf deiner Hauptdomain, installiere einen Windows-10-VPS und lies, was wir dieses Jahr an unserem Netzwerk ausgebaut haben."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2 Tag 4: Hauptdomains, Windows-10-VPS und Netzwerk-Upgrades
+
+An Tag 4 gibt es 3 Neuerungen. Du kannst jetzt Apps auf deiner Hauptdomain hosten, es gibt einen Windows-10-VPS, den du installieren kannst, und wir haben unser Netzwerk an 6 weitere Internetknoten und einen zusätzlichen Provider angebunden.
+
+## Apps auf deiner Hauptdomain hosten
+
+Du kannst deine Website jetzt direkt unter `example.com` hosten (bisher musste es eine Subdomain sein, z. B. `blog.example.com` oder `www.example.com`). Das gilt für jede Web-App im App Store, die in einem Container läuft, z. B. WordPress, Discourse, Nextcloud oder eine Website, die du selbst mit Nginx & PHP gebaut hast. Es funktioniert auch auf einem VPS mit Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux oder AlmaLinux.
+
+Bei der Installation der App wählst du **Eigene Domain**, dann deine Domain und als Adresse **example.com selbst**. Anschließend fügst du bei deinem Domainanbieter den angezeigten A-Record hinzu, und wir stellen das HTTPS-Zertifikat dafür bereit.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Installation einer App, ausgewählt sind „Eigene Domain“ und als Adresse „example.com selbst“" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Bei den meisten Apps legst du das bei der Installation fest. Eine bestehende App kannst du also nicht auf deine Hauptdomain verschieben, du kannst aber deine Hauptdomain auf diese App weiterleiten. Bei einem Linux-VPS kannst du die Hauptdomain jederzeit auf der Seite des VPS unter **Eigene Domains** hinzufügen. Der VPS startet neu, sobald das Zertifikat bereit ist. Du kannst aber auch den Haken entfernen und den VPS später auf seiner Seite selbst neu starten. Wir zeigen dir außerdem die Nginx- oder Apache-Konfiguration, die du auf dem VPS einfügen musst.
+
+Weiterleitungen funktionieren mit jeder Domain, die dir gehört. Du kannst damit also mehr machen, als `www.example.com` auf `example.com` weiterzuleiten. Wenn du auch `example.net` hast, kannst du diese Domain auf `example.com` weiterleiten, oder du leitest `photos.example.org` auf eine App weiter, die du unter `immich.mybox.appboxes.co` hast. Der Rest der URL bleibt erhalten (`example.net/blog` öffnet `example.com/blog`). Wenn du deinen Domainnamen geändert hast, funktionieren die alten Links also weiterhin.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Vier Weiterleitungen bei einer App: www.example.com auf example.com, example.net auf example.com, photos.example.org auf immich.mybox.appboxes.co und old.mybox.appboxes.co auf new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Um eine hinzuzufügen, klicke auf der Seite der App auf **Weiterleitung hinzufügen**, wähle die Domain und das Ziel aus und lege den angezeigten A-Record an. Auch hierfür stellen wir das HTTPS-Zertifikat bereit. Du kannst bis zu 10 pro App hinzufügen, und sie müssen zu einer deiner eigenen Apps oder Domains auf Appbox führen, nicht zu einer Website, die woanders gehostet wird. Du kannst sie auch bei einem VPS hinzufügen (auch mit Windows), und der VPS startet dafür nicht neu.
+
+Du kannst auch die Adressen deiner Appbox weiterleiten, z. B. `old.mybox.appboxes.co` auf `new.mybox.appboxes.co`, wenn du eine App unter einem anderen Namen neu installiert hast. Den DNS-Eintrag dafür legen wir an. Das funktioniert nur mit Adressen der Appbox, auf der die App liegt, und nicht mit `mybox.appboxes.co` selbst.
+
+Wenn du mehrere kleine Websites hostest, brauchst du nicht mehr für jede davon eine App und einen App-Slot. Du kannst jetzt mehrere Domains zu Nginx & PHP 8.3 (ab Version 1.24) und Lamp Stack hinzufügen. Klicke auf der Seite der App auf **Domain hinzufügen** und füge für jede Website eine Subdomain oder deine Hauptdomain hinzu (das kann auch eine Subdomain deiner Appbox sein, z. B. `blog.mybox.appboxes.co`). Wir stellen die HTTPS-Zertifikate bereit und für jede Domain die Konfiguration, die du einfügen musst. Danach startest du die App neu.
+
+In der [Doku](/docs/platform/base-domains-and-redirects) geht es um Hauptdomains und Weiterleitungen und auch darum, was du tun kannst, wenn die DNS-Prüfung fehlschlägt.
+
+## Windows 10 Pro VPS
+
+Im März haben wir einen [Windows-11-VPS](/apps/windows-11-pro-vps) veröffentlicht. Manche Software braucht noch Windows 10, deshalb kannst du jetzt auch [einen VPS damit installieren](/apps/windows-10-pro-vps). Du bekommst einen vollständigen Desktop mit Admin-Rechten, auf den du über Remotedesktop zugreifst (die Verbindungsdaten stehen auf der Seite der App) oder im Browser über den Tab **Konsole**. Deine Appbox-Dateien liegen auf dem Laufwerk `Z:`, du kannst die Dateien deiner anderen Apps also in Windows öffnen. Programme auf dem VPS laufen weiter, wenn du deinen eigenen Computer ausschaltest.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Der Desktop von Windows 10 Pro auf einem Appbox-VPS" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Er hat 6 CPUs und 12 GB RAM und belegt 10 App-Slots. Wenn das nicht reicht, kannst du Boost-Slots hinzufügen (pro Slot 10 % mehr CPU und RAM).
+
+Das solltest du wissen, bevor du ihn installierst:
+
+- Microsoft hat den regulären Support für Windows 10 am 14. Oktober 2025 beendet, und das Image enthält das letzte reguläre Update von diesem Tag. Für Sicherheitsupdates danach brauchst du die erweiterten Sicherheitsupdates (ESU) von Microsoft, um die du dich selbst bei Microsoft kümmern musst.
+- Du brauchst außerdem eine eigene Lizenz für Windows 10 Pro.
+- Wie bei Windows 11 ist ein NG-18000-Tarif oder ein größerer nötig.
+- Die Virendefinitionen im Image sind alt, aktualisiere sie also zuerst in der App „Windows-Sicherheit“.
+
+Wenn deine Software unter Windows 11 läuft, nimm stattdessen den Windows-11-VPS.
+
+## Netzwerk-Upgrades
+
+Im November 2025 sind wir auf eigene Router umgestiegen und haben uns mit 100G an AMS-IX angebunden, einen der größten Internetknoten. Seit Juli dieses Jahres haben wir uns an 6 weitere angebunden, einer davon (Frys-IX) läuft ebenfalls mit 100G.
+
+An einem Internetknoten verbinden sich verschiedene Netzwerke direkt miteinander, statt über ein anderes Netzwerk zu gehen (und es für den Transport des Traffics zu bezahlen). Wenn du Inhalte von deiner Appbox streamst oder herunterlädst oder andere eine Website aufrufen, die darauf gehostet wird, kann dieser Traffic direkt von uns in das jeweilige Netzwerk gehen. Bevor wir unser eigenes Netzwerk hatten, ging nichts davon direkt, weil alles über einen einzigen Provider lief. Anfang August waren es 29 % des Traffics, der Appbox verlässt, und jetzt sind es 39 %.
+
+Der Rest läuft über Transit-Provider. Diese bezahlen wir dafür, dass sie den Traffic zu allen Zielen bringen, mit denen wir nicht direkt verbunden sind. Im Juli ist ein weiterer dazugekommen, ein Tier-1-Netzwerk, wir haben jetzt also 3 davon. Seitdem haben wir im Schnitt etwa 15 % mehr Traffic gesendet als in den Monaten davor. In Spitzenzeiten senden wir jetzt über 125 % mehr, als unsere alte Anbindung zuließ.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Unser höchster ausgehender Traffic liegt mehr als 125 % über dem, was unsere alte Anbindung zuließ. Appbox hat jetzt 7 Internetknoten und 3 Transit-Provider." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Durch unser eigenes Netzwerk sind auch Dinge wie die [dedizierten IPv4-Adressen](/blog/launch-week-2-day-2-dedicated-ipv4) möglich, die wir am Dienstag veröffentlicht haben. Du musst für all das nichts tun, denn deine Apps nutzen es bereits.
+
+Ein frohes neues Jahr wünscht dir das ganze Team von Appbox! Wir sehen uns morgen hier zu Tag 5.

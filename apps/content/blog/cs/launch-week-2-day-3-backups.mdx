@@ -1,0 +1,74 @@
+---
+title: "Launch Week 2, Den 3 - Šifrované zálohy pro váš Appbox"
+date: 2026-12-30 10:00:00
+excerpt: "Den 3 Launch Week 2. Nově můžete naplánovat šifrované zálohy z jednoho Appboxu na druhý a potom obnovit pár souborů, jednu aplikaci nebo všechno. Do 10. ledna máte na druhý Appbox 30% slevu na 3 měsíce."
+author_id: rid
+tags: [appbox, launch-week, backups, encryption, restic]
+---
+
+# Launch Week 2, Den 3: Šifrované zálohy
+
+Nově můžete naplánovat šifrované zálohy z jednoho Appboxu na druhý a sami je obnovit, aniž byste museli zakládat ticket. Zahrnují vaše aplikace a soubory i všechny VPS na Appboxu. Pokud máte víc než jeden Appbox, nic navíc za to neplatíte a zálohy nezabírají app slot. Zabírají ale místo na tom druhém Appboxu.
+
+Zatím můžete zálohovat jen na jiný Appbox, ale v budoucnu přidáme i možnosti zálohování do externího úložiště. Pokud máte jen jeden, máme pro vás kód na [30% slevu na druhý Appbox](#30-sleva-na-druhý-appbox) na jeho první 3 měsíce.
+
+## Vaše zálohy jsou šifrované
+
+Všechno v záloze se zašifruje ještě před odesláním na druhý Appbox a zašifrované to tam i zůstane, včetně názvů souborů. Soubory, které jsou tam uložené, se samy o sobě nedají přečíst. K šifrování používáme open source nástroj [Restic](https://restic.net/), který šifruje každou zálohu, takže pro zapnutí šifrování nemusíte nic dělat.
+
+## K čemu je můžete použít
+
+Když něco omylem smažete (např. složku), můžete se podívat do poslední zálohy a tu složku vybrat. My pak její kopii uložíme do vašeho úložiště.
+
+Podobně když v aplikaci něco změníte a pak toho litujete, můžete její data obnovit do stavu, v jakém byla včera. Jde to i u VPS, kde obnovíme celý disk včetně všeho, co jste na něj nainstalovali. V krajním případě můžete obnovit celý Appbox.
+
+## Nastavte si plán
+
+1. Otevřete Appbox, který chcete zálohovat, a klikněte na **Zálohy**.
+2. Klikněte na **Přidat cíl** a vyberte druhý Appbox, na kterém budou zálohy uložené.
+3. Zvolte, jestli se má zálohovat každou hodinu, denně, nebo týdně.
+4. Rozhodněte, kolik denních, týdenních a měsíčních záloh chcete uchovávat.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-schedule.webp" alt="Výběr Appboxu, na který se má zálohovat, a denního plánu" width="778" height="372" className="mt-8 mb-10" />
+</p>
+
+Kdykoli také můžete kliknout na **Zálohovat teď** (např. před větší změnou v aplikaci).
+
+První záloha zkopíruje všechno, další už zálohují jen změny, takže jsou menší a rychlejší.
+
+## Obnovte, co potřebujete
+
+Každá dokončená záloha je bod, ze kterého můžete obnovit data. Klikněte vedle ní na **Obnovit** a rozhodněte, co chcete obnovit.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-3-restore.webp" alt="Volba, jestli obnovit soubory a složky, jednu aplikaci, nebo celý Appbox" width="900" height="576" className="mt-8 mb-10" />
+</p>
+
+- Soubory a složky: kopii uložíme do nové složky ve vašem úložišti. Nic z toho, co teď na Appboxu je, to neovlivní ani nenahradí a vaše aplikace běží dál.
+- Jednu aplikaci: aplikaci zastavíme, obnovíme její data, a pokud běžela, znovu ji spustíme. Tuto možnost použijte i pro VPS.
+- Celý Appbox: vaše domovská složka a aplikace v záloze se vrátí do stavu, v jakém byly.
+
+Poslední dvě možnosti nahradí aktuální data aplikace nebo Appboxu a nedají se vzít zpět. Aplikace zůstanou ve verzi, kterou mají teď. Pokud potřebujete jen jeden soubor, použijte první možnost. Když se aplikace po obnovení nespustí správně, vrátíme všechno do předchozího stavu.
+
+## 30% sleva na druhý Appbox
+
+Na [svůj druhý Appbox](https://billing.appbox.co/order.php?m=OneStepOrder&gid=appbox-packages) můžete použít kód **BACKUP30** a získat 30% slevu na první 3 měsíce libovolného tarifu s měsíční fakturací. Potom už platíte plnou cenu. Kdykoli předtím můžete tarif zrušit.
+
+Každý zákazník může kód použít jen jednou, a to do konce neděle 10. ledna 2027. Abyste ho mohli použít, musíte se [přihlásit do fakturačního účtu](https://billing.appbox.co/clientarea.php), protože je určený pro stávající zákazníky.
+
+Vyberte tarif, na který se vejde celá kopie a všechny starší zálohy, které si chcete nechat, a kde zbude aspoň 8 GiB volného místa. Jakmile na druhém Appboxu zbývá jen 8 GiB, zálohování se zastaví.
+
+Nový druhý Appbox umístíme na jiný server, kdykoli je na některém místo.
+
+## Než se na ně spolehnete
+
+Aplikace během zálohování běží dál, takže se může stát, že se vytížená databáze zazálohuje uprostřed změny. Pokud je databáze důležitá, zajistěte i její export a záloha bude obsahovat také tento soubor. Záloha VPS je snímek jeho disku v daném okamžiku a po obnovení VPS nastartuje, jako kdybyste mu vypnuli proud a zase ho zapnuli.
+
+Pokud už dva Appboxy máte, mohou být na stejném serveru nebo ve stejném datovém centru. Kopii všeho podstatného, co byste jinak nedokázali obnovit, byste měli mít ještě někde jinde.
+
+Zkuste si obnovit nějaký soubor dřív, než to budete potřebovat. Nic jiného to na Appboxu nezmění.
+
+V [dokumentaci](/docs/platform/backups) najdete o zálohách všechno, včetně toho, co dělat, když záloha nefunguje.
+
+Zítra se tu uvidíme u Dne 4.

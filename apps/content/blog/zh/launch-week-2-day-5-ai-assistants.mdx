@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 第 5 天 - 用 Claude、ChatGPT 等工具通过 MCP 管理你的 Appbox"
+date: 2027-01-01 10:00:00
+excerpt: "Launch Week 2 第 5 天。让 Claude、ChatGPT 或你的代码编辑器来安装应用、设置域名、备份 Appbox，它们只能使用你批准的权限。你也可以用我们的开发者 API，在自己的脚本中完成这些操作，还可以只备份你选择的应用和文件夹。"
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 第 5 天：用 Claude、ChatGPT 等工具通过 MCP 管理你的 Appbox
+
+新年快乐！在 Launch Week 2 的最后一天，你可以把 AI 助手连接到 Appbox，让它替你完成任务了。Claude、ChatGPT、Claude Code、Cursor（现已更名为 Grok Build）、VS Code 等工具都可以使用，它们会连接到我们架设在 `https://mcp.appbox.co/mcp` 的 MCP 服务器（AI 助手通过这类服务器与其他服务交互）。
+
+我们还推出了开发者 API，所以你也可以在自己的脚本中做同样的事。另外，你现在可以选择要备份 Appbox 中的哪些应用和文件夹（以前只能全部备份）。
+
+## 你可以让它做什么
+
+平时在 Appbox 仪表板中做的事，大部分都可以让它来做，包括我们本周发布的新功能。例如：
+
+- “安装 Jellyfin，装好后告诉我。”
+- “我有哪些应用是停止的？请启动它们。”
+- “在 `example.com` 上安装 WordPress，并设置从 `www.example.com` 到它的重定向。”
+- “我的专用 IPv4 地址只想给 Nextcloud 用。”
+- “每天晚上把 Immich 备份到我的第二个 Appbox，保留最近 7 个备份。”
+- “我把存储空间里的 Photos 文件夹删了，请从昨天的备份中恢复。”
+
+它还可以重启、冻结、升级或卸载应用，添加更多 Boost Slots，在你的专用 IPv4 地址上开放指定端口，以及编辑某些应用带有的表格（例如邮箱）。如果你想使用自己的域名，它可以先检查 DNS 是否已经设置好。
+
+它恢复的文件都会放在新文件夹中，所以不会覆盖你现有的任何内容。恢复应用则不同，会替换该应用的当前数据。
+
+如果应用需要密码，你可以自己提供，否则我们会生成一个，而且不会显示给助手。你可以在仪表板的应用页面上看到这个密码。
+
+有些事仍然需要你自己做。订购（包括专用 IPv4 地址）要在账单系统中进行，恢复整个 Appbox 也只能在仪表板中操作。它无法对你的密码、通行密钥或双因素认证做任何操作。
+
+## 它能访问什么由你决定
+
+在助手中添加我们的服务器后，它会在浏览器中带你进入 Appbox。你在那里登录，所以不需要生成 API key 再交给助手。然后你会看到它请求的权限列表：
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude 请求五个权限范围：读取目录、读取应用、安装应用、控制应用和创建备份。安装应用标有“较高风险”，页面上还有拒绝和批准按钮" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+大多数助手一开始只会请求查看你的应用和 App Store，没有别的。你可以去掉这些权限，也可以添加其他权限。如果之后你让它做没有权限的事（例如卸载应用），也需要在这个页面上批准。有些助手会自己带你回到这里。如果是其他助手，你就需要重新连接 Appbox。批准之前，请检查新增的权限是否已经勾选。
+
+恢复和删除是单独的权限。你可以允许助手设置备份，但不让它删除备份计划，也不让它用旧备份覆盖应用。
+
+标有**较高风险**的项目需要多加考虑。安装应用就是其中之一，因为很多应用可以读取和更改你 Appbox 上的所有文件。编辑应用的表格也是（这可以添加 FTP 登录账号）。只有在你放心把文件交给某个助手时，才允许这些权限。
+
+助手在更改内容之前，一般会先问你。同意之前，请看清它打算做什么，因为它们确实会出错。如果某件事你不希望被误操作，就不要给它相应的权限（例如，卸载应用也会删除该应用的所有数据）。
+
+你可以在**账号 > 已连接应用**下看到所有已建立的连接，以及它们上次使用你 Appbox 的时间。点击**撤销**就可以停止访问（最多需要 15 分钟）。它创建的应用或登录账号会保留下来，不需要的请自行删除。
+
+## 连接你的助手
+
+[文档](/docs/developer-api/mcp)中有每种助手的连接说明。在 Claude 中，把它添加为自定义连接器，指向上面的 URL。在 Claude Code 中，只需运行：
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+然后在 Claude Code 中运行 `/mcp`，选择 **appbox**，再选择 **Authenticate**。
+
+## 我们的开发者 API
+
+今天，我们还正式推出[开发者 API](/docs/developer-api)。它从 11 月起就已经存在，只是我们一直没有正式宣布过。你可以用它以编程方式管理 Appbox，可以通过脚本、CI/CD 流水线，或其他任何能发出 HTTP 请求的工具（MCP 服务器也是基于它构建的）。
+
+例如，在部署过程中，你可以重启应用，或把它换到新版本。你还可以在做重大更改之前运行备份，为新员工创建 FTP 登录账号和邮箱，或者在你自己运行的外部仪表板上显示应用的状态。从今天起，它还支持主域名、重定向、专用 IPv4 地址和备份。
+
+你可以在**账号 > API Keys** 下创建 key。可以选择一组预设的权限（例如 **Deployment automation**），也可以逐项选择：
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="使用 Deployment automation 预设创建名为 Deploy pipeline 的 API key，该预设选中了六个权限范围，并提醒其中一些风险较高" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+key 只会在创建时显示一次，所以请务必把它保存好。下面的命令会列出你的应用：
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+下面的命令会使用该列表中的一个 ID，重启对应的应用：
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+你可以为不同的脚本使用不同的 key，查看它们是什么时候使用的（或者有没有用过）。如果某个 key 泄露了，可以单独撤销它：
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="API Keys 页面列出了三个 key：Deploy pipeline、Nightly backup script 和 Status dashboard，每个都显示权限范围、上次使用时间，以及编辑和撤销按钮" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+和助手一样，key 无法进行任何与账单或账号安全有关的操作。
+
+文档中有[安装应用的指南](/docs/developer-api/install-an-app)和[所有端点](/docs/developer-api/endpoints)的列表，还有可以用来生成客户端的 [OpenAPI 规范](/developer-api-openapi.yaml)。已有的 key 需要先更新，才能访问备份和专用 IPv4 地址（如果某个 key 可以为你的应用绑定域名，它也可以添加重定向）。你在 11 月 3 日之前创建的 key，在经过编辑并选择一些权限之前，什么都做不了。
+
+## 只备份部分应用和文件夹
+
+[我们的备份功能](/blog/launch-week-2-day-3-backups)（周三推出）原来总是备份整个 Appbox，所以第二个 Appbox 需要有放得下全部内容的空间。你现在可以指定要备份哪些应用和文件夹，排除那些可以重新下载的内容（例如媒体库）。
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="“备份内容”设为“部分应用和文件夹”，勾选了一个应用以及 Documents 和 Photos 文件夹" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+进入 Appbox，选择**备份**，然后添加目的地，或者编辑已有的备份计划。在**备份内容**下选择**部分应用和文件夹**，再选择相应的应用和文件夹。
+
+这样只会备份应用自身的数据。如果应用把文件存放在别处（例如你的照片在 `storage/Photos` 中），你还需要选择那个文件夹。以后安装的应用，也需要你手动添加到备份计划中。
+
+你可以设置多个备份计划（例如每小时备份一个应用，每周备份整个 Appbox）。每个计划都保留自己的副本，所以如果某项内容同时包含在两个计划中，就会占用两份空间。如果只备份了部分应用和文件夹，你可以恢复单个文件或整个应用，但不能恢复整个 Appbox。更多说明请参阅[文档](/docs/platform/backups#back-up-only-some-apps-or-folders)。
+
+这项功能需要第二个 Appbox。如果你还没有，可以使用优惠码 [BACKUP30](/blog/launch-week-2-day-3-backups#第二个-appbox-立减-30)，前 3 个月减 30%（优惠在 1 月 10 日星期日当天结束时到期）。
+
+## Launch Week 2 到此结束
+
+如果你错过了其中的内容：
+
+- [第 1 天](/blog/launch-week-2-day-1-new-appbox-and-passkeys)：新的 Appbox 网站，以及使用通行密钥登录
+- [第 2 天](/blog/launch-week-2-day-2-dedicated-ipv4)：专用 IPv4 地址和 Coolify
+- [第 3 天](/blog/launch-week-2-day-3-backups)：加密备份
+- [第 4 天](/blog/launch-week-2-day-4-domains-network-windows-10)：主域名和重定向、Windows 10 VPS 以及网络升级
+- 第 5 天：AI 助手、开发者 API，以及选择要备份的内容
+
+感谢你这一周的关注。如果有什么功能希望我们开发，或者上面哪一项和你预想的不一样，请在 [GitHub Discussions](https://github.com/appbox-co/appbox/discussions) 上告诉我们。
+
+Appbox 全体成员祝你新的一年一切顺利！

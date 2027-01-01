@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2 Tag 5 - Verwalte deine Appbox per MCP mit Claude, ChatGPT und anderen"
+date: 2027-01-01 10:00:00
+excerpt: "Tag 5 der Launch Week 2. Lass Claude, ChatGPT oder deinen Code-Editor Apps installieren, Domains einrichten und deine Appbox sichern, und zwar nur mit dem Zugriff, den du genehmigst. Mit unserer Entwickler-API geht das auch aus deinen eigenen Skripten, und du kannst auch gezielt nur ausgewählte Apps und Ordner sichern."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2 Tag 5: Verwalte deine Appbox per MCP mit Claude, ChatGPT und anderen
+
+Frohes neues Jahr! Seit heute, dem letzten Tag der Launch Week 2, kannst du einen KI-Assistenten mit deiner Appbox verbinden und ihn bitten, Aufgaben für dich zu erledigen. Das geht mit Claude, ChatGPT, Claude Code, Cursor (heißt jetzt Grok Build), VS Code und anderen. Sie verbinden sich mit einem MCP-Server, den wir unter `https://mcp.appbox.co/mcp` eingerichtet haben (über solche Server interagieren KI-Assistenten mit anderen Diensten).
+
+Außerdem veröffentlichen wir unsere Entwickler-API, damit du dasselbe aus deinen eigenen Skripten heraus tun kannst. Und du kannst jetzt auswählen, welche Apps und Ordner deiner Appbox gesichert werden sollen (bisher war es immer die ganze Appbox).
+
+## Worum du ihn bitten kannst
+
+Du kannst ihn um die meisten Dinge bitten, die du sonst im Appbox-Dashboard machen würdest, auch bei den neuen Funktionen, die wir diese Woche veröffentlicht haben. Zum Beispiel:
+
+- „Installiere Jellyfin und sag mir Bescheid, wenn das erledigt ist.“
+- „Welche meiner Apps sind gestoppt? Bitte starte sie.“
+- „Installiere WordPress auf `example.com` und richte eine Weiterleitung von `www.example.com` dorthin ein.“
+- „Ich möchte meine dedizierte IPv4-Adresse nur für Nextcloud verwenden.“
+- „Sichere Immich jede Nacht auf meine zweite Appbox und behalte die letzten 7 Backups.“
+- „Ich habe den Ordner Photos aus meinem Speicher gelöscht. Bitte stelle ihn aus dem Backup von gestern wieder her.“
+
+Er kann auch Apps neu starten, einfrieren, aktualisieren oder deinstallieren, zusätzliche Boost-Slots hinzufügen, bestimmte Ports auf deiner dedizierten IPv4-Adresse öffnen und die Tabellen bearbeiten, die manche Apps haben (z. B. Postfächer). Wenn du deine eigene Domain verwenden möchtest, kann er vorher prüfen, ob das DNS eingerichtet ist.
+
+Dateien, die er wiederherstellt, landen in einem neuen Ordner. So wird nichts überschrieben, was du jetzt hast. Bei der Wiederherstellung einer App ist das anders, denn dabei werden die aktuellen Daten der App ersetzt.
+
+Wenn eine App ein Passwort braucht, kannst du eins angeben. Andernfalls erstellen wir eins und zeigen es dem Assistenten nicht. Du findest es im Dashboard auf der Seite der App.
+
+Manche Dinge machst du weiterhin selbst. Bestellungen gibst du im Abrechnungsbereich auf (auch für eine dedizierte IPv4-Adresse), und eine ganze Appbox kannst du nur über das Dashboard wiederherstellen. Mit deinem Passwort, deinen Passkeys und deiner 2FA kann der Assistent nichts machen.
+
+## Du entscheidest, worauf er zugreifen kann
+
+Sobald du unseren Server beim Assistenten hinzugefügt hast, öffnet er Appbox in deinem Browser. Dort meldest du dich an, du musst also keinen API-Schlüssel erstellen und dem Assistenten geben. Danach siehst du eine Liste der Berechtigungen, die er anfragt:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude fragt fünf Berechtigungen an: Katalog lesen, Apps lesen, Apps installieren, Apps steuern und Backups erstellen. Das Installieren von Apps ist mit „Höheres Risiko“ markiert, und es gibt Schaltflächen zum Ablehnen und Genehmigen" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Die meisten Assistenten möchten anfangs nur deine Apps und den App Store sehen und sonst nichts. Du kannst diese Berechtigungen entfernen oder andere hinzufügen. Wenn du dann um etwas bittest, worauf der Assistent keinen Zugriff hat (z. B. eine App zu deinstallieren), musst du auch das auf dieser Seite genehmigen. Manche Assistenten bringen dich von selbst wieder hierher. Bei anderen musst du Appbox neu verbinden. Prüfe, ob der zusätzliche Zugriff angehakt ist, bevor du ihn genehmigst.
+
+Wiederherstellen und Löschen sind davon getrennt. Du kannst einem Assistenten erlauben, Backups einzurichten, ohne dass er einen Zeitplan löschen oder eine App mit einem alten Backup überschreiben darf.
+
+Bei Einträgen, die mit **Höheres Risiko** markiert sind, solltest du genauer überlegen. Das Installieren von Apps gehört dazu, denn viele Apps können alle Dateien auf deiner Appbox lesen und ändern. Auch das Bearbeiten der Tabellen einer App zählt dazu (damit lässt sich ein FTP-Login anlegen). Erlaube so etwas nur einem Assistenten, dem du deine Dateien anvertraust.
+
+Assistenten fragen dich in der Regel, bevor sie etwas ändern. Prüfe, was der Assistent vorhat, bevor du zustimmst, denn Assistenten machen durchaus Fehler. Gib ihm auch keinen Zugriff, mit dem aus Versehen etwas passieren könnte, das du nicht willst (beim Deinstallieren einer App werden z. B. auch alle Daten dieser App gelöscht).
+
+Alles, was du verbunden hast, siehst du unter **Konto > Verbundene Apps**, auch wann es deine Appbox zuletzt verwendet hat. Mit **Widerrufen** kannst du den Zugriff beenden (das dauert bis zu 15 Minuten). Apps oder Logins, die der Assistent angelegt hat, bleiben bestehen. Entferne also die, die du nicht möchtest.
+
+## Deinen Assistenten verbinden
+
+Anleitungen für jeden Assistenten findest du in der [Doku](/docs/developer-api/mcp). In Claude fügst du unseren Server als benutzerdefinierten Connector hinzu, der auf die oben genannte URL zeigt. In Claude Code reicht dieser Befehl:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Gib danach in Claude Code `/mcp` ein, wähle **appbox** und dann **Authenticate**.
+
+## Unsere Entwickler-API
+
+Heute veröffentlichen wir auch offiziell unsere [Entwickler-API](/docs/developer-api). Es gibt sie schon seit November, aber angekündigt haben wir sie nie. Mit ihr kannst du deine Appbox programmatisch verwalten, also über ein Skript, eine CI/CD-Pipeline oder alles andere, was eine HTTP-Anfrage senden kann (auch der MCP-Server baut darauf auf).
+
+So könntest du im Rahmen eines Deployments zum Beispiel eine App neu starten oder auf eine neue Version bringen. Du könntest auch ein Backup starten, bevor du etwas Größeres änderst, für ein neues Teammitglied ein FTP-Login und ein Postfach anlegen oder den Status deiner Apps in einem externen Dashboard anzeigen, das du betreibst. Seit heute deckt die API auch Hauptdomains, Weiterleitungen, dedizierte IPv4-Adressen und Backups ab.
+
+Schlüssel dafür kannst du unter **Konto > API-Schlüssel** erstellen. Wähle entweder eine der Vorlagen mit vordefinierten Berechtigungen (z. B. **Deployment automation**) oder wähle die Berechtigungen einzeln aus:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Erstellen eines API-Schlüssels namens Deploy pipeline mit der Vorlage Deployment automation, die sechs Berechtigungen auswählt und warnt, dass einige ein höheres Risiko haben" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Du siehst den Schlüssel nur einmal, nämlich wenn du ihn erstellst. Speichere ihn also unbedingt irgendwo ab. Dieser Befehl listet deine Apps auf:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Und dieser startet eine davon neu, mit einer ID aus dieser Liste:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Du kannst für verschiedene Skripte verschiedene Schlüssel haben, sehen, wann (oder ob) sie benutzt wurden, und sie unabhängig voneinander widerrufen, falls einer kompromittiert wurde:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Die Seite „API-Schlüssel“ mit drei Schlüsseln: Deploy pipeline, Nightly backup script und Status dashboard, jeweils mit den Berechtigungen, der letzten Verwendung und Schaltflächen zum Bearbeiten oder Widerrufen" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Wie die Assistenten können auch sie nichts tun, was die Abrechnung oder die Sicherheit deines Kontos betrifft.
+
+In der Doku findest du eine [Anleitung zum Installieren einer App](/docs/developer-api/install-an-app) und eine Liste [aller Endpunkte](/docs/developer-api/endpoints), dazu gibt es eine [OpenAPI-Spezifikation](/developer-api-openapi.yaml), mit der du einen Client generieren kannst. Bestehende Schlüssel musst du aktualisieren, bevor sie auf Backups und dedizierte IPv4-Adressen zugreifen können (wenn ein Schlüssel Domains mit deinen Apps verknüpfen kann, kann er auch Weiterleitungen hinzufügen). Schlüssel, die du vor dem 3. November erstellt hast, können gar nichts, bis du sie bearbeitet und Berechtigungen ausgewählt hast.
+
+## Nur einzelne Apps und Ordner sichern
+
+[Unsere Backups](/blog/launch-week-2-day-3-backups) (wir haben sie am Mittwoch veröffentlicht) haben bisher immer die ganze Appbox gesichert, die zweite Appbox brauchte also Platz für alles. Jetzt kannst du festlegen, welche Apps und Ordner gesichert werden sollen, und Dinge ausschließen, die du auch erneut herunterladen könntest (z. B. eine Mediathek).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Unter „Was gesichert wird“ ist „Einzelne Apps und Ordner“ ausgewählt, eine App und die Ordner Documents und Photos sind angehakt" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Öffne die Appbox, wähle **Backups** und füge entweder ein Ziel hinzu oder bearbeite einen Zeitplan, den du schon hast. Wähle **Einzelne Apps und Ordner** unter **Was gesichert wird** und dann die gewünschten Apps und Ordner.
+
+Damit werden nur die eigenen Daten der App gesichert. Wenn eine App ihre Dateien woanders speichert (z. B. deine Fotos in `storage/Photos`), musst du auch diesen Ordner auswählen. Apps, die du später installierst, musst du dann von Hand zum Zeitplan hinzufügen.
+
+Du kannst mehrere Zeitpläne haben (z. B. eine App stündlich und die ganze Appbox wöchentlich). Jeder behält seine eigene Kopie. Was in beiden enthalten ist, belegt also doppelt Speicherplatz. Wenn du nur einzelne Apps und Ordner gesichert hast, kannst du einzelne Dateien oder eine ganze App wiederherstellen, aber nicht die ganze Appbox. Mehr dazu steht in der [Doku](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Du brauchst dafür allerdings eine zweite Appbox. Wenn du keine hast, bekommst du mit dem Code [BACKUP30](/blog/launch-week-2-day-3-backups#30--rabatt-auf-eine-zweite-appbox) 30 % Rabatt auf die ersten 3 Monate (das Angebot gilt bis einschließlich Sonntag, 10. Januar).
+
+## Das war die Launch Week 2
+
+Falls du etwas davon verpasst hast:
+
+- [Tag 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): die neue Appbox-Website und Anmelden mit Passkey
+- [Tag 2](/blog/launch-week-2-day-2-dedicated-ipv4): dedizierte IPv4-Adressen und Coolify
+- [Tag 3](/blog/launch-week-2-day-3-backups): verschlüsselte Backups
+- [Tag 4](/blog/launch-week-2-day-4-domains-network-windows-10): Hauptdomains und Weiterleitungen, ein Windows-10-VPS und Netzwerk-Upgrades
+- Tag 5: KI-Assistenten, die Entwickler-API und die Auswahl, was gesichert wird
+
+Danke, dass du diese Woche dabei warst. Schreib uns bitte auf [GitHub Discussions](https://github.com/appbox-co/appbox/discussions), wenn es etwas gibt, das wir bauen sollen, oder wenn etwas davon nicht so funktioniert, wie es deiner Meinung nach sollte.
+
+Alles Gute für das neue Jahr wünscht dir das ganze Team von Appbox!

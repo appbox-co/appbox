@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, päivä 4 - Pääverkkotunnukset, Windows 10 -VPS ja verkon päivitykset"
+date: 2026-12-31 10:00:00
+excerpt: "Launch Week 2, päivä 4. Hostaa sovelluksia pääverkkotunnuksessasi, asenna Windows 10 -VPS ja lue, mitä olemme päivittäneet verkossamme tänä vuonna."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, päivä 4: Pääverkkotunnukset, Windows 10 -VPS ja verkon päivitykset
+
+Päivä 4 tuo 3 uudistusta. Voit nyt hostata sovelluksia pääverkkotunnuksessasi, voit asentaa Windows 10 -VPS:n, ja olemme liittäneet verkkomme 6 uuteen internetin yhdysliikennepisteeseen ja yhteen uuteen operaattoriin.
+
+## Hostaa sovelluksia pääverkkotunnuksessasi
+
+Voit nyt hostata sivustoasi suoraan osoitteessa `example.com` (aiemmin sen täytyi olla aliverkkotunnuksessa, esim. `blog.example.com` tai `www.example.com`). Tämä koskee kaikkia App Storen web-sovelluksia, jotka toimivat kontissa, esim. WordPressiä, Discoursea, Nextcloudia tai sivustoa, jonka olet rakentanut itse Nginx & PHP:llä. Se toimii myös Ubuntu-, Debian-, Arch Linux-, Fedora-, Rocky Linux- ja AlmaLinux-VPS:ssä.
+
+Kun asennat sovelluksen, valitse **Oma verkkotunnus**, verkkotunnuksesi ja sitten osoitteeksi **example.com sellaisenaan**. Lisää sen jälkeen ohjeen mukainen A-tietue verkkotunnuksesi tarjoajan palvelussa, niin me huolehdimme HTTPS-varmenteesta.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Sovelluksen asennus, kun valittuna on Oma verkkotunnus ja osoitteena example.com sellaisenaan" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Useimmissa sovelluksissa tämä valitaan asennuksen yhteydessä, joten et voi siirtää olemassa olevaa sovellusta pääverkkotunnukseesi, mutta voit ohjata pääverkkotunnuksesi kyseiseen sovellukseen. Linux-VPS:ään voit lisätä sen milloin tahansa VPS:n sivun kohdassa **Omat verkkotunnukset**. VPS käynnistyy uudelleen, kun varmenne on valmis, tai voit poistaa ruudun valinnan ja käynnistää sen myöhemmin itse uudelleen sen sivulta. Näytämme myös Nginx- tai Apache-määritykset, jotka VPS:ään lisätään.
+
+Uudelleenohjaukset toimivat kaikissa omistamissasi verkkotunnuksissa, joten voit käyttää niitä muuhunkin kuin osoitteen `www.example.com` ohjaamiseen osoitteeseen `example.com`. Jos sinulla on myös `example.net`, voit ohjata sen osoitteeseen `example.com`, tai voit ohjata osoitteen `photos.example.org` sovellukseen, joka sinulla on osoitteessa `immich.mybox.appboxes.co`. URL-osoitteen loppuosa säilyy (`example.net/blog` avaa osoitteen `example.com/blog`), joten jos olet vaihtanut verkkotunnusta, vanhat linkit toimivat edelleen.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Neljä uudelleenohjausta sovelluksessa: www.example.com osoitteeseen example.com, example.net osoitteeseen example.com, photos.example.org osoitteeseen immich.mybox.appboxes.co ja old.mybox.appboxes.co osoitteeseen new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Kun haluat lisätä uudelleenohjauksen, klikkaa sovelluksen sivulla **Lisää uudelleenohjaus**, valitse verkkotunnus ja se, mihin sen pitäisi johtaa, ja lisää sinulle näytettävä A-tietue. Huolehdimme HTTPS-varmenteesta näillekin. Voit lisätä niitä enintään 10 sovellusta kohti, ja niiden täytyy johtaa johonkin omaan sovellukseesi tai verkkotunnukseesi Appboxissa, ei muualla hostatulle sivustolle. Voit lisätä niitä myös VPS:lle (Windows mukaan lukien), eikä se käynnisty uudelleen niiden takia.
+
+Voit ohjata uudelleen myös Appboxisi osoitteita, esim. osoitteen `old.mybox.appboxes.co` osoitteeseen `new.mybox.appboxes.co`, jos olet asentanut sovelluksen uudelleen toisella nimellä. Lisäämme näille DNS-tietueen. Tämä toimii vain sen Appboxin osoitteissa, jossa sovellus on, ei kuitenkaan itse osoitteessa `mybox.appboxes.co`.
+
+Jos hostaat useita pieniä sivustoja, et enää tarvitse jokaiselle omaa sovellusta ja sovellusslottia. Voit nyt lisätä useita verkkotunnuksia Nginx & PHP 8.3:een (versio 1.24 tai uudempi) ja Lamp Stackiin. Klikkaa sovelluksen sivulla **Lisää verkkotunnus** ja lisää jokaiselle sivustolle aliverkkotunnus tai pääverkkotunnuksesi (se voi olla myös Appboxisi aliverkkotunnus, esim. `blog.mybox.appboxes.co`). Saat meiltä HTTPS-varmenteet ja kullekin lisättävät määritykset, ja sen jälkeen käynnistät sovelluksen uudelleen.
+
+[Dokumentaatiossa](/docs/platform/base-domains-and-redirects) kerrotaan pääverkkotunnuksista ja uudelleenohjauksista, myös siitä, mitä tehdä, jos DNS-tarkistus epäonnistuu.
+
+## Windows 10 Pro VPS
+
+Maaliskuussa julkaisimme [Windows 11 -VPS:n](/apps/windows-11-pro-vps). Jotkin ohjelmistot vaativat yhä Windows 10:n, joten voit nyt [asentaa senkin](/apps/windows-10-pro-vps) ja saat täyden työpöydän järjestelmänvalvojan oikeuksilla. Käytät sitä Etätyöpöydän kautta (tiedot ovat sovelluksen sivulla) tai selaimessa **Konsoli**-välilehdellä. Appbox-tiedostosi ovat `Z:`-asemalla, joten voit avata muiden sovellustesi tiedostoja Windowsissa, ja siinä käynnissä olevat ohjelmat jatkavat toimintaansa, kun sammutat oman tietokoneesi.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Windows 10 Pron työpöytä Appbox-VPS:ssä" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Siinä on 6 suoritinta ja 12 Gt muistia, ja se vie 10 sovellusslottia. Jos se ei riitä, voit lisätä Boost-slotteja (kustakin saa 10 % lisää suoritintehoa ja muistia).
+
+Muutama asia, joka on hyvä tietää ennen asennusta:
+
+- Microsoft lopetti Windows 10:n normaalin tuen 14. lokakuuta 2025, ja levykuvassa on viimeinen normaali päivitys samalta päivältä. Sen jälkeisiä tietoturvapäivityksiä varten tarvitset Microsoftin laajennetut tietoturvapäivitykset (Extended Security Updates, ESU), joista sinun on sovittava Microsoftin kanssa.
+- Tarvitset myös oman Windows 10 Pro -lisenssin.
+- Se vaatii NG-18000-paketin tai suuremman, aivan kuten Windows 11.
+- Levykuvan virusmääritykset ovat vanhoja, joten päivitä ne ensimmäiseksi Windowsin suojaus -sovelluksessa.
+
+Jos ohjelmistosi toimii Windows 11:ssä, käytä sen sijaan sitä VPS:ää.
+
+## Verkon päivitykset
+
+Marraskuussa 2025 siirryimme omiin reitittimiin ja liityimme 100G-yhteydellä AMS-IX:ään, joka on yksi suurimmista internetin yhdysliikennepisteistä. Tämän vuoden heinäkuusta lähtien olemme liittyneet 6 muuhun, joista yksi (Frys-IX) on myös 100G.
+
+Yhdysliikennepisteessä eri verkot liittyvät toisiinsa suoraan eivätkä jonkin toisen verkon kautta (jolle ne maksaisivat liikenteen välittämisestä). Jos striimaat tai lataat sisältöä Appboxistasi tai joku käy siinä hostatulla sivustolla, liikenne voi kulkea meiltä suoraan kyseiseen verkkoon. Ennen omaa verkkoamme mikään liikenne ei kulkenut niin, sillä kaikki meni yhden operaattorin kautta. Elokuun alussa osuus oli 29 % Appboxista lähtevästä liikenteestä, ja nyt se on 39 %.
+
+Loppu kulkee transit-operaattorien kautta. Maksamme niille siitä, että ne välittävät liikenteen kaikkiin kohteisiin, joihin meillä ei ole suoraa yhteyttä. Heinäkuussa otimme käyttöön yhden lisää, joka on Tier 1 -verkko, joten nyt niitä on 3. Sen jälkeen olemme lähettäneet keskimäärin noin 15 % enemmän liikennettä kuin edeltävinä kuukausina. Ruuhkahuipuissa lähetämme nyt yli 125 % enemmän kuin vanha yhteytemme salli.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Lähtevä liikenteemme on suurimmillaan yli 125 % suurempi kuin mitä vanha yhteytemme salli. Appboxilla on nyt 7 yhdysliikennepistettä ja 3 transit-operaattoria." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Oman verkon ansiosta voimme myös tarjota esimerkiksi [omia IPv4-osoitteita](/blog/launch-week-2-day-2-dedicated-ipv4), jotka julkaisimme tiistaina. Sinun ei tarvitse tehdä tämän eteen mitään, sillä sovelluksesi käyttävät verkkoa jo.
+
+Hyvää uutta vuotta koko Appboxin väeltä! Nähdään täällä taas huomenna, kun on päivä 5.

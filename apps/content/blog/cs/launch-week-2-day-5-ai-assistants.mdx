@@ -1,0 +1,126 @@
+---
+title: "Launch Week 2, Den 5 - Spravujte svůj Appbox přes MCP z Claude, ChatGPT a dalších"
+date: 2027-01-01 10:00:00
+excerpt: "Den 5 Launch Week 2. Požádejte Claude, ChatGPT nebo svůj editor kódu, aby instaloval aplikace, nastavoval domény a zálohoval váš Appbox, a to jen s přístupem, který mu schválíte. Totéž můžete dělat i z vlastních skriptů přes naše vývojářské API. A nově můžete zálohovat jen ty aplikace a složky, které si vyberete."
+author_id: rid
+tags: [appbox, launch-week, mcp, ai, claude, chatgpt, developer-api, backups]
+---
+
+# Launch Week 2, Den 5: Spravujte svůj Appbox přes MCP z Claude, ChatGPT a dalších
+
+Šťastný nový rok! Je poslední den Launch Week 2 a nově můžete ke svému Appboxu připojit AI asistenta a požádat ho, aby za vás něco udělal. Jde to přes Claude, ChatGPT, Claude Code, Cursor (nově Grok Build), VS Code a další, které se připojují k MCP serveru, který jsme zprovoznili na `https://mcp.appbox.co/mcp` (AI asistenti takové servery používají ke komunikaci s jinými službami).
+
+Spouštíme také naše vývojářské API, takže totéž můžete dělat z vlastních skriptů. A nově si můžete vybrat, které aplikace a složky ze svého Appboxu chcete zálohovat (dřív se zálohovalo všechno).
+
+## O co ho můžete požádat
+
+Můžete ho požádat o většinu věcí, které byste jinak dělali v dashboardu Appboxu, včetně novinek, které jsme vydali tento týden. Například:
+
+- „Nainstaluj Jellyfin a dej mi vědět, až to bude hotové.“
+- „Které aplikace mám zastavené? Spusť je prosím.“
+- „Nainstaluj WordPress na `example.com` a nastav na něj přesměrování z `www.example.com`.“
+- „Svou vyhrazenou adresu IPv4 chci používat jen pro Nextcloud.“
+- „Každou noc zálohuj Immich na můj druhý Appbox a uchovávej posledních 7 záloh.“
+- „Z úložiště se mi smazala složka Photos. Obnov ji prosím ze včerejší zálohy.“
+
+Umí také aplikace restartovat, zmrazit, upgradovat nebo odinstalovat, přidat další boost sloty, otevřít konkrétní porty na vaší vyhrazené adrese IPv4 a upravovat tabulky, které některé aplikace mají (např. e-mailové schránky). Pokud chcete použít vlastní doménu, může nejdřív zkontrolovat, jestli je nastavené DNS.
+
+Všechny soubory, které obnoví, se uloží do nové složky, takže se nepřepíše nic z toho, co máte teď. U obnovení aplikace je to jinak, protože se tím nahradí její aktuální data.
+
+Pokud aplikace vyžaduje heslo, můžete ho zadat, jinak ho vytvoříme my a asistentovi ho neukážeme. Najdete ho na stránce aplikace v dashboardu.
+
+Některé věci pořád děláte sami. Objednávky (i na vyhrazenou adresu IPv4) zadáváte ve fakturačním účtu a celý Appbox můžete obnovit jen z dashboardu. S vaším heslem, přístupovými klíči ani dvoufaktorovým ověřováním asistent nemůže dělat nic.
+
+## Vy rozhodujete, k čemu má přístup
+
+Jakmile do asistenta přidáte náš server, asistent vám v prohlížeči otevře Appbox. Přihlásíte se tam, takže nemusíte generovat API klíč a dávat ho asistentovi. Pak uvidíte seznam toho, o co žádá:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-connect.webp" alt="Claude žádá o pět oprávnění: číst katalog, číst aplikace, instalovat aplikace, ovládat aplikace a vytvářet zálohy. Instalace aplikací je označená jako vyšší riziko a jsou tu tlačítka pro odmítnutí a schválení" width="560" height="603" className="mt-8 mb-10" />
+</p>
+
+Většina asistentů zpočátku žádá jen o zobrazení vašich aplikací a Obchodu s aplikacemi, o nic víc. Tato oprávnění můžete odebrat nebo přidat další. Když pak asistenta požádáte o něco, k čemu přístup nemá (např. o odinstalování aplikace), musíte to na této stránce také schválit. Někteří asistenti vás sem vrátí sami. U jiných musíte Appbox připojit znovu. Než nový přístup schválíte, zkontrolujte, že je zaškrtnutý.
+
+Obnovování a mazání se schvalují zvlášť. Asistentovi můžete dovolit, aby nastavoval zálohy, aniž by mohl smazat plán nebo přepsat aplikaci starou zálohou.
+
+Položky označené jako **Vyšší riziko** si dobře rozmyslete. Patří k nim instalace aplikací, protože mnoho aplikací může číst a měnit všechny soubory na vašem Appboxu. Patří k nim i úpravy tabulek aplikace (dá se tak přidat přístup k FTP). Povolte je jen asistentovi, kterému svěříte své soubory.
+
+Asistenti se vás obvykle zeptají, než něco změní. Než to odsouhlasíte, zkontrolujte, co chtějí udělat, protože se občas pletou. A nedávejte jim žádný přístup, který by jim dovolil udělat omylem něco, co nechcete (např. odinstalováním aplikace se smažou i všechna její data).
+
+Všechno, co jste připojili, najdete v části **Účet > Připojené aplikace**, i s údajem, kdy která aplikace váš Appbox naposledy použila. Kliknutím na **Zrušit** přístup ukončíte (trvá to až 15 minut). Aplikace a přihlašovací údaje, které asistent vytvořil, zůstanou, takže odeberte ty, které nechcete.
+
+## Připojte svého asistenta
+
+Návody pro jednotlivé asistenty najdete v [dokumentaci](/docs/developer-api/mcp). V Claude ho přidáte jako vlastní konektor, který vede na URL uvedenou výše. V Claude Code stačí spustit:
+
+```bash
+claude mcp add --transport http appbox https://mcp.appbox.co/mcp
+```
+
+Potom v Claude Code zadejte `/mcp`, vyberte **appbox** a zvolte **Authenticate**.
+
+## Naše vývojářské API
+
+Dnes také oficiálně spouštíme naše [vývojářské API](/docs/developer-api). Existuje už od listopadu, ale nikdy jsme ho vlastně neoznámili. Můžete s ním svůj Appbox spravovat programově, tedy přes skript, CI/CD pipeline nebo cokoli jiného, co umí poslat HTTP požadavek (je na něm postavený i MCP server).
+
+Například v rámci nasazení můžete restartovat aplikaci nebo ji převést na novou verzi. Můžete také spustit zálohu před velkou změnou, vytvořit přístup k FTP a e-mailovou schránku pro nového zaměstnance nebo zobrazovat stav svých aplikací v nějakém externím dashboardu, který provozujete. Ode dneška pokrývá i hlavní domény, přesměrování, vyhrazené adresy IPv4 a zálohy.
+
+Klíče k němu vytvoříte v části **Účet > API klíče**. Buď vyberte některou z předdefinovaných sad oprávnění (např. **Deployment automation**), nebo oprávnění vyberte jednotlivě:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-key.webp" alt="Vytvoření API klíče s názvem Deploy pipeline a předvolbou Deployment automation, která vybere šest oprávnění a upozorní, že některá mají vyšší riziko" width="480" height="554" className="mt-8 mb-10" />
+</p>
+
+Klíč uvidíte jen jednou, když ho vytvoříte, takže si ho nezapomeňte někam uložit. Tento příkaz vypíše vaše aplikace:
+
+```bash
+curl https://api.appbox.co/developer/v1/apps \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+A tento jednu z nich restartuje, a to podle ID z uvedeného seznamu:
+
+```bash
+curl -X POST https://api.appbox.co/developer/v1/apps/5821/restart \
+  -H "X-API-Key: $APPBOX_API_KEY"
+```
+
+Pro různé skripty můžete mít různé klíče, vidíte, kdy (nebo jestli vůbec) byly použité, a pokud se některý dostane do nesprávných rukou, můžete zrušit jen ten jeden:
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-api-keys.webp" alt="Stránka API klíče se třemi klíči: Deploy pipeline, Nightly backup script a Status dashboard. U každého jsou jeho oprávnění, údaj, kdy byl naposledy použit, a tlačítka pro úpravu a zrušení" width="720" height="231" className="mt-8 mb-10" />
+</p>
+
+Stejně jako asistenti nemohou ani klíče dělat nic, co se týká fakturace nebo zabezpečení vašeho účtu.
+
+V dokumentaci najdete [návod na instalaci aplikace](/docs/developer-api/install-an-app) a seznam [všech endpointů](/docs/developer-api/endpoints), a navíc [specifikaci OpenAPI](/developer-api-openapi.yaml) pro vygenerování klienta. Stávající klíče je potřeba upravit, než získají přístup k zálohám a vyhrazeným adresám IPv4 (pokud klíč může k vašim aplikacím připojovat domény, může přidávat i přesměrování). Klíče, které jste vytvořili před 3. listopadem, nemohou dělat nic, dokud je neupravíte a nevyberete jim nějaká oprávnění.
+
+## Zálohujte jen některé aplikace a složky
+
+[Naše zálohy](/blog/launch-week-2-day-3-backups) (spustili jsme je ve středu) vždy zahrnovaly celý Appbox, takže druhý Appbox potřeboval místo na všechno. Nově můžete určit, které aplikace a složky chcete zálohovat, a vynechat věci, které byste si jinak mohli znovu stáhnout (např. knihovnu médií).
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-5-backups.webp" alt="Volba Co zálohovat nastavená na Některé aplikace a složky, se zaškrtnutou jednou aplikací a složkami Documents a Photos" width="480" height="612" className="mt-8 mb-10" />
+</p>
+
+Otevřete Appbox, vyberte **Zálohy** a buď přidejte cíl, nebo upravte plán, který už máte. Možnost **Některé aplikace a složky** najdete v části **Co zálohovat**. Vyberte ji a zvolte příslušné aplikace a složky.
+
+Zálohují se tak jen vlastní data aplikace. Pokud aplikace ukládá soubory jinam (např. vaše fotky jsou v `storage/Photos`), musíte vybrat i tuto složku. Aplikace, které nainstalujete později, pak musíte přidat ručně.
+
+Plánů můžete mít víc (např. jednu aplikaci každou hodinu a celý Appbox jednou týdně). Každý si uchovává vlastní kopii, takže pokud něco spadá do obou, zabere to místo dvakrát. Pokud jste zálohovali jen některé aplikace a složky, můžete obnovit jednotlivé soubory nebo celou aplikaci, ale ne celý Appbox. Víc o tom najdete v [dokumentaci](/docs/platform/backups#back-up-only-some-apps-or-folders).
+
+Potřebujete k tomu druhý Appbox. Pokud ho nemáte, můžete s kódem [BACKUP30](/blog/launch-week-2-day-3-backups#30-sleva-na-druhý-appbox) získat 30% slevu na první 3 měsíce (nabídka končí s koncem neděle 10. ledna).
+
+## To byl Launch Week 2
+
+Kdyby vám něco uniklo:
+
+- [Den 1](/blog/launch-week-2-day-1-new-appbox-and-passkeys): nový web Appboxu a přihlášení přístupovým klíčem
+- [Den 2](/blog/launch-week-2-day-2-dedicated-ipv4): vyhrazené adresy IPv4 a Coolify
+- [Den 3](/blog/launch-week-2-day-3-backups): šifrované zálohy
+- [Den 4](/blog/launch-week-2-day-4-domains-network-windows-10): hlavní domény a přesměrování, VPS s Windows 10 a vylepšení sítě
+- Den 5: AI asistenti, vývojářské API a výběr toho, co zálohovat
+
+Děkujeme, že jste nás tento týden sledovali. Pokud byste chtěli, abychom něco vytvořili, nebo pokud něco z výše uvedeného nefunguje tak, jak by podle vás mělo, dejte nám prosím vědět na [GitHub Discussions](https://github.com/appbox-co/appbox/discussions).
+
+Hodně štěstí v novém roce vám přejí všichni z Appboxu!

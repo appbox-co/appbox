@@ -1,0 +1,72 @@
+---
+title: "Launch Week 2, 4. dan - Glavne domene, VPS s sistemom Windows 10 in nadgradnje omrežja"
+date: 2026-12-31 10:00:00
+excerpt: "4. dan tedna Launch Week 2. Gostite aplikacije na svoji glavni domeni, namestite VPS s sistemom Windows 10 in preberite, kaj smo letos nadgradili v svojem omrežju."
+author_id: rid
+tags: [appbox, launch-week, domains, windows, network]
+---
+
+# Launch Week 2, 4. dan: Glavne domene, VPS s sistemom Windows 10 in nadgradnje omrežja
+
+Za 4. dan imamo 3 novosti. Zdaj lahko gostite aplikacije na svoji glavni domeni, namestite lahko VPS s sistemom Windows 10, svoje omrežje pa smo povezali še s 6 točkami za izmenjavo internetnega prometa in z dodatnim ponudnikom.
+
+## Gostite aplikacije na svoji glavni domeni
+
+Svoje spletno mesto lahko zdaj gostite neposredno na `example.com` (prej je moralo biti na poddomeni, npr. `blog.example.com` ali `www.example.com`). To velja za vsako spletno aplikacijo iz Trgovine z aplikacijami, ki teče v vsebniku, npr. WordPress, Discourse, Nextcloud ali spletno mesto, ki ste ga sami izdelali z Nginx & PHP. Deluje tudi na VPS-u s sistemom Ubuntu, Debian, Arch Linux, Fedora, Rocky Linux ali AlmaLinux.
+
+Pri nameščanju aplikacije izberete možnost **Lastna domena**, svojo domeno in nato kot naslov **Sama domena example.com**. Potem po navodilih pri ponudniku domene dodate zapis A, mi pa zanjo zagotovimo potrdilo HTTPS.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-base-domain.webp" alt="Nameščanje aplikacije z izbrano možnostjo Lastna domena in naslovom Sama domena example.com" width="640" height="419" className="mt-8 mb-10" />
+</p>
+
+Pri večini aplikacij to izberete ob namestitvi, zato obstoječe aplikacije ne morete premakniti na glavno domeno, lahko pa glavno domeno preusmerite nanjo. Na VPS-u s sistemom Linux jo lahko dodate kadar koli v razdelku **Lastne domene** na strani VPS-a. VPS se znova zažene, ko je potrdilo pripravljeno, lahko pa odstranite kljukico in ga pozneje sami znova zaženete z njegove strani. Pokažemo vam tudi konfiguracijo za Nginx ali Apache, ki jo morate dodati nanj.
+
+Preusmeritve delujejo za vsako domeno, ki je v vaši lasti, zato jih lahko uporabite še za kaj več kot za preusmeritev `www.example.com` na `example.com`. Če imate tudi `example.net`, jo lahko preusmerite na `example.com`, lahko pa tudi `photos.example.org` preusmerite na aplikacijo, ki jo imate na `immich.mybox.appboxes.co`. Preostanek URL-ja se ohrani (`example.net/blog` odpre `example.com/blog`), zato stare povezave še vedno delujejo, če ste zamenjali ime domene.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-redirects.webp" alt="Štiri preusmeritve pri aplikaciji: www.example.com na example.com, example.net na example.com, photos.example.org na immich.mybox.appboxes.co in old.mybox.appboxes.co na new.mybox.appboxes.co" width="612" height="300" className="mt-8 mb-10" />
+</p>
+
+Preusmeritev dodate tako, da na strani aplikacije kliknete **Dodaj preusmeritev**, izberete domeno in cilj, na katerega naj vodi, ter dodate prikazani zapis A. Potrdilo HTTPS zagotovimo tudi za preusmeritve. Za vsako aplikacijo jih lahko dodate do 10, voditi pa morajo na eno od vaših lastnih aplikacij ali domen na Appboxu, ne na spletno mesto, ki gostuje drugje. Dodate jih lahko tudi VPS-u (tudi takemu s sistemom Windows), ki se zaradi njih ne zažene znova.
+
+Preusmerite lahko tudi naslove svojega Appboxa, npr. `old.mybox.appboxes.co` na `new.mybox.appboxes.co`, če ste aplikacijo znova namestili pod drugim imenom. Zapis DNS zanje dodamo mi. To deluje samo za naslove v Appboxu, v katerem je aplikacija, ne pa za sam `mybox.appboxes.co`.
+
+Če gostite več manjših spletnih mest, za vsako od njih ne potrebujete več svoje aplikacije in mesta za aplikacije. V Nginx & PHP 8.3 (različica 1.24 ali novejša) in Lamp Stack lahko zdaj dodate več domen. Na strani aplikacije kliknite **Dodaj domeno** in za vsako spletno mesto dodajte poddomeno ali svojo glavno domeno (lahko je tudi poddomena vašega Appboxa, npr. `blog.mybox.appboxes.co`). Za vsako zagotovimo potrdilo HTTPS in konfiguracijo, ki jo morate dodati, vi pa nato znova zaženete aplikacijo.
+
+V [dokumentaciji](/docs/platform/base-domains-and-redirects) so informacije o glavnih domenah in preusmeritvah, tudi o tem, kaj storiti, če preverjanje DNS ne uspe.
+
+## VPS s sistemom Windows 10 Pro
+
+Marca smo predstavili [VPS s sistemom Windows 11](/apps/windows-11-pro-vps). Nekatera programska oprema še vedno zahteva Windows 10, zato lahko zdaj [namestite tudi takega](/apps/windows-10-pro-vps) in dobite polno namizje s skrbniškimi pravicami. Do njega dostopate prek Oddaljenega namizja (podatki so na strani aplikacije) ali v brskalniku na zavihku **Konzola**. Datoteke vašega Appboxa so na pogonu `Z:`, zato lahko v sistemu Windows odpirate datoteke iz svojih drugih aplikacij, programi, ki tečejo v njem, pa delujejo naprej, tudi ko izklopite svoj računalnik.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-windows-10.webp" alt="Namizje Windows 10 Pro na VPS-u v Appboxu" width="720" height="449" className="mt-8 mb-10" />
+</p>
+
+Ima 6 CPU-jev in 12 GB pomnilnika ter zasede 10 mest za aplikacije. Če to ni dovolj, lahko dodate mesta za pospešitev (vsako pomeni 10 % več CPU-ja in pomnilnika).
+
+Nekaj stvari, ki jih morate vedeti pred namestitvijo:
+
+- Microsoft je 14. oktobra 2025 končal standardno podporo za Windows 10, slika sistema pa vsebuje zadnjo standardno posodobitev, ki je iz tistega dne. Za poznejše varnostne posodobitve potrebujete Microsoftove Razširjene varnostne posodobitve, za katere se morate dogovoriti neposredno z Microsoftom.
+- Potrebujete tudi svojo licenco za Windows 10 Pro.
+- Zahteva paket NG-18000 ali večji, enako kot Windows 11.
+- Protivirusne definicije v sliki sistema so stare, zato jih najprej posodobite v aplikaciji Varnost sistema Windows.
+
+Če vaša programska oprema deluje v sistemu Windows 11, raje uporabite VPS s tem sistemom.
+
+## Nadgradnje omrežja
+
+Novembra 2025 smo prešli na lastne usmerjevalnike in se s hitrostjo 100G povezali z AMS-IX, eno največjih točk za izmenjavo internetnega prometa. Od letošnjega julija smo se povezali še s 6 drugimi, z eno od njih (Frys-IX) prav tako s hitrostjo 100G.
+
+Na taki točki se različna omrežja povezujejo neposredno med seboj, ne prek drugega omrežja (ki bi mu plačevala za prenos prometa). Če iz svojega Appboxa pretakate ali prenašate vsebine ali če ljudje obiščejo spletno mesto, ki gostuje na njem, lahko ta promet potuje neposredno od nas do ustreznega omrežja. Preden smo imeli lastno omrežje, tako ni potoval nič od tega prometa, saj je šlo vse prek enega ponudnika. V začetku avgusta je bilo takega 29 % prometa, ki zapušča Appbox, zdaj pa ga je 39 %.
+
+Preostanek gre prek ponudnikov tranzita, ki jim plačujemo za prenos prometa do vseh ciljev, s katerimi nismo povezani neposredno. Julija smo dodali še enega, ki je omrežje Tier 1, tako da imamo zdaj 3. Od takrat v povprečju pošiljamo približno 15 % več prometa kot v mesecih pred tem. Ob konicah zdaj pošiljamo za več kot 125 % več prometa, kot ga je dopuščala naša stara povezava.
+
+<p align="center">
+  <img src="/blog-images/launch-week-2-day-4-network.webp" alt="Naš največji odhodni promet je za več kot 125 % večji, kot je dopuščala naša stara povezava. Appbox ima zdaj 7 točk za izmenjavo internetnega prometa in 3 ponudnike tranzita." width="640" height="313" className="mt-8 mb-10" />
+</p>
+
+Lastno omrežje nam omogoča tudi stvari, kot so [namenski naslovi IPv4](/blog/launch-week-2-day-2-dedicated-ipv4), ki smo jih predstavili v torek. Zaradi vsega tega vam ni treba narediti ničesar, saj vaše aplikacije omrežje že uporabljajo.
+
+Srečno novo leto od vseh nas pri Appboxu! Se vidimo tukaj jutri, na 5. dan.

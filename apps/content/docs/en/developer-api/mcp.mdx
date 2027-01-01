@@ -94,7 +94,7 @@ Start the server from the file or from **MCP: List Servers**. VS Code asks wheth
 
 ## What the assistant can do
 
-The server offers these tools. Each needs the scopes listed, the same ones the matching [endpoint](/docs/developer-api/endpoints) needs. Assistants usually ask you before running a tool that changes or deletes something; the ones marked **Changes** below do.
+The server offers these tools. Each needs the scopes listed: the ones the matching [endpoint](/docs/developer-api/endpoints) needs, plus any for what the tool looks up itself. Assistants usually ask you before running a tool that changes or deletes something; the ones marked **Changes** below do.
 
 ### Appboxes and the catalog
 
@@ -203,7 +203,7 @@ The **Connect** page marks some scopes as higher risk. These include `apps:insta
 
 When the assistant tries something its scopes don't allow, Appbox tells it which ones are missing. Some assistants then open the **Connect** page again with those scopes added to the ones you already approved, and you approve or deny them.
 
-Others only tell you to reconnect, as the Code tab in Claude's desktop app does. Reconnect Appbox in the assistant's connector settings, then open **Choose from all scopes** on the **Connect** page and tick what it needs. Your new choice replaces the old one, so keep the scopes it already had ticked too.
+Others only tell you to reconnect, as the Code tab in Claude's desktop app does, or say that your Appbox connection has expired, as ChatGPT does. Reconnect Appbox from that message or in the assistant's connector settings. If you do it within an hour, the **Connect** page already has the missing scopes ticked, along with the ones you approved before. After that, open **Choose from all scopes** there and tick the missing ones yourself.
 
 Some tools need extra scopes depending on what you ask for:
 
