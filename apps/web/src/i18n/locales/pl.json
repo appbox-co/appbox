@@ -1633,7 +1633,7 @@
       "loadFailed": "Nie udało się wczytać kopii zapasowych. Spróbuj ponownie za chwilę.",
       "anotherAppbox": "inny Appbox",
       "paused": "Wstrzymano",
-      "expired": "Usunięto zgodnie z zasadami przechowywania",
+      "expired": "Usunięto",
       "covers": "Tylko {items}",
       "coversGone": "{count, plural, one {# aplikacja, która nie jest już zainstalowana} few {# aplikacje, które nie są już zainstalowane} many {# aplikacji, które nie są już zainstalowane} other {# aplikacji, które nie są już zainstalowane}}",
       "showMore": "Pokaż jeszcze {count}",
@@ -1648,7 +1648,17 @@
       "history": "Historia",
       "historyEmpty": "Kopie zapasowe pojawiają się tutaj, gdy zaczyna się ich tworzenie.",
       "removeTitle": "Usunąć ten harmonogram?",
-      "removeBody": "Harmonogram „{name}” nie utworzy już żadnych kopii zapasowych. Punkty przywracania, które już utworzył, pozostaną dostępne do przywracania, dopóki nie zostaną usunięte zgodnie z zasadami przechowywania.",
+      "removeBody": "Harmonogram „{name}” nie utworzy już żadnych kopii zapasowych. Punkty przywracania, które już utworzył, pozostaną w miejscu docelowym i będą tam zajmować miejsce, dopóki nie usuniesz ich w sekcji Usunięte harmonogramy.",
+      "removedSchedules": {
+        "title": "Usunięte harmonogramy",
+        "hint": "Te harmonogramy już nie działają, ale ich kopie zapasowe nadal zajmują miejsce w miejscu docelowym. Możesz z nich przywracać dane, dopóki ich nie usuniesz.",
+        "points": "{count, plural, one {# punkt przywracania} few {# punkty przywracania} many {# punktów przywracania} other {# punktu przywracania}}",
+        "delete": "Usuń kopie zapasowe",
+        "deleting": "Usuwanie…",
+        "failed": "Nie udało się usunąć tych kopii zapasowych. Spróbuj ponownie.",
+        "deleteTitle": "Usunąć te kopie zapasowe?",
+        "deleteBody": "Spowoduje to usunięcie wszystkich kopii zapasowych utworzonych przez harmonogram „{name}” i zwolnienie miejsca, które zajmują na {destination}. Potem nie będzie można z nich przywrócić danych, a tej operacji nie da się cofnąć."
+      },
       "schedule": {
         "hourly": "Co godzinę, {minute} min po pełnej godzinie",
         "daily": "Codziennie o {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Wstrzymano tworzenie kopii zapasowych",
         "resumed": "Wznowiono tworzenie kopii zapasowych",
         "removed": "Usunięto harmonogram. Jego punkty przywracania zostają zachowane.",
+        "deleting": "Trwa usuwanie kopii zapasowych. Może to trochę potrwać.",
         "failed": "To się nie udało. Spróbuj ponownie za chwilę."
       },
       "storage": {

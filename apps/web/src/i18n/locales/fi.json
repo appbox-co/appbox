@@ -1633,7 +1633,7 @@
       "loadFailed": "Varmuuskopioita ei voitu ladata. Yritä hetken kuluttua uudelleen.",
       "anotherAppbox": "toinen Appbox",
       "paused": "Tauolla",
-      "expired": "Poistettu säilytyssääntöjen mukaan",
+      "expired": "Poistettu",
       "covers": "Vain {items}",
       "coversGone": "{count, plural, one {# sovellus, joka ei ole enää asennettuna} other {# sovellusta, jotka eivät ole enää asennettuina}}",
       "showMore": "Näytä {count} lisää",
@@ -1648,7 +1648,17 @@
       "history": "Historia",
       "historyEmpty": "Varmuuskopioinnit näkyvät täällä, kun ne alkavat.",
       "removeTitle": "Poistetaanko tämä aikataulu?",
-      "removeBody": "Aikataulun {name} varmuuskopioita ei enää oteta. Sen jo luomista palautuspisteistä voi edelleen palauttaa, kunnes säilytyssäännöt poistavat ne.",
+      "removeBody": "Aikataulun {name} varmuuskopioita ei enää oteta. Sen jo luomat palautuspisteet jäävät tallennuskohteeseen ja käyttävät sen tallennustilaa, kunnes poistat ne kohdassa Poistetut aikataulut.",
+      "removedSchedules": {
+        "title": "Poistetut aikataulut",
+        "hint": "Näitä aikatauluja ei enää suoriteta, mutta niiden varmuuskopiot käyttävät yhä tallennuskohteen tallennustilaa. Voit palauttaa niistä, kunnes poistat ne.",
+        "points": "{count, plural, one {# palautuspiste} other {# palautuspistettä}}",
+        "delete": "Poista varmuuskopiot",
+        "deleting": "Poistetaan…",
+        "failed": "Näitä varmuuskopioita ei voitu poistaa. Yritä uudelleen.",
+        "deleteTitle": "Poistetaanko nämä varmuuskopiot?",
+        "deleteBody": "Tämä poistaa kaikki aikataulun {name} ottamat varmuuskopiot ja vapauttaa niiden käyttämän tallennustilan kohteessa {destination}. Niistä ei voi enää palauttaa, eikä toimintoa voi kumota."
+      },
       "schedule": {
         "hourly": "Joka tunti klo xx:{minute}",
         "daily": "Joka päivä klo {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Varmuuskopiointi on tauolla",
         "resumed": "Varmuuskopiointi jatkuu",
         "removed": "Aikataulu poistettu. Sen palautuspisteet säilytetään.",
+        "deleting": "Varmuuskopioita poistetaan. Tämä voi kestää jonkin aikaa.",
         "failed": "Toiminto ei onnistunut. Yritä hetken kuluttua uudelleen."
       },
       "storage": {

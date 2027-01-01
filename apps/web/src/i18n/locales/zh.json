@@ -1627,7 +1627,7 @@
       "loadFailed": "无法加载备份。请稍后重试。",
       "anotherAppbox": "另一个 Appbox",
       "paused": "已暂停",
-      "expired": "已按保留规则移除",
+      "expired": "已删除",
       "covers": "仅 {items}",
       "coversGone": "{count, plural, other {# 个已不再安装的应用}}",
       "showMore": "再显示 {count} 个",
@@ -1642,7 +1642,17 @@
       "history": "历史记录",
       "historyEmpty": "备份开始后会显示在这里。",
       "removeTitle": "移除此备份计划？",
-      "removeBody": "{name} 将不再运行备份。它已创建的恢复点仍可用于恢复，直到按保留规则移除。",
+      "removeBody": "{name} 将不再运行备份。它已创建的恢复点会留在目的地并占用那里的存储空间，直到你在“已移除的备份计划”中将其删除。",
+      "removedSchedules": {
+        "title": "已移除的备份计划",
+        "hint": "这些备份计划不再运行，但它们的备份仍在占用目的地的存储空间。在删除之前，你仍可从中恢复。",
+        "points": "{count, plural, other {# 个恢复点}}",
+        "delete": "删除备份",
+        "deleting": "正在删除…",
+        "failed": "无法删除这些备份。请重试。",
+        "deleteTitle": "删除这些备份？",
+        "deleteBody": "这将删除 {name} 创建的所有备份，并释放它们在 {destination} 上占用的存储空间。删除后无法再从中恢复，此操作也无法撤销。"
+      },
       "schedule": {
         "hourly": "每小时的第 {minute} 分钟",
         "daily": "每天 {time}",
@@ -1683,6 +1693,7 @@
         "paused": "已暂停备份",
         "resumed": "已继续备份",
         "removed": "已移除备份计划，其恢复点会保留。",
+        "deleting": "正在删除备份。这可能需要一段时间。",
         "failed": "操作未成功。请稍后重试。"
       },
       "storage": {

@@ -37,6 +37,15 @@ export interface BackupPlan {
   created_at: string
 }
 
+/** A removed schedule whose backups are still on the destination. */
+export interface RemovedSchedule {
+  id: string
+  name: string
+  destination_cylo_id: number
+  removed_at: string
+  state: "kept" | "deleting" | "failed"
+}
+
 export type BackupRunState =
   | "queued"
   | "capturing"
@@ -178,6 +187,8 @@ export interface BackupsOverview {
   plans: BackupPlan[]
   history: BackupRun[]
   recovery_points: RecoveryPoint[]
+  /** Only when there are any. */
+  removed_schedules?: RemovedSchedule[]
 }
 
 export interface BackupPlanInput {
@@ -248,6 +259,10 @@ export const removeBackupPlan = (cyloId: number, planId: string) =>
   apiDelete<{ removed: true; backups_preserved: true }>(
     `${path(cyloId)}/${planId}`
   )
+
+/** Starts deleting everything a removed schedule stored. */
+export const deleteBackups = (cyloId: number, planId: string) =>
+  apiDelete<{ deleting: true }>(`${path(cyloId)}/${planId}/backups`)
 
 export const runBackup = (cyloId: number, planId: string) =>
   apiPost<{ capture_id: string | null }>(`${path(cyloId)}/${planId}/run`, {})

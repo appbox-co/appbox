@@ -1633,7 +1633,7 @@
       "loadFailed": "Backups konnten nicht geladen werden. Versuche es gleich noch einmal.",
       "anotherAppbox": "eine andere Appbox",
       "paused": "Pausiert",
-      "expired": "Nach Aufbewahrungsregeln entfernt",
+      "expired": "Gelöscht",
       "covers": "Nur {items}",
       "coversGone": "{count, plural, one {# App, die nicht mehr installiert ist} other {# Apps, die nicht mehr installiert sind}}",
       "showMore": "{count} weitere anzeigen",
@@ -1648,7 +1648,17 @@
       "history": "Verlauf",
       "historyEmpty": "Backups erscheinen hier, sobald sie starten.",
       "removeTitle": "Diesen Zeitplan entfernen?",
-      "removeBody": "Für {name} laufen keine weiteren Backups mehr. Aus den bereits erstellten Wiederherstellungspunkten kannst du weiterhin wiederherstellen, bis sie nach den Aufbewahrungsregeln entfernt werden.",
+      "removeBody": "Für {name} laufen keine weiteren Backups mehr. Die bereits erstellten Wiederherstellungspunkte bleiben am Ziel und belegen dort Speicherplatz, bis du sie unter „Entfernte Zeitpläne“ löschst.",
+      "removedSchedules": {
+        "title": "Entfernte Zeitpläne",
+        "hint": "Diese Zeitpläne laufen nicht mehr, aber ihre Backups belegen am Ziel weiterhin Speicherplatz. Du kannst aus ihnen wiederherstellen, bis du sie löschst.",
+        "points": "{count, plural, one {# Wiederherstellungspunkt} other {# Wiederherstellungspunkte}}",
+        "delete": "Backups löschen",
+        "deleting": "Wird gelöscht…",
+        "failed": "Diese Backups konnten nicht gelöscht werden. Versuche es noch einmal.",
+        "deleteTitle": "Diese Backups löschen?",
+        "deleteBody": "Damit löschst du alle Backups, die {name} erstellt hat, und gibst den Speicherplatz frei, den sie auf {destination} belegen. Danach kannst du nicht mehr aus ihnen wiederherstellen, und das lässt sich nicht rückgängig machen."
+      },
       "schedule": {
         "hourly": "Jede Stunde zur Minute {minute}",
         "daily": "Jeden Tag um {time} Uhr",
@@ -1689,6 +1699,7 @@
         "paused": "Backups pausiert",
         "resumed": "Backups werden fortgesetzt",
         "removed": "Zeitplan entfernt. Seine Wiederherstellungspunkte bleiben erhalten.",
+        "deleting": "Die Backups werden gelöscht. Das kann eine Weile dauern.",
         "failed": "Das hat nicht geklappt. Versuche es gleich noch einmal."
       },
       "storage": {

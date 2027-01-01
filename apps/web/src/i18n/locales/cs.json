@@ -1633,7 +1633,7 @@
       "loadFailed": "Zálohy se nepodařilo načíst. Zkuste to za chvíli znovu.",
       "anotherAppbox": "jiný Appbox",
       "paused": "Pozastaveno",
-      "expired": "Odebráno podle pravidel uchovávání",
+      "expired": "Smazáno",
       "covers": "Jen {items}",
       "coversGone": "{count, plural, one {# aplikace, která už není nainstalovaná} few {# aplikace, které už nejsou nainstalované} many {# aplikace, které už nejsou nainstalované} other {# aplikací, které už nejsou nainstalované}}",
       "showMore": "Zobrazit ještě {count}",
@@ -1648,7 +1648,17 @@
       "history": "Historie",
       "historyEmpty": "Zálohy se tu objeví, jakmile se spustí.",
       "removeTitle": "Odebrat tento plán?",
-      "removeBody": "Plán „{name}“ už nespustí žádné další zálohy. Body obnovení, které už vytvořil, zůstanou k dispozici pro obnovení, dokud je neodeberou pravidla uchovávání.",
+      "removeBody": "Plán „{name}“ už nespustí žádné další zálohy. Body obnovení, které už vytvořil, zůstanou v cíli a budou tam zabírat úložiště, dokud je nesmažete v části Odebrané plány.",
+      "removedSchedules": {
+        "title": "Odebrané plány",
+        "hint": "Tyto plány už neběží, ale jejich zálohy stále zabírají úložiště v cíli. Dokud je nesmažete, můžete z nich obnovovat.",
+        "points": "{count, plural, one {# bod obnovení} few {# body obnovení} many {# bodu obnovení} other {# bodů obnovení}}",
+        "delete": "Smazat zálohy",
+        "deleting": "Mazání…",
+        "failed": "Tyto zálohy se nepodařilo smazat. Zkuste to znovu.",
+        "deleteTitle": "Smazat tyto zálohy?",
+        "deleteBody": "Smažou se všechny zálohy, které vytvořil plán „{name}“, a uvolní se úložiště, které zabírají na {destination}. Potom už z nich nepůjde obnovovat a akci nelze vrátit zpět."
+      },
       "schedule": {
         "hourly": "Každou hodinu, {minute} min po celé",
         "daily": "Každý den v {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Zálohování je pozastaveno",
         "resumed": "Zálohování pokračuje",
         "removed": "Plán byl odebrán. Jeho body obnovení zůstávají zachovány.",
+        "deleting": "Zálohy se mažou. Může to chvíli trvat.",
         "failed": "Nepovedlo se. Zkuste to za chvíli znovu."
       },
       "storage": {

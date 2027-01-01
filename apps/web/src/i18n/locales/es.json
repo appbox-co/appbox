@@ -1633,7 +1633,7 @@
       "loadFailed": "No se pudieron cargar las copias de seguridad. Inténtalo de nuevo en un momento.",
       "anotherAppbox": "otro Appbox",
       "paused": "En pausa",
-      "expired": "Eliminado por las reglas de retención",
+      "expired": "Eliminado",
       "covers": "Solo {items}",
       "coversGone": "{count, plural, one {# app que ya no está instalada} other {# apps que ya no están instaladas}}",
       "showMore": "Mostrar {count} más",
@@ -1648,7 +1648,17 @@
       "history": "Historial",
       "historyEmpty": "Las copias de seguridad aparecen aquí cuando empiezan.",
       "removeTitle": "¿Eliminar esta programación?",
-      "removeBody": "No se harán más copias de seguridad para {name}. Los puntos de recuperación ya creados siguen disponibles para restaurar hasta que las reglas de retención los eliminen.",
+      "removeBody": "No se harán más copias de seguridad para {name}. Los puntos de recuperación ya creados se quedan en el destino y ocupan almacenamiento allí hasta que los elimines en Programaciones eliminadas.",
+      "removedSchedules": {
+        "title": "Programaciones eliminadas",
+        "hint": "Estas programaciones ya no se ejecutan, pero sus copias de seguridad siguen ocupando almacenamiento en el destino. Puedes restaurar desde ellas hasta que las elimines.",
+        "points": "{count, plural, one {# punto de recuperación} other {# puntos de recuperación}}",
+        "delete": "Eliminar copias de seguridad",
+        "deleting": "Eliminando…",
+        "failed": "No se han podido eliminar estas copias de seguridad. Inténtalo de nuevo.",
+        "deleteTitle": "¿Eliminar estas copias de seguridad?",
+        "deleteBody": "Se eliminarán todas las copias de seguridad que hizo {name} y se liberará el almacenamiento que ocupan en {destination}. Después no podrás restaurar desde ellas, y esto no se puede deshacer."
+      },
       "schedule": {
         "hourly": "Cada hora, en el minuto {minute}",
         "daily": "Cada día: {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Copias de seguridad en pausa",
         "resumed": "Copias de seguridad reanudadas",
         "removed": "Programación eliminada. Sus puntos de recuperación se conservan.",
+        "deleting": "Eliminando las copias de seguridad. Puede tardar un rato.",
         "failed": "No ha funcionado. Inténtalo de nuevo en un momento."
       },
       "storage": {

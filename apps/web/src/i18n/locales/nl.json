@@ -1633,7 +1633,7 @@
       "loadFailed": "De back-ups konden niet worden geladen. Probeer het zo meteen opnieuw.",
       "anotherAppbox": "een andere Appbox",
       "paused": "Gepauzeerd",
-      "expired": "Verwijderd volgens de bewaarregels",
+      "expired": "Verwijderd",
       "covers": "Alleen {items}",
       "coversGone": "{count, plural, one {# app die niet meer is geïnstalleerd} other {# apps die niet meer zijn geïnstalleerd}}",
       "showMore": "Nog {count} tonen",
@@ -1648,7 +1648,17 @@
       "history": "Geschiedenis",
       "historyEmpty": "Back-ups verschijnen hier zodra ze starten.",
       "removeTitle": "Dit schema verwijderen?",
-      "removeBody": "Er worden geen back-ups meer gemaakt voor {name}. Vanuit de herstelpunten die al zijn gemaakt, kun je blijven herstellen totdat ze volgens de bewaarregels worden verwijderd.",
+      "removeBody": "Er worden geen back-ups meer gemaakt voor {name}. De herstelpunten die al zijn gemaakt, blijven op de bestemming staan en gebruiken daar opslag totdat je ze verwijdert onder Verwijderde schema's.",
+      "removedSchedules": {
+        "title": "Verwijderde schema's",
+        "hint": "Deze schema's worden niet meer uitgevoerd, maar hun back-ups gebruiken nog steeds opslag op de bestemming. Je kunt ervan herstellen totdat je ze verwijdert.",
+        "points": "{count, plural, one {# herstelpunt} other {# herstelpunten}}",
+        "delete": "Back-ups verwijderen",
+        "deleting": "Verwijderen…",
+        "failed": "Deze back-ups konden niet worden verwijderd. Probeer het opnieuw.",
+        "deleteTitle": "Deze back-ups verwijderen?",
+        "deleteBody": "Hiermee verwijder je alle back-ups die {name} heeft gemaakt en maak je de opslag vrij die ze op {destination} gebruiken. Daarna kun je er niet meer van herstellen en je kunt dit niet ongedaan maken."
+      },
       "schedule": {
         "hourly": "Elk uur op minuut {minute}",
         "daily": "Elke dag om {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Back-ups gepauzeerd",
         "resumed": "Back-ups hervat",
         "removed": "Schema verwijderd. De herstelpunten ervan blijven bewaard.",
+        "deleting": "De back-ups worden verwijderd. Dit kan even duren.",
         "failed": "Dat is niet gelukt. Probeer het zo meteen opnieuw."
       },
       "storage": {

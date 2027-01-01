@@ -1633,7 +1633,7 @@
       "loadFailed": "A biztonsági mentéseket nem sikerült betölteni. Próbáld újra egy kicsit később.",
       "anotherAppbox": "egy másik Appbox",
       "paused": "Szüneteltetve",
-      "expired": "A megőrzési szabályok eltávolították",
+      "expired": "Törölve",
       "covers": "Csak {items}",
       "coversGone": "{count, plural, one {# már nem telepített alkalmazás} other {# már nem telepített alkalmazás}}",
       "showMore": "További {count} megjelenítése",
@@ -1648,7 +1648,17 @@
       "history": "Előzmények",
       "historyEmpty": "A biztonsági mentések itt jelennek meg, amikor elindulnak.",
       "removeTitle": "Eltávolítod ezt az ütemezést?",
-      "removeBody": "Nem készül több biztonsági mentés ezzel az ütemezéssel: {name}. A már létrehozott helyreállítási pontjaiból továbbra is visszaállíthatsz, amíg a megőrzési szabályok el nem távolítják őket.",
+      "removeBody": "Nem készül több biztonsági mentés ezzel az ütemezéssel: {name}. A már létrehozott helyreállítási pontjai a célhelyen maradnak, és ott tárhelyet foglalnak, amíg nem törlöd őket az Eltávolított ütemezések részben.",
+      "removedSchedules": {
+        "title": "Eltávolított ütemezések",
+        "hint": "Ezek az ütemezések már nem futnak, de a biztonsági mentéseik még tárhelyet foglalnak a célhelyen. Amíg nem törlöd őket, visszaállíthatsz belőlük.",
+        "points": "{count, plural, one {# helyreállítási pont} other {# helyreállítási pont}}",
+        "delete": "Biztonsági mentések törlése",
+        "deleting": "Törlés…",
+        "failed": "Ezeket a biztonsági mentéseket nem sikerült törölni. Próbáld újra.",
+        "deleteTitle": "Törlöd ezeket a biztonsági mentéseket?",
+        "deleteBody": "Ezzel törlöd az ütemezés ({name}) összes biztonsági mentését, és felszabadul az általuk itt foglalt tárhely: {destination}. Utána már nem állíthatsz vissza belőlük, és ez nem vonható vissza."
+      },
       "schedule": {
         "hourly": "Minden óra {minute}. percében",
         "daily": "Minden nap {time}-kor",
@@ -1689,6 +1699,7 @@
         "paused": "A biztonsági mentések szüneteltetve",
         "resumed": "A biztonsági mentések folytatódnak",
         "removed": "Ütemezés eltávolítva. A helyreállítási pontjai megmaradnak.",
+        "deleting": "A biztonsági mentések törlése folyamatban van. Ez eltarthat egy ideig.",
         "failed": "Ez nem sikerült. Próbáld újra egy kicsit később."
       },
       "storage": {

@@ -1633,7 +1633,7 @@
       "loadFailed": "Säkerhetskopiorna kunde inte läsas in. Försök igen om en stund.",
       "anotherAppbox": "en annan Appbox",
       "paused": "Pausat",
-      "expired": "Borttagen enligt bevarandereglerna",
+      "expired": "Borttagen",
       "covers": "Bara {items}",
       "coversGone": "{count, plural, one {# app som inte är installerad längre} other {# appar som inte är installerade längre}}",
       "showMore": "Visa {count} till",
@@ -1648,7 +1648,17 @@
       "history": "Historik",
       "historyEmpty": "Säkerhetskopior visas här när de startar.",
       "removeTitle": "Ta bort det här schemat?",
-      "removeBody": "Inga fler säkerhetskopior görs för {name}. Du kan fortfarande återställa från de återställningspunkter som redan har skapats, tills de tas bort enligt bevarandereglerna.",
+      "removeBody": "Inga fler säkerhetskopior görs för {name}. De återställningspunkter som redan har skapats ligger kvar på destinationen och använder lagringsutrymme där tills du tar bort dem under Borttagna scheman.",
+      "removedSchedules": {
+        "title": "Borttagna scheman",
+        "hint": "De här schemana körs inte längre, men deras säkerhetskopior använder fortfarande lagringsutrymme på destinationen. Du kan återställa från dem tills du tar bort dem.",
+        "points": "{count, plural, one {# återställningspunkt} other {# återställningspunkter}}",
+        "delete": "Ta bort säkerhetskopior",
+        "deleting": "Tar bort…",
+        "failed": "De här säkerhetskopiorna kunde inte tas bort. Försök igen.",
+        "deleteTitle": "Ta bort de här säkerhetskopiorna?",
+        "deleteBody": "Det här tar bort alla säkerhetskopior som {name} har gjort och frigör lagringsutrymmet de använder på {destination}. Du kan inte återställa från dem efteråt och det går inte att ångra."
+      },
       "schedule": {
         "hourly": "Varje timme vid minut {minute}",
         "daily": "Varje dag kl. {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Säkerhetskopieringen har pausats",
         "resumed": "Säkerhetskopieringen har återupptagits",
         "removed": "Schemat har tagits bort. Dess återställningspunkter behålls.",
+        "deleting": "Säkerhetskopiorna tas bort. Det kan ta en stund.",
         "failed": "Det gick inte. Försök igen om en stund."
       },
       "storage": {

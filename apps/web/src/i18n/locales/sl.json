@@ -1633,7 +1633,7 @@
       "loadFailed": "Varnostnih kopij ni bilo mogoče naložiti. Poskusite znova čez trenutek.",
       "anotherAppbox": "drug Appbox",
       "paused": "Začasno ustavljeno",
-      "expired": "Odstranjeno po pravilih hrambe",
+      "expired": "Izbrisano",
       "covers": "Samo {items}",
       "coversGone": "{count, plural, one {# aplikacija, ki ni več nameščena} two {# aplikaciji, ki nista več nameščeni} few {# aplikacije, ki niso več nameščene} other {# aplikacij, ki niso več nameščene}}",
       "showMore": "Prikaži še {count}",
@@ -1648,7 +1648,17 @@
       "history": "Zgodovina",
       "historyEmpty": "Varnostne kopije se prikažejo tukaj, ko se začnejo izdelovati.",
       "removeTitle": "Želite odstraniti ta urnik?",
-      "removeBody": "Urnik »{name}« ne bo več izdeloval varnostnih kopij. Obnovitvene točke, ki jih je že ustvaril, ostanejo na voljo za obnovitev, dokler jih ne odstranijo pravila hrambe.",
+      "removeBody": "Urnik »{name}« ne bo več izdeloval varnostnih kopij. Obnovitvene točke, ki jih je že ustvaril, ostanejo na cilju in tam zasedajo prostor za shranjevanje, dokler jih ne izbrišete v razdelku Odstranjeni urniki.",
+      "removedSchedules": {
+        "title": "Odstranjeni urniki",
+        "hint": "Ti urniki se ne izvajajo več, vendar njihove varnostne kopije še vedno zasedajo prostor za shranjevanje na cilju. Dokler jih ne izbrišete, lahko iz njih obnavljate podatke.",
+        "points": "{count, plural, one {# obnovitvena točka} two {# obnovitveni točki} few {# obnovitvene točke} other {# obnovitvenih točk}}",
+        "delete": "Izbriši varnostne kopije",
+        "deleting": "Brisanje…",
+        "failed": "Teh varnostnih kopij ni bilo mogoče izbrisati. Poskusite znova.",
+        "deleteTitle": "Želite izbrisati te varnostne kopije?",
+        "deleteBody": "S tem izbrišete vse varnostne kopije, ki jih je izdelal urnik »{name}«, in sprostite prostor, ki ga zasedajo na {destination}. Potem iz njih ne boste mogli več obnoviti podatkov, dejanja pa ni mogoče razveljaviti."
+      },
       "schedule": {
         "hourly": "Vsako uro, {minute} min čez polno uro",
         "daily": "Vsak dan ob {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Varnostno kopiranje je začasno ustavljeno",
         "resumed": "Varnostno kopiranje se nadaljuje",
         "removed": "Urnik je odstranjen. Njegove obnovitvene točke se ohranijo.",
+        "deleting": "Varnostne kopije se brišejo. To lahko traja nekaj časa.",
         "failed": "Ni uspelo. Poskusite znova čez trenutek."
       },
       "storage": {
