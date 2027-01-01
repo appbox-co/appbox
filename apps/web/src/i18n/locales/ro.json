@@ -1633,7 +1633,7 @@
       "loadFailed": "Backupurile nu au putut fi încărcate. Încearcă din nou peste puțin timp.",
       "anotherAppbox": "alt Appbox",
       "paused": "În pauză",
-      "expired": "Eliminat conform regulilor de păstrare",
+      "expired": "Șters",
       "covers": "Doar {items}",
       "coversGone": "{count, plural, one {# aplicație care nu mai este instalată} few {# aplicații care nu mai sunt instalate} other {# de aplicații care nu mai sunt instalate}}",
       "showMore": "Arată încă {count}",
@@ -1648,7 +1648,17 @@
       "history": "Istoric",
       "historyEmpty": "Backupurile apar aici când încep.",
       "removeTitle": "Elimini această programare?",
-      "removeBody": "Programarea „{name}” nu va mai face backupuri. Punctele de restaurare pe care le-a creat deja rămân disponibile pentru restaurare până când sunt eliminate conform regulilor de păstrare.",
+      "removeBody": "Programarea „{name}” nu va mai face backupuri. Punctele de restaurare pe care le-a creat deja rămân la destinație și ocupă spațiu de stocare acolo până când le ștergi din secțiunea Programări eliminate.",
+      "removedSchedules": {
+        "title": "Programări eliminate",
+        "hint": "Aceste programări nu mai rulează, dar backupurile lor ocupă în continuare spațiu de stocare la destinație. Poți restaura din ele până când le ștergi.",
+        "points": "{count, plural, one {# punct de restaurare} few {# puncte de restaurare} other {# de puncte de restaurare}}",
+        "delete": "Șterge backupurile",
+        "deleting": "Se șterg…",
+        "failed": "Aceste backupuri nu au putut fi șterse. Încearcă din nou.",
+        "deleteTitle": "Ștergi aceste backupuri?",
+        "deleteBody": "Se șterg toate backupurile făcute de programarea „{name}” și se eliberează spațiul de stocare pe care îl ocupă pe {destination}. După aceea nu mai poți restaura din ele, iar acțiunea nu poate fi anulată."
+      },
       "schedule": {
         "hourly": "În fiecare oră, la minutul {minute}",
         "daily": "În fiecare zi la {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Backupurile au fost puse pe pauză",
         "resumed": "Backupurile au fost reluate",
         "removed": "Programarea a fost eliminată. Punctele ei de restaurare se păstrează.",
+        "deleting": "Backupurile se șterg. Poate dura un timp.",
         "failed": "Nu a funcționat. Încearcă din nou peste puțin timp."
       },
       "storage": {

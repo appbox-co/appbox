@@ -1633,7 +1633,7 @@
       "loadFailed": "Les sauvegardes n'ont pas pu être chargées. Réessayez dans un instant.",
       "anotherAppbox": "une autre Appbox",
       "paused": "En pause",
-      "expired": "Supprimé par les règles de conservation",
+      "expired": "Supprimé",
       "covers": "Uniquement {items}",
       "coversGone": "{count, plural, one {# app qui n'est plus installée} other {# apps qui ne sont plus installées}}",
       "showMore": "Afficher {count} de plus",
@@ -1648,7 +1648,17 @@
       "history": "Historique",
       "historyEmpty": "Les sauvegardes apparaissent ici lorsqu'elles commencent.",
       "removeTitle": "Supprimer cette planification ?",
-      "removeBody": "Plus aucune sauvegarde ne sera effectuée pour {name}. Les points de récupération déjà créés restent disponibles pour une restauration jusqu'à ce que les règles de conservation les suppriment.",
+      "removeBody": "Plus aucune sauvegarde ne sera effectuée pour {name}. Les points de récupération déjà créés restent sur la destination et y occupent du stockage jusqu'à ce que vous les supprimiez dans Planifications supprimées.",
+      "removedSchedules": {
+        "title": "Planifications supprimées",
+        "hint": "Ces planifications ne s'exécutent plus, mais leurs sauvegardes occupent toujours du stockage sur la destination. Vous pouvez les utiliser pour une restauration jusqu'à ce que vous les supprimiez.",
+        "points": "{count, plural, one {# point de récupération} other {# points de récupération}}",
+        "delete": "Supprimer les sauvegardes",
+        "deleting": "Suppression…",
+        "failed": "Ces sauvegardes n'ont pas pu être supprimées. Réessayez.",
+        "deleteTitle": "Supprimer ces sauvegardes ?",
+        "deleteBody": "Toutes les sauvegardes effectuées par {name} seront supprimées, et le stockage qu'elles occupent sur {destination} sera libéré. Vous ne pourrez plus les restaurer ensuite, et cette action est irréversible."
+      },
       "schedule": {
         "hourly": "Toutes les heures à la minute {minute}",
         "daily": "Tous les jours à {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Sauvegardes mises en pause",
         "resumed": "Sauvegardes reprises",
         "removed": "Planification supprimée. Ses points de récupération sont conservés.",
+        "deleting": "Suppression des sauvegardes en cours. Cela peut prendre un certain temps.",
         "failed": "Ça n'a pas fonctionné. Réessayez dans un instant."
       },
       "storage": {

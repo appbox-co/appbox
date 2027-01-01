@@ -6,6 +6,7 @@ import { queryKeys } from "@/constants/query-keys"
 import {
   ACTIVE_RUN_STATES,
   createBackupPlan,
+  deleteBackups,
   getBackups,
   getRestores,
   listSnapshotFiles,
@@ -28,9 +29,12 @@ export function useBackups(cyloId: number) {
     queryKey: queryKeys.backups.byCylo(cyloId),
     queryFn: () => getBackups(cyloId),
     retry: retryServerErrors,
-    // Poll closely only while a backup moves through its states on the host.
+    // Poll closely only while the host makes or deletes backups.
     refetchInterval: (query) =>
-      query.state.data?.history.some((r) => ACTIVE_RUN_STATES.includes(r.state))
+      query.state.data?.history.some((r) =>
+        ACTIVE_RUN_STATES.includes(r.state)
+      ) ||
+      query.state.data?.removed_schedules?.some((s) => s.state === "deleting")
         ? 10_000
         : 60_000
   })
@@ -66,6 +70,14 @@ export function useRemoveBackupPlan(cyloId: number) {
   const invalidate = useInvalidate(cyloId)
   return useMutation({
     mutationFn: (planId: string) => removeBackupPlan(cyloId, planId),
+    onSettled: () => invalidate("byCylo")
+  })
+}
+
+export function useDeleteBackups(cyloId: number) {
+  const invalidate = useInvalidate(cyloId)
+  return useMutation({
+    mutationFn: (planId: string) => deleteBackups(cyloId, planId),
     onSettled: () => invalidate("byCylo")
   })
 }

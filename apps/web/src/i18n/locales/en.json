@@ -1632,7 +1632,7 @@
       "loadFailed": "Backups couldn't be loaded. Try again in a moment.",
       "anotherAppbox": "another Appbox",
       "paused": "Paused",
-      "expired": "Removed by retention",
+      "expired": "Deleted",
       "covers": "Only {items}",
       "coversGone": "{count, plural, one {# app that isn't installed any more} other {# apps that aren't installed any more}}",
       "showMore": "Show {count} more",
@@ -1647,7 +1647,17 @@
       "history": "History",
       "historyEmpty": "Backups appear here when they start.",
       "removeTitle": "Remove this schedule?",
-      "removeBody": "No more backups run for {name}. Recovery points it already made stay available to restore until retention removes them.",
+      "removeBody": "No more backups run for {name}. The recovery points it already made stay on the destination and use storage there until you delete them under Removed schedules.",
+      "removedSchedules": {
+        "title": "Removed schedules",
+        "hint": "These schedules don't run any more, but their backups still use storage on the destination. You can restore from them until you delete them.",
+        "points": "{count, plural, one {# recovery point} other {# recovery points}}",
+        "delete": "Delete backups",
+        "deleting": "Deleting…",
+        "failed": "These backups couldn't be deleted. Try again.",
+        "deleteTitle": "Delete these backups?",
+        "deleteBody": "This deletes every backup that {name} made, and frees the storage they use on {destination}. You can't restore from them afterwards, and you can't undo this."
+      },
       "schedule": {
         "hourly": "Every hour at :{minute}",
         "daily": "Every day at {time}",
@@ -1688,6 +1698,7 @@
         "paused": "Backups paused",
         "resumed": "Backups resumed",
         "removed": "Schedule removed. Its recovery points are kept.",
+        "deleting": "Deleting the backups. This can take a while.",
         "failed": "That didn't work. Try again in a moment."
       },
       "storage": {

@@ -1633,7 +1633,7 @@
       "loadFailed": "Dine backups kunne ikke indlæses. Prøv igen om lidt.",
       "anotherAppbox": "en anden Appbox",
       "paused": "Sat på pause",
-      "expired": "Fjernet efter opbevaringsreglerne",
+      "expired": "Slettet",
       "covers": "Kun {items}",
       "coversGone": "{count, plural, one {# app, der ikke længere er installeret} other {# apps, der ikke længere er installeret}}",
       "showMore": "Vis {count} til",
@@ -1648,7 +1648,17 @@
       "history": "Historik",
       "historyEmpty": "Backups vises her, når de starter.",
       "removeTitle": "Vil du fjerne denne tidsplan?",
-      "removeBody": "Der køres ikke flere backups for {name}. Du kan stadig gendanne fra de gendannelsespunkter, der allerede er oprettet, indtil de fjernes efter opbevaringsreglerne.",
+      "removeBody": "Der køres ikke flere backups for {name}. De gendannelsespunkter, der allerede er oprettet, bliver på destinationen og bruger lagerplads der, indtil du sletter dem under Fjernede tidsplaner.",
+      "removedSchedules": {
+        "title": "Fjernede tidsplaner",
+        "hint": "Disse tidsplaner kører ikke længere, men deres backups bruger stadig lagerplads på destinationen. Du kan gendanne fra dem, indtil du sletter dem.",
+        "points": "{count, plural, one {# gendannelsespunkt} other {# gendannelsespunkter}}",
+        "delete": "Slet backups",
+        "deleting": "Sletter…",
+        "failed": "Disse backups kunne ikke slettes. Prøv igen.",
+        "deleteTitle": "Vil du slette disse backups?",
+        "deleteBody": "Dette sletter alle backups, som {name} har lavet, og frigør den lagerplads, de bruger på {destination}. Du kan ikke gendanne fra dem bagefter, og det kan ikke fortrydes."
+      },
       "schedule": {
         "hourly": "Hver time ved minut {minute}",
         "daily": "Hver dag kl. {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Backups sat på pause",
         "resumed": "Backups genoptaget",
         "removed": "Tidsplan fjernet. Dens gendannelsespunkter beholdes.",
+        "deleting": "Sletter backups. Det kan tage et stykke tid.",
         "failed": "Det virkede ikke. Prøv igen om lidt."
       },
       "storage": {

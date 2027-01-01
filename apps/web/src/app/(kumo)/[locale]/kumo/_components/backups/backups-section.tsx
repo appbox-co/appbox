@@ -22,11 +22,13 @@ import {
   type BackupPlan,
   type BackupRun,
   type BackupSelection,
-  type RecoveryPoint
+  type RecoveryPoint,
+  type RemovedSchedule
 } from "@/api/backups/backups"
 import {
   useBackups,
   useCreateBackupPlan,
+  useDeleteBackups,
   useRemoveBackupPlan,
   useRestores,
   useRunBackup,
@@ -106,6 +108,22 @@ function RunError({ code }: { code: string }) {
   )
 }
 
+function DestinationLine({ name }: { name: string }) {
+  const t = useTranslations("appboxmanager.backups")
+  return (
+    <p className="text-sm text-kumo-subtle">
+      {t.rich("plan.to", {
+        name,
+        appbox: (chunks) => (
+          <span className="font-medium text-kumo-default" data-anonymize-single>
+            {chunks}
+          </span>
+        )
+      })}
+    </p>
+  )
+}
+
 function PlanRow({
   plan,
   installedApps,
@@ -154,19 +172,7 @@ function PlanRow({
             <span className="font-medium">{plan.name}</span>
             {plan.paused && <Badge variant="neutral">{t("paused")}</Badge>}
           </div>
-          <p className="text-sm text-kumo-subtle">
-            {t.rich("plan.to", {
-              name: destinationName,
-              appbox: (chunks) => (
-                <span
-                  className="font-medium text-kumo-default"
-                  data-anonymize-single
-                >
-                  {chunks}
-                </span>
-              )
-            })}
-          </p>
+          <DestinationLine name={destinationName} />
           {plan.selection && (
             <Covers selection={plan.selection} installedApps={installedApps} />
           )}
@@ -302,6 +308,69 @@ function RecoveryPoints({
   )
 }
 
+/** Schedules that were removed while their backups stayed on the destination. */
+function RemovedSchedules({
+  schedules,
+  points,
+  destinationNameOf,
+  busy,
+  onDelete
+}: {
+  schedules: RemovedSchedule[]
+  points: RecoveryPoint[]
+  destinationNameOf: (cyloId: number) => string
+  busy: boolean
+  onDelete: (schedule: RemovedSchedule) => void
+}) {
+  const t = useTranslations("appboxmanager.backups")
+
+  return (
+    <Panel title={t("removedSchedules.title")} count={schedules.length} flush>
+      <p className="border-b border-kumo-hairline px-4 py-3 text-kumo-subtle">
+        {t("removedSchedules.hint")}
+      </p>
+      <ul className="divide-y divide-kumo-hairline">
+        {schedules.map((schedule) => (
+          <li
+            key={schedule.id}
+            className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="grid min-w-0 gap-0.5">
+              <span className="font-medium wrap-anywhere">{schedule.name}</span>
+              <DestinationLine
+                name={destinationNameOf(schedule.destination_cylo_id)}
+              />
+              {schedule.state !== "deleting" && (
+                <p className="text-sm text-kumo-subtle">
+                  {schedule.state === "failed"
+                    ? t("removedSchedules.failed")
+                    : t("removedSchedules.points", {
+                        count: points.filter((p) => p.plan_id === schedule.id)
+                          .length
+                      })}
+                </p>
+              )}
+            </div>
+            <Button
+              size="sm"
+              variant="secondary-destructive"
+              icon={TrashIcon}
+              className="shrink-0 self-start sm:self-auto"
+              loading={schedule.state === "deleting"}
+              disabled={busy || schedule.state === "deleting"}
+              onClick={() => onDelete(schedule)}
+            >
+              {schedule.state === "deleting"
+                ? t("removedSchedules.deleting")
+                : t("removedSchedules.delete")}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  )
+}
+
 function History({ history }: { history: BackupRun[] }) {
   const t = useTranslations("appboxmanager.backups")
   const dateTime = useDateTime()
@@ -372,6 +441,7 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
   const updatePlan = useUpdateBackupPlan(cyloId)
   const removePlan = useRemoveBackupPlan(cyloId)
   const runBackup = useRunBackup(cyloId)
+  const deleteBackups = useDeleteBackups(cyloId)
   const planBusy =
     updatePlan.isPending || removePlan.isPending || runBackup.isPending
 
@@ -381,11 +451,14 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
   const [editKey, setEditKey] = useState(0)
   const [removing, setRemoving] = useState<BackupPlan | null>(null)
   const [removeOpen, setRemoveOpen] = useState(false)
+  const [deleting, setDeleting] = useState<RemovedSchedule | null>(null)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const [restoreFrom, setRestoreFrom] = useState<RecoveryPoint | null>(null)
 
   const plans = data?.plans.filter((p) => !p.removed_at) ?? []
   const history = data?.history ?? []
   const points = data?.recovery_points ?? []
+  const removedSchedules = data?.removed_schedules ?? []
 
   // The running restore (or one in `unknown`, which blocks new ones), else
   // the newest if it finished within the last day.
@@ -589,6 +662,20 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
         onRestore={setRestoreFrom}
       />
 
+      {removedSchedules.length > 0 && (
+        <RemovedSchedules
+          schedules={removedSchedules}
+          points={points}
+          destinationNameOf={cyloNameOf}
+          busy={deleteBackups.isPending}
+          onDelete={(schedule) => {
+            deleteBackups.reset()
+            setDeleting(schedule)
+            setDeleteOpen(true)
+          }}
+        />
+      )}
+
       <History history={history} />
 
       <PlanDialog
@@ -630,6 +717,39 @@ export function BackupsSection({ cylo }: { cylo: CyloDetail }) {
             onSuccess: () => {
               setRemoveOpen(false)
               toast.success(t("toast.removed"))
+            }
+          })
+        }
+      />
+
+      <ActionDialog
+        open={deleteOpen}
+        onOpenChange={(next) => !deleteBackups.isPending && setDeleteOpen(next)}
+        alert
+        title={t("removedSchedules.deleteTitle")}
+        description={t("removedSchedules.deleteBody", {
+          name: deleting?.name ?? "",
+          destination: deleting ? cyloNameOf(deleting.destination_cylo_id) : ""
+        })}
+        error={
+          deleteOpen && deleteBackups.error
+            ? deleteBackups.error.message || t("toast.failed")
+            : undefined
+        }
+        cancelLabel={t("form.cancel")}
+        cancelDisabled={deleteBackups.isPending}
+        cancelAutoFocus
+        onCancel={() => setDeleteOpen(false)}
+        confirmLabel={t("removedSchedules.delete")}
+        confirmLoading={deleteBackups.isPending}
+        confirmDisabled={deleteBackups.isPending}
+        destructive
+        onConfirm={() =>
+          deleting &&
+          deleteBackups.mutate(deleting.id, {
+            onSuccess: () => {
+              setDeleteOpen(false)
+              toast.success(t("toast.deleting"))
             }
           })
         }

@@ -188,9 +188,21 @@ Use the buttons next to the destination:
 - **Pause** stops scheduled backups until you select **Resume**.
 - **Remove** deletes the schedule.
 
-Pausing or removing a schedule doesn't delete the recovery points it made. You can still restore from them, but they keep using space on the destination, and nothing clears them out while no backups run. If you want to keep fewer, lower the numbers with **Edit** and run one more backup before you pause or remove the schedule.
+Pausing or removing a schedule doesn't delete the recovery points it made. You can still restore from them, but they keep using space on the destination, and nothing clears them out while no backups run. If you want to keep fewer, lower the numbers with **Edit** and run one more backup before you pause or remove the schedule. To free all of it, [delete the schedule's backups](#delete-old-backups).
 
 Cancelling the destination Appbox deletes the backups on it. If you cancel the Appbox you were backing up, you can't restore its backups from the dashboard any more, so copy off anything you need first.
+
+## Delete old backups
+
+To delete everything a schedule backed up and free the space on the destination:
+
+1. Under **Destinations**, select **Remove** on the schedule if you haven't removed it yet.
+2. Under **Removed schedules**, select **Delete backups** next to it.
+3. Check the name of the schedule, then select **Delete backups** again.
+
+The recovery points disappear straight away. The space is free once the schedule is gone from **Removed schedules**, which can take a while for a large backup. Backups made by your other schedules stay as they are.
+
+You can't undo this. If these are your only backups of the Appbox, let a new schedule finish its first backup before you delete them.
 
 ## Troubleshooting
 
@@ -202,6 +214,7 @@ Cancelling the destination Appbox deletes the backups on it. If you cancel the A
 | "We stopped this backup because the destination Appbox was running out of disk space" | Free up space on the destination for the new data plus 8 GiB, then run the backup again. Your earlier recovery points are safe.               |
 | "The destination Appbox was low on disk space, so its apps were stopped"              | Free up space on the destination and wait for its apps to start. You can then back up to it and restore from it again.                        |
 | "One or more apps or folders in this schedule weren't backed up"                      | They were deleted, moved or replaced by a link, or the app was uninstalled. Select **Edit** on the schedule and choose what to back up again. |
+| "We can't delete backups there right now"                                             | The destination is low on disk space, so its apps are stopped. Free up some space on it, wait for its apps to start, then try again.          |
 | A backup shows **Skipped**                                                            | Another backup or a restore was still running. If it happens often, back up less often or at a different time.                                |
 | No backup ran at the scheduled time                                                   | Check that the schedule isn't paused and that the Appbox was online. If the clocks changed and skipped that time, there's no backup that day. |
 | "There isn't enough free space on this Appbox to download the backup"                 | Free up space on the Appbox you're restoring to. Restoring files needs room for them plus 1 GiB.                                              |

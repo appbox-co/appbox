@@ -1633,7 +1633,7 @@
       "loadFailed": "Non è stato possibile caricare i backup. Riprova tra un momento.",
       "anotherAppbox": "un'altra Appbox",
       "paused": "In pausa",
-      "expired": "Rimosso dalle regole di conservazione",
+      "expired": "Eliminato",
       "covers": "Solo {items}",
       "coversGone": "{count, plural, one {# app non più installata} other {# app non più installate}}",
       "showMore": "Mostra di più ({count})",
@@ -1648,7 +1648,17 @@
       "history": "Cronologia",
       "historyEmpty": "I backup compaiono qui quando iniziano.",
       "removeTitle": "Rimuovere questa pianificazione?",
-      "removeBody": "Non verranno più eseguiti backup per {name}. I punti di ripristino già creati restano disponibili per il ripristino finché le regole di conservazione non li rimuovono.",
+      "removeBody": "Non verranno più eseguiti backup per {name}. I punti di ripristino già creati restano nella destinazione e vi occupano spazio di archiviazione finché non li elimini in Pianificazioni rimosse.",
+      "removedSchedules": {
+        "title": "Pianificazioni rimosse",
+        "hint": "Queste pianificazioni non vengono più eseguite, ma i loro backup occupano ancora spazio di archiviazione nella destinazione. Puoi usarli per un ripristino finché non li elimini.",
+        "points": "{count, plural, one {# punto di ripristino} other {# punti di ripristino}}",
+        "delete": "Elimina i backup",
+        "deleting": "Eliminazione…",
+        "failed": "Non è stato possibile eliminare questi backup. Riprova.",
+        "deleteTitle": "Eliminare questi backup?",
+        "deleteBody": "Verranno eliminati tutti i backup creati da {name} e verrà liberato lo spazio che occupano su {destination}. Dopo non potrai più usarli per un ripristino e l'operazione non si può annullare."
+      },
       "schedule": {
         "hourly": "Ogni ora al minuto {minute}",
         "daily": "Ogni giorno alle ore {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Backup messi in pausa",
         "resumed": "Backup ripresi",
         "removed": "Pianificazione rimossa. I suoi punti di ripristino vengono conservati.",
+        "deleting": "Eliminazione dei backup in corso. Potrebbe richiedere un po' di tempo.",
         "failed": "Non ha funzionato. Riprova tra un momento."
       },
       "storage": {

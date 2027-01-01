@@ -1633,7 +1633,7 @@
       "loadFailed": "Yedekler yüklenemedi. Biraz sonra tekrar deneyin.",
       "anotherAppbox": "başka bir Appbox",
       "paused": "Duraklatıldı",
-      "expired": "Saklama kuralı gereği silindi",
+      "expired": "Silindi",
       "covers": "Yalnızca {items}",
       "coversGone": "{count, plural, one {artık kurulu olmayan # uygulama} other {artık kurulu olmayan # uygulama}}",
       "showMore": "{count} tane daha göster",
@@ -1648,7 +1648,17 @@
       "history": "Geçmiş",
       "historyEmpty": "Yedeklemeler başladığında burada görünür.",
       "removeTitle": "Bu zamanlama kaldırılsın mı?",
-      "removeBody": "{name} için artık yedekleme yapılmaz. Daha önce oluşturduğu kurtarma noktaları, saklama kuralı gereği silinene kadar geri yükleme için kullanılabilir.",
+      "removeBody": "{name} için artık yedekleme yapılmaz. Daha önce oluşturduğu kurtarma noktaları, siz Kaldırılan zamanlamalar bölümünden silene kadar hedefte kalır ve oradaki depolama alanını kullanır.",
+      "removedSchedules": {
+        "title": "Kaldırılan zamanlamalar",
+        "hint": "Bu zamanlamalar artık çalışmıyor, ancak yedekleri hedefte hâlâ depolama alanı kullanıyor. Silene kadar bu yedeklerden geri yükleme yapabilirsiniz.",
+        "points": "{count, plural, one {# kurtarma noktası} other {# kurtarma noktası}}",
+        "delete": "Yedekleri sil",
+        "deleting": "Siliniyor…",
+        "failed": "Bu yedekler silinemedi. Tekrar deneyin.",
+        "deleteTitle": "Bu yedekler silinsin mi?",
+        "deleteBody": "Bu işlem, {name} zamanlamasının oluşturduğu tüm yedekleri siler ve {destination} üzerinde kullandıkları depolama alanını boşaltır. Sonrasında bu yedeklerden geri yükleme yapamazsınız ve bu işlem geri alınamaz."
+      },
       "schedule": {
         "hourly": "Her saatin {minute}. dakikasında",
         "daily": "Her gün saat {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Yedeklemeler duraklatıldı",
         "resumed": "Yedeklemeler sürdürülüyor",
         "removed": "Zamanlama kaldırıldı. Kurtarma noktaları saklanıyor.",
+        "deleting": "Yedekler siliniyor. Bu biraz zaman alabilir.",
         "failed": "Olmadı. Biraz sonra tekrar deneyin."
       },
       "storage": {
