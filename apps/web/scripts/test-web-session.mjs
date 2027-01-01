@@ -172,8 +172,20 @@ try {
   assert.deepEqual(await app.serverApiGet("s1", "ports"), { ok: true })
   refusals = 0
   network({ ...replies, "GET https://s1.appbox.co/v1/ports": refuse(9) })
-  await assert.rejects(app.serverApiGet("s1", "ports"), { status: 401 })
+  // It isn't a 401 then: that would sign the user out of everything.
+  await assert.rejects(app.serverApiGet("s1", "ports"), { status: 502 })
   assert.equal(refusals, 2)
+
+  // When the session has ended it is a 401, from the API.
+  refusals = 0
+  network({
+    "GET https://s1.appbox.co/v1/ports": refuse(9),
+    "POST https://api.test/v1/users/session/server": [401, {}]
+  })
+  await assert.rejects(app.serverApiGet("s1", "ports"), { status: 401 })
+  assert.equal(refusals, 1)
+  network(replies)
+  await app.getServerToken("s1")
 
   // When the API refuses a token, the next call asks again.
   network({ "POST https://api.test/v1/users/session/server": [403, {}] })

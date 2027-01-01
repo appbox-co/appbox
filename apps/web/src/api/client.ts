@@ -268,6 +268,15 @@ async function serverFetch<T>(
     // give out another token.
     serverTokens.delete(serverName)
     response = await send()
+    if (response.status === 401) {
+      // The API just gave out this token, so the session is fine. Passing the
+      // server's 401 on would sign the user out (see TanstackQueryProvider).
+      throw new ApiError(
+        502,
+        "Bad Gateway",
+        "This server didn't accept your session. Please try again later."
+      )
+    }
   }
   return handleResponse<T>(response)
 }
