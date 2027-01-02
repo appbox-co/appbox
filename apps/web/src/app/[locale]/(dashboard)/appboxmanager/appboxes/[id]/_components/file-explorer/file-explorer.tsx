@@ -38,6 +38,7 @@ interface FileExplorerProps {
 
 export function FileExplorer({ cyloId, serverName }: FileExplorerProps) {
   const t = useTranslations("appboxmanager.fileExplorer")
+  const tErrors = useTranslations("auth.login")
 
   // Navigation state
   const [currentDirId, setCurrentDirId] = useState(ROOT_ID)
@@ -160,12 +161,18 @@ export function FileExplorer({ cyloId, serverName }: FileExplorerProps) {
   }, [deleteMutation, deleteItem, currentDirId, t])
 
   const handleDownload = useCallback(
-    (item: FileItem) => {
+    async (item: FileItem) => {
       if (!serverName) return
-      const url = getDownloadUrl(serverName, cyloId, item.id)
-      window.open(url, "_blank")
+      try {
+        const url = await getDownloadUrl(serverName, cyloId, item.id)
+        // Waiting for a new token can make a browser block this as a pop-up.
+        // The next click has the token, so it isn't blocked.
+        if (!window.open(url, "_blank")) throw new Error("Pop-up blocked")
+      } catch {
+        toast.error(tErrors("error_generic"))
+      }
     },
-    [serverName, cyloId]
+    [serverName, cyloId, tErrors]
   )
 
   /* ---------------------------------------------------------------------- */

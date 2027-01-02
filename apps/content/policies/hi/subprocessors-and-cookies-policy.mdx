@@ -58,7 +58,7 @@ Appbox इस बात को लेकर transparency के लिए commit
    * यह cookie हमारे status page पर server द्वारा anonymized user session maintain करने के लिए use होती है।
 * `_GRECAPTCHA`  
    * Google reCAPTCHA risk analysis provide करने के purpose से execute होने पर necessary cookie (_GRECAPTCHA) set करता है।
-* `authorization_token`
+* `__Host-appbox_session`, `__Host-appbox_web`, `authorization_token`
    * dashboard में logged in होने पर, हम authentication purposes के लिए JWT (JSON Web Token) store करते हैं। secure, authenticated session maintain करने के लिए यह token essential है।
 
 ### Performance और analytics cookies

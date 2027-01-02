@@ -29,7 +29,7 @@ export default async function DashboardLayout({
 
   return (
     <TanstackQueryProvider>
-      <AuthProvider user={session.user} cylos={session.cylos}>
+      <AuthProvider {...session}>
         <AdminModeProvider>
           <WebSocketProvider>
             <WsEventBridge />
