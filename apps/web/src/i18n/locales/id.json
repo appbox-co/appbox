@@ -1633,7 +1633,7 @@
       "loadFailed": "Cadangan tidak dapat dimuat. Coba lagi sebentar lagi.",
       "anotherAppbox": "Appbox lain",
       "paused": "Dijeda",
-      "expired": "Dihapus sesuai aturan retensi",
+      "expired": "Dihapus",
       "covers": "Hanya {items}",
       "coversGone": "{count, plural, other {# aplikasi yang tidak lagi terinstal}}",
       "showMore": "Tampilkan {count} lagi",
@@ -1648,7 +1648,17 @@
       "history": "Riwayat",
       "historyEmpty": "Pencadangan muncul di sini saat dimulai.",
       "removeTitle": "Hapus jadwal ini?",
-      "removeBody": "Pencadangan untuk {name} tidak akan berjalan lagi. Titik pemulihan yang sudah dibuatnya tetap tersedia untuk dipulihkan sampai dihapus sesuai aturan retensi.",
+      "removeBody": "Pencadangan untuk {name} tidak akan berjalan lagi. Titik pemulihan yang sudah dibuatnya tetap ada di tujuan dan memakai penyimpanan di sana sampai Anda menghapusnya di bagian Jadwal yang dihapus.",
+      "removedSchedules": {
+        "title": "Jadwal yang dihapus",
+        "hint": "Jadwal ini tidak berjalan lagi, tetapi cadangannya masih memakai penyimpanan di tujuan. Anda dapat memulihkan dari cadangan tersebut sampai Anda menghapusnya.",
+        "points": "{count, plural, other {# titik pemulihan}}",
+        "delete": "Hapus cadangan",
+        "deleting": "Menghapus…",
+        "failed": "Cadangan ini tidak dapat dihapus. Coba lagi.",
+        "deleteTitle": "Hapus cadangan ini?",
+        "deleteBody": "Semua cadangan yang dibuat {name} akan dihapus, dan penyimpanan yang dipakainya di {destination} akan dikosongkan. Setelah itu Anda tidak dapat memulihkan darinya, dan tindakan ini tidak dapat dibatalkan."
+      },
       "schedule": {
         "hourly": "Setiap jam pada menit ke-{minute}",
         "daily": "Setiap hari pukul {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Pencadangan dijeda",
         "resumed": "Pencadangan dilanjutkan",
         "removed": "Jadwal dihapus. Titik pemulihannya tetap disimpan.",
+        "deleting": "Menghapus cadangan. Ini bisa memakan waktu cukup lama.",
         "failed": "Tidak berhasil. Coba lagi sebentar lagi."
       },
       "storage": {

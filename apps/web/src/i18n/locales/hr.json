@@ -1633,7 +1633,7 @@
       "loadFailed": "Sigurnosne kopije nije bilo moguće učitati. Pokušajte ponovno za koji trenutak.",
       "anotherAppbox": "drugi Appbox",
       "paused": "Pauzirano",
-      "expired": "Uklonjeno prema pravilima čuvanja",
+      "expired": "Izbrisano",
       "covers": "Samo {items}",
       "coversGone": "{count, plural, one {# aplikacija koja više nije instalirana} few {# aplikacije koje više nisu instalirane} other {# aplikacija koje više nisu instalirane}}",
       "showMore": "Prikaži još {count}",
@@ -1648,7 +1648,17 @@
       "history": "Povijest",
       "historyEmpty": "Sigurnosne kopije pojavljuju se ovdje kad njihova izrada počne.",
       "removeTitle": "Ukloniti ovaj raspored?",
-      "removeBody": "Za raspored „{name}” više se neće izrađivati sigurnosne kopije. Točke oporavka koje su već izrađene ostaju dostupne za vraćanje dok se ne uklone prema pravilima čuvanja.",
+      "removeBody": "Za raspored „{name}” više se neće izrađivati sigurnosne kopije. Točke oporavka koje su već izrađene ostaju na odredištu i ondje zauzimaju prostor za pohranu dok ih ne izbrišete u odjeljku Uklonjeni rasporedi.",
+      "removedSchedules": {
+        "title": "Uklonjeni rasporedi",
+        "hint": "Ovi se rasporedi više ne izvode, ali njihove sigurnosne kopije i dalje zauzimaju prostor za pohranu na odredištu. Iz njih možete vraćati podatke dok ih ne izbrišete.",
+        "points": "{count, plural, one {# točka oporavka} few {# točke oporavka} other {# točaka oporavka}}",
+        "delete": "Izbriši sigurnosne kopije",
+        "deleting": "Brisanje…",
+        "failed": "Ove sigurnosne kopije nije bilo moguće izbrisati. Pokušajte ponovno.",
+        "deleteTitle": "Izbrisati ove sigurnosne kopije?",
+        "deleteBody": "Izbrisat će se sve sigurnosne kopije koje je izradio raspored „{name}” i oslobodit će se prostor koji zauzimaju na {destination}. Nakon toga iz njih više nećete moći vratiti podatke, a radnju nije moguće poništiti."
+      },
       "schedule": {
         "hourly": "Svaki sat u {minute}. minuti",
         "daily": "Svaki dan u {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Izrada sigurnosnih kopija je pauzirana",
         "resumed": "Izrada sigurnosnih kopija je nastavljena",
         "removed": "Raspored je uklonjen. Njegove točke oporavka ostaju sačuvane.",
+        "deleting": "Sigurnosne kopije se brišu. To može potrajati.",
         "failed": "Nije uspjelo. Pokušajte ponovno za koji trenutak."
       },
       "storage": {

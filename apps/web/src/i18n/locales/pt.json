@@ -1633,7 +1633,7 @@
       "loadFailed": "Não foi possível carregar os backups. Tente novamente em instantes.",
       "anotherAppbox": "outra Appbox",
       "paused": "Pausado",
-      "expired": "Removido pelas regras de retenção",
+      "expired": "Excluído",
       "covers": "Somente {items}",
       "coversGone": "{count, plural, one {# app que não está mais instalado} other {# apps que não estão mais instalados}}",
       "showMore": "Mostrar mais {count}",
@@ -1648,7 +1648,17 @@
       "history": "Histórico",
       "historyEmpty": "Os backups aparecem aqui quando começam.",
       "removeTitle": "Remover este agendamento?",
-      "removeBody": "Nenhum outro backup será feito para {name}. Os pontos de recuperação já criados continuam disponíveis para restauração até que as regras de retenção os removam.",
+      "removeBody": "Nenhum outro backup será feito para {name}. Os pontos de recuperação já criados ficam no destino e ocupam armazenamento lá até você excluí-los em Agendamentos removidos.",
+      "removedSchedules": {
+        "title": "Agendamentos removidos",
+        "hint": "Estes agendamentos não são mais executados, mas os backups deles ainda ocupam armazenamento no destino. Você pode restaurar a partir deles até excluí-los.",
+        "points": "{count, plural, one {# ponto de recuperação} other {# pontos de recuperação}}",
+        "delete": "Excluir backups",
+        "deleting": "Excluindo…",
+        "failed": "Não foi possível excluir estes backups. Tente novamente.",
+        "deleteTitle": "Excluir estes backups?",
+        "deleteBody": "Isso exclui todos os backups feitos por {name} e libera o armazenamento que eles ocupam em {destination}. Depois disso, não será possível restaurar a partir deles nem desfazer esta ação."
+      },
       "schedule": {
         "hourly": "A cada hora, no minuto {minute}",
         "daily": "Todos os dias: {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Backups pausados",
         "resumed": "Backups retomados",
         "removed": "Agendamento removido. Os pontos de recuperação dele são mantidos.",
+        "deleting": "Excluindo os backups. Isso pode demorar um pouco.",
         "failed": "Não deu certo. Tente novamente em instantes."
       },
       "storage": {

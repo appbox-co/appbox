@@ -188,9 +188,23 @@ Use the buttons next to the destination:
 - **Pause** stops scheduled backups until you select **Resume**.
 - **Remove** deletes the schedule.
 
-Pausing or removing a schedule doesn't delete the recovery points it made. You can still restore from them, but they keep using space on the destination, and nothing clears them out while no backups run. If you want to keep fewer, lower the numbers with **Edit** and run one more backup before you pause or remove the schedule.
+Pausing or removing a schedule doesn't delete the recovery points it made. You can still restore from them, but they keep using space on the destination, and nothing clears them out while no backups run. If you want to keep fewer, lower the numbers with **Edit** and run one more backup before you pause or remove the schedule. To free all of it, [delete the schedule's backups](#delete-old-backups).
 
 Cancelling the destination Appbox deletes the backups on it. If you cancel the Appbox you were backing up, you can't restore its backups from the dashboard any more, so copy off anything you need first.
+
+## Delete old backups
+
+To delete everything a schedule backed up and free the space on the destination:
+
+1. Under **Destinations**, select **Remove** on the schedule if you haven't removed it yet.
+2. Under **Removed schedules**, select **Delete backups** next to it.
+3. Check the name of the schedule, then select **Delete backups** again.
+
+The recovery points disappear straight away. The space is free once the schedule is gone from **Removed schedules**, which can take a while for a large backup. Backups made by your other schedules stay as they are.
+
+This also works when the destination is low on disk space and its apps are stopped. They start again once enough space is free.
+
+You can't undo this. If these are your only backups of the Appbox, let a new schedule finish its first backup before you delete them.
 
 ## Troubleshooting
 

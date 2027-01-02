@@ -1633,7 +1633,7 @@
       "loadFailed": "Sikkerhetskopiene kunne ikke lastes. Prøv igjen om litt.",
       "anotherAppbox": "en annen Appbox",
       "paused": "Satt på pause",
-      "expired": "Fjernet av oppbevaringsreglene",
+      "expired": "Slettet",
       "covers": "Bare {items}",
       "coversGone": "{count, plural, one {# app som ikke er installert lenger} other {# apper som ikke er installert lenger}}",
       "showMore": "Vis {count} til",
@@ -1648,7 +1648,17 @@
       "history": "Historikk",
       "historyEmpty": "Sikkerhetskopier vises her når de starter.",
       "removeTitle": "Vil du fjerne denne tidsplanen?",
-      "removeBody": "Det kjøres ingen flere sikkerhetskopier for {name}. Du kan fortsatt gjenopprette fra gjenopprettingspunktene den allerede har laget, helt til oppbevaringsreglene fjerner dem.",
+      "removeBody": "Det kjøres ingen flere sikkerhetskopier for {name}. Gjenopprettingspunktene den allerede har laget, blir på destinasjonen og bruker lagringsplass der til du sletter dem under Fjernede tidsplaner.",
+      "removedSchedules": {
+        "title": "Fjernede tidsplaner",
+        "hint": "Disse tidsplanene kjører ikke lenger, men sikkerhetskopiene deres bruker fortsatt lagringsplass på destinasjonen. Du kan gjenopprette fra dem til du sletter dem.",
+        "points": "{count, plural, one {# gjenopprettingspunkt} other {# gjenopprettingspunkter}}",
+        "delete": "Slett sikkerhetskopier",
+        "deleting": "Sletter…",
+        "failed": "Disse sikkerhetskopiene kunne ikke slettes. Prøv igjen.",
+        "deleteTitle": "Vil du slette disse sikkerhetskopiene?",
+        "deleteBody": "Dette sletter alle sikkerhetskopiene som {name} har laget, og frigjør lagringsplassen de bruker på {destination}. Du kan ikke gjenopprette fra dem etterpå, og dette kan ikke angres."
+      },
       "schedule": {
         "hourly": "Hver time kl. xx:{minute}",
         "daily": "Hver dag kl. {time}",
@@ -1689,6 +1699,7 @@
         "paused": "Sikkerhetskopieringen er satt på pause",
         "resumed": "Sikkerhetskopieringen er gjenopptatt",
         "removed": "Tidsplanen er fjernet. Gjenopprettingspunktene fra den beholdes.",
+        "deleting": "Sletter sikkerhetskopiene. Det kan ta en stund.",
         "failed": "Det gikk ikke. Prøv igjen om litt."
       },
       "storage": {
