@@ -202,6 +202,8 @@ To delete everything a schedule backed up and free the space on the destination:
 
 The recovery points disappear straight away. The space is free once the schedule is gone from **Removed schedules**, which can take a while for a large backup. Backups made by your other schedules stay as they are.
 
+This also works when the destination is low on disk space and its apps are stopped. They start again once enough space is free.
+
 You can't undo this. If these are your only backups of the Appbox, let a new schedule finish its first backup before you delete them.
 
 ## Troubleshooting
@@ -214,7 +216,6 @@ You can't undo this. If these are your only backups of the Appbox, let a new sch
 | "We stopped this backup because the destination Appbox was running out of disk space" | Free up space on the destination for the new data plus 8 GiB, then run the backup again. Your earlier recovery points are safe.               |
 | "The destination Appbox was low on disk space, so its apps were stopped"              | Free up space on the destination and wait for its apps to start. You can then back up to it and restore from it again.                        |
 | "One or more apps or folders in this schedule weren't backed up"                      | They were deleted, moved or replaced by a link, or the app was uninstalled. Select **Edit** on the schedule and choose what to back up again. |
-| "We can't delete backups there right now"                                             | The destination is low on disk space, so its apps are stopped. Free up some space on it, wait for its apps to start, then try again.          |
 | A backup shows **Skipped**                                                            | Another backup or a restore was still running. If it happens often, back up less often or at a different time.                                |
 | No backup ran at the scheduled time                                                   | Check that the schedule isn't paused and that the Appbox was online. If the clocks changed and skipped that time, there's no backup that day. |
 | "There isn't enough free space on this Appbox to download the backup"                 | Free up space on the Appbox you're restoring to. Restoring files needs room for them plus 1 GiB.                                              |
